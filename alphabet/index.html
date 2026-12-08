@@ -880,7 +880,7 @@ function play(){
   if(timer||tw&&$('#play').textContent==='Pausa'){stop();return}
   const n=keys().length;if(V>=n-1.001){V=0;place()}
   $('#play').textContent='Pausa';
-  const hop=()=>{const nx=Math.floor(V+1e-6)+1;if(nx>n-1){stop();return}tween(nx,2600,()=>{timer=setTimeout(hop,1300)})};
+  const hop=()=>{const nx=Math.floor(V+.03)+1;if(nx>n-1){stop();return}tween(nx,2600,()=>{timer=setTimeout(hop,1300)})};
   timer=setTimeout(hop,300);
 }
 function build(){
@@ -924,8 +924,8 @@ function pickNode(key,stay){
 }
 $('#letters').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b)location.hash=b.dataset.l});
 $('#fork').addEventListener('click',e=>{const b=e.target.closest('.fk');if(b)pickNode(b.dataset.k,true);const r=e.target.closest('.back2');if(r)goTo(+r.dataset.f)});
-$('#prev').addEventListener('click',()=>goTo(Math.max(0,Math.ceil(V-1-1e-6))));
-$('#next').addEventListener('click',()=>goTo(Math.min(keys().length-1,Math.floor(V+1+1e-6))));
+$('#prev').addEventListener('click',()=>goTo(Math.max(0,Math.ceil(V-1-.03))));
+$('#next').addEventListener('click',()=>goTo(Math.min(keys().length-1,Math.floor(V+1+.03))));
 $('#play').addEventListener('click',play);
 $('#ghostOn').addEventListener('change',()=>card(shown));
 $('#tree').addEventListener('click',e=>{const g=e.target.closest('.n');if(g)pickNode(g.dataset.k)});
