@@ -216,6 +216,7 @@ body:not([data-view=gioco]) #gioco,body:not([data-view=famiglia]) #famiglia,body
 .grimm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}.grimm div{background:var(--card);border-radius:20px;padding:14px 16px;display:grid;gap:4px;box-shadow:0 3px 0 var(--line)}.grimm b{font:700 24px Fredoka,sans-serif}.grimm span{font-weight:700}
 @media(max-width:859px){.pie{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.cg{animation:none}}
+.foot details{border-top:2px solid var(--line);padding-top:12px}.foot summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:44px;display:flex;align-items:center}.foot summary::before{content:'▸';margin-right:8px;transition:rotate .2s}.foot details[open] summary::before{rotate:90deg}.foot details p{margin:6px 0 0}.cred{margin:14px 0 0;font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .legend span{border-radius:99px;padding:9px 14px;font-size:14px;font-weight:800;color:var(--ink)}
 .legend .dir{background:var(--paper);border:2px solid var(--line)}.legend .dash{background:none;color:var(--soft);border:2px dashed var(--line)}
@@ -537,7 +538,7 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:15px}
   </div>
 </section>
 
-<footer class="wrap">All 22 Phoenician letters with their descendants, plus the letters born later (G, J, U, V, W, X, Y). The shapes come from typefaces made by scholars (the Noto family) and from the Roman capitals of Cinzel; the Sinai sign and archaic Greek (in the Euboean variant, the one that reached Italy) are redrawn from inscriptions and are only a guide, and for some letters (such as zayin, ṭet, samek, ṣade and qop) the Egyptian drawing they started from is uncertain. The dates are approximate. The chart is inspired by “Evolution of the Alphabet” and “Writing Systems of the World” by Matt Baker (UsefulCharts); the family of scripts by the “ABCD Family Tree” by Starkey Comics. The relationships between scripts are hypotheses made by scholars: some are certain, others are debated.</footer>
+<footer class="wrap foot"><details><summary>Notes and sources</summary><p>All 22 Phoenician letters with their descendants, plus the letters born later (G, J, U, V, W, X, Y). The shapes come from typefaces made by scholars (the Noto family) and from the Roman capitals of Cinzel; the Sinai sign and archaic Greek (in the Euboean variant, the one that reached Italy) are redrawn from inscriptions and are only a guide, and for some letters (such as zayin, ṭet, samek, ṣade and qop) the Egyptian drawing they started from is uncertain. The dates are approximate. The chart is inspired by “Evolution of the Alphabet” and “Writing Systems of the World” by Matt Baker (UsefulCharts); the family of scripts by the “ABCD Family Tree” by Starkey Comics. The relationships between scripts are hypotheses made by scholars: some are certain, others are debated.</p></details><p class="cred">A project by <b>Mario Mele</b> · © 2026</p></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
