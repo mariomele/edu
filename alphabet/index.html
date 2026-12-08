@@ -785,9 +785,11 @@ try{
     for(let i=0;i<k.length-1;i++)edges().filter(e=>e[0]===k[i]&&e[1]!==k[i+1]&&GL[gk(e[1])]).forEach(([,c])=>field.add(cloud(c,-(i+1)*ROOM,(LANE[c]<LANE[k[i+1]]?-1:1)*11,.8)))};
   const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight,wide=w>=860,tn=Math.tan(15*Math.PI/180);r.setSize(w,h,false);cam.aspect=w/h;
     // the letter fills about half the screen: beside the story card on wide screens, above it on phones
-    const z=Math.max(1.25/(tn*(wide?.62:.44)),1.25/(tn*cam.aspect*(wide?.34:.8)));cam.position.set(0,0,z);sc.fog.near=z+3;sc.fog.far=z+40;
-    if(wide)cam.setViewOffset(w,h,w*.2,0,w,h);else cam.setViewOffset(w,h,0,h*.2,w,h);cam.updateProjectionMatrix()};
-  const ro=new ResizeObserver(fit);ro.observe(stage);fit();
+    // fit the letter in the free band between the rail and the story card
+    const sr=stage.getBoundingClientRect(),rb=Math.max(0,stage.querySelector('.rail').getBoundingClientRect().bottom-sr.top),cb=wide?h:stage.querySelector('.card').getBoundingClientRect().top-sr.top,fh=Math.max(cb-rb-16,h*.25),cy=(rb+Math.max(cb,rb+fh))/2;
+    const z=Math.max(1.25*h/(tn*fh*.82),1.25/(tn*cam.aspect*(wide?.34:.8)));cam.position.set(0,0,z);sc.fog.near=z+3;sc.fog.far=z+40;
+    cam.setViewOffset(w,h,wide?w*.2:0,h/2-cy,w,h);cam.updateProjectionMatrix()};
+  const ro=new ResizeObserver(()=>fit());ro.observe(stage);ro.observe(stage.querySelector('.rail'));ro.observe(stage.querySelector('.card'));fit();
   let rx=0,ry=0,drag=null,lx=.35,ly=.45,lastMove=-9;
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();lx=((e.clientX-b.left)/b.width-.5)*2.2;ly=-((e.clientY-b.top)/b.height-.5)*2.2;lastMove=performance.now()/1000;
