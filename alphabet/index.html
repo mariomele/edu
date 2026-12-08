@@ -953,10 +953,18 @@ const QPOOL=POOL.filter(p=>ERAS.includes(p.k));
 const line=(x,s)=>{x.beginPath();s.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.lineTo(s[s.length-1][0]+.1,s[s.length-1][1]);x.stroke()};
 function mask(key,extra){const c=document.createElement('canvas');c.width=c.height=MS;const x=c.getContext('2d');x.scale(MS/1000,MS/1000);x.fillStyle=x.strokeStyle='#000';x.lineCap=x.lineJoin='round';const p=new Path2D(GL[key]);
   if(STROKE[key]){x.lineWidth=46+extra;x.stroke(p)}else{x.fill(p);if(extra){x.lineWidth=extra;x.stroke(p)}}return x.getImageData(0,0,MS,MS).data}
+// brush stroke: thick when slow, thin when fast, tapered at both ends, with a faint dry edge
+function brush(x,s0){if(s0.length<2){x.lineWidth=30;line(x,s0);return}
+  const s=[s0[0]];for(let i=1;i<s0.length;i++){const[a,b]=[s0[i-1],s0[i]],m=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/14);for(let j=1;j<=m;j++)s.push([a[0]+(b[0]-a[0])*j/m,a[1]+(b[1]-a[1])*j/m,m])}
+  let w=34;const n=s.length;
+  for(let i=1;i<n;i++){const[a,b]=[s[i-1],s[i]],d=Math.hypot(b[0]-a[0],b[1]-a[1]);w+=(Math.max(22,Math.min(50,52-(b[2]||1)*.6))-w)*.25;
+    const t=Math.min(1,i/5,(n-i)/5)*.75+.25;x.lineWidth=w*t;x.globalAlpha=.92;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();
+    x.lineWidth=w*t*1.25;x.globalAlpha=.12;x.beginPath();x.moveTo(a[0]+3,a[1]-2);x.lineTo(b[0]+3,b[1]-2);x.stroke()}
+  x.globalAlpha=1}
 function gDraw(){gx.clearRect(0,0,GS,GS);if(!T)return;const key=gKey(),p=new Path2D(GL[key]);gx.save();gx.scale(GS/1000,GS/1000);gx.lineCap=gx.lineJoin='round';
   const shape=()=>{if(STROKE[key]){gx.lineWidth=46;gx.stroke(p)}else gx.fill(p)};
   if(gm==='indovina'){gx.fillStyle=gx.strokeStyle='#2a1c10';shape()}
-  else{if(guideOn){gx.globalAlpha=.38;gx.fillStyle=gx.strokeStyle=ST[T.k].c;shape();gx.globalAlpha=1}gx.strokeStyle='#2a1c10';gx.lineWidth=30;ink.forEach(s=>line(gx,s))}
+  else{if(guideOn){gx.globalAlpha=.38;gx.fillStyle=gx.strokeStyle=ST[T.k].c;shape();gx.globalAlpha=1}gx.strokeStyle='#2a1c10';ink.forEach(s=>brush(gx,s))}
   gx.restore()}
 function gScore(){const key=gKey(),g=mask(key,0),wide=mask(key,90),c=document.createElement('canvas');c.width=c.height=MS;const x=c.getContext('2d');x.scale(MS/1000,MS/1000);x.lineWidth=70;x.lineCap=x.lineJoin='round';ink.forEach(s=>line(x,s));
   const u=x.getImageData(0,0,MS,MS).data;let gn=0,gh=0,un=0,uh=0;
