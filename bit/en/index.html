@@ -598,6 +598,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .pbadge{display:none;margin:0 0 var(--sp-1);font:700 15px var(--font-display)}
 #design.byBit .pbadge{display:block}
 #drows .nb{margin-top:4px;width:min(100%,220px)}
+/* il numero grande sta sempre nella scena, anche sul computer */
+.big,.big.long{font-size:min(clamp(28px,min(7.5vw,13cqi),88px),calc(94cqi / (var(--n,4) * .52)))}
+@media(max-width:599px){.big,.big.long{font-size:min(clamp(28px,16cqi,60px),calc(100cqi / (var(--n,4) * .6)))}}
 </style>
 </head>
 <body>
