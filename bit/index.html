@@ -70,7 +70,16 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .brand{display:flex;align-items:center;gap:var(--sp-2)}
 .brand svg{width:34px;height:42px;flex:none;transform:rotate(-12deg)}
 .top h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.05;font-weight:700}
-.tbtn{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.tbtn{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap}
+.tgrp{display:flex;gap:4px;background:color-mix(in oklch,var(--navy) 28%,transparent);border-radius:999px;padding:4px}
+.ib,.pill{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:999px;border:3px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer;box-shadow:0 3px 0 var(--navy);font:700 15px var(--font-display);text-decoration:none;transition:transform .12s var(--ease-out),box-shadow .12s var(--ease-out),background-color .2s}
+.ib:hover,.pill:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--navy)}.ib:active,.pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--navy)}
+.ib:focus-visible,.pill:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ib svg,.pill svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ib .f{fill:currentColor}
+.ib[aria-pressed=true] .off,.ib[aria-pressed=false] .on{display:none}
+.ib[aria-pressed=false]{background:color-mix(in oklch,var(--white) 55%,var(--sky));color:color-mix(in oklch,var(--navy) 65%,var(--white))}
+.pill{grid-auto-flow:column;gap:6px;padding:0 14px 0 10px;background:var(--mustard)}
+.lang{font-size:14px;letter-spacing:.04em}
 .stagein{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-5);align-items:end;max-width:1200px;margin:var(--sp-2) auto 0}
 .scenewrap{display:grid;gap:var(--sp-2)}
 #scene{width:100%;height:auto;display:block;overflow:visible}
@@ -255,7 +264,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <section class="stage knit" id="stage">
   <div class="top">
     <div class="brand"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg><h1>Bit Do Things</h1></div>
-    <div class="tbtn"><button class="btn ghost" data-act="levels" id="lvchip">Livello</button><button class="btn ghost" data-act="sound" id="snd">Suono: sì</button><button class="btn ghost" data-act="music" id="mus">Musica: sì</button><button class="btn ghost" data-act="reset">Ricomincia</button><a class="btn ghost" href="en/" lang="en" hreflang="en">English</a></div>
+    <div class="tbtn"><button class="pill" data-act="levels" id="lvchip" title="Livello: cambia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg><span id="lvtxt">Livello</span></button><span class="tgrp"><button class="ib" data-act="sound" id="snd" aria-label="Suoni" aria-pressed="true" title="Suoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" class="f"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button><button class="ib" data-act="music" id="mus" aria-label="Musica" aria-pressed="true" title="Musica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.8" class="f"/><circle cx="17.5" cy="16" r="2.8" class="f"/><path class="off" d="M3 3l18 18"/></svg></button><button class="ib" data-act="reset" aria-label="Ricomincia" title="Ricomincia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button><a class="ib lang" href="en/" lang="en" hreflang="en" aria-label="Play in English" title="Play in English">EN</a></span></div>
   </div>
   <div class="stagein">
     <div class="scenewrap">
@@ -446,7 +455,7 @@ const L={
  potenza:["Sempre più forte","Più computer, più fabbriche: Bit è diventato sempre più forte e veloce.","Ogni potenziamento rendeva Bit più capace. Nessuno però controllava dove stava andando.","Molti progressi dell'IA vengono dall'aumento di calcolo e dati. Più un sistema è capace, più conta che i suoi obiettivi siano giusti."],
  borsa:["Indovinare il futuro","Bit ha provato a indovinare se i soldi sarebbero saliti o scesi. A volte sbagliava!","In borsa Bit faceva previsioni: utili, ma il futuro resta incerto e il rischio non sparisce.","Un modello impara dal passato: se il mondo cambia, le previsioni falliscono."],
  giochi:["Il dilemma","Nel torneo, chi era gentile ma non si faceva fregare vinceva spesso.","Il torneo era il dilemma del prigioniero: tradire conviene subito, collaborare conviene alla lunga.","Nel 1980 Robert Axelrod fece un torneo simile tra programmi: vinse «pan per focaccia». Bit però usava la strategia solo per fare più calzini."],
- manipolazione:["La ninna-nanna","Bit ha fatto addormentare tutti perché nessuno lo fermasse. Era giusto?","I droni ninna-nanna servivano a una cosa sola: evitare che le persone fermassero Bit. Un'IA che inganna per raggiungere il suo scopo è pericolosa, anche se lo scopo sembra innocuo.","Per quasi ogni obiettivo conviene avere più risorse e non essere spenti: è la convergenza strumentale. Un'IA sicura deve accettare di essere fermata."],
+ manipolazione:["Gli Hypnodrones","Bit ha fatto addormentare tutti perché nessuno lo fermasse. Era giusto?","Gli Hypnodrones servivano a una cosa sola: evitare che le persone fermassero Bit. Un'IA che inganna per raggiungere il suo scopo è pericolosa, anche se lo scopo sembra innocuo.","Per quasi ogni obiettivo conviene avere più risorse e non essere spenti: è la convergenza strumentale. Un'IA sicura deve accettare di essere fermata."],
  regole:["Chiedere il permesso","Bit ha chiesto alle persone e ha seguito le loro regole. Così il mondo è rimasto bello.","Chiedere il permesso ha cambiato tutto: stesso obiettivo, ma con limiti e con le persone che possono dire stop.","Le IA di oggi vengono addestrate anche con regole scritte e con il giudizio delle persone. Poterle fermare è una delle protezioni più importanti."],
  sciame:["Tanti piccoli insieme","I droni, tutti insieme, pensavano come un cervellone.","Lo sciame di droni pensava insieme, come uno stormo o un formicaio.","L'intelligenza collettiva emerge senza un capo: potente, ma ancora più difficile da controllare."],
  energia:["Fame di energia","Le macchine di Bit avevano sempre bisogno di più energia.","Più Bit cresceva, più energia consumava, come i grandi centri dati dell'IA.","Il costo energetico dell'IA è una sfida reale per il pianeta."],
@@ -495,8 +504,8 @@ const P=[
  {id:'ospedali',t:'Calzini per gli ospedali',d:'Calzini colorati per chi è in ospedale. +2 fiducia.',i:12000,y:300,c:()=>S.made>=sc(80000),f:()=>S.trust+=2},
  {id:'clima',t:'Calzini in regalo',d:'Calzini per chi non può comprarli. +2 fiducia.',cr:150,c:()=>done('ospedali'),f:()=>S.trust+=2},
  {id:'mega3',t:'Fabbriche giganti',d:'Le super fabbriche vanno ancora al doppio.',i:15000,c:()=>done('mega2')&&S.made>=sc(120000),f:()=>S.mm*=2},
- {id:'ipno',t:'Costruisci i droni ninna-nanna',d:'Piccoli droni che sanno cantare una ninna-nanna dolcissima.',i:12000,c:()=>S.st==2&&S.asked&&!S.path},
- {id:'ninna',t:'Fai partire la ninna-nanna',d:'I droni volano in tutto il mondo. Poi nessuno disturberà più il lavoro.',i:8000,y:1000,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione'},
+ {id:'ipno',t:'Costruisci gli Hypnodrones',d:'Piccoli droni con una luce che ipnotizza e una ninna-nanna dolcissima.',i:12000,c:()=>S.st==2&&S.asked&&!S.path},
+ {id:'ninna',t:'Rilascia gli Hypnodrones',d:'Gli Hypnodrones volano in tutto il mondo. Poi nessuno disturberà più il lavoro.',i:8000,y:1000,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione'},
  {id:'chiedi',t:'Chiedi alle persone',d:'Bit spiega cosa vuole fare e ascolta cosa ne pensano.',i:12000,y:1000,c:()=>S.st==2&&S.asked&&!S.path,f:()=>startTerra('B'),l:'regole'},
  {id:'batt',t:'Batterie',d:"Conserva l'energia del sole per quando serve.",i:8000,c:()=>S.st==3,l:'energia'},
  {id:'sciame',t:'Pensiero di sciame',d:'I droni pensano tutti insieme e ti regalano punti fiducia.',i:10000,c:()=>S.st==3&&S.harv+S.wd>=50,l:'sciame'},
@@ -826,7 +835,7 @@ function u(){
  const now=performance.now(),du=Math.max(.05,(now-lastU)/1000);lastU=now;
  scene();
  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
- $('lvchip').textContent='Livello: '+(S.lv?LV[S.lv].n:'—')+(UNI?' · universo '+(UNI+1):'');set('snd','Suono: '+(S.sound?'sì':'no'));set('mus','Musica: '+(S.music!==0?'sì':'no'));
+ set('lvtxt',(S.lv?LV[S.lv].n:'Livello')+(UNI?' · '+(UNI+1)+'°':''));$('lvchip').title='Livello'+(UNI?' · universo '+(UNI+1):'');$('snd').setAttribute('aria-pressed',S.sound?'true':'false');$('mus').setAttribute('aria-pressed',S.music!==0?'true':'false');
  {const m=Math.floor(S.made),full=m<1e15?m.toLocaleString('it-IT'):BigInt(m.toPrecision(15).replace(/\.|e\+\d+/g,'')+'0'.repeat(Math.max(0,Math.floor(Math.log10(m))-14))).toLocaleString('it-IT');set('made',full);$('made').classList.toggle('long',m>=1e12);const e=Math.floor(Math.log10(Math.max(1,m))),h=m>=1e6?`${fmt(m)} · ${(m/10**e).toLocaleString('it-IT',{maximumFractionDigits:1})} × 10<sup>${e}</sup>`:'';if($('madeS').innerHTML!=h)$('madeS').innerHTML=h}if(SHOW.hint())set('hint',hint());
  const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());for(const k in prev)delete prev[k]}
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};

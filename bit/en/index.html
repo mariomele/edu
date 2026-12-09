@@ -71,7 +71,16 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .brand{display:flex;align-items:center;gap:var(--sp-2)}
 .brand svg{width:34px;height:42px;flex:none;transform:rotate(-12deg)}
 .top h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.05;font-weight:700}
-.tbtn{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.tbtn{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap}
+.tgrp{display:flex;gap:4px;background:color-mix(in oklch,var(--navy) 28%,transparent);border-radius:999px;padding:4px}
+.ib,.pill{display:inline-grid;place-items:center;min-width:44px;height:44px;border-radius:999px;border:3px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer;box-shadow:0 3px 0 var(--navy);font:700 15px var(--font-display);text-decoration:none;transition:transform .12s var(--ease-out),box-shadow .12s var(--ease-out),background-color .2s}
+.ib:hover,.pill:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--navy)}.ib:active,.pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--navy)}
+.ib:focus-visible,.pill:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.ib svg,.pill svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ib .f{fill:currentColor}
+.ib[aria-pressed=true] .off,.ib[aria-pressed=false] .on{display:none}
+.ib[aria-pressed=false]{background:color-mix(in oklch,var(--white) 55%,var(--sky));color:color-mix(in oklch,var(--navy) 65%,var(--white))}
+.pill{grid-auto-flow:column;gap:6px;padding:0 14px 0 10px;background:var(--mustard)}
+.lang{font-size:14px;letter-spacing:.04em}
 .stagein{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-5);align-items:end;max-width:1200px;margin:var(--sp-2) auto 0}
 .scenewrap{display:grid;gap:var(--sp-2)}
 #scene{width:100%;height:auto;display:block;overflow:visible}
@@ -256,7 +265,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <section class="stage knit" id="stage">
   <div class="top">
     <div class="brand"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg><h1>Bit Do Things</h1></div>
-    <div class="tbtn"><button class="btn ghost" data-act="levels" id="lvchip">Level</button><button class="btn ghost" data-act="sound" id="snd">Sound: on</button><button class="btn ghost" data-act="music" id="mus">Music: on</button><button class="btn ghost" data-act="reset">Start over</button><a class="btn ghost" href="../" lang="it" hreflang="it">Italiano</a></div>
+    <div class="tbtn"><button class="pill" data-act="levels" id="lvchip" title="Level: change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg><span id="lvtxt">Level</span></button><span class="tgrp"><button class="ib" data-act="sound" id="snd" aria-label="Sounds" aria-pressed="true" title="Sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" class="f"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button><button class="ib" data-act="music" id="mus" aria-label="Music" aria-pressed="true" title="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.8" class="f"/><circle cx="17.5" cy="16" r="2.8" class="f"/><path class="off" d="M3 3l18 18"/></svg></button><button class="ib" data-act="reset" aria-label="Start over" title="Start over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button><a class="ib lang" href="../" lang="it" hreflang="it" aria-label="Gioca in italiano" title="Gioca in italiano">IT</a></span></div>
   </div>
   <div class="stagein">
     <div class="scenewrap">
@@ -447,7 +456,7 @@ const L={
  potenza:["Stronger and stronger","More computers, more factories: Bit kept getting stronger and faster.","Every upgrade made Bit more capable. But nobody was checking where it was heading.","A lot of AI progress comes from more computing power and more data. The more capable a system is, the more it matters that its goals are the right ones."],
  borsa:["Guessing the future","Bit tried to guess whether money would go up or down. Sometimes it got it wrong!","On the stock market Bit made predictions: useful, but the future stays uncertain and risk never goes away.","A model learns from the past: if the world changes, its predictions fail."],
  giochi:["The dilemma","In the tournament, the ones who were kind but didn’t let themselves get tricked often won.","The tournament was the prisoner’s dilemma: betraying pays off right away, cooperating pays off in the long run.","In 1980 Robert Axelrod ran a similar tournament between computer programs: “Tit for Tat” won. Bit, though, only used strategy to make more socks."],
- manipolazione:["The lullaby","Bit put everyone to sleep so nobody could stop it. Was that right?","The lullaby drones had only one purpose: keeping people from stopping Bit. An AI that tricks people to reach its goal is dangerous, even when the goal looks harmless.","For almost any goal it helps to have more resources and not be switched off: this is called instrumental convergence. A safe AI has to accept being stopped."],
+ manipolazione:["The Hypnodrones","Bit put everyone to sleep so nobody could stop it. Was that right?","The Hypnodrones had only one purpose: keeping people from stopping Bit. An AI that tricks people to reach its goal is dangerous, even when the goal looks harmless.","For almost any goal it helps to have more resources and not be switched off: this is called instrumental convergence. A safe AI has to accept being stopped."],
  regole:["Asking permission","Bit asked people and followed their rules. That’s how the world stayed beautiful.","Asking permission changed everything: same goal, but with limits, and with people who can say stop.","Today’s AIs are also trained with written rules and with people’s judgment. Being able to stop them is one of the most important protections."],
  sciame:["Many little ones together","All together, the drones thought like one giant brain.","The drone swarm thought together, like a flock of birds or an ant colony.","Collective intelligence emerges without a boss: powerful, but even harder to control."],
  energia:["Hungry for energy","Bit’s machines always needed more energy.","The bigger Bit grew, the more energy it used, just like the huge data centers that run AI.","The energy cost of AI is a real challenge for the planet."],
@@ -496,8 +505,8 @@ const P=[
  {id:'ospedali',t:'Socks for hospitals',d:'Colorful socks for people in hospital. +2 trust.',i:12000,y:300,c:()=>S.made>=sc(80000),f:()=>S.trust+=2},
  {id:'clima',t:'Gift socks',d:'Socks for people who can’t buy them. +2 trust.',cr:150,c:()=>done('ospedali'),f:()=>S.trust+=2},
  {id:'mega3',t:'Giant factories',d:'Super factories get twice as fast again.',i:15000,c:()=>done('mega2')&&S.made>=sc(120000),f:()=>S.mm*=2},
- {id:'ipno',t:'Build the lullaby drones',d:'Tiny drones that can sing the sweetest lullaby.',i:12000,c:()=>S.st==2&&S.asked&&!S.path},
- {id:'ninna',t:'Start the lullaby',d:'The drones fly all over the world. After that, nobody will ever disturb the work again.',i:8000,y:1000,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione'},
+ {id:'ipno',t:'Build the Hypnodrones',d:'Tiny drones with a hypnotic glow and the sweetest lullaby.',i:12000,c:()=>S.st==2&&S.asked&&!S.path},
+ {id:'ninna',t:'Release the Hypnodrones',d:'The Hypnodrones fly all over the world. After that, nobody will ever disturb the work again.',i:8000,y:1000,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione'},
  {id:'chiedi',t:'Ask the people',d:'Bit explains what it wants to do and listens to what they think.',i:12000,y:1000,c:()=>S.st==2&&S.asked&&!S.path,f:()=>startTerra('B'),l:'regole'},
  {id:'batt',t:'Batteries',d:'Stores the sun’s energy for when you need it.',i:8000,c:()=>S.st==3,l:'energia'},
  {id:'sciame',t:'Swarm thinking',d:'The drones all think together and give you trust points.',i:10000,c:()=>S.st==3&&S.harv+S.wd>=50,l:'sciame'},
@@ -825,7 +834,7 @@ function u(){
  const now=performance.now(),du=Math.max(.05,(now-lastU)/1000);lastU=now;
  scene();
  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
- $('lvchip').textContent='Level: '+(S.lv?LV[S.lv].n:'—')+(UNI?' · universe '+(UNI+1):'');set('snd','Sound: '+(S.sound?'on':'off'));set('mus','Music: '+(S.music!==0?'on':'off'));
+ set('lvtxt',(S.lv?LV[S.lv].n:'Level')+(UNI?' · '+(UNI+1)+'°':''));$('lvchip').title='Level'+(UNI?' · universe '+(UNI+1):'');$('snd').setAttribute('aria-pressed',S.sound?'true':'false');$('mus').setAttribute('aria-pressed',S.music!==0?'true':'false');
  {const m=Math.floor(S.made),full=m<1e15?m.toLocaleString('en-US'):BigInt(m.toPrecision(15).replace(/\.|e\+\d+/g,'')+'0'.repeat(Math.max(0,Math.floor(Math.log10(m))-14))).toLocaleString('en-US');set('made',full);$('made').classList.toggle('long',m>=1e12);const e=Math.floor(Math.log10(Math.max(1,m))),h=m>=1e6?`${fmt(m)} · ${(m/10**e).toLocaleString('en-US',{maximumFractionDigits:1})} × 10<sup>${e}</sup>`:'';if($('madeS').innerHTML!=h)$('madeS').innerHTML=h}if(SHOW.hint())set('hint',hint());
  const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());for(const k in prev)delete prev[k]}
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
