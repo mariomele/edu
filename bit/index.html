@@ -252,6 +252,7 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 @media(max-width:480px){.shero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
 .nozzle{animation:noz .8s var(--ease-in-out) infinite alternate}@keyframes noz{from{transform:translateX(-11px)}to{transform:translateX(11px)}}
 @media(min-width:1100px){body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(400px,.8fr);grid-template-rows:auto minmax(0,1fr);height:100vh;overflow:hidden}body>svg{position:absolute}.stage{grid-column:1;grid-row:1}.dash{grid-column:1;grid-row:2;overflow:auto;border-bottom:0}main.band{grid-column:2;grid-row:1/3;overflow:auto;border-left:4px solid var(--line);padding:var(--sp-4)}.dash .tiles{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--sp-3)}.dash .tv{font-size:28px}.tile{min-width:0}.dash{padding:var(--sp-4)}main.band.grid{grid-template-columns:minmax(0,1fr);gap:var(--sp-4);align-content:start;max-width:none;margin:0}}
+.cbt{margin-left:auto;flex:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--navy);background:var(--card);color:var(--navy);display:grid;place-items:center;cursor:pointer;position:relative;box-shadow:0 3px 0 var(--navy);transition:transform .12s var(--ease-out)}.cbt svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease-out)}.cbt:hover{transform:translateY(-1px)}.cbt:active{transform:translateY(2px);box-shadow:0 1px 0 var(--navy)}.cbt:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.card.mini .cbt svg{transform:rotate(-90deg)}.card.mini>:not(.ch){display:none}.card.mini{padding-block:12px}.card.mini .ch{margin:0}.card.mini .emb{width:38px;height:38px}.cbt::after{content:"";position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:var(--coral);border:2px solid var(--navy);transform:scale(0);transition:transform .2s var(--ease-out)}.card.mini.ready .cbt::after{transform:scale(1)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </style>
@@ -976,6 +977,13 @@ if(!S.lv){$('lvl').hidden=false;rain()}
 else{if(S.st>1)$('bit').classList.remove('sleep');if(S.st>2)phaseText();say(S.st==5?'…':S.st>2?LINES[S.path+S.st][0]:S.st>1?"Bentornato! Facciamo altri calzini?":'Zzz…')}
 pickIt=S.it||'calzini';applyItem();$('think').value=S.think;u();
 let last=performance.now();
+/* card riducibili: la scelta resta salvata; il pallino dice che dentro c'è qualcosa da comprare */
+{let MINI=[];try{MINI=JSON.parse(localStorage.getItem('bitMini')||'[]')}catch(e){}
+ document.querySelectorAll('main .card').forEach((c,i)=>{const h=c.querySelector('.ch');if(!h)return;const k=(c.dataset.show||'')+i,t=h.querySelector('h2').textContent,b=document.createElement('button');
+  b.className='cbt';b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const set=m=>{c.classList.toggle('mini',m);b.setAttribute('aria-expanded',!m);b.setAttribute('aria-label',(m?'Espandi ':'Riduci ')+t);b.title=m?'Espandi':'Riduci'};
+  set(MINI.includes(k));b.onclick=()=>{const m=!c.classList.contains('mini');set(m);MINI=MINI.filter(x=>x!=k);if(m)MINI.push(k);try{localStorage.setItem('bitMini',JSON.stringify(MINI))}catch(e){}};h.appendChild(b)});
+ setInterval(()=>document.querySelectorAll('main .card.mini').forEach(c=>c.classList.toggle('ready',[...c.querySelectorAll('button.btn')].some(b=>!b.disabled&&!b.closest('[hidden]')))),400)}
 setInterval(()=>{const now=performance.now();step(Math.min(1,(now-last)/1000));last=now;u()},100);
 setInterval(()=>{if(S.lv)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},3000);
 window.__bit={get S(){return S},step,u,P,ACT};
