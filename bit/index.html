@@ -633,6 +633,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #trophy,#cloud{display:none}#board.won #trophy,#board.lost #cloud{display:inline}
 #board.won #trophy{transform-box:fill-box;transform-origin:50% 100%;animation:arr .6s var(--ease-out)}
 #board.lost{transform-box:fill-box;animation:shake .5s var(--ease-in-out)}#board.lost #cloud{animation:hover 1.2s var(--ease-in-out) infinite alternate}
+#tv .tva{display:none}#tv.crash .tva{display:inline}#tv.crash .tva path{animation:tva .5s var(--ease-in) infinite}
+#tv.crash{transform-box:fill-box;transform-origin:50% 100%;animation:shake .45s var(--ease-in-out) 3}#tv.crash .tvs{animation:tvs .3s steps(2) infinite}
+@keyframes tva{from{transform:translateY(-6px)}to{transform:translateY(8px)}}@keyframes tvs{50%{fill:var(--coral)}}
 @media(prefers-reduced-motion:reduce){.msk,.moth{display:none}#board.won #trophy,#board.lost,#board.lost #cloud{animation:none}}
 @media(prefers-reduced-motion:reduce){.lb.arr,.qb,.rl,.nwb,#ball.arr,.mbot.arr,#scene.full #bsocks{animation:none}}
 </style>
@@ -689,7 +692,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
           <g transform="translate(12,146)"><g id="rack" class="lb" style="display:none"><rect width="46" height="170" rx="8" fill="var(--robot-face)" stroke="var(--navy)" stroke-width="3.5"/><rect x="6" y="8" width="34" height="154" rx="4" fill="var(--navy)"/><g id="rackp"></g><g id="rackm"></g></g></g>
           <g transform="translate(70,116)"><g id="board" class="lb" style="display:none"><rect width="66" height="62" rx="8" fill="var(--robot-face)" stroke="var(--navy)" stroke-width="3.5"/><g font-family="var(--font-display)" font-weight="700" font-size="15" text-anchor="middle" fill="var(--navy)"><rect x="6" y="6" width="26" height="24" rx="4" fill="var(--mint)"/><rect x="34" y="6" width="26" height="24" rx="4" fill="var(--mustard)"/><rect x="6" y="32" width="26" height="24" rx="4" fill="var(--peach)"/><rect x="34" y="32" width="26" height="24" rx="4" fill="var(--coral)"/><text id="bv0" x="19" y="24">3</text><text id="bv1" x="47" y="24">0</text><text id="bv2" x="19" y="50">5</text><text id="bv3" x="47" y="50">1</text></g><g id="trophy" transform="translate(33,-22) scale(1.6)"><path d="M-11-12H11V-4Q11 8 0 8Q-11 8-11-4Z" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><path d="M-11-8H-16Q-16 0-10 1M11-8H16Q16 0 10 1" fill="none" stroke="var(--navy)" stroke-width="2.5"/><path d="M0 8V13M-7 16H7" stroke="var(--navy)" stroke-width="3.5" stroke-linecap="round"/></g><g id="cloud" transform="translate(33,-18) scale(1.6)"><path d="M-14 0Q-18-10-8-10Q-6-18 3-15Q12-18 14-8Q20-6 16 2Z" fill="var(--robot-face)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><path d="M-6 7V12M2 7V14M10 7V12" stroke="var(--aqua)" stroke-width="3" stroke-linecap="round"/></g></g></g>
           <g transform="translate(380,0) scale(1.25)"><g id="qpc" class="lb" style="display:none"><path d="M0 0V14M-14 24V44M14 24V44M-10 52V68M10 52V68M0 76V88" stroke="var(--robot-face)" stroke-width="3"/><ellipse cy="20" rx="28" ry="7" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3"/><ellipse cy="48" rx="22" ry="6" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3"/><ellipse cy="72" rx="16" ry="5" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3"/><rect x="-7" y="86" width="14" height="12" rx="3" fill="var(--aqua)" stroke="var(--navy)" stroke-width="3"/><g id="qbits"></g></g></g>
-          <g transform="translate(428,24)"><g id="tv" class="lb" style="display:none"><rect width="96" height="64" rx="8" fill="var(--robot-face)" stroke="var(--navy)" stroke-width="3.5"/><rect x="6" y="6" width="84" height="44" rx="4" fill="var(--navy)"/><polyline id="tvl" points="10,40 86,16" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="40" y="54" width="16" height="4" rx="2" fill="var(--navy)"/></g></g>
+          <g transform="translate(428,24)"><g id="tv" class="lb" style="display:none"><rect width="96" height="64" rx="8" fill="var(--robot-face)" stroke="var(--navy)" stroke-width="3.5"/><rect class="tvs" x="6" y="6" width="84" height="44" rx="4" fill="var(--navy)"/><polyline id="tvl" points="10,40 86,16" fill="none" stroke="var(--mint)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="40" y="54" width="16" height="4" rx="2" fill="var(--navy)"/><g class="tva" transform="translate(104,10)"><path d="M-6-10H6V2H13L0 16-13 2H-6Z" fill="var(--coral)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/></g></g></g>
           <g transform="translate(606,46)"><g id="adsg" class="lb" style="display:none"><path d="M-12 -14L12 -3V7L-12 18Z" fill="var(--coral)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="-8" width="9" height="20" rx="3" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3"/><g id="adw" fill="none" stroke="var(--white)" stroke-width="3" stroke-linecap="round"><path d="M-18 -6Q-24 2 -18 10"/><path d="M-26 -12Q-34 2 -26 16"/><path d="M-34 -18Q-44 2 -34 22"/></g></g></g>
         </g>
         <g id="fac" transform="translate(468,132)">
@@ -1639,7 +1642,7 @@ function scene(){document.body.dataset.st=S.st;paintLine();fx3();
  const b=Math.min(5,Math.floor(Math.log10(S.made+1)));[...$('bsocks').children].forEach((g,i)=>g.style.display=i<b?'':'none')}
 
 /* il laboratorio cresce con quello che compri: compare con un piccolo salto la prima volta */
-let labK='';
+let labK='',crashT=0;
 function vis(id,on){const e=$(id),h=on?'':'none';if(e.style.display===h)return;e.style.display=h;if(on&&!RM){e.classList.remove('arr');void e.getBoundingClientRect();e.classList.add('arr')}}
 function labScene(){const lab=S.st>=2,V=S.V||{CC:3,CD:0,DC:5,DD:1},p=Math.min(12,S.proc),m=Math.min(12,S.mem);
  vis('rack',lab);vis('board',done('torneo'));vis('qpc',done('quanto'));vis('tv',done('borsa'));vis('adsg',S.ads>0&&S.st<4);
@@ -1648,7 +1651,8 @@ function labScene(){const lab=S.st>=2,V=S.V||{CC:3,CD:0,DC:5,DD:1},p=Math.min(12
   [...$('qbits').children].forEach((c,i)=>c.style.display=i<S.qn?'':'none');[...$('adw').children].forEach((c,i)=>c.style.display=i<Math.min(3,S.ads)?'':'none');
   ['CC','CD','DC','DD'].forEach((x,i)=>$('bv'+i).textContent=V[x])}
  const h=S.bh||[];if(done('borsa')&&h.length>1&&h.tvk!==h.length+':'+h.at(-1)){h.tvk=h.length+':'+h.at(-1);const a=h.slice(-30),lo=Math.min(...a),hi=Math.max(...a),r=hi-lo||1;
-  $('tvl').setAttribute('points',a.map((v,i)=>`${(10+i*76/Math.max(1,a.length-1)).toFixed(1)},${(42-(v-lo)/r*30).toFixed(1)}`).join(' '));$('tvl').setAttribute('stroke',a.at(-1)>=a[0]?'var(--mint)':'var(--coral)')}}
+  $('tvl').setAttribute('points',a.map((v,i)=>`${(10+i*76/Math.max(1,a.length-1)).toFixed(1)},${(42-(v-lo)/r*30).toFixed(1)}`).join(' '));$('tvl').setAttribute('stroke',a.at(-1)>=a[0]?'var(--mint)':'var(--coral)');
+  const b=h.slice(-6);if(b.length>5&&b[0]>0&&b.at(-1)<b[0]*.88&&performance.now()-crashT>9000&&!RM){crashT=performance.now();const t=$('tv');t.classList.add('crash');bitDo('wow',1800);beep(220,.18,'sawtooth');setTimeout(()=>t.classList.remove('crash'),2600)}}}
 /* momenti della scena: fabbrica che cresce, filo finito, cesto pieno */
 function tourFx(win){if(RM)return;const b=$('board');b.classList.remove('won','lost');void b.getBoundingClientRect();b.classList.add(win?'won':'lost');clearTimeout(tourFx.t);tourFx.t=setTimeout(()=>b.classList.remove('won','lost'),2600)}
 let wasNw=false,nwT=0;
