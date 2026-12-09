@@ -195,7 +195,7 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.9}100%{opacity:0;transform:translate(14px,-40px) scale(1.6)}}
 @keyframes zzz{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
 @keyframes tw{to{opacity:.3}}
-@media(max-width:760px){.stagein{grid-template-columns:minmax(0,1fr)}.maker{padding-bottom:var(--sp-5)}.tile.wide{grid-column:auto}.bubble{margin-left:4%}}
+@media(max-width:760px){.stagein{grid-template-columns:minmax(0,1fr)}.maker{padding-bottom:var(--sp-5)}.tile.wide{grid-column:1/-1}.bubble{margin-left:4%}.dash{padding:12px}.tiles{gap:8px}.tile{padding:10px 12px;border-radius:16px}.tile::before{inset:4px}.tv{font-size:24px}.tile .tl,.tile small,.r{font-size:13px}}
 
 /* schermata iniziale */
 #lvl{overflow:auto;place-items:start center;background:radial-gradient(120% 80% at 50% 0%,var(--sky),var(--sky) 55%,color-mix(in oklch,var(--sky) 70%,var(--navy)))}
@@ -890,14 +890,14 @@ const TILES={
  3:()=>`<div class="tile"><span class="tl">${S.path=='A'?'Earth’s matter':'Trash to recycle'}</span><span class="tv" id="t-mat">0</span><div class="meter"><i id="m-mat"></i></div><small id="t-matp"></small></div>
  <div class="tile"><span class="tl">Collected matter</span><span class="tv" id="t-mtl">0</span><span class="r" id="r-mtl"></span><small>waiting for the spinners</small></div>
  <div class="tile"><span class="tl">Thread</span><span class="tv" id="t-fil">0</span><span class="r" id="r-fil"></span><small>waiting for the factories</small></div>
- <div class="tile"><span class="tl">Calzini pronti</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span><small>spent to buy drones</small></div>
+ <div class="tile"><span class="tl">Socks ready</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span><small>spent to buy drones</small></div>
  <div class="tile"><span class="tl">Energy</span><span class="tv" id="t-eff">100%</span><div class="meter"><i id="m-en"></i></div><small id="t-en"></small></div>
  <div class="tile wide"><span class="tl">Power plant</span><div class="pw" id="t-pow"></div></div>`,
  4:()=>`<div class="tile"><span class="tl">Probes</span><span class="tv" id="t-probes">0</span><span class="r" id="r-probes"></span><small>copy themselves</small></div>
  <div class="tile"><span class="tl">Rebel probes</span><span class="tv" id="t-drift" style="color:var(--dn)">0</span><span class="r" id="r-drift"></span><small>don’t answer to Bit anymore</small></div>
  <div class="tile"><span class="tl">Space explored</span><span class="tv" id="t-expl">0%</span><div class="meter"><i id="m-expl"></i></div><small>how much of the galaxy they’ve seen</small></div>
  <div class="tile"><span class="tl">${S.path=='A'?'Universe transformed':'Planets served'}</span><span class="tv" id="t-conv">0%</span><div class="meter"><i id="m-conv"></i></div><small>${S.path=='A'?'turned into socks':'alien planets served'}</small></div>
- <div class="tile"><span class="tl">Calzini pronti</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span><small>needed to launch probes</small></div>
+ <div class="tile"><span class="tl">Socks ready</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span><small>needed to launch probes</small></div>
  <div class="tile wide"><span class="tl">Probe balance</span><div class="pw" id="t-pb"></div></div>`,
  5:()=>`<div class="tile"><span class="tl">Pieces of Bit taken apart</span><span class="tv" id="t-dis">0 of 6</span></div><div class="tile"><span class="tl">Socks still to make</span><span class="tv" id="t-last">0</span><small>by hand, one at a time</small></div>`};
 const prev={};
