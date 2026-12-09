@@ -238,6 +238,7 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 @keyframes flash{from{opacity:.85}to{opacity:0}}
 @keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-6deg)}12%{opacity:1;transform:scale(.94) rotate(2deg)}20%{transform:scale(1.04) rotate(-1deg)}28%,80%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:translateY(-30px) scale(.9)}}
 @media(max-width:480px){.shero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.nozzle{animation:noz .8s var(--ease-in-out) infinite alternate}@keyframes noz{from{transform:translateX(-11px)}to{transform:translateX(11px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </style>
@@ -291,8 +292,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
             <path d="M84 91Q100 101 116 91" stroke="var(--eye)" stroke-width="5" fill="none" stroke-linecap="round"/>
             <rect x="56" y="126" width="88" height="58" rx="20" fill="var(--coral)" stroke="var(--navy)" stroke-width="5"/>
             <g transform="translate(100,146)"><g id="knit"><use href="#sock" x="-13" y="0" width="26" height="33" style="color:var(--mustard)"/></g></g>
-            <g transform="translate(62,140)"><g id="armL"><path d="M0 0Q4 14 24 14" stroke="var(--navy)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q4 14 24 14" stroke="#c9d6ea" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="14" y1="30" x2="48" y2="-12" stroke="var(--navy)" stroke-width="3.5" stroke-linecap="round"/><circle cx="48" cy="-12" r="3.5" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><circle cx="24" cy="14" r="7" fill="#c9d6ea" stroke="var(--navy)" stroke-width="3"/></g></g>
-            <g transform="translate(138,140)"><g id="armR"><path d="M0 0Q-4 14-24 14" stroke="var(--navy)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q-4 14-24 14" stroke="#c9d6ea" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="-14" y1="30" x2="-48" y2="-12" stroke="var(--navy)" stroke-width="3.5" stroke-linecap="round"/><circle cx="-48" cy="-12" r="3.5" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><circle cx="-24" cy="14" r="7" fill="#c9d6ea" stroke="var(--navy)" stroke-width="3"/></g></g>
+            <g class="bfront"></g><g class="bhead"></g><g transform="translate(62,140)"><g id="armL"><path d="M0 0Q4 14 24 14" stroke="var(--navy)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q4 14 24 14" stroke="#c9d6ea" stroke-width="6" fill="none" stroke-linecap="round"/><g class="tlL"><line x1="14" y1="30" x2="48" y2="-12" stroke="var(--navy)" stroke-width="3.5" stroke-linecap="round"/><circle cx="48" cy="-12" r="3.5" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/></g><circle cx="24" cy="14" r="7" fill="#c9d6ea" stroke="var(--navy)" stroke-width="3"/></g></g>
+            <g transform="translate(138,140)"><g id="armR"><path d="M0 0Q-4 14-24 14" stroke="var(--navy)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q-4 14-24 14" stroke="#c9d6ea" stroke-width="6" fill="none" stroke-linecap="round"/><g class="tlR"><line x1="-14" y1="30" x2="-48" y2="-12" stroke="var(--navy)" stroke-width="3.5" stroke-linecap="round"/><circle cx="-48" cy="-12" r="3.5" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/></g><circle cx="-24" cy="14" r="7" fill="#c9d6ea" stroke="var(--navy)" stroke-width="3"/></g></g>
           </g>
           <text class="zzz" x="160" y="26" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="var(--white)">z Z z</text>
         </g>
@@ -401,8 +402,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
  <circle cx="66" cy="94" r="5" fill="var(--coral)" opacity=".6"/><circle cx="134" cy="94" r="5" fill="var(--coral)" opacity=".6"/>
  <rect x="56" y="126" width="88" height="58" rx="20" fill="var(--coral)" stroke="#1b2340" stroke-width="5"/>
  <use href="#sock" x="87" y="140" width="26" height="33" style="color:var(--mustard)"/>
- <g transform="translate(62,140)"><g class="harmL"><path d="M0 0Q4 14 24 14" stroke="#1b2340" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q4 14 24 14" stroke="#c9d6ea" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="14" y1="30" x2="48" y2="-12" stroke="#1b2340" stroke-width="3.5" stroke-linecap="round"/><circle cx="48" cy="-12" r="3.5" fill="var(--mustard)" stroke="#1b2340" stroke-width="2"/><circle cx="24" cy="14" r="7" fill="#c9d6ea" stroke="#1b2340" stroke-width="3"/></g></g>
- <g transform="translate(138,140)"><g class="harmR"><path d="M0 0Q-4 14-24 14" stroke="#1b2340" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q-4 14-24 14" stroke="#c9d6ea" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="-14" y1="30" x2="-48" y2="-12" stroke="#1b2340" stroke-width="3.5" stroke-linecap="round"/><circle cx="-48" cy="-12" r="3.5" fill="var(--mustard)" stroke="#1b2340" stroke-width="2"/><circle cx="-24" cy="14" r="7" fill="#c9d6ea" stroke="#1b2340" stroke-width="3"/></g></g>
+ <g class="bfront"></g><g class="bhead"></g><g transform="translate(62,140)"><g class="harmL"><path d="M0 0Q4 14 24 14" stroke="#1b2340" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q4 14 24 14" stroke="#c9d6ea" stroke-width="6" fill="none" stroke-linecap="round"/><g class="tlL"><line x1="14" y1="30" x2="48" y2="-12" stroke="#1b2340" stroke-width="3.5" stroke-linecap="round"/><circle cx="48" cy="-12" r="3.5" fill="var(--mustard)" stroke="#1b2340" stroke-width="2"/></g><circle cx="24" cy="14" r="7" fill="#c9d6ea" stroke="#1b2340" stroke-width="3"/></g></g>
+ <g transform="translate(138,140)"><g class="harmR"><path d="M0 0Q-4 14-24 14" stroke="#1b2340" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q-4 14-24 14" stroke="#c9d6ea" stroke-width="6" fill="none" stroke-linecap="round"/><g class="tlR"><line x1="-14" y1="30" x2="-48" y2="-12" stroke="#1b2340" stroke-width="3.5" stroke-linecap="round"/><circle cx="-48" cy="-12" r="3.5" fill="var(--mustard)" stroke="#1b2340" stroke-width="2"/></g><circle cx="-24" cy="14" r="7" fill="#c9d6ea" stroke="#1b2340" stroke-width="3"/></g></g>
 </g><ellipse cx="100" cy="196" rx="58" ry="7" fill="#1b2340" opacity=".25" class="hsh"/></svg>
   <div><h1 class="logo" aria-label="Bit Do Things"><span class="w1" aria-hidden="true"><i>B</i><i>i</i><i>t</i></span> <span class="w2" aria-hidden="true"><i>D</i><i>o</i> <i>T</i><i>h</i><i>i</i><i>n</i><i>g</i><i>s</i></span></h1><p class="stag">One robot. One job.</p></div>
  </div>
@@ -545,17 +546,42 @@ const sockCol=()=>done('genera')?COLS[Math.random()*COLS.length|0]:ITEMS[S.it].c
 
 /* suoni */
 let ac;
-/* musica generata: cambia con la fase, piano e senza file esterni */
-const MUS={1:{bpm:66,root:60,sc:[0,2,4,7,9],w:'sine',bass:0},2:{bpm:112,root:62,sc:[0,2,4,7,9],w:'triangle',bass:1},A3:{bpm:96,root:57,sc:[0,3,5,7,10],w:'sawtooth',bass:1},B3:{bpm:104,root:60,sc:[0,2,4,5,7,9],w:'triangle',bass:1},A4:{bpm:72,root:55,sc:[0,2,3,7,8],w:'sine',bass:1},B4:{bpm:80,root:57,sc:[0,2,4,7,9,11],w:'sine',bass:1},5:{bpm:54,root:57,sc:[0,3,5,7],w:'sine',bass:0}};
-let mg,mt=0,ms=0,mel=0;
-function music(){if(!ac||ac.state!='running')return;if(!mg){mg=ac.createGain();mg.gain.value=0;const d=ac.createDelay(),fb=ac.createGain();d.delayTime.value=.33;fb.gain.value=.3;mg.connect(ac.destination);mg.connect(d);d.connect(fb);fb.connect(d);d.connect(ac.destination);mt=ac.currentTime}
- const on=S.sound&&S.music!==0&&S.lv&&!S.ended&&$('lvl').hidden;mg.gain.setTargetAtTime(on?.05:0,ac.currentTime,.4);if(!on){mt=ac.currentTime;return}
- const m=MUS[S.st>2&&S.st<5?S.path+S.st:S.st]||MUS[2],b=60/m.bpm/2;
- while(mt<ac.currentTime+.4){const st=ms%16,n=(o,f,d,v,w)=>{const os=ac.createOscillator(),g=ac.createGain();os.type=w;os.frequency.value=440*2**((f-69)/12);if(S.path=='A'&&S.st>2)os.detune.value=Math.random()*24-12;g.gain.setValueAtTime(0,o);g.gain.linearRampToValueAtTime(v,o+.02);g.gain.exponentialRampToValueAtTime(.001,o+d);os.connect(g);g.connect(mg);os.start(o);os.stop(o+d+.05)};
-  if(st%2==0||Math.random()<.3){mel=Math.max(0,Math.min(m.sc.length*2-1,mel+[-2,-1,1,1,2][Math.random()*5|0]));const k=mel%m.sc.length,oc=Math.floor(mel/m.sc.length);n(mt,m.root+12+m.sc[k]+12*oc,b*1.8,m.w=='sawtooth'?.18:.5,m.w)}
-  if(m.bass&&st%4==0)n(mt,m.root-12+(st==8?7:st==12?5:0),b*3,.6,'triangle');
-  if(!m.bass&&st%8==0)n(mt,m.root-12,b*7,.35,'sine');
-  mt+=b;ms++}}
+/* musica generata, stile lounge/bossa da gioco di simulazione: più brani per fase, cambiano ogni 16 battute */
+const CH={M7:[0,4,7,11],m7:[0,3,7,10],d7:[0,4,7,10],'6':[0,4,7,9],m9:[0,3,7,14],s4:[0,5,7,10],M9:[0,4,11,14]};
+const TR={
+ sogno:{bpm:68,key:60,st:'dream',pr:[[0,'M7'],[9,'m9'],[5,'M7'],[7,'6']]},
+ ninna:{bpm:62,key:65,st:'dream',pr:[[0,'M9'],[4,'m7'],[5,'M7'],[2,'m7']]},
+ negozio:{bpm:118,key:65,st:'bossa',pr:[[0,'M7'],[2,'m7'],[4,'m7'],[5,'M7'],[2,'m7'],[7,'d7'],[0,'M7'],[9,'d7']]},
+ cantiere:{bpm:132,key:58,st:'swing',pr:[[0,'6'],[9,'m7'],[2,'m7'],[7,'d7'],[4,'m7'],[9,'d7'],[2,'m7'],[7,'d7']]},
+ salotto:{bpm:100,key:62,st:'lounge',pr:[[0,'M7'],[9,'m7'],[2,'m7'],[7,'s4'],[0,'M7'],[5,'M7'],[2,'m9'],[7,'d7']]},
+ citta:{bpm:110,key:67,st:'bossa',pr:[[0,'M9'],[5,'d7'],[0,'M9'],[5,'d7'],[2,'m7'],[7,'d7'],[4,'m7'],[9,'d7']]},
+ nebbia:{bpm:92,key:57,st:'lounge',pr:[[0,'m7'],[8,'M7'],[5,'m7'],[7,'d7']]},
+ ingranaggi:{bpm:104,key:57,st:'swing',pr:[[0,'m9'],[5,'m7'],[10,'d7'],[3,'M7'],[8,'M7'],[2,'m7'],[7,'d7'],[7,'d7']]},
+ riciclo:{bpm:112,key:60,st:'bossa',pr:[[0,'M7'],[4,'d7'],[9,'m7'],[2,'d7'],[2,'m7'],[7,'d7'],[0,'6'],[7,'s4']]},
+ parco:{bpm:96,key:64,st:'lounge',pr:[[0,'M9'],[5,'M7'],[9,'m7'],[7,'6']]},
+ stelle:{bpm:64,key:63,st:'dream',pr:[[0,'M7'],[10,'M7'],[8,'M9'],[10,'6']]},
+ orbita:{bpm:76,key:62,st:'lounge',pr:[[0,'M9'],[5,'M7'],[3,'M7'],[7,'s4']]},
+ fine:{bpm:56,key:57,st:'dream',pr:[[0,'m7'],[5,'m7'],[8,'M7'],[7,'s4']]}};
+const PL={1:['sogno','ninna'],2:['negozio','cantiere','salotto','citta'],A3:['nebbia','ingranaggi'],B3:['riciclo','parco','negozio'],A4:['stelle','orbita'],B4:['orbita','stelle'],5:['fine']};
+let mg,mt=0,ms=0,mel=7,mk='',mi=0,nb;
+function music(){if(!ac||ac.state!='running')return;
+ if(!mg){mg=ac.createGain();mg.gain.value=0;const d=ac.createDelay(),fb=ac.createGain(),lp=ac.createBiquadFilter();lp.frequency.value=2600;d.delayTime.value=.28;fb.gain.value=.25;mg.connect(lp);lp.connect(ac.destination);lp.connect(d);d.connect(fb);fb.connect(d);d.connect(ac.destination);mt=ac.currentTime;
+  nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const c=nb.getChannelData(0);for(let k=0;k<c.length;k++)c[k]=Math.random()*2-1}
+ const on=S.sound&&S.music!==0&&S.lv&&!S.ended&&$('lvl').hidden;mg.gain.setTargetAtTime(on?.07:0,ac.currentTime,.4);if(!on){mt=ac.currentTime;return}
+ const key=S.st>2&&S.st<5?S.path+S.st:S.st,list=PL[key]||PL[2];if(key!=mk){mk=key;ms=0;mi=Math.random()*list.length|0}
+ const T=TR[list[mi%list.length]],e=60/T.bpm/2,A=S.path=='A'&&S.st>2;
+ const n=(o,m,d,v,w,att=.015)=>{const os=ac.createOscillator(),g=ac.createGain();os.type=w;os.frequency.value=440*2**((m-69)/12);if(A)os.detune.value=Math.random()*18-9;g.gain.setValueAtTime(0,o);g.gain.linearRampToValueAtTime(v,o+att);g.gain.exponentialRampToValueAtTime(.001,o+d);os.connect(g);g.connect(mg);os.start(o);os.stop(o+d+.05)};
+ const ep=(o,m,d,v)=>{n(o,m,d,v,'sine',.02);n(o,m+12,d*.5,v*.18,'triangle',.01)};
+ const hat=(o,v)=>{const b=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();b.buffer=nb;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,o);g.gain.exponentialRampToValueAtTime(.001,o+.06);b.connect(f);f.connect(g);g.connect(mg);b.start(o)};
+ while(mt<ac.currentTime+.4){const bar=Math.floor(ms/8),p=ms%8,[r,q]=T.pr[bar%T.pr.length],root=T.key+r,ch=CH[q].map(x=>root+x);
+  const sw=T.st=='swing'&&p%2?e*.33:0,o=mt+sw;
+  if(T.st=='bossa'){if(p==0||p==3)n(o,root-24+(p==3?7:0),e*2.5,.5,'triangle');if([0,3,6].includes(p))ch.forEach(m=>ep(o,m,e*1.6,.09));hat(o,p%2?.05:.08)}
+  else if(T.st=='swing'){if(p%2==0){const wk=[0,4,7,10+(bar%2)][p/2];n(o,root-24+wk,e*1.8,.5,'triangle')}if(p==3||p==6)ch.forEach(m=>ep(o,m,e*1.2,.08));if(p%2==0)hat(o,.06);else hat(o,.03)}
+  else if(T.st=='lounge'){if(p==0||p==4)n(o,root-24+(p==4?7:0),e*3.5,.45,'triangle');if(p==0)ch.forEach(m=>ep(o,m,e*7,.07));if(p==5)ch.slice(1).forEach(m=>ep(o,m+12,e*2,.04));if(p%2==0)hat(o,.03)}
+  else{if(p==0){ch.forEach(m=>n(o,m,e*9,.06,'sine',.4));n(o,root-24,e*8,.3,'sine',.3)}ep(o,ch[p%4]+12,e*3,.045)}
+  const dens=T.st=='dream'?.0:T.st=='lounge'?.45:.6;
+  if(Math.random()<dens&&!(p==7&&Math.random()<.5)){mel=Math.max(0,Math.min(13,mel+[-2,-1,-1,1,1,2][Math.random()*6|0]));const pool=[...ch,...ch.map(x=>x+12)].sort((a,b)=>a-b),m=pool[Math.min(pool.length-1,Math.round(mel*pool.length/14))];n(o,m+12,e*(Math.random()<.3?2.6:1.3),.16,'triangle')}
+  mt+=e;ms++;if(ms%(8*16)==0)mi++}}
 setInterval(music,150);
 function beep(f=600,d=.08,type='square',v=.04){if(!S.sound)return;try{if(!ac||ac.state!='running')return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 let lastFan=0;const fanfare=()=>{if(performance.now()-lastFan<600)return;lastFan=performance.now();[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.06),i*110))};
@@ -632,7 +658,22 @@ function startLevel(k){const snd=S.sound;S=fresh();S.sound=snd;S.lv=k;S.it=pickI
 
 const STATIC=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/ock|ool|arn ball/.test(n.nodeValue)&&!n.parentNode.closest('script'))STATIC.push([n,n.nodeValue])}
 const TITLE=document.title;
-function applyItem(){const it=S.it||'calzini';document.body.dataset.it=it;$('sock').innerHTML=ITEMS[it].sym;STATIC.forEach(([n,o])=>n.nodeValue=tr(o));document.title=tr(TITLE);
+
+/* Bit cambia attrezzi con l'oggetto: ferri e lana, stampante 3D, sartoria */
+const NV='var(--navy)',TOOLS={
+ calzini:{L:`<line x1="14" y1="30" x2="48" y2="-12" stroke="${NV}" stroke-width="3.5" stroke-linecap="round"/><circle cx="48" cy="-12" r="3.5" fill="var(--mustard)" stroke="${NV}" stroke-width="2"/>`,
+  R:`<line x1="-14" y1="30" x2="-48" y2="-12" stroke="${NV}" stroke-width="3.5" stroke-linecap="round"/><circle cx="-48" cy="-12" r="3.5" fill="var(--mustard)" stroke="${NV}" stroke-width="2"/>`,f:'',h:'',c:'var(--mustard)',
+  b:`<circle r="26" fill="var(--mustard)" stroke="${NV}" stroke-width="4"/><path d="M-20-12Q0 0 20-14M-24 2Q0 14 24 0M-18 16Q0 22 16 18M-6-24Q-14 0-4 24" stroke="${NV}" stroke-width="2" fill="none" opacity=".5"/>`},
+ mattoncini:{L:'',R:`<line x1="-24" y1="14" x2="-40" y2="-6" stroke="${NV}" stroke-width="4" stroke-linecap="round"/><rect x="-49" y="-17" width="16" height="9" rx="2" fill="#c9d6ea" stroke="${NV}" stroke-width="2.5" transform="rotate(-40 -41 -12)"/>`,
+  f:`<rect x="72" y="127" width="56" height="7" rx="3" fill="#c9d6ea" stroke="${NV}" stroke-width="3"/><rect x="72" y="127" width="7" height="60" rx="2" fill="#c9d6ea" stroke="${NV}" stroke-width="3"/><rect x="121" y="127" width="7" height="60" rx="2" fill="#c9d6ea" stroke="${NV}" stroke-width="3"/><rect x="68" y="182" width="64" height="8" rx="3" fill="var(--mustard)" stroke="${NV}" stroke-width="3"/><g class="nozzle"><rect x="93" y="131" width="14" height="10" rx="2" fill="var(--coral-deep)" stroke="${NV}" stroke-width="2.5"/><path d="M96 141h8l-4 6z" fill="${NV}"/><circle cx="100" cy="149" r="2" fill="var(--mustard)"/></g>`,
+  h:`<line x1="40" y1="36" x2="160" y2="36" stroke="var(--coral-deep)" stroke-width="5"/><circle cx="80" cy="34" r="11" fill="var(--aqua)" stroke="${NV}" stroke-width="3.5"/><circle cx="120" cy="34" r="11" fill="var(--aqua)" stroke="${NV}" stroke-width="3.5"/><path d="M91 34h18" stroke="${NV}" stroke-width="3.5"/><circle cx="76" cy="30" r="3" fill="#fff"/><circle cx="116" cy="30" r="3" fill="#fff"/>`,c:'var(--coral)',
+  b:`<circle r="27" fill="#c9d6ea" stroke="${NV}" stroke-width="4"/><circle r="20" fill="var(--coral)" stroke="${NV}" stroke-width="2"/><path d="M-19 0H19M-16-10H16M-16 10H16" stroke="${NV}" stroke-width="1.5" opacity=".35"/><circle r="7" fill="#e8eef7" stroke="${NV}" stroke-width="3"/>`},
+ vestiti:{L:`<line x1="24" y1="14" x2="48" y2="-12" stroke="#c9d6ea" stroke-width="3" stroke-linecap="round"/><line x1="24" y1="14" x2="48" y2="-12" stroke="${NV}" stroke-width="1" stroke-linecap="round"/><path d="M47-11Q60 0 52 14T62 30" stroke="#ff7ab8" stroke-width="2.5" fill="none"/>`,
+  R:`<g transform="translate(-28,6) rotate(-38)"><path d="M-3 0L1-28M3 0L-1-28" stroke="#c9d6ea" stroke-width="4" stroke-linecap="round"/><path d="M-3 0L1-28M3 0L-1-28" stroke="${NV}" stroke-width="1.2"/><circle cx="-6" cy="7" r="5" fill="none" stroke="var(--coral-deep)" stroke-width="3.5"/><circle cx="6" cy="7" r="5" fill="none" stroke="var(--coral-deep)" stroke-width="3.5"/></g>`,
+  f:'',h:`<ellipse cx="74" cy="31" rx="34" ry="10" transform="rotate(-14 74 31)" fill="var(--coral-deep)" stroke="${NV}" stroke-width="3.5"/><circle cx="70" cy="19" r="4" fill="var(--coral-deep)" stroke="${NV}" stroke-width="2.5"/><path d="M60 123Q100 142 140 123" stroke="var(--mustard)" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M65 128L60 178M135 128L141 176" stroke="var(--mustard)" stroke-width="8" stroke-linecap="round"/><path d="M60 123Q100 142 140 123M65 128L60 178M135 128L141 176" stroke="${NV}" stroke-width="2" stroke-dasharray="2 6" fill="none"/>`,c:'#ff7ab8',
+  b:`<rect x="-25" y="-27" width="50" height="9" rx="3" fill="var(--peach)" stroke="${NV}" stroke-width="3"/><rect x="-25" y="18" width="50" height="9" rx="3" fill="var(--peach)" stroke="${NV}" stroke-width="3"/><rect x="-18" y="-18" width="36" height="36" fill="#ff7ab8" stroke="${NV}" stroke-width="3"/><path d="M-18-9H18M-18 0H18M-18 9H18" stroke="${NV}" stroke-width="1.5" opacity=".35"/><line x1="10" y1="-34" x2="20" y2="-14" stroke="#c9d6ea" stroke-width="2.5"/><circle cx="10" cy="-34" r="3" fill="var(--mustard)"/>`}};
+function setTools(){const t=TOOLS[S.it||'calzini'],q=(c,h)=>document.querySelectorAll(c).forEach(e=>e.innerHTML=h);q('.tlL',t.L);q('.tlR',t.R);q('.bfront',t.f);q('.bhead',t.h);$('ball').innerHTML=t.b;$('ball').removeAttribute('transform');$('thread').style.stroke=t.c}
+function applyItem(){setTools();const it=S.it||'calzini';document.body.dataset.it=it;$('sock').innerHTML=ITEMS[it].sym;STATIC.forEach(([n,o])=>n.nodeValue=tr(o));document.title=tr(TITLE);
  tilekey=pkey=ukey=dkey='-';$('items').innerHTML=Object.entries(ITEMS).map(([k,v])=>`<button class="chip${k==pickIt?' on':''}" data-act="item" data-arg="${k}" aria-pressed="${k==pickIt}"><svg viewBox="0 0 40 50" aria-hidden="true" style="color:${COLS[(Object.keys(ITEMS).indexOf(k)*2+1)%6]}">${v.sym}</svg>${v.n}</button>`).join('');paintLine()}
 
 /* azioni */
@@ -854,7 +895,7 @@ function anim(now){const dt=Math.min(.1,(now-lastA)/1000);lastA=now;
   const w=(S.st>1&&!S.ended?2+Math.min(10,1.5*lr):0)+kb;kb*=Math.exp(-4*dt);
   ph+=w*dt;const a=Math.sin(ph*3)*12;armL.setAttribute('transform',`rotate(${a.toFixed(1)})`);armR.setAttribute('transform',`rotate(${(-a).toFixed(1)})`);
   knitG=(knitG+w*dt*.05)%1;knitEl.setAttribute('transform',`scale(1,${(.2+.8*knitG).toFixed(3)})`);
-  ballA=(ballA+w*dt*40)%360;ballEl.setAttribute('transform',`rotate(${ballA.toFixed(1)})`);
+  ballA=(ballA+w*dt*40)%360;if(S.it!='vestiti')ballEl.setAttribute('transform',`rotate(${ballA.toFixed(1)})`);
   dash-=w*dt*6;thread.style.strokeDashoffset=dash.toFixed(1);
   off=(off+(Math.min(140,12*lr)+burst)*dt)%(SL*GAP);burst*=Math.exp(-5*dt)}
  SLOTS.forEach((g,i)=>g.setAttribute('transform',`translate(${(((i*GAP+off)%(SL*GAP))-30).toFixed(1)},46)`));
