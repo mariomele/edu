@@ -323,6 +323,34 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:15px}
 .brand{flex:none}
 @media(max-width:600px){.brand{display:none}.links{margin-left:0;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:40px}.ruler>span:not(.bar){display:none}.gbox{grid-template-columns:minmax(0,1fr)}.gbox svg{width:100%;height:150px}.sg b{font-size:11px}.sg small{display:none}.detail{grid-template-columns:minmax(0,1fr)}.detail .big{grid-row:auto}}
 @media(prefers-reduced-motion:reduce){.stage,:root{transition:none}.sg svg{transition:none}}
+
+.vtog{flex:none;font:inherit;font-size:15px;font-weight:800;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vtog[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--on-accent)}
+.vtog:focus-visible,.spk:focus-visible,.stamp:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.spk{font:inherit;font-weight:800}.guide .spk,.nav3 .spk{font-size:21px;padding:0 13px}
+.nospk .spk,.nospk .vtog{display:none}
+.golist{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.gnote{font-size:15px;color:var(--soft);margin:8px 0 0}.golist{margin-top:30px}.golist .enter{margin-top:0;color:var(--ink)}#guideGo{min-height:58px;padding:0 28px;font-size:19px;border-radius:18px}.golist .spk{min-height:58px}body.vg .golist,body.vg .gnote{display:none}
+.album{background:var(--card);border-radius:22px;padding:14px 18px;margin:-6px 0 18px;box-shadow:0 3px 0 var(--line)}
+.ahead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.ahead b{font-size:19px}.ahead span{color:var(--soft);font-weight:700}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin:10px 0 8px}
+.stamp{position:relative;aspect-ratio:1;min-width:0;border-radius:50%;border:2px dashed var(--line);background:transparent;color:color-mix(in oklch,var(--ink),transparent 55%);font:inherit;cursor:pointer;display:grid;place-items:center;align-content:center;line-height:1;padding:0}
+.stamp b{font-size:22px;font-weight:900}.stamp i{font-style:normal;font-size:14px;margin-top:2px}
+.stamp.on{border:2px solid color-mix(in oklch,var(--deep),black 15%);background:var(--deep);color:var(--on-accent);transform:rotate(-8deg);box-shadow:0 3px 0 color-mix(in oklch,var(--deep),black 35%)}
+.stamp.pop{animation:stampin .6s var(--ease-out)}
+@keyframes stampin{0%{transform:scale(2.2) rotate(-30deg);opacity:0}70%{transform:scale(.92) rotate(-6deg);opacity:1}100%{transform:rotate(-8deg)}}
+.ahint{margin:0;font-size:15px;color:var(--soft)}
+.guide{position:fixed;z-index:30;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100% - 24px));box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px 10px 18px;background:var(--card);border:2px solid var(--deep);border-radius:22px;box-shadow:0 10px 30px rgb(0 0 0/.18)}
+.guide[hidden]{display:none}
+.guide .gstep{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--deep)}
+.guide p{flex:1 1 260px;margin:0;font-weight:700;line-height:1.35;min-width:0}
+.guide .row{display:flex;gap:8px;margin-left:auto}
+body.guided{padding-bottom:150px}
+.toast{position:fixed;z-index:31;left:50%;top:76px;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--deep);color:var(--on-accent);font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgb(0 0 0/.2);transition:opacity .25s,transform .25s var(--ease-out);max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){.stamp.pop{animation:none}.toast{transition:none}}
+@media(max-width:600px){.vtog{font-size:0;padding:0 11px}.vtog::first-letter{font-size:18px}.guide{padding:10px 12px}.guide p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -330,6 +358,7 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:15px}
   <div class="wrap mrow">
     <a class="brand" href="#top">Il viaggio delle lettere</a>
     <div class="links"><a href="#viaggio">Il viaggio</a><a href="#percorsi">Le strade</a><a href="#gioco">Gioca</a><a href="#famiglia">Il mondo</a><a href="#tavola">La tavola</a><a href="#lingue">Le lingue</a><a href="#segreto">Perché «alfabeto»</a><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></div>
+    <button class="vtog" id="vTog" type="button" aria-pressed="false">🔊 Leggi per me</button>
   </div>
 </nav>
 <header class="entry" id="top">
@@ -342,7 +371,7 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:15px}
       <span class="lbl" id="pickLbl">Quale lettera vuoi seguire?</span>
       <div class="row" id="letters" role="group" aria-labelledby="pickLbl"></div>
     </div>
-    <a class="btn go enter" href="#viaggio">Parti per il viaggio ▼</a>
+    <div class="golist"><button class="btn go" id="guideGo" type="button">★ Viaggio guidato</button><a class="btn enter" href="#viaggio">Esplora da solo ▼</a><button class="btn spk" type="button" data-say="intro">🔊 Ascolta</button></div><p class="gnote">Ti accompagno io: guardi, disegni, giochi.</p>
    </div>
    <figure class="show" aria-hidden="true">
     <div class="sv" id="showSv"></div>
@@ -368,7 +397,7 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:15px}
       <div class="fork" id="fork"></div>
       <p class="chg" id="chg"></p>
       <p id="text"></p>
-      <div class="nav3"><button class="btn" id="prev">◀ Indietro</button><button class="btn" id="next">Avanti ▶</button><button class="btn go" id="play">Guarda tutto</button></div>
+      <div class="nav3"><button class="btn spk" type="button" data-say="card" aria-label="Ascolta la scheda">🔊</button><button class="btn" id="prev">◀ Indietro</button><button class="btn" id="next">Avanti ▶</button><button class="btn go" id="play">Guarda tutto</button></div>
     </article>
   </div>
 </main>
@@ -412,13 +441,14 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:15px}
       <button class="mode" data-m="nome" aria-pressed="false"><span class="mi" aria-hidden="true">𐤔</span><b>Il tuo nome antico</b><span>Scrivi il tuo nome e guardalo come lo scrivevano tremila anni fa</span></button></div>
     </div>
     <div class="board" id="board" aria-live="polite"><div class="lvl"><span class="badge" id="gBadge" aria-hidden="true">𐤀</span><div><b id="gLvl">Apprendista</b><span class="bar"><i id="gBar"></i></span><small id="gNext"></small></div></div><div class="score"><span>Punti <b id="gPts">0</b></span><span>Di fila <b id="gRow">0</b></span><span>Record <b id="gBest">0</b></span></div></div>
+    <div class="album" id="album"><div class="ahead"><b>Il tuo album dei timbri</b><span id="alN"></span></div><div class="stamps" id="stamps" role="group" aria-label="Il tuo album dei timbri"></div><p class="ahint">Prendi un timbro quando disegni bene una lettera, la indovini o la metti in fila. Tocca un timbro per disegnare quella lettera.</p></div>
     <div class="game">
       <div class="pad" id="pad"><canvas id="gc" width="600" height="600" aria-label="Foglio da disegno"></canvas></div>
       <div class="gside">
         <div class="era"><span class="dot" id="gDot"></span><span id="gEra"></span><span class="date" id="gStep"></span></div>
         <h3 id="gTitle"></h3>
         <div class="stars" id="gStars" aria-hidden="true"></div>
-        <p id="gMsg" aria-live="polite"></p>
+        <p id="gMsg" aria-live="polite"></p><button class="btn spk" type="button" data-say="game" style="align-self:flex-start">🔊 Ascolta</button>
         <div class="choices" id="gCh"></div>
         <label class="chk" id="gHardRow"><input type="checkbox" id="gHard"> Sfida: a memoria (l'ombra sparisce dopo 3 secondi)</label>
         <div class="row"><button class="btn" id="gClear">Cancella</button><button class="btn go" id="gCheck">Ho finito!</button></div>
@@ -561,6 +591,7 @@ footer{padding-block:28px 40px;color:var(--soft);font-size:15px}
   </div>
 </section>
 
+<div class="guide" id="guide" role="region" aria-label="Viaggio guidato" hidden><span class="gstep" id="gdStep"></span><p id="gdTxt" aria-live="polite"></p><div class="row"><button class="btn spk" type="button" data-say="guide" aria-label="Ascolta">🔊</button><button class="btn go" id="gdGo" type="button"></button><button class="btn" id="gdX" type="button" aria-label="Esci dal viaggio guidato">✕</button></div></div><div class="toast" id="toast" role="status"></div>
 <footer class="wrap foot"><details><summary>Note e fonti</summary><p>Tutte le 22 lettere dei Fenici con i loro discendenti, più le lettere nate dopo (G, J, U, V, W, X, Y). Le forme sono prese da caratteri tipografici fatti dagli studiosi (famiglia Noto) e dalla capitale romana Cinzel; il segno del Sinai e il greco arcaico (nella variante dell'Eubea, quella arrivata in Italia) sono ridisegnati dalle iscrizioni e sono indicativi, e per alcune lettere (come zayin, ṭet, samek, ṣade e qop) il disegno egizio di partenza è incerto. Le date sono approssimate. La tavola si ispira a «Evolution of the Alphabet» e «Writing Systems of the World» di Matt Baker (UsefulCharts); la famiglia delle scritture all'«ABCD Family Tree» di Starkey Comics. Le parentele tra scritture sono ipotesi degli studiosi: alcune sono sicure, altre discusse.</p></details><p class="cred">Un progetto di <b>Mario Mele</b></p></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1009,12 +1040,12 @@ function setMode(m){gm=m;gi=0;shots=[];gal();document.querySelectorAll('#modes .
 /* the three games that are not drawing: sort by time, memory, your name in old letters */
 const svgK=k=>`<svg viewBox="0 0 1000 1000" aria-hidden="true">${pathEl(k)}</svg>`;
 const ARC={
- tempo(){const L=pick(LETTERS.filter(l=>!l.late)),rs=Object.keys(ROUTES).filter(r=>hasRoute(r,L.id)&&routeKeys(r,L.id).filter(k=>k!=='nu').length>=4),
+ tempo(){const want=ARC.lid;ARC.lid=null;const okL=id=>LI[id]&&!LI[id].late&&Object.keys(ROUTES).some(r=>hasRoute(r,id)&&routeKeys(r,id).filter(k=>k!=='nu').length>=4);const L=okL(want)?LI[want]:pick(LETTERS.filter(l=>!l.late)),rs=Object.keys(ROUTES).filter(r=>hasRoute(r,L.id)&&routeKeys(r,L.id).filter(k=>k!=='nu').length>=4),
     order=routeKeys(pick(rs),L.id).filter(k=>k!=='nu');let n=0;
   $('#arc').innerHTML=`<h3>Metti in fila la ${esc(L.lab)}</h3><p id="aMsg">Questi segni sono tutti la stessa lettera, in epoche diverse. Tocca per primo il più antico, poi via via fino al più recente.</p><div class="tiles">${shuffle(order).map(k=>`<button class="tile" data-k="${k}" aria-label="Segno misterioso">${svgK(k+'_'+L.id)}<small></small></button>`).join('')}</div><div class="row"><button class="btn go" id="aNext" hidden>Un'altra lettera ▶</button></div>`;
   $('#arc .tiles').onclick=e=>{const b=e.target.closest('.tile:not(.ok)');if(!b||n>=order.length)return;
    if(b.dataset.k===order[n]){b.classList.add('ok');b.querySelector('small').textContent=`${ST[b.dataset.k].n} · ${ST[b.dataset.k].d}`;b.insertAdjacentHTML('afterbegin',`<b style="background:${ST[b.dataset.k].c}">${n+1}</b>`);b.setAttribute('aria-label',ST[b.dataset.k].n);n++;
-    if(n===order.length){pts+=3;row++;score();cheer($('#arc'));$('#aMsg').textContent=pick(['Perfetto, viaggiatore del tempo!','Tutto in ordine: bravissimo!','Esatto! Hai rimesso in fila migliaia di anni.']);$('#aNext').hidden=false;$('#aNext').focus();autoNext($('#aNext'),3500)}
+    if(n===order.length){pts+=3;row++;score();cheer($('#arc'));stamp(L.id);$('#aMsg').textContent=pick(['Perfetto, viaggiatore del tempo!','Tutto in ordine: bravissimo!','Esatto! Hai rimesso in fila migliaia di anni.']);$('#aNext').hidden=false;$('#aNext').focus();if(GD.on&&GD.s===2)setTimeout(()=>guide(3),1600);else autoNext($('#aNext'),3500)}
     else $('#aMsg').textContent=n===1?'Giusto! Ora il segno che viene subito dopo.':'Sì! E dopo?'}
    else{row=0;score();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#aMsg').textContent='Non ancora: questo segno è più giovane. Guarda quale sembra più un disegno.'}};
   $('#aNext').onclick=()=>ARC.tempo()},
@@ -1050,7 +1081,7 @@ $('#gClear').addEventListener('click',()=>{clearTimeout(AT);ink=[];gDone=false;$
 $('#gHard').addEventListener('change',gStart);
 $('#gCh').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||gDone||!gQ)return;gDone=true;const right=b.dataset.o===gQ.ok;
   document.querySelectorAll('#gCh .ch').forEach(c=>{c.disabled=true;if(c.dataset.o===gQ.ok)c.classList.add('ok')});if(!right)b.classList.add('no');
-  if(right){pts+=2;row++;cheer()}else row=0;score();
+  if(right){pts+=2;row++;cheer();stamp(T.l)}else row=0;score();
   const L=LI[T.l];msg((right?pick(['Giusto!','Bravissimo!','Esatto, da vero archeologo!']):`Quasi! La risposta giusta è: ${gQ.era?ST[gQ.ok].n:L.lab}.`)+` È la ${L.ph} dei Fenici, ${ST[T.k].n}: ${ST[T.k].d.replace(/\.$/,'')}.`+(right&&row%5===0?` ${row} di fila: sei un campione!`:''));
   $('#gCheck').hidden=false;$('#gCheck').textContent='Prossima domanda ▶';$('#gCheck').focus();autoNext($('#gCheck'),right?2800:4500)});
 $('#gCheck').addEventListener('click',()=>{
@@ -1058,7 +1089,7 @@ $('#gCheck').addEventListener('click',()=>{
   if(gDone){if(last){gi=0;shots=[];gal();gStart()}else{gi++;gStart()}return}
   if(!ink.length){msg('Prima disegna il segno sul foglio!');return}
   const sc=gScore(),n=sc>=.8?3:sc>=.55?2:sc>=.3?1:0;
-  pts+=n;row=n>=2?row+1:0;score();if(n===3)cheer();
+  pts+=n;row=n>=2?row+1:0;score();if(n===3)cheer();if(n>=2)stamp(T.l);
   $('#gStars').textContent='★'.repeat(n)+'☆'.repeat(3-n);
   const good=['Prova a seguire meglio l\'ombra: tocca Cancella e riprova.','Buon inizio! Puoi migliorare: tocca Cancella e riprova.','Molto bene, è quasi uguale!','Perfetto! Sembra scritto da uno scriba.'][n];
   guideOn=false;gDraw();const src=gc.toDataURL();guideOn=true;gDraw();
@@ -1200,6 +1231,57 @@ addEventListener('scroll',()=>{if(document.body.classList.contains('vg'))return;
   clearTimeout(snapT);if(!tw&&!timer&&top<-2&&top>-span()+2)snapT=setTimeout(()=>{const j=Math.round(V);if(Math.abs(j-V)>.02)goTo(j)},280)},{passive:true});
 $('#swap').addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
 fromHash(true);
+
+/* read aloud, stamp album, guided path */
+const VT={"got": "timbro preso", "miss": "timbro da prendere, tocca per disegnarla", "count": "{n} timbri su {t}", "count1": "1 timbro su {t}", "newS": "Nuovo timbro nel tuo album: la {l}!", "step": "Passo {s} di 3", "s0": "Guarda come è nata la {l}: tocca «Avanti nel tempo» e la vedrai cambiare, epoca dopo epoca.", "b0n": "Avanti nel tempo ▶", "b0": "Ora disegnala ▶", "s1": "Ridisegna la {l} come la scrivevano in ogni epoca: segui l'ombra colorata, poi tocca «Ho finito!».", "b1": "Avanti ▶", "s2": "Metti in fila i segni della {l}, dal più antico al più nuovo.", "s2any": "Metti in fila i segni di questa lettera, dal più antico al più nuovo.", "b2": "Finito ▶", "s3": "Bravissimo! Hai fatto tutto il viaggio della {l}: guarda il timbro nuovo nel tuo album.", "b3": "Prossima lettera: {l} ▶", "done": "Fine", "on": "Va bene, adesso leggo io per te.", "ac": [["a.C.", "avanti Cristo"], ["d.C.", "dopo Cristo"]], "lang": "it-IT", "pre": "it"};
+const SY='speechSynthesis' in window?speechSynthesis:null;if(!SY)document.body.classList.add('nospk');
+let VON=store('voice')===1,prio=null,rdT=null;
+const voiceOf=()=>{const vs=SY.getVoices().filter(v=>v.lang.toLowerCase().startsWith(VT.pre));return vs.find(v=>v.lang.replace('_','-')===VT.lang)||vs[0]};
+const clean=t=>{VT.ac.forEach(([a,b])=>{t=t.split(a).join(b)});return t.replace(/[\u{10000}-\u{10FFFF}]/gu,'').replace(/[ʾʿ]/g,'').replace(/[Ā-ɏḀ-ỿ]/g,c=>c.normalize('NFD')[0]).replace(/[▶◀▼↩✓★✕«»]/g,'').replace(/\s+/g,' ').replace(/([.!?:])\s*\.(\s|$)/g,'$1$2').trim()};
+// kind 'g' (asked for): cuts in; 'a' (automatic): waits for a 'g' still speaking; 'q': always waits its turn
+function say(t,kind='g'){if(!SY||!t)return;t=clean(t);if(!t)return;
+  if(kind==='g'||(kind==='a'&&!(prio&&SY.speaking)))SY.cancel();
+  const u=new SpeechSynthesisUtterance(t),v=voiceOf();u.lang=VT.lang;if(v)u.voice=v;u.rate=.92;
+  if(kind==='g')prio=u;u.onend=()=>{if(prio===u)prio=null};SY.speak(u)}
+const txtOf=s=>{const e=$(s);return e?e.textContent.trim():''};
+const cardT=()=>[txtOf('#eraName'),txtOf('#title'),txtOf('#chg'),txtOf('#text')].filter(Boolean).join('. ');
+const gameT=()=>$('#arc').hidden?[txtOf('#gTitle'),txtOf('#gMsg')].filter(Boolean).join('. '):[txtOf('#arc h3'),txtOf('#aMsg')].filter(Boolean).join('. ');
+const autoSay=f=>{if(!VON||!SY)return;clearTimeout(rdT);rdT=setTimeout(()=>say(f(),'a'),650)};
+const watch=(el,ok,f)=>new MutationObserver(ms=>{if(ok()&&ms.some(m=>m.type==='characterData'||[...m.addedNodes,...m.removedNodes].some(n=>!n.classList||!n.classList.contains('conf'))))autoSay(f)}).observe(el,{childList:true,characterData:true,subtree:true});
+watch($('#text'),()=>!document.body.classList.contains('vg'),cardT);
+watch($('#gMsg'),()=>document.body.dataset.view==='gioco'&&$('#arc').hidden,gameT);
+watch($('#arc'),()=>document.body.dataset.view==='gioco'&&!$('#arc').hidden,gameT);
+const vtog=$('#vTog'),vset=on=>{VON=on;store('voice',on?1:0);vtog.setAttribute('aria-pressed',on);if(!on&&SY)SY.cancel()};
+vtog.setAttribute('aria-pressed',VON);
+vtog.addEventListener('click',()=>{vset(!VON);if(VON)say(VT.on+' '+(document.body.dataset.view==='gioco'?gameT():''))});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const w=b.dataset.say;
+  say(w==='card'?cardT():w==='game'?gameT():w==='intro'?txtOf('.intro'):w==='guide'?txtOf('#gdTxt'):'')});
+
+let ALB;try{ALB=new Set(JSON.parse(localStorage.getItem('vl-album')||'[]'))}catch(e){ALB=new Set}
+function album(){let p=0;$('#stamps').innerHTML=LETTERS.map(L=>{const on=ALB.has(L.id),g=L.late?'':String.fromCodePoint(0x10900+p++);
+  return`<button class="stamp${on?' on':''}" type="button" data-l="${L.id}" aria-label="${esc(L.lab)}: ${on?VT.got:VT.miss}"><b>${esc(L.lab)}</b>${g?`<i class="f-ph" aria-hidden="true">${g}</i>`:''}</button>`}).join('');
+  $('#alN').textContent=(ALB.size===1?VT.count1:VT.count).replace('{n}',ALB.size).replace('{t}',LETTERS.length)}
+let toastT=null;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2800);if(VON)say(t,'q')};
+function stamp(id){if(!LI[id]||ALB.has(id))return;ALB.add(id);try{localStorage.setItem('vl-album',JSON.stringify([...ALB]))}catch(e){}
+  album();const b=$(`.stamp[data-l="${id}"]`);if(b)b.classList.add('pop');toast(VT.newS.replace('{l}',LI[id].lab))}
+album();
+const useLetter=id=>{if(id===LET)return;const h=location.hash;history.replaceState(null,'','#'+id);fromHash(false);history.replaceState(null,'',h)};
+$('#stamps').addEventListener('click',e=>{const b=e.target.closest('.stamp');if(!b)return;useLetter(b.dataset.l);setMode('ordine');$('#board').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+
+const GD={on:false,l:null,s:0};
+function guide(s){GD.s=s;const L=LI[GD.l],n=L.lab,f=t=>t.replace('{l}',n);let t,b;
+  document.body.classList.add('guided');$('#guide').hidden=false;$('#gdStep').textContent=s<3?VT.step.replace('{s}',s+1):'★';
+  if(s===0){setView(null);if(LET!==GD.l){history.replaceState(null,'','#'+GD.l);fromHash(false)}else{history.replaceState(null,'','#'+GD.l);goTo(0)}t=f(VT.s0);b=$('#next').disabled?VT.b0:VT.b0n}
+  else if(s===1){setView('gioco');history.replaceState(null,'','#gioco');scrollTo({top:0,behavior:'auto'});setMode('ordine');t=f(VT.s1);b=VT.b1}
+  else if(s===2){ARC.lid=GD.l;setMode('tempo');t=L.late?VT.s2any:f(VT.s2);b=VT.b2}
+  else{t=f(VT.s3);GD.nx=nextL();b=GD.nx?VT.b3.replace('{l}',LI[GD.nx].lab):VT.done;stamp(GD.l);$('#album').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}
+  $('#gdTxt').textContent=t;$('#gdGo').textContent=b;if(VON)say(t)}
+const nextL=()=>{const i=LETTERS.findIndex(L=>L.id===GD.l),c=LETTERS.slice(i+1).concat(LETTERS.slice(0,i)).find(L=>!ALB.has(L.id));return c?c.id:null};
+const guideOff=()=>{GD.on=false;$('#guide').hidden=true;document.body.classList.remove('guided');if(SY)SY.cancel()};
+$('#guideGo').addEventListener('click',()=>{GD.on=true;GD.l=LET;if(!VON)vset(true);guide(0)});
+new MutationObserver(()=>{if(GD.on&&GD.s===0)$('#gdGo').textContent=$('#next').disabled?VT.b0:VT.b0n}).observe($('#text'),{childList:true});
+$('#gdGo').addEventListener('click',()=>{if(GD.s===0&&!$('#next').disabled)return $('#next').click();if(GD.s<3)return guide(GD.s+1);if(!GD.nx)return guideOff();GD.l=GD.nx;guide(0)});
+$('#gdX').addEventListener('click',guideOff);
 }
 </script>
 </body>
