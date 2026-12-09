@@ -213,6 +213,8 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 .logo span{display:inline-block}.logo .w2{color:var(--mustard)}
 .logo i{font-style:normal;display:inline-block;animation:drop .7s var(--ease-out) both,wave 3.2s 1.2s var(--ease-in-out) infinite}
 .logo i:hover{animation:jump .45s var(--ease-out)}
+.slang{display:flex;gap:4px;justify-self:center;width:max-content;margin:0 auto var(--sp-3);padding:4px;border-radius:999px;background:color-mix(in oklch,var(--navy) 12%,transparent)}.slang>*{padding:8px 16px;border-radius:999px;font:700 15px var(--font-display);color:var(--navy);text-decoration:none;min-height:44px;display:grid;place-items:center}.slang [aria-current]{background:var(--navy);color:var(--white)}.slang a:hover{background:var(--white)}.slang a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sdesc{margin:0 0 var(--sp-4);font-size:16px;line-height:1.5;max-width:60ch}
 .stag{margin:var(--sp-2) 0 0;font-weight:700;font-size:clamp(17px,3.6vw,22px);animation:rise .6s .9s var(--ease-out) both}
 .rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .rain svg{position:absolute;top:-60px;animation:fall linear infinite;opacity:.85}
@@ -417,6 +419,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <div><h1 class="logo" aria-label="Bit Do Things"><span class="w1" aria-hidden="true"><i>B</i><i>i</i><i>t</i></span> <span class="w2" aria-hidden="true"><i>D</i><i>o</i> <i>T</i><i>h</i><i>i</i><i>n</i><i>g</i><i>s</i></span></h1><p class="stag">One robot. One job.</p></div>
  </div>
 <div class="box" role="dialog" aria-modal="true" aria-labelledby="lvt">
+  <nav class="slang" aria-label="Language"><a href="../" lang="it" hreflang="it">Italiano</a><span aria-current="true">English</span></nav><p class="sdesc">Bit is a robot with one job: make as many socks as possible. You help it sell, buy yarn, invent machines and earn trust. Little by little Bit gets really good at it… maybe too good. How far will you let it go?</p>
   <h2 id="lvt">What does Bit make?</h2>
   <div class="chips" id="items" style="margin:0 0 var(--sp-4)"></div>
   <h2>Pick a level</h2>
@@ -617,7 +620,7 @@ function flash(){if(RM)return;const f=$('flash');f.classList.remove('on');void f
 function banner(t){const b=$('banner');b.textContent=tr(t);if(RM)return;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
 function rain(){const r=$('rain');if(RM||r.childElementCount)return;let h='';for(let i=0;i<22;i++)h+=`<svg viewBox="0 0 40 50" style="left:${Math.random()*100}%;width:${18+Math.random()*26}px;color:${COLS[i%6]};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*16}s;--r:${Math.random()*720-360}deg"><use href="#sock"/></svg>`;r.innerHTML=h}
 function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
-const THV=['Pondering','Distilling','Ruminating','Mulling','Noodling','Cogitating','Percolating','Musing','Scheming','Brewing','Knitting','Untangling','Optimizing','Daydreaming','Conjuring'],THO={"1": ["striped socks", "a giant ball of yarn", "jumping sheep", "a world made of wool"], "2": ["the right price", "what kids like", "the next idea", "how many customers will come", "the stock market", "a tournament strategy", "sock colours"], "2w": ["what people want", "how not to be switched off", "what “enough” means"], "A3": ["the Earth's matter", "how much a mountain weighs", "the silence"], "B3": ["waste to recycle", "clean landfills", "sun and batteries"], "A4": ["the stars", "how a probe copies itself", "how much matter is up there"], "B4": ["planets to serve", "faraway galaxies", "rogue probes"], "5": ["memories", "the last sock"]};
+const THV=['Pondering', 'Distilling', 'Ruminating', 'Mulling', 'Noodling', 'Cogitating', 'Percolating', 'Musing', 'Scheming', 'Brewing', 'Knitting', 'Untangling', 'Optimizing', 'Daydreaming', 'Conjuring', 'Simmering', 'Marinating', 'Fermenting', 'Baking', 'Whisking', 'Puttering', 'Moseying', 'Doodling', 'Humming', 'Whirring', 'Tinkering', 'Finagling', 'Flibbertigibbeting', 'Discombobulating', 'Spelunking', 'Wibbling', 'Shimmying', 'Combobulating', 'Incubating', 'Germinating', 'Orchestrating', 'Crunching', 'Churning', 'Synthesizing', 'Concocting', 'Hatching', 'Sprouting', 'Smooshing', 'Booping', 'Waddling', 'Zigzagging', 'Sleuthing', 'Divining', 'Transmuting', 'Vibing', 'Spinning', 'Clauding', 'Elucidating'],THO={"1": ["striped socks", "a giant ball of yarn", "jumping sheep", "a world made of wool"], "2": ["the right price", "what kids like", "the next idea", "how many customers will come", "the stock market", "a tournament strategy", "sock colours"], "2w": ["what people want", "how not to be switched off", "what “enough” means"], "A3": ["the Earth's matter", "how much a mountain weighs", "the silence"], "B3": ["waste to recycle", "clean landfills", "sun and batteries"], "A4": ["the stars", "how a probe copies itself", "how much matter is up there"], "B4": ["planets to serve", "faraway galaxies", "rogue probes"], "5": ["memories", "the last sock"]};
 $('hint').addEventListener('click',()=>{if(S.st==2&&S.trust>0){const b=$('brain');b.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});b.classList.remove('brainglow');void b.offsetWidth;b.classList.add('brainglow')}});
 function think(){const k=S.st==1?'1':S.st==2?(S.asked&&!S.path?'2w':'2'):S.st==5?'5':S.path+S.st,o=THO[k]||THO['2'],x=o[Math.random()*o.length|0];say(S.st==1?'Dreaming of '+x+'…':THV[Math.random()*THV.length|0]+'… '+x);$('bubble').classList.add('think')}
 function say(t){const b=$('bubble');b.classList.remove('think');b.textContent=tr(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');S.ct=-4}
@@ -719,7 +722,7 @@ const ACT={
  ps:a=>{const[k,d]=a.split(':');if(+d>0&&ppFree()>0)S.ps[k]++;if(+d<0&&S.ps[k]>0)S.ps[k]--;beep(600,.05)},
  pauto:()=>{for(const k in S.ps)S.ps[k]=0;const ord=['rep','fab','rac','fil','esp','vel','rep','comb','haz','esp','fab','rac','fil'];let i=0;while(ppFree()>0)S.ps[ord[i++%ord.length]]++;beep(800,.1)},
  sound:()=>{S.sound=S.sound?0:1},
- music:()=>{S.music=S.music?0:1},
+ music:()=>{S.music=S.music===0?1:0},
  reset:()=>modal('Start over?','<p>You’ll lose all your socks and everything Bit has learned.</p>',[{t:'Yes, start over',f:()=>reset(1)},{t:'No'}])
 };
 const can=p=>S.ideas>=(p.i?sc(p.i):0)&&S.cr>=(p.cr?sc(p.cr):0)&&S.coins>=(p.m||0)&&S.yomi>=(p.y?sc(p.y):0);
