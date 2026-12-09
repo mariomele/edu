@@ -1079,7 +1079,7 @@ const ACT={
  mem:()=>{if(S.trust<1)return;S.trust--;S.mem++;beep(760,.1,'triangle')},
  proj:(id,e)=>{const p=P.find(x=>x.id==id);if(!p||done(id)||!p.c()||!can(p))return;S.pw=Date.now();sparkle(e&&e.target&&e.target.closest&&e.target.closest('button'));S.ideas-=p.i?sc(p.i):0;S.cr-=p.cr?sc(p.cr):0;S.coins-=p.m?sc(p.m):0;S.yomi-=p.y?sc(p.y):0;S.trust-=p.tc||0;S.inv-=p.ca?sc(p.ca):0;S.en-=p.en?sc(p.en):0;S.mem-=p.me||0;S.done.push(id);mark(p.l);p.f&&p.f();fanfare();confetti(50)},
  qchip:()=>{const c=cost.qchip();if(S.ideas<c||S.qn>=10)return;S.ideas-=c;S.qn++;beep(990,.1)},
- qcalc:()=>{const v=qsum();S.ideas=Math.max(-10000,S.ideas+v*360*LV[S.lv].sp*S.qn);beep(v>0?1200:200,.12,'sine',.06)},
+ qcalc:()=>{const v=qsum(),cap=S.mem*1000;let g=v*360*LV[S.lv].sp*S.qn;if(g>0){const r=Math.max(0,cap-S.ideas);g=Math.min(g,r)+Math.max(0,g-r)/5}S.ideas=Math.max(-10000,Math.min(Math.max(S.ideas,cap+5000),S.ideas+g));beep(v>0?1200:200,.12,'sine',.06)},
  risk:k=>{S.risk=+k;rkey='-'},
  bin:()=>{S.bp+=S.coins;S.bc+=S.coins;S.coins=0;beep(500,.1)},bout:()=>{S.bp=0;S.coins+=S.bc;S.bc=0;beep(700,.1)},
  bup:()=>{const c=cost.bup();if(S.yomi<c)return;S.yomi-=c;S.blv++;fanfare()},
@@ -1121,7 +1121,7 @@ function step(dt){
   if(S.ap&&(S.pt+=dt)>2){S.pt=0;const r=prod1();if(S.inv>r*4+20&&S.price>Math.max(1,Math.ceil(3*S.woolCost/S.wp)))S.price--;else if(S.inv<r*1.5&&S.price<1e4)S.price++}
   if(done('borsa')){if(!S.stk){S.stk=[];S.bc+=S.bv||0;S.bv=0;S.bsd=0;S.bt2=0}if((S.bt+=dt)>=1){S.bt=0;bShop();S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}if((S.bt2+=dt)>=2.5){S.bt2=0;bTick()}}
  }
- if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt);else{S.capHit=1;if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*sp*dt*(1+.1*SIM)}
+ if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt);else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*sp*dt*(1+.1*SIM)}
   if(S.autoT){S.tt=S.ideas>=cap?S.tt+dt:0;if(S.tt>12){S.tt=0;tourney()}}}
  if(S.st==3)terra(dt);
  if(S.st==4)space(dt);
