@@ -15,7 +15,10 @@ body{margin:0;background:radial-gradient(80% 60% at 50% 0%,#fbecc6,var(--paper) 
 main{width:min(100% - 40px,920px);margin:0 auto;padding:clamp(40px,8vw,90px) 0 40px}
 .k{font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:var(--acc)}
 h1{font:700 clamp(48px,9vw,88px)/1 Fredoka,sans-serif;margin:8px 0 12px;letter-spacing:-.02em}
-.motto{font:500 clamp(22px,3.4vw,30px)/1.2 Fredoka,sans-serif;color:var(--acc);margin:22px 0 0}.motto::before{content:"“"}.motto::after{content:"”"}
+.motto blockquote{margin:0}
+.motto{margin:26px 0 22px;padding:4px 0 4px 18px;border-left:4px solid var(--acc)}
+.motto p{margin:0;font:500 clamp(22px,3.4vw,30px)/1.2 Fredoka,sans-serif;color:var(--acc)}.motto p::before{content:"«\a0"}.motto p::after{content:"\a0»"}
+.motto figcaption{font-size:15px;color:var(--soft)}
 .lead{color:var(--soft);max-width:56ch;margin:0 0 36px}
 .proj{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--card);border-radius:30px;overflow:hidden;box-shadow:0 5px 0 var(--line),0 24px 48px #3b27161a}
 .proj>a{background:#2a170b;display:grid;align-items:center}.proj img{width:100%;height:auto;display:block}
@@ -33,7 +36,7 @@ footer{width:min(100% - 40px,920px);margin:0 auto;padding:24px 0 32px;border-top
 <body>
 <main>
 <div class="k">edu · Mario Mele</div>
-<p class="motto" lang="la">Ludendo docere</p>
+<figure class="motto"><blockquote><p lang="la">Ludendo docere</p></blockquote><figcaption>«Insegnare giocando», motto attribuito a Comenio</figcaption></figure>
 <h1>Imparare giocando</h1>
 <p class="lead">Piccoli progetti per bambini e curiosi, da esplorare con le mani. · Small projects for kids and curious minds, to explore hands-on.</p>
 <article class="proj">
