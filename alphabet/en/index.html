@@ -364,18 +364,18 @@ body.guided{padding-bottom:150px}
 .kk{display:grid;justify-items:center;width:64px;padding:6px 4px 8px;border-radius:14px;background:var(--hl)}.kk svg{width:44px;height:44px}.kk b{font-size:18px}
 .spk[aria-pressed=true]{outline:3px solid var(--deep);outline-offset:2px}
 #printArea{display:none}
-@media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block!important}body.printing{background:#fff;padding:0!important}
+@page{size:A4;margin:10mm}@media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block!important}body.printing{background:#fff;padding:0!important}
  .dip{border:6px double #7a5a2a;border-radius:24px;padding:40px;text-align:center;color:#222;break-inside:avoid}
  .dip h1{font-size:40px;margin:6px 0 20px}.dip .dk{letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:0}.dip .dn{font-size:44px;font-weight:900;margin:4px 0 16px}
  .dip .name{background:none;justify-content:center}.dip .df{margin-top:28px;font-size:13px;color:#555}
  .sheet+.sheet{break-before:page}.sheet h1{font-size:30px;margin:0 0 6px}.sheet .nm{margin:0 0 18px;font-size:18px}
  .sheet .nm span{float:right;color:#888;font-size:13px}
- .sheet .tree{display:flex;justify-content:center}.sheet .tn{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;padding:0 1mm}
+ .sheet .tree{display:flex;justify-content:center}.sheet .tn{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;padding:0 .5mm}
  .sheet .kids{display:flex;width:100%;padding-top:5mm}.sheet .kids>.tn::before{content:'';position:absolute;top:-5mm;left:50%;height:5mm;border-left:1.5px solid #999}
  .sheet .kids>.tn::after{content:'';position:absolute;top:-5mm;left:0;right:0;border-top:1.5px solid #999}.sheet .kids>.tn:first-child::after{left:50%}.sheet .kids>.tn:last-child::after{right:50%}.sheet .kids>.tn:only-child::after{display:none}
- .sheet .nd{border:1.5px solid #bbb;border-radius:8px;padding:1.2mm;text-align:center;break-inside:avoid;background:#fff}
+ .sheet .nd{border:1.5px solid #bbb;border-radius:8px;padding:1mm;text-align:center;break-inside:avoid;background:#fff}
  .sheet .nd p{margin:0 0 1mm;font-weight:800;font-size:10px;line-height:1.15}.sheet .nd small{display:block;font-weight:400;color:#888;font-size:8px}
- .sheet .pair{display:flex;gap:1.2mm}.sheet .pair div{width:17mm;height:17mm;border:1.5px dashed #ccc;border-radius:5px;display:grid;place-items:center}
+ .sheet .pair{display:flex;gap:1mm;justify-content:center}.sheet .pair div{width:var(--b);height:var(--b);border:1.5px dashed #ccc;border-radius:5px;display:grid;place-items:center}
  .sheet svg{width:85%;height:85%;color:#cfcfcf}.sheet .lf{display:block;margin-top:1mm;font-size:11px;color:#333}}
 </style>
 </head>
@@ -710,7 +710,7 @@ const ST={
  ag:{n:'Archaic Greece',r:'Greece',d:'around 750 BC',y:-750,c:'#2f6fe0',stone:'#ebe8e1',paint:'#9a2b22',m:'carved in stone and painted red'},
  gr:{n:'Classical Greece',d:'around 400 BC',y:-400,c:'#3b55c9',stone:'#f0ede6',paint:'#1f2a55',m:'carved in marble'},
  gm:{n:'Greek lowercase',r:'Lowercase',d:'around 850 AD',y:850,c:'#6a4fb8',stone:'#efe4cc',paint:'#3a2410',m:'ink on parchment'},
- cy:{n:'Slavs',d:'around 900 AD',y:900,c:'#5a4fcf',stone:'#e8dfca',paint:'#7a1c1c',m:'ink on parchment'},
+ cy:{n:'Cyrillic',d:'around 900 AD',y:900,c:'#5a4fcf',stone:'#e8dfca',paint:'#7a1c1c',m:'ink on parchment'},
  et:{n:'Etruscans',d:'around 600 BC',y:-600,c:'#b85a35',stone:'#c27a52',paint:'#2b1a12',m:'scratched on terracotta'},
  ro:{n:'Rome',d:'around 100 AD',y:100,c:'#c8372f',stone:'#e2d3b8',paint:'#9c2a1f',m:'carved in travertine and painted red'},
  nu:{n:'New letter',d:'',y:0,c:'#d6457a',stone:'#efe4d6',paint:'#1f2430',m:'a new letter, born from another one'},
@@ -1357,8 +1357,11 @@ const nome0=ARC.nome;ARC.nome=function(){nome0();$('#arc').insertAdjacentHTML('b
 $('#shL').innerHTML=`<option value="all">All letters (one per page)</option>`+LETTERS.map(l=>`<option value="${l.id}">${esc(l.lab)}</option>`).join('');
 const sheetTree=id=>{const root=[];Object.keys(ROUTES).forEach(r=>{let lv=root,n;routeKeys(r,id).forEach(k=>{n=lv.find(x=>x.k===k);if(!n)lv.push(n={k,c:[]});lv=n.c});if(n)n.r=(n.r?n.r+' · ':'')+ROUTES[r].n});return root};
 const leaves=n=>n.c.length?n.c.reduce((s,c)=>s+leaves(c),0):1;
-const sheetH=id=>{const Lx=LI[id],node=n=>`<div class="tn" style="flex:${leaves(n)}"><div class="nd"><p>${esc(ST[n.k].n)}${ST[n.k].d?'<small>'+esc(ST[n.k].d)+'</small>':''}</p><div class="pair"><div><svg viewBox="0 0 1000 1000">${pathEl(n.k+'_'+id)}</svg></div><div></div></div>${n.r?`<b class="lf">${esc(n.r)}</b>`:''}</div>${n.c.length?`<div class="kids">${n.c.map(node).join('')}</div>`:''}</div>`;
-  return `<div class="sheet"><h1>${esc(fmt(VT2.shT,{l:Lx.lab,pic:Lx.pic||'?'}))}</h1><p class="nm">${VT2.shName}: ______________________ <span>${VT2.shTrace} · ${VT2.shCopy}</span></p><div class="tree">${sheetTree(id).map(node).join('')}</div></div>`};
+const depth=n=>1+Math.max(0,...n.c.map(depth));
+// box size in mm, per node: the tallest that fits the page height (A4 with 10mm margins: ~245mm for the tree) and the widest its share of the 188mm row allows
+const sheetBox=(t,n)=>{const w=t.reduce((s,x)=>s+leaves(x),0),d=Math.max(...t.map(depth));return Math.min(34,245/d-14,(188*leaves(n)/w-4)/2)};
+const sheetH=id=>{const Lx=LI[id],tr=sheetTree(id),node=n=>`<div class="tn" style="flex:${leaves(n)};--b:${sheetBox(tr,n).toFixed(1)}mm"><div class="nd"><p>${esc(ST[n.k].n)}${ST[n.k].d?'<small>'+esc(ST[n.k].d)+'</small>':''}</p><div class="pair"><div><svg viewBox="0 0 1000 1000">${pathEl(n.k+'_'+id)}</svg></div><div></div></div>${n.r?`<b class="lf">${esc(n.r)}</b>`:''}</div>${n.c.length?`<div class="kids">${n.c.map(node).join('')}</div>`:''}</div>`;
+  return `<div class="sheet"><h1>${esc(fmt(VT2.shT,{l:Lx.lab,pic:Lx.pic||'?'}))}</h1><p class="nm">${VT2.shName}: ______________________ <span>${VT2.shTrace} · ${VT2.shCopy}</span></p><div class="tree">${tr.map(node).join('')}</div></div>`};
 $('#shGo').addEventListener('click',()=>{const v=$('#shL').value;printIt(v==='all'?LETTERS.map(l=>sheetH(l.id)).join(''):sheetH(v))});
 $('#resetAll').addEventListener('click',()=>{if(!confirm(VT2.resetQ))return;['vl-pts','vl-best','vl-album'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 
