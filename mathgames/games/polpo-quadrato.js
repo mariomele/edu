@@ -55,9 +55,28 @@
     avvio(svg, ui, opz) {
       const P = 44, O = 24;
       const xy = e => { const [t, r, c] = e.split(' ').map((v, i) => i ? +v : v); return t === 'h' ? [O + c * P, O + r * P, O + (c + 1) * P, O + r * P] : [O + c * P, O + r * P, O + c * P, O + (r + 1) * P]; };
-      const terre = S('g', {}, svg);
+      // pencil hatching for territory, one pattern per player
+      S('defs', {}, svg).innerHTML = [0, 1].map(i => `<pattern id="tratto${i}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(${i ? -45 : 45})"><rect width="8" height="8" style="fill:var(--p${i + 1}-bg)"/><line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--p${i + 1});opacity:.35" stroke-width="2.5"/></pattern>`).join('');
+      S('rect', { x: O - 12, y: O - 12, width: C * P + 24, height: C * P + 24, rx: 10, class: 'mano matita', 'stroke-width': 2, style: 'fill:none' }, svg);
+      const terre = S('g', {}, svg), corpi = S('g', {}, svg);
       const linee = S('g', { class: 'mano', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
-      S('g', { class: 'inchiostro' }, svg).innerHTML = Array.from({ length: (C + 1) ** 2 }, (_, i) => `<circle cx="${O + (i % (C + 1)) * P}" cy="${O + Math.floor(i / (C + 1)) * P}" r="3.5"/>`).join('');
+      S('g', { class: 'inchiostro' }, svg).innerHTML = Array.from({ length: (C + 1) ** 2 }, (_, i) => `<circle cx="${O + (i % (C + 1)) * P}" cy="${O + Math.floor(i / (C + 1)) * P}" r="3"/>`).join('');
+      const punte = S('g', {}, svg), occhi = S('g', {}, svg);
+      // an octopus body: tinted square with two eyes and a small mouth
+      const corpo = (r, c, g, ghost) => S('rect', { x: O + c * P + 3, y: O + r * P + 3, width: P - 6, height: P - 6, rx: 3, class: ghost ? 'ghost' : 'bg' + p, style: ghost ? 'opacity:.35' : '' }, g);
+      const viso = (r, c, g) => {
+        const x = O + c * P + P / 2, y = O + r * P + P / 2;
+        for (const dx of [-7, 7]) {
+          S('circle', { cx: x + dx, cy: y - 3, r: 5, style: 'fill:var(--sheet);stroke:var(--ink)', 'stroke-width': 1.5 }, g);
+          S('circle', { cx: x + dx + 1, cy: y - 2, r: 2.3, style: 'fill:var(--ink)' }, g);
+        }
+        S('path', { d: `M${x - 4} ${y + 7}q4 3 8 0`, style: 'fill:none;stroke:var(--ink)', 'stroke-width': 1.8, 'stroke-linecap': 'round' }, g);
+      };
+      // the free end of a tentacle (the end that is not a corner of the body) gets a sucker
+      const punta = (e, r, c) => {
+        const [x1, y1, x2, y2] = xy(e), angolo = (x, y) => (x === O + c * P || x === O + (c + 1) * P) && (y === O + r * P || y === O + (r + 1) * P);
+        return angolo(x1, y1) ? [x2, y2] : [x1, y1];
+      };
       const scelta = S('g', {}, svg), celle = S('g', {}, svg);
       const lin = {};
       let p = 0, cella = null, presi = [], finito = false;
@@ -72,7 +91,7 @@
       function aggiorna() {
         const own = territori(lin), pt = [0, 0];
         terre.innerHTML = '';
-        own.forEach((row, r) => row.forEach((v, c) => { if (v === null) return; pt[v]++; S('rect', { x: O + c * P + 2, y: O + r * P + 2, width: P - 4, height: P - 4, class: 'bg' + v }, terre); }));
+        own.forEach((row, r) => row.forEach((v, c) => { if (v === null) return; pt[v]++; S('rect', { x: O + c * P + 1, y: O + r * P + 1, width: P - 2, height: P - 2, style: `fill:url(#tratto${v})` }, terre); }));
         ui.punti(pt);
         return pt;
       }
@@ -81,6 +100,7 @@
         if (finito) return;
         if (cella) {
           const [r, c] = cella;
+          corpo(r, c, scelta, true);
           for (const e of quadrato(r, c)) { const [x1, y1, x2, y2] = xy(e); S('line', { x1, y1, x2, y2, class: 'ghost', 'stroke-width': 5, style: 'opacity:.6' }, scelta); }
           for (const e of presi) { const [x1, y1, x2, y2] = xy(e); S('line', { x1, y1, x2, y2, class: 'c' + p, 'stroke-width': 5, 'stroke-linecap': 'round' }, scelta); }
           for (const e of tentacoli(r, c).filter(e => usabile(e) && !presi.includes(e) && (presi.length === 0 || nuovo() || libera(e)))) {
@@ -101,7 +121,10 @@
       function scegli(e) {
         presi.push(e);
         if (presi.length < 2) return disegnaScelta();
-        for (const k of [...quadrato(...cella), ...presi]) { lin[k] = p; const [x1, y1, x2, y2] = xy(k); S('line', { x1, y1, x2, y2, class: 'c' + p }, linee); }
+        for (const k of [...quadrato(...cella), ...presi]) { lin[k] = p; const [x1, y1, x2, y2] = xy(k); S('line', { x1, y1, x2, y2, class: 'c' + p + ' traccia', pathLength: 1 }, linee); }
+        for (const k of presi) { const [x, y] = punta(k, ...cella); S('circle', { cx: x, cy: y, r: 6, style: `fill:var(--p${p + 1})` }, punte); S('circle', { cx: x, cy: y, r: 2.4, style: 'fill:var(--sheet)' }, punte); }
+        corpo(...cella, corpi); viso(...cella, occhi);
+
         cella = null; presi = [];
         const pt = aggiorna();
         let ancora = false;

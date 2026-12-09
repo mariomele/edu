@@ -127,6 +127,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ghost{opacity:0;transition:opacity var(--dur) var(--ease-out);pointer-events:none}
 .mossa:hover .ghost{opacity:.35}
 [data-nim] .mossa:hover ~ .mossa .ghost{opacity:.35} /* Nim: you take the match and all those to its right */
+.traccia{stroke-dasharray:1;animation:traccia .35s var(--ease-out) backwards}
+@keyframes traccia{from{stroke-dashoffset:1}}
 .vola{animation:vola .55s var(--ease-out) backwards}
 @keyframes vola{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
 [data-turno="0"] .ghost{stroke:var(--p1);fill:var(--p1)}
