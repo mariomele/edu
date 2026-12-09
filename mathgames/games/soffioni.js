@@ -7,7 +7,9 @@
   function soffia(b, [, dx, dy]) {
     const fiori = [];
     b.forEach((row, y) => row.forEach((v, x) => v === 'F' && fiori.push([x, y])));
-    for (let [x, y] of fiori) while ((x += dx) >= 0 && (y += dy) >= 0 && x < N && y < N) if (b[y][x] === null) b[y][x] = 's';
+    const nuovi = [];
+    for (const [fx, fy] of fiori) { let x = fx, y = fy, k = 0; while ((x += dx) >= 0 && (y += dy) >= 0 && x < N && y < N) { k++; if (b[y][x] === null) { b[y][x] = 's'; nuovi.push([x, y, k]); } } }
+    return nuovi;
   }
   {
     const b = Array.from({ length: N }, () => Array(N).fill(null)); b[0][0] = 'F';
@@ -20,7 +22,7 @@
     nome: 'Soffioni e vento',
     frase: 'Uno pianta soffioni, l\'altro sceglie da dove soffia il vento. Il prato sarà tutto coperto?',
     chips: ['2 giocatori', '5 minuti', 'geometria', 'ruoli diversi'],
-    disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><g class="matita" stroke-width="1.5"><rect x="20" y="10" width="70" height="70"/><path d="M34 10V80M48 10V80M62 10V80M76 10V80M20 24H90M20 38H90M20 52H90M20 66H90"/></g><g class="c0" stroke-width="2.5" stroke-linecap="round"><path d="M41 31l-6-6m6 6l6-6m-6 6v-8m0 8l-8 0m8 0h8"/></g><g style="fill:var(--p1)">${[[55,31],[69,31],[83,31]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.5"/>`).join('')}</g><path class="c1" d="M100 55h14m-5-5l5 5l-5 5" stroke-width="3" stroke-linecap="round" style="fill:none"/></svg>`,
+    disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><rect x="20" y="12" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="34" y="12" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="48" y="12" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="62" y="12" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="76" y="12" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="20" y="26" width="13" height="13" rx="2" style="fill:var(--p1-bg)"/><rect x="34" y="26" width="13" height="13" rx="2" style="fill:var(--p1-bg)"/><rect x="48" y="26" width="13" height="13" rx="2" style="fill:var(--p1-bg)"/><rect x="62" y="26" width="13" height="13" rx="2" style="fill:var(--p1-bg)"/><rect x="76" y="26" width="13" height="13" rx="2" style="fill:var(--p1-bg)"/><rect x="20" y="40" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="34" y="40" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="48" y="40" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="62" y="40" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="76" y="40" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="20" y="54" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="34" y="54" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="48" y="54" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="62" y="54" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="76" y="54" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="20" y="68" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="34" y="68" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="48" y="68" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="62" y="68" width="13" height="13" rx="2" style="fill:var(--prato)"/><rect x="76" y="68" width="13" height="13" rx="2" style="fill:var(--prato)"/><g style="stroke:var(--p1);fill:none" stroke-width="1.3" stroke-linecap="round"><line x1="34" y1="33" x2="43.0" y2="33.0"/><line x1="34" y1="33" x2="41.8" y2="37.5"/><line x1="34" y1="33" x2="38.5" y2="40.8"/><line x1="34" y1="33" x2="34.0" y2="42.0"/><line x1="34" y1="33" x2="29.5" y2="40.8"/><line x1="34" y1="33" x2="26.2" y2="37.5"/><line x1="34" y1="33" x2="25.0" y2="33.0"/><line x1="34" y1="33" x2="26.2" y2="28.5"/><line x1="34" y1="33" x2="29.5" y2="25.2"/><line x1="34" y1="33" x2="34.0" y2="24.0"/><line x1="34" y1="33" x2="38.5" y2="25.2"/><line x1="34" y1="33" x2="41.8" y2="28.5"/><g transform="translate(48 33) rotate(-90)"><path d="M0 4V-1M0-1l-3-3M0-1v-4M0-1l3-3"/></g><g transform="translate(62 33) rotate(-90)"><path d="M0 4V-1M0-1l-3-3M0-1v-4M0-1l3-3"/></g><g transform="translate(76 33) rotate(-90)"><path d="M0 4V-1M0-1l-3-3M0-1v-4M0-1l3-3"/></g><g transform="translate(90 33) rotate(-90)"><path d="M0 4V-1M0-1l-3-3M0-1v-4M0-1l3-3"/></g></g><circle cx="34" cy="33" r="2.5" style="fill:var(--p1)"/><path class="c1" d="M98 62h16m-5-5l5 5l-5 5" stroke-width="3" stroke-linecap="round" style="fill:none"/></svg>`,
     regole: [
       'Il prato è una griglia 5 × 5. Blu è i soffioni, Rosso è il vento.',
       'A turno: Blu pianta un soffione in una casella senza fiori; poi Rosso sceglie una delle otto direzioni del vento. Ogni direzione si usa una volta sola.',
@@ -28,58 +30,106 @@
       'Si giocano sette turni. Se alla fine tutte le caselle hanno un fiore o un seme vincono i soffioni, altrimenti vince il vento.'
     ],
     perche: 'I due giocatori non fanno la stessa cosa: uno lavora con le posizioni, l\'altro con le direzioni. Per difendersi il vento deve capire quali caselle nessuna direzione rimasta può più raggiungere, e i soffioni devono scegliere posti da cui le direzioni future coprano più caselle. È un piccolo esercizio di geometria su una griglia.',
-    viewBox: '0 0 400 450',
+    viewBox: '0 0 400 470',
     avvio(svg, ui) {
       const L = 60, X0 = 50, Y0 = 10, cx = x => X0 + x * L + L / 2, cy = y => Y0 + y * L + L / 2;
       const b = Array.from({ length: N }, () => Array(N).fill(null)), usate = new Set();
-      let turno = 1, fase = 'fiore', finito = false;
-      const griglia = S('g', { class: 'mano matita', 'stroke-width': 2.5 }, svg);
-      for (let i = 0; i <= N; i++) {
-        S('line', { x1: X0, y1: Y0 + i * L, x2: X0 + N * L, y2: Y0 + i * L }, griglia);
-        S('line', { x1: X0 + i * L, y1: Y0, x2: X0 + i * L, y2: Y0 + N * L }, griglia);
-      }
-      const prato = S('g', {}, svg), tocchi = S('g', {}, svg), rosa = S('g', {}, svg);
-      const fiore = (x, y, g) => {
-        const f = S('g', { class: 'mano c0', 'stroke-width': 3, 'stroke-linecap': 'round' }, g);
-        for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; S('line', { x1: cx(x), y1: cy(y), x2: cx(x) + 17 * Math.cos(a), y2: cy(y) + 17 * Math.sin(a) }, f); }
-        S('circle', { cx: cx(x), cy: cy(y), r: 5, style: 'fill:var(--p1)' }, f);
+      const verso = Array.from({ length: N }, () => Array(N).fill(0));   // wind that brought each seed
+      let turno = 1, fase = 'fiore', finito = false, ultimo = -1, nuovi = [], scie = [];
+      // fixed pseudo-random grass tufts, so they don't jump at every redraw
+      const ciuffi = Array.from({ length: N * N }, (_, i) => [[(i * 37) % 23 - 11, (i * 53) % 19 - 9], [(i * 29) % 21 - 10, (i * 41) % 17 + 4]]);
+      const celle = S('g', {}, svg), scia = S('g', {}, svg), prato = S('g', {}, svg), tocchi = S('g', {}, svg), sotto = S('g', {}, svg);
+      S('rect', { x: X0, y: Y0, width: N * L, height: N * L, rx: 6, class: 'mano inchiostro', 'stroke-width': 3, style: 'fill:none' }, svg);
+
+      const soffione = (x, y, g, ghost) => {
+        const f = S('g', { class: ghost ? 'ghost' : 'mano', style: ghost ? '' : 'stroke:var(--p1)' }, g);
+        S('circle', { cx: cx(x), cy: cy(y), r: 21, style: 'fill:var(--sheet);stroke:none;opacity:.7' }, f);
+        for (let k = 0; k < 16; k++) {
+          const a = k * Math.PI / 8 + (x + y) * .2, x2 = cx(x) + 19 * Math.cos(a), y2 = cy(y) + 19 * Math.sin(a);
+          S('line', { x1: cx(x), y1: cy(y), x2, y2, 'stroke-width': 1.4 }, f);
+          S('circle', { cx: x2, cy: y2, r: 2.2, style: ghost ? '' : 'fill:var(--p1);stroke:none' }, f);
+        }
+        S('circle', { cx: cx(x), cy: cy(y), r: 5, style: ghost ? '' : 'fill:var(--p1);stroke:none' }, f);
       };
+      // a parachute seed: body leads, filaments trail behind the wind
+      const seme = (x, y, d, g) => {
+        const [, dx, dy] = DIR[d], rot = Math.atan2(-dy, -dx) * 180 / Math.PI + 90;
+        const s = S('g', { transform: `translate(${cx(x)} ${cy(y)}) rotate(${rot})`, style: 'stroke:var(--p1);stroke-linecap:round' }, g);
+        S('line', { x1: 0, y1: 9, x2: 0, y2: -3, 'stroke-width': 2 }, s);
+        S('ellipse', { cx: 0, cy: 11, rx: 2.5, ry: 4, style: 'fill:var(--p1);stroke:none' }, s);
+        for (const a of [-60, -30, 0, 30, 60]) {
+          const r = a * Math.PI / 180, x2 = 11 * Math.sin(r), y2 = -3 - 11 * Math.cos(r);
+          S('line', { x1: 0, y1: -3, x2, y2, 'stroke-width': 1.3 }, s);
+          S('circle', { cx: x2, cy: y2, r: 1.6, style: 'fill:var(--p1);stroke:none' }, s);
+        }
+      };
+      const freccia = (x, y, d, g, cls) => {
+        const [, dx, dy] = DIR[d];
+        S('path', { d: 'M-10 0H9M3-6l6 6l-6 6', transform: `translate(${x} ${y}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`, class: cls, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'fill:none' }, g);
+      };
+
       function disegna() {
-        prato.innerHTML = ''; tocchi.innerHTML = ''; rosa.innerHTML = '';
+        for (const g of [celle, scia, prato, tocchi, sotto]) g.innerHTML = '';
         b.forEach((row, y) => row.forEach((v, x) => {
-          if (v === 'F') fiore(x, y, prato);
-          else if (v === 's') S('circle', { cx: cx(x), cy: cy(y), r: 6, style: 'fill:var(--p1);opacity:.75' }, prato);
+          // covered cells turn blue, empty ones stay grass: coverage readable at a glance
+          S('rect', { x: X0 + x * L + 2, y: Y0 + y * L + 2, width: L - 4, height: L - 4, rx: 5, style: `fill:var(--${v ? 'p1-bg' : 'prato'})` }, celle);
+          if (!v) for (const [ox, oy] of ciuffi[y * N + x]) S('path', { d: `M${cx(x) + ox - 4} ${cy(y) + oy - 6}l4 6l4-7m-4 7v-8`, style: 'fill:none;stroke:var(--erba)', 'stroke-width': 1.5, 'stroke-linecap': 'round' }, celle);
+          if (v === 'F') soffione(x, y, prato);
+          else if (v === 's') {
+            const n = nuovi.find(([a, c]) => a === x && c === y), g = S('g', {}, prato);
+            if (n) { const [, dx, dy] = DIR[ultimo]; g.setAttribute('class', 'vola'); g.style.cssText = `--dx:${-dx * n[2] * L}px;--dy:${-dy * n[2] * L}px;animation-delay:${n[2] * 70}ms`; }
+            seme(x, y, verso[y][x], g);
+          }
           if (!finito && fase === 'fiore' && v !== 'F') {
             const g = S('g', {}, tocchi);
-            S('circle', { cx: cx(x), cy: cy(y), r: 14, class: 'ghost' }, g);
+            soffione(x, y, g, true);
             S('rect', { x: cx(x) - L / 2, y: cy(y) - L / 2, width: L, height: L, class: 'hit' }, g);
-            mossa(g, `Pianta un soffione: fila ${y + 1}, colonna ${x + 1}`, () => { b[y][x] = 'F'; fase = 'vento'; ui.turno(1); ui.dici('Vento: scegli una direzione.'); disegna(); });
+            mossa(g, `Pianta un soffione: fila ${y + 1}, colonna ${x + 1}`, () => { b[y][x] = 'F'; fase = 'vento'; nuovi = []; scie = []; ui.turno(1); ui.dici('Vento: scegli da che parte soffiare.'); disegna(); });
           }
         }));
-        // compass: the wind's eight directions, each usable once
-        const RX = 200, RY = 385;
-        S('circle', { cx: RX, cy: RY, r: 6, class: 'inchiostro' }, rosa);
+        // the last gust stays drawn as a dashed trail until the next flower
+        for (const [x1, y1, x2, y2] of scie) S('line', { x1: cx(x1), y1: cy(y1), x2: cx(x2), y2: cy(y2), class: 'c1', 'stroke-width': 2, 'stroke-dasharray': '2 7', 'stroke-linecap': 'round', style: 'opacity:.55' }, scia);
+
+        // compass rose
+        const RX = 200, RY = 395;
+        S('circle', { cx: RX, cy: RY, r: 70, class: 'mano matita', 'stroke-width': 2, 'stroke-dasharray': '3 6', style: 'fill:none' }, sotto);
+        S('path', { d: [0, 1, 2, 3, 4, 5, 6, 7].map(k => { const a = k * Math.PI / 4 - Math.PI / 2, r = k % 2 ? 9 : 24; return `${k ? 'L' : 'M'}${RX + r * Math.cos(a)} ${RY + r * Math.sin(a)}`; }).join('') + 'Z', class: 'mano', 'stroke-width': 2, style: 'fill:var(--p2-bg);stroke:var(--p2)' }, sotto);
         DIR.forEach((d, i) => {
-          const [nome, dx, dy, freccia] = d, x = RX + dx * 50, y = RY + dy * 50, g = S('g', {}, rosa), uso = usate.has(i);
-          S('circle', { cx: x, cy: y, r: 19, class: uso ? 'matita' : 'c1', 'stroke-width': 2.5, style: `fill:var(--${uso ? 'sheet' : 'p2-bg'})` }, g);
-          S('text', { x, y: y + 1, class: 'scritta', 'font-size': 24, style: `fill:var(--${uso ? 'line' : 'p2'})` }, g).textContent = freccia;
-          if (uso) S('line', { x1: x - 14, y1: y + 14, x2: x + 14, y2: y - 14, class: 'matita', 'stroke-width': 3 }, g);
+          const [nome, dx, dy] = d, k = Math.hypot(dx, dy), x = RX + dx / k * 50, y = RY + dy / k * 50, g = S('g', {}, sotto), uso = usate.has(i), last = i === ultimo;
+          S('circle', { cx: x, cy: y, r: 17, class: 'mano', 'stroke-width': 2.5, style: `fill:var(--${last ? 'p2' : uso ? 'sheet' : 'p2-bg'});stroke:var(--${uso && !last ? 'line' : 'p2'})` }, g);
+          freccia(x, y, i, g, '');
+          g.lastChild.style.stroke = `var(--${last ? 'sheet' : uso ? 'line' : 'p2'})`;
+          if (uso && !last) S('line', { x1: x - 11, y1: y + 11, x2: x + 11, y2: y - 11, class: 'matita', 'stroke-width': 2.5 }, g);
           if (!finito && fase === 'vento' && !uso) {
-            S('circle', { cx: x, cy: y, r: 22, class: 'ghost' }, g); S('circle', { cx: x, cy: y, r: 22, class: 'hit' }, g);
+            S('circle', { cx: x, cy: y, r: 21, class: 'ghost' }, g); S('circle', { cx: x, cy: y, r: 21, class: 'hit' }, g);
             mossa(g, `Vento da soffiare verso ${nome}`, () => vento(i));
           }
         });
+        // turns left, and empty cells: the two numbers that decide the game
+        S('text', { x: 62, y: 352, class: 'scritta', 'font-size': 20, style: 'fill:var(--soft)' }, sotto).textContent = 'turni';
+        for (let t = 0; t < TURNI; t++) {
+          const x = 26 + (t % 4) * 24, y = 380 + Math.floor(t / 4) * 26, fatto = t + 1 < turno || (t + 1 === turno && finito), ora = t + 1 === turno && !finito;
+          S('circle', { cx: x, cy: y, r: 8, class: 'mano', 'stroke-width': ora ? 3 : 2, style: `fill:var(--${fatto ? 'ink' : 'sheet'});stroke:var(--${ora ? 'p2' : 'ink'})` }, sotto);
+        }
+        const vuote = b.flat().filter(v => v === null).length;
+        S('text', { x: 340, y: 352, class: 'scritta', 'font-size': 20, style: 'fill:var(--soft)' }, sotto).textContent = 'prato libero';
+        S('text', { x: 340, y: 398, class: 'scritta', 'font-size': 52, style: `fill:var(--${vuote ? 'erba' : 'p1'})` }, sotto).textContent = vuote;
+        S('text', { x: 340, y: 432, class: 'scritta', 'font-size': 16, style: 'fill:var(--soft)' }, sotto).textContent = 'caselle su 25';
       }
       function vento(i) {
-        usate.add(i); soffia(b, DIR[i]);
+        const [, dx, dy] = DIR[i];
+        usate.add(i); ultimo = i;
+        b.forEach((row, y) => row.forEach((v, x) => { if (v === 'F') { let ex = x, ey = y; while (ex + dx >= 0 && ey + dy >= 0 && ex + dx < N && ey + dy < N) { ex += dx; ey += dy; } if (ex !== x || ey !== y) scie.push([x, y, ex, ey]); } }));
+        nuovi = soffia(b, DIR[i]);
+        for (const [x, y] of nuovi) verso[y][x] = i;
         const vuote = b.flat().filter(v => v === null).length;
         if (!vuote) { finito = true; disegna(); ui.fine(`Vince ${NOMI[0]}!`); return ui.dici('Il prato è tutto coperto: vincono i soffioni.'); }
-        if (turno === TURNI) { finito = true; disegna(); ui.fine(`Vince ${NOMI[1]}!`); return ui.dici(`Sette turni finiti: restano ${vuote} caselle vuote, vince il vento.`); }
+        if (turno === TURNI) { finito = true; disegna(); ui.fine(`Vince ${NOMI[1]}!`); return ui.dici(`Sette turni finiti: restano ${vuote} caselle libere, vince il vento.`); }
         turno++; fase = 'fiore'; ui.turno(0);
-        ui.dici(`Turno ${turno} di ${TURNI}. Caselle vuote: ${vuote}. Soffioni: pianta un fiore.`);
+        ui.dici(`Il vento soffia verso ${DIR[i][0]}: ${nuovi.length} semi nuovi. Soffioni: pianta un fiore.`);
         disegna();
       }
-      ui.dici(`Turno 1 di ${TURNI}. Soffioni: pianta un fiore.`);
+      ui.dici(`Soffioni: pianta il primo fiore.`);
       disegna();
     }
   });

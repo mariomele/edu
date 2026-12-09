@@ -26,6 +26,7 @@
   --ink:oklch(27% .02 262);--soft:oklch(45% .03 262);--line:oklch(86% .02 260);
   --p1:oklch(45% .17 262);--p1-bg:oklch(93% .045 262);
   --p2:oklch(53% .19 28);--p2-bg:oklch(94% .04 28);
+  --prato:oklch(95% .045 140);--erba:oklch(68% .1 140);
   --margin:oklch(72% .13 20);--focus:oklch(40% .17 262);
   --font-display:"Patrick Hand",cursive;--font-body:Nunito,system-ui,sans-serif;
   --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
@@ -126,6 +127,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ghost{opacity:0;transition:opacity var(--dur) var(--ease-out);pointer-events:none}
 .mossa:hover .ghost{opacity:.35}
 [data-nim] .mossa:hover ~ .mossa .ghost{opacity:.35} /* Nim: you take the match and all those to its right */
+.vola{animation:vola .55s var(--ease-out) backwards}
+@keyframes vola{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
 [data-turno="0"] .ghost{stroke:var(--p1);fill:var(--p1)}
 [data-turno="1"] .ghost{stroke:var(--p2);fill:var(--p2)}
 .c0{stroke:var(--p1)}.c1{stroke:var(--p2)}
