@@ -484,6 +484,8 @@ html{touch-action:manipulation}
  #scene{align-self:stretch;height:100%;min-height:96px;max-height:120px;contain:size}
  .stagein{position:relative;margin-top:0;gap:var(--sp-3)}
  .stage .bubble{position:absolute;z-index:2;top:0;left:0;max-width:55%;font-size:13px;padding:4px 8px}
+ .stage .bubble{opacity:0;transform:translateY(-4px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out);pointer-events:none}
+ .stage .bubble.fresh{opacity:1;transform:none}
  .kbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:var(--sp-2)}
  .kbar>*{flex:none}
  .top{padding-block:var(--sp-1);flex-wrap:nowrap;gap:var(--sp-2)}
@@ -955,6 +957,8 @@ function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWid
 const THV=['Elucubrando', 'Distillando', 'Rimuginando', 'Ponderando', 'Arzigogolando', 'Cogitando', 'Macinando', 'Almanaccando', 'Congetturando', 'Sferruzzando', 'Meditando', 'Architettando', 'Rimestando', 'Ottimizzando', 'Fantasticando', 'Percolando', 'Cucinando', 'Fermentando', 'Marinando', 'Lievitando', 'Sobbollendo', 'Mulinellando', 'Ghiribizzando', 'Zigzagando', 'Sgomitolando', 'Scarabocchiando', 'Bisbigliando', 'Canticchiando', 'Gironzolando', 'Frullando', 'Impastando', 'Cesellando', 'Calcolando', 'Fiutando', 'Galleggiando', 'Ricamando', 'Inventando', 'Incubando', 'Scintillando', 'Smanettando', 'Sognicchiando', 'Spremendo le meningi', 'Tessendo', 'Vagabondando', 'Zampettando', 'Borbottando', 'Combinando', 'Germogliando', 'Levitando', 'Orchestrando', 'Rimbalzando', 'Ronzando', 'Sbocciando', 'Svolazzando'],THO={"1": ["calzini a righe", "un gomitolo gigante", "pecore che saltano", "un mondo tutto di lana"], "2": ["sul prezzo giusto", "sui gusti dei bambini", "sulla prossima idea", "su quanti clienti arriveranno", "sulla borsa", "su una strategia per il torneo", "sul colore dei calzini"], "2w": ["su cosa vogliono le persone", "su come non farsi spegnere", "su cosa vuol dire «abbastanza»"], "A3": ["sulla materia della Terra", "su quanto pesa una montagna", "sul silenzio"], "B3": ["sui rifiuti da riciclare", "sulle discariche pulite", "sul sole e le batterie"], "A4": ["sulle stelle", "su come si copia una sonda", "su quanta materia c'è lassù"], "B4": ["sui pianeti da servire", "sulle galassie lontane", "sulle sonde ribelli"], "5": ["sui ricordi", "sull'ultimo calzino"]};
 $('hint').addEventListener('click',()=>{if(S.st==2&&S.trust>0){const b=$('brain');b.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});b.classList.remove('brainglow');void b.offsetWidth;b.classList.add('brainglow')}});
 function think(){const k=S.st==1?'1':S.st==2?(S.asked&&!S.path?'2w':'2'):S.st==5?'5':S.path+S.st,o=THO[k]||THO['2'],x=o[Math.random()*o.length|0];say(S.st==1?'Sognando '+x+'…':THV[Math.random()*THV.length|0]+'… '+x);$('bubble').classList.add('think')}
+/* sul telefono la vignetta copre i calzini: compare quando cambia e sparisce dopo 4 s */
+{const b=$('bubble');let tm;new MutationObserver(()=>{b.classList.add('fresh');clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('fresh'),4000)}).observe(b,{childList:true,characterData:true,subtree:true})}
 function say(t){const b=$('bubble');b.classList.remove('think');b.textContent=tr(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');S.ct=-4}
 
 /* finestre */
