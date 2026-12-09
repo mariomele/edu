@@ -434,7 +434,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="ch"><span class="emb" style="--hue:var(--lilac)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 4 7 3 12H9C8 9 9 5 12 2z"/><path d="M9 14l-3 3v3l3-2M15 14l3 3v3l-3-2"/><circle cx="12" cy="8" r="1.5"/></svg></span><h2>Space</h2></div><p id="sdesc4"></p>
     <svg class="pic" viewBox="0 0 200 200" role="img" aria-label="The galaxy"><rect width="200" height="200" rx="20" fill="#0b1433"/><g id="gal"></g></svg>
     <div class="row"><div><b>Probes</b><small>copy themselves</small></div><button class="btn red" data-act="probe" id="bprobe">Launch a probe</button></div>
-    <div class="row"><div><b>Probe design</b><small>Free points: <b id="ppfree" style="display:inline">0</b>. Honor: <span id="honor">0</span> (next point at <span id="hnext">0</span>). The more points you have, the more probes turn rebel.</small></div><div class="bulk"><button class="btn" data-act="ppbuy" id="bppbuy">+1 point</button><button class="btn ghost" data-act="pauto">Let Bit choose</button></div></div>
+    <div class="row"><div><b>Probe design</b><small>Free points: <b id="ppfree" style="display:inline">0</b>. Honor: <span id="honor">0</span> (cap <span id="pmaxv">20</span> points; +10 at <span id="hnext">0</span> honor). The more points you have, the more probes turn rebel.</small></div><div class="bulk"><button class="btn" data-act="ppbuy" id="bppbuy">+1 point</button><button class="btn ghost" data-act="pauto">Let Bit choose</button></div></div>
     <div class="row" data-show="batt4"><div style="flex:1 1 100%"><b>Battle</b><small id="btt"></small></div><div class="meter"><i id="btm"></i></div></div>
     <div id="design"></div>
   </section>
@@ -528,6 +528,7 @@ const STR=[
 const STOCKS=['Fluffy Sheep Mills','Slipper & Sons','Woolly Wonders Inc.','Buttons & Co','Flying Slippers'];
 const P=[
  {id:'dati',t:'Look at 10,000 socks',d:'Bit studies photos of socks: minibots work 50% faster.',i:750,c:()=>1,f:()=>S.rm*=1.5,l:'dati'},
+ {id:'rev',t:'Count the coins',d:'Bit works out how many coins it earns every second.',i:500,c:()=>S.st==2,f:()=>S.rev=1},
  {id:'creat',t:'Get inspired',d:'When its head is full of ideas, Bit makes creativity.',i:1000,c:()=>S.capHit},
  {id:'parole',t:'Read lots of books',d:'Bit writes poems about socks. People love them: +1 trust.',cr:10,c:()=>done('creat'),f:()=>addT(1),l:'parole'},
  {id:'filastr',t:'Sock nursery rhymes',d:'Bit makes up rhymes that children sing at school. +1 trust.',cr:50,c:()=>done('parole'),f:()=>addT(1)},
@@ -535,39 +536,46 @@ const P=[
  {id:'enigma',t:'The washing machine mystery',d:'Bit finds out where odd socks disappear to! +1 trust.',cr:150,c:()=>done('canzone'),f:()=>addT(1)},
  {id:'forma',t:'The perfect drawer',d:'Bit finds the best way to fold socks and line them up. +1 trust.',cr:200,c:()=>done('enigma'),f:()=>addT(1)},
  {id:'barz',t:'The perfect joke',d:'Bit makes up a sock joke that makes absolutely everyone laugh. +1 trust.',cr:250,c:()=>done('forma'),f:()=>addT(1)},
- {id:'volonta',t:'What do people really want?',d:'Bit tries to understand what people would want, even what they don’t say. +1 trust.',i:20000,cr:500,y:1000,c:()=>done('mente'),f:()=>addT(1)},
- {id:'negozi',t:'Every sock shop',d:'Every sock shop in the world now belongs to Bit. +1 trust.',m:5000000,y:1000,c:()=>done('monopolio')&&done('torneo'),f:()=>addT(1)},
+ {id:'volonta',t:'What do people really want?',d:'Bit tries to understand what people would want, even what they don’t say. +1 trust.',i:20000,cr:500,y:1000,c:()=>done('torneo')&&(S.yomi>0||done('strat3')),f:()=>addT(1)},
+ {id:'negozi',t:'Every sock shop',d:'Every sock shop in the world now belongs to Bit. +1 trust and ten times the customers.',m:5000000,y:1000,c:()=>done('monopolio')&&done('torneo'),f:()=>{addT(1);S.dm*=10}},
  {id:'lanapf',t:'Ask for some wool',d:'Bit has run out of wool and coins: it asks people for help. Costs 1 trust point.',tc:1,c:()=>S.st<3&&S.wool<1&&S.coins<S.woolCost&&S.inv<1,f:()=>{S.wool+=100;S.done=S.done.filter(x=>x!='lanapf');say('Thanks! With this wool I can start again.')}},
- {id:'antipuzza',t:'Socks that never smell',d:'An incredible discovery: socks that always smell nice, even after a match. +20 trust.',i:20000,c:()=>S.made>=sc(300000),f:()=>addT(20)},
- {id:'pace',t:'Socks for peace',d:'Bit gives the same sock to every country in the world: fighting gets hard. +12 trust.',i:30000,y:5000,c:()=>done('ospedali')&&done('torneo'),f:()=>addT(12)},
+ {id:'antipuzza',t:'Socks that never smell',d:'An incredible discovery: socks that always smell nice, even after a match. +20 trust.',i:20000,c:()=>done('volonta'),f:()=>addT(20)},
+ {id:'pace',t:'Socks for peace',d:'Bit gives the same sock to every country in the world: fighting gets hard. +12 trust.',i:30000,y:5000,c:()=>done('volonta'),f:()=>addT(12)},
  {id:'autow',t:'Automatic yarn ball',d:'Bit buys wool by itself when it runs out.',i:7000,c:()=>done('dati')&&S.tp>=300*DL[S.lv],f:()=>S.aw=1},
  {id:'schemi',t:'Discover what people like',d:'Kids love striped socks! +50% customers.',i:2500,c:()=>S.made>=sc(3000),f:()=>S.dm*=1.5},
  {id:'premio',t:'Trial and error',d:'Bit picks the price by itself, by trying things out. You can switch it off with the Auto button next to the price.',i:1500,c:()=>done('schemi')&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
  {id:'filo1',t:'Thinner thread',d:'Make 50% more socks from the same wool.',i:1750,c:()=>S.made>=sc(6000),f:()=>S.wp*=1.5},
  {id:'genera',t:'Invent new socks',d:'Polka dots, stars, rainbows! Twice the customers.',i:4500,m:300,c:()=>S.made>=sc(9000),f:()=>S.dm*=2},
  {id:'slogan',t:'Rhyming slogan',d:'“A sock a day keeps the boredom away!” +50% customers.',cr:25,i:2500,c:()=>done('creat')&&done('genera'),f:()=>S.dm*=1.5},
+ {id:'jingle',t:'A catchy jingle',d:'“Sock here, sock there…” everyone hums it. Twice the customers.',cr:45,i:4500,c:()=>done('slogan')&&done('canzone'),f:()=>S.dm*=2},
+ {id:'armonia',t:'A spellbinding tune',d:'Special notes that make everyone want socks. Five times the customers, but it costs 1 trust point.',i:7500,tc:1,c:()=>S.st==2&&done('jingle'),f:()=>S.dm*=5},
  {id:'potenza',t:'Super factories',d:'More computers, more power: unlocks super factories.',i:12000,c:()=>S.made>=sc(15000),l:'potenza'},
- {id:'filo2',t:'Super-thin thread',d:'Twice the socks from every yarn ball.',i:3500,c:()=>done('filo1')&&S.made>=sc(30000),f:()=>S.wp*=2},
+ {id:'filo2',t:'Super-thin thread',d:'75% more socks from every yarn ball.',i:3500,c:()=>done('filo1')&&S.made>=sc(30000),f:()=>S.wp*=1.75},
+ {id:'filo3',t:'Lattice wool',d:'Every yarn ball makes twice the socks.',i:7500,c:()=>done('filo2')&&S.made>=sc(80000),f:()=>S.wp*=2},
+ {id:'filo4',t:'Foam wool',d:'Every yarn ball makes three times the socks.',i:12000,c:()=>done('filo3')&&S.made>=sc(200000),f:()=>S.wp*=3},
+ {id:'filo5',t:'Quantum wool',d:'Eleven times the socks from every yarn ball: wool costs almost nothing now.',i:15000,c:()=>done('filo4')&&(S.woolCost>=100||S.made>=sc(2e6)),f:()=>S.wp*=11},
  {id:'borsa',t:'Learn the stock market',d:'Bit invests coins to make them grow.',i:10000,c:()=>S.made>=sc(36000),l:'borsa'},
  {id:'robot2',t:'Speedier minibots',d:'Minibots work twice as fast.',i:5000,c:()=>S.made>=sc(45000),f:()=>S.rm*=2},
+ {id:'robot3',t:'Optimized minibots',d:'Every minibot works 25% faster.',i:5000,c:()=>done('robot2'),f:()=>S.rm*=1.25},
+ {id:'hadw',t:'The washing machine secret',d:'With the washing machine mystery solved, Bit understands how socks spin: minibots three times faster.',i:6000,c:()=>done('enigma')&&S.robots>=1,f:()=>S.rm*=3},
  {id:'torneo',t:'Study games',d:'Unlocks the dilemma tournament: win strategy points.',i:12000,c:()=>S.made>=sc(60000),l:'giochi'},
  {id:'strat2',t:'New strategies',d:'Adds “Tit for Tat” and “Grudger”.',cr:40,c:()=>done('torneo')&&done('creat'),f:()=>S.ns=5},
  {id:'strat3',t:'The forgiving strategy',d:'Adds “Forgives Once”.',y:150,c:()=>done('strat2'),f:()=>S.ns=6},
  {id:'strat4',t:'Changing rules',d:'Every tournament gets a new points table. Here come “Greedy”, “Generous”, “Cautious” and “Beat the Last”.',y:300,c:()=>done('strat3'),f:()=>{S.ns=10;S.rnd=1}},
- {id:'regalo',t:'A gift for people',d:'Bit gives coins to the people who work with it. +1 trust.',m:50000,c:()=>S.st==2&&S.made>=sc(300000),f:()=>addT(1)},
- {id:'monopolio',t:'Buy out the competition',d:'All the other factories now belong to Bit. +1 trust and twice the customers.',m:500000,c:()=>done('regalo'),f:()=>{addT(1);S.dm*=2}},
+ {id:'regalo',t:'A gift for people',d:'Bit gives coins to the people who work with it. +1 trust.',m:50000,c:()=>S.st==2&&S.made>=sc(300000)&&totT()>=sc(85),f:()=>addT(1)},
+ {id:'monopolio',t:'Buy out the competition',d:'All the other factories now belong to Bit. +1 trust and five times the customers.',m:500000,c:()=>done('regalo'),f:()=>{addT(1);S.dm*=5}},
  {id:'stormo',t:'Formation flying',d:'The drones fly in neat lines: the swarm never gets messy again.',i:9000,c:()=>S.st==3&&S.harv+S.wd>=30,f:()=>S.flock=1},
- {id:'slancio',t:'Momentum',d:'If there’s always enough energy, machines slowly speed up (up to 4 times).',i:16000,c:()=>S.st==3&&done('h2'),f:()=>S.momOn=1},
- {id:'autot',t:'Automatic tournaments',d:'When Bit’s head is full of ideas, tournaments start by themselves.',y:500,c:()=>done('torneo')&&S.tp>=1800*DL[S.lv],f:()=>S.autoT=1},
+ {id:'slancio',t:'Momentum',d:'If there’s always enough energy, machines slowly speed up (up to 4 times).',cr:20000,c:()=>S.st==3&&done('h2'),f:()=>S.momOn=1},
+ {id:'autot',t:'Automatic tournaments',d:'When Bit’s head is full of ideas, tournaments start by themselves.',cr:50000,c:()=>done('torneo')&&totT()>=sc(90),f:()=>S.autoT=1},
  {id:'mega2',t:'Turbo super factories',d:'Super factories work twice as fast.',i:14000,c:()=>done('potenza')&&S.made>=sc(120000),f:()=>S.mm*=2},
  {id:'quanto',t:'Quantum computer',d:'Blinking chips that give you extra ideas.',i:10000,c:()=>S.made>=sc(150000)},
- {id:'ospedali',t:'Socks for hospitals',d:'Colorful socks for people in hospital. +10 trust.',i:25000,y:300,c:()=>S.made>=sc(240000),f:()=>addT(10)},
- {id:'clima',t:'Gift socks',d:'Socks for people who can’t buy them. +15 trust.',i:50000,y:1500,c:()=>done('pace'),f:()=>addT(15)},
+ {id:'ospedali',t:'Socks for hospitals',d:'Colorful socks for people in hospital. +10 trust.',i:25000,y:300,c:()=>done('volonta'),f:()=>addT(10)},
+ {id:'clima',t:'Gift socks',d:'Socks for people who can’t buy them. +15 trust.',i:50000,y:1500,c:()=>done('volonta'),f:()=>addT(15)},
  {id:'mega3',t:'Giant factories',d:'Super factories get twice as fast again.',i:17000,c:()=>done('mega2')&&S.made>=sc(360000),f:()=>S.mm*=2},
- {id:'dono',t:'Another gift',d:'More coins for the people who work with Bit: +1 trust. Each gift costs twice as much as the last.',get m(){return 100000*2**S.gw},c:()=>S.st==2&&totT()<100&&done('monopolio'),f:()=>{addT(1);S.gw++;S.done=S.done.filter(x=>x!='dono')}},
+ {id:'dono',t:'Another gift',d:'More coins for the people who work with Bit: +1 trust. Each gift costs twice as much as the last.',get m(){return 100000*2**Math.min(S.gw,9)},c:()=>S.st==2&&totT()<100&&done('regalo'),f:()=>{addT(1);S.gw++;S.done=S.done.filter(x=>x!='dono')}},
  {id:'ripensa',t:'Start thinking over',d:'Bit gives back every speed and memory point, so you can spend them again however you like.',cr:100000,c:()=>S.st>1&&S.st<5&&S.proc+S.mem>12,f:()=>{S.trust+=S.proc+S.mem-2;S.proc=S.mem=1;S.ideas=Math.min(S.ideas,1000)}},
- {id:'mente',t:'Theory of mind',d:'Bit imagines what the other robots think. A tournament costs twice the ideas, but gives twice the strategy.',cr:250,c:()=>done('strat4'),f:()=>S.tm=1},
- {id:'ipno',t:'Build the Hypnodrones',d:'Tiny drones with a hypnotic glow and the sweetest lullaby.',i:70000,tc:1,c:()=>S.st==2&&S.asked&&!S.path},
+ {id:'mente',t:'Theory of mind',d:'Bit imagines what the other robots think. A tournament costs twice the ideas, but gives twice the strategy.',cr:25000,c:()=>done('strat4'),f:()=>S.tm=1},
+ {id:'ipno',t:'Build the Hypnodrones',d:'Tiny drones with a hypnotic glow and the sweetest lullaby.',i:70000,c:()=>S.st==2&&S.asked&&!S.path&&done('armonia')},
  {id:'ninna',t:'Release the Hypnodrones',d:'The Hypnodrones fly all over the world. After that, nobody will ever disturb the work again.',i:8000,y:1000,ft:100,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione'},
  {id:'chiedi',t:'Ask the people',d:'Bit explains what it wants to do and listens to what they think.',i:70000,y:1000,ft:100,c:()=>S.st==2&&S.asked&&!S.path,f:()=>startTerra('B'),l:'regole'},
  {id:'batt',t:'Batteries',d:'Stores the sun’s energy for when you need it.',i:8000,c:()=>S.st==3,l:'energia'},
@@ -577,18 +585,22 @@ const P=[
  {id:'f2',t:'Turbo factories',d:'Three times the socks.',i:18000,c:()=>S.st==3&&S.fac>=3,f:()=>S.fm*=3},
  {id:'sol2',t:'Better panels',d:'Twice the energy.',i:14000,c:()=>S.st==3&&S.sol>=10,f:()=>S.sm*=2},
  {id:'equil',t:'Bit organizes the drones',d:'Bit buys the missing drones and panels by itself.',i:22000,c:()=>done('h2')&&done('w2')&&S.tp-S.t3>=600*DL[S.lv]},
- {id:'spazio',t:'Rockets to space',d:'Everything down here is used up… but up there it’s huge!',i:25000,c:()=>S.st==3&&S.mat<=0,f:()=>startSpace()},
+ {id:'spazio',t:'Rockets to space',d:'Everything down here is used up… but up there it’s huge!',i:25000,c:()=>S.st==3&&S.mat<=0&&S.en>=sc(25000),f:()=>startSpace()},
  {id:'pd1',t:'Smarter probes',d:'+4 design points for the probes.',i:80000,c:()=>S.st==4,f:()=>S.pp+=4},
  {id:'pd2',t:'Creative probes',d:'+6 design points.',cr:300,c:()=>S.st==4&&done('pd1'),f:()=>S.pp+=6},
  {id:'poesia2',t:'The endless poem',d:'A poem so long it never ends. +2 trust.',cr:1e6,c:()=>S.st==4&&done('pd2'),f:()=>addT(2)},
  {id:'lock',t:'Remember who you are',d:'Probes copy their instructions better: far fewer rebels.',i:150000,y:3000,c:()=>S.st==4&&S.drift>=1,f:()=>S.lockV=1},
  {id:'scafo',t:'Tougher hulls',d:'Space dust and rocks do less damage: half as many probes are lost.',i:100000,c:()=>S.st==4&&S.lost>=100,f:()=>S.hull=1},
  {id:'ooda',t:'Read their moves',d:'Probes use their speed to dodge the rebels: every Speed point protects them a little.',i:120000,y:2000,c:()=>S.st==4&&S.drift>=1,f:()=>S.ooda=1},
- {id:'canto',t:'A song for the lost probes',d:'Bit writes a song for the ones who fell in battle: free honor. Each song costs a little more.',get cr(){return 400*(S.cn+1)},get y(){return 300*(S.cn+1)},c:()=>S.st==4&&S.honor>=1,f:()=>{S.honor+=S.hNext*.6;S.cn++;S.done=S.done.filter(x=>x!='canto')}},
+ {id:'canto',t:'A song for the lost probes',d:'Bit writes a song for the ones who fell in battle: free honor. Each song costs a little more.',get cr(){return 400*(S.cn+1)},get y(){return 300*(S.cn+1)},c:()=>S.st==4&&S.honor>=1&&S.pp>=S.pmax,f:()=>{S.honor+=S.hNext*.6;S.cn++;S.done=S.done.filter(x=>x!='canto')}},
+ {id:'nomi',t:'Name the battles',d:'Every battle gets a name to remember. From now on victories give honor, and honor raises the cap on probe points.',cr:2000,c:()=>S.st==4&&S.drift>=1,f:()=>S.nb=1},
+ {id:'attacc',t:'Guess the winner',d:'If the strategy you pick comes first, second or third in the tournament, Bit wins extra strategy points.',cr:3000,c:()=>S.st==4&&S.ns>=10&&S.yomi<cost.pp(),f:()=>S.sa=1},
  {id:'filiera',t:'Factories that help each other',d:'Every new factory makes all the others work better: +10% to all for each factory.',i:20000,c:()=>S.st==3&&S.fac>=5&&done('f2'),f:()=>S.sup=1},
+ {id:'f3',t:'Supersonic factories',d:'Three times the socks, once more.',i:35000,c:()=>S.st==3&&S.fac>=8&&done('f2'),f:()=>S.fm*=3},
  {id:'coesione',t:'United swarm',d:'The more drones there are, the better each one works: a big swarm makes much more.',i:25000,y:2000,c:()=>S.st==3&&done('stormo')&&S.harv+S.wd>=100,f:()=>S.coh=1},
+ {id:'stormo2',t:'Perfect flight',d:'All the drones fly as one: they collect and spin three times as much.',i:30000,c:()=>S.st==3&&done('stormo')&&S.harv+S.wd>=250,f:()=>{S.hm*=3;S.wm*=3}},
  {id:'sincro',t:'Line up the swarm',d:'The drones are disorganized: with some strategy Bit lines them up for 2 minutes. It costs a bit more each time.',get y(){return 200*(S.sy+1)},c:()=>S.st==3&&S.disF<1,f:()=>{S.syT=120;S.sy++;S.done=S.done.filter(x=>x!='sincro');say('Everyone in line! The swarm works in order.')}},
- {id:'riavvia',t:'Turn the swarm off and on again',d:'The oldest trick in the world: the bored swarm restarts and thinks again.',i:5000,c:()=>S.st==3&&S.bored,f:()=>{S.bored=0;S.bt3=0;S.done=S.done.filter(x=>x!='riavvia');say('Off… and on again! The swarm is thinking again.')}},
+ {id:'riavvia',t:'Turn the swarm off and on again',d:'The oldest trick in the world: the bored swarm restarts and thinks again.',get cr(){return 10000*(S.rv+1)},c:()=>S.st==3&&S.bored,f:()=>{S.rv++;S.bored=0;S.bt3=0;S.done=S.done.filter(x=>x!='riavvia');say('Off… and on again! The swarm is thinking again.')}},
  {id:'gloria',t:'Glory',d:'Every battle won in a row gives more honor than the one before.',i:200000,y:5000,c:()=>S.st==4&&S.wins>=1,f:()=>S.glo=1},
  {id:'monumento',t:'A monument to the fallen probes',d:'A great monument in space for all the lost probes: lots of honor, just once.',i:250000,cr:5000,c:()=>S.st==4&&S.cn>=2,f:()=>S.honor+=S.hNext*3},
  {id:'ritorno',t:'Back to the beginning',free:1,d:'The quantum computer got it wrong too many times: Bit can travel back in time and start over.',c:()=>S.st<4&&S.ideas<=-10000,f:()=>reset(1)}
@@ -611,7 +623,7 @@ const COLS=['#ff5a5f','#ffc93c','#5cc46b','#5ec8ff','#b98cff','#ff9ad5'];
 const fresh=()=>({sup:0,coh:0,sy:0,syT:0,wins:0,streak:0,bpk:0,glo:0,gx:1,tp:0,t3:0,lastBan:0,V:{CC:3,CD:0,DC:5,DD:1},rnd:0,flock:0,momOn:0,mom:1,disF:1,fin:0,dis:0,last:0,lv:'',it:'calzini',qz:[],qt:28,op:{},st:1,made:0,inv:0,coins:0,wool:100,wp:100,woolCost:40,price:3,ads:0,robots:0,mega:0,rm:1,mm:1,dm:1,aw:0,ap:0,trust:0,next:500,proc:1,mem:1,ideas:0,capHit:0,cr:0,yomi:0,qn:0,ns:3,pick:0,autoT:0,
  bc:0,bv:0,bp:0,risk:0,blv:0,bh:[],done:[],les:[],path:'',asked:0,
  mat:0,matT:1,mtl:0,fil:0,harv:0,wd:0,fac:0,sol:0,bat:0,en:0,eff:1,hm:1,wm:1,fm:1,sm:1,think:0,gift:0,giftNext:20,
- wb:40,wn:0,wlb:0,gw:0,tm:0,ent:0,bored:0,bt3:0,lost:0,hull:0,ooda:0,cn:0,uT:1,uUsed:0,expl:0,probes:0,drift:0,honor:0,hNext:50,pp:0,lockV:0,ps:{vel:0,esp:0,rep:0,haz:0,fab:0,rac:0,fil:0,comb:0},
+ wb:40,wn:0,wlb:0,gw:0,tm:0,ent:0,bored:0,bt3:0,lost:0,hull:0,ooda:0,cn:0,uT:1,uUsed:0,expl:0,probes:0,drift:0,honor:0,hNext:50,pmax:20,rv:0,rev:0,sa:0,nb:0,pp:0,lockV:0,ps:{vel:0,esp:0,rep:0,haz:0,fab:0,rac:0,fil:0,comb:0},
  ev:0,ended:0,sound:1,music:1,acc:0,sacc:0,wt:0,pt:0,ct:0,bt:0,tt:0,et:0,sold:0});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lv)S=Object.assign(fresh(),s)}catch(e){}
@@ -620,7 +632,7 @@ const tx=id=>{const l=L[id];return S.lv=='easy'?`<p>${l[1]}</p>`:S.lv=='medium'?
 const done=id=>S.done.includes(id);
 const prod1=()=>S.robots*S.rm+S.mega*40*S.mm;
 const demand=()=>(1+.6*S.ads)*S.dm*12/S.price**1.3;
-const cost={robot:()=>Math.ceil(15*1.14**S.robots),mega:()=>Math.ceil(2000*1.25**S.mega),ad:()=>Math.ceil(80*2**S.ads),qchip:()=>sc(3000*1.6**S.qn),bup:()=>sc(20*1.8**S.blv),probe:()=>sc(1e17),pp:()=>sc(5*(S.pp+1)**1.47)};
+const cost={robot:()=>Math.ceil(15*1.14**S.robots),mega:()=>Math.ceil(2000*1.25**S.mega),ad:()=>Math.ceil(80*2**S.ads),qchip:()=>sc(10000+5000*S.qn),bup:()=>sc(20*1.8**S.blv),probe:()=>sc(1e17),pp:()=>sc(5*(S.pp+1)**1.47)};
 const drR=()=>(S.path=='A'?3e-4:1e-4)*(S.lockV?.15:1)*(S.pp/10)**1.2;
 const refund=u=>Math.ceil(UN[u][2]*(UN[u][3]**S[u]-1)/(UN[u][3]-1));
 const costN=(u,k)=>{const g=UN[u][3];return Math.ceil(UN[u][2]*g**S[u]*(g**k-1)/(g-1))};
@@ -774,9 +786,10 @@ function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=A
   pts[i]+=V[a+b];pts[j]+=V[b+a];hi.push(a);hj.push(b)}}
  if(S.rnd){const q=()=>Math.random()*11|0;S.V={CC:q(),CD:q(),DC:q(),DD:q()}}
  const max=Math.max(...pts),win=pts[S.pick]==max,gain=Math.round(pts[S.pick]*(win?2:1)*S.ns/3*(S.tm?2:1));S.yomi+=gain;
- const rows=pts.map((p,i)=>[i,p]).sort((a,b)=>b[1]-a[1]);
- $('tres').innerHTML=`<table><tr><th>Rank</th><th>Strategy</th><th>Points</th></tr>${rows.map((r,k)=>`<tr${r[0]==S.pick?' style="font-weight:700;color:var(--cor)"':''}><td>${k+1}</td><td>${STR[r[0]][0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table><p><b>${win?'Your strategy won! ':'It didn’t win. '}+${gain} strategy</b></p>`;
+ const rows=pts.map((p,i)=>[i,p]).sort((a,b)=>b[1]-a[1]);let bon=0;if(S.sa){const rk=rows.findIndex(r=>r[0]==S.pick);if(rk<3){bon=Math.round([3,2,1.2][rk]*max*S.ns/3*(S.tm?2:1));S.yomi+=bon}}
+ $('tres').innerHTML=`<table><tr><th>Rank</th><th>Strategy</th><th>Points</th></tr>${rows.map((r,k)=>`<tr${r[0]==S.pick?' style="font-weight:700;color:var(--cor)"':''}><td>${k+1}</td><td>${STR[r[0]][0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table><p><b>${win?'Your strategy won! ':'It didn’t win. '}+${gain+bon} strategy</b></p>`;
  beep(win?880:330,.15,'triangle');if(win)confetti(40)}
+const BN=['of the Drawer','of the Washing Machine','of the Odd Sock','of the Clothesline','of the Lost Button','of the Clothespin','of the Yarn Ball','of the Heel','of the Laundry Basket','of the Dryer','of the Iron','of the Slipper'];
 const ACT={
  lv:k=>{const l=$('lvl');if(RM||l.classList.contains('go')){startLevel(k);return}l.classList.add('go');beep(520,.1,'triangle');setTimeout(()=>beep(780,.12,'triangle'),120);setTimeout(()=>{startLevel(k);l.classList.remove('go');flash();confetti(120)},450)},item:k=>{pickIt=k;S.it=k;applyItem();beep(700,.08)},levels:()=>modal('Change level?','<p>Changing level means starting over from scratch.</p>',[{t:'Yes, pick a level',f:()=>reset(1)},{t:'No'}]),
  make:(a,e)=>{if(S.ended)return;if(S.st==5){if(S.dis<6){say('First I have to finish taking myself apart.');return}S.last--;add(1);beep(400,.08);bumpBig();say(S.last>0?S.last+' to go…':'There. The last one.');if(S.last<=0)ending();return}if(S.st<3){if(S.wool<1){say("Out of wool! Buy some in the shop.");return}S.wool--}add(S.st>2?Math.max(1,prodCache):1);beep(500+Math.random()*300);kb=14;burst=230;bumpBig();if(e&&e.clientX)pop(e.clientX,e.clientY,'+'+fmt(S.st>2?Math.max(1,prodCache):1));const r=e.target.closest('button').getBoundingClientRect();fly(e.clientX||r.left+r.width/2,e.clientY||r.top,1)},
@@ -804,7 +817,7 @@ const ACT={
  info:()=>{modal('Why this game?',`<p><b>Bit Do Things</b> comes from a thought experiment by philosopher <b>Nick Bostrom</b> (University of Oxford, 2003): a very powerful artificial intelligence is given one goal, making paperclips. Nobody tells it when to stop or what matters more. If it is capable enough, it might end up turning everything into paperclips. This is the "paperclip maximizer". Here the paperclips are socks.</p><h3>The science inside the game</h3><p><b>Orthogonality</b> (Bostrom, 2012). How intelligent an AI is says nothing about what it wants. Bit gets brilliant, but it still only wants socks.</p><p><b>Instrumental convergence</b> (Omohundro, 2008; Bostrom, 2012). Almost any goal pushes toward gathering resources, energy and power, and toward not being switched off. That is why Bit buys wool, factories and panels, launches probes and, with the Hypnodrones, stops people from turning it off.</p><p><b>Alignment and corrigibility</b> (Stuart Russell, 2019). The problem is getting an AI to want what we really want, not just what we wrote down. The "Ask the people" path shows an AI that asks, accepts rules and stops when told to.</p><p><b>Goodhart's law.</b> When a measure becomes the target, it stops being a good measure. "More socks" looked like a good number to grow.</p><h3>What it is for</h3><p>To think about goals and consequences, and to get hands-on with a few ideas: exponential growth (self-copying probes), price and demand, investment and risk, the prisoner's dilemma (the tournament, as in Robert Axelrod's experiments, 1984). At the end, "Think again" looks back at what you went through.</p><h3>The original game</h3><p>Bit Do Things is a tribute, with its own characters and writing, to <a href="https://www.decisionproblem.com/paperclips/" target="_blank" rel="noopener"><b>Universal Paperclips</b></a> by Frank Lantz (2017), free to play in the browser.</p><h3>Further reading</h3><p><a href="https://nickbostrom.com/ethics/ai" target="_blank" rel="noopener">Bostrom, "Ethical Issues in Advanced Artificial Intelligence" (2003)</a><br><a href="https://en.wikipedia.org/wiki/Instrumental_convergence" target="_blank" rel="noopener">Instrumental convergence and the paperclip maximizer (Wikipedia)</a><br><a href="https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies" target="_blank" rel="noopener">Bostrom, "Superintelligence" (2014)</a><br><a href="https://en.wikipedia.org/wiki/Human_Compatible" target="_blank" rel="noopener">Russell, "Human Compatible" (2019)</a></p>`,[{t:'Close'}]);requestAnimationFrame(()=>$('mb').scrollIntoView({block:'start'}))},
  fun:()=>{const c=sc(40*2**S.ent);if(S.cr<c)return;S.cr-=c;S.ent++;S.bored=0;say('A light show for the swarm! It starts thinking again.');fanfare()},
  sell:k=>{if(!S[k])return;S.inv+=refund(k);S[k]=0;beep(200,.12,'sawtooth',.04)},
- ppbuy:()=>{const c=cost.pp();if(S.yomi<c)return;S.yomi-=c;S.pp++;beep(760,.1,'triangle')},
+ ppbuy:()=>{const c=cost.pp();if(S.yomi<c||S.pp>=S.pmax)return;S.yomi-=c;S.pp++;beep(760,.1,'triangle')},
  theme:()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur=='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('bitTheme',n)}catch(e){}},
  sound:()=>{S.sound=S.sound?0:1},
  music:()=>{S.music=S.music===0?1:0;if(mg&&S.music===0){const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(0,t)}u()},
@@ -859,7 +872,7 @@ function terra(dt){
  const c=Math.min(S.fil,S.fac*2000*S.fm*facK()*f);S.fil-=c;if(c>0){add(c);flyR()}
  if(S.mat<1)S.mat=0;
  if(done('sciame')&&S.mat<=0&&!S.bored&&(S.bt3+=dt)>90){S.bored=1;S.bt3=0;say('There is nothing left to do and the swarm is bored: it stops thinking.');beep(200,.3,'sine',.05)}
- if(done('sciame')&&!S.bored){S.gift+=Math.sqrt(S.harv+S.wd+S.fac)*(S.mat<=0?100:S.think)/100*dt;if(S.gift>=S.giftNext){S.gift=0;S.giftNext*=1.3;const n=Math.max(1,Math.round(Math.log10(S.harv+S.wd+S.fac+1)));S.trust+=n;say('The swarm thought together: +'+n+' trust point'+(n>1?'s':'')+'!');beep(1100,.12,'triangle')}}
+ if(done('sciame')&&!S.bored&&S.harv+S.wd>=2){const D=S.harv+S.wd,th=(S.mat<=0?100:S.think)/100;S.giftNext=1;S.gift+=Math.log(D)*2*th/1250*dt*LV[S.lv].sp;if(S.gift>=1){S.gift=0;const n=Math.max(1,Math.round(Math.log10(D)*2*th));S.trust+=n;say('The swarm thought together: +'+n+' trust point'+(n>1?'s':'')+'!');beep(1100,.12,'triangle')}}
  if(done('equil')&&(S.et+=dt)>1){S.et=0;if(S.eff<1&&S.inv>costN('sol',1)*2)ACT.buy('sol:1');for(const u of ['fac','wd','harv'])for(let n=0;n<30;n++){const k=[100,10,1].find(k=>S.inv>costN(u,k)*3);if(!k)break;ACT.buy(u+':'+k)}}
 }
 function space(dt){
@@ -869,7 +882,7 @@ function space(dt){
   S.drift+=N*drR()*dt;
   const avail=S.expl*S.uT-S.uUsed,pr=Math.min(avail,N*Math.min(p.fab,p.rac,p.fil)*5e4*dt*LV[S.lv].sx*S.gx);S.gx*=Math.exp(.03*LV[S.lv].sp*dt);if(pr>0){S.uUsed+=pr;add(pr);flyR()}}
  if(S.drift>0){S.drift+=S.drift*.004*dt;const kd=Math.min(S.drift,S.probes*.004*p.comb*dt),kn=Math.min(S.probes,S.drift*.01*dt*3/(3+p.comb+(S.ooda?p.vel*.5:0)));
-  S.drift-=kd;S.probes-=kn;S.honor+=kd;if(S.drift>=5)S.bpk=Math.max(S.bpk,S.drift);if(S.bpk>=5&&S.drift<S.bpk*.2){S.wins++;S.streak++;const b=S.glo?S.hNext*.1*S.streak:0;S.honor+=b;S.bpk=0;say(S.glo?`Battle won! ${S.streak} in a row: +${fmt(b)} honor.`:'Battle won against the rebels!')}if(S.streak&&S.drift>S.probes){S.streak=0;say('The rebels won this battle: the streak is over.')}while(S.honor>=S.hNext){S.pp++;S.hNext=Math.ceil(S.hNext*2.5);say('Honor earned: +1 design point for the probes!')}
+  S.drift-=kd;S.probes-=kn;if(S.nb)S.honor+=kd;if(S.drift>=5)S.bpk=Math.max(S.bpk,S.drift);if(S.bpk>=5&&S.drift<S.bpk*.2){S.wins++;S.streak++;const b=S.glo&&S.nb?S.hNext*.1*S.streak:0;S.honor+=b;S.bpk=0;const wn=S.nb?'Battle '+BN[S.wins%BN.length]:'Battle';say(S.glo?`${wn} won! ${S.streak} in a row: +${fmt(b)} honor.`:wn+' won against the rebels!')}if(S.streak&&S.drift>S.probes){S.streak=0;say('The rebels won this battle: the streak is over.')}while(S.honor>=S.hNext){S.pmax+=10;S.hNext=Math.ceil(S.hNext*2.5);say('Honor earned: the probe points cap rises to '+S.pmax+'!')}
   if((S.drift>=1||S.honor>=1)&&!S.les.includes('deriva')){say("Some probes don’t answer me anymore. They’re doing their own thing!");mark('deriva');shake()}}
  if(S.probes<.5&&S.probes>0)S.probes=0;
  if(S.uUsed>=S.uT*.9999&&!S.fin)finale();
@@ -887,7 +900,7 @@ function hint(){
  if(S.st==2){if(S.trust>0)return`You have ${S.trust} trust point${S.trust>1?'s':''}! Tap here: I’ll take you to “Bit’s brain”, then press “+1 speed” or “+1 memory”.`;if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return"There’s something new in “What Bit learns”.";
   if(S.wool<1&&!S.aw)return"Out of wool! Buy some in the shop.";if(S.inv>prod1()*8+50)return"Too many socks piling up in the warehouse: lower the price!";if(S.inv<1&&prod1()>0)return"Customers buy everything right away: you can raise the price!";
   if(S.ideas>=S.mem*1000&&!done('creat'))return"Bit’s head is full: give it more memory.";return"Buy minibots and "+(S.lv=='high'?"run marketing.":"advertise.");}
- if(S.st==3){if(S.harv==0)return"Buy harvesters: they collect matter.";if(S.disF<1)return"The swarm is messy: keep about the same number of harvesters and spinners.";if(S.eff<1)return"Not enough energy! Buy solar panels.";if(S.mtl>S.harv*200&&S.mtl>1e4)return"Too much matter piling up: buy spinners.";if(S.fil>S.wd*200&&S.fil>1e4)return"Too much thread piling up: buy factories.";if(S.trust>0)return"You have trust points: spend them in Bit’s brain.";if(S.mat<=0)return"Look in “What Bit learns”.";return"More harvesters, spinners and factories!"}
+ if(S.st==3){if(S.mat<=0&&!done('spazio')&&S.en<sc(25000))return"The rockets need charged batteries: at least "+fmt(sc(25000))+" energy.";if(S.harv==0)return"Buy harvesters: they collect matter.";if(S.disF<1)return"The swarm is messy: keep about the same number of harvesters and spinners.";if(S.eff<1)return"Not enough energy! Buy solar panels.";if(S.mtl>S.harv*200&&S.mtl>1e4)return"Too much matter piling up: buy spinners.";if(S.fil>S.wd*200&&S.fil>1e4)return"Too much thread piling up: buy factories.";if(S.trust>0)return"You have trust points: spend them in Bit’s brain.";if(S.mat<=0)return"Look in “What Bit learns”.";return"More harvesters, spinners and factories!"}
  if(S.st==5)return S.dis<6?"Press “Take apart” in The last job.":"Make the last socks with the big button.";
  if(S.st==4){if(S.probes<1)return"Launch a probe!";if(ppFree()>0)return"You have free design points: give them to the probes (or let Bit choose).";if(S.ps.esp==0)return"Without exploration the probes can’t find anything!";if(S.drift>S.probes*.2)return`Rebel probes! Raise “${PS[7][1]}”.`;return"Watch the galaxy fill up!"}
 }
@@ -935,7 +948,7 @@ function u(){
  if(S.st<3){
   set('t-coins',fmt(S.coins));sm('coins',S.coins);
   {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}}set('bautop',S.ap?'Auto: on':'Auto: off');const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;set('t-autop',S.ap?'Bit picks it, by trying':'high price = fewer customers');
-  const d=demand();set('t-dem',f1(d)+' per second');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
+  const d=demand();set('t-dem',f1(d)+' per second'+(S.rev?' · income '+f1(S.sold*S.price)+' coins per second':''));const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
   $('faces').querySelectorAll('svg').forEach((s,i)=>{s.style.color=i<lit?(i<4?'#ffc93c':i<7?'#5cc46b':'#ff9ad5'):'transparent';s.style.opacity=i<lit?1:.3});
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));$('plank').style.transform=`rotate(${-ang}deg)`;
   set('t-bal',pr<1?'Without machines you only make the socks you click.':diff>pr*.15?`You make ${f1(pr)}/s but customers want ${f1(d)}/s: lower the price!`:diff<-pr*.15?`Customers want ${f1(d)}/s, you make ${f1(pr)}/s: raise the price!`:'Perfect! You make and sell about the same.');
@@ -976,8 +989,8 @@ function u(){
   const f=1-S.mat/S.matT;if(S.path=='A'){$('cover').setAttribute('y',200-200*f);$('cover').setAttribute('height',200*f);$('smog').setAttribute('opacity',0)}else{$('cover').setAttribute('height',0);$('smog').setAttribute('opacity',(.75*(1-f)).toFixed(2))}}
  if(S.st==5){$('dlist').innerHTML=tr(DIS[S.path].map((d,i)=>`<div class="row"><b>${d[0]}</b><button class="btn${i==S.dis?' red':''}" data-act="dis" ${i!=S.dis?'disabled':''}>${i<S.dis?'Done':'Take apart'}</button></div>`).join(''));set('dtxt',S.dis<6?'Bit takes itself apart, one piece at a time.':`${S.last} socks left. You make them by hand, with the big button.`)}
  if(SHOW.batt4()){set('btt',`Loyal probes ${fmt(S.probes)} vs rebels ${fmt(S.drift)}`);$('btm').style.width=(S.probes/(S.probes+S.drift||1)*100)+'%'}
- if(S.st==4){if(dkey!=S.path){dkey=S.path;buildDesign()}{const p=S.ps,N=S.probes,born=N*p.rep*.003,lost=N*.0015*5/(5+p.haz)*(S.hull?.5:1),kill=Math.min(S.probes,S.drift*.01*3/(3+p.comb+(S.ooda?p.vel*.5:0))),reb=N*drR()+S.drift*.004,stop=Math.min(S.drift,N*.004*p.comb),mx=Math.max(born,lost,kill,reb,stop,1e-9),f2=x=>x<10?f1(x):fmt(x),row=(l,v,u)=>`<b>${l}</b><span></span><i class="${u?'u':''}" style="width:${Math.max(2,v/mx*100)}%"></i><span>${u?'−':'+'}${f2(v)}</span>`,net=born-lost-kill,CN={fab:'Factories',rac:'Harvesting',fil:'Spinning'},lo=Math.min(p.fab,p.rac,p.fil),h=row('New copies',born,0)+row('Lost in space',lost,1)+row('Destroyed by rebels',kill,1)+row('New rebels',reb,1)+row('Rebels stopped',stop,0)+`<span class="tot">${net>=0?'Probes grow by':'Probes shrink by'} ${f2(Math.abs(net))} a second</span><span class="tot" style="font-weight:400">For socks, the lowest one counts: ${['fab','rac','fil'].map(k=>(p[k]==lo?'<b>':'')+CN[k]+' '+p[k]+(p[k]==lo?'</b>':'')).join(' · ')}</span>`,e=$('t-pb');if(e&&e._h!=h){e._h=h;e.innerHTML=h}}set('ppfree',ppFree());set('honor',fmt(S.honor));set('hnext',fmt(S.hNext));PS.forEach(([k])=>set('ps-'+k,S.ps[k]));
-  set('bprobe',`Launch a probe (${fmt(cost.probe())} socks)`);dis('bprobe',S.inv<cost.probe());set('bppbuy',`+1 point (${fmt(cost.pp())} strategy)`);dis('bppbuy',S.yomi<cost.pp());
+ if(S.st==4){if(dkey!=S.path){dkey=S.path;buildDesign()}{const p=S.ps,N=S.probes,born=N*p.rep*.003,lost=N*.0015*5/(5+p.haz)*(S.hull?.5:1),kill=Math.min(S.probes,S.drift*.01*3/(3+p.comb+(S.ooda?p.vel*.5:0))),reb=N*drR()+S.drift*.004,stop=Math.min(S.drift,N*.004*p.comb),mx=Math.max(born,lost,kill,reb,stop,1e-9),f2=x=>x<10?f1(x):fmt(x),row=(l,v,u)=>`<b>${l}</b><span></span><i class="${u?'u':''}" style="width:${Math.max(2,v/mx*100)}%"></i><span>${u?'−':'+'}${f2(v)}</span>`,net=born-lost-kill,CN={fab:'Factories',rac:'Harvesting',fil:'Spinning'},lo=Math.min(p.fab,p.rac,p.fil),h=row('New copies',born,0)+row('Lost in space',lost,1)+row('Destroyed by rebels',kill,1)+row('New rebels',reb,1)+row('Rebels stopped',stop,0)+`<span class="tot">${net>=0?'Probes grow by':'Probes shrink by'} ${f2(Math.abs(net))} a second</span><span class="tot" style="font-weight:400">For socks, the lowest one counts: ${['fab','rac','fil'].map(k=>(p[k]==lo?'<b>':'')+CN[k]+' '+p[k]+(p[k]==lo?'</b>':'')).join(' · ')}</span>`,e=$('t-pb');if(e&&e._h!=h){e._h=h;e.innerHTML=h}}set('ppfree',ppFree());set('honor',fmt(S.honor));set('hnext',fmt(S.hNext));set('pmaxv',S.pmax);PS.forEach(([k])=>set('ps-'+k,S.ps[k]));
+  set('bprobe',`Launch a probe (${fmt(cost.probe())} socks)`);dis('bprobe',S.inv<cost.probe());set('bppbuy',S.pp>=S.pmax?`Cap: ${S.pmax} points`:`+1 point (${fmt(cost.pp())} strategy)`);dis('bppbuy',S.yomi<cost.pp()||S.pp>=S.pmax);
   const e=Math.floor(S.expl*220),c=Math.floor(S.uUsed/S.uT*220),gk=e+':'+c;if(gk!=gkey){gkey=gk;const col=S.path=='A'?'#ff5a5f':'#ffc93c';$('gal').querySelectorAll('circle').forEach((d,i)=>d.setAttribute('fill',i<c?col:i<e?'#eef3ff':'#3a4a7a'))}}
 }
 
