@@ -567,7 +567,7 @@ const sockCol=()=>done('genera')?COLS[Math.random()*COLS.length|0]:ITEMS[S.it].c
 /* suoni */
 let ac;
 /* musica generata, stile lounge/bossa da gioco di simulazione: più brani per fase, cambiano ogni 16 battute */
-const CH={M7:[0,4,7,11],m7:[0,3,7,10],d7:[0,4,7,10],'6':[0,4,7,9],m9:[0,3,7,14],s4:[0,5,7,10],M9:[0,4,11,14]};
+const CH={M7:[0,4,7,11],m7:[0,3,7,10],d7:[0,4,7,10],'6':[0,4,7,9],m9:[0,3,7,14],s4:[0,5,7,10],M9:[0,4,11,14],o7:[0,3,6,9],mM7:[0,3,7,11]};
 const TR={
  sogno:{bpm:68,key:60,st:'dream',pr:[[0,'M7'],[9,'m9'],[5,'M7'],[7,'6']]},
  ninna:{bpm:62,key:65,st:'dream',pr:[[0,'M9'],[4,'m7'],[5,'M7'],[2,'m7']]},
@@ -581,14 +581,18 @@ const TR={
  parco:{bpm:96,key:64,st:'lounge',pr:[[0,'M9'],[5,'M7'],[9,'m7'],[7,'6']]},
  stelle:{bpm:64,key:63,st:'dream',pr:[[0,'M7'],[10,'M7'],[8,'M9'],[10,'6']]},
  orbita:{bpm:76,key:62,st:'lounge',pr:[[0,'M9'],[5,'M7'],[3,'M7'],[7,'s4']]},
+ attesa:{bpm:84,key:57,st:'lounge',pr:[[0,'m9'],[5,'m7'],[8,'M7'],[7,'s4']]},
+ allarme:{bpm:112,key:57,st:'tense',pr:[[0,'m7'],[0,'mM7'],[8,'M7'],[7,'d7']]},
+ corsa:{bpm:104,key:62,st:'tense',pr:[[0,'m9'],[10,'M7'],[8,'M7'],[7,'s4']]},
+ abisso:{bpm:132,key:55,st:'tense',pr:[[0,'m7'],[1,'M7'],[0,'mM7'],[6,'o7']]},
  fine:{bpm:56,key:57,st:'dream',pr:[[0,'m7'],[5,'m7'],[8,'M7'],[7,'s4']]}};
-const PL={1:['sogno','ninna'],2:['negozio','cantiere','salotto','citta'],A3:['nebbia','ingranaggi'],B3:['riciclo','parco','negozio'],A4:['stelle','orbita'],B4:['orbita','stelle'],5:['fine']};
+const PL={1:['sogno','ninna'],2:['negozio','salotto','citta','cantiere'],'2w':['nebbia','attesa'],A3:['allarme','ingranaggi'],B3:['riciclo','parco'],A4:['abisso'],B4:['corsa','orbita'],5:['fine']};
 let mg,mt=0,ms=0,mel=7,mk='',mi=0,nb;
 function music(){if(!ac||ac.state!='running')return;
  if(!mg){mg=ac.createGain();mg.gain.value=0;const d=ac.createDelay(),fb=ac.createGain(),lp=ac.createBiquadFilter();lp.frequency.value=2600;d.delayTime.value=.28;fb.gain.value=.25;mg.connect(lp);lp.connect(ac.destination);lp.connect(d);d.connect(fb);fb.connect(d);d.connect(ac.destination);mt=ac.currentTime;
   nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const c=nb.getChannelData(0);for(let k=0;k<c.length;k++)c[k]=Math.random()*2-1}
  const on=S.sound&&S.music!==0&&S.lv&&!S.ended&&$('lvl').hidden;mg.gain.setTargetAtTime(on?.07:0,ac.currentTime,.4);if(!on){mt=ac.currentTime;return}
- const key=S.st>2&&S.st<5?S.path+S.st:S.st,list=PL[key]||PL[2];if(key!=mk){mk=key;ms=0;mi=Math.random()*list.length|0}
+ const key=S.st>2&&S.st<5?S.path+S.st:S.st==2&&S.asked&&!S.path?'2w':S.st,list=PL[key]||PL[2];if(key!=mk){mk=key;ms=0;mi=Math.random()*list.length|0}
  const T=TR[list[mi%list.length]],e=60/T.bpm/2,A=S.path=='A'&&S.st>2;
  const n=(o,m,d,v,w,att=.015)=>{const os=ac.createOscillator(),g=ac.createGain();os.type=w;os.frequency.value=440*2**((m-69)/12);if(A)os.detune.value=Math.random()*18-9;g.gain.setValueAtTime(0,o);g.gain.linearRampToValueAtTime(v,o+att);g.gain.exponentialRampToValueAtTime(.001,o+d);os.connect(g);g.connect(mg);os.start(o);os.stop(o+d+.05)};
  const ep=(o,m,d,v)=>{n(o,m,d,v,'sine',.02);n(o,m+12,d*.5,v*.18,'triangle',.01)};
@@ -598,8 +602,9 @@ function music(){if(!ac||ac.state!='running')return;
   if(T.st=='bossa'){if(p==0||p==3)n(o,root-24+(p==3?7:0),e*2.5,.5,'triangle');if([0,3,6].includes(p))ch.forEach(m=>ep(o,m,e*1.6,.09));hat(o,p%2?.05:.08)}
   else if(T.st=='swing'){if(p%2==0){const wk=[0,4,7,10+(bar%2)][p/2];n(o,root-24+wk,e*1.8,.5,'triangle')}if(p==3||p==6)ch.forEach(m=>ep(o,m,e*1.2,.08));if(p%2==0)hat(o,.06);else hat(o,.03)}
   else if(T.st=='lounge'){if(p==0||p==4)n(o,root-24+(p==4?7:0),e*3.5,.45,'triangle');if(p==0)ch.forEach(m=>ep(o,m,e*7,.07));if(p==5)ch.slice(1).forEach(m=>ep(o,m+12,e*2,.04));if(p%2==0)hat(o,.03)}
+  else if(T.st=='tense'){n(o,root-24,e*.8,p%4==0?.5:.32,'triangle');n(o,root-12,e*.5,.05,'sawtooth');if(p==0||p==3)n(o,root-36,e*.7,.55,'sine');if(p==0)ch.forEach(m=>n(o,m,e*8,.05,'sine',.5));if(p==4)ch.slice(1).forEach(m=>ep(o,m+12,e*.8,.05));hat(o,p%2?.07:.04)}
   else{if(p==0){ch.forEach(m=>n(o,m,e*9,.06,'sine',.4));n(o,root-24,e*8,.3,'sine',.3)}ep(o,ch[p%4]+12,e*3,.045)}
-  const dens=T.st=='dream'?.0:T.st=='lounge'?.45:.6;
+  const dens=T.st=='dream'?.0:T.st=='lounge'?.45:T.st=='tense'?.35:.6;
   if(Math.random()<dens&&!(p==7&&Math.random()<.5)){mel=Math.max(0,Math.min(13,mel+[-2,-1,-1,1,1,2][Math.random()*6|0]));const pool=[...ch,...ch.map(x=>x+12)].sort((a,b)=>a-b),m=pool[Math.min(pool.length-1,Math.round(mel*pool.length/14))];n(o,m+12,e*(Math.random()<.3?2.6:1.3),.16,'triangle')}
   mt+=e;ms++;if(ms%(8*16)==0)mi++}}
 setInterval(music,150);
