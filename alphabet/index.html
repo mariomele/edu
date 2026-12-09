@@ -168,7 +168,7 @@ body.vg .entry{min-height:0;padding-block:24px 8px}body.vg .entry .intro,body.vg
 .band{padding-block:clamp(36px,5vw,64px)}
 .band h2{font-size:clamp(30px,4vw,44px)}
 .lead{color:var(--soft);margin:10px 0 22px;max-width:68ch}
-body:not([data-view=gioco]) #gioco,body:not([data-view=famiglia]) #famiglia,body:not([data-view=tavola]) #tavola,body:not([data-view=lingue]) #lingue,body[data-view=lingue] .entry,body.vg #viaggio,body.vg #percorsi,body.vg #porte,body.vg #segreto,body[data-view=famiglia] .entry,body[data-view=tavola] .entry{display:none}
+body:not([data-view=gioco]) #gioco,body:not([data-view=famiglia]) #famiglia,body:not([data-view=tavola]) #tavola,body:not([data-view=lingue]) #lingue,body:not([data-view=adulti]) #adulti,body[data-view=adulti] .entry,body[data-view=lingue] .entry,body.vg #viaggio,body.vg #percorsi,body.vg #porte,body.vg #minuscole,body.vg #segreto,body[data-view=famiglia] .entry,body[data-view=tavola] .entry{display:none}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .door{display:grid;gap:6px;padding:22px;border-radius:26px;background:var(--card);box-shadow:0 4px 0 var(--line);color:var(--ink);text-decoration:none;transition:transform .15s var(--ease-out)}
 .door:hover{transform:translateY(-3px)}.door:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -351,13 +351,35 @@ body.guided{padding-bottom:150px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.stamp.pop{animation:none}.toast{transition:none}}
 @media(max-width:600px){.vtog{font-size:0;padding:0 11px}.vtog::first-letter{font-size:18px}.guide{padding:10px 12px}.guide p{font-size:15px}}
+
+.lowsteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;counter-reset:st}
+.lowsteps .door{position:relative}.adu .door,.lowsteps .door{align-content:start}.lowsteps .door small{font-weight:800;color:var(--soft)}
+.adu .door ul{margin:0;padding-left:20px}.adu .door li{margin:4px 0}
+.adu .prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.adu select{font:inherit;font-weight:800;min-height:46px;padding:0 12px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.tile.hint{outline:4px solid var(--focus);outline-offset:3px;animation:hintp 1s ease-in-out infinite alternate}
+@keyframes hintp{to{outline-color:transparent}}
+.secret{margin:6px 0}.secret i{font-style:normal;font-weight:900}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.kk{display:grid;justify-items:center;width:64px;padding:6px 4px 8px;border-radius:14px;background:var(--hl)}.kk svg{width:44px;height:44px}.kk b{font-size:18px}
+.spk[aria-pressed=true]{outline:3px solid var(--deep);outline-offset:2px}
+#printArea{display:none}
+@media print{body.printing>*:not(#printArea){display:none!important}body.printing #printArea{display:block!important}body.printing{background:#fff;padding:0!important}
+ .dip{border:6px double #7a5a2a;border-radius:24px;padding:40px;text-align:center;color:#222;break-inside:avoid}
+ .dip h1{font-size:40px;margin:6px 0 20px}.dip .dk{letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:0}.dip .dn{font-size:44px;font-weight:900;margin:4px 0 16px}
+ .dip .name{background:none;justify-content:center}.dip .df{margin-top:28px;font-size:13px;color:#555}
+ .sheet h1{font-size:30px;margin:0 0 6px}.sheet .nm{margin:0 0 18px;font-size:18px}
+ .sheet .cells{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sheet .cell{border:2px solid #bbb;border-radius:14px;padding:10px;break-inside:avoid}
+ .sheet .cell p{margin:0 0 6px;font-weight:800}.sheet .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .sheet .pair div{border:2px dashed #ccc;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;position:relative}
+ .sheet .pair small{position:absolute;top:4px;left:8px;color:#888}.sheet svg{width:80%;height:80%;color:#cfcfcf}}
 </style>
 </head>
 <body>
 <nav class="menu" aria-label="Sezioni del sito">
   <div class="wrap mrow">
     <a class="brand" href="#top">Il viaggio delle lettere</a>
-    <div class="links"><a href="#viaggio">Il viaggio</a><a href="#percorsi">Le strade</a><a href="#gioco">Gioca</a><a href="#famiglia">Il mondo</a><a href="#tavola">La tavola</a><a href="#lingue">Le lingue</a><a href="#segreto">Perché «alfabeto»</a><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></div>
+    <div class="links"><a href="#viaggio">Il viaggio</a><a href="#percorsi">Le strade</a><a href="#gioco">Gioca</a><a href="#famiglia">Il mondo</a><a href="#tavola">La tavola</a><a href="#lingue">Le lingue</a><a href="#segreto">Perché «alfabeto»</a><a href="#adulti">Per adulti</a><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></div>
     <button class="vtog" id="vTog" type="button" aria-pressed="false">🔊 Leggi per me</button>
   </div>
 </nav>
@@ -411,6 +433,14 @@ body.guided{padding-bottom:150px}
   </div>
 </section>
 
+<section class="band" id="minuscole" aria-label="Da Roma a questa pagina">
+  <div class="wrap">
+    <h2>Da Roma a questa pagina</h2>
+    <p class="lead">Nel viaggio hai visto le maiuscole dei Romani diventare le lettere di oggi. Ma da dove vengono le minuscole che stai leggendo? Ecco le ultime tappe.</p>
+    <div class="lowsteps"><div class="door"><span class="ds" aria-hidden="true">🏛️</span><small>Roma, circa 100 d.C.</small><span>Sui monumenti i Romani scolpivano solo lettere grandi, le maiuscole. Per scrivere in fretta su tavolette di cera e papiri le facevano piccole e veloci, e piano piano si arrotondarono.</span></div><div class="door"><span class="ds" aria-hidden="true">✍️</span><small>La carolina, circa 800 d.C.</small><span>Al tempo di Carlo Magno i monaci copiavano tantissimi libri. Usavano una scrittura piccola, tonda e chiara, con ogni lettera ben distinta: la carolina. È la mamma delle nostre minuscole!</span></div><div class="door"><span class="ds" aria-hidden="true">📜</span><small>Gli umanisti, circa 1400</small><span>In Italia alcuni studiosi trovarono vecchi libri scritti in carolina e pensarono che fosse la scrittura degli antichi Romani. La copiarono con cura: nacque la scrittura umanistica.</span></div><div class="door"><span class="ds" aria-hidden="true">🖨️</span><small>La stampa, circa 1455</small><span>In Germania Gutenberg stampò libri con lettere di metallo che si potevano spostare. Pochi anni dopo, a Venezia, gli stampatori disegnarono le loro lettere copiando la scrittura umanistica: sono le stesse che leggi qui!</span></div></div>
+  </div>
+</section>
+
 <section class="band" id="porte" aria-label="Altre pagine">
   <div class="wrap">
     <h2>Continua a esplorare</h2>
@@ -436,9 +466,11 @@ body.guided{padding-bottom:150px}
       <div class="mgroup"><h3 class="mg">Indovina</h3>
       <button class="mode" data-m="indovina" aria-pressed="false"><span class="mi" aria-hidden="true">𐤏</span><b>Indovina!</b><span>Guarda il segno: che lettera è diventato? Di che epoca è?</span></button>
       <button class="mode" data-m="tempo" aria-pressed="false"><span class="mi" aria-hidden="true">𐤈</span><b>Macchina del tempo</b><span>Metti in fila i segni, dal più antico al più recente</span></button>
-      <button class="mode" data-m="memory" aria-pressed="false"><span class="mi" aria-hidden="true">𐤊</span><b>Memory antico</b><span>Trova le coppie: il segno antico e la lettera di oggi</span></button></div>
+      <button class="mode" data-m="memory" aria-pressed="false"><span class="mi" aria-hidden="true">𐤊</span><b>Memory antico</b><span>Trova le coppie: il segno antico e la lettera di oggi</span></button>
+      <button class="mode" data-m="ascolta" aria-pressed="false"><span class="mi" aria-hidden="true">𐤋</span><b>Ascolta e trova</b><span>Ascolta il nome antico e tocca il segno giusto</span></button></div>
       <div class="mgroup"><h3 class="mg">Crea</h3>
-      <button class="mode" data-m="nome" aria-pressed="false"><span class="mi" aria-hidden="true">𐤔</span><b>Il tuo nome antico</b><span>Scrivi il tuo nome e guardalo come lo scrivevano tremila anni fa</span></button></div>
+      <button class="mode" data-m="nome" aria-pressed="false"><span class="mi" aria-hidden="true">𐤔</span><b>Il tuo nome antico</b><span>Scrivi il tuo nome e guardalo come lo scrivevano tremila anni fa</span></button>
+      <button class="mode" data-m="segreto" aria-pressed="false"><span class="mi" aria-hidden="true">𐤎</span><b>Messaggio segreto</b><span>Decifra una parola scritta in fenicio</span></button></div>
     </div>
     <div class="board" id="board" aria-live="polite"><div class="lvl"><span class="badge" id="gBadge" aria-hidden="true">𐤀</span><div><b id="gLvl">Apprendista</b><span class="bar"><i id="gBar"></i></span><small id="gNext"></small></div></div><div class="score"><span>Punti <b id="gPts">0</b></span><span>Di fila <b id="gRow">0</b></span><span>Record <b id="gBest">0</b></span></div></div>
     <div class="album" id="album"><div class="ahead"><b>Il tuo album dei timbri</b><span id="alN"></span></div><div class="stamps" id="stamps" role="group" aria-label="Il tuo album dei timbri"></div><p class="ahint">Prendi un timbro quando disegni bene una lettera, la indovini o la metti in fila. Tocca un timbro per disegnare quella lettera.</p></div>
@@ -588,6 +620,17 @@ body.guided{padding-bottom:150px}
     <h2>Sai perché si chiama alfabeto?</h2>
     <p class="lead">Le prime due lettere dei Greci erano alfa e beta. Ma dentro di loro ci sono ancora un bue e una casa! Anche in ebraico si dice «àlef-bet», e in arabo un antico ordine delle lettere si chiama «abjad»: a, b, j, d.</p>
     <div class="eq" id="eq"></div>
+  </div>
+</section>
+
+<section class="band room adu" id="adulti">
+  <div class="wrap">
+    <a class="btn back" href="#viaggio">◀ Torna al viaggio</a>
+    <h2>Per insegnanti e genitori</h2>
+    <p class="lead">Il viaggio delle lettere è pensato per bambini dai 6 ai 10 anni. Chi non legge ancora bene può accendere la voce con «🔊 Leggi per me», in alto.</p>
+    <div class="doors"><div class="door"><span class="ds" aria-hidden="true">🧭</span><b>Come usarlo</b><div>Il <b>viaggio guidato</b> porta il bambino in tre passi per ogni lettera: guarda come è cambiata, la ridisegna, mette in fila i suoi segni. Bastano 10–15 minuti. Poi ci sono i giochi liberi e l'album dei timbri da completare.</div></div><div class="door"><span class="ds" aria-hidden="true">🏫</span><b>Idee per la classe</b><div><ul><li>Ogni bambino segue il viaggio dell'iniziale del suo nome e poi lo racconta agli altri.</li><li>Scrivete alla lavagna una parola in fenicio e fatela decifrare, come nel «Messaggio segreto».</li><li>Con «Le parole sorelle», cercate parole simili nelle lingue che si parlano in classe.</li><li>Sulla mappa del mondo, trovate dove si scriveva ogni alfabeto.</li></ul></div></div><div class="door"><span class="ds" aria-hidden="true">🔒</span><b>Privacy</b><div>Il sito non chiede nomi, non raccoglie dati e non ha pubblicità. Punti e timbri restano solo su questo dispositivo. La voce è quella del browser.</div></div><div class="door"><span class="ds" aria-hidden="true">🖨️</span><b>Schede da stampare</b><span>Una scheda con tutte le forme di una lettera, da ricalcare e da copiare. Il diploma si stampa dal gioco «Il tuo nome antico».</span><div class="prow"><label for="shL">Lettera</label><select id="shL"></select><button class="btn go" id="shGo" type="button">🖨️ Stampa la scheda</button></div></div></div>
+    <p class="lead" style="margin-top:22px">Le fonti e le note sono in «Note e fonti», in fondo alla pagina.</p>
+    <button class="btn" id="resetAll" type="button">Azzera punti e timbri</button>
   </div>
 </section>
 
@@ -965,7 +1008,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,table,#railSvg'))retur
 
 /* ---------- game: three ways to play with the letters ---------- */
 const gc=$('#gc'),gx=gc.getContext('2d'),GS=600,MS=200;
-let gm='ordine',gi=0,T=null,ink=[],drawing=false,guideOn=true,hideT=null,shots=[],gDone=false,pts=0,row=0,gQ=null;
+let miss=0,poor=0,ace=0,gm='ordine',gi=0,T=null,ink=[],drawing=false,guideOn=true,hideT=null,shots=[],gDone=false,pts=0,row=0,gQ=null;
 // entry showcase: the chosen letter changes era every couple of seconds while the entry is on screen
 let showI=0,showT=null;
 function showStep(){const k=routeKeys('latino',LET).filter(x=>x!=='nu'),x=k[showI%k.length],sv=$('#showSv'),old=sv.querySelector('svg:not(.out)');
@@ -1028,11 +1071,11 @@ function gStart(){clearTimeout(AT);ink=[];gDone=false;clearTimeout(hideT);guideO
   else quiz();
   if(trace&&$('#gHard').checked)hideT=setTimeout(()=>{guideOn=false;gDraw()},3000);gDraw()}
 function quiz(){T=pick(QPOOL);const era=Math.random()<.4;let opts;
-  if(era){opts=shuffle([T.k,...shuffle(ERAS.filter(k=>k!==T.k)).slice(0,3)]);head('#9a8a78','Di che epoca è?',`domanda ${gi+1}`,`Chi ha scritto così la ${LI[T.l].lab}?`);
+  if(era){opts=shuffle([T.k,...shuffle(ERAS.filter(k=>k!==T.k)).slice(0,miss>=2?1:3)]);head('#9a8a78','Di che epoca è?',`domanda ${gi+1}`,`Chi ha scritto così la ${LI[T.l].lab}?`);
     msg('Guarda bene: è un disegno, un segno inciso sulla pietra o una lettera scritta a pennello?')}
-  else{opts=shuffle([T.l,...shuffle(LETTERS.filter(L=>!L.late&&L.id!==T.l).map(L=>L.id)).slice(0,3)]);head(ST[T.k].c,ST[T.k].n,`domanda ${gi+1}`,'Che lettera è diventato?');
+  else{opts=shuffle([T.l,...shuffle(LETTERS.filter(L=>!L.late&&L.id!==T.l).map(L=>L.id)).slice(0,miss>=2?1:3)]);head(ST[T.k].c,ST[T.k].n,`domanda ${gi+1}`,'Che lettera è diventato?');
     msg('Questo segno, tanto tempo dopo, è diventato una delle nostre lettere. Quale?')}
-  gQ={ok:era?T.k:T.l,era};$('#gCh').innerHTML=opts.map(o=>`<button class="btn ch" data-o="${o}">${esc(era?ST[o].n:LI[o].lab)}</button>`).join('')}
+  gQ={ok:era?T.k:T.l,era};if(miss>=2)msg($('#gMsg').textContent+' '+VT2.easy);$('#gCh').innerHTML=opts.map(o=>`<button class="btn ch" data-o="${o}">${esc(era?ST[o].n:LI[o].lab)}</button>`).join('')}
 function gal(){$('#gal').innerHTML=shots.map(s=>s?`<figure><img src="${s.src}" alt="Il tuo disegno: ${esc(s.cap)}"><figcaption>${esc(s.cap)}</figcaption></figure>`:'').join('')}
 function gReset(){if(ARC[gm])return arc();if(gm!=='ordine'&&T)return;gi=0;shots=[];gal();gStart()}
 function setMode(m){gm=m;gi=0;shots=[];gal();document.querySelectorAll('#modes .mode').forEach(b=>{const on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
@@ -1041,13 +1084,13 @@ function setMode(m){gm=m;gi=0;shots=[];gal();document.querySelectorAll('#modes .
 const svgK=k=>`<svg viewBox="0 0 1000 1000" aria-hidden="true">${pathEl(k)}</svg>`;
 const ARC={
  tempo(){const want=ARC.lid;ARC.lid=null;const okL=id=>LI[id]&&!LI[id].late&&Object.keys(ROUTES).some(r=>hasRoute(r,id)&&routeKeys(r,id).filter(k=>k!=='nu').length>=4);const L=okL(want)?LI[want]:pick(LETTERS.filter(l=>!l.late)),rs=Object.keys(ROUTES).filter(r=>hasRoute(r,L.id)&&routeKeys(r,L.id).filter(k=>k!=='nu').length>=4),
-    order=routeKeys(pick(rs),L.id).filter(k=>k!=='nu');let n=0;
+    order=routeKeys(pick(rs),L.id).filter(k=>k!=='nu');let n=0,bad=0;
   $('#arc').innerHTML=`<h3>Metti in fila la ${esc(L.lab)}</h3><p id="aMsg">Questi segni sono tutti la stessa lettera, in epoche diverse. Tocca per primo il più antico, poi via via fino al più recente.</p><div class="tiles">${shuffle(order).map(k=>`<button class="tile" data-k="${k}" aria-label="Segno misterioso">${svgK(k+'_'+L.id)}<small></small></button>`).join('')}</div><div class="row"><button class="btn go" id="aNext" hidden>Un'altra lettera ▶</button></div>`;
   $('#arc .tiles').onclick=e=>{const b=e.target.closest('.tile:not(.ok)');if(!b||n>=order.length)return;
-   if(b.dataset.k===order[n]){b.classList.add('ok');b.querySelector('small').textContent=`${ST[b.dataset.k].n} · ${ST[b.dataset.k].d}`;b.insertAdjacentHTML('afterbegin',`<b style="background:${ST[b.dataset.k].c}">${n+1}</b>`);b.setAttribute('aria-label',ST[b.dataset.k].n);n++;
+   if(b.dataset.k===order[n]){document.querySelectorAll('#arc .tile.hint').forEach(t=>t.classList.remove('hint'));b.classList.add('ok');b.querySelector('small').textContent=`${ST[b.dataset.k].n} · ${ST[b.dataset.k].d}`;b.insertAdjacentHTML('afterbegin',`<b style="background:${ST[b.dataset.k].c}">${n+1}</b>`);b.setAttribute('aria-label',ST[b.dataset.k].n);n++;
     if(n===order.length){pts+=3;row++;score();cheer($('#arc'));stamp(L.id);$('#aMsg').textContent=pick(['Perfetto, viaggiatore del tempo!','Tutto in ordine: bravissimo!','Esatto! Hai rimesso in fila migliaia di anni.']);$('#aNext').hidden=false;$('#aNext').focus();if(GD.on&&GD.s===2)setTimeout(()=>guide(3),1600);else autoNext($('#aNext'),3500)}
     else $('#aMsg').textContent=n===1?'Giusto! Ora il segno che viene subito dopo.':'Sì! E dopo?'}
-   else{row=0;score();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#aMsg').textContent='Non ancora: questo segno è più giovane. Guarda quale sembra più un disegno.'}};
+   else{row=0;score();b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#aMsg').textContent='Non ancora: questo segno è più giovane. Guarda quale sembra più un disegno.';if(++bad>=2){const h=$(`#arc .tile[data-k="${order[n]}"]`);if(h){h.classList.add('hint');$('#aMsg').textContent+=' '+VT2.tempoHelp}}}};
   $('#aNext').onclick=()=>ARC.tempo()},
  memory(){const ls=shuffle(LETTERS.filter(l=>!l.late&&GL['mo_'+l.id])).slice(0,6),cards=shuffle(ls.flatMap(L=>{const k=pick(['eg','pr','ph','ag'].filter(k=>GL[k+'_'+L.id]));return[{l:L.id,k:k+'_'+L.id,c:ST[k].n},{l:L.id,k:'mo_'+L.id,c:'oggi'}]}));
   let open=[],moves=0,done=0;
@@ -1081,7 +1124,7 @@ $('#gClear').addEventListener('click',()=>{clearTimeout(AT);ink=[];gDone=false;$
 $('#gHard').addEventListener('change',gStart);
 $('#gCh').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||gDone||!gQ)return;gDone=true;const right=b.dataset.o===gQ.ok;
   document.querySelectorAll('#gCh .ch').forEach(c=>{c.disabled=true;if(c.dataset.o===gQ.ok)c.classList.add('ok')});if(!right)b.classList.add('no');
-  if(right){pts+=2;row++;cheer();stamp(T.l)}else row=0;score();
+  if(right){pts+=2;row++;cheer();stamp(T.l);miss=0}else{row=0;miss++}score();
   const L=LI[T.l];msg((right?pick(['Giusto!','Bravissimo!','Esatto, da vero archeologo!']):`Quasi! La risposta giusta è: ${gQ.era?ST[gQ.ok].n:L.lab}.`)+` È la ${L.ph} dei Fenici, ${ST[T.k].n}: ${ST[T.k].d.replace(/\.$/,'')}.`+(right&&row%5===0?` ${row} di fila: sei un campione!`:''));
   $('#gCheck').hidden=false;$('#gCheck').textContent='Prossima domanda ▶';$('#gCheck').focus();autoNext($('#gCheck'),right?2800:4500)});
 $('#gCheck').addEventListener('click',()=>{
@@ -1091,7 +1134,7 @@ $('#gCheck').addEventListener('click',()=>{
   const sc=gScore(),n=sc>=.8?3:sc>=.55?2:sc>=.3?1:0;
   pts+=n;row=n>=2?row+1:0;score();if(n===3)cheer();if(n>=2)stamp(T.l);
   $('#gStars').textContent='★'.repeat(n)+'☆'.repeat(3-n);
-  const good=['Prova a seguire meglio l\'ombra: tocca Cancella e riprova.','Buon inizio! Puoi migliorare: tocca Cancella e riprova.','Molto bene, è quasi uguale!','Perfetto! Sembra scritto da uno scriba.'][n];
+  const good=['Prova a seguire meglio l\'ombra: tocca Cancella e riprova.','Buon inizio! Puoi migliorare: tocca Cancella e riprova.','Molto bene, è quasi uguale!','Perfetto! Sembra scritto da uno scriba.'][n]+adaptDraw(n);
   guideOn=false;gDraw();const src=gc.toDataURL();guideOn=true;gDraw();
   if(gm==='ordine'){shots[gi]={src,cap:ST[T.k].n};msg(good+(last?' Hai disegnato cinquemila anni di storia: guarda il tuo viaggio qui sotto!':''))}
   else{shots.push({src,cap:`${LI[T.l].lab} · ${ST[T.k].n}`});if(shots.length>12)shots.shift();
@@ -1217,9 +1260,9 @@ rs.addEventListener('pointermove',e=>{if(rDrag){V=railV(e);place()}});
 rs.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowUp'?.25:e.key==='ArrowLeft'||e.key==='ArrowDown'?-.25:0;if(!d)return;e.preventDefault();e.stopPropagation();stop();V=Math.max(0,Math.min(keys().length-1,V+d));place()});
 // the game is its own view: same page, the other sections hide while it is open
 // game, family and chart are pages of their own: same document, everything else hides while one is open
-const VIEWS=['gioco','famiglia','tavola','lingue'];
+const VIEWS=['gioco','famiglia','tavola','lingue','adulti'];
 const setView=v=>{v=VIEWS.includes(v)?v:null;const b=document.body;if((b.dataset.view||null)===v)return;b.classList.toggle('vg',!!v);if(v)b.dataset.view=v;else delete b.dataset.view;document.querySelectorAll('.menu .links a').forEach(a=>a.toggleAttribute('aria-current',!!v&&a.getAttribute('href')==='#'+v));if(!v)dispatchEvent(new Event('resize'));if(v==='famiglia')requestAnimationFrame(famCenter)};
-document.addEventListener('click',e=>{const a=e.target.closest('.menu a[href^="#"],a.back,a.enter,a.door');if(!a)return;e.preventDefault();const h=a.getAttribute('href'),v=h.slice(1);setView(v);history.replaceState(null,'',h);if(VIEWS.includes(v)){scrollTo({top:0,behavior:'auto'});return}const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'})});
+document.addEventListener('click',e=>{const a=e.target.closest('.menu a[href^="#"],a.back,a.enter,a.door,a.toview');if(!a)return;e.preventDefault();const h=a.getAttribute('href'),v=h.slice(1);setView(v);history.replaceState(null,'',h);if(VIEWS.includes(v)){scrollTo({top:0,behavior:'auto'});return}const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'})});
 setView(location.hash.slice(1));
 addEventListener('hashchange',()=>fromHash(false));
 let snapT=null;
@@ -1235,14 +1278,14 @@ fromHash(true);
 /* read aloud, stamp album, guided path */
 const VT={"got": "timbro preso", "miss": "timbro da prendere, tocca per disegnarla", "count": "{n} timbri su {t}", "count1": "1 timbro su {t}", "newS": "Nuovo timbro nel tuo album: la {l}!", "step": "Passo {s} di 3", "s0": "Guarda come è nata la {l}: tocca «Avanti nel tempo» e la vedrai cambiare, epoca dopo epoca.", "b0n": "Avanti nel tempo ▶", "b0": "Ora disegnala ▶", "s1": "Ridisegna la {l} come la scrivevano in ogni epoca: segui l'ombra colorata, poi tocca «Ho finito!».", "b1": "Avanti ▶", "s2": "Metti in fila i segni della {l}, dal più antico al più nuovo.", "s2any": "Metti in fila i segni di questa lettera, dal più antico al più nuovo.", "b2": "Finito ▶", "s3": "Bravissimo! Hai fatto tutto il viaggio della {l}: guarda il timbro nuovo nel tuo album.", "b3": "Prossima lettera: {l} ▶", "done": "Fine", "on": "Va bene, adesso leggo io per te.", "ac": [["a.C.", "avanti Cristo"], ["d.C.", "dopo Cristo"]], "lang": "it-IT", "pre": "it"};
 const SY='speechSynthesis' in window?speechSynthesis:null;if(!SY)document.body.classList.add('nospk');
-let VON=store('voice')===1,prio=null,rdT=null;
+let spkB=null,VON=store('voice')===1,prio=null,rdT=null;
 const voiceOf=()=>{const vs=SY.getVoices().filter(v=>v.lang.toLowerCase().startsWith(VT.pre));return vs.find(v=>v.lang.replace('_','-')===VT.lang)||vs[0]};
 const clean=t=>{VT.ac.forEach(([a,b])=>{t=t.split(a).join(b)});return t.replace(/[\u{10000}-\u{10FFFF}]/gu,'').replace(/[ʾʿ]/g,'').replace(/[Ā-ɏḀ-ỿ]/g,c=>c.normalize('NFD')[0]).replace(/[▶◀▼↩✓★✕«»]/g,'').replace(/\s+/g,' ').replace(/([.!?:])\s*\.(\s|$)/g,'$1$2').trim()};
 // kind 'g' (asked for): cuts in; 'a' (automatic): waits for a 'g' still speaking; 'q': always waits its turn
-function say(t,kind='g'){if(!SY||!t)return;t=clean(t);if(!t)return;
+function say(t,kind='g'){if(!SY||!t)return;if(SY.paused){SY.cancel();SY.resume()}t=clean(t);if(!t)return;
   if(kind==='g'||(kind==='a'&&!(prio&&SY.speaking)))SY.cancel();
   const u=new SpeechSynthesisUtterance(t),v=voiceOf();u.lang=VT.lang;if(v)u.voice=v;u.rate=.92;
-  if(kind==='g')prio=u;u.onend=()=>{if(prio===u)prio=null};SY.speak(u)}
+  if(kind==='g')prio=u;u.onend=()=>{if(prio===u)prio=null;if(!SY.speaking&&spkB){spkB.setAttribute('aria-pressed','false');spkB=null}};SY.speak(u)}
 const txtOf=s=>{const e=$(s);return e?e.textContent.trim():''};
 const cardT=()=>[txtOf('#eraName'),txtOf('#title'),txtOf('#chg'),txtOf('#text')].filter(Boolean).join('. ');
 const gameT=()=>$('#arc').hidden?[txtOf('#gTitle'),txtOf('#gMsg')].filter(Boolean).join('. '):[txtOf('#arc h3'),txtOf('#aMsg')].filter(Boolean).join('. ');
@@ -1254,7 +1297,7 @@ watch($('#arc'),()=>document.body.dataset.view==='gioco'&&!$('#arc').hidden,game
 const vtog=$('#vTog'),vset=on=>{VON=on;store('voice',on?1:0);vtog.setAttribute('aria-pressed',on);if(!on&&SY)SY.cancel()};
 vtog.setAttribute('aria-pressed',VON);
 vtog.addEventListener('click',()=>{vset(!VON);if(VON)say(VT.on+' '+(document.body.dataset.view==='gioco'?gameT():''))});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const w=b.dataset.say;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const w=b.dataset.say;if(SY&&SY.speaking&&!SY.paused){SY.pause();b.setAttribute('aria-pressed','true');return}if(SY&&SY.paused){SY.resume();b.setAttribute('aria-pressed','false');return}if(spkB)spkB.setAttribute('aria-pressed','false');if(SY&&SY.paused)SY.cancel();spkB=b;
   say(w==='card'?cardT():w==='game'?gameT():w==='intro'?txtOf('.intro'):w==='guide'?txtOf('#gdTxt'):'')});
 
 let ALB;try{ALB=new Set(JSON.parse(localStorage.getItem('vl-album')||'[]'))}catch(e){ALB=new Set}
@@ -1282,6 +1325,38 @@ $('#guideGo').addEventListener('click',()=>{GD.on=true;GD.l=LET;if(!VON)vset(tru
 new MutationObserver(()=>{if(GD.on&&GD.s===0)$('#gdGo').textContent=$('#next').disabled?VT.b0:VT.b0n}).observe($('#text'),{childList:true});
 $('#gdGo').addEventListener('click',()=>{if(GD.s===0&&!$('#next').disabled)return $('#next').click();if(GD.s<3)return guide(GD.s+1);if(!GD.nx)return guideOff();GD.l=GD.nx;guide(0)});
 $('#gdX').addEventListener('click',guideOff);
+
+const VT2={"findT": "Ascolta e trova", "findQ": "Trova il segno che i Fenici chiamavano «{ph}»: era il disegno di {pic}.", "again": "Riascolta", "findOk": "Giusto! Questo è {ph}, {pic}: oggi è la nostra {l}.", "findNo": "No, questo è {ph}: {pic}. Riascolta e riprova!", "nextQ": "Un altro segno ▶", "sign": "Segno fenicio", "secT": "Messaggio segreto", "secQ": "Questa parola è scritta con le lettere dei Fenici, che si leggono da destra a sinistra. Usa la chiave per scoprire cosa c'è scritto!", "key": "La chiave", "secLbl": "La parola segreta", "secPh": "Scrivi la parola", "check": "Controlla", "nextW": "Un'altra parola ▶", "secYes": "Esatto: c'era scritto {w}! Sei un vero decifratore.", "secNo": "Non ancora. Ricorda: si legge da destra a sinistra!", "secHelp": "Ti aiuto: sotto il primo segno c'è la sua lettera.", "easy": "Ti aiuto: ora le risposte sono solo due.", "easyDraw": "Ti aiuto: tolgo la sfida, così l'ombra resta sempre.", "tryHard": "Bravissimo! Vuoi provare la «Sfida: a memoria»?", "tempoHelp": "Ti aiuto: il segno che brilla è quello giusto.", "dipBtn": "Stampa il diploma", "dipK": "Il viaggio delle lettere", "dipT": "Diploma di piccolo scriba", "dipTo": "Questo diploma va a", "dipTxt": "che ha imparato a scrivere il suo nome come cinquemila anni fa.", "dipSt": "Timbri raccolti: {n} su {t}", "shT": "La {l}: da {pic} a oggi", "shName": "Nome", "shTrace": "Ricalca", "shCopy": "Copia", "words": ["CASA", "MARE", "SOLE", "PANE", "ROSA", "CANE", "NASO", "MELA", "TOPO", "DADO", "PERA", "ORSO", "FOCA", "NOCE", "LIMONE", "PALLA", "TETTO", "LATTE", "MAMMA"], "date": "it-IT", "resetQ": "Vuoi davvero cancellare punti, record e timbri su questo dispositivo?"},fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??'');
+function adaptDraw(n){poor=n<=1?poor+1:0;ace=n===3?ace+1:0;
+  if(poor>=2&&$('#gHard').checked){$('#gHard').checked=false;poor=0;return ' '+VT2.easyDraw}
+  if(ace>=3&&!$('#gHard').checked){ace=0;return ' '+VT2.tryHard}return ''}
+ARC.ascolta=function(){const ls=shuffle(LETTERS.filter(l=>!l.late&&GL['ph_'+l.id])).slice(0,miss>=2?2:4),L=pick(ls),q=fmt(VT2.findQ,{ph:L.ph,pic:L.pic});let wrong=0;
+  $('#arc').innerHTML=`<h3>${VT2.findT}</h3><p id="aMsg">${esc(q)}</p><div class="row"><button class="btn spk" type="button" data-say="game">🔊 ${VT2.again}</button></div><div class="tiles">${ls.map(x=>`<button class="tile" data-l="${x.id}" aria-label="${VT2.sign}">${svgK('ph_'+x.id)}<small></small></button>`).join('')}</div><div class="row"><button class="btn go" id="aNext" hidden>${VT2.nextQ}</button></div>`;
+  if(!VON)say(q);
+  $('#arc .tiles').onclick=e=>{const b=e.target.closest('.tile:not(.ok):not([disabled])');if(!b||!$('#aNext').hidden)return;const x=LI[b.dataset.l];
+   if(x.id===L.id){b.classList.add('ok');b.querySelector('small').textContent=`${x.lab} · ${x.ph}`;pts+=2;row++;miss=0;score();cheer($('#arc'));stamp(L.id);
+    $('#aMsg').textContent=fmt(VT2.findOk,{ph:L.ph,pic:L.pic,l:L.lab});if(!VON)say($('#aMsg').textContent);$('#aNext').hidden=false;autoNext($('#aNext'),3500)}
+   else{row=0;miss++;score();b.disabled=true;b.style.opacity=.45;b.querySelector('small').textContent=x.lab;$('#aMsg').textContent=fmt(VT2.findNo,{ph:x.ph,pic:x.pic});if(!VON)say($('#aMsg').textContent+' '+q);
+    if(++wrong>=2){const h=$(`#arc .tile[data-l="${L.id}"]`);if(h)h.classList.add('hint')}}};
+  $('#aNext').onclick=()=>ARC.ascolta()};
+ARC.segreto=function(){const ws=VT2.words.filter(w=>[...w.toLowerCase()].every(c=>GL['ph_'+c]&&LI[c])),w=pick(ws),lw=w.toLowerCase(),ls=[...new Set(lw)];
+  const extra=shuffle(LETTERS.filter(l=>l.id.length===1&&!l.late&&GL['ph_'+l.id]&&!ls.includes(l.id))).slice(0,3).map(l=>l.id),key=shuffle([...ls,...extra]);let tries=0;
+  $('#arc').innerHTML=`<h3>${VT2.secT}</h3><p id="aMsg">${VT2.secQ}</p><div class="name rtl secret">${[...lw].map(c=>`<span>${svgK('ph_'+c)}<i></i></span>`).join('')}</div><p class="nmL">${VT2.key}</p><div class="keyrow">${key.map(c=>`<span class="kk">${svgK('ph_'+c)}<b>${c.toUpperCase()}</b></span>`).join('')}</div><label class="sr" for="secIn">${VT2.secLbl}</label><input class="nmIn" id="secIn" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${VT2.secPh}"><div class="row" style="margin-top:12px"><button class="btn go" id="secOk" type="button">${VT2.check}</button><button class="btn go" id="aNext" hidden>${VT2.nextW}</button></div>`;
+  const reveal=k=>[...document.querySelectorAll('#arc .secret i')].slice(0,k).forEach((e,i)=>{e.textContent=w[i]});
+  const check=()=>{const v=$('#secIn').value.normalize('NFD').replace(/[̀-ͯ\s]/g,'').toUpperCase();if(!v||!$('#aNext').hidden)return;
+   if(v===w){reveal(w.length);pts+=3;row++;miss=0;score();cheer($('#arc'));stamp(lw[0]);$('#aMsg').textContent=fmt(VT2.secYes,{w});$('#secOk').hidden=true;$('#aNext').hidden=false;autoNext($('#aNext'),4500)}
+   else{row=0;score();tries++;$('#aMsg').textContent=VT2.secNo+(tries>=2?' '+VT2.secHelp:'');if(tries>=2)reveal(Math.min(tries-1,w.length-1))}};
+  $('#secOk').onclick=check;$('#secIn').onkeydown=e=>{if(e.key==='Enter')check()};$('#aNext').onclick=()=>ARC.segreto()};
+// printing: one hidden area that only shows on paper
+const printIt=html=>{let pa=$('#printArea');if(!pa){pa=document.createElement('div');pa.id='printArea';document.body.append(pa)}pa.innerHTML=html;document.body.classList.add('printing');setTimeout(()=>{print();document.body.classList.remove('printing')},80)};
+const nome0=ARC.nome;ARC.nome=function(){nome0();$('#arc').insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:14px"><button class="btn go" id="nmPrint" type="button">🖨️ ${VT2.dipBtn}</button></div>`);
+  $('#nmPrint').onclick=()=>{const n=$('#nmIn').value.trim();if(!n){$('#nmIn').focus();return}
+   printIt(`<div class="dip"><p class="dk">${VT2.dipK}</p><h1>${VT2.dipT}</h1><p>${VT2.dipTo}</p><p class="dn">${esc(n)}</p>${$('#nmOut').innerHTML}<p>${VT2.dipTxt}</p><p>${fmt(VT2.dipSt,{n:ALB.size,t:LETTERS.length})}</p><p class="df">${new Date().toLocaleDateString(VT2.date)} · mariomele.github.io/edu/alphabet</p></div>`)}};
+$('#shL').innerHTML=LETTERS.map(l=>`<option value="${l.id}">${esc(l.lab)}</option>`).join('');
+$('#shGo').addEventListener('click',()=>{const id=$('#shL').value,Lx=LI[id],rt=Object.keys(ROUTES).find(r=>r==='latino'&&hasRoute(r,id))||Object.keys(ROUTES).find(r=>hasRoute(r,id)),ks=routeKeys(rt,id);
+  printIt(`<div class="sheet"><h1>${esc(fmt(VT2.shT,{l:Lx.lab,pic:Lx.pic||'?'}))}</h1><p class="nm">${VT2.shName}: ______________________</p><div class="cells">${ks.map(k=>`<div class="cell"><p>${esc(ST[k].n)}${ST[k].d?' · '+esc(ST[k].d):''}</p><div class="pair"><div><small>${VT2.shTrace}</small><svg viewBox="0 0 1000 1000">${pathEl(k+'_'+id)}</svg></div><div><small>${VT2.shCopy}</small></div></div></div>`).join('')}</div></div>`)});
+$('#resetAll').addEventListener('click',()=>{if(!confirm(VT2.resetQ))return;['vl-pts','vl-best','vl-album'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
+
 }
 </script>
 </body>
