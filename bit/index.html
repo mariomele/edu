@@ -712,6 +712,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       <g clip-path="url(#pc)"><rect id="cover" x="0" y="200" width="200" height="0" fill="url(#str)"/><rect id="smog" x="0" y="0" width="200" height="200" fill="#7d7468" opacity="0"/></g>
       <circle cx="100" cy="100" r="88" fill="none" stroke="#1b2340" stroke-width="5"/>
     </svg>
+    <div class="row" id="eqrow" hidden><div><b>Bit compra da solo</b><small>droni, fabbriche e pannelli che mancano</small></div><button class="btn tog" data-act="eqtg" id="beq" aria-pressed="true">Auto</button></div>
     <div id="units"></div>
     <div class="row swarm" data-show="sciame"><b>Lo sciame: lavora o pensa?</b><small id="thinktxt"></small><div class="swl"><span>Lavora</span><span>Pensa</span></div>
       <input type="range" id="think" min="0" max="100" value="0" aria-label="Quanto pensa lo sciame"><button class="btn red" data-act="fun" id="bfun" style="display:none">Intrattieni lo sciame</button><div class="sws"><div><small>Droni al lavoro</small><b id="sw-w">100%</b></div><div><small>Prossimo punto fiducia</small><div class="meter"><i id="sw-g"></i></div></div></div></div>
@@ -1106,7 +1107,7 @@ const BN=['del Cassetto','della Lavatrice','del Calzino Spaiato','dello Stendino
 const ACT={
  lv:k=>{const l=$('lvl');if(RM||l.classList.contains('go')){startLevel(k);return}l.classList.add('go');beep(520,.1,'triangle');setTimeout(()=>beep(780,.12,'triangle'),120);setTimeout(()=>{startLevel(k);l.classList.remove('go');flash();confetti(120)},450)},item:k=>{pickIt=k;S.it=k;applyItem();beep(700,.08)},levels:()=>modal('Cambiare livello?','<p>Per cambiare livello si ricomincia da capo.</p>',[{t:'Sì, scegli il livello',f:()=>reset(1)},{t:'No'}]),
  make:(a,e)=>{if(S.ended)return;if(S.st==5){if(S.dis<6){say('Prima devo finire di smontare.');return}S.last--;add(1);beep(400,.08);bumpBig();say(S.last>0?'Ancora '+S.last+'…':'Ecco. L\'ultimo.');if(S.last<=0)ending();return}if(S.st<3){if(S.wool<1){say("Niente lana! Comprane un po' nel negozio.");return}S.wool--}add(S.st>2?Math.max(1,prodCache):1);beep(500+Math.random()*300);kb=14;burst=230;bumpBig();if(e&&e.clientX)pop(e.clientX,e.clientY,'+'+fmt(S.st>2?Math.max(1,prodCache):1));const r=e.target.closest('button').getBoundingClientRect();fly(e.clientX||r.left+r.width/2,e.clientY||r.top,1)},
- autotg:()=>{S.atOn=S.atOn===0?1:0;u()},autop:()=>{S.ap=S.ap?0:1;u()},
+ autotg:()=>{S.atOn=S.atOn===0?1:0;u()},eqtg:()=>{S.eqOn=S.eqOn===0?1:0;u()},autop:()=>{S.ap=S.ap?0:1;u()},
  autow:()=>{S.aw=S.aw?0:1;u()},
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<1e4)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
@@ -1193,7 +1194,7 @@ function terra(dt){const T=dt*100;
  // mai bloccati: se manca un anello della catena e non c'è abbastanza per comprarlo, Bit lo trova
  for(const u of ['sol','harv','wd','fac'])if(uOn(u)&&S[u]==0&&S.inv<costN(u,1)){S.inv=costN(u,1);say("Ho trovato qualche calzino in un cassetto!");break}
  power(T);swarm(T);make(dt,Math.max(0,S.pm));S.eff=Math.min(1,Math.max(0,S.pm));
- if(done('equil')&&(S.et+=dt)>1){S.et=0;{const p=POW();if(p.sup<p.dem&&S.inv>costN('sol',1)*2)ACT.buy('sol:1')}for(const u of ['fac','wd','harv'])for(let n=0;n<30;n++){const k=[100,10,1].find(k=>S.inv>costN(u,k)*3);if(!k)break;ACT.buy(u+':'+k)}}
+ if(done('equil')&&S.eqOn!==0&&(S.et+=dt)>1){S.et=0;{const p=POW();if(p.sup<p.dem&&S.inv>costN('sol',1)*2)ACT.buy('sol:1')}for(const u of ['fac','wd','harv'])for(let n=0;n<30;n++){const k=[100,10,1].find(k=>S.inv>costN(u,k)*3);if(!k)break;ACT.buy(u+':'+k)}}
 }
 function newBattle(){const N=S.probes,D=S.drift,ss=Math.max(1,Math.random()*N),rr=Math.max(1,Math.random()*D);let L=Math.min(200,Math.ceil(ss/1e6));if(L==200&&Math.random()<.5)L=Math.ceil(Math.random()*175);const R=Math.min(200,Math.ceil(rr/1e6));S.bn++;
  S.btl={L,R,L0:L,R0:R,u:Math.max(1,Math.min(N,D)/100),t:0,e:0,name:done('nomi')?BN[Math.random()*BN.length|0]+' '+S.bn:'Attacco dei ribelli'+' '+S.bn}}
@@ -1313,7 +1314,7 @@ function u(){
   set('t-mat',fmt(S.mat));$('m-mat').style.width=(S.mat/S.matT*100)+'%';{const p=(1-S.mat/S.matT)*100;set('t-matp',(p>0&&p<1?p.toLocaleString('it-IT',{maximumSignificantDigits:2}):Math.floor(p))+'% già usata')}
   set('t-mtl',fmt(S.mtl));sm('mtl',S.mtl);set('t-fil',fmt(S.fil));sm('fil',S.fil);set('t-inv',fmt(S.inv));sm('inv',S.inv);
   set('t-eff',Math.round(S.eff*100)+'%');{const q=POW(),use={harv:S.harv*.01,wd:S.wd*.01,fac:S.fac*2},mx=Math.max(q.sup,q.dem,1e-9),N={sol:'Pannelli solari',harv:'Raccoglitori',wd:'Filatori',fac:'Fabbriche'},row=(k,v,u)=>`<b>${N[k]}</b><span>${fmt(S[k])}</span><i class="${u?'u':''}" style="width:${Math.max(2,v/mx*100)}%"></i><span>${u?'−':'+'}${f1(v)} MW</span>`,net=q.sup-q.dem,h=row('sol',q.sup,0)+['harv','wd','fac'].map(k=>row(k,use[k],1)).join('')+`<span class="tot">${net>=0?'Avanza':'Manca'} ${f1(Math.abs(net))} MW${S.bat?' · in batteria '+fmt(S.en)+' / '+fmt(S.bat*1e4):''}</span>`,e=$('t-pow');if(e&&e._h!=h){e._h=h;e.innerHTML=h}}{const v=rates(Math.max(0,S.pm)),N={harv:'Raccoglitori',wd:'Filatori',fac:'Fabbriche'},U={harv:'materia',wd:'filo',fac:tr('calzini')},K=['harv','wd','fac'],mx=Math.max(...K.map(k=>v[k]),1e-9),h=K.map(k=>`<b>${N[k]}</b><span>${fmt(S[k])}</span><i style="width:${Math.max(2,v[k]/mx*100)}%"></i><span>${fmt(v[k])} ${U[k]}/s</span>`).join('')+`<span class="tot">Lavoro dei droni ×${f1(work())}${done('sciame')?' · pensano '+S.think+'%':''}${S.disorg?' · sciame disordinato':''}</span>`,e=$('t-sw');if(e&&e._h!=h){e._h=h;e.innerHTML=h}}
-  {const cap=S.mem*1000;set('t-cpu',fmt(S.ideas));set('t-cpus','velocità %s · memoria %s'.replace('%s',S.proc).replace('%s',S.mem));$('m-ideas').style.width=Math.min(100,S.ideas/cap*100)+'%';set('t-ideas','idee '+fmt(S.ideas)+' / '+fmt(cap));$('m-gift').style.width=Math.min(100,(S.gb||0)/1250)+'%';$('m-en').style.width=(S.bat?Math.min(100,S.en/(S.bat*1e4)*100):S.eff*100)+'%'}set('t-en',`sole ${f1(POW().sup)} MW · consumo ${f1(POW().dem)} MW${S.bat?' · in batteria '+fmt(S.en):''}${done('slancio')?' · slancio ×'+f1(Math.max(1,S.pm)):''}`);
+  $('eqrow').hidden=!done('equil');$('beq').setAttribute('aria-pressed',S.eqOn!==0);{const cap=S.mem*1000;set('t-cpu',fmt(S.ideas));set('t-cpus','velocità %s · memoria %s'.replace('%s',S.proc).replace('%s',S.mem));$('m-ideas').style.width=Math.min(100,S.ideas/cap*100)+'%';set('t-ideas','idee '+fmt(S.ideas)+' / '+fmt(cap));$('m-gift').style.width=Math.min(100,(S.gb||0)/1250)+'%';$('m-en').style.width=(S.bat?Math.min(100,S.en/(S.bat*1e4)*100):S.eff*100)+'%'}set('t-en',`sole ${f1(POW().sup)} MW · consumo ${f1(POW().dem)} MW${S.bat?' · in batteria '+fmt(S.en):''}${done('slancio')?' · slancio ×'+f1(Math.max(1,S.pm)):''}`);
  }else if(S.st==5){set('t-dis',S.dis+' su 6');set('t-last',S.last)
  }else{
   set('t-probes',fmt(S.probes));sm('probes',S.probes);set('t-drift',fmt(S.drift));sm('drift',S.drift);
