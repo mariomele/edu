@@ -6,6 +6,7 @@
 <title>Giochi da quaderno · giochi matematici con carta e penna</title>
 <meta name="description" content="Giochi matematici per due persone, da fare con carta e penna o su questo schermo. Ispirati a Math Games with Bad Drawings di Ben Orlin.">
 <meta name="theme-color" content="#fbfaf4">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mariomele.github.io/edu/mathgames/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mariomele.github.io/edu/mathgames/">
@@ -339,6 +340,8 @@ function rotta() {
 $('t-ricomincia').addEventListener('click', () => attuale && avvia(attuale));
 addEventListener('hashchange', rotta);
 rotta();
+// installed as an app: no pinch or double-tap zoom (same as Bit)
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}
 </script>
 </body>
 </html>
