@@ -2,6 +2,14 @@
 
 Small interactive projects to learn by playing. · Piccoli progetti interattivi per imparare giocando.
 
+## bit — Bit Do Things
+
+**English.** An idle game for kids and teens in Italian: Bit, a robot with one job, makes socks, bricks or dresses. Price and demand, a stock market, a prisoner's dilemma tournament, quantum chips, lullaby drones, the Earth and space with self-replicating probes, then a quiet ending that makes you think about artificial intelligence. Three levels (up to 8, up to 16, 16+), with quizzes for the younger ones.
+
+- Gioca / Play: https://mariomele.github.io/edu/bit/
+
+**Italiano.** Un gioco incrementale per bambini e ragazzi: Bit, un robot con un solo compito, fa calzini, mattoncini o vestiti. Prezzo e richiesta, borsa, torneo del dilemma del prigioniero, computer quantistico, droni ninna-nanna, la Terra e lo spazio con le sonde che si copiano, e un finale che fa riflettere sull'intelligenza artificiale. Tre livelli (fino a 8 anni, fino a 16, dai 16), con quiz per i più piccoli.
+
 ## alphabet — The journey of letters · Il viaggio delle lettere
 
 **English.** A website for kids that shows how our letters were born from ancient drawings: from Egyptian hieroglyphs to the Sinai script, Phoenician, archaic and classical Greek, Etruscan, Latin, Cyrillic, Aramaic, Hebrew, Nabataean and Arabic. Each of the 22 Phoenician letters morphs in 3D along its routes; at every fork you can turn onto a branch and come back. It also has games (tracing, guessing, time machine, memory, your name in ancient letters), the family tree of 36 world scripts and the big chart of letters.
