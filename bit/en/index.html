@@ -15,7 +15,7 @@
 <meta property="og:title" content="Bit Do Things">
 <meta property="og:description" content="One robot, one job: make as many socks as possible. An idle game for kids and teens that ends up making you think about artificial intelligence.">
 <meta property="og:url" content="https://mariomele.github.io/edu/bit/en/">
-<meta property="og:image" content="https://mariomele.github.io/edu/bit/og.png">
+<meta property="og:image" content="https://mariomele.github.io/edu/bit/og-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Bit the robot knitting next to a basket full of socks, bricks and dresses. Beside it, the words Bit Do Things and a counter showing a trillion socks made.">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bit Do Things">
 <meta name="twitter:description" content="One robot, one job: make as many socks as possible. An idle game for kids and teens that ends up making you think about artificial intelligence.">
-<meta name="twitter:image" content="https://mariomele.github.io/edu/bit/og.png">
+<meta name="twitter:image" content="https://mariomele.github.io/edu/bit/og-en.png">
 <meta name="claude:search" content="Idle game for kids and teens where an AI robot named Bit has to make as many socks as possible. Three levels (easy up to age 8, medium up to 16, hard from 16 up), a shop with price and demand, a stock market, a prisoner’s dilemma tournament, a quantum computer, drones that put the world to sleep, Earth and space with probes. A colorful idle game that ends up making you think about artificial intelligence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
@@ -75,6 +75,9 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .stagein{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--sp-5);align-items:end;max-width:1200px;margin:var(--sp-2) auto 0}
 .scenewrap{display:grid;gap:var(--sp-2)}
 #scene{width:100%;height:auto;display:block;overflow:visible}
+.bubble.think{font-style:italic;color:color-mix(in oklch,var(--navy) 70%,var(--sky))}.bubble.think::before{content:"✦ ";font-style:normal;color:var(--coral-deep)}
+.brainglow{animation:pulse 1.6s var(--ease-in-out) 3}
+.hint{cursor:pointer}
 .bubble{justify-self:start;margin-left:18%;background:var(--white);color:var(--navy);border:3px solid var(--navy);border-radius:20px;padding:10px 16px;font-weight:700;max-width:min(440px,78%);min-height:3.1em;position:relative;box-shadow:0 4px 0 var(--navy);text-wrap:balance}
 .bubble::after{content:"";position:absolute;left:24%;bottom:-14px;border:12px solid transparent;border-top-color:var(--navy);border-bottom:0}
 .bubble.pop{animation:pop .3s var(--ease-out)}
@@ -319,7 +322,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="row" data-show="mega"><div><b>Super factories: <span id="mega">0</span></b><small id="mtxt"></small></div><button class="btn" data-act="mega" id="bmega">Buy</button></div>
   </section>
 
-  <section class="card" data-show="s2">
+  <section class="card" data-show="s2" id="brain">
     <div class="ch"><span class="emb" style="--hue:var(--lilac)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.5 1.5 2.6V17h4v-.5c0-1.1.7-2 1.5-2.6A6 6 0 0 0 12 3z"/></svg></span><h2>Bit’s brain</h2></div><p>The more people trust Bit, the more points you get to make it think faster or remember more.</p>
     <div class="row"><div><b>Trust points</b><small id="next"></small></div><span class="num" id="trust">0</span></div>
     <div class="row"><div><b>Speed: <span id="proc">1</span></b><small id="proctxt"></small></div><button class="btn" data-act="proc" id="bproc">+1 speed</button></div>
@@ -579,7 +582,10 @@ function flash(){if(RM)return;const f=$('flash');f.classList.remove('on');void f
 function banner(t){const b=$('banner');b.textContent=tr(t);if(RM)return;b.classList.remove('on');void b.offsetWidth;b.classList.add('on')}
 function rain(){const r=$('rain');if(RM||r.childElementCount)return;let h='';for(let i=0;i<22;i++)h+=`<svg viewBox="0 0 40 50" style="left:${Math.random()*100}%;width:${18+Math.random()*26}px;color:${COLS[i%6]};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*16}s;--r:${Math.random()*720-360}deg"><use href="#sock"/></svg>`;r.innerHTML=h}
 function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
-function say(t){const b=$('bubble');b.textContent=tr(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');S.ct=-4}
+const THV=['Pondering','Distilling','Ruminating','Mulling','Noodling','Cogitating','Percolating','Musing','Scheming','Brewing','Knitting','Untangling','Optimizing','Daydreaming','Conjuring'],THO={"1": ["striped socks", "a giant ball of yarn", "jumping sheep", "a world made of wool"], "2": ["the right price", "what kids like", "the next idea", "how many customers will come", "the stock market", "a tournament strategy", "sock colours"], "2w": ["what people want", "how not to be switched off", "what “enough” means"], "A3": ["the Earth's matter", "how much a mountain weighs", "the silence"], "B3": ["waste to recycle", "clean landfills", "sun and batteries"], "A4": ["the stars", "how a probe copies itself", "how much matter is up there"], "B4": ["planets to serve", "faraway galaxies", "rogue probes"], "5": ["memories", "the last sock"]};
+$('hint').addEventListener('click',()=>{if(S.st==2&&S.trust>0){const b=$('brain');b.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});b.classList.remove('brainglow');void b.offsetWidth;b.classList.add('brainglow')}});
+function think(){const k=S.st==1?'1':S.st==2?(S.asked&&!S.path?'2w':'2'):S.st==5?'5':S.path+S.st,o=THO[k]||THO['2'],x=o[Math.random()*o.length|0];say(S.st==1?'Dreaming of '+x+'…':THV[Math.random()*THV.length|0]+'… '+x);$('bubble').classList.add('think')}
+function say(t){const b=$('bubble');b.classList.remove('think');b.textContent=tr(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');S.ct=-4}
 
 /* finestre */
 const MQ=[];let mopen=0;
@@ -697,7 +703,7 @@ function step(dt){
  if(S.st>1){let g=0;while(S.made>=S.next){S.trust++;S.next=Math.ceil(S.next*(S.st>2?10:1.6));g++}if(g){fanfare();say(`People trust Bit more: +${g} trust point${g>1?'s':''}!`)}}
  if(S.st==2&&S.made>=sc(250000)&&!S.asked){S.asked=1;S.qt=99;shake();say(LINES.worry[0])}
  if(S.st>2&&S.st<5){const fr=S.st==3?Math.log10(1+S.matT-S.mat)/Math.log10(S.matT):Math.log10(1+S.uUsed)/Math.log10(S.uT),ev=EV[S.path+S.st][S.ev];if(ev&&fr>=ev[0]){S.ev++;say(ev[1]);shake();beep(220,.3,'sawtooth',.04)}}
- if((S.ct+=dt)>7){S.ct=0;const pool=S.st>2?LINES[S.path+S.st]:S.st>1?(S.asked&&!S.path?LINES.worry:done('parole')&&Math.random()<.5?LINES.poem:LINES[2]):null;if(pool)say(pool[Math.random()*pool.length|0])}
+ if((S.ct+=dt)>7){S.ct=0;if(S.st==1||Math.random()<.4){think();S.ct=0;return}const pool=S.st>2?LINES[S.path+S.st]:S.st>1?(S.asked&&!S.path?LINES.worry:done('parole')&&Math.random()<.5?LINES.poem:LINES[2]):null;if(pool)say(pool[Math.random()*pool.length|0])}
 }
 function terra(dt){
  // mai bloccati: se manca un anello della catena e non c'è abbastanza per comprarlo, Bit lo trova
@@ -738,7 +744,7 @@ const rate=(id,v)=>{const e=$(id);if(!e)return;const a=Math.abs(v),t=a<.05?'stea
 let pkey='-',tkey='-',dkey='-',rkey='-',ukey='-',gkey='-',tilekey='-';
 function hint(){
  if(S.st==1){if(S.wool<1)return"Out of wool! Buy some in the shop.";if(S.robots==0&&S.coins>=cost.robot())return"You have enough coins for a minibot!";if(S.made<10)return"Click the giant sock!";return"Keep making socks… and watch Bit."}
- if(S.st==2){if(S.trust>0)return"You have trust points: spend them in “Bit’s brain”.";if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return"There’s something new in “What Bit learns”.";
+ if(S.st==2){if(S.trust>0)return`You have ${S.trust} trust point${S.trust>1?'s':''}! Tap here: I’ll take you to “Bit’s brain”, then press “+1 speed” or “+1 memory”.`;if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return"There’s something new in “What Bit learns”.";
   if(S.wool<1&&!S.aw)return"Out of wool! Buy some in the shop.";if(S.inv>prod1()*8+50)return"Too many socks piling up in the warehouse: lower the price!";if(S.inv<1&&prod1()>0)return"Customers buy everything right away: you can raise the price!";
   if(S.ideas>=S.mem*1000&&!done('creat'))return"Bit’s head is full: give it more memory.";return"Buy minibots and advertise.";}
  if(S.st==3){if(S.harv==0)return"Buy harvesters: they collect matter.";if(S.disF<1)return"The swarm is messy: keep about the same number of harvesters and spinners.";if(S.eff<1)return"Not enough energy! Buy solar panels.";if(S.mtl>S.harv*200&&S.mtl>1e4)return"Too much matter piling up: buy spinners.";if(S.fil>S.wd*200&&S.fil>1e4)return"Too much thread piling up: buy factories.";if(S.trust>0)return"You have trust points: spend them in Bit’s brain.";if(S.mat<=0)return"Look in “What Bit learns”.";return"More harvesters, spinners and factories!"}
