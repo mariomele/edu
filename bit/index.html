@@ -27,17 +27,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · macrostructure: Workbench (tabellone di gioco) · genre: playful · theme: custom "laboratorio di maglia giocattolo"
- * paper oklch(97.5% .02 85) · accent oklch(63% .2 25) corallo + oklch(53% .13 245) cielo · Fredoka + Nunito
- * axes: light / rounded-sans / warm · firma: toppe di stoffa cucite, scena con lo stendino nell'header
+ * paper: tinta chiara del cielo dell'oggetto (calzini azzurro, mattoncini verde, vestiti rosa) · accent oklch(63% .2 25) corallo + oklch(53% .13 245) cielo · Fredoka + Nunito
+ * axes: light / rounded-sans / cool · firma: toppe di stoffa cucite, scena con lo stendino nell'header
  * Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 */
 :root{color-scheme:light dark;
  --navy:oklch(26% .05 268);--white:oklch(100% 0 0);
- --paper:light-dark(oklch(97.5% .02 85),oklch(19% .035 258));
+ --paper:light-dark(oklch(96.5% .022 245),oklch(19% .035 258));
  --ink:light-dark(oklch(26% .05 268),oklch(95% .015 260));
  --muted:light-dark(oklch(40% .04 265),oklch(82% .03 260));
  --line:light-dark(oklch(26% .05 268),oklch(72% .06 260));
  --card:light-dark(oklch(100% 0 0),oklch(25% .04 258));
- --soft:light-dark(oklch(95.5% .045 88),oklch(30% .045 258));
+ --soft:light-dark(oklch(93.5% .035 245),oklch(30% .045 258));
  --sky:light-dark(oklch(53% .13 245),oklch(38% .1 250));
  --coral:oklch(63% .2 25);--coral-deep:oklch(53% .19 25);--mustard:oklch(86% .16 85);
  --mint:oklch(80% .13 150);--lilac:oklch(80% .1 300);--aqua:oklch(84% .09 220);--peach:oklch(84% .09 50);
@@ -49,8 +49,8 @@
  --font-display:Fredoka,Nunito,system-ui,sans-serif;--font-body:Nunito,system-ui,sans-serif;
  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-body[data-it=mattoncini]{--sky:light-dark(oklch(50% .13 150),oklch(34% .09 155));--coral:oklch(66% .19 45);--coral-deep:oklch(52% .18 40)}
-body[data-it=vestiti]{--sky:light-dark(oklch(52% .16 350),oklch(36% .12 350));--coral:oklch(66% .19 350);--coral-deep:oklch(52% .2 350)}
+body[data-it=mattoncini]{--paper:light-dark(oklch(96.5% .025 150),oklch(19% .035 258));--soft:light-dark(oklch(93.5% .04 150),oklch(30% .045 258));--sky:light-dark(oklch(50% .13 150),oklch(34% .09 155));--coral:oklch(66% .19 45);--coral-deep:oklch(52% .18 40)}
+body[data-it=vestiti]{--paper:light-dark(oklch(96.5% .02 350),oklch(19% .035 258));--soft:light-dark(oklch(93.5% .035 350),oklch(30% .045 258));--sky:light-dark(oklch(52% .16 350),oklch(36% .12 350));--coral:oklch(66% .19 350);--coral-deep:oklch(52% .2 350)}
 body[data-path=A]{--eye:oklch(70% .25 340)}body[data-path=B]{--eye:oklch(88% .16 90)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{overflow-x:clip}
@@ -90,7 +90,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .btn:focus-visible,.chip:focus-visible,.lvb:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .btn.ghost{background:var(--white)}.btn.sm{min-width:44px;padding:2px 10px;font-size:22px}.btn.red,.btn.opt.red{background:var(--coral-deep);color:var(--white)}
 .btn.opt{white-space:normal;text-align:left;flex:1 1 100%;font-size:19px;padding:10px 16px;background:var(--soft);color:var(--ink);border-color:var(--line);box-shadow:0 4px 0 var(--line)}
-.make{font-size:clamp(24px,3vw,32px);background:var(--coral);color:var(--white);border-radius:26px;padding:16px 30px;box-shadow:0 7px 0 var(--navy);display:inline-flex;align-items:center;gap:12px;margin:var(--sp-2) 0 2px}
+.make{font-size:clamp(24px,3vw,32px);background:var(--coral-deep);color:var(--white);border-radius:26px;padding:16px 30px;box-shadow:0 7px 0 var(--navy);display:inline-flex;align-items:center;gap:12px;margin:var(--sp-2) 0 2px}
 .make svg{width:44px;height:54px;transition:transform .2s var(--ease-out)}.make:hover:not(:disabled) svg{transform:rotate(-14deg)}
 .make:active:not(:disabled){transform:translateY(5px) scale(.98);box-shadow:0 2px 0 var(--navy)}
 

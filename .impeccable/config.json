@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-09T03:10:52.224Z",
         "reason": "Claude: .panel has padding clamp(16px,2.4vw,28px), verified 16-28px inset in browser screenshots; detector misreads clamp()"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "bit/index.html"
+        ],
+        "createdAt": "2026-12-09T03:16:31.989Z",
+        "reason": "Claude: the .stage scene (robot, clothesline, floor) is meant to stand on the bottom border; sides have max(4vw,16px) padding, checked in browser"
       }
     ]
   }
