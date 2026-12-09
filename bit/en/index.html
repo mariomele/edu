@@ -976,7 +976,7 @@ const STR=[
 const STOCKS=['Fluffy Sheep Mills','Slipper & Sons','Woolly Wonders Inc.','Buttons & Co','Flying Slippers'];
 const P=[
  {id:'dati',t:'Look at 10,000 socks',d:'Bit studies sock photos: every robot works 25% more.',i:750,c:()=>1,f:()=>S.rm+=.25,l:'dati'},
- {id:'rev',t:'Count the coins',d:'Bit works out how many coins it earns every second.',i:500,c:()=>S.st==2,f:()=>S.rev=1},
+
  {id:'creat',t:'Get inspired',d:'When its head is full of ideas, Bit makes creativity.',i:1000,c:()=>S.capHit},
  {id:'parole',t:'Read lots of books',d:'Bit writes poems about socks. People love them: +1 trust.',cr:10,c:()=>done('creat'),f:()=>addT(1),l:'parole'},
  {id:'filastr',t:'Sock nursery rhymes',d:'Bit makes up rhymes that children sing at school. +1 trust.',cr:50,c:()=>done('parole'),f:()=>addT(1)},
@@ -1451,7 +1451,7 @@ $('gal').innerHTML=GAL.map(g=>`<circle cx="${g[0].toFixed(1)}" cy="${g[1].toFixe
 const tag=`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M4 10Q4 4 10 4H80L106 32L80 60H10Q4 60 4 54Z" fill="var(--yel)" stroke="#1b2340" stroke-width="4" stroke-linejoin="round"/><circle cx="84" cy="32" r="5" fill="var(--card)" stroke="#1b2340" stroke-width="3"/><text id="tagv" x="42" y="44" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#1b2340">3</text></svg>`;
 const seesaw=`<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M88 86L100 56L112 86Z" fill="var(--line)"/><g id="plank"><rect x="10" y="46" width="180" height="8" rx="4" fill="var(--cor)" stroke="#1b2340" stroke-width="2"/><use href="#sock" x="22" y="14" width="26" height="32" style="color:var(--yel)"/><use href="#sock" x="40" y="18" width="22" height="28" style="color:var(--sock-blue)"/><circle cx="160" cy="36" r="10" fill="var(--yel)" stroke="#1b2340" stroke-width="2.5"/><circle cx="174" cy="38" r="8" fill="var(--yel)" stroke="#1b2340" stroke-width="2.5"/></g><text x="35" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">make</text><text x="167" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">sell</text></svg>`;
 const TILES={
- 12:()=>`<div class="tile k12"><span class="tl">$</span><span class="tv" id="t-coins">0</span><span class="r" id="r-coins"></span></div>
+ 12:()=>`<div class="tile k12"><span class="tl">$</span><span class="tv" id="t-coins">0</span><span class="r" id="r-coins"></span><small id="t-inc"></small></div>
  <div class="tile k12"><span class="tl">Price</span><div class="kpr"><button class="kb" type="button" data-act="pdown" aria-label="Lower the price">−</button>${tag}<button class="kb" type="button" data-act="pup" aria-label="Raise the price">+</button><button class="btn tog" data-act="autop" id="bautop" aria-pressed="true" hidden>Auto</button></div><small id="t-autop"></small></div>
  <div class="tile k12 wide kbal"><span class="tl">Making or selling more?</span><div class="kbr">${seesaw}<div class="kdm"><div class="faces" id="faces">${Array.from({length:10},()=>'<svg viewBox="0 0 20 20"><use href="#face"/></svg>').join('')}</div><small>Demand: <b id="t-dem">0</b></small></div></div><span class="say" id="t-bal"></span></div>
  <div class="tile k12"><span class="tl">Warehouse</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span></div>
@@ -1498,9 +1498,9 @@ function u(){
  const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());deco();for(const k in prev)delete prev[k]}
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
  if(S.st<3){
-  set('t-coins',fmt(S.coins));sm('coins',S.coins);
+  set('t-coins',fmt(S.coins));set('t-inc','sales: $'+f1((S.sold||0)*S.price)+'/s');sm('coins',S.coins);
   {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}};const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;set('t-autop',S.ap?'Bit picks it, by trying':'high price = fewer customers');
-  const d=sr();set('t-dem',Math.round(demand()*10)+'% · '+f1(d)+' socks/s'+(S.rev?' · income $'+f1(S.sold*S.price)+'/s':''));const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
+  const d=sr();set('t-dem',Math.round(demand()*10)+'% · '+f1(d)+' socks/s');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
   $('faces').querySelectorAll('svg').forEach((s,i)=>{s.style.color=i<lit?(i<4?'#ffc93c':i<7?'#5cc46b':'#ff9ad5'):'transparent';s.style.opacity=i<lit?1:.3});
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));$('plank').style.transform=`rotate(${-ang}deg)`;
   set('t-bal',pr<1?'Without machines you only make the socks you click.':diff>pr*.15?`You make ${f1(pr)}/s but customers want ${f1(d)}/s: lower the price!`:diff<-pr*.15?`Customers want ${f1(d)}/s, you make ${f1(pr)}/s: raise the price!`:'Perfect! You make and sell about the same.');
