@@ -488,7 +488,9 @@ html{touch-action:manipulation}
  .kbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:var(--sp-2)}
  .kbar>*{flex:none}
  .top{padding-block:var(--sp-1);flex-wrap:nowrap;gap:var(--sp-2)}
- .brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .brand h1{font-size:18px;white-space:nowrap}.brand svg{width:22px}
+ #lvtxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tbtn{gap:var(--sp-1)}.tbtn>.pill,.tgrp>*{min-width:44px;min-height:44px;padding:0;justify-content:center}.tbtn>.tgrp{flex-wrap:nowrap;padding:0;gap:var(--sp-1);background:none;border:0;box-shadow:none}
  .tbtn{flex-wrap:nowrap}
  .tiles>.tile,.tiles>.tile.k12{flex:1 1 28%;padding:8px}
  .tiles>.tile.wide,.tiles>.tile.k12.wide{flex-basis:100%}
@@ -498,6 +500,7 @@ html{touch-action:manipulation}
  .tiles .r{font-size:12px}
  .tiles .tile .tl{font-size:13px;gap:4px}.tiles .ti{width:20px;height:20px}
 }
+@media(max-width:419px){.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </style>
