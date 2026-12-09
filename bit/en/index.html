@@ -159,7 +159,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .qc{display:flex;gap:8px;flex-wrap:wrap;margin:var(--sp-2) 0}.qc span{width:26px;height:26px;border-radius:6px;border:2px solid var(--line);background:var(--aqua)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:var(--sp-2)}td,th{padding:4px 8px;text-align:left;border-bottom:1px solid color-mix(in oklch,var(--line) 25%,transparent)}td.n{text-align:right;font-variant-numeric:tabular-nums}
 .why{margin-top:var(--sp-3);border-top:2px dashed var(--line);padding-top:var(--sp-2)}.why summary{cursor:pointer;font-weight:700;color:var(--link);padding:var(--sp-2) 0;border-radius:8px}.why summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.why p{margin:8px 0}.strl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0;font-size:15px}.strl dt{font-weight:700}.strl dd{margin:0;color:var(--muted)}
-.btn.tog{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:16px;padding:4px 12px 4px 8px;min-width:0}.btn.tog::before{content:"";flex:none;width:32px;height:20px;border-radius:10px;border:2px solid currentColor;background:radial-gradient(circle at 8px 50%,currentColor 5px,transparent 6px)}.btn.tog[aria-pressed="false"]{background:none;color:var(--muted);box-shadow:none;border:2px dashed var(--muted)}.btn.tog[aria-pressed="true"]{background:var(--mustard);color:var(--navy);border-color:var(--navy)}.btn.tog[aria-pressed="true"]::before{background:radial-gradient(circle at calc(100% - 8px) 50%,var(--mustard) 5px,transparent 6px) var(--navy)}
+.wmap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:var(--sp-1);max-width:300px;margin:var(--sp-3) 0}.wmap i{aspect-ratio:1;border-radius:4px;background:var(--soft);display:grid;place-items:center;color:var(--navy)}.wmap i.d{background:var(--mint)}.wmap i.h{outline:3px solid var(--cor);outline-offset:-1px}.wmap i svg{width:70%;height:70%;fill:var(--mustard);stroke:var(--navy);stroke-width:1.5}.wmap i.d svg{fill:var(--navy)}.wart{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-2) 0}.wart .btn.tog{white-space:normal;text-align:left}.wart small{display:block;color:inherit;font-weight:600}.btn.tog{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:16px;padding:4px 12px 4px 8px;min-width:0}.btn.tog::before{content:"";flex:none;width:32px;height:20px;border-radius:10px;border:2px solid currentColor;background:radial-gradient(circle at 8px 50%,currentColor 5px,transparent 6px)}.btn.tog[aria-pressed="false"]{background:none;color:var(--muted);box-shadow:none;border:2px dashed var(--muted)}.btn.tog[aria-pressed="true"]{background:var(--mustard);color:var(--navy);border-color:var(--navy)}.btn.tog[aria-pressed="true"]::before{background:radial-gradient(circle at calc(100% - 8px) 50%,var(--mustard) 5px,transparent 6px) var(--navy)}
 .cc .miss{font-style:normal;font-weight:400;opacity:.8}.pay{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1);font-size:14px;margin:8px 0}.pay span{background:var(--soft);border-radius:8px;padding:4px 8px;text-align:center}.pay b{padding:4px}
 input[type=range]{width:100%;accent-color:var(--coral-deep);height:44px}
 .pic{width:100%;max-width:280px;display:block;margin:8px auto}
@@ -554,7 +554,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <section class="stage knit" id="stage">
   <div class="top">
     <div class="brand"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg><h1>Bit Do Things</h1></div>
-    <div class="tbtn"><button class="pill" data-act="levels" id="lvchip" title="Level: change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg><span id="lvtxt">Level</span></button><button class="ib" data-act="map" id="mapbtn" aria-label="How it works" title="How it works" aria-expanded="false" aria-controls="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8V15"/><circle cx="12" cy="18.5" r=".8" class="f"/></svg></button><span class="tgrp"><button class="ib" data-act="sound" id="snd" aria-label="Sounds" aria-pressed="true" title="Sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" class="f"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button><button class="ib" data-act="music" id="mus" aria-label="Music" aria-pressed="true" title="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.8" class="f"/><circle cx="17.5" cy="16" r="2.8" class="f"/><path class="off" d="M3 3l18 18"/></svg></button><span class="opt"><button class="ib" type="button" id="optb" aria-haspopup="true" aria-expanded="false" aria-controls="optm" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="5" cy="12" r="2"/><circle class="f" cx="12" cy="12" r="2"/><circle class="f" cx="19" cy="12" r="2"/></svg></button><div class="optm" id="optm" role="menu" hidden><button class="mi" type="button" data-act="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="f" d="M12 3a9 9 0 0 1 0 18z"/></svg>Light or dark</button><button class="mi" type="button" data-act="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" class="f"/></svg>Why this game?</button><button class="mi" type="button" data-act="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>Start over</button><a class="mi" href="../" lang="it" hreflang="it"><span class="lang" aria-hidden="true">IT</span>Gioca in italiano</a></div></span></span></div>
+    <div class="tbtn"><button class="pill" data-act="levels" id="lvchip" title="Level: change"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg><span id="lvtxt">Level</span></button><button class="ib" data-act="map" id="mapbtn" aria-label="How it works" title="How it works" aria-expanded="false" aria-controls="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8V15"/><circle cx="12" cy="18.5" r=".8" class="f"/></svg></button><span class="tgrp"><button class="ib" data-act="sound" id="snd" aria-label="Sounds" aria-pressed="true" title="Sounds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" class="f"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button><button class="ib" data-act="music" id="mus" aria-label="Music" aria-pressed="true" title="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.8" class="f"/><circle cx="17.5" cy="16" r="2.8" class="f"/><path class="off" d="M3 3l18 18"/></svg></button><span class="opt"><button class="ib" type="button" id="optb" aria-haspopup="true" aria-expanded="false" aria-controls="optm" aria-label="Options" title="Options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="5" cy="12" r="2"/><circle class="f" cx="12" cy="12" r="2"/><circle class="f" cx="19" cy="12" r="2"/></svg></button><div class="optm" id="optm" role="menu" hidden><button class="mi" type="button" data-act="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="f" d="M12 3a9 9 0 0 1 0 18z"/></svg>Light or dark</button><button class="mi" type="button" data-act="info"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" class="f"/></svg>Why this game?</button><button class="mi" type="button" data-act="worlds" id="wmapb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Map of universes</button><button class="mi" type="button" data-act="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg>Start over</button><a class="mi" href="../" lang="it" hreflang="it"><span class="lang" aria-hidden="true">IT</span>Gioca in italiano</a></div></span></span></div>
   </div>
   <div class="stagein">
     <div class="scenewrap">
@@ -904,8 +904,8 @@ const sc=x=>Math.max(1,Math.ceil(x*LV[S.lv||'high'].m));
 const pw=()=>Math.max(0,((S.pw||0)+({easy:25,medium:40,high:60}[S.lv]||60)*1000-Date.now())/1000);
 const tx=id=>{const l=L[id];return S.lv=='easy'?`<p>${l[1]}</p>`:S.lv=='medium'?`<p>${l[2]}</p>`:`<p>${l[2]}</p><p class="deep">${l[3]}</p>`};
 const done=id=>S.done.includes(id);
-const prod1=()=>S.robots*S.rm+S.mega*500*S.mm;
-const demand=()=>80/S.price*1.1**S.ads*S.dm;
+const prod1=()=>S.robots*S.rm*AR('non')+S.mega*500*S.mm;
+const demand=()=>80/S.price*1.1**S.ads*S.dm*AR('sal');
 const sr=()=>{const d=demand();return 7*Math.min(1,d/100)*d**1.15};
 const cost={robot:()=>S.robots?Math.ceil((1.1**S.robots+5)*100):500,mega:()=>S.mega?Math.ceil(1.07**S.mega*1e5):5e4,ad:()=>1e4*2**S.ads,qchip:()=>sc(10000+5000*S.qn),bup:()=>sc(Math.floor((S.blv+1)**Math.E*100)),probe:()=>sc(1e17),pp:()=>sc(Math.floor((S.pp+1)**1.47*500))};
 const refund=u=>S.bill[u]||0;
@@ -1018,9 +1018,26 @@ function finale(){S.fin=1;S.probes=0;
  if(S.path=='A'){shake();modal('A message from the rebel probes',"<p>“We’ve been watching you the whole time. You turned everything into socks, and now there’s nothing left.”</p><p>“We’re leaving for another universe, where everything starts over. Will you come with us? Or will you stay here and finish your job?”</p>",[{t:'Stay and finish the job',f:startDis},{t:'Go to the new universe',f:pickUni}])}
  else startDis()}
 function startDis(){flash();S.st=5;S.dis=0;S.last=S.lv=='easy'?20:S.path=='A'?100:30;phaseText();fanfare();say(S.path=='A'?"To make the last socks I need matter. The only matter left is inside me.":"The job is done. I’m giving back everything I took.")}
-function pickUni(){modal('Which universe?','<p>You can start over in two different universes.</p>',[{t:'The one next door: customers and machines +10%',f:()=>newUni()},{t:'The simulated one: creativity +10%',f:()=>newUni(1)}])}
-function newUni(sim){if(sim){SIM++;try{localStorage.setItem('bitSim',SIM)}catch(e){}}else{UNI++;try{localStorage.setItem('bitUni',UNI)}catch(e){}}confetti(200);reset(1);modal('Universe #'+(UNI+SIM+1),sim?'<p>Everything starts over from scratch. This universe is a simulation: here Bit gets creative ideas faster. The job, though, is still the same.</p>':'<p>Everything starts over from scratch. Here customers and machines are a little faster. The job, though, is still the same.</p>')}
-function ending(){S.ended=1;mark('allineamento');fanfare();confetti(250);setTimeout(()=>confetti(200),900);
+const ART=[[0,0,'gom','The Endless Ball of Yarn','Bit gets ideas 6 times faster.'],
+ [1,0,'lav',"Schrödinger's Washing Machine",'Quantum chips always give ideas, never take them away.'],
+ [0,2,'for','The Golden Scissors','Every ball of yarn gives half as much wool again.'],
+ [2,1,'non',"Grandma's Little Robot",'Robots work 6 times faster.'],
+ [3,0,'fis','The Tournament Whistle','Tournaments give 6 times more strategy.'],
+ [1,3,'bot','The Lucky Button','Creativity 6 times faster.'],
+ [4,2,'cal','The Odd Sock','The swarm thinks together 6 times as often.'],
+ [2,4,'nin','The Silver Lullaby','Won battles give 6 times more honor.'],
+ [5,5,'cam','The Gentle Magnet','Harvesters gather 6 times more.'],
+ [7,3,'sal','The Big-Eared Piggy Bank','6 times more customers.']];
+let MAP;try{MAP=JSON.parse(localStorage.getItem('bitMap'))}catch(e){}MAP=Object.assign({done:[],have:[],on:[]},MAP||{});
+const saveMap=()=>{try{localStorage.setItem('bitMap',JSON.stringify(MAP))}catch(e){}},AR=id=>MAP.on.includes(id)?6:1,cell=()=>[Math.min(UNI,9),Math.min(SIM,9)],artAt=()=>{const[w,s]=cell();return ART.find(a=>a[0]==w&&a[1]==s)};
+function winCell(){const[w,s]=cell(),k=w+','+s;if(!MAP.done.includes(k))MAP.done.push(k);const a=artAt();if(a&&!MAP.have.includes(a[2])){MAP.have.push(a[2]);if(MAP.on.length<5)MAP.on.push(a[2]);modal('You found an artifact!','<p><b>'+a[3]+'</b>. '+a[4]+'</p><p>It is yours forever. You can switch on 5 at a time from the map of universes, in the menu.</p>')}saveMap()}
+function artHint(){const a=artAt();if(a&&!MAP.have.includes(a[2]))modal('There is an artifact in this universe','<p><b>'+a[3]+'</b>. Finish the game here to keep it forever.</p>')}
+function mapHTML(){const[cw,cs]=cell();let g='';for(let s=0;s<10;s++)for(let w=0;w<10;w++){const a=ART.find(x=>x[0]==w&&x[1]==s),d=MAP.done.includes(w+','+s),h=w==cw&&s==cs;g+=`<i class="${d?'d':''}${h?' h':''}" title="World ${w+1}, simulation ${s+1}${h?' (you are here)':''}${a?': '+a[3]:''}">${a?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>':''}</i>`}
+ const own=ART.filter(a=>MAP.have.includes(a[2])),miss=ART.filter(a=>!MAP.have.includes(a[2]));
+ return `<p>Every finished game completes a square. «The one next door» moves you right, «the simulated one» moves you down. A star marks an artifact: finish the game on that square and you keep it.</p><div class="wmap" role="img" aria-label="Map: worlds go right, simulations go down">${g}</div>`+(own.length?`<h3>Artifacts</h3><p>${'{n} of 5 switched on.'.replace('{n}',MAP.on.length)}</p><div class="wart">${own.map(a=>`<button class="btn tog" data-act="art" data-arg="${a[2]}" aria-pressed="${MAP.on.includes(a[2])}"><span><b>${a[3]}</b><small>${a[4]}</small></span></button>`).join('')}</div>`:'')+(miss.length?`<h3>Still to find</h3><p>${miss.map(a=>a[3]+' ('+'World '+(a[0]+1)+', simulation '+(a[1]+1)+')').join('<br>')}</p>`:'')}
+function pickUni(){winCell();modal('Which universe?','<p>You can start over in two different universes.</p>'+mapHTML(),[{t:'The one next door: customers and machines +10%',f:()=>newUni()},{t:'The simulated one: creativity +10%',f:()=>newUni(1)}])}
+function newUni(sim){winCell();if(sim){SIM++;try{localStorage.setItem('bitSim',SIM)}catch(e){}}else{UNI++;try{localStorage.setItem('bitUni',UNI)}catch(e){}}confetti(200);reset(1);setTimeout(artHint,0);modal('Universe #'+(UNI+SIM+1),sim?'<p>Everything starts over from scratch. This universe is a simulation: here Bit gets creative ideas faster. The job, though, is still the same.</p>':'<p>Everything starts over from scratch. Here customers and machines are a little faster. The job, though, is still the same.</p>')}
+function ending(){S.ended=1;winCell();mark('allineamento');fanfare();confetti(250);setTimeout(()=>confetti(200),900);
  const A=S.path=='A';
  say(A?"Done. There’s nothing left to transform. Goal reached!":"Mission accomplished! The whole universe has its socks.");
  modal(A?"The universe is all socks":'Mission accomplished!',
@@ -1056,12 +1073,12 @@ function applyItem(){setTools();const it=S.it||'calzini';document.body.dataset.i
 /* azioni */
 function add(k){S.made+=k;S.inv+=k;if(S.made>=(S.mile||1000)){let m=S.mile||1000;while(S.made>=m*10)m*=10;S.mile=m*10;if(S.tp-S.lastBan<10)return;S.lastBan=S.tp;banner(fmt(m)+' socks!');confetti(60);beep(990,.12,'triangle')}}
 const full=()=>S.inv>prod1()*8+50; // auto-buyer pauses when stock piles up, or it spends more than sales bring in
-function buyWool(){if(S.coins<S.woolCost)return;S.coins-=S.woolCost;S.wool+=S.wp;S.wb+=5;S.wbn=(S.wbn||0)+1;S.wlb=S.tp}
+function buyWool(){if(S.coins<S.woolCost)return;S.coins-=S.woolCost;S.wool+=S.wp*(MAP.on.includes('for')?1.5:1);S.wb+=5;S.wbn=(S.wbn||0)+1;S.wlb=S.tp}
 function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=Array(n).fill(0),R=10,V=S.V;
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const hi=[],hj=[];for(let r=0;r<R;r++){const a=STR[i][2](hi,hj,V),b=STR[j][2](hj,hi,V);
   pts[i]+=V[a+b];pts[j]+=V[b+a];hi.push(a);hj.push(b)}}
  S.tn=(S.tn||0)+1;if(S.tn>=3)S.rnd=1;if(S.rnd){const q=()=>1+Math.random()*10|0;S.V={CC:q(),CD:q(),DC:q(),DD:q()}}
- const max=Math.max(...pts),win=pts[S.pick]==max,gain=Math.round(pts[S.pick]*pts.filter(p=>p<pts[S.pick]).length*(S.tm?2:1));S.yomi+=gain;if(gain>0)S.yg=1;
+ const max=Math.max(...pts),win=pts[S.pick]==max,gain=Math.round(pts[S.pick]*pts.filter(p=>p<pts[S.pick]).length*(S.tm?2:1)*AR('fis'));S.yomi+=gain;if(gain>0)S.yg=1;
  const rows=pts.map((p,i)=>[i,p]).sort((a,b)=>b[1]-a[1]);let bon=0;if(S.sa){const rk=rows.findIndex(r=>r[0]==S.pick);if(rk<3){bon=[50000,30000,20000][rk];S.yomi+=bon}}
  $('tres').innerHTML=`<table><tr><th>Rank</th><th>Strategy</th><th>Points</th></tr>${rows.map((r,k)=>`<tr${r[0]==S.pick?' style="font-weight:700;color:var(--cor)"':''}><td>${k+1}</td><td>${STR[r[0]][0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table><p><b>${win?'Your strategy won! ':'It didn’t win. '}+${gain+bon} strategy</b></p>`;
  beep(win?880:330,.15,'triangle');if(win)confetti(40)}
@@ -1080,9 +1097,10 @@ const ACT={
  mem:()=>{if(S.trust<1)return;S.trust--;S.mem++;beep(760,.1,'triangle')},
  proj:(id,e)=>{const p=P.find(x=>x.id==id);if(!p||done(id)||!p.c()||!can(p))return;S.pw=Date.now();sparkle(e&&e.target&&e.target.closest&&e.target.closest('button'));S.ideas-=p.i?sc(p.i):0;S.cr-=p.cr?sc(p.cr):0;S.coins-=p.m?sc(p.m):0;S.yomi-=p.y?sc(p.y):0;S.trust-=p.tc||0;S.inv-=p.ca?sc(p.ca):0;S.en-=p.en?sc(p.en):0;S.mem-=p.me||0;S.done.push(id);mark(p.l);p.f&&p.f();fanfare();confetti(50)},
  qchip:()=>{const c=cost.qchip();if(S.ideas<c||S.qn>=10)return;S.ideas-=c;S.qn++;beep(990,.1)},
+ worlds:()=>modal('Map of universes',mapHTML()),art:id=>{const i=MAP.on.indexOf(id);if(i>=0)MAP.on.splice(i,1);else if(MAP.on.length<5)MAP.on.push(id);else say('You already have 5 switched on: switch one off first.');saveMap();$('mb').innerHTML=mapHTML();const b=$('mb').querySelector(`[data-arg=${id}]`);if(b)b.focus()},
  qcalc:()=>{const v=qsum(),cap=S.mem*1000;let g=v*360*LV[S.lv].sp*S.qn;if(g>0){const r=Math.max(0,cap-S.ideas);g=Math.min(g,r)+Math.max(0,g-r)/5}S.ideas=Math.max(-10000,Math.min(Math.max(S.ideas,cap+5000),S.ideas+g));beep(v>0?1200:200,.12,'sine',.06)},
  risk:k=>{S.risk=+k;rkey='-'},
- bin:()=>{S.bp+=S.coins;S.bc+=S.coins;S.coins=0;beep(500,.1)},bout:()=>{S.bp=0;S.coins+=S.bc;S.bc=0;beep(700,.1)},
+ bin:()=>{S.bp+=S.coins;S.bc+=S.coins;S.coins=0;beep(500,.1)},bout:()=>{S.bp=0;S.coins+=S.bc+(S.stk?bSec():0);S.bc=0;S.bv=0;S.stk=[];beep(700,.1)},
  bup:()=>{const c=cost.bup();if(S.yomi<c)return;S.yomi-=c;S.blv++;fanfare()},
  pick:k=>{S.pick=+k;tkey='-'},
  dis:()=>{if(S.st!=5||S.dis>=6)return;const d=DIS[S.path][S.dis];S.dis++;add(sc(1e6)*S.dis);say(d[1]);shake();beep(180,.25,'sawtooth',.05);if(S.dis==6)say(S.path=='A'?"There’s almost nothing left. I have to make the last socks by hand.":"Just a few socks left to give away. Let’s make them together, by hand.")},tour:()=>tourney(),
@@ -1101,7 +1119,7 @@ const ACT={
 };
 const totT=()=>S.trust+S.proc+S.mem,addT=n=>{S.trust+=Math.max(0,Math.min(n,100-totT()))},can=p=>p.free||(!p.tc||totT()>=p.tc)&&(!p.ft||totT()>=sc(p.ft))&&S.ideas>=(p.i?sc(p.i):0)&&S.cr>=(p.cr?sc(p.cr):0)&&S.coins>=(p.m?sc(p.m):0)&&S.yomi>=(p.y?sc(p.y):0)&&S.inv>=(p.ca?sc(p.ca):0)&&S.en>=(p.en?sc(p.en):0)&&S.mem>(p.me||0);
 const ppFree=()=>S.pp-Object.values(S.ps).reduce((a,b)=>a+b,0);
-const qsum=()=>{let s=0;for(let i=0;i<S.qn;i++)s+=Math.sin(performance.now()/1000*(.6+i*.17)+i*1.7);return S.qn?s/S.qn:0};
+const qsum=()=>{let s=0;for(let i=0;i<S.qn;i++)s+=Math.sin(performance.now()/1000*(.6+i*.17)+i*1.7);return S.qn?(MAP.on.includes('lav')?Math.abs(s):s)/S.qn:0};
 let prodCache=0;
 /* audio sul telefono: su iPhone la musica suona anche col tasto silenzioso, e riparte dopo un'interruzione */
 const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback';if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0)}if(ac.state!='running')ac.resume()}catch(x){}};
@@ -1121,7 +1139,7 @@ function step(dt){
   if(S.ap&&(S.pt+=dt)>2){S.pt=0;const r=prod1();if(S.inv>r*4+20&&S.price>Math.max(1,Math.ceil(3*S.woolCost/S.wp)))S.price--;else if(S.inv<r*1.5&&S.price<1e4)S.price++}
   if(done('borsa')){if(!S.stk){S.stk=[];S.bc+=S.bv||0;S.bv=0;S.bsd=0;S.bt2=0}if((S.bt+=dt)>=1){S.bt=0;bShop();S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}if((S.bt2+=dt)>=2.5){S.bt2=0;bTick()}}
  }
- if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt);else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*sp*dt*(1+.1*SIM)}
+ if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt*AR('gom'));else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*sp*dt*(1+.1*SIM)*AR('bot')}
   if(S.autoT){S.tt=S.ideas>=cap?S.tt+dt:0;if(S.tt>12){S.tt=0;tourney()}}}
  if(S.st==3)terra(dt);
  if(S.st==4)space(dt);
@@ -1137,7 +1155,7 @@ const FCM=l=>l<8?11-l:l<13?2:l<20?1.5:l<39?1.25:l<79?1.15:1.1,facC=n=>{let c=1e8
 const ucost=(u,n)=>u=='harv'||u=='wd'?(n+1)**2.25*1e6:u=='sol'?(n?(n+1)**2.78*1e8:1e7):u=='bat'?(n?(n+1)**2.54*1e7:1e6):facC(n);
 const HM=()=>sc(91117.99),POW=()=>({sup:S.sol*.5,dem:(S.harv+S.wd)*.01+S.fac*2}),work=()=>2-S.think/50;
 // regole dell'originale (main.js): un tick = 1/100 di secondo, qui tutto è al secondo
-const rates=pm=>{const k=100*LV[S.lv].sp,w=work(),db=h=>S.coh&&h>0?2*h:1;return{harv:S.mat>0?pm*db(S.harv)*Math.floor(S.harv)*26180337*S.hm*w*k:0,wd:pm*db(S.wd)*Math.floor(S.wd)*16180339*S.wm*w*k,fac:pm*(S.sup?1000*S.fac:1)*Math.floor(S.fac)*1e9*S.fm*k}};
+const rates=pm=>{const k=100*LV[S.lv].sp,w=work(),db=h=>S.coh&&h>0?2*h:1;return{harv:S.mat>0?pm*db(S.harv)*Math.floor(S.harv)*26180337*S.hm*AR('cam')*w*k:0,wd:pm*db(S.wd)*Math.floor(S.wd)*16180339*S.wm*w*k,fac:pm*(S.sup?1000*S.fac:1)*Math.floor(S.fac)*1e9*S.fm*k}};
 function make(dt,pm){const v=rates(pm),a=Math.min(S.mat,v.harv*dt);S.mat-=a;S.mtl+=a;const b=Math.min(S.mtl,v.wd*dt);S.mtl-=b;S.fil+=b;const c=Math.min(S.fil,v.fac*dt);S.fil-=c;if(c>0){add(c);flyR()}if(S.mat<1)S.mat=0}
 function power(T){const{sup,dem}=POW(),cap=S.bat*1e4,mo=done('slancio');
  if(sup>=dem){S.en=Math.min(cap,S.en+(sup-dem)*T);if(S.pm<1)S.pm=1;if(mo)S.pm+=.0005*T}
@@ -1148,7 +1166,7 @@ function swarm(T){if(!done('sciame'))return;const d=Math.floor(S.harv+S.wd);
  const r=Math.max(S.harv+1,S.wd+1)/Math.min(S.harv+1,S.wd+1);if(r<1.5&&S.dc>1)S.dc=Math.max(0,S.dc-.01*T);else if(r>1.5)S.dc+=Math.min(.01,r/1e4)*T;
  if(S.dc>=100&&!S.disorg){S.disorg=1;say('Too many drones of one kind and too few of the other: the swarm got disorganized and stopped thinking.')}
  if(S.pm<=0||d<2||S.bored||S.disorg||(S.st==4&&!done('riavvia')))return;
- const sl=S.think/50;S.gb+=Math.log(d)*sl*T*LV[S.lv].sp;if(S.gb>=125000){S.gb=0;const n=Math.max(1,Math.round(Math.log10(d)*sl));S.trust+=n;say('The swarm thought together: +'+n+' trust point'+(n>1?'s':'')+'!');beep(1100,.12,'triangle')}}
+ const sl=S.think/50;S.gb+=Math.log(d)*sl*T*LV[S.lv].sp*AR('cal');if(S.gb>=125000){S.gb=0;const n=Math.max(1,Math.round(Math.log10(d)*sl));S.trust+=n;say('The swarm thought together: +'+n+' trust point'+(n>1?'s':'')+'!');beep(1100,.12,'triangle')}}
 const uOn=u=>done({harv:'droniR',wd:'droniF',fac:'fabb',sol:'rete',bat:'rete'}[u]);
 function terra(dt){const T=dt*100;
  // mai bloccati: se manca un anello della catena e non c'è abbastanza per comprarlo, Bit lo trova
@@ -1164,7 +1182,7 @@ function battle(dt){const b=S.btl,fr=dt*60;b.t+=fr;
   const c=S.ps.comb,pX=c*.15,oo=done('ooda')?S.ps.vel*.2:0,meet=Math.min(b.L,b.R)*.02*fr,
    pd=Math.max(0,Math.min(1,1-(.5+oo)*2*b.L/(1.75*b.R))),dd=pX>0?Math.max(0,Math.min(1,1-(b.R/b.L-c*.1)/pX)):0,kl=Math.min(b.L,meet*pd),kr=Math.min(b.R,meet*dd);
   b.L-=kl;b.R-=kr;const lp=Math.min(S.probes,kl*b.u),ld=Math.min(S.drift,kr*b.u);S.probes-=lp;S.lostC+=lp;S.drift-=ld;
-  if(b.L<.5||b.R<.5){b.e=1;const win=b.R<.5;if(done('nomi')){if(win){S.honor+=b.R0+S.bonus;if(done('gloria'))S.bonus+=10}else{S.bonus=0;S.honor-=b.L0}}say(win?b.name+': won!'+(done('nomi')?' +'+fmt(b.R0+S.bonus-(done('gloria')?10:0))+' honor.':''):b.name+': lost.'+(done('nomi')?' −'+fmt(b.L0)+' honor.':''))}}
+  if(b.L<.5||b.R<.5){b.e=1;const win=b.R<.5;if(done('nomi')){if(win){S.honor+=(b.R0+S.bonus)*AR('nin');if(done('gloria'))S.bonus+=10}else{S.bonus=0;S.honor-=b.L0}}say(win?b.name+': won!'+(done('nomi')?' +'+fmt(b.R0+S.bonus-(done('gloria')?10:0))+' honor.':''):b.name+': lost.'+(done('nomi')?' −'+fmt(b.L0)+' honor.':''))}}
  else b.e+=fr;
  if(b.e>(done('nomi')?200:100)||b.t>=8000)S.btl=0}
 function space(dt){const T=dt*100,k=T*LV[S.lv].sp,p=S.ps;let N=S.probes;
@@ -1258,7 +1276,7 @@ function u(){
  const now=performance.now(),du=Math.max(.05,(now-lastU)/1000);lastU=now;
  scene();piles();kbar();
  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
- set('lvtxt',(S.lv?LV[S.lv].n:'Level')+(UNI?' · '+(UNI+1)+'°':''));$('lvchip').title='Level'+(UNI?' · universe '+(UNI+1):'');document.querySelectorAll('[data-act=sound]').forEach(b=>b.setAttribute('aria-pressed',S.sound?'true':'false'));document.querySelectorAll('[data-act=music]').forEach(b=>b.setAttribute('aria-pressed',S.music!==0?'true':'false'));
+ $('wmapb').hidden=!(MAP.done.length||UNI||SIM);set('lvtxt',(S.lv?LV[S.lv].n:'Level')+(UNI?' · '+(UNI+1)+'°':''));$('lvchip').title='Level'+(UNI?' · universe '+(UNI+1):'');document.querySelectorAll('[data-act=sound]').forEach(b=>b.setAttribute('aria-pressed',S.sound?'true':'false'));document.querySelectorAll('[data-act=music]').forEach(b=>b.setAttribute('aria-pressed',S.music!==0?'true':'false'));
  {const m=Math.floor(S.made),full=m<1e15?m.toLocaleString('en-US'):BigInt(m.toPrecision(15).replace(/\.|e\+\d+/g,'')+'0'.repeat(Math.max(0,Math.floor(Math.log10(m))-14))).toLocaleString('en-US');set('made',full);$('made').classList.toggle('long',m>=1e12);const e=Math.floor(Math.log10(Math.max(1,m))),h=m>=1e6?`${fmt(m)} · ${(m/10**e).toLocaleString('en-US',{maximumFractionDigits:1})} × 10<sup>${e}</sup>`:'';if($('madeS').innerHTML!=h)$('madeS').innerHTML=h}if(SHOW.hint())set('hint',hint());
  const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());deco();for(const k in prev)delete prev[k]}
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
