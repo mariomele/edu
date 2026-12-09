@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>edu · progetti per imparare / learning projects</title>
 <meta name="description" content="Piccoli progetti per imparare giocando, di Mario Mele. Small projects to learn by playing.">
@@ -77,5 +78,9 @@ footer{width:min(100% - 40px,920px);margin:0 auto;padding:24px 0 32px;border-top
 </article>
 </main>
 <footer>Un progetto di <b>Mario Mele</b> · A project by <b>Mario Mele</b></footer>
+<script>
+// installed as an app: no pinch or double-tap zoom
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}
+</script>
 </body>
 </html>

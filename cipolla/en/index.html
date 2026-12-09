@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cipolla's Game</title>
 <meta name="claude:search" content="Educational game for kids about Carlo M. Cipolla's matrix and the five basic laws of human stupidity. Kids read funny stories and decide whether the one who acts and the others gain or lose, then a dot lands in one of four quadrants: intelligent, helpless, bandit, stupid. A mirror mode lets the child pick what they would do and see where their choices fall. Colourful board on an indigo background with four drawn mascots. English version.">
@@ -357,6 +358,10 @@ function route(){
 }
 addEventListener('hashchange',route);route();
 }
+</script>
+<script>
+// installed as an app: no pinch or double-tap zoom
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}
 </script>
 </body>
 </html>

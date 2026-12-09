@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il Gioco di Cipolla</title>
 <meta name="claude:search" content="Gioco educativo per bambini sulla matrice di Carlo M. Cipolla e le cinque leggi fondamentali della stupidità umana. Si leggono storie buffe e si decide se chi agisce e gli altri ci guadagnano o ci perdono, poi un pallino finisce in uno dei quattro quadranti: intelligente, sprovveduto, bandito, stupido. C'è anche uno specchio in cui il bambino sceglie cosa farebbe lui e vede dove cadono le sue scelte. Tabellone colorato su fondo indaco con quattro mascotte disegnate.">
@@ -357,6 +358,10 @@ function route(){
 }
 addEventListener('hashchange',route);route();
 }
+</script>
+<script>
+// installed as an app: no pinch or double-tap zoom
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}
 </script>
 </body>
 </html>
