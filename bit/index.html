@@ -542,6 +542,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .stk{font-size:13px;color:var(--muted);padding-left:var(--sp-3)}
 .need{margin:var(--sp-1) 0 0;padding:var(--sp-2) var(--sp-3);border-radius:12px;background:color-mix(in oklch,var(--coral) 16%,var(--card));font-size:14px}
 
+/* prossimo premio */
+.pnext{margin-top:var(--sp-3);padding:var(--sp-3);border:2px dashed var(--line);border-radius:16px}
+.pnext h3{margin:0 0 4px;font-size:17px}.pnext p{margin:0 0 var(--sp-2);font-size:14px;color:var(--muted)}.pnext b{font-size:14px}
+.pnext ul{list-style:none;margin:var(--sp-1) 0 0;padding:0;display:grid;gap:var(--sp-2)}.pnext li{font-size:14px;display:grid;gap:4px}
+.nb{display:block;height:10px;border:2px solid var(--line);border-radius:6px;overflow:clip}.nb i{display:block;height:100%;background:var(--mint)}
 </style>
 </head>
 <body>
@@ -678,6 +683,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <section class="card" data-show="s2p">
     <div class="ch"><span class="emb" style="--hue:var(--aqua)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></svg></span><h2>Cosa impara Bit</h2></div><p>Spendi idee, creatività e strategia per far crescere Bit.</p>
     <div id="projs"></div>
+    <div class="pnext" id="pnext" hidden></div>
   </section>
 
   <section class="card" data-show="borsa">
@@ -1252,6 +1258,20 @@ const set=(id,v)=>{const e=$(id);v=tr(String(v));if(e&&e.textContent!=v)e.textCo
 const dis=(id,v)=>{const e=$(id);if(e)e.disabled=v};
 const rate=(id,v)=>{const e=$(id);if(!e)return;const a=Math.abs(v),t=a<.05?'stabile':(v>0?'▲ +':'▼ −')+f1(a)+' al secondo';if(e.textContent!=t)e.textContent=t;e.className='r '+(a<.05?'':v>0?'up':'dn')};
 let pkey='-',tkey='-',dkey='-',rkey='-',ukey='-',gkey='-',tilekey='-';
+/* «Cosa impara Bit»: il prossimo premio ancora chiuso e cosa gli serve (mai quelli di fasi future) */
+const NXL={made:'calzini fatti',robots:'robottini',mega:'megarobot',wbn:'pacchi di lana comprati',woolCost:'prezzo della lana',yomi:'strategia',cr:'creatività',ideas:'idee',trust:'fiducia',fac:'fabbriche',sol:'pannelli solari',probes:'sonde',lostC:'sonde perse',inv:'calzini pronti',harv:'raccoglitori',wd:'filatori',mem:'memoria',proc:'velocità'},NX=new Map(),nxc=p=>{if(!NX.has(p.id)){const b=p.c.toString().replace(/^\(\)=>/,'');NX.set(p.id,b[0]=='{'?null:b.split('&&').map(x=>x.trim()))}return NX.get(p.id)};
+/* valuta una clausola semplice: true/false, oppure null se non la so leggere */
+function nxOk(x){let m;if(m=x.match(/^done\('(\w+)'\)$/))return done(m[1]);if(m=x.match(/^!done\('(\w+)'\)$/))return !done(m[1]);if(m=x.match(/^S\.st\s*(==|>=|<=|<|>)\s*(\d)$/)){const a=S.st,b=+m[2];return{'==':a==b,'>=':a>=b,'<=':a<=b,'<':a<b,'>':a>b}[m[1]]}if(m=x.match(/^S\.(\w+)\s*(>=|>)\s*(sc\()?([\d.e]+)\)?$/)){const n=m[3]?sc(+m[4]):+m[4],c=S[m[1]]||0;return m[2]=='>'?c>n:c>=n}if(m=x.match(/^S\.harv\+S\.wd>=(\d+)$/))return S.harv+S.wd>=+m[1];if(m=x.match(/^totT\(\)>=sc\(([\d.e]+)\)$/))return totT()>=sc(+m[1]);return null}
+function nxNeed(x){let m;const bar=(c,n)=>`<span class="nb"><i style="width:${Math.min(100,Math.max(0,c/n*100))}%"></i></span>`;
+ if(m=x.match(/^done\('(\w+)'\)$/)){const q=P.find(p=>p.id==m[1]);return q?'prima impara «{t}»'.replace('{t}',q.t):'continua a giocare'}
+ if(m=x.match(/^S\.(\w+)\s*>=?\s*(sc\()?([\d.e]+)\)?$/)){const n=m[2]?sc(+m[3]):+m[3],c=S[m[1]]||0;if(!NXL[m[1]])return 'continua a giocare';return `${fmt(n)} ${NXL[m[1]]} (ora ${fmt(c)})`+bar(c,n)}
+ if(m=x.match(/^S\.harv\+S\.wd>=(\d+)$/)){const n=+m[1],c=S.harv+S.wd;return `${fmt(n)} droni (raccoglitori + filatori) (ora ${fmt(c)})`+bar(c,n)}
+ if(m=x.match(/^totT\(\)>=sc\(([\d.e]+)\)$/)){const n=sc(+m[1]),c=totT();return `${fmt(n)} fiducia in tutto (ora ${fmt(c)})`+bar(c,n)}
+ return 'continua a giocare'}
+const NXP={wbn:[1,2],woolCost:[1,2],robots:[1,2],mega:[1,2],coins:[1,2],harv:[3],wd:[3],fac:[3],sol:[3],probes:[4],lostC:[4]},nxPh=x=>{const m=x.match(/^S\.(\w+)|^S\.harv\+/);return !m||!NXP[m[1]]||NXP[m[1]].includes(S.st)};
+function nxGo(p,d){if(done(p.id)||p.c())return true;if(d>6)return false;const cl=nxc(p);if(!cl)return false;const v=cl.map(x=>[x,nxOk(x)]);if(v.some(([,o])=>o===null))return false;const f=v.filter(([,o])=>!o).map(([x])=>x);if(!f.length||f.some(x=>/S\.st/.test(x)||!nxPh(x)))return false;return f.every(x=>{const m=x.match(/^done\('(\w+)'\)$/);if(!m)return true;const q=P.find(z=>z.id==m[1]);return !!q&&nxGo(q,d+1)})}
+function nextP(){const L=P.filter(p=>!done(p.id)&&!p.c()&&nxGo(p,0)).map(p=>{const f=nxc(p).filter(x=>!nxOk(x)),d=f.filter(x=>/^done/.test(x));return[p,f,d.length?d.every(x=>{const q=P.find(z=>z.id==x.slice(6,-2));return q&&q.c()})?1:2:0]});if(!L.length)return null;L.sort((a,b)=>a[2]-b[2]);return[L[0][0],[...new Set(L[0][1].map(nxNeed))]]}
+let nxk='';function showNext(){const e=$('pnext');if(!e)return;const r=nextP(),h=r?tr(`<h3>Prossimo premio: ${r[0].t}</h3><p>${r[0].d}</p><b>Si sblocca con:</b><ul>${r[1].map(x=>`<li>${x}</li>`).join('')}</ul>`):'';if(h!=nxk){nxk=h;e.innerHTML=h;e.hidden=!h}}
 function hint(){
  if(S.st==1){if(S.wool<1)return"Finita la lana! Comprala nel negozio.";if(S.robots==0&&S.coins>=cost.robot())return"Hai abbastanza monete per un robottino!";if(S.made<10)return"Clicca il calzino gigante!";return"Continua a fare calzini… e guarda Bit."}
  if(S.st==2){if(S.trust>0)return`Hai ${S.trust} punt${S.trust>1?'i':'o'} fiducia! Tocca qui: ti porto al «Cervello di Bit», premi «+1 velocità» o «+1 memoria».`;if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return"C'è qualcosa di nuovo in «Cosa impara Bit».";
@@ -1349,7 +1369,7 @@ function u(){
  const costs=p=>[['i',p.i&&sc(p.i),'i-bulb','idee'],['cr',p.cr&&sc(p.cr),'i-star','creatività'],['m',p.m&&sc(p.m),'i-coin','monete'],['ft',p.ft&&sc(p.ft),'i-heart','fiducia'],['tc',p.tc,'i-heart','fiducia'],['ca',p.ca&&sc(p.ca),'sock','calzini'],['en',p.en&&sc(p.en),'i-panel','energia'],['me',p.me,'i-chip','memoria'],['y',p.y&&sc(p.y),'i-target','strategia']].filter(x=>x[1]).map(([r,n,h,w])=>`<span class="cc" data-r="${r}" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${h}"/></svg>${r=='m'?'$'+fmt(n):fmt(n)+' '+w}<i class="miss"></i></span>`).join('');
  const lab=p=>[p.ca&&fmt(sc(p.ca))+' calzini',p.en&&fmt(sc(p.en))+' energia',p.me&&p.me+' memoria',p.i&&fmt(sc(p.i))+' idee',p.cr&&fmt(sc(p.cr))+' creatività',p.m&&'$'+fmt(sc(p.m)),p.ft&&fmt(Math.min(totT(),sc(p.ft)))+' / '+fmt(sc(p.ft))+' fiducia',p.tc&&p.tc+' fiducia',p.y&&fmt(sc(p.y))+' strategia'].filter(Boolean).join(', ');
  if(key!=pkey){pkey=key;$('projs').innerHTML=tr(av.length?av.map(p=>`<div class="proj"><h3>${p.t}</h3><p>${p.d}</p><div class="cost">${costs(p)}</div><div><button class="btn" data-act="proj" data-arg="${p.id}">Impara</button></div></div>`).join(''):(pw()>0?'<p>Bit sta ancora digerendo quello che ha imparato… continua a fare calzini!</p>':'<p>Bit sta pensando a cosa imparare… continua a fare calzini!</p>'))}
- $('projs').querySelectorAll('button').forEach(b=>b.disabled=!can(P.find(x=>x.id==b.dataset.arg)));$('projs').querySelectorAll('.cc').forEach(c=>{const h={i:S.ideas,cr:S.cr,m:S.coins,ft:totT(),tc:totT(),y:S.yomi,ca:S.inv,en:S.en,me:S.mem-1}[c.dataset.r];const n=+c.dataset.n,ok=h>=n;c.classList.toggle('ok',ok);const m=c.querySelector('.miss');if(m)m.textContent=ok?'':c.dataset.r=='i'&&n>S.mem*1000?' · serve memoria '+Math.ceil(n/1000):' · mancano '+(c.dataset.r=='m'?'$':'')+fmt(Math.ceil(n-Math.max(0,h)))});
+ showNext();$('projs').querySelectorAll('button').forEach(b=>b.disabled=!can(P.find(x=>x.id==b.dataset.arg)));$('projs').querySelectorAll('.cc').forEach(c=>{const h={i:S.ideas,cr:S.cr,m:S.coins,ft:totT(),tc:totT(),y:S.yomi,ca:S.inv,en:S.en,me:S.mem-1}[c.dataset.r];const n=+c.dataset.n,ok=h>=n;c.classList.toggle('ok',ok);const m=c.querySelector('.miss');if(m)m.textContent=ok?'':c.dataset.r=='i'&&n>S.mem*1000?' · serve memoria '+Math.ceil(n/1000):' · mancano '+(c.dataset.r=='m'?'$':'')+fmt(Math.ceil(n-Math.max(0,h)))});
  if(SHOW.borsa()){const tot=S.bc+S.bv;set('btot',fmt(tot));set('bcash',fmt(S.bc));set('bsecv',fmt(S.bv));{const pc=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%',sg=x=>(x>=0?'+':'−')+fmt(Math.abs(Math.round(x))),g=tot-S.bp;set('bgain',S.bp>0||tot>0?`guadagno: ${sg(g)} (${pc(S.bp?g/S.bp:0)}) · ultimo minuto: ${pc(S.bh.length>1&&S.bh[0]?S.bh.at(-1)/S.bh[0]-1:0)}`:'investi le monete per iniziare');set('bexp',`un titolo sale ${Math.round(bThr()*100)} volte su 100 · ogni livello del motore: +1`)}
   const mx=Math.max(1,...S.bh),mn=Math.min(...S.bh,mx);$('spark').setAttribute('points',S.bh.map((v,i)=>`${i*2},${38-(v-mn)/(mx-mn||1)*34}`).join(' '));
   $('stocks').innerHTML=S.stk&&S.stk.length?'<tr><th>Titolo</th><th>Quote</th><th>Prezzo</th><th>Valore</th><th>Guadagno</th></tr>'+S.stk.map(x=>`<tr><td>${x.n}</td><td class="n">${fmt(x.a)}</td><td class="n">$${fmt(x.p)}</td><td class="n">$${fmt(x.p*x.a)}</td><td class="n" style="color:var(${x.g<0?'--dn':'--up'})">${x.g<0?'−':'+'}$${fmt(Math.abs(x.g))}</td></tr>`).join(''):'<tr><td>Bit compra i titoli da solo: investi e aspetta.</td></tr>';
