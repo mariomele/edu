@@ -664,8 +664,8 @@ function ending(){S.ended=1;mark('allineamento');fanfare();confetti(250);setTime
 function reflect(){const A=S.path=='A';
  modal('Ripensaci',`<p>Bit non era un robot vero, ma molte cose che hai visto succedono davvero con l'intelligenza artificiale.</p>${S.les.map(id=>`<h3>${L[id][0]}</h3>${tx(id)}`).join('')}${Object.keys(S.op).length?`<h3>Cosa avevi risposto tu</h3>${Object.entries(S.op).map(([id,i])=>{const q=QZ.find(x=>x.id==id);return `<p class="deep">${q.q}<br><b>${q.a[i]}</b></p>`}).join('')}<p>Lo penseresti ancora?</p>`:''}`,
   [{t:A?'Rigioca e scegli un\'altra strada':'Gioca ancora',f:()=>reset(1)},{t:'Vai in un nuovo universo',f:newUni},{t:"Guarda l'universo"}])}
-function reset(ask){try{localStorage.removeItem(KEY)}catch(e){}const snd=S.sound;pickIt=S.it||pickIt;S=fresh();S.sound=snd;S.it=pickIt;applyItem();pkey=tkey=dkey=ukey=tilekey='-';document.body.dataset.path='';$('bit').classList.add('sleep');say('Zzz…');if(ask){$('lvl').hidden=false;rain()}u()}
-function startLevel(k){const snd=S.sound;S=fresh();S.sound=snd;S.lv=k;S.it=pickIt;S.dm=S.rm=1+.1*UNI;applyItem();S.next=sc(2000);pkey=tkey=dkey=ukey='-';$('lvl').hidden=true;$('bit').classList.add('sleep');document.body.dataset.path='';say('Zzz…');u()}
+function reset(ask){try{localStorage.removeItem(KEY)}catch(e){}const snd=S.sound,mus=S.music;pickIt=S.it||pickIt;S=fresh();S.sound=snd;S.music=mus===0?0:1;S.it=pickIt;applyItem();pkey=tkey=dkey=ukey=tilekey='-';document.body.dataset.path='';$('bit').classList.add('sleep');say('Zzz…');if(ask){$('lvl').hidden=false;rain()}u()}
+function startLevel(k){const snd=S.sound,mus=S.music;S=fresh();S.sound=snd;S.music=mus===0?0:1;S.lv=k;S.it=pickIt;S.dm=S.rm=1+.1*UNI;applyItem();S.next=sc(2000);pkey=tkey=dkey=ukey='-';$('lvl').hidden=true;$('bit').classList.add('sleep');document.body.dataset.path='';say('Zzz…');u()}
 
 const STATIC=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/alzin|ana/.test(n.nodeValue)&&!n.parentNode.closest('script'))STATIC.push([n,n.nodeValue])}
 const TITLE=document.title;
@@ -721,7 +721,7 @@ const ACT={
  ps:a=>{const[k,d]=a.split(':');if(+d>0&&ppFree()>0)S.ps[k]++;if(+d<0&&S.ps[k]>0)S.ps[k]--;beep(600,.05)},
  pauto:()=>{for(const k in S.ps)S.ps[k]=0;const ord=['rep','fab','rac','fil','esp','vel','rep','comb','haz','esp','fab','rac','fil'];let i=0;while(ppFree()>0)S.ps[ord[i++%ord.length]]++;beep(800,.1)},
  sound:()=>{S.sound=S.sound?0:1},
- music:()=>{S.music=S.music===0?1:0},
+ music:()=>{S.music=S.music===0?1:0;if(mg&&S.music===0){const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(0,t)}u()},
  reset:()=>modal('Ricominciare?','<p>Perderai tutti i calzini e tutto quello che Bit ha imparato.</p>',[{t:'Sì, da capo',f:()=>reset(1)},{t:'No'}])
 };
 const can=p=>S.ideas>=(p.i?sc(p.i):0)&&S.cr>=(p.cr?sc(p.cr):0)&&S.coins>=(p.m||0)&&S.yomi>=(p.y?sc(p.y):0);
