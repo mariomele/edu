@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "mathgames/index.html"
+        ],
+        "createdAt": "2026-12-09T00:12:52.158Z",
+        "reason": "Claude: deliberate near-white notebook paper (oklch 98.5% .008 95) under a blue quadretti grid, the page's concept is an Italian squared exercise book"
+      }
+    ]
+  }
+}

@@ -94,6 +94,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn{justify-self:start;font-weight:800;border:2px solid var(--ink);background:var(--sheet);border-radius:99px;
   padding:10px 20px;min-height:44px;white-space:nowrap;box-shadow:3px 3px 0 var(--line);transition:transform var(--dur) var(--ease-out)}
 .btn:hover{transform:translate(-1px,-1px)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.opz{border:0;margin:0;padding:0;display:grid;gap:var(--space-sm)}.opz legend{font:400 28px var(--font-display);padding:0;margin-bottom:var(--space-xs)}
+.opz label{display:flex;gap:var(--space-sm);align-items:flex-start;cursor:pointer}.opz input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--p1)}
 .btn.forte{background:var(--p2);border-color:var(--p2);color:var(--sheet)}
 
 /* shared board pieces (each game draws inside .foglio svg) */
@@ -154,7 +156,6 @@ footer p{margin:0 0 var(--space-xs)}
     <section class="sezione" aria-labelledby="h-prossimi">
       <h2 id="h-prossimi">Da aggiungere</h2>
       <ul class="prossimi">
-        <li><b>Polpo quadrato</b> · in preparazione.</li>
         <li><b>Germogli</b> · si uniscono punti con curve che non si incrociano (John Conway e Michael Paterson, 1967).</li>
         <li><b>Hex</b> · due colori, una griglia a rombo: qualcuno deve per forza vincere (Piet Hein, 1942; John Nash, 1948).</li>
         <li><b>Arriva a 100</b> · a turno si aggiunge un numero da 1 a 10: chi dice 100 vince.</li>
@@ -176,6 +177,7 @@ footer p{margin:0 0 var(--space-xs)}
           <p class="msg" id="t-msg" aria-live="polite"></p>
         </div>
         <button class="btn" id="t-ricomincia" type="button">Ricomincia</button>
+        <fieldset class="opz" id="t-opz" hidden><legend>Opzioni</legend></fieldset>
         <section><h2>Regole</h2><ol id="t-regole"></ol></section>
         <section><h2>Dov'è la matematica</h2><p id="t-perche"></p></section>
       </aside>
@@ -191,6 +193,7 @@ footer p{margin:0 0 var(--space-xs)}
 <script>
 /* Registry: every file in games/ calls GIOCHI.push({...}). To add a game: write games/nome.js and add its <script> below.
  * A game is { id, nome, frase, chips:[], disegno:'<svg…>', regole:[], perche, avvio(svgRoot, ui) }.
+ * Optional opzioni:[{id,testo}] become checkboxes; avvio gets them as opz[id] = true/false.
  * ui: turno(0|1), dici(testo), punti([a,b]), fine(testo). Players: 0 = Blu, 1 = Rosso. */
 window.GIOCHI = [];
 const NS = 'http://www.w3.org/2000/svg';
@@ -209,7 +212,9 @@ window.mossa = (g, label, fn) => {
 };
 window.NOMI = ['Blu', 'Rosso'];
 </script>
+<script src="games/polpo-quadrato.js"></script>
 <script src="games/neutrone.js"></script>
+<script src="games/tris-definitivo.js"></script>
 <script src="games/quadratini.js"></script>
 <script src="games/sim.js"></script>
 <script>
@@ -228,7 +233,7 @@ function avvia(g) {
   $('t-ricomincia').classList.remove('forte'); $('t-ricomincia').textContent = 'Ricomincia';
   const svg = S('svg', { viewBox: g.viewBox, role: 'group', 'aria-label': 'Tavolo di gioco: ' + g.nome }, $('foglio'));
   ui.turno(0);
-  g.avvio(svg, ui);
+  g.avvio(svg, ui, Object.fromEntries([...$('t-opz').querySelectorAll('input')].map(i => [i.name, i.checked])));
 }
 function rotta() {
   const g = GIOCHI.find(x => x.id === location.hash.slice(1));
@@ -239,6 +244,10 @@ function rotta() {
   $('t-nome').textContent = g.nome;
   $('t-regole').innerHTML = g.regole.map(r => `<li>${r}</li>`).join('');
   $('t-perche').textContent = g.perche;
+  const o = g.opzioni || [];
+  $('t-opz').hidden = !o.length;
+  $('t-opz').innerHTML = '<legend>Opzioni</legend>' + o.map(x => `<label><input type="checkbox" name="${x.id}"> <span>${x.testo}</span></label>`).join('');
+  $('t-opz').onchange = () => avvia(g);  // changing a rule starts a new game
   avvia(g);
   scrollTo(0, 0); $('t-nome').focus({ preventScroll: true });
 }

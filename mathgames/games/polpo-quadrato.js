@@ -1,0 +1,121 @@
+/* Polpo quadrato · Walter Joris, "100 Strategic Games for Pen and Paper", n. 90 */
+(() => {
+  const C = 8;                                    // 9×9 dots → 8×8 cells
+  // edges: "h r c" joins dot (r,c)-(r,c+1); "v r c" joins dot (r,c)-(r+1,c)
+  const ok = e => { const [t, r, c] = e.split(' '); return t === 'h' ? r >= 0 && r <= C && c >= 0 && c < C : r >= 0 && r < C && c >= 0 && c <= C; };
+  const quadrato = (r, c) => [`h ${r} ${c}`, `h ${r + 1} ${c}`, `v ${r} ${c}`, `v ${r} ${c + 1}`];
+  const tentacoli = (r, c) => [`h ${r} ${c - 1}`, `v ${r - 1} ${c}`, `h ${r} ${c + 1}`, `v ${r - 1} ${c + 1}`,
+    `h ${r + 1} ${c - 1}`, `v ${r + 1} ${c}`, `h ${r + 1} ${c + 1}`, `v ${r + 1} ${c + 1}`].filter(ok);
+
+  // cell → player that encloses it with its own lines (the smallest enclosure wins)
+  function territori(lin) {
+    const own = Array.from({ length: C }, () => Array(C).fill(null)), size = Array.from({ length: C }, () => Array(C).fill(Infinity));
+    for (const p of [0, 1]) {
+      const muro = e => lin[e] === p;
+      const passi = (r, c) => [[r - 1, c, `h ${r} ${c}`], [r + 1, c, `h ${r + 1} ${c}`], [r, c - 1, `v ${r} ${c}`], [r, c + 1, `v ${r} ${c + 1}`]].filter(([, , e]) => !muro(e));
+      const fuori = new Set(), coda = [];
+      for (let r = 0; r < C; r++) for (let c = 0; c < C; c++)
+        if (passi(r, c).some(([rr, cc]) => rr < 0 || cc < 0 || rr >= C || cc >= C)) { fuori.add(r * C + c); coda.push([r, c]); }
+      while (coda.length) { const [r, c] = coda.pop(); for (const [rr, cc] of passi(r, c)) if (rr >= 0 && cc >= 0 && rr < C && cc < C && !fuori.has(rr * C + cc)) { fuori.add(rr * C + cc); coda.push([rr, cc]); } }
+      const visto = new Set(fuori);
+      for (let r = 0; r < C; r++) for (let c = 0; c < C; c++) {
+        if (visto.has(r * C + c)) continue;
+        const comp = [[r, c]]; visto.add(r * C + c);
+        for (let i = 0; i < comp.length; i++) for (const [rr, cc] of passi(...comp[i])) if (!visto.has(rr * C + cc)) { visto.add(rr * C + cc); comp.push([rr, cc]); }
+        for (const [rr, cc] of comp) if (comp.length < size[rr][cc]) { size[rr][cc] = comp.length; own[rr][cc] = p; }
+      }
+    }
+    return own;
+  }
+  {
+    const lin = {}; quadrato(3, 3).forEach(e => lin[e] = 1);
+    const t = territori(lin);
+    console.assert(t[3][3] === 1 && t.flat().filter(x => x !== null).length === 1, 'polpo: un polpo vale un quadratino');
+    quadrato(0, 0).concat(['h 0 1', 'h 2 0', 'h 2 1', 'v 1 0', 'v 0 2', 'v 1 2']).forEach(e => lin[e] = 0);
+    const u = territori(lin);
+    console.assert(u[0][0] === 0 && u[1][1] === 0 && u[0][1] === 0 && u[1][0] === 0, 'polpo: area 2×2 chiusa dal blu');
+  }
+
+  GIOCHI.push({
+    id: 'polpo-quadrato',
+    nome: 'Polpo quadrato',
+    frase: 'Ogni mossa è un quadratino con due tentacoli. Chiudi più territorio dell\'altro.',
+    chips: ['2 giocatori', '15 minuti', 'territorio', 'aree'],
+    disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><g class="inchiostro">${[15,45,75,105].flatMap(x=>[15,45,75].map(y=>`<circle cx="${x}" cy="${y}" r="3"/>`)).join('')}</g><g stroke-width="4" stroke-linecap="round" style="fill:none"><path class="c0" d="M15 45H45V75H15ZM15 45V15M45 75H75"/><path class="c1" d="M75 15H105V45H75ZM75 15V45M105 45V75M75 15H45"/></g></svg>`,
+    regole: [
+      'La griglia ha 9 × 9 puntini. A turno, ognuno disegna un polpo quadrato del suo colore.',
+      'Un polpo è un quadratino 1 × 1 con due tentacoli: due righe lunghe un passo che partono dagli angoli del quadratino. Tocca un quadratino libero, poi scegli i due tentacoli.',
+      'Le righe non si possono sovrapporre a nessuna riga già disegnata (con la variante attiva, puoi passare sulle tue righe ma non su quelle dell\'avversario).',
+      'Ogni zona chiusa tutta dal tuo colore è tua: ogni polpo conquista almeno il suo quadratino.',
+      'Si gioca finché ci sono mosse possibili. Vince chi ha più quadratini di territorio.'
+    ],
+    perche: 'È un gioco di aree e confini: con sei righe a mossa devi decidere se chiudere subito un quadratino sicuro o lanciare tentacoli per recintare una zona grande. E basta un solo tentacolo avversario messo nel punto giusto per bucare un recinto, perché le righe non si possono sovrapporre.',
+    opzioni: [{ id: 'mie', testo: 'Variante: puoi sovrapporti alle tue righe, non a quelle dell\'avversario' }],
+    viewBox: '0 0 400 400',
+    avvio(svg, ui, opz) {
+      const P = 44, O = 24;
+      const xy = e => { const [t, r, c] = e.split(' ').map((v, i) => i ? +v : v); return t === 'h' ? [O + c * P, O + r * P, O + (c + 1) * P, O + r * P] : [O + c * P, O + r * P, O + c * P, O + (r + 1) * P]; };
+      const terre = S('g', {}, svg);
+      const linee = S('g', { class: 'mano', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+      S('g', { class: 'inchiostro' }, svg).innerHTML = Array.from({ length: (C + 1) ** 2 }, (_, i) => `<circle cx="${O + (i % (C + 1)) * P}" cy="${O + Math.floor(i / (C + 1)) * P}" r="3.5"/>`).join('');
+      const scelta = S('g', {}, svg), celle = S('g', {}, svg);
+      const lin = {};
+      let p = 0, cella = null, presi = [], finito = false;
+
+      const libera = e => lin[e] === undefined;
+      const usabile = e => libera(e) || (opz.mie && lin[e] === p);
+      // a move must add at least one new line, or the variant would never end
+      const valida = (r, c) => quadrato(r, c).every(usabile) && tentacoli(r, c).filter(usabile).length >= 2 &&
+        (quadrato(r, c).some(libera) || tentacoli(r, c).some(libera));
+      const nuovo = () => quadrato(...cella).some(libera) || presi.some(libera);
+
+      function aggiorna() {
+        const own = territori(lin), pt = [0, 0];
+        terre.innerHTML = '';
+        own.forEach((row, r) => row.forEach((v, c) => { if (v === null) return; pt[v]++; S('rect', { x: O + c * P + 2, y: O + r * P + 2, width: P - 4, height: P - 4, class: 'bg' + v }, terre); }));
+        ui.punti(pt);
+        return pt;
+      }
+      function disegnaScelta() {
+        scelta.innerHTML = ''; celle.innerHTML = '';
+        if (finito) return;
+        if (cella) {
+          const [r, c] = cella;
+          for (const e of quadrato(r, c)) { const [x1, y1, x2, y2] = xy(e); S('line', { x1, y1, x2, y2, class: 'ghost', 'stroke-width': 5, style: 'opacity:.6' }, scelta); }
+          for (const e of presi) { const [x1, y1, x2, y2] = xy(e); S('line', { x1, y1, x2, y2, class: 'c' + p, 'stroke-width': 5, 'stroke-linecap': 'round' }, scelta); }
+          for (const e of tentacoli(r, c).filter(e => usabile(e) && !presi.includes(e) && (presi.length === 0 || nuovo() || libera(e)))) {
+            const [x1, y1, x2, y2] = xy(e), g = S('g', {}, scelta);
+            S('line', { x1, y1, x2, y2, class: 'ghost', 'stroke-width': 5, 'stroke-dasharray': '4 6', style: 'opacity:.55' }, g);
+            S('line', { x1, y1, x2, y2, class: 'hit', 'stroke-width': 20 }, g);
+            mossa(g, `Tentacolo ${e.startsWith('h') ? 'orizzontale' : 'verticale'} (${presi.length + 1} di 2)`, () => scegli(e));
+          }
+        }
+        for (let r = 0; r < C; r++) for (let c = 0; c < C; c++) {
+          if (!valida(r, c) || (cella && cella[0] === r && cella[1] === c)) continue;
+          const g = S('g', {}, celle);
+          S('rect', { x: O + c * P + 10, y: O + r * P + 10, width: P - 20, height: P - 20, rx: 4, class: 'ghost' }, g);
+          S('rect', { x: O + c * P + 10, y: O + r * P + 10, width: P - 20, height: P - 20, class: 'hit' }, g);
+          mossa(g, `Quadratino fila ${r + 1}, colonna ${c + 1}`, () => { cella = [r, c]; presi = []; ui.dici('Ora scegli due tentacoli tratteggiati.'); disegnaScelta(); });
+        }
+      }
+      function scegli(e) {
+        presi.push(e);
+        if (presi.length < 2) return disegnaScelta();
+        for (const k of [...quadrato(...cella), ...presi]) { lin[k] = p; const [x1, y1, x2, y2] = xy(k); S('line', { x1, y1, x2, y2, class: 'c' + p }, linee); }
+        cella = null; presi = [];
+        const pt = aggiorna();
+        let ancora = false;
+        for (let r = 0; r < C && !ancora; r++) for (let c = 0; c < C && !ancora; c++) ancora = valida(r, c);
+        if (!ancora) {
+          finito = true; disegnaScelta();
+          ui.fine(pt[0] === pt[1] ? 'Pareggio!' : `Vince ${NOMI[pt[0] > pt[1] ? 0 : 1]}!`);
+          return ui.dici(`Non ci sono più mosse. Territorio: ${pt[0]} a ${pt[1]}.`);
+        }
+        p = 1 - p; ui.turno(p); ui.dici('Tocca un quadratino libero.');
+        disegnaScelta();
+      }
+      ui.dici('Tocca un quadratino libero.');
+      aggiorna(); disegnaScelta();
+    }
+  });
+})();
