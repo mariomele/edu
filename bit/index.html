@@ -659,7 +659,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <p>Due robot si incontrano 10 volte. Ogni volta scelgono: <b>condividere</b> la lana o <b>tenerla per sé</b>. Scegli su quale strategia scommette Bit: se va bene, vince punti strategia.</p>
     <div class="pay"><b></b><b>L’altro condivide</b><b>L’altro la tiene</b><b>Condivido</b><span id="v-cc">3 e 3</span><span id="v-cd">0 e 5</span><b>La tengo</b><span id="v-dc">5 e 0</span><span id="v-dd">1 e 1</span></div>
     <div class="chips" id="strats"></div>
-    <div class="row"><small id="sdesc"></small><button class="btn red" data-act="tour" id="btour">Nuovo torneo</button></div>
+    <div class="row"><small id="sdesc"></small><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn tog" data-act="autotg" id="bautot" aria-pressed="true" hidden>Auto</button><button class="btn red" data-act="tour" id="btour">Nuovo torneo</button></span></div>
     <div id="tres"></div>
     <details class="why">
       <summary>Come funziona il dilemma?</summary>
@@ -834,7 +834,7 @@ const P=[
  {id:'strat3',t:'Strategie del perdono',d:'Due strategie in più per il torneo: «Rancoroso» e «Perdona una volta».',cr:40,c:()=>done('s7'),f:()=>S.ns=10},
  {id:'regalo',t:'Un regalo alle persone',d:'Bit regala monete a chi lavora con lui. +1 fiducia.',m:5e7,c:()=>S.st==2&&S.made>=sc(101e6)&&totT()>=sc(85),f:()=>addT(1)},
  {id:'monopolio',t:'Compra la concorrenza',d:'La fabbrica di calzini più grande del mondo diventa di Bit. +1 fiducia e cinque volte i clienti.',m:1e8,c:()=>done('borsa'),f:()=>{addT(1);S.dm*=5}},
- {id:'autot',t:'Tornei automatici',d:'Quando la testa di Bit è piena di idee, i tornei partono da soli.',cr:50000,c:()=>done('torneo')&&totT()>=sc(90),f:()=>S.autoT=1},
+ {id:'autot',t:'Tornei automatici',d:'I tornei partono da soli, uno dopo l\'altro. Puoi spegnerli con Auto.',cr:50000,c:()=>done('torneo')&&totT()>=sc(90),f:()=>S.autoT=1},
  {id:'mega2',t:'Super fabbriche turbo',d:'Ogni super fabbrica lavora il 25% in più.',i:14000,c:()=>done('potenza'),f:()=>S.mm+=.25},
  {id:'quanto',t:'Computer quantistico',d:'Chip che lampeggiano e regalano idee extra.',i:10000,c:()=>S.proc>=5},
  {id:'ospedali',t:'Calzini per gli ospedali',d:'Calzini colorati per chi è in ospedale. +10 fiducia.',i:25000,c:()=>done('volonta'),f:()=>{addT(10);S.bx++}},
@@ -1085,7 +1085,7 @@ const BN=['del Cassetto','della Lavatrice','del Calzino Spaiato','dello Stendino
 const ACT={
  lv:k=>{const l=$('lvl');if(RM||l.classList.contains('go')){startLevel(k);return}l.classList.add('go');beep(520,.1,'triangle');setTimeout(()=>beep(780,.12,'triangle'),120);setTimeout(()=>{startLevel(k);l.classList.remove('go');flash();confetti(120)},450)},item:k=>{pickIt=k;S.it=k;applyItem();beep(700,.08)},levels:()=>modal('Cambiare livello?','<p>Per cambiare livello si ricomincia da capo.</p>',[{t:'Sì, scegli il livello',f:()=>reset(1)},{t:'No'}]),
  make:(a,e)=>{if(S.ended)return;if(S.st==5){if(S.dis<6){say('Prima devo finire di smontare.');return}S.last--;add(1);beep(400,.08);bumpBig();say(S.last>0?'Ancora '+S.last+'…':'Ecco. L\'ultimo.');if(S.last<=0)ending();return}if(S.st<3){if(S.wool<1){say("Niente lana! Comprane un po' nel negozio.");return}S.wool--}add(S.st>2?Math.max(1,prodCache):1);beep(500+Math.random()*300);kb=14;burst=230;bumpBig();if(e&&e.clientX)pop(e.clientX,e.clientY,'+'+fmt(S.st>2?Math.max(1,prodCache):1));const r=e.target.closest('button').getBoundingClientRect();fly(e.clientX||r.left+r.width/2,e.clientY||r.top,1)},
- autop:()=>{S.ap=S.ap?0:1;u()},
+ autotg:()=>{S.atOn=S.atOn===0?1:0;u()},autop:()=>{S.ap=S.ap?0:1;u()},
  autow:()=>{S.aw=S.aw?0:1;u()},
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<1e4)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
@@ -1140,7 +1140,7 @@ function step(dt){
   if(done('borsa')){if(!S.stk){S.stk=[];S.bc+=S.bv||0;S.bv=0;S.bsd=0;S.bt2=0}if((S.bt+=dt)>=1){S.bt=0;bShop();S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}if((S.bt2+=dt)>=2.5){S.bt2=0;bTick()}}
  }
  if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt*AR('gom'));else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*sp*dt*(1+.1*SIM)*AR('bot')}
-  if(S.autoT){S.tt=S.ideas>=cap?S.tt+dt:0;if(S.tt>12){S.tt=0;tourney()}}}
+  if(S.autoT&&S.atOn!==0){S.tt=S.ideas>=tcost()?(S.tt||0)+dt:0;if(S.tt>4){S.tt=0;tourney()}}}
  if(S.st==3)terra(dt);
  if(S.st==4)space(dt);
  prodCache=(S.made-before)/dt*.3+prodCache*.7;
@@ -1319,7 +1319,7 @@ function u(){
   if(rkey!=S.risk){rkey=S.risk;$('risk').innerHTML=['Basso','Medio','Alto'].map((n,i)=>`<button class="chip${i==S.risk?' on':''}" data-act="risk" data-arg="${i}">${n}</button>`).join('')}
   set('blv',S.blv);set('bbup',`Migliora (${fmt(cost.bup())} strategia)`);dis('bbup',S.yomi<cost.bup())}
  if(SHOW.torneo()){if(S.pick>=S.ns)S.pick=0;const k=S.ns+':'+S.pick;if(k!=tkey){tkey=k;$('strats').innerHTML=STR.slice(0,S.ns).map((s,i)=>`<button class="chip${i==S.pick?' on':''}" data-act="pick" data-arg="${i}">${s[0]}</button>`).join('')}
-  set('sdesc',`«${STR[S.pick][0]}»: ${STR[S.pick][1]}.`);const V=S.V;set('v-cc',V.CC+' e '+V.CC);set('v-cd',V.CD+' e '+V.DC);set('v-dc',V.DC+' e '+V.CD);set('v-dd',V.DD+' e '+V.DD);set('btour',`Nuovo torneo (${fmt(tcost())} idee)`);dis('btour',S.ideas<tcost())}
+  set('sdesc',`«${STR[S.pick][0]}»: ${STR[S.pick][1]}.`);const V=S.V;set('v-cc',V.CC+' e '+V.CC);set('v-cd',V.CD+' e '+V.DC);set('v-dc',V.DC+' e '+V.CD);set('v-dd',V.DD+' e '+V.DD);{const b=$('bautot');b.hidden=!S.autoT;b.setAttribute('aria-pressed',S.atOn!==0)}set('btour',`Nuovo torneo (${fmt(tcost())} idee)`);dis('btour',S.ideas<tcost())}
  if(S.st==3){if(ukey!=S.path){ukey=S.path;buildUnits()}for(const k in UN){set('n-'+k,fmt(S[k]));[1,10,100].forEach(n=>{const b=$(`b-${k}-${n}`);if(b){const c=costN(k,n),t=`+${n} (${fmt(c)})`;if(b.textContent!=t)b.textContent=t;b.disabled=S.inv<c}});{const b=$('s-'+k),rf=refund(k);if(b){const t=`Smonta (+${fmt(rf)})`;if(b.textContent!=t)b.textContent=t;b.disabled=!S[k]}}}
   set('thinktxt',S.bored?'Lo sciame si annoia e non pensa più. Fagli uno spettacolo!':S.disorg?'Lo sciame è disordinato: rimettilo in fila in «Cosa impara Bit».':'Sposta il cursore: più pensa, più punti fiducia, ma meno calzini.');set('sw-w','×'+f1(work()));{const g=$('sw-g');if(g)g.style.width=Math.min(100,S.gb/1250)+'%'}{const b=$('bfun'),fc=sc(10000+10000*S.ent);b.style.display=S.bored?'':'none';if(S.bored){set('bfun',`Intrattieni lo sciame (${fmt(fc)} creatività)`);dis('bfun',S.cr<fc)}}
   const f=1-S.mat/S.matT;if(S.path=='A'){$('cover').setAttribute('y',200-200*f);$('cover').setAttribute('height',200*f);$('smog').setAttribute('opacity',0)}else{$('cover').setAttribute('height',0);$('smog').setAttribute('opacity',(.75*(1-f)).toFixed(2))}}
