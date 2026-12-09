@@ -1260,7 +1260,7 @@ function u(){
  if(S.st<3){
   set('t-coins',fmt(S.coins));sm('coins',S.coins);
   {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}};const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;set('t-autop',S.ap?'Bit picks it, by trying':'high price = fewer customers');
-  const d=sr();set('t-dem',Math.round(demand()*10)+'% · '+f1(d)+' socks/s'+(S.rev?' · income '+f1(S.sold*S.price)+' coins/s':''));const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
+  const d=sr();set('t-dem',Math.round(demand()*10)+'% · '+f1(d)+' socks/s'+(S.rev?' · income $'+f1(S.sold*S.price)+'/s':''));const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
   $('faces').querySelectorAll('svg').forEach((s,i)=>{s.style.color=i<lit?(i<4?'#ffc93c':i<7?'#5cc46b':'#ff9ad5'):'transparent';s.style.opacity=i<lit?1:.3});
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));$('plank').style.transform=`rotate(${-ang}deg)`;
   set('t-bal',pr<1?'Without machines you only make the socks you click.':diff>pr*.15?`You make ${f1(pr)}/s but customers want ${f1(d)}/s: lower the price!`:diff<-pr*.15?`Customers want ${f1(d)}/s, you make ${f1(pr)}/s: raise the price!`:'Perfect! You make and sell about the same.');
@@ -1276,10 +1276,10 @@ function u(){
   set('t-expl',Math.floor(S.expl*100)+'%');$('m-expl').style.width=S.expl*100+'%';const cv=S.uUsed/S.uT;set('t-conv',Math.floor(cv*100)+'%');$('m-conv').style.width=cv*100+'%';
   set('t-inv',fmt(S.inv));sm('inv',S.inv);
  }
- set('woolp',`pack of ${fmt(S.wp)} strands, costs ${S.woolCost} coins today (${S.woolCost<=S.wb?'low price: buy!':'high price: wait'})`);set('bwool',`Buy (${S.woolCost} coins)`);dis('bwool',S.coins<S.woolCost);
+ set('woolp',`pack of ${fmt(S.wp)} strands, costs $${S.woolCost} today (${S.woolCost<=S.wb?'low price: buy!':'high price: wait'})`);set('bwool',`Buy ($${S.woolCost})`);dis('bwool',S.coins<S.woolCost);
  set('ads',S.ads);{const M=S.lv=='high';set('adn',M?'Marketing':'Ads');set('bad',`${M?'Run marketing':'Advertise'} (${fmt(cost.ad())})`)}dis('bad',S.coins<cost.ad());
- set('robots',S.robots);set('rtxt',`${f1(S.rm)} socks per second each`);set('brobot',S.made<sc(100)?`After ${fmt(sc(100))} socks`:`Buy (${fmt(cost.robot())} coins)`);dis('brobot',S.coins<cost.robot()||S.made<sc(100));
- set('mega',S.mega);set('mtxt',`${fmt(500*S.mm)} socks per second each`);set('bmega',`Buy (${fmt(cost.mega())} coins)`);dis('bmega',S.coins<cost.mega());
+ set('robots',S.robots);set('rtxt',`${f1(S.rm)} socks per second each`);set('brobot',S.made<sc(100)?`After ${fmt(sc(100))} socks`:`Buy ($${fmt(cost.robot())})`);dis('brobot',S.coins<cost.robot()||S.made<sc(100));
+ set('mega',S.mega);set('mtxt',`${fmt(500*S.mm)} socks per second each`);set('bmega',`Buy ($${fmt(cost.mega())})`);dis('bmega',S.coins<cost.mega());
  set('trust',S.trust);set('next','next point at '+fmt(S.next)+' socks');set('proc',S.proc);set('mem',S.mem);dis('bproc',S.trust<1);dis('bmem',S.trust<1);
  set('proctxt',fmt(S.proc*10*LV[S.lv||'high'].sp)+' ideas per second');set('memtxt','holds up to '+fmt(S.mem*1000)+' ideas');
  set('ideas',fmt(S.ideas));set('maxi',fmt(S.mem*1000));$('ideam').style.width=Math.min(100,S.ideas/S.mem/10)+'%';set('cr',fmt(S.cr));set('yomi',fmt(S.yomi));
@@ -1287,7 +1287,7 @@ function u(){
   set('bqchip',S.qn>=10?'All chips installed':`Buy chip (${fmt(cost.qchip())} ideas)`);dis('bqchip',S.ideas<cost.qchip()||S.qn>=10)}
  const CH=['lanapf','ritorno','ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,pw()>0?0:1)],key=av.map(p=>p.id+(p.m||0)+(p.cr||0)+(p.ft?totT():'')).join()+'|'+(pw()>0);
  const costs=p=>[['i',p.i&&sc(p.i),'i-bulb','ideas'],['cr',p.cr&&sc(p.cr),'i-star','creativity'],['m',p.m&&sc(p.m),'i-coin','coins'],['ft',p.ft&&sc(p.ft),'i-heart','trust'],['tc',p.tc,'i-heart','trust'],['ca',p.ca&&sc(p.ca),'sock','socks'],['en',p.en&&sc(p.en),'i-panel','energy'],['me',p.me,'i-chip','memory'],['y',p.y&&sc(p.y),'i-target','strategy']].filter(x=>x[1]).map(([r,n,h,w])=>`<span class="cc" data-r="${r}" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${h}"/></svg>${fmt(n)} ${w}</span>`).join('');
- const lab=p=>[p.ca&&fmt(sc(p.ca))+' socks',p.en&&fmt(sc(p.en))+' energy',p.me&&p.me+' memory',p.i&&fmt(sc(p.i))+' ideas',p.cr&&fmt(sc(p.cr))+' creativity',p.m&&fmt(sc(p.m))+' coins',p.ft&&fmt(Math.min(totT(),sc(p.ft)))+' / '+fmt(sc(p.ft))+' trust',p.tc&&p.tc+' trust',p.y&&fmt(sc(p.y))+' strategy'].filter(Boolean).join(', ');
+ const lab=p=>[p.ca&&fmt(sc(p.ca))+' socks',p.en&&fmt(sc(p.en))+' energy',p.me&&p.me+' memory',p.i&&fmt(sc(p.i))+' ideas',p.cr&&fmt(sc(p.cr))+' creativity',p.m&&'$'+fmt(sc(p.m)),p.ft&&fmt(Math.min(totT(),sc(p.ft)))+' / '+fmt(sc(p.ft))+' trust',p.tc&&p.tc+' trust',p.y&&fmt(sc(p.y))+' strategy'].filter(Boolean).join(', ');
  if(key!=pkey){pkey=key;$('projs').innerHTML=tr(av.length?av.map(p=>`<div class="proj"><h3>${p.t}</h3><p>${p.d}</p><div class="cost">${costs(p)}</div><div><button class="btn" data-act="proj" data-arg="${p.id}">Learn</button></div></div>`).join(''):(pw()>0?'<p>Bit is still digesting what it just learned… keep making socks!</p>':'<p>Bit is thinking about what to learn next… keep making socks!</p>'))}
  $('projs').querySelectorAll('button').forEach(b=>b.disabled=!can(P.find(x=>x.id==b.dataset.arg)));$('projs').querySelectorAll('.cc').forEach(c=>{const h={i:S.ideas,cr:S.cr,m:S.coins,ft:totT(),tc:totT(),y:S.yomi,ca:S.inv,en:S.en,me:S.mem-1}[c.dataset.r];c.classList.toggle('ok',h>=+c.dataset.n)});
  if(SHOW.borsa()){const tot=S.bc+S.bv;set('btot',fmt(tot));{const pc=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%',sg=x=>(x>=0?'+':'−')+fmt(Math.abs(Math.round(x))),g=tot-S.bp;set('bgain',S.bp>0||tot>0?`profit: ${sg(g)} (${pc(S.bp?g/S.bp:0)}) · last minute: ${pc(S.bh.length>1&&S.bh[0]?S.bh.at(-1)/S.bh[0]-1:0)}`:'invest coins to get started');set('bexp',`on average ${pc((1+[.0004,.0006,.0009][S.risk]+.0005*S.blv)**60-1)} a minute · spend strategy points here: this is what raises profits`)}
@@ -1380,9 +1380,9 @@ const QZ=[
  {id:'energia',c:()=>S.st==3&&S.fac>0,q:'What happens if the machines don’t have enough energy?',a:['They go slower','They go faster','Nothing happens'],ok:0,why:'Without energy, machines slow down.'},
  {id:'sonde',lv:'medium',c:()=>S.st==4&&S.probes>=2,q:'A probe copies itself: now there are 2. Each one copies itself again: how many are there now?',a:['3','4','8'],ok:1,why:'2 probes that each copy themselves become 4.'},
  {id:'doppio',lv:'medium',c:()=>S.robots>=3,q:'3 little robots make 30 socks in 10 seconds. How many do 6 robots make in the same time?',a:['60','33','30'],ok:0,why:'Twice the robots make twice the socks: 60.'},
- {id:'sconto',c:()=>S.st<3&&S.made>=sc(2000),q:'A sock costs 4 coins. You take half off: how much does it cost now?',a:['2 coins','8 coins','1 coin'],ok:0,why:'Half of 4 is 2.'},
- {id:'guadagno',lv:'medium',c:()=>S.st<3&&S.made>=sc(1000),q:'You sell 20 socks at 2 coins each. The yarn cost you 15 coins. How much did you really earn?',a:['25 coins','40 coins','15 coins'],ok:0,why:'You take in 40, but you had spent 15: 25 are left.'},
- {id:'ripaga',lv:'medium',c:()=>S.st==2&&S.robots>=2,q:'A little robot costs 50 coins and earns you 5 coins a minute. After how many minutes has it paid for itself?',a:['10 minutes','5 minutes','50 minutes'],ok:0,why:'5 coins a minute for 10 minutes is 50.'},
+ {id:'sconto',c:()=>S.st<3&&S.made>=sc(2000),q:'A sock costs $4. You take half off: how much does it cost now?',a:['$2','$8','$1'],ok:0,why:'Half of 4 is 2.'},
+ {id:'guadagno',lv:'medium',c:()=>S.st<3&&S.made>=sc(1000),q:'You sell 20 socks at $2 each. The yarn cost you $15. How much did you really earn?',a:['$25','$40','$15'],ok:0,why:'You take in 40, but you had spent 15: 25 are left.'},
+ {id:'ripaga',lv:'medium',c:()=>S.st==2&&S.robots>=2,q:'A little robot costs $50 and earns you $5 a minute. After how many minutes has it paid for itself?',a:['10 minutes','5 minutes','50 minutes'],ok:0,why:'$5 a minute for 10 minutes is 50.'},
  {id:'scelta',c:()=>S.ads>=1&&S.robots>=1&&S.st<3,q:'The warehouse is full and you have few coins. What do you buy?',a:['More ads','Another robot','More yarn'],ok:0,why:'If the warehouse is full you are short of customers, not socks.'},
  {id:'basta',c:()=>S.st==2&&S.made>=sc(100000),q:'Everyone in town already has a drawer full of socks. Should Bit stop making them?',a:['Yes','No','Just a bit fewer'],ok:-1,say:['Stop? But it is my job!','Good, then I will keep going!','A bit fewer… I do not know how.']},
  {id:'raddoppio',lv:'medium',c:()=>S.st>=2&&S.made>=sc(50000),q:'The socks double every day: 1, 2, 4, 8… How many after 10 days?',a:['1024','20','100'],ok:0,why:'Doubling 10 times gives 1024: that is how things grow so fast.'},
@@ -1393,7 +1393,7 @@ const QZ=[
 const bitFace=`<svg viewBox="40 28 120 96" aria-hidden="true"><rect x="40" y="30" width="120" height="92" rx="26" fill="#e8eef7" stroke="#1b2340" stroke-width="6"/><rect x="55" y="47" width="90" height="58" rx="15" fill="#1b2340"/><rect x="72" y="61" width="15" height="20" rx="7" fill="var(--eye)"/><rect x="113" y="61" width="15" height="20" rx="7" fill="var(--eye)"/><path d="M84 91Q100 101 116 91" stroke="var(--eye)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
 function gift(k){let n;
  if(S.st==1){n=Math.ceil(100*k);S.wool+=n;return n+' strands of wool'}
- if(S.st==2){n=Math.ceil(Math.max(40,cost.robot()*2)*k);S.coins+=n;return fmt(n)+' coins'}
+ if(S.st==2){n=Math.ceil(Math.max(40,cost.robot()*2)*k);S.coins+=n;return '$'+fmt(n)}
  n=Math.ceil(S.mem*500*k);S.ideas=Math.min(S.mem*1000,S.ideas+n);return fmt(n)+' ideas'}
 function quiz(dt){if(S.lv=='high'||!S.lv||S.ended||mopen||!$('lvl').hidden||(S.qt+=dt)<8)return;
  const ok=q=>!S.qz.includes(q.id)&&(!q.lv||S.lv==q.lv)&&q.c();
