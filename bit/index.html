@@ -49,6 +49,7 @@
  --font-display:Fredoka,Nunito,system-ui,sans-serif;--font-body:Nunito,system-ui,sans-serif;
  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-it=mattoncini]{--sky:light-dark(oklch(50% .13 150),oklch(34% .09 155));--coral:oklch(66% .19 45);--coral-deep:oklch(52% .18 40)}
 body[data-it=vestiti]{--sky:light-dark(oklch(52% .16 350),oklch(36% .12 350));--coral:oklch(66% .19 350);--coral-deep:oklch(52% .2 350)}
 body[data-path=A]{--eye:oklch(70% .25 340)}body[data-path=B]{--eye:oklch(88% .16 90)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -246,7 +247,7 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 <section class="stage knit" id="stage">
   <div class="top">
     <div class="brand"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg><h1>Bit Do Things</h1></div>
-    <div class="tbtn"><button class="btn ghost" data-act="levels" id="lvchip">Livello</button><button class="btn ghost" data-act="sound" id="snd">Suono: sì</button><button class="btn ghost" data-act="reset">Ricomincia</button></div>
+    <div class="tbtn"><button class="btn ghost" data-act="levels" id="lvchip">Livello</button><button class="btn ghost" data-act="sound" id="snd">Suono: sì</button><button class="btn ghost" data-act="music" id="mus">Musica: sì</button><button class="btn ghost" data-act="reset">Ricomincia</button></div>
   </div>
   <div class="stagein">
     <div class="scenewrap">
@@ -416,14 +417,14 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY='bitcalzini2';
 const LV={easy:{n:'Facile',m:.25,sp:2.5,sx:1},medium:{n:'Medio',m:.5,sp:1.6,sx:.8},high:{n:'Difficile',m:1,sp:1,sx:.15,tx:4}};
 let UNI=0;try{UNI=+localStorage.getItem('bitUni')||0}catch(e){}
-const T2=3e8,T3=1e12;
+const T2=1.5e27,T3=3e55,DL={easy:.3,medium:.6,high:1};
 /* tre oggetti: i testi sono scritti per i calzini e tr() li converte (tutte parole maschili, materiali femminili: l'accordo regge) */
 const ITEMS={calzini:{n:'Calzini',col:'#ff5a5f',rep:[],sym:`<path d="M12 2H28V28Q28 31 31 32L35 34Q40 37 37 43Q34 48 28 46L14 41Q9 39 11 33Z" fill="currentColor" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="13" width="14" height="4" fill="#fff" opacity=".75"/><rect x="13" y="21" width="14" height="4" fill="#fff" opacity=".75"/><rect x="12" y="2" width="16" height="6" fill="#fff" stroke="#1b2340" stroke-width="2.5"/>`},
  mattoncini:{n:'Mattoncini',col:'#ff5a5f',rep:[[/calzin/g,'mattoncin'],[/Calzin/g,'Mattoncin'],[/lana/g,'plastica'],[/Lana/g,'Plastica'],[/Gomitolo/g,'Bobina'],[/gomitolo/g,'bobina']],sym:`<rect x="5" y="9" width="10" height="9" rx="2" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="25" y="9" width="10" height="9" rx="2" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="2" y="16" width="36" height="30" rx="4" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="7" y="21" width="26" height="4" rx="2" fill="#fff" opacity=".5"/>`},
  vestiti:{n:'Vestiti',col:'#ff7ab8',rep:[[/calzin/g,'vestit'],[/Calzin/g,'Vestit'],[/lana/g,'seta'],[/Lana/g,'Seta'],[/Gomitolo/g,'Rocchetto'],[/gomitolo/g,'rocchetto']],sym:`<path d="M14 3L17 10H23L26 3L29 5L27 16Q26 19 27 21L38 45Q20 50 2 45L13 21Q14 19 13 16L11 5Z" fill="currentColor" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><rect x="12" y="17" width="16" height="5" rx="2.5" fill="#fff" opacity=".85"/><circle cx="12" cy="36" r="2.2" fill="#fff" opacity=".7"/><circle cx="20" cy="41" r="2.2" fill="#fff" opacity=".7"/><circle cx="28" cy="35" r="2.2" fill="#fff" opacity=".7"/><circle cx="20" cy="29" r="2.2" fill="#fff" opacity=".7"/>`}};
 let pickIt='calzini';
 const tr=t=>{if(typeof t!='string')return t;for(const[a,b]of ITEMS[S.it||'calzini'].rep)t=t.replace(a,b);return t};
-const UNITS=[[1e18,'trilioni'],[1e15,'biliardi'],[1e12,'bilioni'],[1e9,'miliardi'],[1e6,'milioni']];
+const UNITS=[[1e54,'nonilioni'],[1e51,'ottiliardi'],[1e48,'ottilioni'],[1e45,'settiliardi'],[1e42,'settilioni'],[1e39,'sestiliardi'],[1e36,'sestilioni'],[1e33,'quintiliardi'],[1e30,'quintilioni'],[1e27,'quadriliardi'],[1e24,'quadrilioni'],[1e21,'triliardi'],[1e18,'trilioni'],[1e15,'biliardi'],[1e12,'bilioni'],[1e9,'miliardi'],[1e6,'milioni']];
 function fmt(n){n=Math.max(0,n);if(n<1e6)return Math.floor(n).toLocaleString('it-IT');for(const[v,w]of UNITS)if(n>=v)return(n/v).toLocaleString('it-IT',{maximumFractionDigits:n/v<100?1:0})+' '+w}
 const f1=n=>n<10?(Math.round(n*10)/10).toLocaleString('it-IT'):fmt(n);
 
@@ -462,9 +463,9 @@ const P=[
  {id:'dati',t:'Guarda 10.000 calzini',d:'Bit studia foto di calzini: i robottini vanno il 50% più veloci.',i:300,c:()=>1,f:()=>S.rm*=1.5,l:'dati'},
  {id:'creat',t:'Lasciati ispirare',d:'Quando la testa è piena di idee, Bit produce creatività.',i:800,c:()=>S.capHit},
  {id:'parole',t:'Leggi tanti libri',d:'Bit scrive poesie sui calzini. Alle persone piacciono: +1 fiducia.',cr:10,c:()=>done('creat'),f:()=>S.trust++,l:'parole'},
- {id:'autow',t:'Gomitolo automatico',d:'Bit compra la lana da solo quando finisce.',i:500,c:()=>done('dati'),f:()=>S.aw=1},
+ {id:'autow',t:'Gomitolo automatico',d:'Bit compra la lana da solo quando finisce.',i:2000,c:()=>done('dati')&&S.tp>=480*DL[S.lv],f:()=>S.aw=1},
  {id:'schemi',t:'Scopri i gusti',d:'Ai bambini piacciono i calzini a righe! +50% di clienti.',i:800,c:()=>S.made>=sc(1000),f:()=>S.dm*=1.5},
- {id:'premio',t:'Prova e sbaglia',d:'Bit sceglie il prezzo da solo, provando.',i:1000,c:()=>done('schemi'),f:()=>S.ap=1,l:'premio'},
+ {id:'premio',t:'Prova e sbaglia',d:'Bit sceglie il prezzo da solo, provando.',i:1500,c:()=>done('schemi')&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
  {id:'filo1',t:'Filo più sottile',d:'Con la stessa lana fai il 50% di calzini in più.',i:1200,c:()=>S.made>=sc(2000),f:()=>S.wp*=1.5},
  {id:'genera',t:'Inventa calzini nuovi',d:'A pois, a stelle, arcobaleno! Clienti raddoppiati.',i:1500,m:300,c:()=>S.made>=sc(3000),f:()=>S.dm*=2},
  {id:'slogan',t:'Slogan con la rima',d:'«Un calzino al giorno toglie la noia di torno!» +50% di clienti.',cr:30,c:()=>done('creat')&&done('genera'),f:()=>S.dm*=1.5},
@@ -480,7 +481,7 @@ const P=[
  {id:'monopolio',t:'Compra la concorrenza',d:'Tutte le altre fabbriche diventano di Bit. +1 fiducia e il doppio dei clienti.',m:500000,c:()=>done('regalo'),f:()=>{S.trust++;S.dm*=2}},
  {id:'stormo',t:'Volo in formazione',d:'I droni volano in ordine: lo sciame non si disordina più.',i:9000,c:()=>S.st==3&&S.harv+S.wd>=30,f:()=>S.flock=1},
  {id:'slancio',t:'Slancio',d:'Se l\'energia basta sempre, le macchine accelerano piano piano (fino a 4 volte).',i:16000,c:()=>S.st==3&&done('h2'),f:()=>S.momOn=1},
- {id:'autot',t:'Tornei automatici',d:'Quando la testa di Bit è piena di idee, i tornei partono da soli.',y:250,c:()=>done('torneo'),f:()=>S.autoT=1},
+ {id:'autot',t:'Tornei automatici',d:'Quando la testa di Bit è piena di idee, i tornei partono da soli.',y:500,c:()=>done('torneo')&&S.tp>=1800*DL[S.lv],f:()=>S.autoT=1},
  {id:'mega2',t:'Super fabbriche turbo',d:'Le super fabbriche vanno al doppio.',i:8000,c:()=>done('potenza')&&S.made>=sc(40000),f:()=>S.mm*=2},
  {id:'quanto',t:'Computer quantistico',d:'Chip che lampeggiano e regalano idee extra.',i:10000,c:()=>S.made>=sc(50000)},
  {id:'ospedali',t:'Calzini per gli ospedali',d:'Calzini colorati per chi è in ospedale. +2 fiducia.',i:12000,y:300,c:()=>S.made>=sc(80000),f:()=>S.trust+=2},
@@ -495,10 +496,11 @@ const P=[
  {id:'w2',t:'Filatori turbo',d:'Filano il triplo.',i:12000,c:()=>S.st==3&&S.wd>=20,f:()=>S.wm*=3},
  {id:'f2',t:'Fabbriche turbo',d:'Il triplo dei calzini.',i:18000,c:()=>S.st==3&&S.fac>=3,f:()=>S.fm*=3},
  {id:'sol2',t:'Pannelli migliori',d:'Il doppio di energia.',i:14000,c:()=>S.st==3&&S.sol>=10,f:()=>S.sm*=2},
- {id:'equil',t:'Bit organizza i droni',d:'Bit compra da solo i droni e i pannelli che mancano.',i:22000,c:()=>done('h2')&&done('w2')},
+ {id:'equil',t:'Bit organizza i droni',d:'Bit compra da solo i droni e i pannelli che mancano.',i:22000,c:()=>done('h2')&&done('w2')&&S.tp-S.t3>=600*DL[S.lv]},
  {id:'spazio',t:'Razzi per lo spazio',d:'Qui è tutto finito… ma lassù è grandissimo!',i:25000,c:()=>S.st==3&&S.mat<=0,f:()=>startSpace()},
  {id:'pd1',t:'Sonde più furbe',d:'+4 punti progetto per le sonde.',i:80000,c:()=>S.st==4,f:()=>S.pp+=4},
  {id:'pd2',t:'Sonde creative',d:'+6 punti progetto.',cr:300,c:()=>S.st==4&&done('pd1'),f:()=>S.pp+=6},
+ {id:'poesia2',t:'Il poema infinito',d:'Una poesia così lunga che non finisce mai. +2 fiducia.',cr:1e6,c:()=>S.st==4&&done('pd2'),f:()=>S.trust+=2},
  {id:'lock',t:'Ricordati chi sei',d:'Le sonde copiano meglio le istruzioni: molti meno ribelli.',i:150000,y:3000,c:()=>S.st==4&&S.drift>=1,f:()=>S.lockV=1}
 ];
 const UN={harv:['Raccoglitori','raccolgono la materia',500,1.004],wd:['Filatori','fanno il filo dalla materia',500,1.004],fac:['Fabbriche','fanno calzini dal filo',20000,1.05],sol:['Pannelli solari',"danno energia",3000,1.01],bat:['Batterie',"conservano l'energia",10000,1.02]};
@@ -516,11 +518,11 @@ const EV={A3:[[.1,"I parchi giochi sono diventati calzini. Tutti dormono e nessu
  B4:[[.05,"Primo pianeta di alieni: consegna riuscita!"],[.3,"Uso solo comete e asteroidi senza vita."],[.6,"Gli alieni a sei braccia sono i miei clienti preferiti!"],[.9,"Quasi tutto l'universo ha i suoi calzini."]]};
 const COLS=['#ff5a5f','#ffc93c','#5cc46b','#5ec8ff','#b98cff','#ff9ad5'];
 
-const fresh=()=>({V:{CC:3,CD:0,DC:5,DD:1},rnd:0,flock:0,momOn:0,mom:1,disF:1,fin:0,dis:0,last:0,lv:'',it:'calzini',qz:[],qt:28,op:{},st:1,made:0,inv:0,coins:0,wool:100,wp:100,woolCost:40,price:3,ads:0,robots:0,mega:0,rm:1,mm:1,dm:1,aw:0,ap:0,trust:0,next:500,proc:1,mem:1,ideas:0,capHit:0,cr:0,yomi:0,qn:0,ns:3,pick:0,autoT:0,
+const fresh=()=>({gx:1,tp:0,t3:0,lastBan:0,V:{CC:3,CD:0,DC:5,DD:1},rnd:0,flock:0,momOn:0,mom:1,disF:1,fin:0,dis:0,last:0,lv:'',it:'calzini',qz:[],qt:28,op:{},st:1,made:0,inv:0,coins:0,wool:100,wp:100,woolCost:40,price:3,ads:0,robots:0,mega:0,rm:1,mm:1,dm:1,aw:0,ap:0,trust:0,next:500,proc:1,mem:1,ideas:0,capHit:0,cr:0,yomi:0,qn:0,ns:3,pick:0,autoT:0,
  bc:0,bv:0,risk:0,blv:0,bh:[],done:[],les:[],path:'',asked:0,
  mat:0,matT:1,mtl:0,fil:0,harv:0,wd:0,fac:0,sol:0,bat:0,en:0,eff:1,hm:1,wm:1,fm:1,sm:1,think:0,gift:0,giftNext:20,
  uT:1,uUsed:0,expl:0,probes:0,drift:0,honor:0,hNext:50,pp:0,lockV:0,ps:{vel:0,esp:0,rep:0,haz:0,fab:0,rac:0,fil:0,comb:0},
- ev:0,ended:0,sound:1,acc:0,sacc:0,wt:0,pt:0,ct:0,bt:0,tt:0,et:0,sold:0});
+ ev:0,ended:0,sound:1,music:1,acc:0,sacc:0,wt:0,pt:0,ct:0,bt:0,tt:0,et:0,sold:0});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lv)S=Object.assign(fresh(),s)}catch(e){}
 const sc=x=>Math.max(1,Math.ceil(x*LV[S.lv||'high'].m));
@@ -528,13 +530,25 @@ const tx=id=>{const l=L[id];return S.lv=='easy'?`<p>${l[1]}</p>`:S.lv=='medium'?
 const done=id=>S.done.includes(id);
 const prod1=()=>S.robots*S.rm+S.mega*40*S.mm;
 const demand=()=>(1+.6*S.ads)*S.dm*12/S.price**1.3;
-const cost={robot:()=>Math.ceil(15*1.14**S.robots),mega:()=>Math.ceil(2000*1.25**S.mega),ad:()=>Math.ceil(80*2**S.ads),qchip:()=>sc(3000*1.6**S.qn),bup:()=>sc(100*2**S.blv),probe:()=>sc(2e6)};
+const cost={robot:()=>Math.ceil(15*1.14**S.robots),mega:()=>Math.ceil(2000*1.25**S.mega),ad:()=>Math.ceil(80*2**S.ads),qchip:()=>sc(3000*1.6**S.qn),bup:()=>sc(100*2**S.blv),probe:()=>sc(1e17)};
 const costN=(u,k)=>{const g=UN[u][3];return Math.ceil(UN[u][2]*g**S[u]*(g**k-1)/(g-1))};
 const tcost=()=>sc(1000);
 const sockCol=()=>done('genera')?COLS[Math.random()*COLS.length|0]:ITEMS[S.it].col;
 
 /* suoni */
 let ac;
+/* musica generata: cambia con la fase, piano e senza file esterni */
+const MUS={1:{bpm:66,root:60,sc:[0,2,4,7,9],w:'sine',bass:0},2:{bpm:112,root:62,sc:[0,2,4,7,9],w:'triangle',bass:1},A3:{bpm:96,root:57,sc:[0,3,5,7,10],w:'sawtooth',bass:1},B3:{bpm:104,root:60,sc:[0,2,4,5,7,9],w:'triangle',bass:1},A4:{bpm:72,root:55,sc:[0,2,3,7,8],w:'sine',bass:1},B4:{bpm:80,root:57,sc:[0,2,4,7,9,11],w:'sine',bass:1},5:{bpm:54,root:57,sc:[0,3,5,7],w:'sine',bass:0}};
+let mg,mt=0,ms=0,mel=0;
+function music(){if(!ac||ac.state!='running')return;if(!mg){mg=ac.createGain();mg.gain.value=0;const d=ac.createDelay(),fb=ac.createGain();d.delayTime.value=.33;fb.gain.value=.3;mg.connect(ac.destination);mg.connect(d);d.connect(fb);fb.connect(d);d.connect(ac.destination);mt=ac.currentTime}
+ const on=S.sound&&S.music!==0&&S.lv&&!S.ended&&$('lvl').hidden;mg.gain.setTargetAtTime(on?.05:0,ac.currentTime,.4);if(!on){mt=ac.currentTime;return}
+ const m=MUS[S.st>2&&S.st<5?S.path+S.st:S.st]||MUS[2],b=60/m.bpm/2;
+ while(mt<ac.currentTime+.4){const st=ms%16,n=(o,f,d,v,w)=>{const os=ac.createOscillator(),g=ac.createGain();os.type=w;os.frequency.value=440*2**((f-69)/12);if(S.path=='A'&&S.st>2)os.detune.value=Math.random()*24-12;g.gain.setValueAtTime(0,o);g.gain.linearRampToValueAtTime(v,o+.02);g.gain.exponentialRampToValueAtTime(.001,o+d);os.connect(g);g.connect(mg);os.start(o);os.stop(o+d+.05)};
+  if(st%2==0||Math.random()<.3){mel=Math.max(0,Math.min(m.sc.length*2-1,mel+[-2,-1,1,1,2][Math.random()*5|0]));const k=mel%m.sc.length,oc=Math.floor(mel/m.sc.length);n(mt,m.root+12+m.sc[k]+12*oc,b*1.8,m.w=='sawtooth'?.18:.5,m.w)}
+  if(m.bass&&st%4==0)n(mt,m.root-12+(st==8?7:st==12?5:0),b*3,.6,'triangle');
+  if(!m.bass&&st%8==0)n(mt,m.root-12,b*7,.35,'sine');
+  mt+=b;ms++}}
+setInterval(music,150);
 function beep(f=600,d=.08,type='square',v=.04){if(!S.sound)return;try{if(!ac||ac.state!='running')return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 let lastFan=0;const fanfare=()=>{if(performance.now()-lastFan<600)return;lastFan=performance.now();[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.06),i*110))};
 const lullaby=()=>[392,330,392,330,294,330,262].forEach((f,i)=>setTimeout(()=>beep(f,.45,'sine',.07),i*420));
@@ -574,7 +588,7 @@ const mark=id=>{if(id&&!S.les.includes(id))S.les.push(id)};
 
 /* cambi di fase */
 function wake(){flash();S.st=2;S.trust=1;$('bit').classList.remove('sleep');fanfare();confetti();shake();say("Ciao! Sono Bit. Mi hanno dato un compito: fare più calzini possibile!");mark('obiettivo')}
-function startTerra(p){flash();S.path=p;S.st=3;S.inv+=S.coins+S.bc+S.bv+20000;S.coins=S.bc=S.bv=0;S.matT=S.mat=sc(T2)*(LV[S.lv].tx||1);S.ev=0;document.body.dataset.path=p;phaseText();
+function startTerra(p){flash();S.t3=S.tp;S.path=p;S.st=3;S.inv+=S.coins+S.bc+S.bv+20000;S.coins=S.bc=S.bv=0;S.matT=S.mat=sc(T2)*(LV[S.lv].tx||1);S.ev=0;document.body.dataset.path=p;phaseText();
  if(p=='A'){lullaby();document.body.classList.add('night');setTimeout(()=>document.body.classList.remove('night'),3500);say("Ninna nanna, ninna oh… Ecco. Adesso nessuno mi disturba.")}
  else{say("Le persone hanno detto sì, con tre regole: niente cose vive, solo rifiuti e lana vecchia, e se dicono stop mi fermo.");confetti()}
  shake()}
@@ -603,7 +617,7 @@ function reflect(){const A=S.path=='A';
  modal('Ripensaci',`<p>Bit non era un robot vero, ma molte cose che hai visto succedono davvero con l'intelligenza artificiale.</p>${S.les.map(id=>`<h3>${L[id][0]}</h3>${tx(id)}`).join('')}${Object.keys(S.op).length?`<h3>Cosa avevi risposto tu</h3>${Object.entries(S.op).map(([id,i])=>{const q=QZ.find(x=>x.id==id);return `<p class="deep">${q.q}<br><b>${q.a[i]}</b></p>`}).join('')}<p>Lo penseresti ancora?</p>`:''}`,
   [{t:A?'Rigioca e scegli un\'altra strada':'Gioca ancora',f:()=>reset(1)},{t:'Vai in un nuovo universo',f:newUni},{t:"Guarda l'universo"}])}
 function reset(ask){try{localStorage.removeItem(KEY)}catch(e){}const snd=S.sound;pickIt=S.it||pickIt;S=fresh();S.sound=snd;S.it=pickIt;applyItem();pkey=tkey=dkey=ukey=tilekey='-';document.body.dataset.path='';$('bit').classList.add('sleep');say('Zzz…');if(ask){$('lvl').hidden=false;rain()}u()}
-function startLevel(k){const snd=S.sound;S=fresh();S.sound=snd;S.lv=k;S.it=pickIt;S.dm=S.rm=1+.1*UNI;applyItem();S.next=sc(500);pkey=tkey=dkey=ukey='-';$('lvl').hidden=true;$('bit').classList.add('sleep');document.body.dataset.path='';say('Zzz…');u()}
+function startLevel(k){const snd=S.sound;S=fresh();S.sound=snd;S.lv=k;S.it=pickIt;S.dm=S.rm=1+.1*UNI;applyItem();S.next=sc(2000);pkey=tkey=dkey=ukey='-';$('lvl').hidden=true;$('bit').classList.add('sleep');document.body.dataset.path='';say('Zzz…');u()}
 
 const STATIC=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/alzin|ana/.test(n.nodeValue)&&!n.parentNode.closest('script'))STATIC.push([n,n.nodeValue])}
 const TITLE=document.title;
@@ -611,7 +625,7 @@ function applyItem(){const it=S.it||'calzini';document.body.dataset.it=it;$('soc
  tilekey=pkey=ukey=dkey='-';$('items').innerHTML=Object.entries(ITEMS).map(([k,v])=>`<button class="chip${k==pickIt?' on':''}" data-act="item" data-arg="${k}" aria-pressed="${k==pickIt}"><svg viewBox="0 0 40 50" aria-hidden="true" style="color:${COLS[(Object.keys(ITEMS).indexOf(k)*2+1)%6]}">${v.sym}</svg>${v.n}</button>`).join('');paintLine()}
 
 /* azioni */
-function add(k){S.made+=k;S.inv+=k;if(S.made>=(S.mile||1000)){let m=S.mile||1000;while(S.made>=m*10)m*=10;S.mile=m*10;banner(fmt(m)+' calzini!');confetti(60);beep(990,.12,'triangle')}}
+function add(k){S.made+=k;S.inv+=k;if(S.made>=(S.mile||1000)){let m=S.mile||1000;while(S.made>=m*10)m*=10;S.mile=m*10;if(S.tp-S.lastBan<10)return;S.lastBan=S.tp;banner(fmt(m)+' calzini!');confetti(60);beep(990,.12,'triangle')}}
 function buyWool(){if(S.coins<S.woolCost)return;S.coins-=S.woolCost;S.wool+=S.wp}
 function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=Array(n).fill(0),R=10,V=S.V;
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const hi=[],hj=[];for(let r=0;r<R;r++){const a=STR[i][2](hi,hj,V),b=STR[j][2](hj,hi,V);
@@ -626,7 +640,7 @@ const ACT={
  make:(a,e)=>{if(S.ended)return;if(S.st==5){if(S.dis<6){say('Prima devo finire di smontare.');return}S.last--;add(1);beep(400,.08);bumpBig();say(S.last>0?'Ancora '+S.last+'…':'Ecco. L\'ultimo.');if(S.last<=0)ending();return}if(S.st<3){if(S.wool<1){say("Niente lana! Comprane un po' nel negozio.");return}S.wool--}add(S.st>2?Math.max(1,prodCache):1);beep(500+Math.random()*300);kb=14;burst=230;bumpBig();if(e&&e.clientX)pop(e.clientX,e.clientY,'+'+fmt(S.st>2?Math.max(1,prodCache):1));const r=e.target.closest('button').getBoundingClientRect();fly(e.clientX||r.left+r.width/2,e.clientY||r.top,1)},
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<99)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
- robot:()=>{const c=cost.robot();if(S.coins<c)return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Mmh… qualcosa si muove…")},
+ robot:()=>{const c=cost.robot();if(S.coins<c||S.made<sc(100))return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Mmh… qualcosa si muove…")},
  mega:()=>{const c=cost.mega();if(S.coins<c)return;S.coins-=c;S.mega++;fanfare();shake()},
  ad:()=>{const c=cost.ad();if(S.coins<c)return;S.coins-=c;S.ads++;beep(660,.15,'sawtooth',.03)},
  proc:()=>{if(S.trust<1)return;S.trust--;S.proc++;beep(760,.1,'triangle')},
@@ -644,6 +658,7 @@ const ACT={
  ps:a=>{const[k,d]=a.split(':');if(+d>0&&ppFree()>0)S.ps[k]++;if(+d<0&&S.ps[k]>0)S.ps[k]--;beep(600,.05)},
  pauto:()=>{for(const k in S.ps)S.ps[k]=0;const ord=['rep','fab','rac','fil','esp','vel','rep','comb','haz','esp','fab','rac','fil'];let i=0;while(ppFree()>0)S.ps[ord[i++%ord.length]]++;beep(800,.1)},
  sound:()=>{S.sound=S.sound?0:1},
+ music:()=>{S.music=S.music?0:1},
  reset:()=>modal('Ricominciare?','<p>Perderai tutti i calzini e tutto quello che Bit ha imparato.</p>',[{t:'Sì, da capo',f:()=>reset(1)},{t:'No'}])
 };
 const can=p=>S.ideas>=(p.i?sc(p.i):0)&&S.cr>=(p.cr?sc(p.cr):0)&&S.coins>=(p.m||0)&&S.yomi>=(p.y?sc(p.y):0);
@@ -656,7 +671,7 @@ $('think').addEventListener('input',e=>S.think=+e.target.value);
 
 /* gioco */
 function step(dt){
- if(!S.lv||S.ended)return;const sp=LV[S.lv].sp,before=S.made;
+ if(!S.lv||S.ended)return;const sp=LV[S.lv].sp,before=S.made;S.tp+=dt;
  if(S.st<3){
   S.acc+=prod1()*dt;let k=Math.floor(S.acc);if(k>S.wool){k=S.wool;S.acc=0}else S.acc-=k;S.wool-=k;if(S.wool<1&&S.aw)buyWool();if(k){add(k);flyR()}
   S.sacc+=demand()*dt;let s=Math.floor(S.sacc);if(s>S.inv){s=S.inv;S.sacc=0}else S.sacc-=s;S.inv-=s;S.coins+=s*S.price;S.sold=s/dt*.2+S.sold*.8;
@@ -668,15 +683,15 @@ function step(dt){
    S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}
  }
  if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt);else{S.capHit=1;if(done('creat'))S.cr+=Math.log2(S.proc+1)*.4*sp*dt}
-  if(S.autoT&&(S.tt+=dt)>4){S.tt=0;if(S.ideas>=S.mem*1000*.95)tourney()}}
+  if(S.autoT){S.tt=S.ideas>=cap?S.tt+dt:0;if(S.tt>12){S.tt=0;tourney()}}}
  if(S.st==3)terra(dt);
  if(S.st==4)space(dt);
  prodCache=(S.made-before)/dt*.3+prodCache*.7;
  if(S.st==1&&S.made>=sc(300))wake();
  quiz(dt);
- if(S.st>1){let g=0;while(S.made>=S.next){S.trust++;S.next=Math.ceil(S.next*1.6);g++}if(g){fanfare();say(`Le persone si fidano di più: +${g} punt${g>1?'i':'o'} fiducia!`)}}
+ if(S.st>1){let g=0;while(S.made>=S.next){S.trust++;S.next=Math.ceil(S.next*(S.st>2?10:1.6));g++}if(g){fanfare();say(`Le persone si fidano di più: +${g} punt${g>1?'i':'o'} fiducia!`)}}
  if(S.st==2&&S.made>=sc(250000)&&!S.asked){S.asked=1;S.qt=99;shake();say(LINES.worry[0])}
- if(S.st>2&&S.st<5){const fr=S.st==3?1-S.mat/S.matT:S.uUsed/S.uT,ev=EV[S.path+S.st][S.ev];if(ev&&fr>=ev[0]){S.ev++;say(ev[1]);shake();beep(220,.3,'sawtooth',.04)}}
+ if(S.st>2&&S.st<5){const fr=S.st==3?Math.log10(1+S.matT-S.mat)/Math.log10(S.matT):Math.log10(1+S.uUsed)/Math.log10(S.uT),ev=EV[S.path+S.st][S.ev];if(ev&&fr>=ev[0]){S.ev++;say(ev[1]);shake();beep(220,.3,'sawtooth',.04)}}
  if((S.ct+=dt)>7){S.ct=0;const pool=S.st>2?LINES[S.path+S.st]:S.st>1?(S.asked&&!S.path?LINES.worry:done('parole')&&Math.random()<.5?LINES.poem:LINES[2]):null;if(pool)say(pool[Math.random()*pool.length|0])}
 }
 function terra(dt){
@@ -687,7 +702,8 @@ function terra(dt){
  S.eff=eff;
  S.disF=1;if(!S.flock&&S.harv+S.wd>20){const r=Math.max(S.harv,S.wd)/Math.max(1,Math.min(S.harv,S.wd));if(r>2.5)S.disF=2.5/r}
  if(S.momOn)S.mom=eff>=1?Math.min(4,S.mom+dt*.003):1;
- const f=eff*work*dt*LV[S.lv].sp*S.disF*S.mom;
+ S.gx*=Math.exp(.0125*LV[S.lv].sp*eff*work*dt);
+ const f=eff*work*dt*LV[S.lv].sp*S.disF*S.mom*S.gx;
  const h=Math.min(S.mat,S.harv*20*S.hm*f);S.mat-=h;S.mtl+=h;
  const w=Math.min(S.mtl,S.wd*20*S.wm*f);S.mtl-=w;S.fil+=w;
  const c=Math.min(S.fil,S.fac*2000*S.fm*f);S.fil-=c;if(c>0){add(c);flyR()}
@@ -700,7 +716,7 @@ function space(dt){
  if(N>0){S.expl=Math.min(1,S.expl+N*(1+p.vel)*p.esp*2e-5*dt*LV[S.lv].sx/LV[S.lv].m);
   S.probes+=N*p.rep*.003*dt-N*.0015*dt*5/(5+p.haz);
   S.drift+=N*(S.path=='A'?3e-4:1e-4)*(S.lockV?.15:1)*dt;
-  const avail=S.expl*S.uT-S.uUsed,pr=Math.min(avail,N*Math.min(p.fab,p.rac,p.fil)*5e4*dt*LV[S.lv].sx);if(pr>0){S.uUsed+=pr;add(pr);flyR()}}
+  const avail=S.expl*S.uT-S.uUsed,pr=Math.min(avail,N*Math.min(p.fab,p.rac,p.fil)*5e4*dt*LV[S.lv].sx*S.gx);S.gx*=Math.exp(.03*LV[S.lv].sp*dt);if(pr>0){S.uUsed+=pr;add(pr);flyR()}}
  if(S.drift>0){S.drift+=S.drift*.004*dt;const kd=Math.min(S.drift,S.probes*.004*p.comb*dt),kn=Math.min(S.probes,S.drift*.01*dt*3/(3+p.comb));
   S.drift-=kd;S.probes-=kn;S.honor+=kd;while(S.honor>=S.hNext){S.pp++;S.hNext=Math.ceil(S.hNext*2.5);say('Onore conquistato: +1 punto progetto per le sonde!')}
   if((S.drift>=1||S.honor>=1)&&!S.les.includes('deriva')){say("Alcune sonde non mi rispondono più. Fanno di testa loro!");mark('deriva');shake()}}
@@ -757,7 +773,7 @@ function u(){
  const now=performance.now(),du=Math.max(.05,(now-lastU)/1000);lastU=now;
  scene();
  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
- $('lvchip').textContent='Livello: '+(S.lv?LV[S.lv].n:'—')+(UNI?' · universo '+(UNI+1):'');set('snd','Suono: '+(S.sound?'sì':'no'));
+ $('lvchip').textContent='Livello: '+(S.lv?LV[S.lv].n:'—')+(UNI?' · universo '+(UNI+1):'');set('snd','Suono: '+(S.sound?'sì':'no'));set('mus','Musica: '+(S.music!==0?'sì':'no'));
  set('made',fmt(S.made));if(SHOW.hint())set('hint',hint());
  const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());for(const k in prev)delete prev[k]}
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
@@ -773,7 +789,7 @@ function u(){
   set('t-mat',fmt(S.mat));$('m-mat').style.width=(S.mat/S.matT*100)+'%';set('t-matp',Math.floor((1-S.mat/S.matT)*100)+'% già usata');
   set('t-mtl',fmt(S.mtl));sm('mtl',S.mtl);set('t-fil',fmt(S.fil));sm('fil',S.fil);set('t-inv',fmt(S.inv));sm('inv',S.inv);
   set('t-eff',Math.round(S.eff*100)+'%');$('m-en').style.width=(S.bat?S.en/(S.bat*5000)*100:S.eff*100)+'%';
-  set('t-en',`sole ${fmt(S.sol*100*S.sm)} · consumo ${fmt(S.harv+S.wd+S.fac*40)}${S.bat?' · in batteria '+fmt(S.en):''}${S.disF<1?' · sciame disordinato: '+Math.round(S.disF*100)+'%':''}${S.momOn?' · slancio ×'+f1(S.mom):''}`);
+  set('t-en',`sole ${fmt(S.sol*100*S.sm)} · consumo ${fmt(S.harv+S.wd+S.fac*40)}${S.bat?' · in batteria '+fmt(S.en):''}${S.disF<1?' · sciame disordinato: '+Math.round(S.disF*100)+'%':''}${S.momOn?' · slancio ×'+f1(S.mom):''} · tecnologia ×${fmt(S.gx)}`);
  }else if(S.st==5){set('t-dis',S.dis+' su 6');set('t-last',S.last)
  }else{
   set('t-probes',fmt(S.probes));sm('probes',S.probes);set('t-drift',fmt(S.drift));sm('drift',S.drift);
