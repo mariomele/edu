@@ -477,7 +477,7 @@ html{touch-action:manipulation}
 .k12 .tv{font-size:clamp(22px,2.2vw,28px)}
 .k12 .r,.k12 small{font-size:13px}
 .k12 .pile{min-height:0}.k12 .pile svg{width:18px;height:18px}
-.kpr{display:flex;align-items:center;gap:8px}.kpr svg{width:64px;height:auto;aspect-ratio:110/64;flex:0 1 64px;min-width:44px}.kpr .kb{flex:none}.tiles>.tile.k12:has(.kpr){flex-basis:148px}
+.kpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.kpr .btn.sm{font-size:16px;white-space:nowrap}.kpr svg{width:64px;height:auto;aspect-ratio:110/64;flex:0 1 64px;min-width:44px}.kpr .kb{flex:none}.tiles>.tile.k12:has(.kpr){flex-basis:148px}
 .kbr{display:flex;align-items:center;gap:12px}.kbr>svg{width:110px;height:50px;flex:none}
 .kdm{display:grid;gap:4px;min-width:0}.kdm .faces{gap:2px}.kdm .faces svg{width:14px;height:14px}
 .kbal .say{font-size:14px;line-height:1.3}
@@ -628,7 +628,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="row"><div><b>Memoria: <span id="mem">1</span></b><small id="memtxt"></small></div><button class="btn" data-act="mem" id="bmem">+1 memoria</button></div>
     <div class="row"><div style="flex:1 1 100%"><b>Idee: <span id="ideas">0</span> / <span id="maxi">1.000</span></b></div><div class="meter"><i id="ideam"></i></div></div>
     <div class="row" data-show="creat"><div><b>Creatività</b><small>cresce quando la testa di Bit è piena di idee</small></div><span class="num" id="cr">0</span></div>
-    <div class="row" data-show="torneo"><div><b>Strategia</b><small>si vince nei tornei</small></div><span class="num" id="yomi">0</span></div>
+    <div class="row" data-show="torneo"><div><b>Strategia (yomi)</b><small>si vince nei tornei</small></div><span class="num" id="yomi">0</span></div>
   </section>
 
   <section class="card" data-show="quanto">
@@ -1237,10 +1237,10 @@ const PILE={coins:1,inv:1,wool:1,mtl:1,fil:1,probes:1,drift:1};
 const svgU=(h,c)=>`<svg class="${c}" viewBox="${h=='sock'?'0 0 40 50':'0 0 24 24'}" aria-hidden="true"><use href="#${h}"/></svg>`;
 function deco(){document.querySelectorAll('#tiles .tile').forEach(t=>{const v=t.querySelector('[id^="t-"]');if(!v)return;const k=v.id.slice(2),ic=TIC[k];if(!ic)return;const h=typeof ic=='function'?ic():ic,l=t.querySelector('.tl');if(l&&!l.querySelector('.ti'))l.insertAdjacentHTML('afterbegin',svgU(h,'ti'));if(PILE[k]&&!t.querySelector('.pile'))v.insertAdjacentHTML('afterend',`<span class="pile" data-k="${k}" data-h="${h}" title="Un disegnino per ogni cifra del numero"></span>`)})}
 /* valori principali nello stage: le leve che si toccano più spesso, sempre in vista */
-const KB={12:()=>[['i-coin','coins',fmt(S.coins)],['i-tag','price',S.price,'p'],['sock','inv',fmt(S.inv)],['i-yarn','wool',fmt(S.wool),'w',S.st<3&&S.wool<1&&S.inv<1],['face','dem',f1(sr())+'/s']],
+const KB={12:()=>[['i-coin','coins',fmt(S.coins)],['i-tag','price',S.price,'p'],['sock','inv',fmt(S.inv)],['i-yarn','wool',fmt(S.wool),'w',S.st<3&&S.wool<1&&S.inv<1],['face','dem',Math.round(demand()*10)+'%']],
  3:()=>[[S.path=='A'?'i-earth':'i-trash',S.path=='A'?'matA':'matB',fmt(S.mat)],['i-rock','mtl',fmt(S.mtl)],['i-spool','fil',fmt(S.fil)],['sock','socks',fmt(S.inv)],['i-sun','en',Math.round(S.eff*100)+'%',0,S.eff<1]],
  4:()=>[['i-probe','probes',fmt(S.probes)],['i-rebel','drift',fmt(S.drift),0,S.drift>Math.max(10,S.probes*.05)],['i-scope','expl',Math.floor(S.expl*100)+'%'],['sock','socks',fmt(S.inv)]],
- 5:()=>[['i-robot','parts',S.dis+'/6'],['sock','last',fmt(S.last)]]},KL={"kbar": "Valori principali", "coins": "Monete", "price": "Prezzo", "inv": "Magazzino", "wool": "Lana", "dem": "Clienti", "matA": "Materia", "matB": "Rifiuti", "mtl": "Raccolta", "fil": "Filo", "socks": "Calzini", "en": "Energia", "probes": "Sonde", "drift": "Ribelli", "expl": "Spazio", "parts": "Pezzi", "last": "Ultimi", "pup": "Alza il prezzo", "pdown": "Abbassa il prezzo", "buyw": "Compra lana", "top": "Riepilogo", "topl": "Riepilogo: torna in cima al cruscotto"};
+ 5:()=>[['i-robot','parts',S.dis+'/6'],['sock','last',fmt(S.last)]]},KL={"kbar": "Valori principali", "coins": "Monete", "price": "Prezzo", "inv": "Magazzino", "wool": "Lana", "dem": "Richiesta", "matA": "Materia", "matB": "Rifiuti", "mtl": "Raccolta", "fil": "Filo", "socks": "Calzini", "en": "Energia", "probes": "Sonde", "drift": "Ribelli", "expl": "Spazio", "parts": "Pezzi", "last": "Ultimi", "pup": "Alza il prezzo", "pdown": "Abbassa il prezzo", "buyw": "Compra lana", "top": "Riepilogo", "topl": "Riepilogo: torna in cima al cruscotto"};
 let kkey='';
 function kbar(){const b=$('kbar'),L=KB[S.st<3?12:S.st](),k=S.st+S.path+L.map(x=>x[1]).join();
  if(k!=kkey){kkey=k;b.innerHTML=L.map(([h,n,v,x])=>`<span class="kc" data-k="${n}" title="${KL[n]}">${h=='face'?'<svg viewBox="0 0 20 20" aria-hidden="true" style="color:var(--mustard)"><use href="#face"/></svg>':svgU(h,'')}${x=='p'?`<button class="kb" type="button" data-act="pdown" aria-label="${KL.pdown}">−</button>`:''}<span class="kv"></span>${x=='p'?`<button class="kb" type="button" data-act="pup" aria-label="${KL.pup}">+</button>`:''}<small>${KL[n]}</small>${x=='w'?`<button class="kb" type="button" data-act="wool" aria-label="${KL.buyw}">+</button>`:''}</span>`).join('')}
@@ -1259,7 +1259,7 @@ function u(){
  if(S.st<3){
   set('t-coins',fmt(S.coins));sm('coins',S.coins);
   {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}}set('bautop',S.ap?'Auto: sì':'Auto: no');const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;set('t-autop',S.ap?'lo sceglie Bit, provando':'prezzo alto = meno clienti');
-  const d=sr();set('t-dem',f1(d)+' calzini/s'+(S.rev?' · incasso '+f1(S.sold*S.price)+' monete/s':''));const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
+  const d=sr();set('t-dem',Math.round(demand()*10)+'% · '+f1(d)+' calzini/s'+(S.rev?' · incasso '+f1(S.sold*S.price)+' monete/s':''));const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
   $('faces').querySelectorAll('svg').forEach((s,i)=>{s.style.color=i<lit?(i<4?'#ffc93c':i<7?'#5cc46b':'#ff9ad5'):'transparent';s.style.opacity=i<lit?1:.3});
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));$('plank').style.transform=`rotate(${-ang}deg)`;
   set('t-bal',pr<1?'Senza macchine fai solo i calzini che clicchi.':diff>pr*.15?`Fai ${f1(pr)}/s ma i clienti ne vogliono ${f1(d)}/s: abbassa il prezzo!`:diff<-pr*.15?`I clienti ne vogliono ${f1(d)}/s, tu ne fai ${f1(pr)}/s: alza il prezzo!`:'Perfetto! Fai e vendi quasi uguale.');
