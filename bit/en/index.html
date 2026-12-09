@@ -697,6 +697,7 @@ function applyItem(){setTools();const it=S.it||'calzini';document.body.dataset.i
 
 /* azioni */
 function add(k){S.made+=k;S.inv+=k;if(S.made>=(S.mile||1000)){let m=S.mile||1000;while(S.made>=m*10)m*=10;S.mile=m*10;if(S.tp-S.lastBan<10)return;S.lastBan=S.tp;banner(fmt(m)+' socks!');confetti(60);beep(990,.12,'triangle')}}
+const full=()=>S.inv>prod1()*8+50; // auto-buyer pauses when stock piles up, or it spends more than sales bring in
 function buyWool(){if(S.coins<S.woolCost)return;S.coins-=S.woolCost;S.wool+=S.wp}
 function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=Array(n).fill(0),R=10,V=S.V;
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const hi=[],hj=[];for(let r=0;r<R;r++){const a=STR[i][2](hi,hj,V),b=STR[j][2](hj,hi,V);
@@ -746,10 +747,10 @@ $('think').addEventListener('input',e=>S.think=+e.target.value);
 function step(dt){
  if(!S.lv||S.ended)return;const sp=LV[S.lv].sp,before=S.made;S.tp+=dt;
  if(S.st<3){
-  S.acc+=prod1()*dt;let k=Math.floor(S.acc);if(k>S.wool){k=S.wool;S.acc=0}else S.acc-=k;S.wool-=k;if(S.wool<1&&S.aw)buyWool();if(k){add(k);flyR()}
+  S.acc+=prod1()*dt;let k=Math.floor(S.acc);if(k>S.wool){k=S.wool;S.acc=0}else S.acc-=k;S.wool-=k;if(S.wool<1&&S.aw&&!full())buyWool();if(k){add(k);flyR()}
   S.sacc+=demand()*dt;let s=Math.floor(S.sacc);if(s>S.inv){s=S.inv;S.sacc=0}else S.sacc-=s;S.inv-=s;S.coins+=s*S.price;S.sold=s/dt*.2+S.sold*.8;
   if((S.wt+=dt)>4){S.wt=0;S.woolCost=Math.max(20,Math.min(70,S.woolCost+Math.round(Math.random()*12-6)))}
-  if(S.ap&&(S.pt+=dt)>2){S.pt=0;const r=prod1();if(S.inv>r*4+20&&S.price>1)S.price--;else if(S.inv<r*1.5&&S.price<99)S.price++}
+  if(S.ap&&(S.pt+=dt)>2){S.pt=0;const r=prod1();if(S.inv>r*4+20&&S.price>Math.max(1,Math.ceil(3*S.woolCost/S.wp)))S.price--;else if(S.inv<r*1.5&&S.price<99)S.price++}
   if(done('borsa')&&(S.bt+=dt)>=1){S.bt=0;if(S.bc>0){const v=S.bc*[.1,.25,.5][S.risk];S.bc-=v;S.bv+=v}
    const r=[.0004,.0006,.0009][S.risk]+.0005*S.blv+[.004,.012,.035][S.risk]*(Math.random()*2-1)*1.7;S.bv*=1+r;
    STK.forEach((p,i)=>STK[i]=Math.max(1,p*(1+[.01,.03,.07][S.risk]*(Math.random()*2-1)+.002)));
@@ -857,7 +858,7 @@ function u(){
   $('faces').querySelectorAll('svg').forEach((s,i)=>{s.style.color=i<lit?(i<4?'#ffc93c':i<7?'#5cc46b':'#ff9ad5'):'transparent';s.style.opacity=i<lit?1:.3});
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));$('plank').style.transform=`rotate(${-ang}deg)`;
   set('t-bal',pr<1?'Without machines you only make the socks you click.':diff>pr*.15?`You make ${f1(pr)}/s but customers want ${f1(d)}/s: lower the price!`:diff<-pr*.15?`Customers want ${f1(d)}/s, you make ${f1(pr)}/s: raise the price!`:'Perfect! You make and sell about the same.');
-  set('t-inv',fmt(S.inv));sm('inv',S.inv);set('t-wool',fmt(S.wool));$('bautow').hidden=!done('autow');$('bautow').setAttribute('aria-pressed',!!S.aw);set('bautow',S.aw?'Auto: on':'Auto: off');sm('wool',S.wool);set('t-wooltxt',S.aw?'Bit buys more by itself':'strands left: 1 strand = 1 sock');
+  set('t-inv',fmt(S.inv));sm('inv',S.inv);set('t-wool',fmt(S.wool));$('bautow').hidden=!done('autow');$('bautow').setAttribute('aria-pressed',!!S.aw);set('bautow',S.aw?'Auto: on':'Auto: off');sm('wool',S.wool);set('t-wooltxt',S.aw?(full()&&S.wool<1?'Bit is waiting: the warehouse is full':'Bit buys more by itself'):'strands left: 1 strand = 1 sock');
  }else if(S.st==3){
   set('t-mat',fmt(S.mat));$('m-mat').style.width=(S.mat/S.matT*100)+'%';set('t-matp',Math.floor((1-S.mat/S.matT)*100)+'% already used');
   set('t-mtl',fmt(S.mtl));sm('mtl',S.mtl);set('t-fil',fmt(S.fil));sm('fil',S.fil);set('t-inv',fmt(S.inv));sm('inv',S.inv);
