@@ -26,7 +26,7 @@ GIOCHI.push({
         for (let i = 0; i < n; i++) {
           const x = 200 + (i - (7 - 1) / 2) * 42 + (7 - n) * 21, g = S('g', {}, riga);
           S('rect', { x: x - 10, y: y + 2, width: 20, height: 56, rx: 4, class: 'ghost', style: 'stroke:none' }, g);
-          S('line', { x1: x, y1: y + 8, x2: x, y2: y + 56, class: 'mano inchiostro', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
+          S('line', { x1: x, y1: y + 8, x2: x, y2: y + 56, class: 'inchiostro', 'stroke-width': 6, 'stroke-linecap': 'round' }, g);
           S('circle', { cx: x, cy: y + 8, r: 7, style: 'fill:var(--p2)' }, g);
           if (fine) continue;
           S('rect', { x: x - 20, y, width: 40, height: 60, class: 'hit' }, g);
