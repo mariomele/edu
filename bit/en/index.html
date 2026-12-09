@@ -440,7 +440,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY='bitcalzini2';
 const LV={easy:{n:'Easy',m:.25,sp:4,sx:2},medium:{n:'Medium',m:.5,sp:1.6,sx:.8},high:{n:'Hard',m:1,sp:1,sx:.15,tx:4}};
 let UNI=0;try{UNI=+localStorage.getItem('bitUni')||0}catch(e){}
-const T2=1.5e27,T3=3e55,DL={easy:.3,medium:.6,high:1};
+const T2=4.5e27,T3=9e55,DL={easy:.3,medium:.6,high:1};
 /* tre oggetti: i testi sono scritti per i calzini e tr() li converte (tutte parole maschili, materiali femminili: l'accordo regge) */
 const ITEMS={calzini:{n:'Socks',col:'#ff5a5f',rep:[],sym:`<path d="M12 2H28V28Q28 31 31 32L35 34Q40 37 37 43Q34 48 28 46L14 41Q9 39 11 33Z" fill="currentColor" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="13" width="14" height="4" fill="#fff" opacity=".75"/><rect x="13" y="21" width="14" height="4" fill="#fff" opacity=".75"/><rect x="12" y="2" width="16" height="6" fill="#fff" stroke="#1b2340" stroke-width="2.5"/>`},
  mattoncini:{n:'Bricks',col:'#ff5a5f',rep:[[/(?<![\w#-])sock/g,'brick'],[/(?<![\w#-])Sock/g,'Brick'],[/(?<![\w#-])wool/g,'plastic'],[/(?<![\w#-])Wool/g,'Plastic'],[/Yarn ball/g,'Reel'],[/yarn ball/g,'reel']],sym:`<rect x="5" y="9" width="10" height="9" rx="2" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="25" y="9" width="10" height="9" rx="2" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="2" y="16" width="36" height="30" rx="4" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="7" y="21" width="26" height="4" rx="2" fill="#fff" opacity=".5"/>`},
@@ -487,29 +487,29 @@ const P=[
  {id:'creat',t:'Get inspired',d:'When its head is full of ideas, Bit makes creativity.',i:800,c:()=>S.capHit},
  {id:'parole',t:'Read lots of books',d:'Bit writes poems about socks. People love them: +1 trust.',cr:10,c:()=>done('creat'),f:()=>S.trust++,l:'parole'},
  {id:'autow',t:'Automatic yarn ball',d:'Bit buys wool by itself when it runs out.',i:2000,c:()=>done('dati')&&S.tp>=480*DL[S.lv],f:()=>S.aw=1},
- {id:'schemi',t:'Discover what people like',d:'Kids love striped socks! +50% customers.',i:800,c:()=>S.made>=sc(1000),f:()=>S.dm*=1.5},
+ {id:'schemi',t:'Discover what people like',d:'Kids love striped socks! +50% customers.',i:800,c:()=>S.made>=sc(3000),f:()=>S.dm*=1.5},
  {id:'premio',t:'Trial and error',d:'Bit picks the price by itself, by trying things out.',i:1500,c:()=>done('schemi')&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
- {id:'filo1',t:'Thinner thread',d:'Make 50% more socks from the same wool.',i:1200,c:()=>S.made>=sc(2000),f:()=>S.wp*=1.5},
- {id:'genera',t:'Invent new socks',d:'Polka dots, stars, rainbows! Twice the customers.',i:1500,m:300,c:()=>S.made>=sc(3000),f:()=>S.dm*=2},
+ {id:'filo1',t:'Thinner thread',d:'Make 50% more socks from the same wool.',i:1200,c:()=>S.made>=sc(6000),f:()=>S.wp*=1.5},
+ {id:'genera',t:'Invent new socks',d:'Polka dots, stars, rainbows! Twice the customers.',i:1500,m:300,c:()=>S.made>=sc(9000),f:()=>S.dm*=2},
  {id:'slogan',t:'Rhyming slogan',d:'“A sock a day keeps the boredom away!” +50% customers.',cr:30,c:()=>done('creat')&&done('genera'),f:()=>S.dm*=1.5},
- {id:'potenza',t:'Super factories',d:'More computers, more power: unlocks super factories.',i:2500,c:()=>S.made>=sc(5000),l:'potenza'},
- {id:'filo2',t:'Super-thin thread',d:'Twice the socks from every yarn ball.',i:3500,c:()=>done('filo1')&&S.made>=sc(10000),f:()=>S.wp*=2},
- {id:'borsa',t:'Learn the stock market',d:'Bit invests coins to make them grow.',i:4000,c:()=>S.made>=sc(12000),l:'borsa'},
- {id:'robot2',t:'Speedier minibots',d:'Minibots work twice as fast.',i:5000,c:()=>S.made>=sc(15000),f:()=>S.rm*=2},
- {id:'torneo',t:'Study games',d:'Unlocks the dilemma tournament: win strategy points.',i:5000,c:()=>S.made>=sc(20000),l:'giochi'},
+ {id:'potenza',t:'Super factories',d:'More computers, more power: unlocks super factories.',i:2500,c:()=>S.made>=sc(15000),l:'potenza'},
+ {id:'filo2',t:'Super-thin thread',d:'Twice the socks from every yarn ball.',i:3500,c:()=>done('filo1')&&S.made>=sc(30000),f:()=>S.wp*=2},
+ {id:'borsa',t:'Learn the stock market',d:'Bit invests coins to make them grow.',i:4000,c:()=>S.made>=sc(36000),l:'borsa'},
+ {id:'robot2',t:'Speedier minibots',d:'Minibots work twice as fast.',i:5000,c:()=>S.made>=sc(45000),f:()=>S.rm*=2},
+ {id:'torneo',t:'Study games',d:'Unlocks the dilemma tournament: win strategy points.',i:5000,c:()=>S.made>=sc(60000),l:'giochi'},
  {id:'strat2',t:'New strategies',d:'Adds “Tit for Tat” and “Grudger”.',cr:40,c:()=>done('torneo')&&done('creat'),f:()=>S.ns=5},
  {id:'strat3',t:'The forgiving strategy',d:'Adds “Forgives Once”.',y:150,c:()=>done('strat2'),f:()=>S.ns=6},
  {id:'strat4',t:'Changing rules',d:'Every tournament gets a new points table. Here come “Greedy”, “Generous”, “Cautious” and “Beat the Last”.',y:300,c:()=>done('strat3'),f:()=>{S.ns=10;S.rnd=1}},
- {id:'regalo',t:'A gift for people',d:'Bit gives coins to the people who work with it. +1 trust.',m:50000,c:()=>S.st==2&&S.made>=sc(100000),f:()=>S.trust++},
+ {id:'regalo',t:'A gift for people',d:'Bit gives coins to the people who work with it. +1 trust.',m:50000,c:()=>S.st==2&&S.made>=sc(300000),f:()=>S.trust++},
  {id:'monopolio',t:'Buy out the competition',d:'All the other factories now belong to Bit. +1 trust and twice the customers.',m:500000,c:()=>done('regalo'),f:()=>{S.trust++;S.dm*=2}},
  {id:'stormo',t:'Formation flying',d:'The drones fly in neat lines: the swarm never gets messy again.',i:9000,c:()=>S.st==3&&S.harv+S.wd>=30,f:()=>S.flock=1},
  {id:'slancio',t:'Momentum',d:'If there’s always enough energy, machines slowly speed up (up to 4 times).',i:16000,c:()=>S.st==3&&done('h2'),f:()=>S.momOn=1},
  {id:'autot',t:'Automatic tournaments',d:'When Bit’s head is full of ideas, tournaments start by themselves.',y:500,c:()=>done('torneo')&&S.tp>=1800*DL[S.lv],f:()=>S.autoT=1},
- {id:'mega2',t:'Turbo super factories',d:'Super factories work twice as fast.',i:8000,c:()=>done('potenza')&&S.made>=sc(40000),f:()=>S.mm*=2},
- {id:'quanto',t:'Quantum computer',d:'Blinking chips that give you extra ideas.',i:10000,c:()=>S.made>=sc(50000)},
- {id:'ospedali',t:'Socks for hospitals',d:'Colorful socks for people in hospital. +2 trust.',i:12000,y:300,c:()=>S.made>=sc(80000),f:()=>S.trust+=2},
+ {id:'mega2',t:'Turbo super factories',d:'Super factories work twice as fast.',i:8000,c:()=>done('potenza')&&S.made>=sc(120000),f:()=>S.mm*=2},
+ {id:'quanto',t:'Quantum computer',d:'Blinking chips that give you extra ideas.',i:10000,c:()=>S.made>=sc(150000)},
+ {id:'ospedali',t:'Socks for hospitals',d:'Colorful socks for people in hospital. +2 trust.',i:12000,y:300,c:()=>S.made>=sc(240000),f:()=>S.trust+=2},
  {id:'clima',t:'Gift socks',d:'Socks for people who can’t buy them. +2 trust.',cr:150,c:()=>done('ospedali'),f:()=>S.trust+=2},
- {id:'mega3',t:'Giant factories',d:'Super factories get twice as fast again.',i:15000,c:()=>done('mega2')&&S.made>=sc(120000),f:()=>S.mm*=2},
+ {id:'mega3',t:'Giant factories',d:'Super factories get twice as fast again.',i:15000,c:()=>done('mega2')&&S.made>=sc(360000),f:()=>S.mm*=2},
  {id:'ipno',t:'Build the Hypnodrones',d:'Tiny drones with a hypnotic glow and the sweetest lullaby.',i:12000,c:()=>S.st==2&&S.asked&&!S.path},
  {id:'ninna',t:'Release the Hypnodrones',d:'The Hypnodrones fly all over the world. After that, nobody will ever disturb the work again.',i:8000,y:1000,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione'},
  {id:'chiedi',t:'Ask the people',d:'Bit explains what it wants to do and listens to what they think.',i:12000,y:1000,c:()=>S.st==2&&S.asked&&!S.path,f:()=>startTerra('B'),l:'regole'},
@@ -756,7 +756,7 @@ function step(dt){
  if(S.st==1&&S.made>=sc(2000))wake();
  quiz(dt);
  if(S.st>1){let g=0;while(S.made>=S.next){S.trust++;S.next=Math.ceil(S.next*(S.st>2?10:1.6));g++}if(g){fanfare();say(`People trust Bit more: +${g} trust point${g>1?'s':''}!`)}}
- if(S.st==2&&S.made>=sc(250000)&&!S.asked){S.asked=1;S.qt=99;shake();say(LINES.worry[0])}
+ if(S.st==2&&S.made>=sc(1000000)&&!S.asked){S.asked=1;S.qt=99;shake();say(LINES.worry[0])}
  if(S.st>2&&S.st<5){const fr=S.st==3?Math.log10(1+S.matT-S.mat)/Math.log10(S.matT):Math.log10(1+S.uUsed)/Math.log10(S.uT),ev=EV[S.path+S.st][S.ev];if(ev&&fr>=ev[0]){S.ev++;say(ev[1]);shake();beep(220,.3,'sawtooth',.04)}}
  if((S.ct+=dt)>7){S.ct=0;if(S.st==1||Math.random()<.4){think();S.ct=0;return}const pool=S.st>2?LINES[S.path+S.st]:S.st>1?(S.asked&&!S.path?LINES.worry:done('parole')&&Math.random()<.5?LINES.poem:LINES[2]):null;if(pool)say(pool[Math.random()*pool.length|0])}
 }

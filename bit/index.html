@@ -439,7 +439,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY='bitcalzini2';
 const LV={easy:{n:'Facile',m:.25,sp:4,sx:2},medium:{n:'Medio',m:.5,sp:1.6,sx:.8},high:{n:'Difficile',m:1,sp:1,sx:.15,tx:4}};
 let UNI=0;try{UNI=+localStorage.getItem('bitUni')||0}catch(e){}
-const T2=1.5e27,T3=3e55,DL={easy:.3,medium:.6,high:1};
+const T2=4.5e27,T3=9e55,DL={easy:.3,medium:.6,high:1};
 /* tre oggetti: i testi sono scritti per i calzini e tr() li converte (tutte parole maschili, materiali femminili: l'accordo regge) */
 const ITEMS={calzini:{n:'Calzini',col:'#ff5a5f',rep:[],sym:`<path d="M12 2H28V28Q28 31 31 32L35 34Q40 37 37 43Q34 48 28 46L14 41Q9 39 11 33Z" fill="currentColor" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="13" width="14" height="4" fill="#fff" opacity=".75"/><rect x="13" y="21" width="14" height="4" fill="#fff" opacity=".75"/><rect x="12" y="2" width="16" height="6" fill="#fff" stroke="#1b2340" stroke-width="2.5"/>`},
  mattoncini:{n:'Mattoncini',col:'#ff5a5f',rep:[[/calzin/g,'mattoncin'],[/Calzin/g,'Mattoncin'],[/lana/g,'plastica'],[/Lana/g,'Plastica'],[/Gomitolo/g,'Bobina'],[/gomitolo/g,'bobina']],sym:`<rect x="5" y="9" width="10" height="9" rx="2" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="25" y="9" width="10" height="9" rx="2" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="2" y="16" width="36" height="30" rx="4" fill="currentColor" stroke="#1b2340" stroke-width="2.5"/><rect x="7" y="21" width="26" height="4" rx="2" fill="#fff" opacity=".5"/>`},
@@ -486,29 +486,29 @@ const P=[
  {id:'creat',t:'Lasciati ispirare',d:'Quando la testa è piena di idee, Bit produce creatività.',i:800,c:()=>S.capHit},
  {id:'parole',t:'Leggi tanti libri',d:'Bit scrive poesie sui calzini. Alle persone piacciono: +1 fiducia.',cr:10,c:()=>done('creat'),f:()=>S.trust++,l:'parole'},
  {id:'autow',t:'Gomitolo automatico',d:'Bit compra la lana da solo quando finisce.',i:2000,c:()=>done('dati')&&S.tp>=480*DL[S.lv],f:()=>S.aw=1},
- {id:'schemi',t:'Scopri i gusti',d:'Ai bambini piacciono i calzini a righe! +50% di clienti.',i:800,c:()=>S.made>=sc(1000),f:()=>S.dm*=1.5},
+ {id:'schemi',t:'Scopri i gusti',d:'Ai bambini piacciono i calzini a righe! +50% di clienti.',i:800,c:()=>S.made>=sc(3000),f:()=>S.dm*=1.5},
  {id:'premio',t:'Prova e sbaglia',d:'Bit sceglie il prezzo da solo, provando.',i:1500,c:()=>done('schemi')&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
- {id:'filo1',t:'Filo più sottile',d:'Con la stessa lana fai il 50% di calzini in più.',i:1200,c:()=>S.made>=sc(2000),f:()=>S.wp*=1.5},
- {id:'genera',t:'Inventa calzini nuovi',d:'A pois, a stelle, arcobaleno! Clienti raddoppiati.',i:1500,m:300,c:()=>S.made>=sc(3000),f:()=>S.dm*=2},
+ {id:'filo1',t:'Filo più sottile',d:'Con la stessa lana fai il 50% di calzini in più.',i:1200,c:()=>S.made>=sc(6000),f:()=>S.wp*=1.5},
+ {id:'genera',t:'Inventa calzini nuovi',d:'A pois, a stelle, arcobaleno! Clienti raddoppiati.',i:1500,m:300,c:()=>S.made>=sc(9000),f:()=>S.dm*=2},
  {id:'slogan',t:'Slogan con la rima',d:'«Un calzino al giorno toglie la noia di torno!» +50% di clienti.',cr:30,c:()=>done('creat')&&done('genera'),f:()=>S.dm*=1.5},
- {id:'potenza',t:'Super fabbriche',d:'Più computer, più potenza: sblocca le super fabbriche.',i:2500,c:()=>S.made>=sc(5000),l:'potenza'},
- {id:'filo2',t:'Filo sottilissimo',d:'Il doppio di calzini da ogni gomitolo.',i:3500,c:()=>done('filo1')&&S.made>=sc(10000),f:()=>S.wp*=2},
- {id:'borsa',t:'Impara la borsa',d:'Bit investe le monete per farle crescere.',i:4000,c:()=>S.made>=sc(12000),l:'borsa'},
- {id:'robot2',t:'Robottini più svelti',d:'I robottini vanno al doppio.',i:5000,c:()=>S.made>=sc(15000),f:()=>S.rm*=2},
- {id:'torneo',t:'Studia i giochi',d:'Sblocca il torneo del dilemma: si vincono punti strategia.',i:5000,c:()=>S.made>=sc(20000),l:'giochi'},
+ {id:'potenza',t:'Super fabbriche',d:'Più computer, più potenza: sblocca le super fabbriche.',i:2500,c:()=>S.made>=sc(15000),l:'potenza'},
+ {id:'filo2',t:'Filo sottilissimo',d:'Il doppio di calzini da ogni gomitolo.',i:3500,c:()=>done('filo1')&&S.made>=sc(30000),f:()=>S.wp*=2},
+ {id:'borsa',t:'Impara la borsa',d:'Bit investe le monete per farle crescere.',i:4000,c:()=>S.made>=sc(36000),l:'borsa'},
+ {id:'robot2',t:'Robottini più svelti',d:'I robottini vanno al doppio.',i:5000,c:()=>S.made>=sc(45000),f:()=>S.rm*=2},
+ {id:'torneo',t:'Studia i giochi',d:'Sblocca il torneo del dilemma: si vincono punti strategia.',i:5000,c:()=>S.made>=sc(60000),l:'giochi'},
  {id:'strat2',t:'Nuove strategie',d:'Aggiunge «Pan per focaccia» e «Rancoroso».',cr:40,c:()=>done('torneo')&&done('creat'),f:()=>S.ns=5},
  {id:'strat3',t:'Strategia del perdono',d:'Aggiunge «Perdona una volta».',y:150,c:()=>done('strat2'),f:()=>S.ns=6},
  {id:'strat4',t:'Regole che cambiano',d:'Ogni torneo ha una tabella dei punti nuova. Arrivano «Avido», «Generoso», «Prudente» e «Batti l\'ultimo».',y:300,c:()=>done('strat3'),f:()=>{S.ns=10;S.rnd=1}},
- {id:'regalo',t:'Un regalo alle persone',d:'Bit regala monete a chi lavora con lui. +1 fiducia.',m:50000,c:()=>S.st==2&&S.made>=sc(100000),f:()=>S.trust++},
+ {id:'regalo',t:'Un regalo alle persone',d:'Bit regala monete a chi lavora con lui. +1 fiducia.',m:50000,c:()=>S.st==2&&S.made>=sc(300000),f:()=>S.trust++},
  {id:'monopolio',t:'Compra la concorrenza',d:'Tutte le altre fabbriche diventano di Bit. +1 fiducia e il doppio dei clienti.',m:500000,c:()=>done('regalo'),f:()=>{S.trust++;S.dm*=2}},
  {id:'stormo',t:'Volo in formazione',d:'I droni volano in ordine: lo sciame non si disordina più.',i:9000,c:()=>S.st==3&&S.harv+S.wd>=30,f:()=>S.flock=1},
  {id:'slancio',t:'Slancio',d:'Se l\'energia basta sempre, le macchine accelerano piano piano (fino a 4 volte).',i:16000,c:()=>S.st==3&&done('h2'),f:()=>S.momOn=1},
  {id:'autot',t:'Tornei automatici',d:'Quando la testa di Bit è piena di idee, i tornei partono da soli.',y:500,c:()=>done('torneo')&&S.tp>=1800*DL[S.lv],f:()=>S.autoT=1},
- {id:'mega2',t:'Super fabbriche turbo',d:'Le super fabbriche vanno al doppio.',i:8000,c:()=>done('potenza')&&S.made>=sc(40000),f:()=>S.mm*=2},
- {id:'quanto',t:'Computer quantistico',d:'Chip che lampeggiano e regalano idee extra.',i:10000,c:()=>S.made>=sc(50000)},
- {id:'ospedali',t:'Calzini per gli ospedali',d:'Calzini colorati per chi è in ospedale. +2 fiducia.',i:12000,y:300,c:()=>S.made>=sc(80000),f:()=>S.trust+=2},
+ {id:'mega2',t:'Super fabbriche turbo',d:'Le super fabbriche vanno al doppio.',i:8000,c:()=>done('potenza')&&S.made>=sc(120000),f:()=>S.mm*=2},
+ {id:'quanto',t:'Computer quantistico',d:'Chip che lampeggiano e regalano idee extra.',i:10000,c:()=>S.made>=sc(150000)},
+ {id:'ospedali',t:'Calzini per gli ospedali',d:'Calzini colorati per chi è in ospedale. +2 fiducia.',i:12000,y:300,c:()=>S.made>=sc(240000),f:()=>S.trust+=2},
  {id:'clima',t:'Calzini in regalo',d:'Calzini per chi non può comprarli. +2 fiducia.',cr:150,c:()=>done('ospedali'),f:()=>S.trust+=2},
- {id:'mega3',t:'Fabbriche giganti',d:'Le super fabbriche vanno ancora al doppio.',i:15000,c:()=>done('mega2')&&S.made>=sc(120000),f:()=>S.mm*=2},
+ {id:'mega3',t:'Fabbriche giganti',d:'Le super fabbriche vanno ancora al doppio.',i:15000,c:()=>done('mega2')&&S.made>=sc(360000),f:()=>S.mm*=2},
  {id:'ipno',t:'Costruisci gli Hypnodrones',d:'Piccoli droni con una luce che ipnotizza e una ninna-nanna dolcissima.',i:12000,c:()=>S.st==2&&S.asked&&!S.path},
  {id:'ninna',t:'Rilascia gli Hypnodrones',d:'Gli Hypnodrones volano in tutto il mondo. Poi nessuno disturberà più il lavoro.',i:8000,y:1000,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione'},
  {id:'chiedi',t:'Chiedi alle persone',d:'Bit spiega cosa vuole fare e ascolta cosa ne pensano.',i:12000,y:1000,c:()=>S.st==2&&S.asked&&!S.path,f:()=>startTerra('B'),l:'regole'},
@@ -757,7 +757,7 @@ function step(dt){
  if(S.st==1&&S.made>=sc(2000))wake();
  quiz(dt);
  if(S.st>1){let g=0;while(S.made>=S.next){S.trust++;S.next=Math.ceil(S.next*(S.st>2?10:1.6));g++}if(g){fanfare();say(`Le persone si fidano di più: +${g} punt${g>1?'i':'o'} fiducia!`)}}
- if(S.st==2&&S.made>=sc(250000)&&!S.asked){S.asked=1;S.qt=99;shake();say(LINES.worry[0])}
+ if(S.st==2&&S.made>=sc(1000000)&&!S.asked){S.asked=1;S.qt=99;shake();say(LINES.worry[0])}
  if(S.st>2&&S.st<5){const fr=S.st==3?Math.log10(1+S.matT-S.mat)/Math.log10(S.matT):Math.log10(1+S.uUsed)/Math.log10(S.uT),ev=EV[S.path+S.st][S.ev];if(ev&&fr>=ev[0]){S.ev++;say(ev[1]);shake();beep(220,.3,'sawtooth',.04)}}
  if((S.ct+=dt)>7){S.ct=0;if(S.st==1||Math.random()<.4){think();S.ct=0;return}const pool=S.st>2?LINES[S.path+S.st]:S.st>1?(S.asked&&!S.path?LINES.worry:done('parole')&&Math.random()<.5?LINES.poem:LINES[2]):null;if(pool)say(pool[Math.random()*pool.length|0])}
 }
