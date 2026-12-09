@@ -47,25 +47,41 @@ def cover_cipolla(t):
             '<g transform="rotate(-3 200 150)"><rect x="62" y="32" width="276" height="236" rx="32" fill="#fff"/><g clip-path="url(#ck)">' + cells + '</g>'
             '<path d="M84 150h232M200 252V48" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg>')
 
-T = {
- 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc='Piccoli progetti per bambini e curiosi, da esplorare con le mani. Di Mario Mele.',
+def cover_nash(t):
+    # the prisoner's dilemma board on the green felt, the equilibrium cell starred
+    cells = [(0, 0, 3, 3), (1, 0, 0, 5), (0, 1, 5, 0), (1, 1, 1, 1)]
+    body = ''.join(f'<g transform="translate({110+c*118} {92+r*94})"><rect width="108" height="84" rx="16" fill="{"#fff3c4" if (r, c) == (1, 1) else "#eef6f2"}" stroke="{"#ffd23f" if (r, c) == (1, 1) else "none"}" stroke-width="5"/>'
+                   f'<text x="14" y="70" font-family="Fredoka" font-weight="700" font-size="34" fill="#1563c7">{a}</text><text x="94" y="30" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="24" fill="#c63a28">{b}</text></g>'
+                   for c, r, a, b in cells)
+    lab = lambda x, y, w, fill, ink, txt: f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="10" fill="{fill}"/><text x="{x+w/2}" y="{y+21}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="{ink}">{html.escape(txt)}</text>'
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><defs><pattern id="cn" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1d7a62"/></pattern></defs>'
+            '<rect width="400" height="300" fill="#11624d"/><rect width="400" height="300" fill="url(#cn)"/>'
+            '<rect x="20" y="40" width="360" height="236" rx="28" fill="#0b2f27" opacity=".35"/>'
+            + lab(110, 54, 108, '#ff6b5a', '#2a0904', t['nash'][0]) + lab(228, 54, 108, '#ff6b5a', '#2a0904', t['nash'][1])
+            + lab(28, 119, 74, '#2f8fff', '#fff', t['nash'][0]) + lab(28, 213, 74, '#2f8fff', '#fff', t['nash'][1])
+            + body + '<text x="282" y="243" text-anchor="middle" font-size="30" fill="#ffd23f" stroke="#c99a00" stroke-width="1.5">★</text>'
+            '</svg>')
+
+T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc='Piccoli progetti per bambini e curiosi, da esplorare con le mani. Di Mario Mele.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
    cap='«Insegnare giocando», motto latino', h1='Imparare giocando', lead='Piccoli progetti per bambini e curiosi, da esplorare con le mani.',
-   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'],
+   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], nash=['Condividi', 'Arraffa'],
    foot='Un progetto di <b>Mario Mele</b>', play='Gioca', it_only='',
    P=[('alphabet/', 'Il viaggio delle lettere', 'Da una testa di bue egizia alla nostra A: cinquemila anni di scrittura in 3D, con mappe e giochi.', ['66 scritture', 'Mappa del mondo', 'Parole sorelle'], cover_lettere),
       ('mathgames/', 'Giochi da quaderno', 'Tredici giochi matematici per due persone, con carta e penna o su questo schermo.', ['Polpo quadrato', 'Hex', 'Nim', 'Ordine e caos'], cover_quaderno),
       ('bit/', 'Bit Do Things', 'Un robot deve fare più calzini possibile. Un gioco incrementale che alla fine fa pensare all\'intelligenza artificiale.', ['3 livelli', 'Borsa', 'Dilemma'], cover_bit),
-      ('cipolla/', 'Il Gioco di Cipolla', 'Intelligente, sprovveduto, bandito o stupido? Le leggi della stupidità di Carlo M. Cipolla, per giudicare le azioni.', ['12 storie', 'Lo specchio', '5 leggi'], cover_cipolla)]),
+      ('cipolla/', 'Il Gioco di Cipolla', 'Intelligente, sprovveduto, bandito o stupido? Le leggi della stupidità di Carlo M. Cipolla, per giudicare le azioni.', ['12 storie', 'Lo specchio', '5 leggi'], cover_cipolla),
+      ('nash/', 'Il Tavolo di Nash', 'Rigori, dilemma del prigioniero ed equilibri: la teoria dei giochi di von Neumann, Morgenstern e Nash, giocando.', ['4 livelli', 'Equilibri di Nash', 'Torneo'], cover_nash)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='“Teaching by playing”, a Latin motto', h1='Learning by playing', lead='Small projects for kids and curious minds, to explore hands-on.',
-   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'],
+   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], nash=['Share', 'Grab'],
    foot='A project by <b>Mario Mele</b>', play='Play', it_only=' <span class="it-only">(in Italian)</span>',
    P=[('alphabet/en/', 'The Journey of the Letters', 'From an Egyptian ox head to our A: five thousand years of writing in 3D, with maps and games.', ['66 scripts', 'World map', 'Sister words'], cover_lettere),
       ('mathgames/', 'Notebook games', 'Thirteen math games for two players, on paper or on this screen.', ['Square octopus', 'Hex', 'Nim', 'Order and chaos'], cover_quaderno),
       ('bit/en/', 'Bit Do Things', 'A robot must make as many socks as it can: an idle game that ends up making you think about AI.', ['3 levels', 'Stock market', 'Dilemma'], cover_bit),
-      ('cipolla/en/', "Cipolla's Game", "Clever, helpless, bandit or stupid? Carlo M. Cipolla's laws of stupidity, to judge actions.", ['12 stories', 'The mirror', '5 laws'], cover_cipolla)]),
+      ('cipolla/en/', "Cipolla's Game", "Clever, helpless, bandit or stupid? Carlo M. Cipolla's laws of stupidity, to judge actions.", ['12 stories', 'The mirror', '5 laws'], cover_cipolla),
+      ('nash/en/', "Nash's Table", "Penalties, the prisoner's dilemma and equilibria: the game theory of von Neumann, Morgenstern and Nash, by playing.", ['4 levels', 'Nash equilibria', 'Tournament'], cover_nash)]),
 }
 
 ZOOM = "if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}"
@@ -94,6 +110,7 @@ h1{font:700 clamp(48px,9vw,88px)/1 Fredoka,sans-serif;margin:0 0 12px;letter-spa
 .tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:auto 0 0}.tags li{font-size:14px;font-weight:800;background:var(--chip);border-radius:99px;padding:5px 12px}
 .it-only{font:600 15px Nunito,sans-serif;color:var(--soft)}
 footer{width:min(100% - 40px,1040px);margin:0 auto;padding:24px 0 32px;border-top:2px solid var(--line);color:var(--soft);font-size:15px}
+@media(min-width:721px){.grid>.proj:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row}.grid>.proj:last-child:nth-child(odd) svg{width:50%;flex:none}.grid>.proj:last-child:nth-child(odd) .body{justify-content:center}.grid>.proj:last-child:nth-child(odd) .tags{margin-top:6px}}
 @media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.proj{transition:none}.proj:hover{transform:none}}"""
 
@@ -159,4 +176,4 @@ if __name__ == '__main__':
     if out:
         (out / 'og-it.html').write_text(og(T['it'])); (out / 'og-en.html').write_text(og(T['en']))
     for f in ['index.html', 'en/index.html']:
-        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 4 and 'Ludendo docere' in s, f
+        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 5 and 'Ludendo docere' in s, f

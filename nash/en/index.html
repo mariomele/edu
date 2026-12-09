@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nash's Table</title>
+<meta name="claude:search" content="Educational game about the game theory of von Neumann, Morgenstern and Nash. You take penalties against a goalkeeper who learns your habits, play the prisoner's dilemma, look for Nash equilibria in six matrices and face five opponents in a repeated tournament like Axelrod's. Green game table with grid matrices, blue and red numbers and a timeline of the people behind it.">
+<meta name="description" content="A game to understand game theory: penalties, the prisoner's dilemma, Nash equilibria and a tournament of trust.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311624d'/%3E%3Crect x='14' y='14' width='34' height='34' rx='8' fill='%232f8fff'/%3E%3Crect x='52' y='52' width='34' height='34' rx='8' fill='%23ff6b5a'/%3E%3Ccircle cx='69' cy='31' r='10' fill='%23ffd23f'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/nash/">
+<link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/nash/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learning by playing">
+<meta property="og:title" content="Nash's Table">
+<meta property="og:description" content="Penalties, the prisoner's dilemma, Nash equilibria and a tournament of trust: the game theory of von Neumann, Morgenstern and Nash, by playing.">
+<meta property="og:url" content="https://mariomele.github.io/edu/nash/en/">
+<meta property="og:image" content="https://mariomele.github.io/edu/nash/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A four-cell matrix with blue and red numbers and the equilibrium star, next to the words Nash's Table.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* English version of ../index.html: change both together.
+   VOICE: giocoso da gioco in scatola, ma la matematica è quella vera
+   IDEA: un tavolo da gioco col panno verde: ogni livello è una partita, ogni matrice un tabellone
+   PICTURE: la matrice a caselle (numeri blu tuoi, rossi dell'altro) e la porta dei rigori
+   COLOUR and TYPE: panno verde, blu per te, corallo per l'altro, giallo fiche per i bottoni; Fredoka + Nunito come gli altri giochi edu
+   LAYOUT: barra in alto, tabellone e carta affiancati; sul telefono prima la carta, poi il tabellone */
+:root{color-scheme:light dark;--bg:light-dark(#11624d,#0b2f27);--panel:light-dark(#fff,#123d33);--ink:light-dark(#13241f,#eef7f3);--soft:light-dark(#4d655e,#a9c7bd);--line:light-dark(#dce8e3,#235a4c);--tint:light-dark(#eef6f2,#184a3e);--warm:light-dark(#fff6d6,#2f4a2c);--on:#13241f;--you:#2f8fff;--you-d:#1a62b8;--oth:#ff6b5a;--oth-d:#c2412f;--youi:light-dark(#1563c7,#82c0ff);--othi:light-dark(#c63a28,#ff9789);--y:#ffd23f;--y-d:#c99a00;--ok:#2fbf71;--ok-d:#1d8a50;--shade:#00000040;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-pop:cubic-bezier(.3,1.7,.5,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg) radial-gradient(#ffffff12 1.4px,transparent 1.6px) 0 0/20px 20px;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(30px,4.4vw,48px);color:#fff}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:21px}
+p{margin:0 0 .7em}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px max(4vw,14px)}
+.logo{display:flex;gap:10px;align-items:center;font:700 22px Fredoka,sans-serif;color:#fff;text-decoration:none}.logo svg{width:40px;height:40px}
+nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-left:auto}
+nav a,.snd{color:#fff;text-decoration:none;font:800 16px Nunito,sans-serif;padding:8px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer}
+nav a.on{background:var(--y);color:var(--on)}nav a:not(.on):hover,.snd:hover{background:#ffffff1f}.snd{opacity:.8}
+nav a .ck{font-size:13px}
+@media(max-width:940px){nav{order:3;flex-basis:100%;margin:0}.snd{margin-left:auto}nav a,.snd{padding:8px 9px;font-size:15px}}
+main{flex:1}
+.wrap{width:min(100% - 28px,1180px);margin:0 auto;padding:8px 0 40px}
+.lead{color:#e3f3ec;font-size:18px;max-width:64ch}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.two .card{order:-1}}
+.panel{background:var(--panel);border-radius:26px;padding:clamp(16px,2.4vw,28px);box-shadow:0 8px 0 var(--shade)}
+.btn{--sh:var(--y-d);font:700 18px Fredoka,sans-serif;border:0;border-radius:16px;padding:12px 20px;min-height:50px;background:var(--y);color:var(--on);box-shadow:0 5px 0 var(--sh);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .16s var(--ease-out)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
+.btn:disabled{cursor:default;transform:none;opacity:.5}
+.btn.alt{--sh:var(--line);background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+.btn.you{--sh:var(--you-d);background:var(--you);color:#fff}.btn.oth{--sh:var(--oth-d);background:var(--oth);color:#2a0904}.btn.ok{--sh:var(--ok-d);background:var(--ok);color:#06301a}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.cta .btn{flex:1 1 auto}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.kick{color:var(--soft);font-weight:800;font-size:15px;margin:0 0 4px}
+.note{background:var(--warm);border-radius:14px;padding:12px 16px;font-size:16px}
+.big{font:700 clamp(44px,7vw,64px)/1 Fredoka,sans-serif;margin:4px 0}
+.you-t{color:var(--youi);font-weight:800}.oth-t{color:var(--othi);font-weight:800}
+.msg{font-weight:800;min-height:1.5em;margin:10px 0 0}.msg.good{color:light-dark(var(--ok-d),var(--ok))}.msg.bad{color:var(--othi)}
+.opts{display:grid;gap:10px;margin:12px 0}.opts .btn{justify-content:flex-start;text-align:left;font:800 17px Nunito,sans-serif}
+.opts .btn.sel{outline:3px solid var(--ink)}
+.pill{display:inline-block;padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;background:var(--tint)}
+/* tabellone: la matrice */
+.mtx{display:grid;grid-template-columns:auto repeat(var(--n),minmax(0,1fr));gap:8px;align-items:stretch}
+.corner{font-size:13px;font-weight:800;color:var(--soft);align-self:end;line-height:1.25;padding:0 4px 4px 0}
+.ch,.rh{font:700 16px Fredoka,sans-serif;border-radius:12px;padding:8px 12px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.ch{background:var(--oth);color:#2a0904}.rh{background:var(--you);color:#fff;writing-mode:horizontal-tb;max-width:120px}
+@media(max-width:520px){.ch,.rh{font-size:14px;padding:8px}.rh{max-width:84px}}
+.cell{position:relative;min-height:92px;border-radius:16px;background:var(--tint);border:3px solid transparent;font:inherit;color:inherit;padding:0;display:block;width:100%;transition:transform .16s var(--ease-out),opacity .3s}
+button.cell{cursor:pointer}button.cell:hover{transform:translateY(-2px)}
+.cell .a{position:absolute;left:12px;bottom:6px;font:700 34px/1 Fredoka,sans-serif;color:var(--youi)}
+.cell .b{position:absolute;right:12px;top:8px;font:700 24px/1 Fredoka,sans-serif;color:var(--othi)}
+.mtx[style*="--n:3"] .cell{min-height:78px}.mtx[style*="--n:3"] .a{font-size:26px}.mtx[style*="--n:3"] .b{font-size:19px}
+.mtx.hint .by .a,.mtx.hint .bo .b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.cell.sel{border-color:var(--y);background:light-dark(#fff3c4,#4a4a1c)}
+.cell.eq{border-color:var(--y);box-shadow:0 0 0 4px #ffd23f55}
+.cell.eq::after{content:"★";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;color:var(--y);text-shadow:0 2px 0 var(--y-d)}
+.cell.dim{opacity:.35}.cell.pick{border-color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);font-weight:800;margin-top:10px}
+/* rigori */
+.goal{width:100%;height:auto;display:block;border-radius:18px}
+.goal .mv{transition:transform .55s var(--ease-out);transform-box:view-box}
+.score{display:flex;gap:10px;justify-content:center;margin:12px 0 6px;flex-wrap:wrap}
+.hist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:30px}
+.hist i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px Fredoka,sans-serif;font-style:normal}
+.hist .g{background:var(--ok);color:#06301a}.hist .s{background:var(--oth);color:#2a0904}
+.kickrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.kickrow .coin{grid-column:1/-1}
+/* torneo */
+.foe{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}
+.foe svg{width:76px;height:76px}
+.rounds{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.rd{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-weight:800;font-size:15px;background:var(--tint);border-radius:12px;padding:6px 10px}
+.rd .n{color:var(--soft)}.rd .pt{text-align:right;white-space:nowrap}
+.mv-c{color:light-dark(var(--ok-d),var(--ok))}.mv-d{color:var(--othi)}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center}
+.tally div{background:var(--tint);border-radius:14px;padding:8px}.tally b{display:block;font:700 34px/1.1 Fredoka,sans-serif}
+.res{width:100%;border-collapse:collapse;font-size:16px;margin:8px 0 12px}.res td,.res th{padding:7px 6px;border-bottom:2px solid var(--line);text-align:left}.res td.r,.res th.r{text-align:right;white-space:nowrap}
+/* home */
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:20px}
+.lv{background:var(--panel);border-radius:22px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 8px 0 var(--shade);display:flex;flex-direction:column;gap:6px;position:relative;transition:transform .16s var(--ease-out)}
+.lv:hover{transform:translateY(-4px) rotate(-.6deg)}
+.lv .no{font:700 44px/1 Fredoka,sans-serif;color:var(--y);text-shadow:0 3px 0 var(--y-d)}
+.lv .who{font-size:14px;color:var(--soft);font-weight:800}.lv .dn{position:absolute;right:16px;top:16px;background:var(--ok);color:#06301a;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 4px}
+.parts div{background:var(--tint);border-radius:14px;padding:10px 12px;font-size:15px}.parts b{display:block;font:700 19px Fredoka,sans-serif}
+@media(max-width:520px){.parts{grid-template-columns:minmax(0,1fr)}}
+/* storia */
+.tl{display:grid;gap:14px;margin-top:16px}
+.ev{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;background:var(--panel);border-radius:20px;padding:16px 18px;box-shadow:0 6px 0 var(--shade)}
+.ev h2{font-size:21px}.ev .yr{font:700 30px/1 Fredoka,sans-serif;color:var(--youi)}
+@media(max-width:520px){.ev{grid-template-columns:minmax(0,1fr);gap:4px}}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.gloss div{background:var(--panel);border-radius:16px;padding:12px 16px}.gloss b{font-family:Fredoka,sans-serif;font-size:18px}
+h2.white{color:#fff;margin-top:36px}
+footer{color:#ffffffb0;padding:22px;text-align:center;font-size:14px}footer a{color:#fff}
+.pop{animation:pop .45s var(--ease-pop)}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#inizio"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b2f27"/><rect x="14" y="14" width="34" height="34" rx="8" fill="#2f8fff"/><rect x="52" y="52" width="34" height="34" rx="8" fill="#ff6b5a"/><circle cx="69" cy="31" r="10" fill="#ffd23f"/><circle cx="31" cy="69" r="10" fill="#ffd23f"/></svg>Nash's Table</a>
+  <nav id="nav"></nav>
+  <button class="snd" id="snd" aria-pressed="true">Sound: on</button>
+  <a class="snd" href="https://mariomele.github.io/edu/nash/" lang="it" hreflang="it" aria-label="Italiano">IT</a>
+</header>
+<main>
+<section class="view" id="v-inizio"><div class="wrap">
+  <h1>When you decide, others decide too.</h1>
+  <p class="lead">This is game theory: the mathematics of choices made together. John von Neumann and Oskar Morgenstern invented it, and John Nash took it much further. Four games to understand it by playing.</p>
+  <div class="two">
+    <div class="panel">
+      <h2>What is a “game”?</h2>
+      <p>To a mathematician, a game is any situation where what you get <b>also</b> depends on what others do: a football match, but also sharing a pizza, choosing where to open a shop or deciding whether to pull your weight in group homework.</p>
+      <div class="parts"><div><b>Players</b>who decides</div><div><b>Strategies</b>the possible moves</div><div><b>Payoffs</b>what each one gets</div></div>
+      <p style="margin-top:12px">It all fits in a table, the <b>matrix</b>. You pick the row, the other player picks the column. In each cell the <span class="you-t">blue</span> number is your points, the <span class="oth-t">red</span> one theirs.</p>
+      <div id="mx-home"></div>
+    </div>
+    <div class="card">
+      <div class="levels" id="levels" style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="view" id="v-rigori" hidden><div class="wrap"><div class="two">
+  <div class="panel">
+    <svg class="goal" viewBox="0 0 400 250" role="img" aria-label="The goal with the goalkeeper and the ball">
+      <defs><pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 0L14 14M14 0L0 14" stroke="#ffffff55" stroke-width="1.2"/></pattern>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc7ff"/><stop offset="1" stop-color="#cfeaff"/></linearGradient></defs>
+      <rect width="400" height="250" fill="url(#sky)"/>
+      <path d="M0 150h400v100H0z" fill="#3fae5c"/><path d="M0 150h400v12H0z" fill="#56c271"/>
+      <path d="M0 175h400M0 205h400" stroke="#4dbb68" stroke-width="10"/>
+      <rect x="70" y="40" width="260" height="118" fill="#20543f55"/><rect x="70" y="40" width="260" height="118" fill="url(#net)"/>
+      <path d="M70 158V40h260v118" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+      <path d="M40 232h320" stroke="#ffffffaa" stroke-width="4"/>
+      <g id="keeper" class="mv"><g transform="translate(200 98)">
+        <rect x="-15" y="0" width="30" height="44" rx="11" fill="#ff6b5a"/><rect x="-15" y="0" width="30" height="12" rx="6" fill="#c2412f"/>
+        <path d="M-14 8l-26-22M14 8l26-22" stroke="#ff6b5a" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="-41" cy="-15" r="7" fill="#ffd23f"/><circle cx="41" cy="-15" r="7" fill="#ffd23f"/>
+        <circle cx="0" cy="-14" r="14" fill="#f2c49b"/><circle cx="-5" cy="-15" r="2.2" fill="#13241f"/><circle cx="5" cy="-15" r="2.2" fill="#13241f"/>
+        <path d="M-10 44v14M10 44v14" stroke="#13241f" stroke-width="9" stroke-linecap="round"/></g></g>
+      <g id="ball" class="mv"><g transform="translate(200 214)"><circle r="15" fill="#fff" stroke="#13241f" stroke-width="2.5"/><path d="M0-6l6 4-2 7h-8l-2-7z" fill="#13241f"/></g></g>
+    </svg>
+    <div class="score"><span class="pill">Kick <b id="r-n">1</b> of 12</span><span class="pill">Goals <b id="r-g">0</b></span><span class="pill">Saves <b id="r-s">0</b></span></div>
+    <div class="hist" id="r-hist" aria-label="Kick history"></div>
+  </div>
+  <div class="panel card" id="rig" aria-live="polite"></div>
+</div></div></section>
+
+<section class="view" id="v-dilemma" hidden><div class="wrap"><div class="two">
+  <div class="panel"><div id="mx-dil"></div><div class="key"><span><span class="you-t">blue</span> = your points</span><span><span class="oth-t">red</span> = Sam's points</span></div></div>
+  <div class="panel card" id="dil" aria-live="polite"></div>
+</div></div></section>
+
+<section class="view" id="v-equilibri" hidden><div class="wrap"><div class="two">
+  <div class="panel"><div id="mx-eq"></div><div class="key"><span><span class="you-t">blue</span> = your points</span><span><span class="oth-t">red</span> = the other player's points</span><span>★ = Nash equilibrium</span></div></div>
+  <div class="panel card" id="eqc" aria-live="polite"></div>
+</div></div></section>
+
+<section class="view" id="v-torneo" hidden><div class="wrap"><div class="two">
+  <div class="panel"><div id="mx-tor"></div><div class="rounds" id="t-rounds"></div></div>
+  <div class="panel card" id="tor" aria-live="polite"></div>
+</div></div></section>
+
+<section class="view" id="v-storia" hidden><div class="wrap">
+  <h1>Who they were, and what they found</h1>
+  <p class="lead">Three people, a book and a PhD thesis changed economics, politics and even biology.</p>
+  <div class="tl">
+    <div class="ev"><div class="yr">1928</div><div><h2>Von Neumann and the minimax theorem</h2><p>John von Neumann, a Hungarian mathematician and one of the brightest minds of the century, studies “zero-sum” games, where whatever one player wins the other loses. He proves there is always a way of playing that guarantees you the best possible result even against the cleverest opponent: often it means mixing your moves at random.</p></div></div>
+    <div class="ev"><div class="yr">1944</div><div><h2>The book that started it all</h2><p>Von Neumann writes <i>Theory of Games and Economic Behavior</i> with the Austrian economist Oskar Morgenstern. For the first time economics is treated as a game between people who study each other. Game theory is born.</p></div></div>
+    <div class="ev"><div class="yr">1950</div><div><h2>Nash and the equilibrium</h2><p>John Nash is 21 and writes a very short PhD thesis. He extends the idea to every game, including those where you can win or lose <b>together</b>. His equilibrium is a situation where nobody would be better off by changing their move alone. And he proves that, if moves can be mixed, an equilibrium always exists.</p></div></div>
+    <div class="ev"><div class="yr">1950</div><div><h2>The prisoner's dilemma</h2><p>Merrill Flood and Melvin Dresher try out a game where the selfish choice pays for each player but ruins them both. Albert Tucker, Nash's professor, tells it as the story of two prisoners, and the name sticks.</p></div></div>
+    <div class="ev"><div class="yr">1980</div><div><h2>Axelrod's tournament</h2><p>The political scientist Robert Axelrod invites researchers from all over the world to send a program that plays the dilemma many times in a row. The simplest one wins: Anatol Rapoport's “Tit for tat”. It starts nice, then copies the other player's last move.</p></div></div>
+    <div class="ev"><div class="yr">1994</div><div><h2>The Nobel Prize</h2><p>Nash receives the Nobel Prize in economics together with John Harsanyi and Reinhard Selten. His life, with his long illness and recovery, becomes the film <i>A Beautiful Mind</i> (2001).</p></div></div>
+  </div>
+  <h2 class="white">The words of the game</h2>
+  <div class="gloss">
+    <div><b>Zero-sum</b><br>What I win, you lose: penalties, chess, odds and evens.</div>
+    <div><b>Mixed strategy</b><br>Picking moves at random, with given probabilities, so nobody can read you.</div>
+    <div><b>Minimax</b><br>The move that makes the worst that can happen to you as good as possible.</div>
+    <div><b>Dominant strategy</b><br>A move that pays off whatever the other player does.</div>
+    <div><b>Nash equilibrium</b><br>A combination of moves where nobody, alone, wants to change.</div>
+    <div><b>Repeated game</b><br>The same game many times: here reputation counts, and cooperating can pay.</div>
+  </div>
+  <h2 class="white">Where you find it today</h2>
+  <div class="gloss">
+    <div><b>Sport</b><br>A study of more than a thousand real penalties showed that professional players mix their kicks almost exactly as von Neumann predicts.</div>
+    <div><b>Auctions</b><br>Auctions for mobile phone frequencies and for online advertising are designed with game theory.</div>
+    <div><b>Environment</b><br>Fishing and climate are prisoner's dilemmas between countries: each one gains by overusing, all of them gain from an agreement.</div>
+    <div><b>Nature</b><br>Biologists use it to understand why animals sometimes fight and sometimes only threaten each other.</div>
+  </div>
+  <div class="cta"><a class="btn" href="#inizio">Back to the table</a></div>
+</div></section>
+</main>
+<footer>A game from <a href="https://mariomele.github.io/edu/en/">Learning by playing</a> · The characters' choices are programmed, the historical facts are real.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+let S={};try{S=JSON.parse(localStorage.getItem('nash1'))||{}}catch(e){}
+S.done=S.done||{};if(S.snd===undefined)S.snd=true;
+const save=()=>{try{localStorage.setItem('nash1',JSON.stringify(S))}catch(e){}};
+const done=k=>{S.done[k]=1;save();nav()};
+
+/* suono: piccoli bip con WebAudio */
+let ac;
+const beep=(f,d=.12,t='triangle',v=.12)=>{if(!S.snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}};
+const yay=()=>{beep(523);setTimeout(()=>beep(659),90);setTimeout(()=>beep(784,.2),180)};
+const nope=()=>{beep(220,.18,'sawtooth',.06)};
+const sndBtn=$('#snd');const sndTxt=()=>{sndBtn.textContent='Sound: '+(S.snd?'on':'off');sndBtn.setAttribute('aria-pressed',S.snd)};
+sndBtn.onclick=()=>{S.snd=!S.snd;save();sndTxt()};sndTxt();
+
+/* i livelli */
+const LV=[
+ {k:'rigori',t:'Penalties',who:'von Neumann, 1928',d:'Take 12 penalties against a goalkeeper who studies your habits. How do you beat someone who reads your mind?'},
+ {k:'dilemma',t:'The dilemma',who:'Nash and Tucker, 1950',d:'Share or grab? A choice where being clever on your own makes you both lose.'},
+ {k:'equilibri',t:'Equilibrium hunt',who:'Nash, 1950',d:'Six boards: find the cells where nobody wants to change their move.'},
+ {k:'torneo',t:'The tournament',who:'Axelrod, 1980',d:'Five opponents, many moves in a row. Do you trust them? Each one has a secret character.'}];
+const VIEWS=['inizio','rigori','dilemma','equilibri','torneo','storia'];
+function nav(){
+ const cur=(location.hash.slice(1)||'inizio');
+ $('#nav').innerHTML=[['inizio','Table'],...LV.map((l,i)=>[l.k,(i+1)+' '+l.t.replace('Equilibrium hunt','Equilibria')]),['storia','Who they were']].map(([k,t])=>`<a href="#${k}" class="${k===cur?'on':''}">${t}${S.done[k]?' <span class="ck" aria-label="done">✓</span>':''}</a>`).join('');
+ $('#levels').innerHTML=LV.map((l,i)=>`<a class="lv" href="#${l.k}"><span class="no">${i+1}</span><h3>${l.t}</h3><span class="who">${l.who}</span><span>${l.d}</span>${S.done[l.k]?'<span class="dn">done ✓</span>':''}</a>`).join('')+`<a class="lv" href="#storia"><h3>Who they were</h3><span class="who">von Neumann, Morgenstern, Nash</span><span>The true story in six dates, and the words of the game.</span></a>`;
+}
+function route(){
+ let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inizio';
+ VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);nav();scrollTo(0,0);
+ if(v==='rigori'&&!R.started)rigStart();
+ if(v==='dilemma'&&D.step===undefined)dilStart();
+ if(v==='equilibri'&&E.i===undefined)eqStart();
+ if(v==='torneo'&&T.i===undefined)torStart();
+}
+
+/* il tabellone */
+const bestYou=(g,r,c)=>g.p[r][c][0]===Math.max(...g.p.map(row=>row[c][0]));
+const bestOth=(g,r,c)=>g.p[r][c][1]===Math.max(...g.p[r].map(x=>x[1]));
+const eqs=g=>{const o=[];g.p.forEach((row,r)=>row.forEach((_,c)=>{if(bestYou(g,r,c)&&bestOth(g,r,c))o.push(r+','+c)}));return o};
+function mtx(g,o={}){
+ const n=g.cols.length,tag=o.click?'button':'div';
+ let h=`<div class="mtx${o.hint?' hint':''}" style="--n:${n}"><div class="corner"><span class="you-t">${g.you}</span> picks the row<br><span class="oth-t">${g.oth}</span> the column</div>`;
+ h+=g.cols.map(c=>`<div class="ch">${c}</div>`).join('');
+ g.p.forEach((row,r)=>{h+=`<div class="rh">${g.rows[r]}</div>`;row.forEach(([a,b],c)=>{const k=r+','+c;
+  const cls=['cell',bestYou(g,r,c)&&'by',bestOth(g,r,c)&&'bo',o.sel&&o.sel.has(k)&&'sel',o.mark&&o.mark.includes(k)&&'eq',o.dim&&o.dim(r,c)&&'dim',o.pick===k&&'pick'].filter(Boolean).join(' ');
+  h+=`<${tag} class="${cls}" data-k="${k}" ${o.click?`aria-pressed="${!!(o.sel&&o.sel.has(k))}"`:''} aria-label="${g.rows[r]} and ${g.cols[c]}: ${g.you} ${a}, ${g.oth} ${b}"><span class="b">${b}</span><span class="a">${a}</span></${tag}>`})});
+ return h+'</div>';
+}
+
+/* ---------- 1. RIGORI ---------- */
+const R={};const NK=12;
+function rigStart(){Object.assign(R,{started:1,h:[],k:[],g:0,busy:0});rigPos();rigUI();rigCard()}
+function guess(h){ // il portiere: cerca cosa fai dopo le tue ultime due mosse, più la tua preferenza generale
+ if(h.length<3)return Math.random()<.5?'L':'R';
+ const c={L:0,R:0},key=h.slice(-2).join('');
+ for(let i=2;i<h.length;i++)if(h[i-2]+h[i-1]===key)c[h[i]]+=2;
+ h.forEach(x=>c[x]+=.6);
+ return c.L===c.R?(Math.random()<.5?'L':'R'):(c.L>c.R?'L':'R');
+}
+function rigPos(side,dive){
+ $('#ball').style.transform=side?`translate(${side==='L'?-108:108}px,-120px) scale(.7)`:'none';
+ $('#keeper').style.transform=dive?`translate(${dive==='L'?-78:78}px,8px) rotate(${dive==='L'?-28:28}deg)`:'none';
+}
+function rigUI(){
+ $('#r-n').textContent=Math.min(R.h.length+1,NK);$('#r-g').textContent=R.g;$('#r-s').textContent=R.h.length-R.g;
+ $('#r-hist').innerHTML=R.h.map((x,i)=>`<i class="${x===R.k[i]?'s':'g'}" title="${x===R.k[i]?'saved':'goal'}">${x==='L'?'L':'R'}</i>`).join('');
+}
+function rigCard(msg=''){
+ if(R.h.length>=NK)return rigEnd();
+ $('#rig').innerHTML=`<p class="kick">Level 1 · zero-sum</p><h2>Beat the goalkeeper</h2>
+ <p>You kick, the goalkeeper dives. If he dives the right way he saves it, otherwise it's a goal. Whatever you win, he loses: it's a <b>zero-sum</b> game.</p>
+ <p class="note">Watch out: this goalkeeper is a little program. He remembers all your kicks and looks for your habits.</p>
+ <div class="kickrow"><button class="btn you" data-s="L">⟵ Left</button><button class="btn you" data-s="R">Right ⟶</button><button class="btn alt coin" data-s="coin">Toss a coin: kick where it says</button></div>
+ <p class="msg ${msg[0]||''}">${msg[1]||''}</p>`;
+ $('#rig').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>kick(b.dataset.s));
+}
+function kick(s){
+ if(R.busy)return;R.busy=1;
+ const coin=s==='coin';if(coin)s=Math.random()<.5?'L':'R';
+ const k=guess(R.h);R.h.push(s);R.k.push(k);R.coin=(R.coin||0)+(coin?1:0);
+ rigPos(s,k);beep(330,.08,'square',.05);
+ $('#rig').querySelectorAll('button').forEach(b=>b.disabled=true);
+ setTimeout(()=>{const gol=s!==k;if(gol){R.g++;yay()}else nope();rigUI();
+  const where=s==='L'?'left':'right';
+  rigCard(gol?['good',`${coin?'The coin says '+where+'. ':''}GOAL! The goalkeeper dived the other way.`]:['bad',`${coin?'The coin says '+where+'. ':''}Saved! The goalkeeper read you.`]);
+  setTimeout(()=>{rigPos();R.busy=0},700)},650);
+}
+function rigEnd(){
+ done('rigori');
+ const L=R.h.filter(x=>x==='L').length,pct=Math.round(R.g/NK*100);
+ const verdict=R.g>=8?'You beat the goalkeeper! Maybe you found one of his patterns. But a cleverer goalkeeper would sooner or later find yours.':R.g>=5?'About half: you held your own. Exactly what chance guarantees.':'The goalkeeper read you often: when people try to be unpredictable, they follow patterns without noticing.';
+ $('#rig').innerHTML=`<p class="kick">End of the penalties</p><div class="big pop">${R.g} goals out of ${NK}</div>
+ <p>You kicked left ${L} times and right ${NK-L}${R.coin?`, and ${R.coin} times you let the coin decide`:''}. ${verdict}</p>
+ <h3>What von Neumann discovered</h3>
+ <p>In 1928 John von Neumann proved the <b>minimax theorem</b>: in a zero-sum game there is always a way of playing that guarantees you a minimum result, even against the best opponent in the world.</p>
+ <p>In penalties that way is <b>kicking at random, half and half</b>, like with a coin. Then the goalkeeper has nothing to read and on average you score 6 out of 12, however he dives. That 50% is called the <b>value of the game</b>.</p>
+ <p class="note">Players really do it: a study of more than a thousand penalties by professional players found they mix their kicks almost as the theory says.</p>
+ <div class="cta"><button class="btn alt" id="r-again">Play again</button><a class="btn" href="#dilemma">Level 2: the dilemma</a></div>`;
+ $('#r-again').onclick=rigStart;
+}
+
+/* ---------- 2. DILEMMA ---------- */
+const PD={you:'You',oth:'Sam',rows:['Share','Grab'],cols:['Share','Grab'],p:[[[3,3],[0,5]],[[5,0],[1,1]]]};
+const D={};
+function dilStart(){D.step=0;D.sam=Math.random()<.5?1:0;D.me=undefined;dil()}
+function dil(){
+ const c=$('#dil'),m=$('#mx-dil');let h='';
+ if(D.step===0){
+  m.innerHTML=mtx(PD);
+  h=`<p class="kick">Level 2 · the dilemma</p><h2>The box of stars</h2>
+  <p>You and Sam don't know each other and can't talk. Each of you, in secret, decides whether to <b>share</b> or <b>grab</b>.</p>
+  <ul><li>If you both share: <b>3 stars</b> each.</li><li>If you both grab: <b>1 star</b> each.</li><li>If one grabs and the other shares: the grabber gets <b>5</b>, the other <b>0</b>.</li></ul>
+  <p>Just one move, no rematch. What do you do?</p>
+  <div class="opts"><button class="btn you" data-m="0">I share</button><button class="btn you" data-m="1">I grab</button></div>`;
+ }else if(D.step===1){
+  const [a,b]=PD.p[D.me][D.sam];
+  m.innerHTML=mtx(PD,{pick:D.me+','+D.sam,dim:(r,c)=>!(r===D.me&&c===D.sam)});
+  h=`<p class="kick">Level 2 · the result</p><h2>${['You shared','You grabbed'][D.me]}, Sam ${['shared','grabbed'][D.sam]}.</h2>
+  <div class="big pop"><span class="you-t">${a}</span> · <span class="oth-t">${b}</span></div>
+  <p>Your stars and Sam's stars. But what was the right choice? Let's think like John Nash, one question at a time.</p>
+  <div class="cta"><button class="btn" data-go="2">Let's think</button></div>`;
+ }else if(D.step===2||D.step===3){
+  const col=D.step===2?0:1;
+  m.innerHTML=mtx(PD,{dim:(r,c)=>c!==col,hint:D.ans===col});
+  h=`<p class="kick">Think like Nash · ${D.step-1} of 2</p><h2>What if Sam ${col?'grabs':'shares'}?</h2>
+  <p>Look only at the “${PD.cols[col]}” column. Compare the <span class="you-t">blue</span> numbers: what pays you more…</p>
+  <div class="opts"><button class="btn you" data-a="0">Sharing (you get ${PD.p[0][col][0]})</button><button class="btn you" data-a="1">Grabbing (you get ${PD.p[1][col][0]})</button></div><p class="msg" id="d-msg"></p>`;
+ }else if(D.step===4){
+  m.innerHTML=mtx(PD,{hint:1,mark:eqs(PD)});
+  h=`<p class="kick">Level 2 · the discovery</p><h2>Grabbing always pays. And yet…</h2>
+  <p>Whatever Sam does, you get more by grabbing. We say grabbing is a <b>dominant strategy</b>. But Sam thinks the same way, so you both grab and get <b>1 star each</b>.</p>
+  <p>That ★ cell is a <b>Nash equilibrium</b>: neither of you would be better off by changing move alone. The lines under the numbers show each player's best move: where both are underlined, there's the equilibrium.</p>
+  <p class="note">The twist: the 3 and 3 cell is better <b>for both of you</b>, but it isn't stable. There, each of you would be tempted to grab. The equilibrium isn't necessarily the best outcome: it's the one nobody moves away from alone.</p>
+  <p>This is the <b>prisoner's dilemma</b>, invented in 1950 and told by Albert Tucker, Nash's professor, as the story of two prisoners questioned in separate rooms. You find it in fishing, pollution, group homework: each one gains by being sly, everyone gains by cooperating.</p>
+  <p>How do you get out of it? With rules, promises… and above all knowing that <b>you'll meet again tomorrow</b>. You'll see it in the tournament.</p>
+  <div class="cta"><button class="btn alt" id="d-again">Play again</button><a class="btn" href="#equilibri">Level 3: equilibrium hunt</a></div>`;
+  done('dilemma');
+ }
+ c.innerHTML=h;
+ c.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{D.me=+b.dataset.m;D.step=1;(D.me===1&&D.sam===0)||(D.me===0&&D.sam===0)?yay():beep(300);dil()});
+ c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{D.step=+b.dataset.go;D.ans=undefined;dil()});
+ c.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+  if(b.dataset.a==='1'){yay();D.ans=D.step===2?0:1;const nxt=D.step+1;m.innerHTML=mtx(PD,{dim:(r,cc)=>cc!==D.ans,hint:1});
+   b.classList.add('sel');c.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+   $('#d-msg').className='msg good';$('#d-msg').innerHTML=`Right: ${PD.p[1][D.ans][0]} is more than ${PD.p[0][D.ans][0]}. <button class="btn" id="d-next" style="margin-top:10px;width:100%">Next</button>`;
+   $('#d-next').onclick=()=>{D.step=nxt;dil()};}
+  else{nope();b.classList.add('shake');$('#d-msg').className='msg bad';$('#d-msg').textContent='Look carefully at the blue numbers in the column: which one is bigger?'}});
+ const ag=$('#d-again');if(ag)ag.onclick=dilStart;
+}
+
+/* ---------- 3. EQUILIBRI ---------- */
+const GAMES=[
+ {...PD,t:'The dilemma, again',s:'You already know it. Mark the cell where nobody wants to change.',w:'Just one cell: grab-grab. That is where you end up when each one thinks only of themselves.'},
+ {t:'Pizza or sushi?',you:'You',oth:'Lia',rows:['Pizza','Sushi'],cols:['Pizza','Sushi'],p:[[[3,2],[0,0]],[[0,0],[2,3]]],s:'You and Lia want to have dinner together, but forgot to say where. You prefer pizza, Lia prefers sushi. On your own, though, it\'s no fun (0 points).',w:'Two equilibria: both at the pizzeria or both at the sushi bar. The trouble is agreeing on which. It\'s called a <b>coordination game</b>: here a phone call is enough.'},
+ {t:'The narrow path',you:'You',oth:'Max',rows:['I move aside','I go straight'],cols:['Moves aside','Goes straight'],p:[[[2,2],[1,3]],[[3,1],[0,0]]],s:'You and Max ride your bikes onto a path where only one can pass. Whoever moves aside loses a little time, but if you both go straight… crash.',w:'Two equilibria: one moves aside and the other passes. Which one? Whoever looks more stubborn wins. It\'s the <b>game of chicken</b>, and it explains many standoffs between countries.'},
+ {t:'The stag hunt',you:'You',oth:'Ugo',rows:['Stag','Hare'],cols:['Stag','Hare'],p:[[[4,4],[0,2]],[[2,0],[2,2]]],s:'Two prehistoric hunters. A stag is a huge prize, but it takes two to catch it. You can catch a hare on your own, but it\'s small.',w:'Two equilibria: stag-stag (the best) and hare-hare (the safest). Which one wins? It depends on how much you trust each other. The idea comes from the philosopher Rousseau, in 1755.'},
+ {t:'The penalty, as a table',you:'You',oth:'Goalkeeper',rows:['Kick left','Kick right'],cols:['Dives left','Dives right'],p:[[[0,1],[1,0]],[[1,0],[0,1]]],s:'It\'s the level 1 game: 1 point to the winner, 0 to the loser. Are there cells where nobody wants to change?',w:'No cell! In every cell someone would want to change: the arrows go round in circles. Nash proved that an equilibrium always exists if moves can be <b>mixed</b>: here it means kicking and diving at random, half and half.'},
+ {t:'Ice cream on the beach',you:'You',oth:'Rino',rows:['Left','Centre','Right'],cols:['Left','Centre','Right'],p:[[[3,3],[2,4],[3,3]],[[4,2],[3,3],[4,2]],[[3,3],[2,4],[3,3]]],s:'You and Rino sell ice cream on a beach with 6 swimmers, 2 per zone. Each one buys from the nearest cart, and if you are equally far you split the customers. Where do you put your cart?',w:'Just one equilibrium: both in the centre, side by side. That\'s why shops and petrol stations end up next to each other. The economist Harold Hotelling noticed it in 1929.'}];
+console.assert(GAMES.map(g=>eqs(g).length).join()==='1,2,2,2,0,1','expected equilibria');
+const E={};
+function eqStart(){E.i=0;E.sel=new Set();E.hint=0;E.ok=0;eq()}
+function eq(){
+ const g=GAMES[E.i],m=$('#mx-eq'),c=$('#eqc');
+ if(E.i>=GAMES.length){
+  done('equilibri');m.innerHTML=mtx(GAMES[5],{hint:1,mark:eqs(GAMES[5])});
+  c.innerHTML=`<p class="kick">Level 3 · done</p><h2>You're an equilibrium hunter</h2>
+  <p>The trick you used is the one taught at university: for each move of the other player you <b>underline</b> your best answer, and vice versa. Where both numbers are underlined, nobody wants to change: it's a <b>Nash equilibrium</b>.</p>
+  <p>You've seen that a game can have one, two or none (with fixed moves). Nash's great discovery, at 21, is that if moves can be mixed at random <b>there is always an equilibrium</b>, in any game with a finite number of players and moves.</p>
+  <div class="cta"><button class="btn alt" id="e-again">Play again</button><a class="btn" href="#torneo">Level 4: the tournament</a></div>`;
+  $('#e-again').onclick=eqStart;return;
+ }
+ const res=E.ok?eqs(g):[];
+ m.innerHTML=mtx(g,{click:!E.ok,sel:E.sel,hint:E.hint||E.ok,mark:res});
+ c.innerHTML=`<p class="kick">Level 3 · board ${E.i+1} of ${GAMES.length}</p><h2>${g.t}</h2><p>${g.s}</p>
+ ${E.ok?`<p class="msg good">Exactly!</p><p>${g.w}</p><div class="cta"><button class="btn" id="e-next">${E.i<GAMES.length-1?'Next board':'Finish'}</button></div>`:
+ `<p class="note">Tap every cell where <b>neither player</b> would be better off by changing move alone. If you think there are none, choose “No cell”.</p>
+ <div class="cta"><button class="btn alt" id="e-none" aria-pressed="${E.sel.has('none')}">${E.sel.has('none')?'✓ ':''}No cell</button><button class="btn alt" id="e-hint">${E.hint?'Help is on':'Help: underline'}</button><button class="btn ok" id="e-check">Check</button></div><p class="msg" id="e-msg"></p>
+ ${E.hint?`<p style="font-size:15px">Underlined <span class="you-t">blue</span>: your best move against that column. Underlined <span class="oth-t">red</span>: ${g.oth}'s best move against that row. Look for the cells with both.</p>`:''}`}`;
+ m.querySelectorAll('button.cell').forEach(b=>b.onclick=()=>{const k=b.dataset.k;E.sel.delete('none');E.sel.has(k)?E.sel.delete(k):E.sel.add(k);beep(440,.06);eq()});
+ const q=id=>c.querySelector(id);
+ if(q('#e-none'))q('#e-none').onclick=()=>{const on=!E.sel.has('none');E.sel.clear();if(on)E.sel.add('none');eq()};
+ if(q('#e-hint'))q('#e-hint').onclick=()=>{E.hint=1;eq()};
+ if(q('#e-next'))q('#e-next').onclick=()=>{E.i++;E.sel=new Set();E.hint=0;E.ok=0;eq()};
+ if(q('#e-check'))q('#e-check').onclick=()=>{
+  const want=eqs(g),got=[...E.sel].filter(k=>k!=='none');
+  if(!E.sel.size){const ms=$('#e-msg');ms.className='msg bad';ms.textContent='Pick at least one cell, or “No cell”.';return}
+  const right=want.length?want.length===got.length&&want.every(k=>E.sel.has(k)):E.sel.has('none');
+  if(right){E.ok=1;yay();eq();return}
+  nope();const ms=$('#e-msg');ms.className='msg bad shake';
+  const extra=got.filter(k=>!want.includes(k)).length,miss=want.filter(k=>!E.sel.has(k)).length;
+  ms.textContent=!want.length?'Look again: in every cell, is there someone who would want to change?':extra?`There is at least one cell where someone would want to change move.${E.hint?'':' Try the help.'}`:`${miss===1?'One is':miss+' are'} missing.${E.hint?'':' Try the help.'}`};
+}
+
+/* ---------- 4. TORNEO ---------- */
+const face=(col,mood=0)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="34" fill="${col}"/><circle cx="40" cy="42" r="34" fill="none" stroke="#00000022" stroke-width="4"/><ellipse cx="29" cy="37" rx="5" ry="6.5" fill="#13241f"/><ellipse cx="51" cy="37" rx="5" ry="6.5" fill="#13241f"/><circle cx="31" cy="35" r="1.8" fill="#fff"/><circle cx="53" cy="35" r="1.8" fill="#fff"/><path d="${mood<0?'M28 60q12-9 24 0':mood>0?'M26 53q14 13 28 0':'M29 57h22'}" stroke="#13241f" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`;
+const FOES=[
+ {n:'Teo',col:'#7cc7ff',t:'Tit for tat',d:'Shares on the first move, then copies what you did the time before.',f:(me,you)=>you.length?you[you.length-1]:'C'},
+ {n:'Bea',col:'#ffd23f',t:'Always nice',d:'Always shares, whatever you do.',f:()=>'C'},
+ {n:'Ugo',col:'#ff9789',t:'Always sly',d:'Always grabs, whatever you do.',f:()=>'D'},
+ {n:'Ada',col:'#b9a3ff',t:'Elephant memory',d:'Shares until you betray her. From the first time you grab, she grabs forever.',f:(me,you)=>you.includes('D')?'D':'C'},
+ {n:'Rocco',col:'#8fe3b0',t:'Suspicious',d:'Grabs on the first move, just in case. Then copies what you did the time before.',f:(me,you)=>you.length?you[you.length-1]:'D'}];
+const PTS={CC:[3,3],CD:[0,5],DC:[5,0],DD:[1,1]};const NR=10;
+const T={};
+function torStart(){T.i=0;T.log=FOES.map(()=>({me:[],op:[]}));T.reveal=0;tor()}
+function sums(l){let a=0,b=0;l.me.forEach((x,i)=>{const p=PTS[x+l.op[i]];a+=p[0];b+=p[1]});return[a,b]}
+function tor(){
+ const c=$('#tor');
+ if(T.i>=FOES.length)return torEnd();
+ const F=FOES[T.i],l=T.log[T.i],[a,b]=sums(l),last=l.me.length?l.me[l.me.length-1]+l.op[l.op.length-1]:'';
+ $('#mx-tor').innerHTML=mtx({...PD,oth:F.n},{pick:last?({C:0,D:1}[last[0]]+','+{C:0,D:1}[last[1]]):undefined});
+ const mv=x=>x==='C'?'<span class="mv-c">shares</span>':'<span class="mv-d">grabs</span>';
+ $('#t-rounds').innerHTML=l.me.map((x,i)=>{const p=PTS[x+l.op[i]];return`<div class="rd"><span class="n">${i+1}</span><span>You ${mv(x)}</span><span>${F.n} ${mv(l.op[i])}</span><span class="pt"><span class="you-t">${p[0]}</span> · <span class="oth-t">${p[1]}</span></span></div>`}).reverse().join('');
+ const mood=!last?0:last[1]==='C'?1:-1, over=l.me.length>=NR;
+ c.innerHTML=`<p class="kick">Level 4 · opponent ${T.i+1} of ${FOES.length}</p>
+ <div class="foe">${face(F.col,mood)}<div><h2 style="margin:0">${F.n}</h2><span style="color:var(--soft);font-weight:800">${over?F.t:'Character: secret'}</span></div></div>
+ ${T.i===0&&!l.me.length?`<p style="margin-top:12px">The same game of stars, but this time you play it <b>many times in a row</b> and each of you sees what the other did. How many moves? Nobody knows. Each opponent has a secret character: find it out from their moves.</p>`:''}
+ <div class="tally" style="margin-top:12px"><div><span class="you-t">You</span><b>${a}</b></div><div><span class="oth-t">${F.n}</span><b>${b}</b></div></div>
+ ${over?`<p class="msg">Game over! ${F.n} was <b>${F.t}</b>: ${F.d}</p><div class="cta"><button class="btn" id="t-next">${T.i<FOES.length-1?'Next opponent':'See the results'}</button></div>`:
+ `<p style="margin:14px 0 0;font-weight:800">Move ${l.me.length+1}: what do you do?</p><div class="kickrow"><button class="btn ok" data-m="C">I share</button><button class="btn oth" data-m="D">I grab</button></div>`}`;
+ c.querySelectorAll('[data-m]').forEach(bt=>bt.onclick=()=>{const o=F.f(l.op,l.me);l.me.push(bt.dataset.m);l.op.push(o);o==='C'?beep(587):beep(247,.12,'square',.05);tor()});
+ const nx=$('#t-next');if(nx)nx.onclick=()=>{T.i++;tor()};
+}
+function counter(mine){ // quanto avresti fatto giocando con la strategia mine(tuoi, suoi) contro gli stessi avversari
+ return FOES.reduce((s,F)=>{const me=[],op=[];for(let r=0;r<NR;r++){const o=F.f(op,me);me.push(mine(me,op));op.push(o)}return s+sums({me,op})[0]},0);
+}
+function torEnd(){
+ done('torneo');
+ const rows=FOES.map((F,i)=>[F,sums(T.log[i])]),tot=rows.reduce((s,[,p])=>s+p[0],0),totO=rows.reduce((s,[,p])=>s+p[1],0);
+ const allC=counter(()=>'C'),allD=counter(()=>'D'),tft=counter(FOES[0].f);
+ $('#mx-tor').innerHTML=FOES.map(F=>`<div class="foe" style="margin-bottom:10px">${face(F.col,1)}<div><b>${F.n} · ${F.t}</b><br><span style="font-size:15px">${F.d}</span></div></div>`).join('');$('#t-rounds').innerHTML='';
+ $('#tor').innerHTML=`<p class="kick">Level 4 · results</p><h2>You scored ${tot} points</h2>
+ <table class="res"><tr><th>Against</th><th class="r">You</th><th class="r">Them</th></tr>${rows.map(([F,p])=>`<tr><td>${F.n}</td><td class="r you-t">${p[0]}</td><td class="r oth-t">${p[1]}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="r you-t">${tot}</td><td class="r oth-t">${totO}</td></tr></table>
+ <p>Against the same opponents: playing <b>always share</b> you would have scored ${allC} points, <b>always grab</b> ${allD}, and copying the previous move like Teo (<b>tit for tat</b>) ${tft}.</p>
+ <h3>What Axelrod discovered</h3>
+ <p>In 1980 Robert Axelrod had dozens of programs compete in a tournament like this one. The simplest one won: <b>Tit for tat</b>, Teo's character. It had four qualities:</p>
+ <ul><li><b>Nice</b>: it never grabs first.</li><li><b>Retaliating</b>: if you cheat it, it pays you back at once.</li><li><b>Forgiving</b>: if you go back to sharing, so does it.</li><li><b>Clear</b>: you can tell right away how it thinks.</li></ul>
+ <p class="note">The lesson: in a single game the Nash equilibrium is to grab. But when you meet again many times, trust pays. Axelrod called it “the shadow of the future”.</p>
+ <div class="cta"><button class="btn alt" id="t-again">Play the tournament again</button><a class="btn" href="#storia">Who they were</a></div>`;
+ $('#t-again').onclick=torStart;
+}
+
+/* matrice d'esempio in home */
+$('#mx-home').innerHTML='<div style="margin-top:12px">'+mtx({you:'You',oth:'Sam',rows:['Pizza','Sushi'],cols:['Pizza','Sushi'],p:[[[3,2],[0,0]],[[0,0],[2,3]]]})+'</div>';
+addEventListener('hashchange',route);route();
+window.__nash={S,R,D,E,T,GAMES,eqs,guess};
+}
+</script>
+</body>
+</html>

@@ -2,6 +2,15 @@
 
 Small interactive projects to learn by playing. · Piccoli progetti interattivi per imparare giocando.
 
+## nash — Il Tavolo di Nash · Nash's Table
+
+**English.** A game for kids and teens, in English and Italian, about the game theory of John von Neumann, Oskar Morgenstern and John Nash. Four levels: penalties against a goalkeeper who learns the player's habits (zero-sum games and von Neumann's minimax: kicking at random is the best defence); the prisoner's dilemma, solved one question at a time (dominant strategy, Nash equilibrium, why the equilibrium is not the best outcome for both); an equilibrium hunt on six boards with the underlining method (the dilemma, a coordination game, chicken, the stag hunt, a penalty with no pure equilibrium, Hotelling's ice cream sellers); and a repeated tournament against five opponents with secret characters, as in Axelrod's, where tit for tat beats both always sharing and always grabbing. A timeline page tells the true story from 1928 to the 1994 Nobel Prize.
+
+- English: https://mariomele.github.io/edu/nash/en/
+- Italiano: https://mariomele.github.io/edu/nash/
+
+**Italiano.** Un gioco per bambini e ragazzi sulla teoria dei giochi di John von Neumann, Oskar Morgenstern e John Nash. Quattro livelli: i rigori contro un portiere che impara le abitudini del giocatore (giochi a somma zero e minimax di von Neumann: tirare a caso è la difesa migliore); il dilemma del prigioniero, risolto una domanda alla volta (strategia dominante, equilibrio di Nash, perché l'equilibrio non è il meglio per tutti e due); la caccia agli equilibri su sei tabelloni col metodo delle sottolineature (il dilemma, un gioco di coordinamento, il coniglio, la caccia al cervo, un rigore senza equilibri puri, i gelatai di Hotelling); e un torneo ripetuto contro cinque avversari dal carattere segreto, come quello di Axelrod, dove pan per focaccia batte sia «sempre condividi» sia «sempre arraffa». Una pagina con la cronologia racconta la storia vera, dal 1928 al Nobel del 1994.
+
 ## cipolla — Il Gioco di Cipolla
 
 **English.** A game for kids, in English and Italian, about Carlo M. Cipolla's matrix and his laws of human stupidity. Funny stories, two questions (does whoever acts gain or lose? and the others?) and four mascots: clever, helpless, bandit and stupid. A mirror mode places the player's own choices on the matrix, and each type comes with what to do about it. In the Village mode the player runs a small village of villagers with secret types: they hand out jobs, watch what each action does for self and for all, send away the ones who cause damage and build the windmill by day 10. It judges actions, not people.
