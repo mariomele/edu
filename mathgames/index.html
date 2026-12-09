@@ -105,6 +105,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mossa:focus-visible .ghost{opacity:.6;stroke-width:4}
 .ghost{opacity:0;transition:opacity var(--dur) var(--ease-out);pointer-events:none}
 .mossa:hover .ghost{opacity:.35}
+[data-nim] .mossa:hover ~ .mossa .ghost{opacity:.35} /* Nim: you take the match and all those to its right */
 [data-turno="0"] .ghost{stroke:var(--p1);fill:var(--p1)}
 [data-turno="1"] .ghost{stroke:var(--p2);fill:var(--p2)}
 .c0{stroke:var(--p1)}.c1{stroke:var(--p2)}
@@ -157,8 +158,6 @@ footer p{margin:0 0 var(--space-xs)}
       <h2 id="h-prossimi">Da aggiungere</h2>
       <ul class="prossimi">
         <li><b>Germogli</b> · si uniscono punti con curve che non si incrociano (John Conway e Michael Paterson, 1967).</li>
-        <li><b>Hex</b> · due colori, una griglia a rombo: qualcuno deve per forza vincere (Piet Hein, 1942; John Nash, 1948).</li>
-        <li><b>Arriva a 100</b> · a turno si aggiunge un numero da 1 a 10: chi dice 100 vince.</li>
       </ul>
     </section>
   </div>
@@ -217,6 +216,9 @@ window.NOMI = ['Blu', 'Rosso'];
 <script src="games/tris-definitivo.js"></script>
 <script src="games/quadratini.js"></script>
 <script src="games/sim.js"></script>
+<script src="games/hex.js"></script>
+<script src="games/nim.js"></script>
+<script src="games/arriva-a-100.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 $('lista').innerHTML = GIOCHI.map(g => `<li class="gioco"><a href="#${g.id}">${g.disegno}<div><h3>${g.nome}</h3><p>${g.frase}</p><ul class="chips">${g.chips.map(c => `<li>${c}</li>`).join('')}</ul></div><span class="vai" aria-hidden="true">Gioca →</span></a></li>`).join('');
