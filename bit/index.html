@@ -77,6 +77,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .bubble.pop{animation:pop .3s var(--ease-out)}
 .maker{text-align:center;display:grid;justify-items:center;gap:var(--sp-2);padding-bottom:var(--sp-6)}
 .lbl{margin:0;font-weight:700;font-size:16px}
+.big{overflow-wrap:anywhere;min-width:0}.big.long{font-size:clamp(22px,3.4vw,40px);letter-spacing:-.01em}.madeS{font-weight:700;font-size:clamp(16px,2.4vw,22px);opacity:.92;margin-top:4px}.madeS sup{font-size:.65em}
 .big{font-size:clamp(48px,7.5vw,88px);font-weight:700;line-height:1;text-shadow:0 5px 0 color-mix(in oklch,var(--navy) 40%,transparent);font-variant-numeric:tabular-nums}
 .big.bump{animation:bump .18s var(--ease-out)}
 .hint{background:var(--mustard);color:var(--navy);border:3px solid var(--navy);border-radius:var(--sp-3);padding:var(--sp-2) 14px;font-weight:700;max-width:400px;margin:var(--sp-2) 0 0;box-shadow:0 4px 0 var(--navy);transform:rotate(-1.5deg)}
@@ -292,7 +293,7 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
     </div>
     <div class="maker">
       <p class="lbl">Calzini fatti in tutto</p>
-      <div class="big" id="made">0</div>
+      <div class="big" id="made">0</div><div class="madeS" id="madeS"></div>
       <button class="btn make" data-act="make"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg>Fai un calzino</button>
       <p class="hint" id="hint" data-show="hint"></p>
     </div>
@@ -774,7 +775,7 @@ function u(){
  scene();
  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
  $('lvchip').textContent='Livello: '+(S.lv?LV[S.lv].n:'—')+(UNI?' · universo '+(UNI+1):'');set('snd','Suono: '+(S.sound?'sì':'no'));set('mus','Musica: '+(S.music!==0?'sì':'no'));
- set('made',fmt(S.made));if(SHOW.hint())set('hint',hint());
+ {const m=Math.floor(S.made),full=m<1e15?m.toLocaleString('it-IT'):BigInt(m.toPrecision(15).replace(/\.|e\+\d+/g,'')+'0'.repeat(Math.max(0,Math.floor(Math.log10(m))-14))).toLocaleString('it-IT');set('made',full);$('made').classList.toggle('long',m>=1e12);const e=Math.floor(Math.log10(Math.max(1,m))),h=m>=1e6?`${fmt(m)} · ${(m/10**e).toLocaleString('it-IT',{maximumFractionDigits:1})} × 10<sup>${e}</sup>`:'';if($('madeS').innerHTML!=h)$('madeS').innerHTML=h}if(SHOW.hint())set('hint',hint());
  const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());for(const k in prev)delete prev[k]}
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
  if(S.st<3){
