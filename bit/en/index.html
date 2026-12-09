@@ -488,7 +488,7 @@ const P=[
  {id:'parole',t:'Read lots of books',d:'Bit writes poems about socks. People love them: +1 trust.',cr:10,c:()=>done('creat'),f:()=>S.trust++,l:'parole'},
  {id:'autow',t:'Automatic yarn ball',d:'Bit buys wool by itself when it runs out.',i:2000,c:()=>done('dati')&&S.tp>=300*DL[S.lv],f:()=>S.aw=1},
  {id:'schemi',t:'Discover what people like',d:'Kids love striped socks! +50% customers.',i:800,c:()=>S.made>=sc(3000),f:()=>S.dm*=1.5},
- {id:'premio',t:'Trial and error',d:'Bit picks the price by itself, by trying things out.',i:1500,c:()=>done('schemi')&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
+ {id:'premio',t:'Trial and error',d:'Bit picks the price by itself, by trying things out. You can switch it off with the Auto button next to the price.',i:1500,c:()=>done('schemi')&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
  {id:'filo1',t:'Thinner thread',d:'Make 50% more socks from the same wool.',i:1200,c:()=>S.made>=sc(6000),f:()=>S.wp*=1.5},
  {id:'genera',t:'Invent new socks',d:'Polka dots, stars, rainbows! Twice the customers.',i:1500,m:300,c:()=>S.made>=sc(9000),f:()=>S.dm*=2},
  {id:'slogan',t:'Rhyming slogan',d:'“A sock a day keeps the boredom away!” +50% customers.',cr:30,c:()=>done('creat')&&done('genera'),f:()=>S.dm*=1.5},
@@ -704,6 +704,7 @@ function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=A
 const ACT={
  lv:k=>{const l=$('lvl');if(RM||l.classList.contains('go')){startLevel(k);return}l.classList.add('go');beep(520,.1,'triangle');setTimeout(()=>beep(780,.12,'triangle'),120);setTimeout(()=>{startLevel(k);l.classList.remove('go');flash();confetti(120)},450)},item:k=>{pickIt=k;S.it=k;applyItem();beep(700,.08)},levels:()=>modal('Change level?','<p>Changing level means starting over from scratch.</p>',[{t:'Yes, pick a level',f:()=>reset(1)},{t:'No'}]),
  make:(a,e)=>{if(S.ended)return;if(S.st==5){if(S.dis<6){say('First I have to finish taking myself apart.');return}S.last--;add(1);beep(400,.08);bumpBig();say(S.last>0?S.last+' to go…':'There. The last one.');if(S.last<=0)ending();return}if(S.st<3){if(S.wool<1){say("Out of wool! Buy some in the shop.");return}S.wool--}add(S.st>2?Math.max(1,prodCache):1);beep(500+Math.random()*300);kb=14;burst=230;bumpBig();if(e&&e.clientX)pop(e.clientX,e.clientY,'+'+fmt(S.st>2?Math.max(1,prodCache):1));const r=e.target.closest('button').getBoundingClientRect();fly(e.clientX||r.left+r.width/2,e.clientY||r.top,1)},
+ autop:()=>{S.ap=S.ap?0:1;u()},
  autow:()=>{S.aw=S.aw?0:1;u()},
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<99)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
@@ -818,7 +819,7 @@ const tag=`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M4 10Q4 4 10 4H
 const seesaw=`<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M88 86L100 56L112 86Z" fill="var(--line)"/><g id="plank"><rect x="10" y="46" width="180" height="8" rx="4" fill="var(--cor)" stroke="#1b2340" stroke-width="2"/><use href="#sock" x="22" y="14" width="26" height="32" style="color:var(--yel)"/><use href="#sock" x="40" y="18" width="22" height="28" style="color:#5ec8ff"/><circle cx="160" cy="36" r="10" fill="var(--yel)" stroke="#1b2340" stroke-width="2.5"/><circle cx="174" cy="38" r="8" fill="var(--yel)" stroke="#1b2340" stroke-width="2.5"/></g><text x="35" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">make</text><text x="167" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">sell</text></svg>`;
 const TILES={
  12:()=>`<div class="tile"><span class="tl">Coins</span><span class="tv" id="t-coins">0</span><span class="r" id="r-coins"></span><small>earned by selling</small></div>
- <div class="tile"><span class="tl">Price of one sock</span><div class="tag">${tag}<div class="bulk" style="flex-direction:column"><button class="btn sm" data-act="pup" aria-label="Raise the price">+</button><button class="btn sm" data-act="pdown" aria-label="Lower the price">−</button></div></div><small id="t-autop"></small></div>
+ <div class="tile"><span class="tl">Price of one sock</span><div class="tag">${tag}<div class="bulk" style="flex-direction:column"><button class="btn sm" data-act="pup" aria-label="Raise the price">+</button><button class="btn sm" data-act="pdown" aria-label="Lower the price">−</button><button class="btn sm ghost" data-act="autop" id="bautop" aria-pressed="true" hidden>Auto</button></div></div><small id="t-autop"></small></div>
  <div class="tile"><span class="tl">Customer demand</span><div class="faces" id="faces">${Array.from({length:10},()=>'<svg viewBox="0 0 20 20"><use href="#face"/></svg>').join('')}</div><span class="tv" id="t-dem" style="font-size:26px">0</span><small>socks per second they’d like to buy</small></div>
  <div class="tile wide seesaw"><span class="tl">The seesaw: making or selling more?</span>${seesaw}<span class="say" id="t-bal"></span></div>
  <div class="tile"><span class="tl">Warehouse</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span><small>socks ready to sell</small></div>
@@ -846,7 +847,7 @@ function u(){
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
  if(S.st<3){
   set('t-coins',fmt(S.coins));sm('coins',S.coins);
-  const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;set('t-autop',S.ap?'Bit picks it, by trying':'high price = fewer customers');
+  {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}}set('bautop',S.ap?'Auto: on':'Auto: off');const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;set('t-autop',S.ap?'Bit picks it, by trying':'high price = fewer customers');
   const d=demand();set('t-dem',f1(d)+' per second');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
   $('faces').querySelectorAll('svg').forEach((s,i)=>{s.style.color=i<lit?(i<4?'#ffc93c':i<7?'#5cc46b':'#ff9ad5'):'transparent';s.style.opacity=i<lit?1:.3});
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));$('plank').style.transform=`rotate(${-ang}deg)`;
