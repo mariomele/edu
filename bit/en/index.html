@@ -883,7 +883,7 @@ const TR={
  fine:{bpm:56,key:57,st:'dream',pr:[[0,'m7'],[5,'m7'],[8,'M7'],[7,'s4']]}};
 const PL={1:['sogno','ninna'],2:['negozio','salotto','citta','cantiere'],'2w':['nebbia','attesa'],A3:['allarme','ingranaggi'],B3:['riciclo','parco'],A4:['abisso'],B4:['corsa','orbita'],5:['fine']};
 let mg,mt=0,ms=0,mel=7,mk='',mi=0,nb;
-function music(){if(!ac||ac.state!='running')return;
+function music(){if(!ac)return;if(ac.state!='running'){ac.resume().catch(()=>{});return}
  if(!mg){mg=ac.createGain();mg.gain.value=0;const d=ac.createDelay(),fb=ac.createGain(),lp=ac.createBiquadFilter();lp.frequency.value=2600;d.delayTime.value=.28;fb.gain.value=.25;mg.connect(lp);lp.connect(ac.destination);lp.connect(d);d.connect(fb);fb.connect(d);d.connect(ac.destination);mt=ac.currentTime;
   nb=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const c=nb.getChannelData(0);for(let k=0;k<c.length;k++)c[k]=Math.random()*2-1}
  const on=S.sound&&S.music!==0&&S.lv&&!S.ended&&$('lvl').hidden;mg.gain.setTargetAtTime(on?.07:0,ac.currentTime,.4);if(!on){mt=ac.currentTime;return}
@@ -903,7 +903,7 @@ function music(){if(!ac||ac.state!='running')return;
   if(Math.random()<dens&&!(p==7&&Math.random()<.5)){mel=Math.max(0,Math.min(13,mel+[-2,-1,-1,1,1,2][Math.random()*6|0]));const pool=[...ch,...ch.map(x=>x+12)].sort((a,b)=>a-b),m=pool[Math.min(pool.length-1,Math.round(mel*pool.length/14))];n(o,m+12,e*(Math.random()<.3?2.6:1.3),.16,'triangle')}
   mt+=e;ms++;if(ms%(8*16)==0)mi++}}
 setInterval(music,150);
-function beep(f=600,d=.08,type='square',v=.04){if(!S.sound)return;try{if(!ac||ac.state!='running')return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+function beep(f=600,d=.08,type='square',v=.04){if(!S.sound)return;try{if(!ac)return;if(ac.state!='running')ac.resume().catch(()=>{});const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 let lastFan=0;const fanfare=()=>{if(performance.now()-lastFan<600)return;lastFan=performance.now();[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.06),i*110))};
 const lullaby=()=>[392,330,392,330,294,330,262].forEach((f,i)=>setTimeout(()=>beep(f,.45,'sine',.07),i*420));
 
