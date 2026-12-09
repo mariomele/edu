@@ -797,7 +797,7 @@ const ACT={
  autow:()=>{S.aw=S.aw?0:1;u()},
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<99)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
- robot:()=>{const c=cost.robot();if(S.coins<c||S.made<sc(100))return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Hmm… something’s moving…")},
+ robot:()=>{const c=cost.robot();if(S.coins<c)return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Hmm… something’s moving…")},
  mega:()=>{const c=cost.mega();if(S.coins<c)return;S.coins-=c;S.mega++;fanfare();shake()},
  ad:()=>{const c=cost.ad();if(S.coins<c)return;S.coins-=c;S.ads++;beep(660,.15,'sawtooth',.03)},
  proc:()=>{if(S.trust<1)return;S.trust--;S.proc++;beep(760,.1,'triangle')},
@@ -966,7 +966,7 @@ function u(){
  }
  set('woolp',`pack of ${fmt(S.wp)} strands, costs ${S.woolCost} coins today (${S.woolCost<=S.wb?'low price: buy!':'high price: wait'})`);set('bwool',`Buy (${S.woolCost} coins)`);dis('bwool',S.coins<S.woolCost);
  set('ads',S.ads);{const M=S.lv=='high';set('adn',M?'Marketing':'Ads');set('bad',`${M?'Run marketing':'Advertise'} (${fmt(cost.ad())})`)}dis('bad',S.coins<cost.ad());
- set('robots',S.robots);set('rtxt',`${f1(S.rm)} socks per second each`);set('brobot',`Buy (${fmt(cost.robot())} coins)`);dis('brobot',S.coins<cost.robot());
+ set('robots',S.robots);set('rtxt',`${f1(S.rm)} socks per second each`);set('brobot',S.made<sc(100)?`After ${fmt(sc(100))} socks`:`Buy (${fmt(cost.robot())} coins)`);dis('brobot',S.coins<cost.robot()||S.made<sc(100));
  set('mega',S.mega);set('mtxt',`${fmt(40*S.mm)} socks per second each`);set('bmega',`Buy (${fmt(cost.mega())} coins)`);dis('bmega',S.coins<cost.mega());
  set('trust',S.trust);set('next','next point at '+fmt(S.next)+' socks');set('proc',S.proc);set('mem',S.mem);dis('bproc',S.trust<1);dis('bmem',S.trust<1);
  set('proctxt',fmt(S.proc*10*LV[S.lv||'high'].sp)+' ideas per second');set('memtxt','holds up to '+fmt(S.mem*1000)+' ideas');

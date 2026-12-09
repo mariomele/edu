@@ -796,7 +796,7 @@ const ACT={
  autow:()=>{S.aw=S.aw?0:1;u()},
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<99)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
- robot:()=>{const c=cost.robot();if(S.coins<c||S.made<sc(100))return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Mmh… qualcosa si muove…")},
+ robot:()=>{const c=cost.robot();if(S.coins<c)return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Mmh… qualcosa si muove…")},
  mega:()=>{const c=cost.mega();if(S.coins<c)return;S.coins-=c;S.mega++;fanfare();shake()},
  ad:()=>{const c=cost.ad();if(S.coins<c)return;S.coins-=c;S.ads++;beep(660,.15,'sawtooth',.03)},
  proc:()=>{if(S.trust<1)return;S.trust--;S.proc++;beep(760,.1,'triangle')},
@@ -967,7 +967,7 @@ function u(){
  }
  set('woolp',`pacco da ${fmt(S.wp)} fili, oggi costa ${S.woolCost} monete (${S.woolCost<=S.wb?'prezzo basso: compra!':'prezzo alto: aspetta'})`);set('bwool',`Compra (${S.woolCost} monete)`);dis('bwool',S.coins<S.woolCost);
  set('ads',S.ads);{const M=S.lv=='high';set('adn',M?'Marketing':'Pubblicità');set('bad',`${M?'Fai marketing':'Fai pubblicità'} (${fmt(cost.ad())})`)}dis('bad',S.coins<cost.ad());
- set('robots',S.robots);set('rtxt',`${f1(S.rm)} calzini al secondo ciascuno`);set('brobot',`Compra (${fmt(cost.robot())} monete)`);dis('brobot',S.coins<cost.robot());
+ set('robots',S.robots);set('rtxt',`${f1(S.rm)} calzini al secondo ciascuno`);set('brobot',S.made<sc(100)?`Dopo ${fmt(sc(100))} calzini`:`Compra (${fmt(cost.robot())} monete)`);dis('brobot',S.coins<cost.robot()||S.made<sc(100));
  set('mega',S.mega);set('mtxt',`${fmt(40*S.mm)} calzini al secondo ciascuna`);set('bmega',`Compra (${fmt(cost.mega())} monete)`);dis('bmega',S.coins<cost.mega());
  set('trust',S.trust);set('next','prossimo punto a '+fmt(S.next)+' calzini');set('proc',S.proc);set('mem',S.mem);dis('bproc',S.trust<1);dis('bmem',S.trust<1);
  set('proctxt',fmt(S.proc*10*LV[S.lv||'high'].sp)+' idee al secondo');set('memtxt','tiene fino a '+fmt(S.mem*1000)+' idee');
