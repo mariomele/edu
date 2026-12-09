@@ -48,8 +48,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-
 .mrow{display:flex;align-items:center;gap:16px;min-height:60px}
 .brand{font:600 19px Fredoka,sans-serif;color:inherit;text-decoration:none;white-space:nowrap}
 .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.links a.lang{border:2px solid currentColor;padding:7px 12px}.links a{flex:none;padding:9px 14px;border-radius:99px;font-weight:800;font-size:15px;color:inherit;text-decoration:none;white-space:nowrap}
-.links a:hover,.links a[aria-current]{background:var(--hl)}
+.links a,.more summary,.pop a{flex:none;padding:9px 14px;border-radius:99px;font-weight:800;font-size:15px;color:inherit;text-decoration:none;white-space:nowrap}
+.links a:hover,.links a[aria-current],.more summary:hover,.more[open] summary,.more:has([aria-current]) summary,.pop a:hover,.pop a[aria-current]{background:var(--hl)}
+.more{position:relative;flex:none}.more summary{list-style:none;cursor:pointer;display:block}.more summary::-webkit-details-marker{display:none}
+.pop{position:absolute;right:0;top:calc(100% + 6px);display:grid;gap:2px;min-width:220px;padding:8px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.15)}.pop a{display:block}.pop .mob{display:none}
+@media(max-width:600px){.links a:nth-child(n+3){display:none}.pop .mob{display:block}.links{-webkit-mask-image:none!important;mask-image:none!important;padding-right:0!important}}
+.more summary:focus-visible,.pop a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .links a:focus-visible,.brand:focus-visible,.ruler .bar:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;padding-block:26px 16px}
 .top h1{font-size:clamp(34px,5vw,52px)}
@@ -383,7 +387,7 @@ body.guided{padding-bottom:150px}
 <nav class="menu" aria-label="Site sections">
   <div class="wrap mrow">
     <a class="brand" href="#top">The Journey of the Letters</a>
-    <div class="links"><a href="#viaggio">The journey</a><a href="#percorsi">The roads</a><a href="#gioco">Play</a><a href="#famiglia">The world</a><a href="#tavola">The chart</a><a href="#lingue">Languages</a><a href="#segreto">Why “alphabet”</a><a href="#adulti">Parents & teachers</a><a class="lang" href="../" hreflang="it" lang="it" aria-label="Versione italiana">IT</a></div>
+    <div class="links"><a href="#viaggio">The journey</a><a href="#gioco">Play</a><a href="#famiglia">The world</a><a href="#tavola">The chart</a><a class="lang" href="../" hreflang="it" lang="it" aria-label="Versione italiana">IT</a></div><details class="more"><summary>More ▾</summary><div class="pop"><a class="mob" href="#famiglia">The world</a><a class="mob" href="#tavola">The chart</a><a href="#percorsi">The roads</a><a href="#lingue">Languages</a><a href="#segreto">Why “alphabet”</a><a href="#adulti">Parents & teachers</a></div></details>
     <button class="vtog" id="vTog" type="button" aria-pressed="false">🔊 Read to me</button>
   </div>
 </nav>
@@ -1263,8 +1267,8 @@ rs.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowUp
 // the game is its own view: same page, the other sections hide while it is open
 // game, family and chart are pages of their own: same document, everything else hides while one is open
 const VIEWS=['gioco','famiglia','tavola','lingue','adulti'];
-const setView=v=>{v=VIEWS.includes(v)?v:null;const b=document.body;if((b.dataset.view||null)===v)return;b.classList.toggle('vg',!!v);if(v)b.dataset.view=v;else delete b.dataset.view;document.querySelectorAll('.menu .links a').forEach(a=>a.toggleAttribute('aria-current',!!v&&a.getAttribute('href')==='#'+v));if(!v)dispatchEvent(new Event('resize'));if(v==='famiglia')requestAnimationFrame(famCenter)};
-document.addEventListener('click',e=>{const a=e.target.closest('.menu a[href^="#"],a.back,a.enter,a.door,a.toview');if(!a)return;e.preventDefault();const h=a.getAttribute('href'),v=h.slice(1);setView(v);history.replaceState(null,'',h);if(VIEWS.includes(v)){scrollTo({top:0,behavior:'auto'});return}const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'})});
+const setView=v=>{v=VIEWS.includes(v)?v:null;const b=document.body;if((b.dataset.view||null)===v)return;b.classList.toggle('vg',!!v);if(v)b.dataset.view=v;else delete b.dataset.view;document.querySelectorAll('.menu .links a,.menu .pop a').forEach(a=>a.toggleAttribute('aria-current',!!v&&a.getAttribute('href')==='#'+v));if(!v)dispatchEvent(new Event('resize'));if(v==='famiglia')requestAnimationFrame(famCenter)};
+document.addEventListener('click',e=>{const a=e.target.closest('.menu a[href^="#"],a.back,a.enter,a.door,a.toview');document.querySelectorAll('.more[open]').forEach(d=>{if(!d.contains(e.target)||a)d.open=false});if(!a)return;e.preventDefault();const h=a.getAttribute('href'),v=h.slice(1);setView(v);history.replaceState(null,'',h);if(VIEWS.includes(v)){scrollTo({top:0,behavior:'auto'});return}const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'})});
 setView(location.hash.slice(1));
 addEventListener('hashchange',()=>fromHash(false));
 let snapT=null;
