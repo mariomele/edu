@@ -1,0 +1,162 @@
+# Builds edu/index.html (it) and edu/en/index.html (en) from one template.
+# Run: python3 tools/home.py   (from the edu folder)
+import pathlib, html
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+def cover_lettere(t):
+    # ox head -> aleph -> A, the journey in three tiles
+    tile = lambda x, c, body: f'<g transform="translate({x} 112)"><rect width="96" height="96" rx="22" fill="#fff7e8" stroke="{c}" stroke-width="5"/>{body}</g>'
+    ox = '<path d="M28 38q-14-18 2-26M68 38q14-18-2-26" fill="none" stroke="#7a4a1c" stroke-width="5" stroke-linecap="round"/><path d="M30 34h36l-6 34q-12 10-24 0z" fill="none" stroke="#7a4a1c" stroke-width="5" stroke-linejoin="round"/><circle cx="40" cy="48" r="3" fill="#7a4a1c"/><circle cx="56" cy="48" r="3" fill="#7a4a1c"/>'
+    aleph = '<path d="M30 26l40 22M30 70l40-22M58 20v56" fill="none" stroke="#7d3cff" stroke-width="7" stroke-linecap="round"/>'
+    a = '<path d="M28 74l20-52 20 52M36 56h24" fill="none" stroke="#2f6fe0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+    arrow = lambda x: f'<path d="M{x} 160h18m-7-7 7 7-7 7" fill="none" stroke="#ffb547" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><defs><radialGradient id="cl" cx=".75" cy=".1" r="1"><stop offset="0" stop-color="#5a3415"/><stop offset=".65" stop-color="#2a170b"/><stop offset="1" stop-color="#140b05"/></radialGradient></defs>'
+            '<rect width="400" height="300" fill="url(#cl)"/>'
+            f'<text x="32" y="64" font-family="Fredoka" font-weight="700" font-size="20" fill="#ffd36a" letter-spacing="2">{t["lt_kick"]}</text>'
+            + tile(24, '#e7a24b', ox) + arrow(128) + tile(152, '#9b6bff', aleph) + arrow(256) + tile(280, '#5b9bff', a)
+            + f'<text x="72" y="244" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#f3dcc0">{t["lt_a"]}</text>'
+            f'<text x="200" y="244" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#f3dcc0">{t["lt_b"]}</text>'
+            f'<text x="328" y="244" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#f3dcc0">{t["lt_c"]}</text></svg>')
+
+def cover_quaderno(t):
+    dots = ''.join(f'<circle cx="{60+c*56}" cy="{70+r*56}" r="6" fill="#262838"/>' for r in range(4) for c in range(6))
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><defs><pattern id="cq" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d6e2f0" stroke-width="1.5"/></pattern></defs>'
+            '<rect width="400" height="300" fill="#fbfaf4"/><rect width="400" height="300" fill="url(#cq)"/>'
+            '<rect x="116" y="126" width="56" height="56" fill="#dbe5fb"/><rect x="228" y="126" width="56" height="56" fill="#fbe0db"/>'
+            '<g fill="none" stroke-linecap="round" stroke-width="8"><path stroke="#2f55b5" d="M116 126h56v56h-56zM116 126V70M172 182h56M60 238h56"/><path stroke="#c23b2a" d="M228 126h56v56h-56zM284 126h56M284 182v56M172 70h56"/></g>'
+            + dots + '</svg>')
+
+def cover_bit(t):
+    socks = ''.join(f'<path transform="translate({x} {y}) rotate({r})" d="M0 0h14v20l8 6q4 6-2 9l-10-3q-10-4-10-12z" fill="{c}"/>'
+                    for x, y, r, c in [(40, 46, 6, '#ffd23f'), (96, 52, -8, '#ff5fa2'), (152, 56, 4, '#7ee0ff'), (208, 54, -6, '#9bff7a'), (262, 48, 8, '#ff8a3d')])
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8cf0"/><stop offset="1" stop-color="#5b3cc4"/></linearGradient></defs>'
+            '<rect width="400" height="300" fill="url(#cb)"/>'
+            '<path d="M10 40q150 24 300 0" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>' + socks +
+            '<g transform="translate(258 118)"><path d="M60 0v-22" stroke="#1d1b3a" stroke-width="6"/><circle cx="60" cy="-26" r="9" fill="#ffd23f" stroke="#1d1b3a" stroke-width="4"/>'
+            '<rect x="0" y="0" width="120" height="96" rx="26" fill="#eef1ff" stroke="#1d1b3a" stroke-width="6"/><rect x="16" y="16" width="88" height="60" rx="16" fill="#1d1b3a"/>'
+            '<circle cx="42" cy="40" r="9" fill="#5ff0ff"/><circle cx="78" cy="40" r="9" fill="#5ff0ff"/><path d="M44 60q16 10 32 0" fill="none" stroke="#5ff0ff" stroke-width="5" stroke-linecap="round"/>'
+            '<rect x="8" y="104" width="104" height="70" rx="20" fill="#ff5a4e" stroke="#1d1b3a" stroke-width="6"/></g>'
+            f'<text x="32" y="192" font-family="Fredoka" font-weight="700" font-size="58" fill="#fff">Bit</text><text x="32" y="246" font-family="Fredoka" font-weight="700" font-size="40" fill="#ffd23f">Do Things</text></svg>')
+
+def cover_cipolla(t):
+    q = [('#3aa0ff', 70, 40, t['cp'][1]), ('#2fbf71', 200, 40, t['cp'][0]), ('#ff5a6e', 70, 150, t['cp'][3]), ('#ffae1f', 200, 150, t['cp'][2])]
+    cells = ''.join(f'<rect x="{x}" y="{y}" width="130" height="110" fill="{c}"/><text x="{x+65}" y="{y+62}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#fff">{html.escape(n)}</text>' for c, x, y, n in q)
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><defs><pattern id="cc" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#3d379a"/></pattern><clipPath id="ck"><rect x="70" y="40" width="260" height="220" rx="26"/></clipPath></defs>'
+            '<rect width="400" height="300" fill="#2a2470"/><rect width="400" height="300" fill="url(#cc)"/>'
+            '<g transform="rotate(-3 200 150)"><rect x="62" y="32" width="276" height="236" rx="32" fill="#fff"/><g clip-path="url(#ck)">' + cells + '</g>'
+            '<path d="M84 150h232M200 252V48" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg>')
+
+T = {
+ 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc='Piccoli progetti per bambini e curiosi, da esplorare con le mani. Di Mario Mele.',
+   url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
+   cap='«Insegnare giocando», motto latino', h1='Imparare giocando', lead='Piccoli progetti per bambini e curiosi, da esplorare con le mani.',
+   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'],
+   foot='Un progetto di <b>Mario Mele</b>', play='Gioca', it_only='',
+   P=[('alphabet/', 'Il viaggio delle lettere', 'Da una testa di bue egizia alla nostra A: cinquemila anni di scrittura in 3D, con mappe e giochi.', ['66 scritture', 'Mappa del mondo', 'Parole sorelle'], cover_lettere),
+      ('mathgames/', 'Giochi da quaderno', 'Tredici giochi matematici per due persone, con carta e penna o su questo schermo.', ['Polpo quadrato', 'Hex', 'Nim', 'Ordine e caos'], cover_quaderno),
+      ('bit/', 'Bit Do Things', 'Un robot deve fare più calzini possibile. Un gioco incrementale che alla fine fa pensare all\'intelligenza artificiale.', ['3 livelli', 'Borsa', 'Dilemma'], cover_bit),
+      ('cipolla/', 'Il Gioco di Cipolla', 'Intelligente, sprovveduto, bandito o stupido? Le leggi della stupidità di Carlo M. Cipolla, per giudicare le azioni.', ['12 storie', 'Lo specchio', '5 leggi'], cover_cipolla)]),
+ 'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
+   url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
+   cap='“Teaching by playing”, a Latin motto', h1='Learning by playing', lead='Small projects for kids and curious minds, to explore hands-on.',
+   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'],
+   foot='A project by <b>Mario Mele</b>', play='Play', it_only=' <span class="it-only">(in Italian)</span>',
+   P=[('alphabet/en/', 'The Journey of the Letters', 'From an Egyptian ox head to our A: five thousand years of writing in 3D, with maps and games.', ['66 scripts', 'World map', 'Sister words'], cover_lettere),
+      ('mathgames/', 'Notebook games', 'Thirteen math games for two players, on paper or on this screen.', ['Square octopus', 'Hex', 'Nim', 'Order and chaos'], cover_quaderno),
+      ('bit/en/', 'Bit Do Things', 'A robot must make as many socks as it can: an idle game that ends up making you think about AI.', ['3 levels', 'Stock market', 'Dilemma'], cover_bit),
+      ('cipolla/en/', "Cipolla's Game", "Clever, helpless, bandit or stupid? Carlo M. Cipolla's laws of stupidity, to judge actions.", ['12 stories', 'The mirror', '5 laws'], cover_cipolla)]),
+}
+
+ZOOM = "if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}"
+
+CSS = """:root{--ink:#3b2716;--soft:#6b5240;--paper:#f7efe0;--card:#fffdf8;--line:#ead9bd;--chip:#f5e6c8;--acc:#8a4b12;--focus:#2f6fe0}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:radial-gradient(80% 60% at 50% 0%,#fbecc6,var(--paper) 70%);color:var(--ink);font:18px/1.55 Nunito,system-ui,sans-serif;min-height:100svh;display:grid;grid-template-rows:1fr auto}
+main{width:min(100% - 40px,1040px);margin:0 auto;padding:clamp(28px,6vw,64px) 0 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.k{font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:var(--acc)}
+.lang{font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;background:var(--chip);border-radius:99px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.motto{margin:28px 0 18px;padding:4px 0 4px 18px;border-left:4px solid var(--acc)}.motto blockquote{margin:0}
+.motto p{margin:0;font:500 clamp(22px,3.4vw,30px)/1.2 Fredoka,sans-serif;color:var(--acc)}.motto p::before{content:"«\\a0"}.motto p::after{content:"\\a0»"}
+.motto figcaption{font-size:15px;color:var(--soft)}
+h1{font:700 clamp(48px,9vw,88px)/1 Fredoka,sans-serif;margin:0 0 12px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.lead{color:var(--soft);max-width:52ch;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.proj{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 5px 0 var(--line),0 20px 40px #3b271614;transition:transform .2s,box-shadow .2s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--line),0 28px 48px #3b27161f}
+.proj svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{font:700 28px/1.1 Fredoka,sans-serif;margin:0}
+.body h2 a{color:inherit;text-decoration:none}.body h2 a::after{content:"";position:absolute;inset:0;border-radius:28px}
+.body h2 a:focus-visible::after{outline:3px solid var(--focus);outline-offset:3px}
+.body p{margin:0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:auto 0 0}.tags li{font-size:14px;font-weight:800;background:var(--chip);border-radius:99px;padding:5px 12px}
+.it-only{font:600 15px Nunito,sans-serif;color:var(--soft)}
+footer{width:min(100% - 40px,1040px);margin:0 auto;padding:24px 0 32px;border-top:2px solid var(--line);color:var(--soft);font-size:15px}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.proj{transition:none}.proj:hover{transform:none}}"""
+
+def page(t):
+    b = t['base']
+    cards = ''.join(
+        f'<article class="proj">{cov(t)}<div class="body"><h2><a href="{b}{href}">{html.escape(name)}</a>{t["it_only"] if href == "mathgames/" else ""}</h2>'
+        f'<p>{html.escape(txt)}</p><ul class="tags">{"".join(f"<li>{html.escape(x)}</li>" for x in tags)}</ul></div></article>\n'
+        for href, name, txt, tags, cov in t['P'])
+    return f'''<!doctype html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t['title']}</title>
+<meta name="description" content="{t['desc']}">
+<link rel="icon" href="{b}favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/"><link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/en/">
+<meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:type" content="website"><meta property="og:url" content="{t['url']}"><meta property="og:image" content="https://mariomele.github.io/edu/{t['og']}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+{CSS}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div class="k">edu · Mario Mele</div><a class="lang" href="{t['other']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_lab']}</a></div>
+<figure class="motto"><blockquote><p lang="la">Ludendo docere</p></blockquote><figcaption>{t['cap']}</figcaption></figure>
+<h1>{t['h1']}</h1>
+<p class="lead">{t['lead']}</p>
+<div class="grid">
+{cards}</div>
+</main>
+<footer>{t['foot']}</footer>
+<script>
+// installed as an app: no pinch or double-tap zoom
+{ZOOM}
+</script>
+</body>
+</html>
+'''
+
+def og(t):
+    covers = ''.join(f'<div class="c">{cov(t)}</div>' for *_, cov in t['P'])
+    return f'''<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=block" rel="stylesheet"><style>
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}body{{background:radial-gradient(80% 70% at 30% 0%,#fbecc6,#f7efe0 70%);color:#3b2716;font-family:Nunito;position:relative}}
+.k{{position:absolute;left:72px;top:70px;font:800 20px Nunito;letter-spacing:.2em;text-transform:uppercase;color:#8a4b12}}
+.m{{position:absolute;left:72px;top:122px;padding-left:18px;border-left:5px solid #8a4b12;font:500 42px Fredoka;color:#8a4b12}}
+.t{{position:absolute;left:68px;top:206px;font:700 104px/.95 Fredoka;letter-spacing:-.02em;width:520px}}
+.s{{position:absolute;left:72px;top:440px;font:700 26px/1.35 Nunito;color:#6b5240;width:470px}}
+.n{{position:absolute;left:72px;bottom:48px;font:800 21px Nunito;color:#6b5240}}
+.g{{position:absolute;right:56px;top:60px;width:540px;display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+.c{{border-radius:22px;overflow:hidden;box-shadow:0 5px 0 #ead9bd,0 16px 32px rgba(59,39,22,.18)}}.c svg{{display:block;width:100%;height:auto}}
+</style></head><body><div class="k">edu · Mario Mele</div><div class="m">«&nbsp;Ludendo docere&nbsp;»</div><div class="t">{t['h1']}</div><div class="s">{t['lead']}</div><div class="n">mariomele.github.io/edu</div><div class="g">{covers}</div></body></html>'''
+
+if __name__ == '__main__':
+    import sys
+    (ROOT / 'en').mkdir(exist_ok=True)
+    (ROOT / 'index.html').write_text(page(T['it']))
+    (ROOT / 'en/index.html').write_text(page(T['en']))
+    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    if out:
+        (out / 'og-it.html').write_text(og(T['it'])); (out / 'og-en.html').write_text(og(T['en']))
+    for f in ['index.html', 'en/index.html']:
+        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 4 and 'Ludendo docere' in s, f
