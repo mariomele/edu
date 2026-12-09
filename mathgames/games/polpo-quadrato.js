@@ -7,6 +7,23 @@
   const tentacoli = (r, c) => [`h ${r} ${c - 1}`, `v ${r - 1} ${c}`, `h ${r} ${c + 1}`, `v ${r - 1} ${c + 1}`,
     `h ${r + 1} ${c - 1}`, `v ${r + 1} ${c}`, `h ${r + 1} ${c + 1}`, `v ${r + 1} ${c + 1}`].filter(ok);
 
+  // the six shapes named in the book, from where the two tentacles leave the square
+  const FORME = [['pesce', 'un'], ['pistola', 'una'], ['cappello', 'un'], ['galassia', 'una'], ['aereo', 'un'], ['coniglietto', 'un']];
+  // tentacle edge → [corner row 0|1, corner col 0|1, axis 'h'|'v']
+  const angolo = (r, c, e) => { const [t, a, b] = e.split(' ').map((v, i) => i ? +v : v); return t === 'h' ? [a - r, b < c ? 0 : 1, 'h'] : [a < r ? 0 : 1, b - c, 'v']; };
+  function forma(r, c, e1, e2) {
+    const [r1, c1, a1] = angolo(r, c, e1), [r2, c2, a2] = angolo(r, c, e2);
+    if (r1 === r2 && c1 === c2) return 0;                          // pesce: both from one corner
+    if (r1 !== r2 && c1 !== c2) return a1 === a2 ? 3 : 1;          // opposite corners: galassia or pistola
+    const lato = r1 === r2 ? 'h' : 'v';                            // adjacent corners share a side
+    return a1 === lato && a2 === lato ? 2 : a1 !== lato && a2 !== lato ? 5 : 4;   // cappello, coniglietto, aereo
+  }
+  {
+    const t = tentacoli(4, 4), n = [0, 0, 0, 0, 0, 0];
+    t.forEach((a, i) => t.slice(i + 1).forEach(b => n[forma(4, 4, a, b)]++));
+    console.assert(n.join() === '4,4,4,4,8,4', 'polpo: le 28 coppie di tentacoli nelle sei forme');
+  }
+
   // cell → player that encloses it with its own lines (the smallest enclosure wins)
   function territori(lin) {
     const own = Array.from({ length: C }, () => Array(C).fill(null)), size = Array.from({ length: C }, () => Array(C).fill(Infinity));
@@ -45,13 +62,14 @@
     regole: [
       'La griglia ha 9 × 9 puntini. A turno, ognuno disegna un polpo quadrato del suo colore.',
       'Un polpo è un quadratino 1 × 1 con due tentacoli: due righe lunghe un passo che partono dagli angoli del quadratino. Tocca un quadratino libero, poi scegli i due tentacoli.',
+      'Secondo dove partono i tentacoli, il polpo ha un nome: pesce, pistola, cappello, galassia, aereo o coniglietto. Le sei forme sono disegnate sotto il tavolo.',
       'Le righe non si possono sovrapporre a nessuna riga già disegnata (con la variante attiva, puoi passare sulle tue righe ma non su quelle dell\'avversario).',
       'Ogni zona chiusa tutta dal tuo colore è tua: ogni polpo conquista almeno il suo quadratino.',
       'Si gioca finché ci sono mosse possibili. Vince chi ha più quadratini di territorio.'
     ],
     perche: 'È un gioco di aree e confini: con sei righe a mossa devi decidere se chiudere subito un quadratino sicuro o lanciare tentacoli per recintare una zona grande. E basta un solo tentacolo avversario messo nel punto giusto per bucare un recinto, perché le righe non si possono sovrapporre.',
     opzioni: [{ id: 'mie', testo: 'Variante: puoi sovrapporti alle tue righe, non a quelle dell\'avversario' }],
-    viewBox: '0 0 400 400',
+    viewBox: '0 0 400 500',
     avvio(svg, ui, opz) {
       const P = 44, O = 24;
       const xy = e => { const [t, r, c] = e.split(' ').map((v, i) => i ? +v : v); return t === 'h' ? [O + c * P, O + r * P, O + (c + 1) * P, O + r * P] : [O + c * P, O + r * P, O + c * P, O + (r + 1) * P]; };
@@ -78,7 +96,23 @@
         return angolo(x1, y1) ? [x2, y2] : [x1, y1];
       };
       const scelta = S('g', {}, svg), celle = S('g', {}, svg);
-      const lin = {};
+      const lin = {}, conta = FORME.map(() => [0, 0]);
+      let ultima = -1, chi = 0, provo = -1;
+      // bestiary under the board: the six shapes as in the book, with how many each player drew
+      const bestiario = S('g', {}, svg);
+      const FIGURE = [[[0, 0, 'h'], [0, 0, 'v']], [[0, 0, 'h'], [1, 1, 'v']], [[1, 0, 'h'], [1, 1, 'h']], [[0, 0, 'h'], [1, 1, 'h']], [[1, 0, 'v'], [1, 1, 'h']], [[0, 0, 'v'], [0, 1, 'v']]];
+      function disegnaBestiario() {
+        bestiario.innerHTML = '';
+        FORME.forEach(([nome], i) => {
+          const W = 64, x0 = 8 + i * W, u = 13, sx = x0 + W / 2 - u / 2, sy = 418, g = S('g', {}, bestiario), su = i === ultima || i === provo, k = i === provo ? p : chi;
+          S('rect', { x: x0 + 2, y: 396, width: W - 4, height: 100, rx: 8, class: 'mano', 'stroke-width': 2, style: `fill:var(--${su ? (k ? 'p2-bg' : 'p1-bg') : 'sheet'});stroke:var(--${su ? (k ? 'p2' : 'p1') : 'line'})` }, g);
+          const tratto = S('g', { style: `fill:none;stroke:var(--${su ? (k ? 'p2' : 'p1') : 'ink'})`, 'stroke-width': 2.5, 'stroke-linecap': 'round' }, g);
+          S('rect', { x: sx, y: sy, width: u, height: u }, tratto);
+          for (const [cr, cc, ax] of FIGURE[i]) { const x = sx + cc * u, y = sy + cr * u; S('line', { x1: x, y1: y, x2: x + (ax === 'h' ? (cc ? u : -u) : 0), y2: y + (ax === 'v' ? (cr ? u : -u) : 0) }, tratto); }
+          S('text', { x: x0 + W / 2, y: 464, class: 'scritta', 'font-size': 15, style: 'fill:var(--ink)' }, g).textContent = nome;
+          [0, 1].forEach(q => S('text', { x: x0 + W / 2 + (q ? 12 : -12), y: 484, class: 'scritta c' + q, 'font-size': 17 }, g).textContent = conta[i][q]);
+        });
+      }
       let p = 0, cella = null, presi = [], finito = false;
 
       const libera = e => lin[e] === undefined;
@@ -107,7 +141,14 @@
             const [x1, y1, x2, y2] = xy(e), g = S('g', {}, scelta);
             S('line', { x1, y1, x2, y2, class: 'ghost', 'stroke-width': 5, 'stroke-dasharray': '4 6', style: 'opacity:.55' }, g);
             S('line', { x1, y1, x2, y2, class: 'hit', 'stroke-width': 20 }, g);
-            mossa(g, `Tentacolo ${e.startsWith('h') ? 'orizzontale' : 'verticale'} (${presi.length + 1} di 2)`, () => scegli(e));
+            const f = presi.length ? forma(r, c, presi[0], e) : -1;
+            mossa(g, `Tentacolo ${e.startsWith('h') ? 'orizzontale' : 'verticale'} (${presi.length + 1} di 2)${f < 0 ? '' : ': fa ' + FORME[f][1] + ' ' + FORME[f][0]}`, () => scegli(e));
+            if (f >= 0) {
+              const su = () => { provo = f; ui.dici(`Con questo tentacolo fai ${FORME[f][1]} ${FORME[f][0]}.`); disegnaBestiario(); };
+              const giu = () => { provo = -1; ui.dici('Scegli il secondo tentacolo.'); disegnaBestiario(); };
+              g.addEventListener('pointerenter', su); g.addEventListener('focus', su);
+              g.addEventListener('pointerleave', giu); g.addEventListener('blur', giu);
+            }
           }
         }
         for (let r = 0; r < C; r++) for (let c = 0; c < C; c++) {
@@ -120,10 +161,13 @@
       }
       function scegli(e) {
         presi.push(e);
-        if (presi.length < 2) return disegnaScelta();
+        if (presi.length < 2) { ui.dici('Scegli il secondo tentacolo.'); return disegnaScelta(); }
+        const f = forma(...cella, ...presi);
         for (const k of [...quadrato(...cella), ...presi]) { lin[k] = p; const [x1, y1, x2, y2] = xy(k); S('line', { x1, y1, x2, y2, class: 'c' + p + ' traccia', pathLength: 1 }, linee); }
         for (const k of presi) { const [x, y] = punta(k, ...cella); S('circle', { cx: x, cy: y, r: 6, style: `fill:var(--p${p + 1})` }, punte); S('circle', { cx: x, cy: y, r: 2.4, style: 'fill:var(--sheet)' }, punte); }
         corpo(...cella, corpi); viso(...cella, occhi);
+        conta[f][p]++; ultima = f; chi = p; provo = -1; disegnaBestiario();
+        const detto = `${NOMI[p]} disegna ${FORME[f][1]} ${FORME[f][0]}.`;
 
         cella = null; presi = [];
         const pt = aggiorna();
@@ -134,11 +178,11 @@
           ui.fine(pt[0] === pt[1] ? 'Pareggio!' : `Vince ${NOMI[pt[0] > pt[1] ? 0 : 1]}!`);
           return ui.dici(`Non ci sono più mosse. Territorio: ${pt[0]} a ${pt[1]}.`);
         }
-        p = 1 - p; ui.turno(p); ui.dici('Tocca un quadratino libero.');
+        p = 1 - p; ui.turno(p); ui.dici(detto + ' Ora tocca un quadratino libero.');
         disegnaScelta();
       }
       ui.dici('Tocca un quadratino libero.');
-      aggiorna(); disegnaScelta();
+      aggiorna(); disegnaScelta(); disegnaBestiario();
     }
   });
 })();
