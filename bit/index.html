@@ -256,9 +256,6 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 .pw{display:grid;grid-template-columns:auto auto minmax(60px,1fr) auto;gap:6px 10px;align-items:center;font-size:14px}.pw b{font-weight:700}.pw span{font-variant-numeric:tabular-nums;text-align:right}.pw i{display:block;height:10px;border-radius:6px;background:var(--mint);border:2px solid var(--line)}.pw i.u{background:var(--coral)}.pw .tot{grid-column:1/-1;border-top:2px dashed var(--line);padding-top:6px;font-weight:700}
 .swarm{display:block!important;background:color-mix(in oklch,var(--lilac) 22%,var(--card));border:3px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:var(--sp-2)}.swarm>b{font-size:18px}.swl{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin:10px 0 4px}#think{-webkit-appearance:none;appearance:none;display:block;width:100%;height:18px;margin:6px 0 12px;border-radius:12px;border:3px solid var(--navy);background:linear-gradient(90deg,var(--mint),var(--lilac));cursor:pointer}#think::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--mustard);border:3px solid var(--navy);box-shadow:0 3px 0 var(--navy)}#think::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--mustard);border:3px solid var(--navy);box-shadow:0 3px 0 var(--navy)}#think:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.sws{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}.sws small{display:block}.sws b{font-size:22px;font-variant-numeric:tabular-nums}
 
-.steps{display:flex;gap:6px;list-style:none;margin:0 0 10px;padding:0;justify-content:center;flex-wrap:wrap}
-.steps li{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:2px dashed currentColor;color:var(--white);white-space:nowrap}
-.steps li.ok{border-style:solid}.steps li[aria-current]{opacity:1;background:var(--mustard);color:var(--navy);border-color:var(--navy);box-shadow:0 2px 0 var(--navy)}
 #bg3{opacity:.75}#bg3 .hw{fill:var(--mustard)}body[data-path=A] #bg3 .hw{fill:var(--navy)}body[data-path=A] #bg3{opacity:.6}
 .dr{transform-box:view-box}.dri{animation:drift var(--t,7s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
 @keyframes drift{0%{transform:translate(0,0)}33%{transform:translate(46px,-18px)}66%{transform:translate(-30px,12px)}100%{transform:translate(20px,-30px)}}
@@ -354,7 +351,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
       </svg>
     </div>
     <div class="maker">
-      <ol class="steps" id="steps" aria-label="Fasi del gioco"><li>Sogno</li><li>Bottega</li><li>Terra</li><li>Spazio</li><li>Fine</li></ol>
       <p class="lbl">Calzini fatti in tutto</p>
       <div class="big" id="made">0</div><div class="madeS" id="madeS"></div>
       <button class="btn make" data-act="make"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg>Fai un calzino</button>
@@ -998,7 +994,7 @@ function fx3(){const st=S.st,A=S.path=='A',s=$('bg3'),fr=S.matT?Math.max(0,S.mat
  if(st==4){$('earth3').style.fill=A?'oklch(62% .02 260)':'var(--aqua)';const np=Math.min(12,Math.ceil(Math.log10(S.probes+1)*2)),nr=Math.min(6,Math.ceil(Math.log10(S.drift+1)*1.5));
   [...sp.querySelectorAll('.pr')].forEach((g,i)=>g.style.display=(i<12?i<np:i-12<nr)?'':'none')}
  $('protest').setAttribute('display',st==2&&S.asked&&!S.path?'inline':'none');
- $('steps').querySelectorAll('li').forEach((l,i)=>{l.classList.toggle('ok',i<st-1);if(i==st-1)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')})}
+}
 setInterval(()=>{if(RM||S.st!=2||document.hidden){lastC=S.coins;return}if(S.coins>lastC+.5){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r','7');c.setAttribute('cx',382+Math.random()*30-15);c.setAttribute('cy','246');c.setAttribute('class','cn');c.setAttribute('fill','var(--mustard)');c.setAttribute('stroke','var(--navy)');c.setAttribute('stroke-width','2.5');c.style.setProperty('--cx',(Math.random()*60-30)+'px');$('scene').appendChild(c);setTimeout(()=>c.remove(),1000)}lastC=S.coins},450);
 /* il rilascio degli Hypnodrones: una scena a tutto schermo, si salta con un tocco */
 function hypno(end){const h=$('hypno'),tx=h.querySelector('.htx'),T=[];let over=0;
