@@ -13,24 +13,24 @@
   const angolo = (r, c, e) => { const [t, a, b] = e.split(' ').map((v, i) => i ? +v : v); return t === 'h' ? [a - r, b < c ? 0 : 1, 'h'] : [a < r ? 0 : 1, b - c, 'v']; };
   // doodles laid over a finished octopus, drawn on its own geometry: square -.5..+.5, tentacles as in FIGURE
   const DISEGNI = {
-    pesce: '<g transform="rotate(45)"><path d="M-.71 0L-1.41 .71L-1.2 0L-1.41-.71Z" class="corpo"/><ellipse cx=".18" rx=".92" ry=".55" class="corpo"/><path d="M.3-.38Q.15 0 .3.38" class="tratto"/><circle cx=".7" cy="-.16" r=".09" class="occhio"/><path d="M1.04.12Q.95.2.86.16" class="tratto"/></g>',
-    pistola: '<path d="M-1.6-.78H.62V-.22H-1.6Z" class="corpo"/><path d="M-.1-.22H.62V.2L.72 1.5H.28L.02.2H-.1Z" class="corpo"/><path d="M-.45-.22Q-.45.3-.02.3" class="tratto"/><path d="M-1.6-.95V-.78" class="tratto"/>',
-    cappello: '<path d="M-1.6.5Q0 .95 1.6.5Q0 .2-1.6.5Z" class="corpo"/><path d="M-.55.48V-.45Q0-.85.55-.45V.48Z" class="corpo"/><path d="M-.55.18Q0 .32.55.18" class="tratto"/>',
-    galassia: '<circle r=".95" class="corpo" style="fill-opacity:.35;stroke:none"/><path d="M0.12 -0.02 L0.17 -0 L0.22 0.02 L0.26 0.06 L0.3 0.1 L0.33 0.16 L0.35 0.22 L0.35 0.29 L0.35 0.37 L0.33 0.45 L0.3 0.53 L0.25 0.61 L0.19 0.68 L0.12 0.74 L0.03 0.8 L-0.07 0.85 L-0.18 0.88 L-0.3 0.9 L-0.43 0.9 L-0.56 0.88 L-0.69 0.85 L-0.83 0.79 L-0.95 0.71 L-1.08 0.62 L-1.19 0.5 L-1.29 0.37 L-1.37 0.22 L-1.43 0.06 L-1.48 -0.12 L-1.5 -0.31 L-1.5 -0.5" class="tratto"/><path d="M-0.12 0.02 L-0.17 0 L-0.22 -0.02 L-0.26 -0.06 L-0.3 -0.1 L-0.33 -0.16 L-0.35 -0.22 L-0.35 -0.29 L-0.35 -0.37 L-0.33 -0.45 L-0.3 -0.53 L-0.25 -0.61 L-0.19 -0.68 L-0.12 -0.74 L-0.03 -0.8 L0.07 -0.85 L0.18 -0.88 L0.3 -0.9 L0.43 -0.9 L0.56 -0.88 L0.69 -0.85 L0.83 -0.79 L0.95 -0.71 L1.08 -0.62 L1.19 -0.5 L1.29 -0.37 L1.37 -0.22 L1.43 -0.06 L1.48 0.12 L1.5 0.31 L1.5 0.5" class="tratto"/><circle r=".2" class="corpo"/><circle cx="1.1" cy="-1" r=".06" class="occhio"/><circle cx="-1.2" cy=".95" r=".06" class="occhio"/><circle cx="-.9" cy="-1.2" r=".05" class="occhio"/><circle cx="1.3" cy="1.1" r=".05" class="occhio"/>',
-    aereo: '<path d="M-.35.42L-.7-.85H-.25L.45.42Z" class="corpo"/><path d="M-.45.55L-.75 1.5H-.4L-.05.55Z" class="corpo"/><path d="M-1 .5Q-.9.25 1.2.3Q1.65.5 1.2.7Q-.9.75-1 .5Z" class="corpo"/><circle cx="1.25" cy=".45" r=".07" class="occhio"/>',
-    coniglietto: '<ellipse cx="-.5" cy="-1" rx=".2" ry=".58" class="corpo"/><ellipse cx=".5" cy="-1" rx=".2" ry=".58" class="corpo"/><circle cy=".05" r=".62" class="corpo"/><circle cx="-.22" cy="-.08" r=".08" class="occhio"/><circle cx=".22" cy="-.08" r=".08" class="occhio"/><path d="M-.08.18L0 .25L.08.18M0 .25V.36M-.15.22H-.6M.15.22H.6" class="tratto"/>'
+    pesce: '<g transform="rotate(45)"><path d="M-.71 0Q.2-.62 1.05 0Q.2.62-.71 0ZM-.71 0L-1.41-.71V.71Z" class="corpo"/><circle cx=".62" cy="-.12" r=".07" class="occhio"/></g>',
+    pistola: '<path d="M-.75.27H1.6V.68H-.22V1.5H-.75Z" class="corpo"/><path d="M.08.68Q.08.98-.22.98" class="tratto"/>',
+    cappello: '<path d="M-1.6.5Q0 .82 1.6.5M-.5.55V-.38Q0-.68.5-.38V.55" class="corpo"/><path d="M-.5.22H.5" class="tratto"/>',
+    galassia: '<path d="M0.12 -0.02 L0.17 -0 L0.22 0.02 L0.26 0.06 L0.3 0.1 L0.33 0.16 L0.35 0.22 L0.35 0.29 L0.35 0.37 L0.33 0.45 L0.3 0.53 L0.25 0.61 L0.19 0.68 L0.12 0.74 L0.03 0.8 L-0.07 0.85 L-0.18 0.88 L-0.3 0.9 L-0.43 0.9 L-0.56 0.88 L-0.69 0.85 L-0.83 0.79 L-0.95 0.71 L-1.08 0.62 L-1.19 0.5 L-1.29 0.37 L-1.37 0.22 L-1.43 0.06 L-1.48 -0.12 L-1.5 -0.31 L-1.5 -0.5M-0.12 0.02 L-0.17 0 L-0.22 -0.02 L-0.26 -0.06 L-0.3 -0.1 L-0.33 -0.16 L-0.35 -0.22 L-0.35 -0.29 L-0.35 -0.37 L-0.33 -0.45 L-0.3 -0.53 L-0.25 -0.61 L-0.19 -0.68 L-0.12 -0.74 L-0.03 -0.8 L0.07 -0.85 L0.18 -0.88 L0.3 -0.9 L0.43 -0.9 L0.56 -0.88 L0.69 -0.85 L0.83 -0.79 L0.95 -0.71 L1.08 -0.62 L1.19 -0.5 L1.29 -0.37 L1.37 -0.22 L1.43 -0.06 L1.48 0.12 L1.5 0.31 L1.5 0.5" class="tratto"/><circle r=".09" class="occhio"/><circle cx="1.1" cy="-.95" r=".05" class="occhio"/><circle cx="-1.15" cy=".95" r=".05" class="occhio"/>',
+    aereo: '<g transform="rotate(45)"><path d="M0-1.05Q.16-.8.13.2L.07 1.3H-.07L-.13.2Q-.16-.8 0-1.05ZM-.13.18L-1.41.71L-.13.5M.13.18L1.41.71L.13.5M-.07 1.15L-.42 1.38M.07 1.15L.42 1.38" class="corpo"/></g>',
+    coniglietto: '<path d="M-.5-.42C-.75-.9-.7-1.5-.5-1.5S-.25-.9-.33-.45M.5-.42C.75-.9.7-1.5.5-1.5S.25-.9.33-.45" class="corpo"/><circle cy=".05" r=".55" class="corpo"/><circle cx="-.2" cy="-.05" r=".06" class="occhio"/><circle cx=".2" cy="-.05" r=".06" class="occhio"/><circle cy=".18" r=".05" class="occhio"/>'
   };
   function forma(r, c, e1, e2) {
     const [r1, c1, a1] = angolo(r, c, e1), [r2, c2, a2] = angolo(r, c, e2);
     if (r1 === r2 && c1 === c2) return 0;                          // pesce: both from one corner
-    if (r1 !== r2 && c1 !== c2) return a1 === a2 ? 3 : 1;          // opposite corners: galassia or pistola
+    if (r1 !== r2 && c1 !== c2) return a1 === a2 ? 3 : 4;          // opposite corners: galassia or aereo
     const lato = r1 === r2 ? 'h' : 'v';                            // adjacent corners share a side
-    return a1 === lato && a2 === lato ? 2 : a1 !== lato && a2 !== lato ? 5 : 4;   // cappello, coniglietto, aereo
+    return a1 === lato && a2 === lato ? 2 : a1 !== lato && a2 !== lato ? 5 : 1;   // cappello, coniglietto, pistola
   }
   {
     const t = tentacoli(4, 4), n = [0, 0, 0, 0, 0, 0];
     t.forEach((a, i) => t.slice(i + 1).forEach(b => n[forma(4, 4, a, b)]++));
-    console.assert(n.join() === '4,4,4,4,8,4', 'polpo: le 28 coppie di tentacoli nelle sei forme');
+    console.assert(n.join() === '4,8,4,4,4,4', 'polpo: le 28 coppie di tentacoli nelle sei forme');
   }
 
   // cell → player that encloses it with its own lines (the smallest enclosure wins)
@@ -109,7 +109,7 @@
       let ultima = -1, chi = 0, provo = -1;
       // bestiary under the board: the six shapes as in the book, with how many each player drew
       const bestiario = S('g', {}, svg);
-      const FIGURE = [[[0, 0, 'h'], [0, 0, 'v']], [[0, 0, 'h'], [1, 1, 'v']], [[1, 0, 'h'], [1, 1, 'h']], [[0, 0, 'h'], [1, 1, 'h']], [[1, 0, 'v'], [1, 1, 'h']], [[0, 0, 'v'], [0, 1, 'v']]];
+      const FIGURE = [[[0, 0, 'h'], [0, 0, 'v']], [[1, 0, 'v'], [1, 1, 'h']], [[1, 0, 'h'], [1, 1, 'h']], [[0, 0, 'h'], [1, 1, 'h']], [[0, 0, 'h'], [1, 1, 'v']], [[0, 0, 'v'], [0, 1, 'v']]];
       function disegnaBestiario() {
         bestiario.innerHTML = '';
         FORME.forEach(([nome], i) => {
