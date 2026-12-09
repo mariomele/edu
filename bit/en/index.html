@@ -875,6 +875,8 @@ const fresh=()=>({sup:0,coh:0,sy:0,syT:0,wins:0,streak:0,bpk:0,glo:0,gx:1,tp:0,t
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lv)S=Object.assign(fresh(),s)}catch(e){}
 const sc=x=>Math.max(1,Math.ceil(x*LV[S.lv||'high'].m));
+/* progetti a raffica costano di più: ogni progetto imparato alza le idee e la creatività del 50%, l'aumento si dimezza ogni minuto */
+ const heat=()=>(S.ph||0)*.5**((Date.now()-(S.pt||0))/60000),pmul=()=>1+.5*heat(),pc=x=>Math.ceil(sc(x)*pmul());
 const tx=id=>{const l=L[id];return S.lv=='easy'?`<p>${l[1]}</p>`:S.lv=='medium'?`<p>${l[2]}</p>`:`<p>${l[2]}</p><p class="deep">${l[3]}</p>`};
 const done=id=>S.done.includes(id);
 const prod1=()=>S.robots*S.rm+S.mega*40*S.mm;
@@ -1051,7 +1053,7 @@ const ACT={
  ad:()=>{const c=cost.ad();if(S.coins<c)return;S.coins-=c;S.ads++;beep(660,.15,'sawtooth',.03)},
  proc:()=>{if(S.trust<1)return;S.trust--;S.proc++;beep(760,.1,'triangle')},
  mem:()=>{if(S.trust<1)return;S.trust--;S.mem++;beep(760,.1,'triangle')},
- proj:(id,e)=>{const p=P.find(x=>x.id==id);if(!p||done(id)||!p.c()||!can(p))return;S.pw=Date.now();sparkle(e&&e.target&&e.target.closest&&e.target.closest('button'));S.ideas-=p.i?sc(p.i):0;S.cr-=p.cr?sc(p.cr):0;S.coins-=p.m||0;S.yomi-=p.y?sc(p.y):0;S.trust-=p.tc||0;S.done.push(id);mark(p.l);p.f&&p.f();fanfare();confetti(50)},
+ proj:(id,e)=>{const p=P.find(x=>x.id==id);if(!p||done(id)||!p.c()||!can(p))return;S.ph=heat()+1;S.pt=Date.now();sparkle(e&&e.target&&e.target.closest&&e.target.closest('button'));S.ideas-=p.i?pc(p.i):0;S.cr-=p.cr?pc(p.cr):0;S.coins-=p.m||0;S.yomi-=p.y?sc(p.y):0;S.trust-=p.tc||0;S.done.push(id);mark(p.l);p.f&&p.f();fanfare();confetti(50)},
  qchip:()=>{const c=cost.qchip();if(S.ideas<c||S.qn>=10)return;S.ideas-=c;S.qn++;beep(990,.1)},
  qcalc:()=>{const v=qsum();S.ideas=Math.max(-10000,S.ideas+v*150*LV[S.lv].sp*S.qn);beep(v>0?1200:200,.12,'sine',.06)},
  risk:k=>{S.risk=+k;rkey='-'},
@@ -1072,7 +1074,7 @@ const ACT={
  music:()=>{S.music=S.music===0?1:0;if(mg&&S.music===0){const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(0,t)}u()},
  reset:()=>modal('Start over?','<p>You’ll lose all your socks and everything Bit has learned.</p>',[{t:'Yes, start over',f:()=>reset(1)},{t:'No'}])
 };
-const totT=()=>S.trust+S.proc+S.mem,addT=n=>{S.trust+=Math.max(0,Math.min(n,100-totT()))},can=p=>p.free||(!p.tc||totT()>=p.tc)&&(!p.ft||totT()>=sc(p.ft))&&S.ideas>=(p.i?sc(p.i):0)&&S.cr>=(p.cr?sc(p.cr):0)&&S.coins>=(p.m||0)&&S.yomi>=(p.y?sc(p.y):0);
+const totT=()=>S.trust+S.proc+S.mem,addT=n=>{S.trust+=Math.max(0,Math.min(n,100-totT()))},can=p=>p.free||(!p.tc||totT()>=p.tc)&&(!p.ft||totT()>=sc(p.ft))&&S.ideas>=(p.i?pc(p.i):0)&&S.cr>=(p.cr?pc(p.cr):0)&&S.coins>=(p.m||0)&&S.yomi>=(p.y?sc(p.y):0);
 const ppFree=()=>S.pp-Object.values(S.ps).reduce((a,b)=>a+b,0);
 const qsum=()=>{let s=0;for(let i=0;i<S.qn;i++)s+=Math.sin(performance.now()/1000*(.6+i*.17)+i*1.7);return S.qn?s/S.qn:0};
 let prodCache=0;
@@ -1240,11 +1242,10 @@ function u(){
  set('ideas',fmt(S.ideas));set('maxi',fmt(S.mem*1000));$('ideam').style.width=Math.min(100,S.ideas/S.mem/10)+'%';set('cr',fmt(S.cr));set('yomi',fmt(S.yomi));
  if(done('quanto')){const qc=$('qc');if(qc.children.length!=S.qn)qc.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"/></svg></span>'.repeat(S.qn);const t=performance.now()/1000;[...qc.children].forEach((e,i)=>e.style.setProperty('--q',((Math.sin(t*(.6+i*.17)+i*1.7)+1)/2).toFixed(2)));{const v=qsum(),g=v*150*LV[S.lv].sp*S.qn,n=$('qnow');$('qndl').style.setProperty('--a',(v*90).toFixed(1)+'deg');n.textContent=(g>=0?'+':'−')+fmt(Math.abs(g));n.className=g>=0?'up':'dn';document.querySelector('[data-act=qcalc]').classList.toggle('qgo',v>.3)}
   set('bqchip',S.qn>=10?'All chips installed':`Buy chip (${fmt(cost.qchip())} ideas)`);dis('bqchip',S.ideas<cost.qchip()||S.qn>=10)}
- const pw=()=>Math.max(0,((S.pw||0)+({easy:25,medium:40,high:60}[S.lv]||60)*1000-Date.now())/1000);
- const CH=['lanapf','ritorno','ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,pw()>0?0:1)],key=av.map(p=>p.id+(p.m||0)+(p.cr||0)+(p.ft?totT():'')).join()+'|'+Math.ceil(pw());
- const costs=p=>[['i',p.i&&sc(p.i),'i-bulb','ideas'],['cr',p.cr&&sc(p.cr),'i-star','creativity'],['m',p.m,'i-coin','coins'],['ft',p.ft&&sc(p.ft),'i-heart','trust'],['tc',p.tc,'i-heart','trust'],['y',p.y&&sc(p.y),'i-target','strategy']].filter(x=>x[1]).map(([r,n,h,w])=>`<span class="cc" data-r="${r}" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${h}"/></svg>${fmt(n)} ${w}</span>`).join('');
- const lab=p=>[p.i&&fmt(sc(p.i))+' ideas',p.cr&&fmt(sc(p.cr))+' creativity',p.m&&fmt(p.m)+' coins',p.ft&&fmt(Math.min(totT(),sc(p.ft)))+' / '+fmt(sc(p.ft))+' trust',p.tc&&p.tc+' trust',p.y&&fmt(sc(p.y))+' strategy'].filter(Boolean).join(', ');
- if(key!=pkey){pkey=key;$('projs').innerHTML=tr(av.length?av.map(p=>`<div class="proj"><h3>${p.t}</h3><p>${p.d}</p><div class="cost">${costs(p)}</div><div><button class="btn" data-act="proj" data-arg="${p.id}">Learn</button></div></div>`).join(''):(pw()>0?`<p>Bit is still digesting what it just learned. Next idea in ${Math.ceil(pw())} s…</p>`:'<p>Bit is thinking about what to learn next… keep making socks!</p>'))}
+ const CH=['lanapf','ritorno','ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,1)],key=av.map(p=>p.id+(p.m||0)+(p.cr||0)+(p.ft?totT():'')).join()+'|'+Math.round(pmul()*20);
+ const costs=p=>[['i',p.i&&pc(p.i),'i-bulb','ideas'],['cr',p.cr&&pc(p.cr),'i-star','creativity'],['m',p.m,'i-coin','coins'],['ft',p.ft&&sc(p.ft),'i-heart','trust'],['tc',p.tc,'i-heart','trust'],['y',p.y&&sc(p.y),'i-target','strategy']].filter(x=>x[1]).map(([r,n,h,w])=>`<span class="cc" data-r="${r}" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${h}"/></svg>${fmt(n)} ${w}</span>`).join('');
+ const lab=p=>[p.i&&fmt(pc(p.i))+' ideas',p.cr&&fmt(pc(p.cr))+' creativity',p.m&&fmt(p.m)+' coins',p.ft&&fmt(Math.min(totT(),sc(p.ft)))+' / '+fmt(sc(p.ft))+' trust',p.tc&&p.tc+' trust',p.y&&fmt(sc(p.y))+' strategy'].filter(Boolean).join(', ');
+ if(key!=pkey){pkey=key;$('projs').innerHTML=tr(av.length?av.map(p=>`<div class="proj"><h3>${p.t}</h3><p>${p.d}</p><div class="cost">${costs(p)}</div>${pmul()>1.05&&(p.i||p.cr)?`<small class="r">Cost raised ×${f1(pmul())}: Bit just learned something, it goes down over time</small>`:''}<div><button class="btn" data-act="proj" data-arg="${p.id}">Learn</button></div></div>`).join(''):'<p>Bit is thinking about what to learn next… keep making socks!</p>')}
  $('projs').querySelectorAll('button').forEach(b=>b.disabled=!can(P.find(x=>x.id==b.dataset.arg)));$('projs').querySelectorAll('.cc').forEach(c=>{const h={i:S.ideas,cr:S.cr,m:S.coins,ft:totT(),tc:totT(),y:S.yomi}[c.dataset.r];c.classList.toggle('ok',h>=+c.dataset.n)});
  if(SHOW.borsa()){const tot=S.bc+S.bv;set('btot',fmt(tot));{const pc=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%',sg=x=>(x>=0?'+':'−')+fmt(Math.abs(Math.round(x))),g=tot-S.bp;set('bgain',S.bp>0||tot>0?`profit: ${sg(g)} (${pc(S.bp?g/S.bp:0)}) · last minute: ${pc(S.bh.length>1&&S.bh[0]?S.bh.at(-1)/S.bh[0]-1:0)}`:'invest coins to get started');set('bexp',`on average ${pc((1+[.0004,.0006,.0009][S.risk]+.0005*S.blv)**60-1)} a minute · spend strategy points here: this is what raises profits`)}
   const mx=Math.max(1,...S.bh),mn=Math.min(...S.bh,mx);$('spark').setAttribute('points',S.bh.map((v,i)=>`${i*2},${38-(v-mn)/(mx-mn||1)*34}`).join(' '));
