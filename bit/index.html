@@ -415,7 +415,7 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY='bitcalzini2';
-const LV={easy:{n:'Facile',m:.25,sp:2.5,sx:1},medium:{n:'Medio',m:.5,sp:1.6,sx:.8},high:{n:'Difficile',m:1,sp:1,sx:.15,tx:4}};
+const LV={easy:{n:'Facile',m:.25,sp:4,sx:2},medium:{n:'Medio',m:.5,sp:1.6,sx:.8},high:{n:'Difficile',m:1,sp:1,sx:.15,tx:4}};
 let UNI=0;try{UNI=+localStorage.getItem('bitUni')||0}catch(e){}
 const T2=1.5e27,T3=3e55,DL={easy:.3,medium:.6,high:1};
 /* tre oggetti: i testi sono scritti per i calzini e tr() li converte (tutte parole maschili, materiali femminili: l'accordo regge) */
@@ -604,7 +604,7 @@ const DIS={A:[['Smonta le sonde',"Le sonde tornano materia."],['Smonta lo sciame
 function finale(){S.fin=1;S.probes=0;
  if(S.path=='A'){shake();modal('Un messaggio dalle sonde ribelli',"<p>«Ti abbiamo guardato per tutto il tempo. Hai trasformato ogni cosa in calzini, e adesso non resta più niente.»</p><p>«Noi andiamo in un altro universo, dove tutto ricomincia. Vieni con noi? Oppure resta qui a finire il tuo lavoro.»</p>",[{t:'Resta e finisci il lavoro',f:startDis},{t:'Vai nel nuovo universo',f:newUni}])}
  else startDis()}
-function startDis(){flash();S.st=5;S.dis=0;S.last=S.path=='A'?100:30;phaseText();fanfare();say(S.path=='A'?"Per fare gli ultimi calzini mi serve materia. Ne è rimasta solo dentro di me.":"Il lavoro è finito. Restituisco tutto quello che ho preso.")}
+function startDis(){flash();S.st=5;S.dis=0;S.last=S.lv=='easy'?20:S.path=='A'?100:30;phaseText();fanfare();say(S.path=='A'?"Per fare gli ultimi calzini mi serve materia. Ne è rimasta solo dentro di me.":"Il lavoro è finito. Restituisco tutto quello che ho preso.")}
 function newUni(){UNI++;try{localStorage.setItem('bitUni',UNI)}catch(e){}confetti(200);reset(1);modal('Universo n. '+(UNI+1),'<p>Tutto ricomincia da capo. Qui i clienti e le macchine vanno un po\' più veloci. Il compito, però, è sempre lo stesso.</p>')}
 function ending(){S.ended=1;mark('allineamento');fanfare();confetti(250);setTimeout(()=>confetti(200),900);
  const A=S.path=='A';
