@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-09T00:12:52.158Z",
         "reason": "Claude: deliberate near-white notebook paper (oklch 98.5% .008 95) under a blue quadretti grid, the page's concept is an Italian squared exercise book"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "cipolla/index.html"
+        ],
+        "createdAt": "2026-12-09T03:10:52.224Z",
+        "reason": "Claude: .panel has padding clamp(16px,2.4vw,28px), verified 16-28px inset in browser screenshots; detector misreads clamp()"
       }
     ]
   }
