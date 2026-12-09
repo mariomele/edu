@@ -788,7 +788,7 @@ const hasRoute=(rt,id)=>{const k=routeKeys(rt,id);return k[k.length-1]===ROUTES[
  delete GL.ro_g;}
 // how the shape moves when arriving at a stage: turn = quarter turns (clockwise), flip = mirror
 const MOVE={a:{ph:{turn:-Math.PI/2},gr:{turn:-Math.PI/2}},b:{gr:{flip:1}}};
-const CH={pr:'Il disegno si semplifica in poche linee e diventa un suono.',ph:'Le linee diventano rapide e regolari, facili da incidere.',gr:'I Greci cambiano direzione: scrivono da sinistra a destra.',et:'Gli Etruschi tornano a scrivere da destra a sinistra.',ro:'Le linee diventano solenni, con grazie e spessori diversi.',mo:'Nasce la minuscola, scritta a mano veloce.',cy:'Le forme greche si adattano ai suoni delle lingue slave.',am:'Con inchiostro e pennello le forme si fanno morbide.',he:'Le lettere diventano squadrate, appese a una riga in alto.',nb:'Le lettere si allungano per legarsi alle vicine.',ar:'Nasce la scrittura araba, legata e corsiva.',nu:'Da una lettera vecchia ne nasce una nuova.'};
+const CH={ag:'I Greci prendono le lettere dei Fenici e ne usano alcune per le vocali.',gm:'Nasce la minuscola greca, scritta veloce con la penna.',pr:'Il disegno si semplifica in poche linee e diventa un suono.',ph:'Le linee diventano rapide e regolari, facili da incidere.',gr:'I Greci cambiano direzione: scrivono da sinistra a destra.',et:'Gli Etruschi tornano a scrivere da destra a sinistra.',ro:'Le linee diventano solenni, con grazie e spessori diversi.',mo:'Nasce la minuscola, scritta a mano veloce.',cy:'Le forme greche si adattano ai suoni delle lingue slave.',am:'Con inchiostro e pennello le forme si fanno morbide.',he:'Le lettere diventano squadrate, appese a una riga in alto.',nb:'Le lettere si allungano per legarsi alle vicine.',ar:'Nasce la scrittura araba, legata e corsiva.',nu:'Da una lettera vecchia ne nasce una nuova.'};
 const TXT={
 x:{ag:['Una lettera inventata dai Greci',"I Fenici non avevano questa lettera: la inventarono i Greci, forse partendo da un semplice segno a croce. Nelle città greche dell'Italia si leggeva KS."],
  et:['La X degli Etruschi',"Gli Etruschi la presero dai Greci di Cuma, insieme a tutto l'alfabeto."],
@@ -828,7 +828,7 @@ let LET='a',RT='latino',V=0,timer=null,tw=null,shown=-1;
 const keys=()=>routeKeys(RT,LET),gk=k=>k+'_'+LET;
 
 /* ---------- signed distance fields from the exact outlines ---------- */
-const N=512,RG=40,INF=1e20,cache={};
+const N=1024,RG=80,INF=1e20,cache={};
 function dt1(f,n,v,z,o){let k=0;v[0]=0;z[0]=-INF;z[1]=INF;
   for(let q=1;q<n;q++){let s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]);while(s<=z[k]){k--;s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k])}k++;v[k]=q;z[k]=s;z[k+1]=INF}
   k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;const r=v[k];o[q]=(q-r)*(q-r)+f[r]}}
@@ -862,20 +862,20 @@ try{
   const COMMON=`uniform sampler2D ta,tb;uniform float t,ra,rb,sa,sb,dep;
   vec2 tr(vec2 uv,float r,float s){vec2 p=uv-.5;float c=cos(r),q=sin(r);p=vec2(c*p.x+q*p.y,-q*p.x+c*p.y);p.x/=s;return p+.5;}
   float sd(sampler2D x,vec2 u){if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 1.;return texture2D(x,u).r*2.-1.;}
-  float H(vec2 uv){float d=mix(sd(ta,tr(uv,ra,sa)),sd(tb,tr(uv,rb,sb)),t);float k=clamp(-d/.3,0.,1.);return 1.-(1.-k)*(1.-k);}
+  float H(vec2 uv){float d=mix(sd(ta,tr(uv,ra,sa)),sd(tb,tr(uv,rb,sb)),t);float k=clamp(-d/.4,0.,1.);return 1.-(1.-k)*(1.-k);}
   float SD(vec2 uv){return mix(sd(ta,tr(uv,ra,sa)),sd(tb,tr(uv,rb,sb)),t);}
   float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`;
   const mat=new T.ShaderMaterial({uniforms:U,
     vertexShader:COMMON+`varying vec2 vUv;void main(){vUv=uv;vec3 p=position;p.z+=H(uv)*dep;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
     fragmentShader:COMMON+`uniform vec3 L,col;varying vec2 vUv;
-    void main(){float e=1./512.,h=H(vUv);if(h<.004)discard;
+    void main(){float e=1./1024.,h=H(vUv);if(h<.004)discard;
       float hx=H(vUv+vec2(e,0.))-H(vUv-vec2(e,0.)),hy=H(vUv+vec2(0.,e))-H(vUv-vec2(0.,e));
       vec3 n=normalize(vec3(-hx*dep/(2.*e*2.4),-hy*dep/(2.*e*2.4),1.));
       float dif=max(dot(n,L),0.);vec3 hv=normalize(L+vec3(0.,0.,1.));float sp=pow(max(dot(n,hv),0.),40.)*.3;
       float ao=mix(.55,1.,smoothstep(0.,.9,h)),rim=pow(1.-n.z,2.)*.22,gr=(hs(floor(vUv*700.))-.5)*.07;
       vec3 c=col*(.36+.78*dif)*ao*(1.+gr)+sp+rim*vec3(1.,.96,.9);
       gl_FragColor=vec4(c,1.);}`});
-  grp.add(new T.Mesh(new T.PlaneGeometry(W,W,480,480),mat));
+  grp.add(new T.Mesh(new T.PlaneGeometry(W,W,640,640),mat));
   // soft shadow behind the letter, cast away from the light, from the same distance field
   const shm=new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:COMMON+`uniform vec3 L;varying vec2 vUv;void main(){vec2 u=(vUv-.5)*1.12+.5+L.xy*.05;float d=SD(u);gl_FragColor=vec4(.25,.17,.08,(1.-smoothstep(-.3,.4,d))*.4);}`});
