@@ -369,10 +369,14 @@ body.guided{padding-bottom:150px}
  .dip h1{font-size:40px;margin:6px 0 20px}.dip .dk{letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:0}.dip .dn{font-size:44px;font-weight:900;margin:4px 0 16px}
  .dip .name{background:none;justify-content:center}.dip .df{margin-top:28px;font-size:13px;color:#555}
  .sheet+.sheet{break-before:page}.sheet h1{font-size:30px;margin:0 0 6px}.sheet .nm{margin:0 0 18px;font-size:18px}
- .sheet .cells{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sheet .cell{border:2px solid #bbb;border-radius:14px;padding:10px;break-inside:avoid}
- .sheet .cell p{margin:0 0 6px;font-weight:800}.sheet .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
- .sheet .pair div{border:2px dashed #ccc;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;position:relative}
- .sheet .pair small{position:absolute;top:4px;left:8px;color:#888}.sheet svg{width:80%;height:80%;color:#cfcfcf}}
+ .sheet .nm span{float:right;color:#888;font-size:13px}
+ .sheet .tree{display:flex;justify-content:center}.sheet .tn{display:flex;flex-direction:column;align-items:center;position:relative;min-width:0;padding:0 1mm}
+ .sheet .kids{display:flex;width:100%;padding-top:5mm}.sheet .kids>.tn::before{content:'';position:absolute;top:-5mm;left:50%;height:5mm;border-left:1.5px solid #999}
+ .sheet .kids>.tn::after{content:'';position:absolute;top:-5mm;left:0;right:0;border-top:1.5px solid #999}.sheet .kids>.tn:first-child::after{left:50%}.sheet .kids>.tn:last-child::after{right:50%}.sheet .kids>.tn:only-child::after{display:none}
+ .sheet .nd{border:1.5px solid #bbb;border-radius:8px;padding:1.2mm;text-align:center;break-inside:avoid;background:#fff}
+ .sheet .nd p{margin:0 0 1mm;font-weight:800;font-size:10px;line-height:1.15}.sheet .nd small{display:block;font-weight:400;color:#888;font-size:8px}
+ .sheet .pair{display:flex;gap:1.2mm}.sheet .pair div{width:17mm;height:17mm;border:1.5px dashed #ccc;border-radius:5px;display:grid;place-items:center}
+ .sheet svg{width:85%;height:85%;color:#cfcfcf}.sheet .lf{display:block;margin-top:1mm;font-size:11px;color:#333}}
 </style>
 </head>
 <body>
@@ -1353,8 +1357,10 @@ const nome0=ARC.nome;ARC.nome=function(){nome0();$('#arc').insertAdjacentHTML('b
   $('#nmPrint').onclick=()=>{const n=$('#nmIn').value.trim();if(!n){$('#nmIn').focus();return}
    printIt(`<div class="dip"><p class="dk">${VT2.dipK}</p><h1>${VT2.dipT}</h1><p>${VT2.dipTo}</p><p class="dn">${esc(n)}</p>${$('#nmOut').innerHTML}<p>${VT2.dipTxt}</p><p>${fmt(VT2.dipSt,{n:ALB.size,t:LETTERS.length})}</p><p class="df">${new Date().toLocaleDateString(VT2.date)} · mariomele.github.io/edu/alphabet</p></div>`)}};
 $('#shL').innerHTML=`<option value="all">Tutte le lettere (una per pagina)</option>`+LETTERS.map(l=>`<option value="${l.id}">${esc(l.lab)}</option>`).join('');
-const sheetH=id=>{const Lx=LI[id],rt=Object.keys(ROUTES).find(r=>r==='latino'&&hasRoute(r,id))||Object.keys(ROUTES).find(r=>hasRoute(r,id)),ks=routeKeys(rt,id);
-  return `<div class="sheet"><h1>${esc(fmt(VT2.shT,{l:Lx.lab,pic:Lx.pic||'?'}))}</h1><p class="nm">${VT2.shName}: ______________________</p><div class="cells">${ks.map(k=>`<div class="cell"><p>${esc(ST[k].n)}${ST[k].d?' · '+esc(ST[k].d):''}</p><div class="pair"><div><small>${VT2.shTrace}</small><svg viewBox="0 0 1000 1000">${pathEl(k+'_'+id)}</svg></div><div><small>${VT2.shCopy}</small></div></div></div>`).join('')}</div></div>`};
+const sheetTree=id=>{const root=[];Object.keys(ROUTES).forEach(r=>{let lv=root,n;routeKeys(r,id).forEach(k=>{n=lv.find(x=>x.k===k);if(!n)lv.push(n={k,c:[]});lv=n.c});if(n)n.r=(n.r?n.r+' · ':'')+ROUTES[r].n});return root};
+const leaves=n=>n.c.length?n.c.reduce((s,c)=>s+leaves(c),0):1;
+const sheetH=id=>{const Lx=LI[id],node=n=>`<div class="tn" style="flex:${leaves(n)}"><div class="nd"><p>${esc(ST[n.k].n)}${ST[n.k].d?'<small>'+esc(ST[n.k].d)+'</small>':''}</p><div class="pair"><div><svg viewBox="0 0 1000 1000">${pathEl(n.k+'_'+id)}</svg></div><div></div></div>${n.r?`<b class="lf">${esc(n.r)}</b>`:''}</div>${n.c.length?`<div class="kids">${n.c.map(node).join('')}</div>`:''}</div>`;
+  return `<div class="sheet"><h1>${esc(fmt(VT2.shT,{l:Lx.lab,pic:Lx.pic||'?'}))}</h1><p class="nm">${VT2.shName}: ______________________ <span>${VT2.shTrace} · ${VT2.shCopy}</span></p><div class="tree">${sheetTree(id).map(node).join('')}</div></div>`};
 $('#shGo').addEventListener('click',()=>{const v=$('#shL').value;printIt(v==='all'?LETTERS.map(l=>sheetH(l.id)).join(''):sheetH(v))});
 $('#resetAll').addEventListener('click',()=>{if(!confirm(VT2.resetQ))return;['vl-pts','vl-best','vl-album'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 
