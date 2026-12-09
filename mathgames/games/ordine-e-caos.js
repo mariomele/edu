@@ -25,7 +25,7 @@
     disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><g class="matita" stroke-width="1.5"><path d="M25 10V80M48 10V80M71 10V80M94 10V80M10 25H110M10 48H110M10 71H110"/></g><g stroke-width="3" stroke-linecap="round" style="fill:none"><path class="c0" d="M30 30l13 13m0-13l-13 13M53 30l13 13m0-13l-13 13M76 30l13 13m0-13l-13 13"/><circle class="c1" cx="59" cy="60" r="7"/><circle class="c1" cx="36" cy="60" r="7"/></g></svg>`,
     regole: [
       'Il tavolo è 6 × 6. Blu è Ordine, Rosso è Caos.',
-      'Al suo turno ognuno sceglie se mettere una X o una O (con il selettore sotto il tavolo, o i tasti X e O), e la mette in una casella libera. Tutti e due possono usare entrambi i segni.',
+      'Al suo turno ognuno mette una X o una O in una casella libera: tutti e due possono usare entrambi i segni. Sullo schermo: un tocco mette X, due tocchi veloci mettono O (da tastiera: tasti X e O).',
       'Le caselle cerchiate tratteggiate sono quelle dove, con il segno indicato, Ordine farebbe cinque alla mossa dopo.',
       'Ordine vince se compaiono cinque (o più) segni uguali in fila: in orizzontale, verticale o diagonale.',
       'Caos vince se il tavolo si riempie senza cinque in fila.'
@@ -35,7 +35,7 @@
     avvio(svg, ui) {
       const L = 60, O = 20, cx = c => O + c * L + L / 2, cy = r => O + r * L + L / 2;
       const b = Array.from({ length: N }, () => Array(N).fill(null)), chi = Array.from({ length: N }, () => Array(N).fill(null));
-      let p = 0, segno = 'X', finito = false, ultima = null, vinta = null;
+      let p = 0, finito = false, ultima = null, vinta = null, attesa = null;   // attesa: [r, c, timer] of a first tap still waiting for a second
       const fondo = S('g', {}, svg), avvisi = S('g', {}, svg), segni = S('g', {}, svg), tocchi = S('g', {}, svg), sotto = S('g', {}, svg);
       const griglia = S('g', { class: 'mano matita', 'stroke-width': 2 }, svg);
       for (let i = 1; i < N; i++) {
@@ -66,28 +66,35 @@
         b.forEach((row, r) => row.forEach((v, c) => {
           if (v) return disegnaSegno(v, cx(c), cy(r), 15, { class: 'mano inchiostro', 'stroke-width': 5, 'stroke-linecap': 'round', style: 'fill:none' }, segni);
           if (finito) return;
-          const g = S('g', {}, tocchi);
-          disegnaSegno(segno, cx(c), cy(r), 13, { class: 'ghost', 'stroke-width': 4, 'stroke-linecap': 'round', style: 'fill:none' }, g);
+          const g = S('g', {}, tocchi), qui = attesa && attesa[0] === r && attesa[1] === c;
+          // a first tap shows X right away; a second tap on the same cell makes it O
+          if (qui) { S('rect', { x: O + c * L + 3, y: O + r * L + 3, width: L - 6, height: L - 6, rx: 6, class: 'bg' + p }, g); disegnaSegno('X', cx(c), cy(r), 15, { class: 'inchiostro', 'stroke-width': 5, 'stroke-linecap': 'round', style: 'fill:none' }, g); }
+          else disegnaSegno('X', cx(c), cy(r), 13, { class: 'ghost', 'stroke-width': 4, 'stroke-linecap': 'round', style: 'fill:none' }, g);
           S('rect', { x: cx(c) - L / 2, y: cy(r) - L / 2, width: L, height: L, class: 'hit' }, g);
-          mossa(g, `Metti ${segno} in fila ${r + 1}, colonna ${c + 1}`, () => metti(r, c));
+          mossa(g, `Fila ${r + 1}, colonna ${c + 1}: un tocco X, due tocchi O, oppure tasti X e O`, () => tocca(r, c));
+          g.addEventListener('keydown', e => { const k = e.key.toUpperCase(); if (k === 'X' || k === 'O') { e.preventDefault(); if (attesa) clearTimeout(attesa[2]); attesa = null; metti(r, c, k); } });
         }));
         if (vinta) {
           const [a, z] = [vinta[0], vinta[vinta.length - 1]];
           S('line', { x1: cx(a[1]), y1: cy(a[0]), x2: cx(z[1]), y2: cy(z[0]), class: 'c0', 'stroke-width': 9, 'stroke-linecap': 'round', style: 'opacity:.55' }, segni);
         }
-        // symbol switch: a two-part toggle under the board
-        S('text', { x: 70, y: 418, class: 'scritta', 'font-size': 20, style: 'fill:var(--soft)' }, sotto).textContent = 'segno';
-        ['X', 'O'].forEach((v, i) => {
-          const x = 155 + i * 86, su = v === segno, g = S('g', {}, sotto);
-          S('rect', { x: x - 40, y: 390, width: 80, height: 56, rx: 14, class: 'mano', 'stroke-width': su ? 4 : 2, style: `fill:var(--${su ? (p ? 'p2-bg' : 'p1-bg') : 'sheet'});stroke:var(--${su ? (p ? 'p2' : 'p1') : 'line'})` }, g);
-          disegnaSegno(v, x, 418, 12, { class: 'inchiostro', 'stroke-width': 4.5, 'stroke-linecap': 'round', style: `fill:none;opacity:${su ? 1 : .45}` }, g);
-          if (!finito) { S('rect', { x: x - 40, y: 390, width: 80, height: 56, class: 'hit' }, g); mossa(g, `Usa il segno ${v}`, () => { segno = v; disegna(); }); }
+        // legend: one tap X, two taps O
+        [['X', '1 tocco', 70], ['O', '2 tocchi', 200]].forEach(([v, t, x]) => {
+          disegnaSegno(v, x, 418, 12, { class: 'inchiostro', 'stroke-width': 4.5, 'stroke-linecap': 'round', style: 'fill:none' }, sotto);
+          S('text', { x: x + 52, y: 419, class: 'scritta', 'font-size': 20, style: 'fill:var(--soft)' }, sotto).textContent = t;
         });
         const libere = b.flat().filter(v => !v).length;
         S('text', { x: 345, y: 405, class: 'scritta', 'font-size': 30, style: 'fill:var(--ink)' }, sotto).textContent = libere;
         S('text', { x: 345, y: 432, class: 'scritta', 'font-size': 15, style: 'fill:var(--soft)' }, sotto).textContent = 'caselle libere';
       }
-      function metti(r, c) {
+      function tocca(r, c) {
+        if (finito || b[r][c]) return;
+        if (attesa && attesa[0] === r && attesa[1] === c) { clearTimeout(attesa[2]); attesa = null; return metti(r, c, 'O'); }
+        if (attesa) { clearTimeout(attesa[2]); const [ar, ac] = attesa; attesa = null; metti(ar, ac, 'X'); if (finito || b[r][c]) return; }
+        attesa = [r, c, setTimeout(() => { attesa = null; if (svg.isConnected) metti(r, c, 'X'); }, 450)];
+        disegna();
+      }
+      function metti(r, c, segno) {
         if (finito || b[r][c]) return;
         b[r][c] = segno; chi[r][c] = p; ultima = [r, c];
         vinta = cinque(b, r, c);
@@ -99,9 +106,7 @@
                   : (m ? `Ordine: ${m} caselle segnate ti fanno vincere subito.` : 'Ordine: cerca cinque in fila.'));
         disegna();
       }
-      // keyboard: X and O keys switch the symbol
-      svg.addEventListener('keydown', e => { const k = e.key.toUpperCase(); if (!finito && (k === 'X' || k === 'O') && k !== segno) { segno = k; disegna(); } });
-      ui.dici(`Ordine (${NOMI[0]}) comincia: scegli X o O sotto il tavolo, poi una casella.`);
+      ui.dici(`Ordine (${NOMI[0]}) comincia. Un tocco su una casella mette X, due tocchi mettono O.`);
       disegna();
     }
   });

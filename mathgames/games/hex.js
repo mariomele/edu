@@ -22,6 +22,30 @@
     console.assert(collega(b, 0)?.length === N && collega(b, 1) === null, 'hex: riga dritta collega');
   }
 
+  // fewest empty hexes p still needs to join its sides (0-1 BFS: own hex 0, empty 1, opponent wall)
+  function manca(b, p) {
+    const d = Array(N * N).fill(Infinity), coda = [];
+    const costo = (r, c) => b[r][c] === p ? 0 : b[r][c] === null ? 1 : Infinity;
+    for (let i = 0; i < N; i++) { const [r, c] = p === 0 ? [i, 0] : [0, i], k = costo(r, c); if (k < d[r * N + c]) { d[r * N + c] = k; k ? coda.push([r, c]) : coda.unshift([r, c]); } }
+    while (coda.length) {
+      const [r, c] = coda.shift();
+      for (const [dr, dc] of VICINI) {
+        const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= N || cc >= N) continue;
+        const k = costo(rr, cc), nd = d[r * N + c] + k;
+        if (nd < d[rr * N + cc]) { d[rr * N + cc] = nd; k ? coda.push([rr, cc]) : coda.unshift([rr, cc]); }
+      }
+    }
+    let m = Infinity;
+    for (let i = 0; i < N; i++) m = Math.min(m, p === 0 ? d[i * N + N - 1] : d[(N - 1) * N + i]);
+    return m;
+  }
+  {
+    const b = Array.from({ length: N }, () => Array(N).fill(null));
+    console.assert(manca(b, 0) === N && manca(b, 1) === N, 'hex: tavolo vuoto, servono 9 esagoni');
+    for (let c = 0; c < 4; c++) b[2][c] = 0;
+    console.assert(manca(b, 0) === N - 4, 'hex: quattro già messi');
+  }
+
   GIOCHI.push({
     id: 'hex',
     nome: 'Hex',
@@ -32,46 +56,72 @@
       'Il tavolo è un rombo di 9 × 9 esagoni. A turno, ognuno colora un esagono libero.',
       'Blu vuole costruire una catena di esagoni blu che unisca il lato sinistro al lato destro.',
       'Rosso vuole unire il lato di sopra al lato di sotto.',
-      'Vince chi completa per primo la sua catena. Gli esagoni colorati restano per sempre.'
+      'Vince chi completa per primo la sua catena. Gli esagoni colorati restano per sempre.',
+      'Sotto il tavolo vedi quanti esagoni mancano a ciascuno, come minimo, per unire i propri lati.'
     ],
+    opzioni: [{ id: 'scambio', testo: 'Regola dello scambio: dopo la prima mossa di Blu, Rosso può prendersi quell\'esagono' }],
     perche: 'In Hex non si può pareggiare: quando il tavolo è pieno, una delle due catene c\'è per forza, perché un muro che blocca Blu da sinistra a destra è proprio una strada rossa da sopra a sotto. Da qui John Nash dimostrò che chi comincia ha una strategia vincente, senza però sapere quale sia.',
-    viewBox: '0 0 400 270',
-    avvio(svg, ui) {
+    viewBox: '0 0 400 330',
+    avvio(svg, ui, opz) {
       const s = 16, w = s * Math.sqrt(3), O = 22;
       const cx = (r, c) => O + w / 2 + c * w + r * w / 2, cy = (r, c) => O + s + r * 1.5 * s;
       const esa = (x, y, k = 1) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 180 * (60 * i - 90); return `${(x + s * k * Math.cos(a)).toFixed(1)},${(y + s * k * Math.sin(a)).toFixed(1)}`; }).join(' ');
       const b = Array.from({ length: N }, () => Array(N).fill(null));
-      let p = 0, finito = false;
+      let p = 0, finito = false, ultima = null, mosse = 0, via = null;
 
       // home sides: Blu on left and right, Rosso on top and bottom
-      const lati = S('g', { class: 'mano', 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
+      const lati = S('g', { 'stroke-width': 7, 'stroke-linecap': 'round' }, svg);
       S('line', { x1: cx(0, 0) - w / 2, y1: cy(0, 0) - s - 5, x2: cx(0, N - 1) + w / 2, y2: cy(0, N - 1) - s - 5, class: 'c1' }, lati);
       S('line', { x1: cx(N - 1, 0) - w / 2, y1: cy(N - 1, 0) + s + 5, x2: cx(N - 1, N - 1) + w / 2, y2: cy(N - 1, N - 1) + s + 5, class: 'c1' }, lati);
       S('line', { x1: cx(0, 0) - w / 2 - 6, y1: cy(0, 0), x2: cx(N - 1, 0) - w / 2 - 6, y2: cy(N - 1, 0), class: 'c0' }, lati);
       S('line', { x1: cx(0, N - 1) + w / 2 + 6, y1: cy(0, N - 1), x2: cx(N - 1, N - 1) + w / 2 + 6, y2: cy(N - 1, N - 1), class: 'c0' }, lati);
 
-      const celle = S('g', { class: 'mano' }, svg), tocchi = S('g', {}, svg), vie = S('g', {}, svg);
-      const forme = [];
-      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-        forme[r * N + c] = S('polygon', { points: esa(cx(r, c), cy(r, c)), class: 'inchiostro', 'stroke-width': 1.5, style: 'fill:var(--sheet)' }, celle);
-        const g = S('g', {}, tocchi);
-        S('polygon', { points: esa(cx(r, c), cy(r, c), .6), class: 'ghost' }, g);
-        S('polygon', { points: esa(cx(r, c), cy(r, c), .95), class: 'hit' }, g);
-        mossa(g, `Esagono fila ${r + 1}, colonna ${c + 1}`, () => {
-          if (finito || b[r][c] !== null) return;
-          b[r][c] = p; forme[r * N + c].style.fill = `var(--${p ? 'p2' : 'p1'})`; g.remove();
-          const via = collega(b, p);
-          if (via) {
-            finito = true; tocchi.remove();
-            S('polyline', { points: via.map(k => `${cx(Math.floor(k / N), k % N)},${cy(Math.floor(k / N), k % N)}`).join(' '), style: 'fill:none;stroke:var(--sheet)', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'mano' }, vie);
-            ui.fine(`Vince ${NOMI[p]}!`);
-            return ui.dici(`${NOMI[p]} ha unito i suoi due lati.`);
-          }
-          p = 1 - p; ui.turno(p);
-          ui.dici(p ? 'Rosso: da sopra a sotto.' : 'Blu: da sinistra a destra.');
+      const celle = S('g', {}, svg), segni = S('g', {}, svg), tocchi = S('g', {}, svg), sotto = S('g', {}, svg);
+      function disegna() {
+        for (const g of [celle, segni, tocchi, sotto]) g.innerHTML = '';
+        for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+          const v = b[r][c];
+          S('polygon', { points: esa(cx(r, c), cy(r, c)), class: 'inchiostro', 'stroke-width': 1.5, style: `fill:var(--${v === 0 ? 'p1' : v === 1 ? 'p2' : 'sheet'})` }, celle);
+          if (v !== null || finito) continue;
+          const g = S('g', {}, tocchi);
+          S('polygon', { points: esa(cx(r, c), cy(r, c), .6), class: 'ghost' }, g);
+          S('polygon', { points: esa(cx(r, c), cy(r, c), .95), class: 'hit' }, g);
+          mossa(g, `Esagono fila ${r + 1}, colonna ${c + 1}`, () => gioca(r, c));
+        }
+        if (ultima) S('circle', { cx: cx(...ultima), cy: cy(...ultima), r: 4.5, style: 'fill:var(--sheet)' }, segni);
+        if (via) S('polyline', { points: via.map(k => `${cx(Math.floor(k / N), k % N)},${cy(Math.floor(k / N), k % N)}`).join(' '), style: 'fill:none;stroke:var(--sheet)', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, segni);
+        // how many hexes each player still needs, at least
+        [0, 1].forEach(q => {
+          const m = manca(b, q), x = q ? 320 : 80;
+          S('text', { x, y: 290, class: 'scritta c' + q, 'font-size': 34 }, sotto).textContent = m === Infinity ? '–' : m;
+          S('text', { x, y: 316, class: 'scritta', 'font-size': 15, style: 'fill:var(--soft)' }, sotto).textContent = `mancano a ${NOMI[q]}`;
         });
+        if (opz.scambio && mosse === 1 && p === 1 && !finito) {
+          const g = S('g', {}, sotto);
+          S('rect', { x: 140, y: 272, width: 120, height: 44, rx: 22, class: 'mano c1', 'stroke-width': 3, style: 'fill:var(--p2-bg)' }, g);
+          S('text', { x: 200, y: 295, class: 'scritta c1', 'font-size': 20 }, g).textContent = '⇄ Scambia';
+          S('rect', { x: 140, y: 272, width: 120, height: 44, class: 'hit' }, g);
+          mossa(g, `Scambia: ${NOMI[1]} si prende l'esagono di ${NOMI[0]}`, scambia);
+        }
       }
-      ui.dici('Blu: da sinistra a destra.');
+      function gioca(r, c) {
+        if (finito || b[r][c] !== null) return;
+        b[r][c] = p; ultima = [r, c]; mosse++;
+        via = collega(b, p);
+        if (via) { finito = true; disegna(); ui.fine(`Vince ${NOMI[p]}!`); return ui.dici(`${NOMI[p]} ha unito i suoi due lati.`); }
+        p = 1 - p; ui.turno(p);
+        ui.dici((p ? `${NOMI[1]}: da sopra a sotto.` : `${NOMI[0]}: da sinistra a destra.`) + (opz.scambio && mosse === 1 ? ' Puoi anche scambiare.' : ''));
+        disegna();
+      }
+      // swap rule: the first hex becomes Rosso's, mirrored so it serves top-bottom
+      function scambia() {
+        const [r, c] = ultima;
+        b[r][c] = null; b[c][r] = 1; ultima = [c, r]; mosse++;
+        p = 0; ui.turno(0); ui.dici(`${NOMI[1]} ha scambiato. ${NOMI[0]}: da sinistra a destra.`);
+        disegna();
+      }
+      ui.dici(`${NOMI[0]}: da sinistra a destra.`);
+      disegna();
     }
   });
 })();
