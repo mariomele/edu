@@ -159,7 +159,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:var(--sp-2)}td,th{padding:4px 8px;text-align:left;border-bottom:1px solid color-mix(in oklch,var(--line) 25%,transparent)}td.n{text-align:right;font-variant-numeric:tabular-nums}
 .why{margin-top:var(--sp-3);border-top:2px dashed var(--line);padding-top:var(--sp-2)}.why summary{cursor:pointer;font-weight:700;color:var(--link);padding:var(--sp-2) 0;border-radius:8px}.why summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.why p{margin:8px 0}.strl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0;font-size:15px}.strl dt{font-weight:700}.strl dd{margin:0;color:var(--muted)}
 .btn.tog{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:16px;padding:4px 12px 4px 8px;min-width:0}.btn.tog::before{content:"";flex:none;width:32px;height:20px;border-radius:10px;border:2px solid currentColor;background:radial-gradient(circle at 8px 50%,currentColor 5px,transparent 6px)}.btn.tog[aria-pressed="false"]{background:none;color:var(--muted);box-shadow:none;border:2px dashed var(--muted)}.btn.tog[aria-pressed="true"]{background:var(--mustard);color:var(--navy);border-color:var(--navy)}.btn.tog[aria-pressed="true"]::before{background:radial-gradient(circle at calc(100% - 8px) 50%,var(--mustard) 5px,transparent 6px) var(--navy)}
-.pay{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1);font-size:14px;margin:8px 0}.pay span{background:var(--soft);border-radius:8px;padding:4px 8px;text-align:center}.pay b{padding:4px}
+.cc .miss{font-style:normal;font-weight:400;opacity:.8}.pay{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1);font-size:14px;margin:8px 0}.pay span{background:var(--soft);border-radius:8px;padding:4px 8px;text-align:center}.pay b{padding:4px}
 input[type=range]{width:100%;accent-color:var(--coral-deep);height:44px}
 .pic{width:100%;max-width:280px;display:block;margin:8px auto}
 
@@ -1081,7 +1081,7 @@ const ACT={
  qchip:()=>{const c=cost.qchip();if(S.ideas<c||S.qn>=10)return;S.ideas-=c;S.qn++;beep(990,.1)},
  qcalc:()=>{const v=qsum();S.ideas=Math.max(-10000,S.ideas+v*360*LV[S.lv].sp*S.qn);beep(v>0?1200:200,.12,'sine',.06)},
  risk:k=>{S.risk=+k;rkey='-'},
- bin:()=>{S.bp+=S.coins;S.bc+=S.coins;S.coins=0;beep(500,.1)},bout:()=>{S.bp=0;S.coins+=S.bc+S.bv;S.bc=S.bv=0;beep(700,.1)},
+ bin:()=>{S.bp+=S.coins;S.bc+=S.coins;S.coins=0;beep(500,.1)},bout:()=>{S.bp=0;S.coins+=S.bc;S.bc=0;beep(700,.1)},
  bup:()=>{const c=cost.bup();if(S.yomi<c)return;S.yomi-=c;S.blv++;fanfare()},
  pick:k=>{S.pick=+k;tkey='-'},
  dis:()=>{if(S.st!=5||S.dis>=6)return;const d=DIS[S.path][S.dis];S.dis++;add(sc(1e6)*S.dis);say(d[1]);shake();beep(180,.25,'sawtooth',.05);if(S.dis==6)say(S.path=='A'?"Non è rimasto quasi niente. Gli ultimi calzini li devo fare a mano.":"Restano pochi calzini da regalare. Facciamoli insieme, a mano.")},tour:()=>tourney(),
@@ -1119,10 +1119,7 @@ function step(dt){
   if(S.wool<1&&S.inv<1&&S.coins<S.woolCost&&!S.aw){S.wool+=S.wp;say("Ho trovato un gomitolo in un cassetto!")}
   if(S.tp-S.wlb>25){S.wlb=S.tp;S.wb=Math.max(1500,S.wb*.999)}if((S.wt+=dt)>.8){S.wt=0;S.wn++;S.woolCost=Math.max(1,Math.ceil(S.wb+600*Math.sin(S.wn)))}
   if(S.ap&&(S.pt+=dt)>2){S.pt=0;const r=prod1();if(S.inv>r*4+20&&S.price>Math.max(1,Math.ceil(3*S.woolCost/S.wp)))S.price--;else if(S.inv<r*1.5&&S.price<1e4)S.price++}
-  if(done('borsa')&&(S.bt+=dt)>=1){S.bt=0;if(S.bc>0){const v=S.bc*[.1,.25,.5][S.risk];S.bc-=v;S.bv+=v}
-   const r=[.0004,.0006,.0009][S.risk]+.0005*(S.blv+(S.bx||0))+[.004,.012,.035][S.risk]*(Math.random()*2-1)*1.7;S.bv*=1+r;
-   STK.forEach((p,i)=>STK[i]=Math.max(1,p*(1+[.01,.03,.07][S.risk]*(Math.random()*2-1)+.002)));
-   S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}
+  if(done('borsa')){if(!S.stk){S.stk=[];S.bc+=S.bv||0;S.bv=0;S.bsd=0;S.bt2=0}if((S.bt+=dt)>=1){S.bt=0;bShop();S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}if((S.bt2+=dt)>=2.5){S.bt2=0;bTick()}}
  }
  if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt);else{S.capHit=1;if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*sp*dt*(1+.1*SIM)}
   if(S.autoT){S.tt=S.ideas>=cap?S.tt+dt:0;if(S.tt>12){S.tt=0;tourney()}}}
@@ -1186,7 +1183,15 @@ function space(dt){const T=dt*100,k=T*LV[S.lv].sp,p=S.ps;let N=S.probes;
 }
 
 /* interfaccia */
-const STK=STOCKS.map(()=>20+Math.random()*80);
+/* borsa come l'originale (prezzi in dollari = 100 monete) */
+const RSK=()=>[7,5,1][S.risk],bThr=()=>.5+.01*(S.blv+(S.bx||0)),bSec=()=>S.stk.reduce((a,x)=>a+x.p*x.a,0);
+function bShop(){const r=RSK(),port=S.bc+S.bv;let bud=Math.ceil(port/r);const res=r==1?0:Math.ceil(port/(11-r));
+ if(S.bc-bud<res){if(r==1)bud=S.bc>port/10?S.bc:0;else bud=S.bc-res}
+ if(S.stk.length<5&&S.bc>=500&&bud>=100&&S.bc-bud>=res&&Math.random()<.25){const roll=Math.random();let p=Math.ceil(Math.random()*(roll>.99?3000:roll>.85?500:roll>.6?150:roll>.2?50:15))*100;
+  if(p>bud)p=Math.max(100,Math.ceil(bud/100*roll)*100);const a=Math.min(1e6,Math.floor(bud/p));if(a<1)return;const used=S.stk.map(x=>x.n),free=STOCKS.filter(n=>!used.includes(n));
+  S.stk.push({n:free[Math.random()*free.length|0],p,a,g:0});S.bc-=p*a;S.bv=bSec()}}
+function bTick(){if(!S.stk.length)return;S.bsd=(S.bsd||0)+1;if(S.bsd>=5&&Math.random()<=.3){const x=S.stk.shift();S.bc+=x.p*x.a;S.bsd=0}
+ const r=RSK(),t=bThr();S.stk.forEach(x=>{if(Math.random()<.6){const up=Math.random()<=t,d=Math.ceil(Math.random()*x.p/100/(4*r))*100;x.p=Math.max(0,x.p+(up?d:-d));if(x.p==0&&Math.random()>.24)x.p=100;x.g+=(up?d:-d)*x.a}});S.bv=bSec()}
 const SHOW={s12:()=>S.st<3,s2:()=>S.st>1&&!(S.st==5&&S.dis>=5),s2p:()=>S.st>1&&S.st<5,s5:()=>S.st==5,batt4:()=>S.drift>0||S.honor>0,s3:()=>S.st==3,s4:()=>S.st==4,mega:()=>done('potenza'),creat:()=>done('creat'),quanto:()=>done('quanto')&&!(S.st==5&&S.dis>=4),borsa:()=>done('borsa')&&S.st<3,torneo:()=>done('torneo')&&!(S.st==5&&S.dis>=3),sciame:()=>done('sciame'),batt:()=>done('rete'),uh:()=>done('droniR'),uw:()=>done('droniF'),uf:()=>done('fabb'),comb:()=>done('combat'),hint:()=>S.lv!='high'&&!S.ended&&!!hint()};
 const set=(id,v)=>{const e=$(id);v=tr(String(v));if(e&&e.textContent!=v)e.textContent=v};
 const dis=(id,v)=>{const e=$(id);if(e)e.disabled=v};
@@ -1277,7 +1282,7 @@ function u(){
   set('t-inv',fmt(S.inv));sm('inv',S.inv);
  }
  set('woolp',`pacco da ${fmt(S.wp)} fili, oggi costa $${S.woolCost} (${S.woolCost<=S.wb?'prezzo basso: compra!':'prezzo alto: aspetta'})`);set('bwool',`Compra ($${S.woolCost})`);dis('bwool',S.coins<S.woolCost);
- set('ads',S.ads);{const M=S.lv=='high';set('adn',M?'Marketing':'Pubblicità');set('bad',`${M?'Fai marketing':'Fai pubblicità'} (${fmt(cost.ad())})`)}dis('bad',S.coins<cost.ad());
+ set('ads',S.ads);{const M=S.lv=='high';set('adn',M?'Marketing':'Pubblicità');set('bad',`${M?'Fai marketing':'Fai pubblicità'} ($${fmt(cost.ad())})`)}dis('bad',S.coins<cost.ad());
  set('robots',S.robots);set('rtxt',`${f1(S.rm)} calzini al secondo ciascuno`);set('brobot',S.made<sc(100)?`Dopo ${fmt(sc(100))} calzini`:`Compra ($${fmt(cost.robot())})`);dis('brobot',S.coins<cost.robot()||S.made<sc(100));
  set('mega',S.mega);set('mtxt',`${fmt(500*S.mm)} calzini al secondo ciascuna`);set('bmega',`Compra ($${fmt(cost.mega())})`);dis('bmega',S.coins<cost.mega());
  set('trust',S.trust);set('next','prossimo punto a '+fmt(S.next)+' calzini');set('proc',S.proc);set('mem',S.mem);dis('bproc',S.trust<1);dis('bmem',S.trust<1);
@@ -1285,14 +1290,14 @@ function u(){
  set('ideas',fmt(S.ideas));set('maxi',fmt(S.mem*1000));$('ideam').style.width=Math.min(100,S.ideas/S.mem/10)+'%';set('cr',fmt(S.cr));set('yomi',fmt(S.yomi));
  if(done('quanto')){const qc=$('qc');if(qc.children.length!=S.qn)qc.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"/></svg></span>'.repeat(S.qn);const t=performance.now()/1000;[...qc.children].forEach((e,i)=>e.style.setProperty('--q',((Math.sin(t*(.6+i*.17)+i*1.7)+1)/2).toFixed(2)));{const v=qsum(),g=v*360*LV[S.lv].sp*S.qn,n=$('qnow');$('qndl').style.setProperty('--a',(v*90).toFixed(1)+'deg');n.textContent=(g>=0?'+':'−')+fmt(Math.abs(g));n.className=g>=0?'up':'dn';document.querySelector('[data-act=qcalc]').classList.toggle('qgo',v>.3)}
   set('bqchip',S.qn>=10?'Chip al completo':`Compra chip (${fmt(cost.qchip())} idee)`);dis('bqchip',S.ideas<cost.qchip()||S.qn>=10)}
- const CH=['lanapf','ritorno','ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,pw()>0?0:1)],key=av.map(p=>p.id+(p.m||0)+(p.cr||0)+(p.ft?totT():'')).join()+'|'+(pw()>0);
- const costs=p=>[['i',p.i&&sc(p.i),'i-bulb','idee'],['cr',p.cr&&sc(p.cr),'i-star','creatività'],['m',p.m&&sc(p.m),'i-coin','monete'],['ft',p.ft&&sc(p.ft),'i-heart','fiducia'],['tc',p.tc,'i-heart','fiducia'],['ca',p.ca&&sc(p.ca),'sock','calzini'],['en',p.en&&sc(p.en),'i-panel','energia'],['me',p.me,'i-chip','memoria'],['y',p.y&&sc(p.y),'i-target','strategia']].filter(x=>x[1]).map(([r,n,h,w])=>`<span class="cc" data-r="${r}" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${h}"/></svg>${fmt(n)} ${w}</span>`).join('');
+ const CH=['lanapf','ritorno','ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,pw()>0?0:99)],key=av.map(p=>p.id+(p.m||0)+(p.cr||0)+(p.ft?totT():'')).join()+'|'+(pw()>0);
+ const costs=p=>[['i',p.i&&sc(p.i),'i-bulb','idee'],['cr',p.cr&&sc(p.cr),'i-star','creatività'],['m',p.m&&sc(p.m),'i-coin','monete'],['ft',p.ft&&sc(p.ft),'i-heart','fiducia'],['tc',p.tc,'i-heart','fiducia'],['ca',p.ca&&sc(p.ca),'sock','calzini'],['en',p.en&&sc(p.en),'i-panel','energia'],['me',p.me,'i-chip','memoria'],['y',p.y&&sc(p.y),'i-target','strategia']].filter(x=>x[1]).map(([r,n,h,w])=>`<span class="cc" data-r="${r}" data-n="${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${h}"/></svg>${r=='m'?'$'+fmt(n):fmt(n)+' '+w}<i class="miss"></i></span>`).join('');
  const lab=p=>[p.ca&&fmt(sc(p.ca))+' calzini',p.en&&fmt(sc(p.en))+' energia',p.me&&p.me+' memoria',p.i&&fmt(sc(p.i))+' idee',p.cr&&fmt(sc(p.cr))+' creatività',p.m&&'$'+fmt(sc(p.m)),p.ft&&fmt(Math.min(totT(),sc(p.ft)))+' / '+fmt(sc(p.ft))+' fiducia',p.tc&&p.tc+' fiducia',p.y&&fmt(sc(p.y))+' strategia'].filter(Boolean).join(', ');
  if(key!=pkey){pkey=key;$('projs').innerHTML=tr(av.length?av.map(p=>`<div class="proj"><h3>${p.t}</h3><p>${p.d}</p><div class="cost">${costs(p)}</div><div><button class="btn" data-act="proj" data-arg="${p.id}">Impara</button></div></div>`).join(''):(pw()>0?'<p>Bit sta ancora digerendo quello che ha imparato… continua a fare calzini!</p>':'<p>Bit sta pensando a cosa imparare… continua a fare calzini!</p>'))}
- $('projs').querySelectorAll('button').forEach(b=>b.disabled=!can(P.find(x=>x.id==b.dataset.arg)));$('projs').querySelectorAll('.cc').forEach(c=>{const h={i:S.ideas,cr:S.cr,m:S.coins,ft:totT(),tc:totT(),y:S.yomi,ca:S.inv,en:S.en,me:S.mem-1}[c.dataset.r];c.classList.toggle('ok',h>=+c.dataset.n)});
- if(SHOW.borsa()){const tot=S.bc+S.bv;set('btot',fmt(tot));{const pc=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%',sg=x=>(x>=0?'+':'−')+fmt(Math.abs(Math.round(x))),g=tot-S.bp;set('bgain',S.bp>0||tot>0?`guadagno: ${sg(g)} (${pc(S.bp?g/S.bp:0)}) · ultimo minuto: ${pc(S.bh.length>1&&S.bh[0]?S.bh.at(-1)/S.bh[0]-1:0)}`:'investi le monete per iniziare');set('bexp',`in media ${pc((1+[.0004,.0006,.0009][S.risk]+.0005*S.blv)**60-1)} al minuto · spendi i punti strategia qui: è questo che alza i guadagni`)}
+ $('projs').querySelectorAll('button').forEach(b=>b.disabled=!can(P.find(x=>x.id==b.dataset.arg)));$('projs').querySelectorAll('.cc').forEach(c=>{const h={i:S.ideas,cr:S.cr,m:S.coins,ft:totT(),tc:totT(),y:S.yomi,ca:S.inv,en:S.en,me:S.mem-1}[c.dataset.r];const n=+c.dataset.n,ok=h>=n;c.classList.toggle('ok',ok);const m=c.querySelector('.miss');if(m)m.textContent=ok?'':c.dataset.r=='i'&&n>S.mem*1000?' · serve memoria '+Math.ceil(n/1000):' · mancano '+(c.dataset.r=='m'?'$':'')+fmt(Math.ceil(n-Math.max(0,h)))});
+ if(SHOW.borsa()){const tot=S.bc+S.bv;set('btot',fmt(tot));{const pc=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%',sg=x=>(x>=0?'+':'−')+fmt(Math.abs(Math.round(x))),g=tot-S.bp;set('bgain',S.bp>0||tot>0?`guadagno: ${sg(g)} (${pc(S.bp?g/S.bp:0)}) · ultimo minuto: ${pc(S.bh.length>1&&S.bh[0]?S.bh.at(-1)/S.bh[0]-1:0)}`:'investi le monete per iniziare');set('bexp',`un titolo sale ${Math.round(bThr()*100)} volte su 100 · ogni livello del motore: +1`)}
   const mx=Math.max(1,...S.bh),mn=Math.min(...S.bh,mx);$('spark').setAttribute('points',S.bh.map((v,i)=>`${i*2},${38-(v-mn)/(mx-mn||1)*34}`).join(' '));
-  $('stocks').innerHTML=STOCKS.map((n,i)=>`<tr><td>${n}</td><td class="n">${STK[i].toFixed(1).replace('.',',')}</td></tr>`).join('');
+  $('stocks').innerHTML=S.stk&&S.stk.length?'<tr><th>Titolo</th><th>Quote</th><th>Prezzo</th><th>Valore</th><th>Guadagno</th></tr>'+S.stk.map(x=>`<tr><td>${x.n}</td><td class="n">${fmt(x.a)}</td><td class="n">$${fmt(x.p)}</td><td class="n">$${fmt(x.p*x.a)}</td><td class="n" style="color:var(${x.g<0?'--dn':'--up'})">${x.g<0?'−':'+'}$${fmt(Math.abs(x.g))}</td></tr>`).join(''):'<tr><td>Bit compra i titoli da solo: investi e aspetta.</td></tr>';
   if(rkey!=S.risk){rkey=S.risk;$('risk').innerHTML=['Basso','Medio','Alto'].map((n,i)=>`<button class="chip${i==S.risk?' on':''}" data-act="risk" data-arg="${i}">${n}</button>`).join('')}
   set('blv',S.blv);set('bbup',`Migliora (${fmt(cost.bup())} strategia)`);dis('bbup',S.yomi<cost.bup())}
  if(SHOW.torneo()){if(S.pick>=S.ns)S.pick=0;const k=S.ns+':'+S.pick;if(k!=tkey){tkey=k;$('strats').innerHTML=STR.slice(0,S.ns).map((s,i)=>`<button class="chip${i==S.pick?' on':''}" data-act="pick" data-arg="${i}">${s[0]}</button>`).join('')}
