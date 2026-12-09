@@ -158,6 +158,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .chip.on{background:var(--coral-deep);color:var(--white);border-color:var(--navy)}
 .qc{display:flex;gap:8px;flex-wrap:wrap;margin:var(--sp-2) 0}.qc span{width:26px;height:26px;border-radius:6px;border:2px solid var(--line);background:var(--aqua)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:var(--sp-2)}td,th{padding:4px 8px;text-align:left;border-bottom:1px solid color-mix(in oklch,var(--line) 25%,transparent)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.why{margin-top:var(--sp-3);border-top:2px dashed var(--line);padding-top:var(--sp-2)}.why summary{cursor:pointer;font-weight:700;color:var(--link);padding:6px 0;border-radius:8px}.why summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.why p{margin:8px 0}.strl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0;font-size:15px}.strl dt{font-weight:700}.strl dd{margin:0;color:var(--muted)}
 .pay{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1);font-size:14px;margin:8px 0}.pay span{background:var(--soft);border-radius:8px;padding:4px 8px;text-align:center}.pay b{padding:4px}
 input[type=range]{width:100%;accent-color:var(--coral-deep);height:44px}
 .pic{width:100%;max-width:280px;display:block;margin:8px auto}
@@ -660,6 +661,24 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="chips" id="strats"></div>
     <div class="row"><small id="sdesc"></small><button class="btn red" data-act="tour" id="btour">New tournament</button></div>
     <div id="tres"></div>
+    <details class="why">
+      <summary>How does the dilemma work?</summary>
+      <p><b>Why it is a dilemma.</b> If you both share, you get 3 points each. But if you keep the wool and the other robot shares, you get 5 and it gets 0. So each robot is tempted to keep it… and if both keep it, each gets only 1. Being sneaky helps one; working together helps everyone.</p>
+      <p><b>Why 10 times.</b> If you meet only once, being sneaky looks smart. If you meet again, the other robot remembers you: whoever tricks today finds nobody willing to share tomorrow.</p>
+      <p><b>A real tournament.</b> In 1980 the scientist Robert Axelrod made many programs play each other, just like this. The simplest one won: «Tit for Tat». It starts nice, hits back if you trick it, forgives as soon as you are nice again, and it is easy to tell what it will do.</p>
+      <p><b>How to win here.</b> Every strategy plays every other one. Bit gets the points of the strategy you picked, multiplied by how many strategies it beat. After the first tournaments the numbers in the table change every time: look at them before you choose.</p>
+      <p><b>What strategy points are for.</b> They are the «yomi» of the original game: in Japanese it means «reading» the other player’s moves. You need them for many projects, for the swarm and, later on, for the probes.</p>
+      <dl class="strl">
+        <dt>Random</dt><dd>Unpredictable: it usually ends up in the middle.</dd>
+        <dt>Always Nice</dt><dd>Great with nice robots, but sneaky ones take advantage of it.</dd>
+        <dt>Always Sneaky</dt><dd>Beats the nice ones, but against robots that hit back it gets 1 and 1 all game.</dd>
+        <dt>Greedy, Generous, Cautious</dt><dd>They only look at the numbers in the table, not at the other robot: they do well or badly depending on what each box is worth.</dd>
+        <dt>Tit for Tat</dt><dd>Axelrod’s champion: nice, but it won’t be tricked twice.</dd>
+        <dt>Beat the Last</dt><dd>Answers the last move with the one that pays most, without remembering the rest.</dd>
+        <dt>Grudger</dt><dd>Defends itself well, but never forgives: one mistake and sharing is over.</dd>
+        <dt>Forgives Once</dt><dd>More patient than Tit for Tat: it puts up with one mistake, not two in a row.</dd>
+      </dl>
+    </details>
   </section>
 
   <section class="card" data-show="s3">

@@ -157,6 +157,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .chip.on{background:var(--coral-deep);color:var(--white);border-color:var(--navy)}
 .qc{display:flex;gap:8px;flex-wrap:wrap;margin:var(--sp-2) 0}.qc span{width:26px;height:26px;border-radius:6px;border:2px solid var(--line);background:var(--aqua)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin-top:var(--sp-2)}td,th{padding:4px 8px;text-align:left;border-bottom:1px solid color-mix(in oklch,var(--line) 25%,transparent)}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.why{margin-top:var(--sp-3);border-top:2px dashed var(--line);padding-top:var(--sp-2)}.why summary{cursor:pointer;font-weight:700;color:var(--link);padding:6px 0;border-radius:8px}.why summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.why p{margin:8px 0}.strl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0;font-size:15px}.strl dt{font-weight:700}.strl dd{margin:0;color:var(--muted)}
 .pay{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:var(--sp-1);font-size:14px;margin:8px 0}.pay span{background:var(--soft);border-radius:8px;padding:4px 8px;text-align:center}.pay b{padding:4px}
 input[type=range]{width:100%;accent-color:var(--coral-deep);height:44px}
 .pic{width:100%;max-width:280px;display:block;margin:8px auto}
@@ -659,6 +660,24 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="chips" id="strats"></div>
     <div class="row"><small id="sdesc"></small><button class="btn red" data-act="tour" id="btour">Nuovo torneo</button></div>
     <div id="tres"></div>
+    <details class="why">
+      <summary>Come funziona il dilemma?</summary>
+      <p><b>Perché è un dilemma.</b> Se condividete tutti e due, prendete 3 punti a testa. Ma se tu tieni la lana e l’altro condivide, tu prendi 5 e lui 0. Così a ognuno conviene tenerla… e se la tengono tutti e due, prendono solo 1 a testa. Fare il furbo conviene a uno, collaborare conviene a tutti.</p>
+      <p><b>Perché 10 volte.</b> Se ci si incontra una volta sola, fare il furbo sembra furbo. Se ci si rivede, l’altro si ricorda di te: chi frega oggi, domani non trova più nessuno che condivide.</p>
+      <p><b>Un torneo vero.</b> Nel 1980 lo scienziato Robert Axelrod fece giocare tra loro tanti programmi, proprio così. Vinse il più semplice, «Pan per focaccia»: comincia gentile, risponde se lo freghi, perdona appena torni gentile, e si capisce subito cosa farà.</p>
+      <p><b>Come si vince qui.</b> Ogni strategia gioca contro tutte le altre. Bit prende i punti della strategia che hai scelto, moltiplicati per quante strategie ha battuto. Dopo i primi tornei i numeri della tabella cambiano ogni volta: guardali prima di scegliere.</p>
+      <p><b>A cosa servono i punti strategia.</b> Sono lo «yomi» del gioco originale: in giapponese vuol dire «leggere» le mosse dell’altro. Servono per molti progetti, per lo sciame e, più avanti, per le sonde.</p>
+      <dl class="strl">
+        <dt>A caso</dt><dd>Imprevedibile: di solito finisce a metà classifica.</dd>
+        <dt>Sempre gentile</dt><dd>Con i gentili va benissimo, ma i furbi se ne approfittano.</dd>
+        <dt>Sempre furbo</dt><dd>Batte i gentili, ma contro chi si vendica prende 1 e 1 per tutta la partita.</dd>
+        <dt>Avido, Generoso, Prudente</dt><dd>Guardano solo i numeri della tabella, non l’altro robot: vanno bene o male a seconda di quanto vale ogni casella.</dd>
+        <dt>Pan per focaccia</dt><dd>La campionessa di Axelrod: gentile, ma non si fa fregare due volte.</dd>
+        <dt>Batti l’ultimo</dt><dd>Risponde all’ultima mossa con quella che rende di più, senza ricordare il resto.</dd>
+        <dt>Rancoroso</dt><dd>Si difende bene, ma non perdona mai: basta un errore e la collaborazione è finita.</dd>
+        <dt>Perdona una volta</dt><dd>Più paziente di Pan per focaccia: sopporta un errore, non due di fila.</dd>
+      </dl>
+    </details>
   </section>
 
   <section class="card" data-show="s3">
