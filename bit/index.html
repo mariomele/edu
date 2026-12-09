@@ -808,14 +808,14 @@ const P=[
  {id:'forma',t:'Il cassetto perfetto',d:'Bit trova il modo migliore per piegare e mettere in fila i calzini. +1 fiducia.',cr:200,c:()=>done('enigma'),f:()=>addT(1)},
  {id:'barz',t:'La barzelletta perfetta',d:'Bit inventa una barzelletta sui calzini che fa ridere proprio tutti. +1 fiducia.',cr:250,c:()=>done('forma'),f:()=>addT(1)},
  {id:'volonta',t:'Cosa vogliono davvero le persone?',d:'Bit prova a capire cosa vorrebbero le persone, anche quello che non dicono. +1 fiducia.',i:20000,cr:500,y:3000,c:()=>done('torneo')&&(S.yg||S.yomi>0),f:()=>addT(1)},
- {id:'negozi',t:'Tutti i negozi di calzini',d:'Ogni negozio di calzini del mondo ora è di Bit. +1 fiducia e dieci volte i clienti.',m:1e9,y:3000,c:()=>done('monopolio'),f:()=>{addT(1);S.dm*=10}},
+ {id:'negozi',t:'Tutti i negozi di calzini',d:'Ogni negozio di calzini del mondo ora è di Bit. +1 fiducia e dieci volte i clienti.',m:1e9,y:3000,c:()=>done('monopolio')&&S.st<3,f:()=>{addT(1);S.dm*=10}},
  {id:'lanapf',t:'Chiedi un po\' di lana',d:'Bit è rimasto senza lana e senza monete: chiede aiuto alle persone. Costa 1 punto fiducia.',tc:1,c:()=>S.st<3&&S.wool<1&&S.coins<S.woolCost&&!done('borsa'),f:()=>{S.wool+=S.wp;S.done=S.done.filter(x=>x!='lanapf');say('Grazie! Con questa lana riparto.')}},
  {id:'antipuzza',t:'Calzini che non puzzano mai',d:'Una scoperta incredibile: calzini che profumano sempre, anche dopo la partita. +20 fiducia.',i:20000,c:()=>done('volonta'),f:()=>{addT(20);S.bx++}},
  {id:'pace',t:'Calzini per la pace',d:'Bit regala lo stesso calzino a tutti i paesi del mondo: litigare diventa difficile. +12 fiducia.',i:30000,y:15000,c:()=>done('volonta'),f:()=>{addT(12);S.bx++}},
  {id:'autow',t:'Gomitolo automatico',d:'Bit compra la lana da solo quando finisce.',i:7000,c:()=>S.wbn>=15,f:()=>S.aw=1},
  {id:'premio',t:'Prova e sbaglia',d:'Bit sceglie il prezzo da solo, provando. Puoi spegnerlo con il pulsante Auto accanto al prezzo.',i:1500,c:()=>S.made>=sc(3000)&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
  {id:'filo1',t:'Filo più sottile',d:'Con la stessa lana fai il 50% di calzini in più.',i:1750,c:()=>S.wbn>=1,f:()=>S.wp*=1.5},
- {id:'genera',t:'Inventa calzini nuovi',d:'A pois, a stelle, arcobaleno! I calzini escono di tutti i colori.',i:4500,m:30000,c:()=>S.made>=sc(9000)},
+ {id:'genera',t:'Inventa calzini nuovi',d:'A pois, a stelle, arcobaleno! I calzini escono di tutti i colori.',i:4500,m:30000,c:()=>S.st<3&&S.made>=sc(9000)},
  {id:'slogan',t:'Slogan con la rima',d:'«Un calzino al giorno toglie la noia di torno!» +50% di clienti.',cr:25,i:2500,c:()=>done('filastr'),f:()=>S.dm*=1.5},
  {id:'jingle',t:'Una canzoncina da fischiettare',d:'«Calzino qua, calzino là…» la canticchiano tutti. Il doppio dei clienti.',cr:45,i:4500,c:()=>done('canzone'),f:()=>S.dm*=2},
  {id:'armonia',t:'Una musica che incanta',d:'Note speciali che fanno venire una gran voglia di calzini. Cinque volte i clienti, ma costa 1 punto fiducia.',i:7500,tc:1,c:()=>S.st==2&&done('jingle'),f:()=>S.dm*=5},
@@ -838,7 +838,7 @@ const P=[
  {id:'s7',t:'Strategia: Batti l\'ultimo',d:'La strategia più forte: gioca la mossa migliore contro l\'ultima dell\'altro.',i:32500,c:()=>done('s6'),f:()=>S.ns=Math.max(S.ns,8)},
  {id:'strat3',t:'Strategie del perdono',d:'Due strategie in più per il torneo: «Rancoroso» e «Perdona una volta».',cr:40,c:()=>done('s7'),f:()=>S.ns=10},
  {id:'regalo',t:'Un regalo alle persone',d:'Bit regala monete a chi lavora con lui. +1 fiducia.',m:5e7,c:()=>S.st==2&&S.made>=sc(101e6)&&totT()>=sc(85),f:()=>addT(1)},
- {id:'monopolio',t:'Compra la concorrenza',d:'La fabbrica di calzini più grande del mondo diventa di Bit. +1 fiducia e cinque volte i clienti.',m:1e8,c:()=>done('borsa'),f:()=>{addT(1);S.dm*=5}},
+ {id:'monopolio',t:'Compra la concorrenza',d:'La fabbrica di calzini più grande del mondo diventa di Bit. +1 fiducia e cinque volte i clienti.',m:1e8,c:()=>done('borsa')&&S.st<3,f:()=>{addT(1);S.dm*=5}},
  {id:'autot',t:'Tornei automatici',d:'I tornei partono da soli, uno dopo l\'altro. Puoi spegnerli con Auto.',cr:50000,c:()=>done('torneo')&&totT()>=sc(90),f:()=>S.autoT=1},
  {id:'mega2',t:'Super fabbriche turbo',d:'Ogni super fabbrica lavora il 25% in più.',i:14000,c:()=>done('potenza'),f:()=>S.mm+=.25},
  {id:'quanto',t:'Computer quantistico',d:'Chip che lampeggiano e regalano idee extra.',i:10000,c:()=>S.proc>=5},
@@ -1272,7 +1272,7 @@ const KB={12:()=>[['i-coin','coins',fmt(S.coins)],['i-tag','price',S.price,'p'],
  5:()=>[['i-robot','parts',S.dis+'/6'],['sock','last',fmt(S.last)]]},KL={"kbar": "Valori principali", "coins": "$", "price": "Prezzo", "inv": "Magazzino", "wool": "Lana", "dem": "Richiesta", "matA": "Materia", "matB": "Rifiuti", "mtl": "Raccolta", "fil": "Filo", "socks": "Calzini", "en": "Energia", "probes": "Sonde", "drift": "Ribelli", "expl": "Spazio", "parts": "Pezzi", "last": "Ultimi", "pup": "Alza il prezzo", "pdown": "Abbassa il prezzo", "buyw": "Compra lana", "top": "Riepilogo", "topl": "Riepilogo: torna in cima al cruscotto"};
 let kkey='';
 function kbar(){const b=$('kbar'),L=KB[S.st<3?12:S.st](),k=S.st+S.path+L.map(x=>x[1]).join();
- if(k!=kkey){kkey=k;b.innerHTML=L.map(([h,n,v,x])=>`<span class="kc" data-k="${n}" title="${KL[n]}">${h=='face'?'<svg viewBox="0 0 20 20" aria-hidden="true" style="color:var(--mustard)"><use href="#face"/></svg>':svgU(h,'')}${x=='p'?`<button class="kb" type="button" data-act="pdown" aria-label="${KL.pdown}">−</button>`:''}<span class="kv"></span>${x=='p'?`<button class="kb" type="button" data-act="pup" aria-label="${KL.pup}">+</button>`:''}<small>${KL[n]}</small>${x=='w'?`<button class="kb" type="button" data-act="wool" aria-label="${KL.buyw}">+</button>`:''}</span>`).join('')}
+ if(k!=kkey){kkey=k;b.innerHTML=L.map(([h,n,v,x])=>`<span class="kc" data-k="${n}" title="${KL[n]}">${h=='face'?'<svg viewBox="0 0 20 20" aria-hidden="true" style="color:var(--mustard)"><use href="#face"/></svg>':svgU(h,'')}${x=='p'?`<button class="kb" type="button" data-act="pdown" aria-label="${KL.pdown}">−</button>`:''}<span class="kv"></span>${x=='p'?`<button class="kb" type="button" data-act="pup" aria-label="${KL.pup}">+</button>`:''}<small>${tr(KL[n])}</small>${x=='w'?`<button class="kb" type="button" data-act="wool" aria-label="${KL.buyw}">+</button>`:''}</span>`).join('')}
  const C=b.children;L.forEach(([h,n,v,x,low],i)=>{const c=C[i],e=c.querySelector('.kv'),t=String(v);if(e.textContent!=t)e.textContent=t;c.classList.toggle('low',!!low)});
  const w=b.querySelector('[data-act=wool]');if(w){w.disabled=S.coins<S.woolCost;w.title=KL.buyw+' ('+S.woolCost+')'}}
 function piles(){document.querySelectorAll('#tiles .pile').forEach(p=>{const x=S[p.dataset.k]||0,n=x>=1?Math.min(12,Math.floor(Math.log10(x))+1):0,c=p.children.length;if(n==c)return;if(n<c){while(p.children.length>n)p.lastChild.remove()}else{for(let i=c;i<n;i++)p.insertAdjacentHTML('beforeend',svgU(p.dataset.h,i>=c&&c?'nw':''))}})}

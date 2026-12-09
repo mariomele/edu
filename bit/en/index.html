@@ -809,14 +809,14 @@ const P=[
  {id:'forma',t:'The perfect drawer',d:'Bit finds the best way to fold socks and line them up. +1 trust.',cr:200,c:()=>done('enigma'),f:()=>addT(1)},
  {id:'barz',t:'The perfect joke',d:'Bit makes up a sock joke that makes absolutely everyone laugh. +1 trust.',cr:250,c:()=>done('forma'),f:()=>addT(1)},
  {id:'volonta',t:'What do people really want?',d:'Bit tries to understand what people would want, even what they don’t say. +1 trust.',i:20000,cr:500,y:3000,c:()=>done('torneo')&&(S.yg||S.yomi>0),f:()=>addT(1)},
- {id:'negozi',t:'Every sock shop',d:'Every sock shop in the world now belongs to Bit. +1 trust and ten times the customers.',m:1e9,y:3000,c:()=>done('monopolio'),f:()=>{addT(1);S.dm*=10}},
+ {id:'negozi',t:'Every sock shop',d:'Every sock shop in the world now belongs to Bit. +1 trust and ten times the customers.',m:1e9,y:3000,c:()=>done('monopolio')&&S.st<3,f:()=>{addT(1);S.dm*=10}},
  {id:'lanapf',t:'Ask for some wool',d:'Bit has run out of wool and coins: it asks people for help. Costs 1 trust point.',tc:1,c:()=>S.st<3&&S.wool<1&&S.coins<S.woolCost&&!done('borsa'),f:()=>{S.wool+=S.wp;S.done=S.done.filter(x=>x!='lanapf');say('Thanks! With this wool I can start again.')}},
  {id:'antipuzza',t:'Socks that never smell',d:'An incredible discovery: socks that always smell nice, even after a match. +20 trust.',i:20000,c:()=>done('volonta'),f:()=>{addT(20);S.bx++}},
  {id:'pace',t:'Socks for peace',d:'Bit gives the same sock to every country in the world: fighting gets hard. +12 trust.',i:30000,y:15000,c:()=>done('volonta'),f:()=>{addT(12);S.bx++}},
  {id:'autow',t:'Automatic yarn ball',d:'Bit buys wool by itself when it runs out.',i:7000,c:()=>S.wbn>=15,f:()=>S.aw=1},
  {id:'premio',t:'Trial and error',d:'Bit picks the price by itself, by trying things out. You can switch it off with the Auto button next to the price.',i:1500,c:()=>S.made>=sc(3000)&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
  {id:'filo1',t:'Thinner thread',d:'Make 50% more socks from the same wool.',i:1750,c:()=>S.wbn>=1,f:()=>S.wp*=1.5},
- {id:'genera',t:'Invent new socks',d:'Polka dots, stars, rainbows! Socks come out in every colour.',i:4500,m:30000,c:()=>S.made>=sc(9000)},
+ {id:'genera',t:'Invent new socks',d:'Polka dots, stars, rainbows! Socks come out in every colour.',i:4500,m:30000,c:()=>S.st<3&&S.made>=sc(9000)},
  {id:'slogan',t:'Rhyming slogan',d:'“A sock a day keeps the boredom away!” +50% customers.',cr:25,i:2500,c:()=>done('filastr'),f:()=>S.dm*=1.5},
  {id:'jingle',t:'A catchy jingle',d:'“Sock here, sock there…” everyone hums it. Twice the customers.',cr:45,i:4500,c:()=>done('canzone'),f:()=>S.dm*=2},
  {id:'armonia',t:'A spellbinding tune',d:'Special notes that make everyone want socks. Five times the customers, but it costs 1 trust point.',i:7500,tc:1,c:()=>S.st==2&&done('jingle'),f:()=>S.dm*=5},
@@ -839,7 +839,7 @@ const P=[
  {id:'s7',t:'Strategy: Beat the Last',d:'The strongest strategy: plays the best move against the other robot\'s last move.',i:32500,c:()=>done('s6'),f:()=>S.ns=Math.max(S.ns,8)},
  {id:'strat3',t:'Forgiving strategies',d:'Two more tournament strategies: Grudger and Forgives Once.',cr:40,c:()=>done('s7'),f:()=>S.ns=10},
  {id:'regalo',t:'A gift for people',d:'Bit gives coins to the people who work with it. +1 trust.',m:5e7,c:()=>S.st==2&&S.made>=sc(101e6)&&totT()>=sc(85),f:()=>addT(1)},
- {id:'monopolio',t:'Buy out the competition',d:'The biggest sock factory in the world now belongs to Bit. +1 trust and five times the customers.',m:1e8,c:()=>done('borsa'),f:()=>{addT(1);S.dm*=5}},
+ {id:'monopolio',t:'Buy out the competition',d:'The biggest sock factory in the world now belongs to Bit. +1 trust and five times the customers.',m:1e8,c:()=>done('borsa')&&S.st<3,f:()=>{addT(1);S.dm*=5}},
  {id:'autot',t:'Automatic tournaments',d:'Tournaments start by themselves, one after another. Switch them off with Auto.',cr:50000,c:()=>done('torneo')&&totT()>=sc(90),f:()=>S.autoT=1},
  {id:'mega2',t:'Turbo super factories',d:'Every mega factory works 25% more.',i:14000,c:()=>done('potenza'),f:()=>S.mm+=.25},
  {id:'quanto',t:'Quantum computer',d:'Blinking chips that give you extra ideas.',i:10000,c:()=>S.proc>=5},
@@ -1272,7 +1272,7 @@ const KB={12:()=>[['i-coin','coins',fmt(S.coins)],['i-tag','price',S.price,'p'],
  5:()=>[['i-robot','parts',S.dis+'/6'],['sock','last',fmt(S.last)]]},KL={"kbar": "Key values", "coins": "$", "price": "Price", "inv": "Stock", "wool": "Wool", "dem": "Demand", "matA": "Matter", "matB": "Waste", "mtl": "Collected", "fil": "Thread", "socks": "Socks", "en": "Energy", "probes": "Probes", "drift": "Rebels", "expl": "Space", "parts": "Parts", "last": "Last", "pup": "Raise the price", "pdown": "Lower the price", "buyw": "Buy wool", "top": "Summary", "topl": "Summary: back to the top of the dashboard"};
 let kkey='';
 function kbar(){const b=$('kbar'),L=KB[S.st<3?12:S.st](),k=S.st+S.path+L.map(x=>x[1]).join();
- if(k!=kkey){kkey=k;b.innerHTML=L.map(([h,n,v,x])=>`<span class="kc" data-k="${n}" title="${KL[n]}">${h=='face'?'<svg viewBox="0 0 20 20" aria-hidden="true" style="color:var(--mustard)"><use href="#face"/></svg>':svgU(h,'')}${x=='p'?`<button class="kb" type="button" data-act="pdown" aria-label="${KL.pdown}">−</button>`:''}<span class="kv"></span>${x=='p'?`<button class="kb" type="button" data-act="pup" aria-label="${KL.pup}">+</button>`:''}<small>${KL[n]}</small>${x=='w'?`<button class="kb" type="button" data-act="wool" aria-label="${KL.buyw}">+</button>`:''}</span>`).join('')}
+ if(k!=kkey){kkey=k;b.innerHTML=L.map(([h,n,v,x])=>`<span class="kc" data-k="${n}" title="${KL[n]}">${h=='face'?'<svg viewBox="0 0 20 20" aria-hidden="true" style="color:var(--mustard)"><use href="#face"/></svg>':svgU(h,'')}${x=='p'?`<button class="kb" type="button" data-act="pdown" aria-label="${KL.pdown}">−</button>`:''}<span class="kv"></span>${x=='p'?`<button class="kb" type="button" data-act="pup" aria-label="${KL.pup}">+</button>`:''}<small>${tr(KL[n])}</small>${x=='w'?`<button class="kb" type="button" data-act="wool" aria-label="${KL.buyw}">+</button>`:''}</span>`).join('')}
  const C=b.children;L.forEach(([h,n,v,x,low],i)=>{const c=C[i],e=c.querySelector('.kv'),t=String(v);if(e.textContent!=t)e.textContent=t;c.classList.toggle('low',!!low)});
  const w=b.querySelector('[data-act=wool]');if(w){w.disabled=S.coins<S.woolCost;w.title=KL.buyw+' ('+S.woolCost+')'}}
 function piles(){document.querySelectorAll('#tiles .pile').forEach(p=>{const x=S[p.dataset.k]||0,n=x>=1?Math.min(12,Math.floor(Math.log10(x))+1):0,c=p.children.length;if(n==c)return;if(n<c){while(p.children.length>n)p.lastChild.remove()}else{for(let i=c;i<n;i++)p.insertAdjacentHTML('beforeend',svgU(p.dataset.h,i>=c&&c?'nw':''))}})}
