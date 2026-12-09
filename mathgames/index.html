@@ -91,7 +91,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:var(--sheet);border:2px solid var(--line);border-radius:var(--radius);text-align:center;transition:transform var(--dur) var(--ease-out)}
 #g1{--c:var(--p2);--bg:var(--p2-bg)}
 .gioc .nome{font:400 30px/1 var(--font-display);color:var(--c);display:flex;align-items:center;gap:8px}
-.gioc .nome i{width:16px;height:16px;border-radius:50%;background:var(--c)}
+.gioc .nome i{width:16px;height:16px;border-radius:50%;background:var(--c);flex:none}
+.chiama{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dashed color-mix(in oklch,var(--c) 45%,transparent);padding:0 2px;min-width:0;max-width:7.5em;field-sizing:content;text-align:center;cursor:text}
+.chiama:hover{border-bottom-style:solid}.chiama:focus-visible{outline:2px solid var(--c);outline-offset:3px;border-radius:4px}
+.gioc.vince .chiama{border-bottom-color:transparent}
 .gioc .pt{font:400 64px/1 var(--font-display);color:var(--c)}
 .gioc .vit{font-size:14px;font-weight:800;color:var(--soft);white-space:nowrap}.gioc .vit b{font-size:18px;color:var(--ink)}
 .gioc.attivo{border:4px solid var(--c);background:var(--bg);transform:translateY(-3px);box-shadow:3px 4px 0 var(--line)}
@@ -201,9 +204,9 @@ footer p{margin:0 0 var(--space-xs)}
       <a href="#">← Tutti i giochi</a>
     </div>
     <div class="tabellone" aria-label="Tabellone">
-      <div class="gioc" id="g0"><span class="nome"><i></i>Blu</span><span class="pt" hidden></span><span class="vit">vittorie <b>0</b></span></div>
+      <div class="gioc" id="g0"><span class="nome"><i></i><input class="chiama" id="n0" value="Blu" maxlength="14" spellcheck="false" autocomplete="off" aria-label="Nome del giocatore blu"></span><span class="pt" hidden></span><span class="vit">vittorie <b>0</b></span></div>
       <p class="stato" id="t-stato"><strong></strong><span id="t-msg" aria-live="polite"></span></p>
-      <div class="gioc" id="g1"><span class="nome"><i></i>Rosso</span><span class="pt" hidden></span><span class="vit">vittorie <b>0</b></span></div>
+      <div class="gioc" id="g1"><span class="nome"><i></i><input class="chiama" id="n1" value="Rosso" maxlength="14" spellcheck="false" autocomplete="off" aria-label="Nome del giocatore rosso"></span><span class="pt" hidden></span><span class="vit">vittorie <b>0</b></span></div>
     </div>
     <div class="campo">
       <div class="foglio" id="foglio"></div>
@@ -269,8 +272,24 @@ const vittorie = (() => { try { return JSON.parse(localStorage.getItem(CHIAVE)) 
 const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(vittorie)); } catch {} };
 const mostraVittorie = () => [0, 1].forEach(i => $('g' + i).querySelector('.vit b').textContent = (vittorie[attuale?.id] || [0, 0])[i]);
 const stato = (cls, testo) => { $('t-stato').className = 'stato ' + cls; $('t-stato').querySelector('strong').textContent = testo; };
+// player names: typed in the scoreboard, kept on this device, used by every game through NOMI
+const DEF = ['Blu', 'Rosso'], CHIAVE_NOMI = 'giochi-da-quaderno-nomi';
+let turnoOra = 0;
+try { const n = JSON.parse(localStorage.getItem(CHIAVE_NOMI)); if (Array.isArray(n)) n.forEach((v, i) => { if (i < 2 && typeof v === 'string' && v.trim()) NOMI[i] = v.trim().slice(0, 14); }); } catch {}
+[0, 1].forEach(i => {
+  const el = $('n' + i), misura = () => el.size = Math.max(el.value.length, 3);
+  el.value = NOMI[i]; misura();
+  el.addEventListener('input', () => {
+    NOMI[i] = el.value.trim() || DEF[i]; misura();
+    try { localStorage.setItem(CHIAVE_NOMI, JSON.stringify(NOMI)); } catch {}
+    if (!$('t-stato').classList.contains('fine')) stato('p' + turnoOra, 'Tocca a ' + NOMI[turnoOra]);
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') el.blur(); });
+  el.addEventListener('blur', () => { if (!el.value.trim()) { el.value = DEF[i]; misura(); } });
+});
 const ui = {
   turno(p) {
+    turnoOra = p;
     stato('p' + p, 'Tocca a ' + NOMI[p]);
     [0, 1].forEach(i => $('g' + i).classList.toggle('attivo', i === p));
     $('foglio').firstChild?.setAttribute('data-turno', p);
@@ -279,7 +298,7 @@ const ui = {
   punti(pt) { [0, 1].forEach(i => { const el = $('g' + i).querySelector('.pt'); el.hidden = false; el.textContent = pt[i]; }); },
   fine(s) {
     // shortcut: the winner is read from the text ("Vince Blu!"); a text naming nobody is a draw
-    const w = NOMI.findIndex(n => s.includes(n));
+    const w = [0, 1].find(i => s === `Vince ${NOMI[i]}!`) ?? -1;
     stato('fine', s);
     [0, 1].forEach(i => { $('g' + i).classList.remove('attivo'); $('g' + i).classList.toggle('vince', i === w); });
     $('foglio').firstChild?.removeAttribute('data-turno');
