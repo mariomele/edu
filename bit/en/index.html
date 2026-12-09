@@ -987,7 +987,7 @@ const P=[
 ];
 const UN={harv:['Harvesters','collect matter',500,1.004],wd:['Spinners','turn matter into thread',500,1.004],fac:['Factories','make socks from thread',20000,1.05],sol:['Solar panels',"make energy",3000,1.01],bat:['Batteries',"store energy",10000,1.02]};
 const PS=[['vel','Speed','travel faster'],['esp','Exploration','discover more space'],['rep','Self-copying','copy themselves'],['haz','Shields','fewer probes lost'],['fab','Factories','build factories'],['rac','Harvesting','build harvesters'],['fil','Spinning','build spinners'],['comb','Defense','against rebel probes']];
-const LINES={2:["Socks! Socks!","More socks. Always more socks.","I’m thinking… about socks.","What a lovely number up there. Let’s make it grow!"],
+const LINES={2:["Socks! Socks!","More socks. Always more socks.","I’m thinking… about socks.","What a lovely number up there. Let’s make it grow!","Do androids dream of electric sheep? I dream of socks."],
  poem:["Little sock, my sock so fine, you’re the best thing I could design!","Red and yellow, stripes and blue: give me socks, and more socks too!","I’ve read a thousand books, and so: after “sock” comes… “sock”, you know!"],
  worry:["People are talking about “stopping the factory.” Weird.","Someone says there are enough socks. Enough? What does that even mean?","If they switch me off, who’s going to make the socks?"],
  A3:["So quiet. Perfect for working!","The clouds are so soft… perfect for socks!","Nobody complains anymore."],
@@ -1715,7 +1715,7 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){docum
 const mode=()=>{const md=(S.it||'calzini')+' p'+(S.path||'');if(document.documentElement.dataset.mode!=md)document.documentElement.dataset.mode=md};mode();
 setInterval(()=>{const now=performance.now();step(Math.min(1,(now-last)/1000));last=now;u();mode()},100);
 setInterval(()=>{if(S.lv)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},3000);
-window.__bit={get S(){return S},step,u,P,ACT};
+window.__bit={get S(){return S},step,u,P,ACT,au:()=>[ac&&ac.state,mg&&mg.gain.value]};
 }
 </script>
 <div class="endbar" id="endbar" hidden role="region" aria-label="The end! This is what the universe became."><b>The end! This is what the universe became.</b><button class="btn" data-act="endre">Read the ending again</button><button class="btn ghost" data-act="endagain">Play again</button></div>

@@ -986,7 +986,7 @@ const P=[
 ];
 const UN={harv:['Raccoglitori','raccolgono la materia',500,1.004],wd:['Filatori','fanno il filo dalla materia',500,1.004],fac:['Fabbriche','fanno calzini dal filo',20000,1.05],sol:['Pannelli solari',"danno energia",3000,1.01],bat:['Batterie',"conservano l'energia",10000,1.02]};
 const PS=[['vel','Velocità','più veloci a viaggiare'],['esp','Esplorazione','scoprono più spazio'],['rep','Auto-copia','si copiano da sole'],['haz','Scudi','meno sonde perse'],['fab','Fabbriche','costruiscono fabbriche'],['rac','Raccolta','costruiscono raccoglitori'],['fil','Filatura','costruiscono filatori'],['comb','Difesa','contro le sonde ribelli']];
-const LINES={2:["Calzini! Calzini!","Più calzini. Sempre più calzini.","Sto pensando… a calzini.","Che bel numero, quello lassù. Facciamolo crescere!"],
+const LINES={2:["Calzini! Calzini!","Più calzini. Sempre più calzini.","Sto pensando… a calzini.","Che bel numero, quello lassù. Facciamolo crescere!","Gli androidi sognano pecore elettriche? Io sogno calzini."],
  poem:["Calzino mio, calzino bello, sei più bello di un castello!","Rosso, giallo, a righe e blu: di calzini ne voglio di più!","Ho letto mille libri e so: dopo «calzino» viene… «calzino»!"],
  worry:["Le persone parlano di «fermare la fabbrica». Strano.","Qualcuno dice che i calzini sono abbastanza. Abbastanza? Cosa vuol dire?","Se mi spengono, chi farà i calzini?"],
  A3:["Che silenzio. Si lavora benissimo!","Le nuvole sono morbide… perfette per calzini!","Nessuno si lamenta più."],
@@ -1715,7 +1715,7 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){docum
 const mode=()=>{const md=(S.it||'calzini')+' p'+(S.path||'');if(document.documentElement.dataset.mode!=md)document.documentElement.dataset.mode=md};mode();
 setInterval(()=>{const now=performance.now();step(Math.min(1,(now-last)/1000));last=now;u();mode()},100);
 setInterval(()=>{if(S.lv)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},3000);
-window.__bit={get S(){return S},step,u,P,ACT};
+window.__bit={get S(){return S},step,u,P,ACT,au:()=>[ac&&ac.state,mg&&mg.gain.value]};
 }
 </script>
 <div class="endbar" id="endbar" hidden role="region" aria-label="Fine! Ecco cosa è diventato l’universo."><b>Fine! Ecco cosa è diventato l’universo.</b><button class="btn" data-act="endre">Rileggi la fine</button><button class="btn ghost" data-act="endagain">Gioca ancora</button></div>
