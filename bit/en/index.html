@@ -327,7 +327,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <section class="card" data-show="s12">
     <div class="ch"><span class="emb" style="--hue:var(--mustard)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h2>Shop</h2></div><p>Buy wool and spread the word about your socks.</p>
     <div class="row"><div><b>Wool</b><small id="woolp"></small></div><button class="btn" data-act="wool" id="bwool">Buy</button></div>
-    <div class="row"><div><b>Ads: level <span id="ads">0</span></b><small>each level brings 60% more customers</small></div><button class="btn" data-act="ad" id="bad">Advertise</button></div>
+    <div class="row"><div><b><span id="adn">Ads</span>: level <span id="ads">0</span></b><small>each level brings 60% more customers</small></div><button class="btn" data-act="ad" id="bad">Advertise</button></div>
   </section>
 
   <section class="card" data-show="s12">
@@ -753,7 +753,7 @@ function step(dt){
  if(S.st==3)terra(dt);
  if(S.st==4)space(dt);
  prodCache=(S.made-before)/dt*.3+prodCache*.7;
- if(S.st==1&&S.made>=sc(300))wake();
+ if(S.st==1&&S.made>=sc(2000))wake();
  quiz(dt);
  if(S.st>1){let g=0;while(S.made>=S.next){S.trust++;S.next=Math.ceil(S.next*(S.st>2?10:1.6));g++}if(g){fanfare();say(`People trust Bit more: +${g} trust point${g>1?'s':''}!`)}}
  if(S.st==2&&S.made>=sc(250000)&&!S.asked){S.asked=1;S.qt=99;shake();say(LINES.worry[0])}
@@ -801,7 +801,7 @@ function hint(){
  if(S.st==1){if(S.wool<1)return"Out of wool! Buy some in the shop.";if(S.robots==0&&S.coins>=cost.robot())return"You have enough coins for a minibot!";if(S.made<10)return"Click the giant sock!";return"Keep making socks… and watch Bit."}
  if(S.st==2){if(S.trust>0)return`You have ${S.trust} trust point${S.trust>1?'s':''}! Tap here: I’ll take you to “Bit’s brain”, then press “+1 speed” or “+1 memory”.`;if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return"There’s something new in “What Bit learns”.";
   if(S.wool<1&&!S.aw)return"Out of wool! Buy some in the shop.";if(S.inv>prod1()*8+50)return"Too many socks piling up in the warehouse: lower the price!";if(S.inv<1&&prod1()>0)return"Customers buy everything right away: you can raise the price!";
-  if(S.ideas>=S.mem*1000&&!done('creat'))return"Bit’s head is full: give it more memory.";return"Buy minibots and advertise.";}
+  if(S.ideas>=S.mem*1000&&!done('creat'))return"Bit’s head is full: give it more memory.";return"Buy minibots and "+(S.lv=='high'?"run marketing.":"advertise.");}
  if(S.st==3){if(S.harv==0)return"Buy harvesters: they collect matter.";if(S.disF<1)return"The swarm is messy: keep about the same number of harvesters and spinners.";if(S.eff<1)return"Not enough energy! Buy solar panels.";if(S.mtl>S.harv*200&&S.mtl>1e4)return"Too much matter piling up: buy spinners.";if(S.fil>S.wd*200&&S.fil>1e4)return"Too much thread piling up: buy factories.";if(S.trust>0)return"You have trust points: spend them in Bit’s brain.";if(S.mat<=0)return"Look in “What Bit learns”.";return"More harvesters, spinners and factories!"}
  if(S.st==5)return S.dis<6?"Press “Take apart” in The last job.":"Make the last socks with the big button.";
  if(S.st==4){if(S.probes<1)return"Launch a probe!";if(ppFree()>0)return"You have free design points: give them to the probes (or let Bit choose).";if(S.ps.esp==0)return"Without exploration the probes can’t find anything!";if(S.drift>S.probes*.2)return`Rebel probes! Raise “${PS[7][1]}”.`;return"Watch the galaxy fill up!"}
@@ -863,7 +863,7 @@ function u(){
   set('t-inv',fmt(S.inv));sm('inv',S.inv);
  }
  set('woolp',`pack of ${fmt(S.wp)} strands, costs ${S.woolCost} coins today`);set('bwool',`Buy (${S.woolCost} coins)`);dis('bwool',S.coins<S.woolCost);
- set('ads',S.ads);set('bad',`Advertise (${fmt(cost.ad())})`);dis('bad',S.coins<cost.ad());
+ set('ads',S.ads);{const M=S.lv=='high';set('adn',M?'Marketing':'Ads');set('bad',`${M?'Run marketing':'Advertise'} (${fmt(cost.ad())})`)}dis('bad',S.coins<cost.ad());
  set('robots',S.robots);set('rtxt',`${f1(S.rm)} socks per second each`);set('brobot',`Buy (${fmt(cost.robot())} coins)`);dis('brobot',S.coins<cost.robot());
  set('mega',S.mega);set('mtxt',`${fmt(40*S.mm)} socks per second each`);set('bmega',`Buy (${fmt(cost.mega())} coins)`);dis('bmega',S.coins<cost.mega());
  set('trust',S.trust);set('next','next point at '+fmt(S.next)+' socks');set('proc',S.proc);set('mem',S.mem);dis('bproc',S.trust<1);dis('bmem',S.trust<1);

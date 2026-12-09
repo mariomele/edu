@@ -326,7 +326,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <section class="card" data-show="s12">
     <div class="ch"><span class="emb" style="--hue:var(--mustard)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h2>Negozio</h2></div><p>Compra la lana e fai conoscere i tuoi calzini.</p>
     <div class="row"><div><b>Lana</b><small id="woolp"></small></div><button class="btn" data-act="wool" id="bwool">Compra</button></div>
-    <div class="row"><div><b>Pubblicità: livello <span id="ads">0</span></b><small>ogni livello porta il 60% di clienti in più</small></div><button class="btn" data-act="ad" id="bad">Fai pubblicità</button></div>
+    <div class="row"><div><b><span id="adn">Pubblicità</span>: livello <span id="ads">0</span></b><small>ogni livello porta il 60% di clienti in più</small></div><button class="btn" data-act="ad" id="bad">Fai pubblicità</button></div>
   </section>
 
   <section class="card" data-show="s12">
@@ -754,7 +754,7 @@ function step(dt){
  if(S.st==3)terra(dt);
  if(S.st==4)space(dt);
  prodCache=(S.made-before)/dt*.3+prodCache*.7;
- if(S.st==1&&S.made>=sc(300))wake();
+ if(S.st==1&&S.made>=sc(2000))wake();
  quiz(dt);
  if(S.st>1){let g=0;while(S.made>=S.next){S.trust++;S.next=Math.ceil(S.next*(S.st>2?10:1.6));g++}if(g){fanfare();say(`Le persone si fidano di più: +${g} punt${g>1?'i':'o'} fiducia!`)}}
  if(S.st==2&&S.made>=sc(250000)&&!S.asked){S.asked=1;S.qt=99;shake();say(LINES.worry[0])}
@@ -802,7 +802,7 @@ function hint(){
  if(S.st==1){if(S.wool<1)return"Finita la lana! Comprala nel negozio.";if(S.robots==0&&S.coins>=cost.robot())return"Hai abbastanza monete per un robottino!";if(S.made<10)return"Clicca il calzino gigante!";return"Continua a fare calzini… e guarda Bit."}
  if(S.st==2){if(S.trust>0)return`Hai ${S.trust} punt${S.trust>1?'i':'o'} fiducia! Tocca qui: ti porto al «Cervello di Bit», premi «+1 velocità» o «+1 memoria».`;if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return"C'è qualcosa di nuovo in «Cosa impara Bit».";
   if(S.wool<1&&!S.aw)return"Finita la lana! Comprala nel negozio.";if(S.inv>prod1()*8+50)return"Troppi calzini fermi in magazzino: abbassa il prezzo!";if(S.inv<1&&prod1()>0)return"I clienti comprano tutto subito: puoi alzare il prezzo!";
-  if(S.ideas>=S.mem*1000&&!done('creat'))return"La testa di Bit è piena: dagli più memoria.";return"Compra robottini e fai pubblicità.";}
+  if(S.ideas>=S.mem*1000&&!done('creat'))return"La testa di Bit è piena: dagli più memoria.";return"Compra robottini e fai "+(S.lv=='high'?"marketing.":"pubblicità.");}
  if(S.st==3){if(S.harv==0)return"Compra i raccoglitori: prendono la materia.";if(S.disF<1)return"Lo sciame è disordinato: tieni raccoglitori e filatori in numero simile.";if(S.eff<1)return"Manca energia! Compra pannelli solari.";if(S.mtl>S.harv*200&&S.mtl>1e4)return"Troppa materia ferma: compra filatori.";if(S.fil>S.wd*200&&S.fil>1e4)return"Troppo filo fermo: compra fabbriche.";if(S.trust>0)return"Hai punti fiducia: spendili nel cervello di Bit.";if(S.mat<=0)return"Guarda in «Cosa impara Bit».";return"Più raccoglitori, filatori e fabbriche!"}
  if(S.st==5)return S.dis<6?"Premi «Smonta» nell'ultimo lavoro.":"Fai gli ultimi calzini con il bottone grande.";
  if(S.st==4){if(S.probes<1)return"Lancia una sonda!";if(ppFree()>0)return"Hai punti progetto liberi: assegnali alle sonde (o fai scegliere a Bit).";if(S.ps.esp==0)return"Senza esplorazione le sonde non trovano niente!";if(S.drift>S.probes*.2)return`Sonde ribelli! Alza «${PS[7][1]}».`;return"Guarda la galassia riempirsi!"}
@@ -864,7 +864,7 @@ function u(){
   set('t-inv',fmt(S.inv));sm('inv',S.inv);
  }
  set('woolp',`pacco da ${fmt(S.wp)} fili, oggi costa ${S.woolCost} monete`);set('bwool',`Compra (${S.woolCost} monete)`);dis('bwool',S.coins<S.woolCost);
- set('ads',S.ads);set('bad',`Fai pubblicità (${fmt(cost.ad())})`);dis('bad',S.coins<cost.ad());
+ set('ads',S.ads);{const M=S.lv=='high';set('adn',M?'Marketing':'Pubblicità');set('bad',`${M?'Fai marketing':'Fai pubblicità'} (${fmt(cost.ad())})`)}dis('bad',S.coins<cost.ad());
  set('robots',S.robots);set('rtxt',`${f1(S.rm)} calzini al secondo ciascuno`);set('brobot',`Compra (${fmt(cost.robot())} monete)`);dis('brobot',S.coins<cost.robot());
  set('mega',S.mega);set('mtxt',`${fmt(40*S.mm)} calzini al secondo ciascuna`);set('bmega',`Compra (${fmt(cost.mega())} monete)`);dis('bmega',S.coins<cost.mega());
  set('trust',S.trust);set('next','prossimo punto a '+fmt(S.next)+' calzini');set('proc',S.proc);set('mem',S.mem);dis('bproc',S.trust<1);dis('bmem',S.trust<1);
