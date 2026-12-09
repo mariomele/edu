@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mariomele.github.io/edu/mathgames/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mariomele.github.io/edu/mathgames/">
-<meta property="og:title" content="Giochi da quaderno"><meta property="og:description" content="Dieci giochi matematici per due persone, con carta e penna o su schermo. Ispirati a Math Games with Bad Drawings di Ben Orlin.">
+<meta property="og:title" content="Giochi da quaderno"><meta property="og:description" content="Giochi matematici per due persone, con carta e penna o su schermo. Ispirati a Math Games with Bad Drawings di Ben Orlin.">
 <meta property="og:image" content="https://mariomele.github.io/edu/mathgames/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -243,6 +243,9 @@ window.NOMI = ['Blu', 'Rosso'];
 <script src="games/arriva-a-100.js"></script>
 <script src="games/germogli.js"></script>
 <script src="games/soffioni.js"></script>
+<script src="games/buco-nero.js"></script>
+<script src="games/ordine-e-caos.js"></script>
+<script src="games/maiale.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 $('lista').innerHTML = GIOCHI.map(g => `<li class="gioco"><a href="#${g.id}">${g.disegno}<div><h3>${g.nome}</h3><p>${g.frase}</p><ul class="chips">${g.chips.map(c => `<li>${c}</li>`).join('')}</ul></div><span class="vai" aria-hidden="true">Gioca →</span></a></li>`).join('');
