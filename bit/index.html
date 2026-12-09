@@ -484,8 +484,8 @@ html{touch-action:manipulation}
  #scene{align-self:stretch;height:100%;min-height:96px;max-height:120px;contain:size}
  .stagein{position:relative;margin-top:0;gap:var(--sp-3)}
  .stage .bubble{position:absolute;z-index:2;top:0;left:0;max-width:55%;font-size:13px;padding:4px 8px}
- .stage .bubble{opacity:0;transform:translateY(-4px);transition:opacity .4s var(--ease-out),transform .4s var(--ease-out);pointer-events:none}
- .stage .bubble.fresh{opacity:1;transform:none}
+ .stage .bubble{transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
+ .stage .bubble.faded{opacity:0;transform:translateY(-4px);pointer-events:none}
  .kbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:var(--sp-2)}
  .kbar>*{flex:none}
  .top{padding-block:var(--sp-1);flex-wrap:nowrap;gap:var(--sp-2)}
@@ -958,7 +958,7 @@ const THV=['Elucubrando', 'Distillando', 'Rimuginando', 'Ponderando', 'Arzigogol
 $('hint').addEventListener('click',()=>{if(S.st==2&&S.trust>0){const b=$('brain');b.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});b.classList.remove('brainglow');void b.offsetWidth;b.classList.add('brainglow')}});
 function think(){const k=S.st==1?'1':S.st==2?(S.asked&&!S.path?'2w':'2'):S.st==5?'5':S.path+S.st,o=THO[k]||THO['2'],x=o[Math.random()*o.length|0];say(S.st==1?'Sognando '+x+'…':THV[Math.random()*THV.length|0]+'… '+x);$('bubble').classList.add('think')}
 /* sul telefono la vignetta copre i calzini: compare quando cambia e sparisce dopo 4 s */
-{const b=$('bubble');let tm;new MutationObserver(()=>{b.classList.add('fresh');clearTimeout(tm);tm=setTimeout(()=>b.classList.remove('fresh'),4000)}).observe(b,{childList:true,characterData:true,subtree:true})}
+{const b=$('bubble');let tm;new MutationObserver(()=>{b.classList.remove('faded');clearTimeout(tm);tm=setTimeout(()=>b.classList.add('faded'),4000)}).observe(b,{childList:true,characterData:true,subtree:true})}
 function say(t){const b=$('bubble');b.classList.remove('think');b.textContent=tr(t);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');S.ct=-4}
 
 /* finestre */
