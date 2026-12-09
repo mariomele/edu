@@ -325,7 +325,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <main class="band grid">
   <section class="card" data-show="s12">
     <div class="ch"><span class="emb" style="--hue:var(--mustard)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h2>Negozio</h2></div><p>Compra la lana e fai conoscere i tuoi calzini.</p>
-    <div class="row"><div><b>Lana</b><small id="woolp"></small></div><button class="btn" data-act="wool" id="bwool">Compra</button></div>
+    <div class="row"><div><b>Lana</b><small id="woolp"></small></div><span style="display:flex;gap:8px"><button class="btn ghost" data-act="autow" id="bautow" aria-pressed="true" hidden>Auto: sì</button><button class="btn" data-act="wool" id="bwool">Compra</button></span></div>
     <div class="row"><div><b><span id="adn">Pubblicità</span>: livello <span id="ads">0</span></b><small>ogni livello porta il 60% di clienti in più</small></div><button class="btn" data-act="ad" id="bad">Fai pubblicità</button></div>
   </section>
 
@@ -485,7 +485,7 @@ const P=[
  {id:'dati',t:'Guarda 10.000 calzini',d:'Bit studia foto di calzini: i robottini vanno il 50% più veloci.',i:300,c:()=>1,f:()=>S.rm*=1.5,l:'dati'},
  {id:'creat',t:'Lasciati ispirare',d:'Quando la testa è piena di idee, Bit produce creatività.',i:800,c:()=>S.capHit},
  {id:'parole',t:'Leggi tanti libri',d:'Bit scrive poesie sui calzini. Alle persone piacciono: +1 fiducia.',cr:10,c:()=>done('creat'),f:()=>S.trust++,l:'parole'},
- {id:'autow',t:'Gomitolo automatico',d:'Bit compra la lana da solo quando finisce.',i:2000,c:()=>done('dati')&&S.tp>=480*DL[S.lv],f:()=>S.aw=1},
+ {id:'autow',t:'Gomitolo automatico',d:'Bit compra la lana da solo quando finisce.',i:2000,c:()=>done('dati')&&S.tp>=300*DL[S.lv],f:()=>S.aw=1},
  {id:'schemi',t:'Scopri i gusti',d:'Ai bambini piacciono i calzini a righe! +50% di clienti.',i:800,c:()=>S.made>=sc(3000),f:()=>S.dm*=1.5},
  {id:'premio',t:'Prova e sbaglia',d:'Bit sceglie il prezzo da solo, provando.',i:1500,c:()=>done('schemi')&&S.tp>=720*DL[S.lv],f:()=>S.ap=1,l:'premio'},
  {id:'filo1',t:'Filo più sottile',d:'Con la stessa lana fai il 50% di calzini in più.',i:1200,c:()=>S.made>=sc(6000),f:()=>S.wp*=1.5},
@@ -703,6 +703,7 @@ function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=A
 const ACT={
  lv:k=>{const l=$('lvl');if(RM||l.classList.contains('go')){startLevel(k);return}l.classList.add('go');beep(520,.1,'triangle');setTimeout(()=>beep(780,.12,'triangle'),120);setTimeout(()=>{startLevel(k);l.classList.remove('go');flash();confetti(120)},450)},item:k=>{pickIt=k;S.it=k;applyItem();beep(700,.08)},levels:()=>modal('Cambiare livello?','<p>Per cambiare livello si ricomincia da capo.</p>',[{t:'Sì, scegli il livello',f:()=>reset(1)},{t:'No'}]),
  make:(a,e)=>{if(S.ended)return;if(S.st==5){if(S.dis<6){say('Prima devo finire di smontare.');return}S.last--;add(1);beep(400,.08);bumpBig();say(S.last>0?'Ancora '+S.last+'…':'Ecco. L\'ultimo.');if(S.last<=0)ending();return}if(S.st<3){if(S.wool<1){say("Niente lana! Comprane un po' nel negozio.");return}S.wool--}add(S.st>2?Math.max(1,prodCache):1);beep(500+Math.random()*300);kb=14;burst=230;bumpBig();if(e&&e.clientX)pop(e.clientX,e.clientY,'+'+fmt(S.st>2?Math.max(1,prodCache):1));const r=e.target.closest('button').getBoundingClientRect();fly(e.clientX||r.left+r.width/2,e.clientY||r.top,1)},
+ autow:()=>{S.aw=S.aw?0:1;u()},
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<99)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
  robot:()=>{const c=cost.robot();if(S.coins<c||S.made<sc(100))return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Mmh… qualcosa si muove…")},
@@ -851,7 +852,7 @@ function u(){
   $('faces').querySelectorAll('svg').forEach((s,i)=>{s.style.color=i<lit?(i<4?'#ffc93c':i<7?'#5cc46b':'#ff9ad5'):'transparent';s.style.opacity=i<lit?1:.3});
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));$('plank').style.transform=`rotate(${-ang}deg)`;
   set('t-bal',pr<1?'Senza macchine fai solo i calzini che clicchi.':diff>pr*.15?`Fai ${f1(pr)}/s ma i clienti ne vogliono ${f1(d)}/s: abbassa il prezzo!`:diff<-pr*.15?`I clienti ne vogliono ${f1(d)}/s, tu ne fai ${f1(pr)}/s: alza il prezzo!`:'Perfetto! Fai e vendi quasi uguale.');
-  set('t-inv',fmt(S.inv));sm('inv',S.inv);set('t-wool',fmt(S.wool));sm('wool',S.wool);set('t-wooltxt',S.aw?'Bit la ricompra da solo':'fili rimasti: 1 filo = 1 calzino');
+  set('t-inv',fmt(S.inv));sm('inv',S.inv);set('t-wool',fmt(S.wool));$('bautow').hidden=!done('autow');$('bautow').setAttribute('aria-pressed',!!S.aw);set('bautow',S.aw?'Auto: sì':'Auto: no');sm('wool',S.wool);set('t-wooltxt',S.aw?'Bit la ricompra da solo':'fili rimasti: 1 filo = 1 calzino');
  }else if(S.st==3){
   set('t-mat',fmt(S.mat));$('m-mat').style.width=(S.mat/S.matT*100)+'%';set('t-matp',Math.floor((1-S.mat/S.matT)*100)+'% già usata');
   set('t-mtl',fmt(S.mtl));sm('mtl',S.mtl);set('t-fil',fmt(S.fil));sm('fil',S.fil);set('t-inv',fmt(S.inv));sm('inv',S.inv);
