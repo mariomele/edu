@@ -460,6 +460,17 @@ html{touch-action:manipulation}
 #coach .cs{background:none;border:0;color:var(--navy);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;padding:8px 0}
 #coach .cs:focus-visible{outline:3px solid var(--focus)}
 #coach small{color:var(--navy);opacity:.7}
+/* fasi 1-2: i riquadri di base, compatti */
+.tiles>.tile.k12{flex:1 1 104px;padding:12px;gap:2px;border-radius:16px}
+.tiles>.tile.k12.wide{flex:2 1 250px}
+.k12 .tl{font-size:14px;gap:8px}.k12 .ti{width:24px;height:24px}
+.k12 .tv{font-size:clamp(22px,2.2vw,28px)}
+.k12 .r,.k12 small{font-size:13px}
+.k12 .pile{min-height:0}.k12 .pile svg{width:18px;height:18px}
+.kpr{display:flex;align-items:center;gap:8px}.kpr svg{width:64px;height:auto;aspect-ratio:110/64;flex:0 1 64px;min-width:44px}.kpr .kb{flex:none}.tiles>.tile.k12:has(.kpr){flex-basis:148px}
+.kbr{display:flex;align-items:center;gap:12px}.kbr>svg{width:110px;height:50px;flex:none}
+.kdm{display:grid;gap:4px;min-width:0}.kdm .faces{gap:2px}.kdm .faces svg{width:14px;height:14px}
+.kbal .say{font-size:14px;line-height:1.3}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </style>
@@ -1115,12 +1126,11 @@ $('gal').innerHTML=GAL.map(g=>`<circle cx="${g[0].toFixed(1)}" cy="${g[1].toFixe
 const tag=`<svg viewBox="0 0 110 64" aria-hidden="true"><path d="M4 10Q4 4 10 4H80L106 32L80 60H10Q4 60 4 54Z" fill="var(--yel)" stroke="#1b2340" stroke-width="4" stroke-linejoin="round"/><circle cx="84" cy="32" r="5" fill="var(--card)" stroke="#1b2340" stroke-width="3"/><text id="tagv" x="42" y="44" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#1b2340">3</text></svg>`;
 const seesaw=`<svg viewBox="0 0 200 90" aria-hidden="true"><path d="M88 86L100 56L112 86Z" fill="var(--line)"/><g id="plank"><rect x="10" y="46" width="180" height="8" rx="4" fill="var(--cor)" stroke="#1b2340" stroke-width="2"/><use href="#sock" x="22" y="14" width="26" height="32" style="color:var(--yel)"/><use href="#sock" x="40" y="18" width="22" height="28" style="color:var(--sock-blue)"/><circle cx="160" cy="36" r="10" fill="var(--yel)" stroke="#1b2340" stroke-width="2.5"/><circle cx="174" cy="38" r="8" fill="var(--yel)" stroke="#1b2340" stroke-width="2.5"/></g><text x="35" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">fai</text><text x="167" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">vendi</text></svg>`;
 const TILES={
- 12:()=>`<div class="tile"><span class="tl">Monete</span><span class="tv" id="t-coins">0</span><span class="r" id="r-coins"></span><small>guadagnate vendendo</small></div>
- <div class="tile wide"><span class="tl">Prezzo di un calzino</span><div class="tag">${tag}<div class="bulk" style="flex-direction:column"><button class="btn sm" data-act="pup" aria-label="Alza il prezzo">+</button><button class="btn sm" data-act="pdown" aria-label="Abbassa il prezzo">−</button><button class="btn sm ghost" data-act="autop" id="bautop" aria-pressed="true" hidden>Auto</button></div></div><small id="t-autop"></small></div>
- <div class="tile"><span class="tl">Richiesta dei clienti</span><div class="faces" id="faces">${Array.from({length:10},()=>'<svg viewBox="0 0 20 20"><use href="#face"/></svg>').join('')}</div><span class="tv" id="t-dem" style="font-size:26px">0</span><small>calzini al secondo che vorrebbero comprare</small></div>
- <div class="tile wide seesaw"><span class="tl">La bilancia: fai o vendi di più?</span>${seesaw}<span class="say" id="t-bal"></span></div>
- <div class="tile"><span class="tl">Magazzino</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span><small>calzini pronti da vendere</small></div>
- <div class="tile"><span class="tl">Lana</span><span class="tv" id="t-wool">0</span><span class="r" id="r-wool"></span><small id="t-wooltxt"></small></div>`,
+ 12:()=>`<div class="tile k12"><span class="tl">Monete</span><span class="tv" id="t-coins">0</span><span class="r" id="r-coins"></span></div>
+ <div class="tile k12"><span class="tl">Prezzo</span><div class="kpr"><button class="kb" type="button" data-act="pdown" aria-label="Abbassa il prezzo">−</button>${tag}<button class="kb" type="button" data-act="pup" aria-label="Alza il prezzo">+</button><button class="btn sm ghost" data-act="autop" id="bautop" aria-pressed="true" hidden>Auto</button></div><small id="t-autop"></small></div>
+ <div class="tile k12 wide kbal"><span class="tl">Fai o vendi di più?</span><div class="kbr">${seesaw}<div class="kdm"><div class="faces" id="faces">${Array.from({length:10},()=>'<svg viewBox="0 0 20 20"><use href="#face"/></svg>').join('')}</div><small>Richiesta: <b id="t-dem">0</b></small></div></div><span class="say" id="t-bal"></span></div>
+ <div class="tile k12"><span class="tl">Magazzino</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span></div>
+ <div class="tile k12"><span class="tl">Lana</span><span class="tv" id="t-wool">0</span><span class="r" id="r-wool"></span><small id="t-wooltxt"></small></div>`,
  3:()=>`<h3 class="tgrp">Materia<small>la Terra diventa filo, il filo diventa calzini</small></h3><div class="tile"><span class="tl">${S.path=='A'?'Materia della Terra':'Rifiuti da riciclare'}</span><span class="tv" id="t-mat">0</span><div class="meter"><i id="m-mat"></i></div><small id="t-matp"></small></div>
  <div class="tile"><span class="tl">Materia raccolta</span><span class="tv" id="t-mtl">0</span><span class="r" id="r-mtl"></span><small>aspetta i filatori</small></div>
  <div class="tile"><span class="tl">Filo</span><span class="tv" id="t-fil">0</span><span class="r" id="r-fil"></span><small>aspetta le fabbriche</small></div>
@@ -1165,7 +1175,7 @@ function u(){
  if(S.st<3){
   set('t-coins',fmt(S.coins));sm('coins',S.coins);
   {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}}set('bautop',S.ap?'Auto: sì':'Auto: no');const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;set('t-autop',S.ap?'lo sceglie Bit, provando':'prezzo alto = meno clienti');
-  const d=demand();set('t-dem',f1(d)+' al secondo'+(S.rev?' · incasso '+f1(S.sold*S.price)+' monete al secondo':''));const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
+  const d=demand();set('t-dem',f1(d)+' calzini/s'+(S.rev?' · incasso '+f1(S.sold*S.price)+' monete/s':''));const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6));
   $('faces').querySelectorAll('svg').forEach((s,i)=>{s.style.color=i<lit?(i<4?'#ffc93c':i<7?'#5cc46b':'#ff9ad5'):'transparent';s.style.opacity=i<lit?1:.3});
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));$('plank').style.transform=`rotate(${-ang}deg)`;
   set('t-bal',pr<1?'Senza macchine fai solo i calzini che clicchi.':diff>pr*.15?`Fai ${f1(pr)}/s ma i clienti ne vogliono ${f1(d)}/s: abbassa il prezzo!`:diff<-pr*.15?`I clienti ne vogliono ${f1(d)}/s, tu ne fai ${f1(pr)}/s: alza il prezzo!`:'Perfetto! Fai e vendi quasi uguale.');
