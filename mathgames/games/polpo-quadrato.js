@@ -11,6 +11,15 @@
   const FORME = [['pesce', 'un'], ['pistola', 'una'], ['cappello', 'un'], ['galassia', 'una'], ['aereo', 'un'], ['coniglietto', 'un']];
   // tentacle edge → [corner row 0|1, corner col 0|1, axis 'h'|'v']
   const angolo = (r, c, e) => { const [t, a, b] = e.split(' ').map((v, i) => i ? +v : v); return t === 'h' ? [a - r, b < c ? 0 : 1, 'h'] : [a < r ? 0 : 1, b - c, 'v']; };
+  // doodles that pop up for a moment over a finished octopus, drawn in a -45..45 box
+  const DISEGNI = {
+    pesce: '<path d="M-32 0Q-2-26 24 0Q-2 26-32 0Z" class="corpo"/><path d="M24 0L40-15V15Z" class="corpo"/><path d="M-12-12Q-6 0-12 12" class="tratto"/><circle cx="-22" cy="-4" r="3.5" class="occhio"/>',
+    pistola: '<path d="M-36-16H26V-2H8L14 26H0L-6-2H-36Z" class="corpo"/><path d="M-6 6Q0 14 6 6" class="tratto"/><path d="M-36-10H-44" class="tratto"/>',
+    cappello: '<path d="M-42 14Q0 28 42 14Q0 2-42 14Z" class="corpo"/><path d="M-22 12V-16Q0-30 22-16V12Z" class="corpo"/><path d="M-22 4Q0 12 22 4" class="tratto"/>',
+    galassia: '<circle r="7" class="corpo"/><path d="M2.0 0.0 L2.7 0.7 L3.2 1.7 L3.2 3.0 L2.8 4.4 L1.9 5.7 L0.5 6.8 L-1.4 7.5 L-3.5 7.6 L-5.8 7.2 L-8.0 6.0 L-10.0 4.1 L-11.5 1.6 L-12.3 -1.3 L-12.4 -4.6 L-11.5 -8.0 L-9.7 -11.2 L-7.0 -14.0 L-3.5 -16.0 L0.6 -17.2 L5.1 -17.3 L9.6 -16.1 L13.9 -13.8 L17.6 -10.4 L20.4 -5.9 L22.0 -0.7 L22.3 4.9 L21.1 10.6 L18.4 16.0 L14.3 20.7 L9.0 24.4 L2.8 26.7 L-4.0 27.3 L-11.0 26.2 L-17.6 23.3 L-23.4 18.7 L-28.1 12.7 L-31.1 5.5 L-32.3 -2.4 L-31.5 -10.6 L-28.5 -18.5 L-23.6 -25.6 L-16.9 -31.3 L-8.8 -35.3 L0.2 -37.2 L9.6 -36.8 L18.8 -34.0" class="tratto"/><path d="M-2.0 0.0 L-2.7 -0.7 L-3.2 -1.7 L-3.2 -3.0 L-2.8 -4.4 L-1.9 -5.7 L-0.5 -6.8 L1.4 -7.5 L3.5 -7.6 L5.8 -7.2 L8.0 -6.0 L10.0 -4.1 L11.5 -1.6 L12.3 1.3 L12.4 4.6 L11.5 8.0 L9.7 11.2 L7.0 14.0 L3.5 16.0 L-0.6 17.2 L-5.1 17.3 L-9.6 16.1 L-13.9 13.8 L-17.6 10.4 L-20.4 5.9 L-22.0 0.7 L-22.3 -4.9 L-21.1 -10.6 L-18.4 -16.0 L-14.3 -20.7 L-9.0 -24.4 L-2.8 -26.7 L4.0 -27.3 L11.0 -26.2 L17.6 -23.3 L23.4 -18.7 L28.1 -12.7 L31.1 -5.5 L32.3 2.4 L31.5 10.6 L28.5 18.5 L23.6 25.6 L16.9 31.3 L8.8 35.3 L-0.2 37.2 L-9.6 36.8 L-18.8 34.0" class="tratto"/><circle cx="34" cy="-30" r="2" class="occhio"/><circle cx="-36" cy="28" r="2" class="occhio"/><circle cx="-30" cy="-34" r="1.6" class="occhio"/>',
+    aereo: '<path d="M-6-3L-16-34H-2L14-3ZM-6 3L-16 34H-2L14 3Z" class="corpo"/><path d="M-30-3L-40-18H-32L-22-3Z" class="corpo"/><path d="M-40 0Q-36-7 30-5Q42 0 30 5Q-36 7-40 0Z" class="corpo"/><circle cx="26" cy="-1" r="2.5" class="occhio"/>',
+    coniglietto: '<ellipse cx="-9" cy="-22" rx="6" ry="18" class="corpo"/><ellipse cx="9" cy="-22" rx="6" ry="18" class="corpo"/><circle cy="10" r="20" class="corpo"/><circle cx="-7" cy="6" r="2.8" class="occhio"/><circle cx="7" cy="6" r="2.8" class="occhio"/><path d="M-3 14L0 17L3 14M0 17V20" class="tratto"/>'
+  };
   function forma(r, c, e1, e2) {
     const [r1, c1, a1] = angolo(r, c, e1), [r2, c2, a2] = angolo(r, c, e2);
     if (r1 === r2 && c1 === c2) return 0;                          // pesce: both from one corner
@@ -168,6 +177,13 @@
         corpo(...cella, corpi); viso(...cella, occhi);
         conta[f][p]++; ultima = f; chi = p; provo = -1; disegnaBestiario();
         const detto = `${NOMI[p]} disegna ${FORME[f][1]} ${FORME[f][0]}.`;
+        // the shape pops up over the board for a moment, then goes
+        {
+          const [r, c] = cella, cl = v => Math.min(Math.max(v, 80), 320);
+          const g = S('g', { transform: `translate(${cl(O + c * P + P / 2)} ${cl(O + r * P + P / 2)})`, style: `pointer-events:none;--c:var(--p${p + 1});--bg:var(--p${p + 1}-bg)`, 'aria-hidden': 'true' }, svg);
+          g.innerHTML = `<g class="appare"><circle r="62" class="fondo"/><g class="figura" transform="translate(0 -12) scale(.82)">${DISEGNI[FORME[f][0]]}</g><text y="40" class="scritta">${FORME[f][0]}!</text></g>`;
+          setTimeout(() => g.remove(), 1600);
+        }
 
         cella = null; presi = [];
         const pt = aggiorna();
