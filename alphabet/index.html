@@ -858,21 +858,28 @@ try{
   sc.background=sky;sc.fog=new T.Fog(sky,14,50);sc.add(new T.HemisphereLight(0xfff4e0,0x9a7a58,.45));
   sc.add(new T.AmbientLight(0xffffff,.55));const dl=new T.DirectionalLight(0xffffff,.8);sc.add(dl);
   const grp=new T.Group();sc.add(grp);
-  const U={ta:{value:null},tb:{value:null},t:{value:0},ra:{value:0},rb:{value:0},sa:{value:1},sb:{value:1},dep:{value:.16},L:{value:new T.Vector3(.4,.5,.8).normalize()},col:{value:new T.Color()}};
+  const U={ta:{value:null},tb:{value:null},t:{value:0},ra:{value:0},rb:{value:0},sa:{value:1},sb:{value:1},dep:{value:.22},L:{value:new T.Vector3(.4,.5,.8).normalize()},col:{value:new T.Color()}};
   const COMMON=`uniform sampler2D ta,tb;uniform float t,ra,rb,sa,sb,dep;
   vec2 tr(vec2 uv,float r,float s){vec2 p=uv-.5;float c=cos(r),q=sin(r);p=vec2(c*p.x+q*p.y,-q*p.x+c*p.y);p.x/=s;return p+.5;}
   float sd(sampler2D x,vec2 u){if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)return 1.;return texture2D(x,u).r*2.-1.;}
-  float H(vec2 uv){float d=mix(sd(ta,tr(uv,ra,sa)),sd(tb,tr(uv,rb,sb)),t);float k=clamp(-d/.2,0.,1.);return 1.-(1.-k)*(1.-k);}`;
+  float H(vec2 uv){float d=mix(sd(ta,tr(uv,ra,sa)),sd(tb,tr(uv,rb,sb)),t);float k=clamp(-d/.3,0.,1.);return 1.-(1.-k)*(1.-k);}
+  float SD(vec2 uv){return mix(sd(ta,tr(uv,ra,sa)),sd(tb,tr(uv,rb,sb)),t);}
+  float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`;
   const mat=new T.ShaderMaterial({uniforms:U,
     vertexShader:COMMON+`varying vec2 vUv;void main(){vUv=uv;vec3 p=position;p.z+=H(uv)*dep;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
     fragmentShader:COMMON+`uniform vec3 L,col;varying vec2 vUv;
     void main(){float e=1./512.,h=H(vUv);if(h<.004)discard;
       float hx=H(vUv+vec2(e,0.))-H(vUv-vec2(e,0.)),hy=H(vUv+vec2(0.,e))-H(vUv-vec2(0.,e));
       vec3 n=normalize(vec3(-hx*dep/(2.*e*2.4),-hy*dep/(2.*e*2.4),1.));
-      float dif=max(dot(n,L),0.);vec3 hv=normalize(L+vec3(0.,0.,1.));float sp=pow(max(dot(n,hv),0.),40.)*.35;
-      vec3 c=col*(.38+.75*dif)*(.82+.18*smoothstep(.6,1.,h))+sp;
+      float dif=max(dot(n,L),0.);vec3 hv=normalize(L+vec3(0.,0.,1.));float sp=pow(max(dot(n,hv),0.),40.)*.3;
+      float ao=mix(.55,1.,smoothstep(0.,.9,h)),rim=pow(1.-n.z,2.)*.22,gr=(hs(floor(vUv*700.))-.5)*.07;
+      vec3 c=col*(.36+.78*dif)*ao*(1.+gr)+sp+rim*vec3(1.,.96,.9);
       gl_FragColor=vec4(c,1.);}`});
-  grp.add(new T.Mesh(new T.PlaneGeometry(W,W,360,360),mat));
+  grp.add(new T.Mesh(new T.PlaneGeometry(W,W,480,480),mat));
+  // soft shadow behind the letter, cast away from the light, from the same distance field
+  const shm=new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:COMMON+`uniform vec3 L;varying vec2 vUv;void main(){vec2 u=(vUv-.5)*1.12+.5+L.xy*.05;float d=SD(u);gl_FragColor=vec4(.25,.17,.08,(1.-smoothstep(-.3,.4,d))*.4);}`});
+  const shp=new T.Mesh(new T.PlaneGeometry(W*1.12,W*1.12),shm);shp.position.z=-.18;shp.renderOrder=-1;grp.add(shp);
   // an abstract field of signs: each stretch of the journey is a cloud of that era's shapes, flown through as V grows
   const field=new T.Group();sc.add(field);
   const ctex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.anisotropy=r.capabilities.getMaxAnisotropy();return t};
