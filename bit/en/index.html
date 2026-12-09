@@ -325,10 +325,10 @@ body[data-path=A] .de{fill:var(--de-a);animation-duration:.5s}
 .mi:hover{background:var(--soft)}.mi:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
 .mi svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.mi .f{fill:currentColor}
 .mi .lang{display:inline-grid;place-items:center;width:22px;font-size:13px}
-body[data-st="3"] .make,body[data-st="4"] .make,body[data-st="5"] .make{font-size:18px;padding:8px 16px;border-radius:16px;box-shadow:0 4px 0 var(--navy)}
-body[data-st="3"] .make svg,body[data-st="4"] .make svg,body[data-st="5"] .make svg{width:24px;height:30px}
+body[data-st="3"] .make,body[data-st="4"] .make{font-size:18px;padding:8px 16px;border-radius:16px;box-shadow:0 4px 0 var(--navy)}
+body[data-st="3"] .make svg,body[data-st="4"] .make svg{width:24px;height:30px}
 .saud{flex-wrap:wrap}.pill2{white-space:nowrap}
-.tiles{grid-auto-flow:row dense}
+body:is([data-st="1"],[data-st="2"]) .tiles{grid-auto-flow:row dense}
 @media(max-width:1099px){
  .stagein{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--sp-2) var(--sp-3);align-items:center;margin-top:var(--sp-2)}
  .scenewrap{display:contents}
@@ -360,6 +360,26 @@ body[data-st="3"] .make svg,body[data-st="4"] .make svg,body[data-st="5"] .make 
  main.band.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:var(--sp-4);width:100%;max-width:1240px;margin:0}
  #scene{max-height:42vh}
 }
+/* disegnini: un'icona per ogni riquadro e una pila che cresce di un disegno per cifra */
+.xo{stroke:var(--navy);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.xy{fill:var(--mustard)}.xc{fill:var(--coral)}.xm{fill:var(--mint)}.xa{fill:var(--aqua)}.xl{fill:var(--lilac)}.xp{fill:var(--peach)}.xw{fill:var(--white)}.xn{fill:var(--navy)}.xn0,.xw0{fill:none}.xq{fill:currentColor}.xk{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}.xw0{stroke:var(--white);stroke-width:1.6;stroke-linecap:round}
+.tile .tl{display:flex;align-items:center;gap:8px}
+.ti{width:32px;height:32px;flex:none;color:var(--coral)}
+.pile{display:flex;flex-wrap:wrap;row-gap:4px;align-items:flex-end;min-height:28px;padding-left:8px;color:var(--coral)}
+.pile svg{width:24px;height:24px;margin-left:-8px;flex:none;filter:drop-shadow(0 2px 0 color-mix(in oklch,var(--navy) 35%,transparent))}
+.pile svg:nth-child(odd){translate:0 -3px}
+.pile svg.nw{animation:pilein .4s var(--ease-out)}
+@keyframes pilein{from{transform:translateY(-12px) scale(.4);opacity:0}}
+.qc{gap:12px}
+.qc span{width:52px;height:52px;border:0;border-radius:0;background:none;color:color-mix(in oklch,var(--coral) calc(100% - var(--q,0.5)*100%),var(--mint));transform:scale(calc(.82 + var(--q,0.5)*.18))}
+.qc span svg{width:100%;height:100%}
+.qg{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-3);align-items:center;margin:var(--sp-2) 0 var(--sp-3)}
+.qg svg{width:132px;height:76px;overflow:visible}
+.qg .ndl{transform-origin:66px 66px;transform:rotate(var(--a,0deg));transition:transform .12s linear}
+.qg b{display:block;font:700 22px var(--font-display);font-variant-numeric:tabular-nums}
+.qg b.up{color:var(--up)}.qg b.dn{color:var(--dn)}
+.qg small{color:var(--muted);font-size:14px}
+button.btn.qgo{box-shadow:0 4px 0 var(--navy),0 0 0 5px var(--mint)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </style>
@@ -371,6 +391,19 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <rect x="13" y="13" width="14" height="4" fill="#fff" opacity=".75"/><rect x="13" y="21" width="14" height="4" fill="#fff" opacity=".75"/>
     <rect x="12" y="2" width="16" height="6" fill="#fff" stroke="#1b2340" stroke-width="2.5"/>
   </symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="xo xy"/><circle cx="12" cy="12" r="5.6" class="xo xn0" opacity=".45"/><path d="M12 8.6v6.8" class="xo xn0"/></symbol>
+  <symbol id="i-yarn" viewBox="0 0 24 24"><circle cx="11" cy="12" r="8.5" class="xo xc"/><path d="M4 9.5q7 .5 12.5 7.5M3.2 13.8q7-4 14.8-2.6M8.2 4.2q5 6 2.6 16.2M18.5 17.5q2.5 2.5 4.5.5" class="xo xn0"/></symbol>
+  <symbol id="i-earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="xo xa"/><path d="M6.5 8q3-1.2 4.2 1.4t-1.6 4.6q-3.2 0-3.6-2.2zM14 13.2q3.2-1 4.6 1.4q-1 3-4 3.6q-1.2-2.4-.6-5z" class="xo xm"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M6 7.5h12l-1.2 13H7.2z" class="xo xm"/><path d="M4 7.5h16M10 4h4" class="xk"/><path d="M10 11v6M14 11v6" class="xo xn0"/></symbol>
+  <symbol id="i-rock" viewBox="0 0 24 24"><path d="M3.5 17l3-7 5.5-3.4 5.2 2 3.3 6.2-3 4.2H6.5z" class="xo xl"/><path d="M12 6.6l-1 6.4 6.2 2.2" class="xo xn0"/></symbol>
+  <symbol id="i-spool" viewBox="0 0 24 24"><rect x="9" y="6" width="6" height="12" class="xo xc"/><path d="M9 9.2h6M9 12h6M9 14.8h6" class="xo xn0"/><rect x="6.5" y="3" width="11" height="3.2" rx="1.2" class="xo xp"/><rect x="6.5" y="17.8" width="11" height="3.2" rx="1.2" class="xo xp"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M4.8 19.2l2.1-2.1M17.1 6.9l2.1-2.1" class="xk"/><circle cx="12" cy="12" r="5.2" class="xo xy"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><path d="M8.5 1.5v3M12 1.5v3M15.5 1.5v3M8.5 19.5v3M12 19.5v3M15.5 19.5v3M1.5 8.5h3M1.5 12h3M1.5 15.5h3M19.5 8.5h3M19.5 12h3M19.5 15.5h3" class="xk"/><rect x="4.5" y="4.5" width="15" height="15" rx="3" class="xo xq"/><circle cx="9.6" cy="10.6" r="1.3" class="xn"/><circle cx="14.4" cy="10.6" r="1.3" class="xn"/><path d="M9.4 14.6q2.6 1.8 5.2 0" class="xo xn0"/></symbol>
+  <symbol id="i-probe" viewBox="0 0 24 24"><path d="M12 7.6V4" class="xk"/><circle cx="12" cy="3.4" r="1.4" class="xo xy"/><rect x="1.6" y="10" width="5" height="4" rx=".8" class="xo xa"/><rect x="17.4" y="10" width="5" height="4" rx=".8" class="xo xa"/><path d="M6.6 12h1.4M16 12h1.4" class="xk"/><rect x="8" y="7.6" width="8" height="8.8" rx="2.4" class="xo xw"/><circle cx="12" cy="12" r="1.8" class="xa"/></symbol>
+  <symbol id="i-rebel" viewBox="0 0 24 24"><path d="M12 7.6V4" class="xk"/><circle cx="12" cy="3.4" r="1.4" class="xo xc"/><rect x="1.6" y="10" width="5" height="4" rx=".8" class="xo xn"/><rect x="17.4" y="10" width="5" height="4" rx=".8" class="xo xn"/><path d="M6.6 12h1.4M16 12h1.4" class="xk"/><rect x="8" y="7.6" width="8" height="8.8" rx="2.4" class="xo xc"/><path d="M9.6 10.6l2 1.2M14.4 10.6l-2 1.2M10 14.4h4" class="xo xn0"/></symbol>
+  <symbol id="i-scope" viewBox="0 0 24 24"><path d="M14.6 14.6l6.2 6.2" class="xk" style="stroke-width:3.4"/><circle cx="10" cy="10" r="6.6" class="xo xa"/><path d="M7 8.6q1.2-2.2 3.6-2.2" class="xo xw0"/></symbol>
+  <symbol id="i-galaxy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" class="xo xl"/><path d="M12 12a1.8 1.8 0 1 1 3.6 0a3.6 3.6 0 1 1-7.2 0a5.4 5.4 0 1 1 10.8 0" class="xo xn0"/><circle cx="6" cy="6.6" r=".9" class="xw"/><circle cx="18" cy="17.6" r=".9" class="xw"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.6 3.4a5 5 0 0 0-4.8 6.6l-6.3 6.3a2.2 2.2 0 0 0 3.1 3.1l6.3-6.3A5 5 0 0 0 19.6 7.6l-3 .9-2.2-2.2z" class="xo xp"/></symbol>
   <symbol id="face" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="currentColor" stroke="#1b2340" stroke-width="2"/><circle cx="7" cy="8" r="1.3" fill="#1b2340"/><circle cx="13" cy="8" r="1.3" fill="#1b2340"/><path d="M6.5 12.5Q10 15.5 13.5 12.5" stroke="#1b2340" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -456,8 +489,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   </section>
 
   <section class="card" data-show="quanto">
-    <div class="ch"><span class="emb" style="--hue:var(--aqua)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><h2>Quantum computer</h2></div><p>Press “Compute” when the chips are bright: if they’re dark you lose ideas!</p>
+    <div class="ch"><span class="emb" style="--hue:var(--aqua)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><h2>Quantum computer</h2></div><p>Press “Compute” when the chips are green and the needle points right: if they’re red you lose ideas!</p>
     <div class="qc" id="qc"></div>
+    <div class="qg"><svg viewBox="0 0 132 76" role="img" aria-label="Quantum computer needle"><path d="M10 66A56 56 0 0 1 66 10" fill="none" style="stroke:var(--coral)" stroke-width="14"/><path d="M66 10A56 56 0 0 1 122 66" fill="none" style="stroke:var(--mint)" stroke-width="14"/><g class="ndl" id="qndl"><path d="M66 66V18" class="xk" style="stroke-width:5"/></g><circle cx="66" cy="66" r="7" class="xo xy"/></svg><div><b id="qnow">0</b><small><span style="color:var(--dn)">◀ lose ideas</span> · <span style="color:var(--up)">gain ideas ▶</span></small></div></div>
     <div class="bulk"><button class="btn red" data-act="qcalc">Compute!</button><button class="btn" data-act="qchip" id="bqchip">Buy chip</button></div>
   </section>
 
@@ -1006,14 +1040,20 @@ const TILES={
  <div class="tile wide"><span class="tl">Probe balance</span><div class="pw" id="t-pb"></div></div>`,
  5:()=>`<div class="tile"><span class="tl">Pieces of Bit taken apart</span><span class="tv" id="t-dis">0 of 6</span></div><div class="tile"><span class="tl">Socks still to make</span><span class="tv" id="t-last">0</span><small>by hand, one at a time</small></div>`};
 const prev={};
+/* disegnini sui riquadri: icona accanto al nome e, per le scorte, una pila con un disegno per ogni cifra */
+const TIC={coins:'i-coin',inv:'sock',wool:'i-yarn',mat:()=>S.path=='A'?'i-earth':'i-trash',mtl:'i-rock',fil:'i-spool',eff:'i-sun',cpu:'i-chip',probes:'i-probe',drift:'i-rebel',expl:'i-scope',conv:()=>S.path=='A'?'i-galaxy':'i-earth',dis:'i-wrench',last:'sock'};
+const PILE={coins:1,inv:1,wool:1,mtl:1,fil:1,probes:1,drift:1};
+const svgU=(h,c)=>`<svg class="${c}" viewBox="${h=='sock'?'0 0 40 50':'0 0 24 24'}" aria-hidden="true"><use href="#${h}"/></svg>`;
+function deco(){document.querySelectorAll('#tiles .tile').forEach(t=>{const v=t.querySelector('[id^="t-"]');if(!v)return;const k=v.id.slice(2),ic=TIC[k];if(!ic)return;const h=typeof ic=='function'?ic():ic,l=t.querySelector('.tl');if(l&&!l.querySelector('.ti'))l.insertAdjacentHTML('afterbegin',svgU(h,'ti'));if(PILE[k]&&!t.querySelector('.pile'))v.insertAdjacentHTML('afterend',`<span class="pile" data-k="${k}" data-h="${h}" title="One drawing for every digit of the number"></span>`)})}
+function piles(){document.querySelectorAll('#tiles .pile').forEach(p=>{const x=S[p.dataset.k]||0,n=x>=1?Math.min(12,Math.floor(Math.log10(x))+1):0,c=p.children.length;if(n==c)return;if(n<c){while(p.children.length>n)p.lastChild.remove()}else{for(let i=c;i<n;i++)p.insertAdjacentHTML('beforeend',svgU(p.dataset.h,i>=c&&c?'nw':''))}})}
 let lastU=performance.now();
 function u(){
  const now=performance.now(),du=Math.max(.05,(now-lastU)/1000);lastU=now;
- scene();
+ scene();piles();
  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
  set('lvtxt',(S.lv?LV[S.lv].n:'Level')+(UNI?' · '+(UNI+1)+'°':''));$('lvchip').title='Level'+(UNI?' · universe '+(UNI+1):'');document.querySelectorAll('[data-act=sound]').forEach(b=>b.setAttribute('aria-pressed',S.sound?'true':'false'));document.querySelectorAll('[data-act=music]').forEach(b=>b.setAttribute('aria-pressed',S.music!==0?'true':'false'));
  {const m=Math.floor(S.made),full=m<1e15?m.toLocaleString('en-US'):BigInt(m.toPrecision(15).replace(/\.|e\+\d+/g,'')+'0'.repeat(Math.max(0,Math.floor(Math.log10(m))-14))).toLocaleString('en-US');set('made',full);$('made').classList.toggle('long',m>=1e12);const e=Math.floor(Math.log10(Math.max(1,m))),h=m>=1e6?`${fmt(m)} · ${(m/10**e).toLocaleString('en-US',{maximumFractionDigits:1})} × 10<sup>${e}</sup>`:'';if($('madeS').innerHTML!=h)$('madeS').innerHTML=h}if(SHOW.hint())set('hint',hint());
- const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());for(const k in prev)delete prev[k]}
+ const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());deco();for(const k in prev)delete prev[k]}
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
  if(S.st<3){
   set('t-coins',fmt(S.coins));sm('coins',S.coins);
@@ -1041,7 +1081,7 @@ function u(){
  set('trust',S.trust);set('next','next point at '+fmt(S.next)+' socks');set('proc',S.proc);set('mem',S.mem);dis('bproc',S.trust<1);dis('bmem',S.trust<1);
  set('proctxt',fmt(S.proc*10*LV[S.lv||'high'].sp)+' ideas per second');set('memtxt','holds up to '+fmt(S.mem*1000)+' ideas');
  set('ideas',fmt(S.ideas));set('maxi',fmt(S.mem*1000));$('ideam').style.width=Math.min(100,S.ideas/S.mem/10)+'%';set('cr',fmt(S.cr));set('yomi',fmt(S.yomi));
- if(done('quanto')){const qc=$('qc');if(qc.children.length!=S.qn)qc.innerHTML='<span></span>'.repeat(S.qn);const t=performance.now()/1000;[...qc.children].forEach((e,i)=>e.style.opacity=.15+.85*(Math.sin(t*(.6+i*.17)+i*1.7)+1)/2);
+ if(done('quanto')){const qc=$('qc');if(qc.children.length!=S.qn)qc.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"/></svg></span>'.repeat(S.qn);const t=performance.now()/1000;[...qc.children].forEach((e,i)=>e.style.setProperty('--q',((Math.sin(t*(.6+i*.17)+i*1.7)+1)/2).toFixed(2)));{const v=qsum(),g=v*150*LV[S.lv].sp*S.qn,n=$('qnow');$('qndl').style.setProperty('--a',(v*90).toFixed(1)+'deg');n.textContent=(g>=0?'+':'−')+fmt(Math.abs(g));n.className=g>=0?'up':'dn';document.querySelector('[data-act=qcalc]').classList.toggle('qgo',v>.3)}
   set('bqchip',S.qn>=10?'All chips installed':`Buy chip (${fmt(cost.qchip())} ideas)`);dis('bqchip',S.ideas<cost.qchip()||S.qn>=10)}
  const CH=['lanapf','ritorno','ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,2)],key=av.map(p=>p.id+(p.m||0)+(p.cr||0)+(p.ft?totT():'')).join();
  const lab=p=>[p.i&&fmt(sc(p.i))+' ideas',p.cr&&fmt(sc(p.cr))+' creativity',p.m&&fmt(p.m)+' coins',p.ft&&fmt(Math.min(totT(),sc(p.ft)))+' / '+fmt(sc(p.ft))+' trust',p.tc&&p.tc+' trust',p.y&&fmt(sc(p.y))+' strategy'].filter(Boolean).join(', ');
