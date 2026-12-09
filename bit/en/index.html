@@ -1047,7 +1047,10 @@ const totT=()=>S.trust+S.proc+S.mem,addT=n=>{S.trust+=Math.max(0,Math.min(n,100-
 const ppFree=()=>S.pp-Object.values(S.ps).reduce((a,b)=>a+b,0);
 const qsum=()=>{let s=0;for(let i=0;i<S.qn;i++)s+=Math.sin(performance.now()/1000*(.6+i*.17)+i*1.7);return S.qn?s/S.qn:0};
 let prodCache=0;
-document.addEventListener('click',e=>{try{ac=ac||new AudioContext();ac.resume()}catch(x){}
+/* audio sul telefono: su iPhone la musica suona anche col tasto silenzioso, e riparte dopo un'interruzione */
+const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback';if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const b=ac.createBufferSource();b.buffer=ac.createBuffer(1,1,22050);b.connect(ac.destination);b.start(0)}if(ac.state!='running')ac.resume()}catch(x){}};
+['pointerdown','touchend','keydown'].forEach(t=>document.addEventListener(t,unlock,{passive:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac&&ac.state!='running')ac.resume().catch(()=>{})});
+document.addEventListener('click',e=>{unlock();
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;ACT[b.dataset.act](b.dataset.arg,e)});
 $('think').addEventListener('input',e=>S.think=+e.target.value);
 
