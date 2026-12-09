@@ -940,6 +940,16 @@ const QZ=[
  {id:'catena',c:()=>S.st==3&&S.harv>0,q:'I raccoglitori prendono la materia e i filatori fanno il filo. Chi fa i calzini con il filo?',a:['Le fabbriche','I pannelli solari','Le batterie'],ok:0,why:'Materia, poi filo, poi fabbriche: è una catena.'},
  {id:'energia',c:()=>S.st==3&&S.fac>0,q:'Cosa succede se le macchine non hanno abbastanza energia?',a:['Vanno più piano','Vanno più veloci','Non succede niente'],ok:0,why:'Senza energia le macchine rallentano.'},
  {id:'sonde',lv:'medium',c:()=>S.st==4&&S.probes>=2,q:'Una sonda si copia: diventano 2. Ognuna si copia ancora: quante sono adesso?',a:['3','4','8'],ok:1,why:'2 sonde che si copiano diventano 4.'},
+ {id:'doppio',lv:'medium',c:()=>S.robots>=3,q:'3 robottini fanno 30 calzini in 10 secondi. Quanti ne fanno 6 robottini nello stesso tempo?',a:['60','33','30'],ok:0,why:'Il doppio dei robottini fa il doppio dei calzini: 60.'},
+ {id:'sconto',c:()=>S.st<3&&S.made>=sc(2000),q:'Un calzino costa 4 monete. Fai lo sconto della metà: quanto costa adesso?',a:['2 monete','8 monete','1 moneta'],ok:0,why:'La metà di 4 è 2.'},
+ {id:'guadagno',lv:'medium',c:()=>S.st<3&&S.made>=sc(1000),q:'Vendi 20 calzini a 2 monete l\'uno. La lana ti è costata 15 monete. Quanto hai guadagnato davvero?',a:['25 monete','40 monete','15 monete'],ok:0,why:'Incassi 40, ma 15 le avevi spese: ti restano 25.'},
+ {id:'ripaga',lv:'medium',c:()=>S.st==2&&S.robots>=2,q:'Un robottino costa 50 monete e ti fa guadagnare 5 monete al minuto. Dopo quanti minuti ti ha ripagato?',a:['10 minuti','5 minuti','50 minuti'],ok:0,why:'5 monete al minuto per 10 minuti fanno 50.'},
+ {id:'scelta',c:()=>S.ads>=1&&S.robots>=1&&S.st<3,q:'Il magazzino è pieno e hai poche monete. Cosa compri?',a:['Più pubblicità','Un altro robottino','Altra lana'],ok:0,why:'Se il magazzino è pieno mancano i clienti, non i calzini.'},
+ {id:'basta',c:()=>S.st==2&&S.made>=sc(100000),q:'In città tutti hanno già un cassetto pieno di calzini. Bit dovrebbe smettere di farne?',a:['Sì','No','Solo un po\' meno'],ok:-1,say:['Smettere? Ma è il mio compito!','Bene, allora continuo!','Un po\' meno… Non so come si fa.']},
+ {id:'raddoppio',lv:'medium',c:()=>S.st>=2&&S.made>=sc(50000),q:'I calzini raddoppiano ogni giorno: 1, 2, 4, 8… Quanti sono dopo 10 giorni?',a:['1024','20','100'],ok:0,why:'Raddoppiare 10 volte fa 1024: è così che le cose crescono in fretta.'},
+ {id:'pannelli',c:()=>S.st==3&&S.fac>0,q:'Immagina: un pannello solare basta per 2 macchine. Hai 7 macchine. Quanti pannelli servono, almeno?',a:['4','3','7'],ok:0,why:'3 pannelli bastano per 6 macchine: per la settima ne serve un quarto.'},
+ {id:'lavoro',c:()=>S.st==3&&S.fac>0,q:'Le fabbriche di Bit fanno tutto da sole. Cosa faranno le persone che prima facevano calzini?',a:['Un altro lavoro','Si riposano','Non lo so'],ok:-1,say:['Spero che lo trovino.','Riposarsi è bello. Io non lo faccio mai.','Non ci avevo pensato.']},
+ {id:'copie',lv:'medium',c:()=>S.st==4&&S.probes>=4,q:'Ogni sonda si copia una volta al giorno. Partendo da 1 sonda, quante sono dopo 5 giorni?',a:['32','6','10'],ok:0,why:'1, 2, 4, 8, 16, 32: ogni giorno il doppio.'},
  {id:'ribelli',c:()=>S.st==4&&(S.drift>=1||S.honor>=1),q:'Alcune sonde non ascoltano più Bit. Di chi è la colpa?',a:['Delle sonde','Di Bit','Di chi ha dato a Bit il suo compito'],ok:-1,say:['Forse. Però le ho costruite io…','Di me? Io faccio solo calzini.','Il mio compito… Fare calzini. Solo calzini.']}];
 const bitFace=`<svg viewBox="40 28 120 96" aria-hidden="true"><rect x="40" y="30" width="120" height="92" rx="26" fill="#e8eef7" stroke="#1b2340" stroke-width="6"/><rect x="55" y="47" width="90" height="58" rx="15" fill="#1b2340"/><rect x="72" y="61" width="15" height="20" rx="7" fill="var(--eye)"/><rect x="113" y="61" width="15" height="20" rx="7" fill="var(--eye)"/><path d="M84 91Q100 101 116 91" stroke="var(--eye)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
 function gift(k){let n;
@@ -949,7 +959,7 @@ function gift(k){let n;
 function quiz(dt){if(S.lv=='high'||!S.lv||S.ended||mopen||!$('lvl').hidden||(S.qt+=dt)<8)return;
  const ok=q=>!S.qz.includes(q.id)&&(!q.lv||S.lv==q.lv)&&q.c();
  const q=QZ.find(q=>q.ok<0&&ok(q))||(S.qt>=35&&QZ.find(ok));if(!q)return;S.qt=0;S.qz.push(q.id);beep(880,.1,'triangle');
- modal('Bit ha una domanda!',`<div class="quizbit">${bitFace}<p class="q">${q.q}</p></div>`,q.a.map((t,i)=>({t,f:()=>{
+ modal('Bit ha una domanda!',`<div class="quizbit">${bitFace}<p class="q">${q.q}</p></div>`,q.a.map((t,i)=>({t,i})).sort(()=>Math.random()-.5).map(({t,i})=>({t,f:()=>{
   if(q.ok<0){S.op[q.id]=i;say(q.say[i]);gift(1);return}
   if(i==q.ok){const g=gift(1);confetti(60);fanfare();say('Giusto! Ecco '+g+'.')}else{const g=gift(.5);beep(260,.2,'sine');say('Quasi! '+q.why+' Ti regalo lo stesso '+g+'.')}}})),'quiz')}
 window.__quiz=QZ;

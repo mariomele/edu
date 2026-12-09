@@ -939,6 +939,16 @@ const QZ=[
  {id:'catena',c:()=>S.st==3&&S.harv>0,q:'Harvesters collect matter and spinners make thread. Who makes socks out of the thread?',a:['The factories','The solar panels','The batteries'],ok:0,why:'Matter, then thread, then factories: it’s a chain.'},
  {id:'energia',c:()=>S.st==3&&S.fac>0,q:'What happens if the machines don’t have enough energy?',a:['They go slower','They go faster','Nothing happens'],ok:0,why:'Without energy, machines slow down.'},
  {id:'sonde',lv:'medium',c:()=>S.st==4&&S.probes>=2,q:'A probe copies itself: now there are 2. Each one copies itself again: how many are there now?',a:['3','4','8'],ok:1,why:'2 probes that each copy themselves become 4.'},
+ {id:'doppio',lv:'medium',c:()=>S.robots>=3,q:'3 little robots make 30 socks in 10 seconds. How many do 6 robots make in the same time?',a:['60','33','30'],ok:0,why:'Twice the robots make twice the socks: 60.'},
+ {id:'sconto',c:()=>S.st<3&&S.made>=sc(2000),q:'A sock costs 4 coins. You take half off: how much does it cost now?',a:['2 coins','8 coins','1 coin'],ok:0,why:'Half of 4 is 2.'},
+ {id:'guadagno',lv:'medium',c:()=>S.st<3&&S.made>=sc(1000),q:'You sell 20 socks at 2 coins each. The yarn cost you 15 coins. How much did you really earn?',a:['25 coins','40 coins','15 coins'],ok:0,why:'You take in 40, but you had spent 15: 25 are left.'},
+ {id:'ripaga',lv:'medium',c:()=>S.st==2&&S.robots>=2,q:'A little robot costs 50 coins and earns you 5 coins a minute. After how many minutes has it paid for itself?',a:['10 minutes','5 minutes','50 minutes'],ok:0,why:'5 coins a minute for 10 minutes is 50.'},
+ {id:'scelta',c:()=>S.ads>=1&&S.robots>=1&&S.st<3,q:'The warehouse is full and you have few coins. What do you buy?',a:['More ads','Another robot','More yarn'],ok:0,why:'If the warehouse is full you are short of customers, not socks.'},
+ {id:'basta',c:()=>S.st==2&&S.made>=sc(100000),q:'Everyone in town already has a drawer full of socks. Should Bit stop making them?',a:['Yes','No','Just a bit fewer'],ok:-1,say:['Stop? But it is my job!','Good, then I will keep going!','A bit fewer… I do not know how.']},
+ {id:'raddoppio',lv:'medium',c:()=>S.st>=2&&S.made>=sc(50000),q:'The socks double every day: 1, 2, 4, 8… How many after 10 days?',a:['1024','20','100'],ok:0,why:'Doubling 10 times gives 1024: that is how things grow so fast.'},
+ {id:'pannelli',c:()=>S.st==3&&S.fac>0,q:'Imagine one solar panel powers 2 machines. You have 7 machines. How many panels do you need, at least?',a:['4','3','7'],ok:0,why:'3 panels cover 6 machines: the seventh needs a fourth.'},
+ {id:'lavoro',c:()=>S.st==3&&S.fac>0,q:'Bit’s factories do everything by themselves. What will the people who used to make socks do?',a:['Another job','Rest','I don’t know'],ok:-1,say:['I hope they find one.','Resting is nice. I never do it.','I had not thought about that.']},
+ {id:'copie',lv:'medium',c:()=>S.st==4&&S.probes>=4,q:'Each probe copies itself once a day. Starting from 1 probe, how many after 5 days?',a:['32','6','10'],ok:0,why:'1, 2, 4, 8, 16, 32: double every day.'},
  {id:'ribelli',c:()=>S.st==4&&(S.drift>=1||S.honor>=1),q:'Some probes don’t listen to Bit anymore. Whose fault is it?',a:['The probes’','Bit’s','Whoever gave Bit its job'],ok:-1,say:['Maybe. But I’m the one who built them…','Mine? I just make socks.','My job… Make socks. Only socks.']}];
 const bitFace=`<svg viewBox="40 28 120 96" aria-hidden="true"><rect x="40" y="30" width="120" height="92" rx="26" fill="#e8eef7" stroke="#1b2340" stroke-width="6"/><rect x="55" y="47" width="90" height="58" rx="15" fill="#1b2340"/><rect x="72" y="61" width="15" height="20" rx="7" fill="var(--eye)"/><rect x="113" y="61" width="15" height="20" rx="7" fill="var(--eye)"/><path d="M84 91Q100 101 116 91" stroke="var(--eye)" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
 function gift(k){let n;
@@ -948,7 +958,7 @@ function gift(k){let n;
 function quiz(dt){if(S.lv=='high'||!S.lv||S.ended||mopen||!$('lvl').hidden||(S.qt+=dt)<8)return;
  const ok=q=>!S.qz.includes(q.id)&&(!q.lv||S.lv==q.lv)&&q.c();
  const q=QZ.find(q=>q.ok<0&&ok(q))||(S.qt>=35&&QZ.find(ok));if(!q)return;S.qt=0;S.qz.push(q.id);beep(880,.1,'triangle');
- modal('Bit has a question!',`<div class="quizbit">${bitFace}<p class="q">${q.q}</p></div>`,q.a.map((t,i)=>({t,f:()=>{
+ modal('Bit has a question!',`<div class="quizbit">${bitFace}<p class="q">${q.q}</p></div>`,q.a.map((t,i)=>({t,i})).sort(()=>Math.random()-.5).map(({t,i})=>({t,f:()=>{
   if(q.ok<0){S.op[q.id]=i;say(q.say[i]);gift(1);return}
   if(i==q.ok){const g=gift(1);confetti(60);fanfare();say('Right! Here you go: '+g+'.')}else{const g=gift(.5);beep(260,.2,'sine');say('Almost! '+q.why+' Here are '+g+' anyway.')}}})),'quiz')}
 window.__quiz=QZ;
