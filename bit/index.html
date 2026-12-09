@@ -465,14 +465,14 @@ html{touch-action:manipulation}
 /* tutte le fasi: riquadri compatti */
 .tiles>.tile{flex:1 1 128px;padding:12px;gap:2px;border-radius:16px}
 .tiles>.tile.wide{flex:2 1 250px}
-.tiles .tile .tl{font-size:14px;gap:8px}.tiles .ti{width:24px;height:24px}
+.tiles .tile .tl{font-size:14px;gap:var(--sp-1)}.tiles .ti{width:24px;height:24px}
 .tiles .tv{font-size:clamp(20px,2vw,26px);overflow-wrap:normal;word-break:normal}
 .tiles .r,.tiles .tile small{font-size:13px}
 .tiles .pile{min-height:0}.tiles .pile svg{width:18px;height:18px}
 .tiles>.tgrp{display:none}.tiles>.tile:has(.meter):not(.wide){flex-basis:180px}
 .tiles .meter{height:12px;border-width:2px}
 /* fasi 1-2: i riquadri di base, compatti */
-.tiles>.tile.k12{flex:1 1 104px;padding:12px;gap:2px;border-radius:16px}
+.tiles>.tile.k12{flex:1 1 112px;padding:12px;gap:2px;border-radius:16px}
 .tiles>.tile.k12.wide{flex:2 1 250px}
 .k12 .tl{font-size:14px;gap:8px}.k12 .ti{width:24px;height:24px}
 .k12 .tv{font-size:clamp(22px,2.2vw,28px)}
@@ -494,7 +494,7 @@ html{touch-action:manipulation}
  .brand h1{font-size:18px;white-space:nowrap}.brand svg{width:22px}
  .stage #hint{display:none}
  .kbar{flex-wrap:wrap;overflow:visible;justify-content:center;gap:var(--sp-1);padding-bottom:var(--sp-2)}
- .kbar .kc{padding:2px 6px 2px 2px;font-size:13px;min-height:32px;gap:2px;border-width:1px}
+ .kbar .kc{padding:4px 8px 4px 4px;font-size:13px;min-height:32px;gap:2px;border-width:1px}
  .kbar .kc svg{width:20px;height:20px}
  .kbar .kb{width:24px;height:24px;font-size:15px}
  #lvtxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -511,6 +511,22 @@ html{touch-action:manipulation}
 @media(max-width:419px){.tbtn>.pill,.tgrp>*{min-width:40px;min-height:40px}.brand h1{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
+/* telefono: scorrendo, la scena si riduce a numero, pulsante e contatori */
+@media(max-width:599px){body.cmp .maker{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--sp-3);padding-bottom:var(--sp-2)}body.cmp .maker>*{grid-column:1}body.cmp .big{font-size:min(32px,calc((100cqi - 190px) / (var(--n,4) * .6)))}body.cmp .maker .make{grid-column:2;grid-row:1/span 3;margin:0;padding:8px 16px}body.cmp .scenewrap,body.cmp .stage .bubble,body.cmp .hint,body.cmp .lbl,body.cmp .big:not(.xl)+.madeS{display:none}}
+/* telefono: il numero sta nel riquadro; oltre il miliardo parla in parole (260 bilioni) */
+@media(max-width:599px){.big{font-size:min(clamp(28px,16cqi,60px),calc(100cqi / (var(--n,4) * .6)))}.big.xl{display:none}.big.xl+.madeS{font:700 clamp(24px,15cqi,32px)/1.1 var(--font-display);opacity:1}}
+.madeS .sci{display:block;font-size:.72em;font-weight:600;opacity:.75}
+@media(max-width:599px){.madeS .sci{display:none}}
+/* schede: una sfumatura dice che la fila continua */
+.quadro::before,.quadro::after{content:'';flex:none;width:40px;position:sticky;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s var(--ease-out)}
+.quadro::before{order:-1;left:0;margin-right:-40px;background:linear-gradient(90deg,var(--paper),transparent)}
+.quadro::after{order:99;right:0;margin-left:-40px;background:linear-gradient(270deg,var(--paper),transparent)}
+.quadro.ml::before,.quadro.mr::after{opacity:1}
+#bit:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+/* computer: i tre livelli in fila, tutto visibile senza scorrere */
+@media(min-width:720px) and (max-height:860px){.logo{font-size:64px}.shero>svg{width:130px;height:auto}}
+@media(min-width:720px){.splash{width:min(100%,760px)}.splash .box{max-width:none}.lvs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvs .lvb{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:2px}.lvs .lvb .socks{grid-row:auto;margin-bottom:var(--sp-1)}}
+@media(prefers-reduced-motion:reduce){.quadro::before,.quadro::after{transition:none}}
 </style>
 </head>
 <body>
@@ -1282,7 +1298,7 @@ function u(){
  scene();piles();kbar();
  document.querySelectorAll('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
  $('wmapb').hidden=!(MAP.done.length||UNI||SIM);set('lvtxt',(S.lv?LV[S.lv].n:'Livello')+(UNI?' · '+(UNI+1)+'°':''));$('lvchip').title='Livello'+(UNI?' · universo '+(UNI+1):'');document.querySelectorAll('[data-act=sound]').forEach(b=>b.setAttribute('aria-pressed',S.sound?'true':'false'));document.querySelectorAll('[data-act=music]').forEach(b=>b.setAttribute('aria-pressed',S.music!==0?'true':'false'));
- {const m=Math.floor(S.made),full=m<1e15?m.toLocaleString('it-IT'):BigInt(m.toPrecision(15).replace(/\.|e\+\d+/g,'')+'0'.repeat(Math.max(0,Math.floor(Math.log10(m))-14))).toLocaleString('it-IT');set('made',full);$('made').classList.toggle('long',m>=1e12);const e=Math.floor(Math.log10(Math.max(1,m))),h=m>=1e6?`${fmt(m)} · ${(m/10**e).toLocaleString('it-IT',{maximumFractionDigits:1})} × 10<sup>${e}</sup>`:'';if($('madeS').innerHTML!=h)$('madeS').innerHTML=h}if(SHOW.hint())set('hint',hint());
+ {const m=Math.floor(S.made),full=m<1e15?m.toLocaleString('it-IT'):BigInt(m.toPrecision(15).replace(/\.|e\+\d+/g,'')+'0'.repeat(Math.max(0,Math.floor(Math.log10(m))-14))).toLocaleString('it-IT');set('made',full);$('made').classList.toggle('long',m>=1e12);$('made').classList.toggle('xl',full.length>11);$('made').style.setProperty('--n',full.length);const e=Math.floor(Math.log10(Math.max(1,m))),h=m>=1e6?`${fmt(m)} <span class="sci">${(m/10**e).toLocaleString('it-IT',{maximumFractionDigits:1})} × 10<sup>${e}</sup></span>`:'';if($('madeS').innerHTML!=h)$('madeS').innerHTML=h}if(SHOW.hint())set('hint',hint());
  const tk=S.st<3?12:S.st+S.path;if(tk!=tilekey){tilekey=tk;$('tiles').innerHTML=tr(TILES[S.st<3?12:S.st]());deco();for(const k in prev)delete prev[k]}
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
  if(S.st<3){
@@ -1480,6 +1496,11 @@ let last=performance.now();
   const st=c=>['new','alert','ready'].filter(x=>c.classList.contains(x)),qk=vis.map(c=>CARDS.indexOf(c)+st(c).join('')+c.querySelector('h2').textContent).join('|');
   if(qk!=QK){QK=qk;Q.innerHTML=`<button type="button" class="qd qtop" data-act="top" aria-label="Riepilogo: torna in cima al cruscotto">${svgU('i-chart','')}Riepilogo</button>`+vis.map(c=>{const t=c.querySelector('h2').textContent,x=st(c),n=x.includes('alert')?' – '+ALR(c):x.includes('new')?' – '+TX.nw:'';return `<button type="button" class="qd ${x.join(' ')}" data-card="${CARDS.indexOf(c)}" aria-label="${t+n}"><span class="dot" aria-hidden="true"></span>${t}</button>`}).join('')}},400);
  Q.addEventListener('click',e=>{const b=e.target.closest('.qd');if(!b||b.dataset.card==null)return;const c=CARDS[+b.dataset.card];if(c.classList.contains('mini'))c.querySelector('.cbt').click();seen(c);c.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})})}
+/* telefono: oltre i primi 220px la scena diventa compatta (torna intera sotto i 60px) */
+{const mq=matchMedia('(max-width:599px)');let on=false;const f=()=>{const n=mq.matches&&(on?scrollY>60:scrollY>220);if(n!=on){on=n;document.body.classList.toggle('cmp',n)}};addEventListener('scroll',f,{passive:true});mq.addEventListener('change',f)}
+/* schede: sfumature ai bordi e scheda toccata al centro */
+{const Q=$('quadro'),e=()=>{Q.classList.toggle('ml',Q.scrollLeft>4);Q.classList.toggle('mr',Q.scrollLeft+Q.clientWidth<Q.scrollWidth-4)};Q.addEventListener('scroll',e,{passive:true});addEventListener('resize',e);new MutationObserver(e).observe(Q,{childList:true});
+ Q.addEventListener('click',ev=>{const b=ev.target.closest('.qd');if(b)Q.scrollTo({left:b.offsetLeft-(Q.clientWidth-b.offsetWidth)/2,behavior:RM?'auto':'smooth'})})}
 /* la scena resta fissa: su schermo stretto scorre via solo la barra in alto */
 {const st=$('stage'),tp=st.querySelector('.top'),R=document.documentElement.style,lay=()=>{const w=innerWidth>=1100,k=w?0:tp.offsetHeight+16;R.setProperty('--stick',-k+'px');R.setProperty('--stageh',w?'0px':(st.offsetHeight-k)+'px')};
  lay();addEventListener('resize',lay);if(window.ResizeObserver)new ResizeObserver(lay).observe(st)}
