@@ -4,12 +4,12 @@ Small interactive projects to learn by playing. · Piccoli progetti interattivi 
 
 ## cipolla — Il Gioco di Cipolla
 
-**English.** A game for kids, in English and Italian, about Carlo M. Cipolla's matrix and his laws of human stupidity. Funny stories, two questions (does whoever acts gain or lose? and the others?) and four mascots: clever, helpless, bandit and stupid. A mirror mode places the player's own choices on the matrix, and each type comes with what to do about it. It judges actions, not people.
+**English.** A game for kids, in English and Italian, about Carlo M. Cipolla's matrix and his laws of human stupidity. Funny stories, two questions (does whoever acts gain or lose? and the others?) and four mascots: clever, helpless, bandit and stupid. A mirror mode places the player's own choices on the matrix, and each type comes with what to do about it. In the Village mode the player runs a small village of villagers with secret types: they hand out jobs, watch what each action does for self and for all, send away the ones who cause damage and build the windmill by day 10. It judges actions, not people.
 
 - English: https://mariomele.github.io/edu/cipolla/en/
 - Italiano: https://mariomele.github.io/edu/cipolla/
 
-**Italiano.** Un gioco per bambini sulla matrice di Carlo M. Cipolla e le sue leggi fondamentali della stupidità umana. Storie buffe, due domande (chi agisce ci guadagna o ci perde? e gli altri?) e quattro mascotte: intelligente, sprovveduto, bandito e stupido. Lo specchio mette sulla matrice le scelte del giocatore, e per ogni tipo c'è cosa fare. Si giudicano le azioni, non le persone.
+**Italiano.** Un gioco per bambini sulla matrice di Carlo M. Cipolla e le sue leggi fondamentali della stupidità umana. Storie buffe, due domande (chi agisce ci guadagna o ci perde? e gli altri?) e quattro mascotte: intelligente, sprovveduto, bandito e stupido. Lo specchio mette sulla matrice le scelte del giocatore, e per ogni tipo c'è cosa fare. Nel Villaggio il giocatore guida un paesino di abitanti con un tipo segreto: dà i lavori, guarda cosa fa ogni azione per sé e per tutti, manda via chi fa danni e costruisce il mulino entro il giorno 10. Si giudicano le azioni, non le persone.
 
 ## bit — Bit Do Things
 

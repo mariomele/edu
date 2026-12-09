@@ -105,7 +105,7 @@ footer{color:#ffffffb0;padding:22px;text-align:center;font-size:14px}footer a{co
 <body>
 <header class="top">
   <a class="logo" href="#matrix"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#m-S"/></svg>Cipolla's Game</a>
-  <nav><a href="#matrix">Matrix</a><a href="#play">Play</a><a href="#mirror">Mirror</a><a href="#laws">Laws</a></nav>
+  <nav><a href="#matrix">Matrix</a><a href="#play">Play</a><a href="#mirror">Mirror</a><a href="#village">Village</a><a href="#laws">Laws</a></nav>
   <button class="snd" id="snd" aria-pressed="true">Sound: on</button>
   <a class="lang" href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a>
 </header>
@@ -138,6 +138,8 @@ footer{color:#ffffffb0;padding:22px;text-align:center;font-size:14px}footer a{co
   <div class="panel"><svg id="mx-mirror" class="mx" viewBox="0 0 400 400" role="img" aria-label="Matrix with your choices"></svg><p class="cap">Every dot is one of your choices. At the end, the star shows the average.</p></div>
   <div class="panel card" id="mirror" aria-live="polite"></div>
 </div></div></section>
+
+<section class="view" id="v-village" hidden></section>
 
 <section class="view" id="v-laws" hidden><div class="wrap">
   <h1>The 5 laws of stupidity</h1>
@@ -347,7 +349,7 @@ $('#laws').innerHTML=LAWS.map((l,i)=>`<article class="panel"><span class="n">${i
 $('#todo').innerHTML=['I','H','B','S'].map(k=>`<article class="panel tipo">${masc(k,72)}<div><h3>With a${k==='I'?'n':''} ${Q[k].n.toLowerCase()} action</h3><p>${Q[k].f}</p></div></article>`).join('');
 
 /* Views */
-const V=['matrix','play','mirror','laws'];
+const V=['matrix','play','mirror','village','laws'];
 function route(){
   stopSay();
   let v=location.hash.slice(1);if(!V.includes(v))v='matrix';
@@ -359,6 +361,7 @@ function route(){
 addEventListener('hashchange',route);route();
 }
 </script>
+<script src="../villaggio.js"></script>
 <script>
 // installed as an app: no pinch or double-tap zoom
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}
