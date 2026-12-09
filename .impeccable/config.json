@@ -29,6 +29,24 @@
         ],
         "createdAt": "2026-12-09T03:16:31.989Z",
         "reason": "Claude: the .stage scene (robot, clothesline, floor) is meant to stand on the bottom border; sides have max(4vw,16px) padding, checked in browser"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "cipolla/en/index.html"
+        ],
+        "createdAt": "2026-12-09T03:22:06.744Z",
+        "reason": "Claude: same .panel as the Italian page, padding clamp(16px,2.4vw,28px), checked in browser; detector misreads clamp()"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "bit/en/index.html"
+        ],
+        "createdAt": "2026-12-09T03:25:24.220Z",
+        "reason": "Claude: same .stage scene as the Italian page, it stands on its bottom border by design; checked in browser"
       }
     ]
   }

@@ -4,17 +4,19 @@ Small interactive projects to learn by playing. · Piccoli progetti interattivi 
 
 ## cipolla — Il Gioco di Cipolla
 
-**English.** A game for kids in Italian about Carlo M. Cipolla's matrix and his laws of human stupidity. Funny stories, two questions (does whoever acts gain or lose? and the others?) and four mascots: clever, helpless, bandit and stupid. A mirror mode places the player's own choices on the matrix, and each type comes with what to do about it. It judges actions, not people.
+**English.** A game for kids, in English and Italian, about Carlo M. Cipolla's matrix and his laws of human stupidity. Funny stories, two questions (does whoever acts gain or lose? and the others?) and four mascots: clever, helpless, bandit and stupid. A mirror mode places the player's own choices on the matrix, and each type comes with what to do about it. It judges actions, not people.
 
-- Gioca / Play: https://mariomele.github.io/edu/cipolla/
+- English: https://mariomele.github.io/edu/cipolla/en/
+- Italiano: https://mariomele.github.io/edu/cipolla/
 
 **Italiano.** Un gioco per bambini sulla matrice di Carlo M. Cipolla e le sue leggi fondamentali della stupidità umana. Storie buffe, due domande (chi agisce ci guadagna o ci perde? e gli altri?) e quattro mascotte: intelligente, sprovveduto, bandito e stupido. Lo specchio mette sulla matrice le scelte del giocatore, e per ogni tipo c'è cosa fare. Si giudicano le azioni, non le persone.
 
 ## bit — Bit Do Things
 
-**English.** An idle game for kids and teens in Italian: Bit, a robot with one job, makes socks, bricks or dresses. Price and demand, a stock market, a prisoner's dilemma tournament, quantum chips, lullaby drones, the Earth and space with self-replicating probes, then a quiet ending that makes you think about artificial intelligence. Three levels (up to 8, up to 16, 16+), with quizzes for the younger ones.
+**English.** An idle game for kids and teens, in English and Italian: Bit, a robot with one job, makes socks, bricks or dresses. Price and demand, a stock market, a prisoner's dilemma tournament, quantum chips, lullaby drones, the Earth and space with self-replicating probes, then a quiet ending that makes you think about artificial intelligence. Three levels (up to 8, up to 16, 16+), with quizzes for the younger ones.
 
-- Gioca / Play: https://mariomele.github.io/edu/bit/
+- English: https://mariomele.github.io/edu/bit/en/
+- Italiano: https://mariomele.github.io/edu/bit/
 
 **Italiano.** Un gioco incrementale per bambini e ragazzi: Bit, un robot con un solo compito, fa calzini, mattoncini o vestiti. Prezzo e richiesta, borsa, torneo del dilemma del prigioniero, computer quantistico, droni ninna-nanna, la Terra e lo spazio con le sonde che si copiano, e un finale che fa riflettere sull'intelligenza artificiale. Tre livelli (fino a 8 anni, fino a 16, dai 16), con quiz per i più piccoli.
 

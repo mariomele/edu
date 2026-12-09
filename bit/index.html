@@ -17,6 +17,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Il robot Bit lavora a maglia accanto a un cesto pieno di calzini, mattoncini e vestiti. Accanto, la scritta Bit Do Things e un contatore con mille miliardi di calzini fatti.">
+<link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/bit/">
+<link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/bit/en/">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bit Do Things">
@@ -233,6 +235,7 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 @keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-6deg)}12%{opacity:1;transform:scale(.94) rotate(2deg)}20%{transform:scale(1.04) rotate(-1deg)}28%,80%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:translateY(-30px) scale(.9)}}
 @media(max-width:480px){.shero{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </style>
 </head>
 <body>
@@ -248,7 +251,7 @@ body[data-st="3"] .mb,body[data-st="4"] .mb{animation:hover 1.6s var(--ease-in-o
 <section class="stage knit" id="stage">
   <div class="top">
     <div class="brand"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg><h1>Bit Do Things</h1></div>
-    <div class="tbtn"><button class="btn ghost" data-act="levels" id="lvchip">Livello</button><button class="btn ghost" data-act="sound" id="snd">Suono: sì</button><button class="btn ghost" data-act="music" id="mus">Musica: sì</button><button class="btn ghost" data-act="reset">Ricomincia</button></div>
+    <div class="tbtn"><button class="btn ghost" data-act="levels" id="lvchip">Livello</button><button class="btn ghost" data-act="sound" id="snd">Suono: sì</button><button class="btn ghost" data-act="music" id="mus">Musica: sì</button><button class="btn ghost" data-act="reset">Ricomincia</button><a class="btn ghost" href="en/" lang="en" hreflang="en">English</a></div>
   </div>
   <div class="stagein">
     <div class="scenewrap">
