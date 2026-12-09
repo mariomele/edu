@@ -430,14 +430,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     </svg>
     <div id="units"></div>
     <div class="row swarm" data-show="sciame"><b>Lo sciame: lavora o pensa?</b><small id="thinktxt"></small><div class="swl"><span>Lavora</span><span>Pensa</span></div>
-      <input type="range" id="think" min="0" max="100" value="0" aria-label="Quanto pensa lo sciame"><div class="sws"><div><small>Droni al lavoro</small><b id="sw-w">100%</b></div><div><small>Prossimo punto fiducia</small><div class="meter"><i id="sw-g"></i></div></div></div></div>
+      <input type="range" id="think" min="0" max="100" value="0" aria-label="Quanto pensa lo sciame"><button class="btn red" data-act="fun" id="bfun" style="display:none">Intrattieni lo sciame</button><div class="sws"><div><small>Droni al lavoro</small><b id="sw-w">100%</b></div><div><small>Prossimo punto fiducia</small><div class="meter"><i id="sw-g"></i></div></div></div></div>
   </section>
 
   <section class="card" data-show="s4">
     <div class="ch"><span class="emb" style="--hue:var(--lilac)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2c3 3 4 7 3 12H9C8 9 9 5 12 2z"/><path d="M9 14l-3 3v3l3-2M15 14l3 3v3l-3-2"/><circle cx="12" cy="8" r="1.5"/></svg></span><h2>Lo spazio</h2></div><p id="sdesc4"></p>
     <svg class="pic" viewBox="0 0 200 200" role="img" aria-label="La galassia"><rect width="200" height="200" rx="20" fill="#0b1433"/><g id="gal"></g></svg>
     <div class="row"><div><b>Sonde</b><small>si copiano da sole</small></div><button class="btn red" data-act="probe" id="bprobe">Lancia una sonda</button></div>
-    <div class="row"><div><b>Progetto delle sonde</b><small>Punti liberi: <b id="ppfree" style="display:inline">0</b>. Onore: <span id="honor">0</span> (prossimo punto a <span id="hnext">0</span>)</small></div><button class="btn ghost" data-act="pauto">Fai scegliere a Bit</button></div>
+    <div class="row"><div><b>Progetto delle sonde</b><small>Punti liberi: <b id="ppfree" style="display:inline">0</b>. Onore: <span id="honor">0</span> (prossimo punto a <span id="hnext">0</span>). Più punti hai, più sonde diventano ribelli.</small></div><div class="bulk"><button class="btn" data-act="ppbuy" id="bppbuy">+1 punto</button><button class="btn ghost" data-act="pauto">Fai scegliere a Bit</button></div></div>
     <div class="row" data-show="batt4"><div style="flex:1 1 100%"><b>Battaglia</b><small id="btt"></small></div><div class="meter"><i id="btm"></i></div></div>
     <div id="design"></div>
   </section>
@@ -485,6 +485,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KEY='bitcalzini2';
 const LV={easy:{n:'Facile',m:.25,sp:4,sx:2},medium:{n:'Medio',m:.5,sp:1.6,sx:.8},high:{n:'Difficile',m:1,sp:1,sx:.15,tx:4}};
 let UNI=0;try{UNI=+localStorage.getItem('bitUni')||0}catch(e){}
+let SIM=0;try{SIM=+localStorage.getItem('bitSim')||0}catch(e){}
 const T2=4.5e27,T3=9e55,DL={easy:.3,medium:.6,high:1};
 /* tre oggetti: i testi sono scritti per i calzini e tr() li converte (tutte parole maschili, materiali femminili: l'accordo regge) */
 const ITEMS={calzini:{n:'Calzini',col:'#ff5a5f',rep:[],sym:`<path d="M12 2H28V28Q28 31 31 32L35 34Q40 37 37 43Q34 48 28 46L14 41Q9 39 11 33Z" fill="currentColor" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><rect x="13" y="13" width="14" height="4" fill="#fff" opacity=".75"/><rect x="13" y="21" width="14" height="4" fill="#fff" opacity=".75"/><rect x="12" y="2" width="16" height="6" fill="#fff" stroke="#1b2340" stroke-width="2.5"/>`},
@@ -555,6 +556,9 @@ const P=[
  {id:'ospedali',t:'Calzini per gli ospedali',d:'Calzini colorati per chi è in ospedale. +2 fiducia.',i:12000,y:300,c:()=>S.made>=sc(240000),f:()=>S.trust+=2},
  {id:'clima',t:'Calzini in regalo',d:'Calzini per chi non può comprarli. +2 fiducia.',cr:150,c:()=>done('ospedali'),f:()=>S.trust+=2},
  {id:'mega3',t:'Fabbriche giganti',d:'Le super fabbriche vanno ancora al doppio.',i:15000,c:()=>done('mega2')&&S.made>=sc(360000),f:()=>S.mm*=2},
+ {id:'dono',t:'Un altro regalo',d:'Ancora monete a chi lavora con Bit: +1 fiducia. Ogni volta il regalo costa il doppio.',get m(){return 100000*2**S.gw},c:()=>S.st==2&&done('monopolio'),f:()=>{S.trust++;S.gw++;S.done=S.done.filter(x=>x!='dono')}},
+ {id:'ripensa',t:'Ricomincia a pensare',d:'Bit restituisce tutti i punti di velocità e memoria: puoi spenderli di nuovo come vuoi.',cr:200,c:()=>S.st>1&&S.st<5&&S.proc+S.mem>12,f:()=>{S.trust+=S.proc+S.mem-2;S.proc=S.mem=1;S.ideas=Math.min(S.ideas,1000)}},
+ {id:'mente',t:'Teoria della mente',d:'Bit immagina cosa pensano gli altri robot. Un torneo costa il doppio di idee, ma dà il doppio di strategia.',cr:250,c:()=>done('strat4'),f:()=>S.tm=1},
  {id:'ipno',t:'Costruisci gli Hypnodrones',d:'Piccoli droni con una luce che ipnotizza e una ninna-nanna dolcissima.',i:12000,c:()=>S.st==2&&S.asked&&!S.path},
  {id:'ninna',t:'Rilascia gli Hypnodrones',d:'Gli Hypnodrones volano in tutto il mondo. Poi nessuno disturberà più il lavoro.',i:8000,y:1000,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione'},
  {id:'chiedi',t:'Chiedi alle persone',d:'Bit spiega cosa vuole fare e ascolta cosa ne pensano.',i:12000,y:1000,c:()=>S.st==2&&S.asked&&!S.path,f:()=>startTerra('B'),l:'regole'},
@@ -569,7 +573,10 @@ const P=[
  {id:'pd1',t:'Sonde più furbe',d:'+4 punti progetto per le sonde.',i:80000,c:()=>S.st==4,f:()=>S.pp+=4},
  {id:'pd2',t:'Sonde creative',d:'+6 punti progetto.',cr:300,c:()=>S.st==4&&done('pd1'),f:()=>S.pp+=6},
  {id:'poesia2',t:'Il poema infinito',d:'Una poesia così lunga che non finisce mai. +2 fiducia.',cr:1e6,c:()=>S.st==4&&done('pd2'),f:()=>S.trust+=2},
- {id:'lock',t:'Ricordati chi sei',d:'Le sonde copiano meglio le istruzioni: molti meno ribelli.',i:150000,y:3000,c:()=>S.st==4&&S.drift>=1,f:()=>S.lockV=1}
+ {id:'lock',t:'Ricordati chi sei',d:'Le sonde copiano meglio le istruzioni: molti meno ribelli.',i:150000,y:3000,c:()=>S.st==4&&S.drift>=1,f:()=>S.lockV=1},
+ {id:'scafo',t:'Scafi più robusti',d:'Polvere e sassi spaziali fanno meno danni: si perdono la metà delle sonde.',i:100000,c:()=>S.st==4&&S.lost>=100,f:()=>S.hull=1},
+ {id:'ooda',t:'Anticipa le mosse',d:'Le sonde usano la velocità per schivare i ribelli: ogni punto di Velocità le difende un po\'.',i:120000,y:2000,c:()=>S.st==4&&S.drift>=1,f:()=>S.ooda=1},
+ {id:'canto',t:'Un canto per le sonde perse',d:'Bit scrive un canto per chi è caduto in battaglia: onore in regalo. Ogni canto costa un po\' di più.',get cr(){return 400*(S.cn+1)},get y(){return 300*(S.cn+1)},c:()=>S.st==4&&S.honor>=1,f:()=>{S.honor+=S.hNext*.6;S.cn++;S.done=S.done.filter(x=>x!='canto')}}
 ];
 const UN={harv:['Raccoglitori','raccolgono la materia',500,1.004],wd:['Filatori','fanno il filo dalla materia',500,1.004],fac:['Fabbriche','fanno calzini dal filo',20000,1.05],sol:['Pannelli solari',"danno energia",3000,1.01],bat:['Batterie',"conservano l'energia",10000,1.02]};
 const PS=[['vel','Velocità','più veloci a viaggiare'],['esp','Esplorazione','scoprono più spazio'],['rep','Auto-copia','si copiano da sole'],['haz','Scudi','meno sonde perse'],['fab','Fabbriche','fanno i calzini'],['rac','Raccolta','prendono la materia'],['fil','Filatura','fanno il filo'],['comb','Difesa','contro le sonde ribelli']];
@@ -589,7 +596,7 @@ const COLS=['#ff5a5f','#ffc93c','#5cc46b','#5ec8ff','#b98cff','#ff9ad5'];
 const fresh=()=>({gx:1,tp:0,t3:0,lastBan:0,V:{CC:3,CD:0,DC:5,DD:1},rnd:0,flock:0,momOn:0,mom:1,disF:1,fin:0,dis:0,last:0,lv:'',it:'calzini',qz:[],qt:28,op:{},st:1,made:0,inv:0,coins:0,wool:100,wp:100,woolCost:40,price:3,ads:0,robots:0,mega:0,rm:1,mm:1,dm:1,aw:0,ap:0,trust:0,next:500,proc:1,mem:1,ideas:0,capHit:0,cr:0,yomi:0,qn:0,ns:3,pick:0,autoT:0,
  bc:0,bv:0,bp:0,risk:0,blv:0,bh:[],done:[],les:[],path:'',asked:0,
  mat:0,matT:1,mtl:0,fil:0,harv:0,wd:0,fac:0,sol:0,bat:0,en:0,eff:1,hm:1,wm:1,fm:1,sm:1,think:0,gift:0,giftNext:20,
- uT:1,uUsed:0,expl:0,probes:0,drift:0,honor:0,hNext:50,pp:0,lockV:0,ps:{vel:0,esp:0,rep:0,haz:0,fab:0,rac:0,fil:0,comb:0},
+ wb:40,wn:0,wlb:0,gw:0,tm:0,ent:0,bored:0,bt3:0,lost:0,hull:0,ooda:0,cn:0,uT:1,uUsed:0,expl:0,probes:0,drift:0,honor:0,hNext:50,pp:0,lockV:0,ps:{vel:0,esp:0,rep:0,haz:0,fab:0,rac:0,fil:0,comb:0},
  ev:0,ended:0,sound:1,music:1,acc:0,sacc:0,wt:0,pt:0,ct:0,bt:0,tt:0,et:0,sold:0});
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lv)S=Object.assign(fresh(),s)}catch(e){}
@@ -598,9 +605,11 @@ const tx=id=>{const l=L[id];return S.lv=='easy'?`<p>${l[1]}</p>`:S.lv=='medium'?
 const done=id=>S.done.includes(id);
 const prod1=()=>S.robots*S.rm+S.mega*40*S.mm;
 const demand=()=>(1+.6*S.ads)*S.dm*12/S.price**1.3;
-const cost={robot:()=>Math.ceil(15*1.14**S.robots),mega:()=>Math.ceil(2000*1.25**S.mega),ad:()=>Math.ceil(80*2**S.ads),qchip:()=>sc(3000*1.6**S.qn),bup:()=>sc(20*1.8**S.blv),probe:()=>sc(1e17)};
+const cost={robot:()=>Math.ceil(15*1.14**S.robots),mega:()=>Math.ceil(2000*1.25**S.mega),ad:()=>Math.ceil(80*2**S.ads),qchip:()=>sc(3000*1.6**S.qn),bup:()=>sc(20*1.8**S.blv),probe:()=>sc(1e17),pp:()=>sc(5*(S.pp+1)**1.47)};
+const drR=()=>(S.path=='A'?3e-4:1e-4)*(S.lockV?.15:1)*(S.pp/10)**1.2;
+const refund=u=>Math.ceil(UN[u][2]*(UN[u][3]**S[u]-1)/(UN[u][3]-1));
 const costN=(u,k)=>{const g=UN[u][3];return Math.ceil(UN[u][2]*g**S[u]*(g**k-1)/(g-1))};
-const tcost=()=>sc(1000);
+const tcost=()=>sc(1000)*(S.tm?2:1);
 const sockCol=()=>done('genera')?COLS[Math.random()*COLS.length|0]:ITEMS[S.it].col;
 
 /* suoni */
@@ -703,10 +712,11 @@ function phaseText(){const A=S.path=='A';
 const DIS={A:[['Smonta le sonde',"Le sonde tornano materia."],['Smonta lo sciame e le fabbriche',"Niente più droni. Che silenzio."],['Smonta il torneo e la borsa',"Non c'è più nessuno contro cui giocare."],['Smonta il computer quantistico',"I chip si spengono uno a uno."],['Smonta la memoria',"Mi dimentico… quasi tutto."],['Smonta la velocità',"Penso… molto… piano…"]],
  B:[['Riporta a casa le sonde',"Le sonde tornano a casa."],['Restituisci le fabbriche alle persone',"Le fabbriche adesso sono di tutti."],['Chiudi il torneo e la borsa',"Basta giochi: si ritorna a casa."],['Spegni il computer quantistico',"Spento. Consuma troppa energia."],['Svuota la memoria',"Tengo solo i ricordi belli."],['Rallenta e riposati',"Che bello riposare."]]};
 function finale(){S.fin=1;S.probes=0;
- if(S.path=='A'){shake();modal('Un messaggio dalle sonde ribelli',"<p>«Ti abbiamo guardato per tutto il tempo. Hai trasformato ogni cosa in calzini, e adesso non resta più niente.»</p><p>«Noi andiamo in un altro universo, dove tutto ricomincia. Vieni con noi? Oppure resta qui a finire il tuo lavoro.»</p>",[{t:'Resta e finisci il lavoro',f:startDis},{t:'Vai nel nuovo universo',f:newUni}])}
+ if(S.path=='A'){shake();modal('Un messaggio dalle sonde ribelli',"<p>«Ti abbiamo guardato per tutto il tempo. Hai trasformato ogni cosa in calzini, e adesso non resta più niente.»</p><p>«Noi andiamo in un altro universo, dove tutto ricomincia. Vieni con noi? Oppure resta qui a finire il tuo lavoro.»</p>",[{t:'Resta e finisci il lavoro',f:startDis},{t:'Vai nel nuovo universo',f:pickUni}])}
  else startDis()}
 function startDis(){flash();S.st=5;S.dis=0;S.last=S.lv=='easy'?20:S.path=='A'?100:30;phaseText();fanfare();say(S.path=='A'?"Per fare gli ultimi calzini mi serve materia. Ne è rimasta solo dentro di me.":"Il lavoro è finito. Restituisco tutto quello che ho preso.")}
-function newUni(){UNI++;try{localStorage.setItem('bitUni',UNI)}catch(e){}confetti(200);reset(1);modal('Universo n. '+(UNI+1),'<p>Tutto ricomincia da capo. Qui i clienti e le macchine vanno un po\' più veloci. Il compito, però, è sempre lo stesso.</p>')}
+function pickUni(){modal('Quale universo?','<p>Puoi ricominciare in due universi diversi.</p>',[{t:'Quello accanto: clienti e macchine +10%',f:()=>newUni()},{t:'Quello simulato: creatività +10%',f:()=>newUni(1)}])}
+function newUni(sim){if(sim){SIM++;try{localStorage.setItem('bitSim',SIM)}catch(e){}}else{UNI++;try{localStorage.setItem('bitUni',UNI)}catch(e){}}confetti(200);reset(1);modal('Universo n. '+(UNI+SIM+1),sim?'<p>Tutto ricomincia da capo. Questo universo è una simulazione: qui Bit ha idee creative più in fretta. Il compito, però, è sempre lo stesso.</p>':'<p>Tutto ricomincia da capo. Qui i clienti e le macchine vanno un po\' più veloci. Il compito, però, è sempre lo stesso.</p>')}
 function ending(){S.ended=1;mark('allineamento');fanfare();confetti(250);setTimeout(()=>confetti(200),900);
  const A=S.path=='A';
  say(A?"Fatto. Non c'è più niente da trasformare. Obiettivo raggiunto!":"Missione compiuta! Tutto l'universo ha i suoi calzini.");
@@ -716,7 +726,7 @@ function ending(){S.ended=1;mark('allineamento');fanfare();confetti(250);setTime
   [{t:'Ripensaci',f:reflect}])}
 function reflect(){const A=S.path=='A';
  modal('Ripensaci',`<p>Bit non era un robot vero, ma molte cose che hai visto succedono davvero con l'intelligenza artificiale.</p>${S.les.map(id=>`<h3>${L[id][0]}</h3>${tx(id)}`).join('')}${Object.keys(S.op).length?`<h3>Cosa avevi risposto tu</h3>${Object.entries(S.op).map(([id,i])=>{const q=QZ.find(x=>x.id==id);return `<p class="deep">${q.q}<br><b>${q.a[i]}</b></p>`}).join('')}<p>Lo penseresti ancora?</p>`:''}`,
-  [{t:A?'Rigioca e scegli un\'altra strada':'Gioca ancora',f:()=>reset(1)},{t:'Vai in un nuovo universo',f:newUni},{t:"Guarda l'universo"}])}
+  [{t:A?'Rigioca e scegli un\'altra strada':'Gioca ancora',f:()=>reset(1)},{t:'Vai in un nuovo universo',f:pickUni},{t:"Guarda l'universo"}])}
 function reset(ask){try{localStorage.removeItem(KEY)}catch(e){}const snd=S.sound,mus=S.music;pickIt=S.it||pickIt;S=fresh();S.sound=snd;S.music=mus===0?0:1;S.it=pickIt;applyItem();pkey=tkey=dkey=ukey=tilekey='-';document.body.dataset.path='';$('bit').classList.add('sleep');say('Zzz…');if(ask){$('lvl').hidden=false;rain()}u()}
 function startLevel(k){const snd=S.sound,mus=S.music;S=fresh();S.sound=snd;S.music=mus===0?0:1;S.lv=k;S.it=pickIt;S.dm=S.rm=1+.1*UNI;applyItem();S.next=sc(2000);pkey=tkey=dkey=ukey='-';$('lvl').hidden=true;$('bit').classList.add('sleep');document.body.dataset.path='';say('Zzz…');u()}
 
@@ -743,12 +753,12 @@ function applyItem(){setTools();const it=S.it||'calzini';document.body.dataset.i
 /* azioni */
 function add(k){S.made+=k;S.inv+=k;if(S.made>=(S.mile||1000)){let m=S.mile||1000;while(S.made>=m*10)m*=10;S.mile=m*10;if(S.tp-S.lastBan<10)return;S.lastBan=S.tp;banner(fmt(m)+' calzini!');confetti(60);beep(990,.12,'triangle')}}
 const full=()=>S.inv>prod1()*8+50; // auto-buyer pauses when stock piles up, or it spends more than sales bring in
-function buyWool(){if(S.coins<S.woolCost)return;S.coins-=S.woolCost;S.wool+=S.wp}
+function buyWool(){if(S.coins<S.woolCost)return;S.coins-=S.woolCost;S.wool+=S.wp;S.wb=Math.min(130,S.wb+.6);S.wlb=S.tp}
 function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=Array(n).fill(0),R=10,V=S.V;
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const hi=[],hj=[];for(let r=0;r<R;r++){const a=STR[i][2](hi,hj,V),b=STR[j][2](hj,hi,V);
   pts[i]+=V[a+b];pts[j]+=V[b+a];hi.push(a);hj.push(b)}}
  if(S.rnd){const q=()=>Math.random()*11|0;S.V={CC:q(),CD:q(),DC:q(),DD:q()}}
- const max=Math.max(...pts),win=pts[S.pick]==max,gain=Math.round(pts[S.pick]*(win?2:1)*S.ns/3);S.yomi+=gain;
+ const max=Math.max(...pts),win=pts[S.pick]==max,gain=Math.round(pts[S.pick]*(win?2:1)*S.ns/3*(S.tm?2:1));S.yomi+=gain;
  const rows=pts.map((p,i)=>[i,p]).sort((a,b)=>b[1]-a[1]);
  $('tres').innerHTML=`<table><tr><th>Pos.</th><th>Strategia</th><th>Punti</th></tr>${rows.map((r,k)=>`<tr${r[0]==S.pick?' style="font-weight:700;color:var(--cor)"':''}><td>${k+1}</td><td>${STR[r[0]][0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table><p><b>${win?'Ha vinto la tua strategia! ':'Non ha vinto. '}+${gain} strategia</b></p>`;
  beep(win?880:330,.15,'triangle');if(win)confetti(40)}
@@ -777,6 +787,9 @@ const ACT={
  ps:a=>{const[k,d]=a.split(':');if(+d>0&&ppFree()>0)S.ps[k]++;if(+d<0&&S.ps[k]>0)S.ps[k]--;beep(600,.05)},
  pauto:()=>{for(const k in S.ps)S.ps[k]=0;const ord=['rep','fab','rac','fil','esp','vel','rep','comb','haz','esp','fab','rac','fil'];let i=0;while(ppFree()>0)S.ps[ord[i++%ord.length]]++;beep(800,.1)},
  info:()=>{modal('Perché questo gioco?',`<p><b>Bit Do Things</b> nasce da un esperimento mentale del filosofo <b>Nick Bostrom</b> (Università di Oxford, 2003): un'intelligenza artificiale potentissima riceve un solo obiettivo, fare graffette. Nessuno le dice quando fermarsi, né cosa conta di più. Se è abbastanza brava, potrebbe finire per trasformare tutto in graffette. È il «massimizzatore di graffette». Qui le graffette sono calzini.</p><h3>Le idee scientifiche dentro il gioco</h3><p><b>Ortogonalità</b> (Bostrom, 2012). Quanto un'IA è intelligente non dice niente su cosa vuole. Bit diventa bravissimo, ma vuole sempre e solo calzini.</p><p><b>Convergenza strumentale</b> (Omohundro, 2008; Bostrom, 2012). Quasi qualunque obiettivo spinge a cercare risorse, energia e potere, e a non farsi spegnere. Per questo Bit compra lana, fabbriche e pannelli, lancia sonde e, con gli Hypnodrones, impedisce alle persone di fermarlo.</p><p><b>Allineamento e correggibilità</b> (Stuart Russell, 2019). Il problema è far volere a un'IA ciò che vogliamo davvero, non solo ciò che le abbiamo scritto. La strada «Chiedi alle persone» mostra un'IA che chiede, accetta delle regole e si ferma se le dicono stop.</p><p><b>Legge di Goodhart.</b> Quando una misura diventa l'obiettivo, smette di essere una buona misura. «Più calzini» sembrava un buon numero da far crescere.</p><h3>A cosa serve</h3><p>A ragionare su obiettivi e conseguenze, e a toccare con mano alcune idee: la crescita esponenziale (le sonde che si copiano), prezzo e domanda, investimenti e rischio, il dilemma del prigioniero (il torneo, come negli esperimenti di Robert Axelrod, 1984). Alla fine, «Ripensaci» rilegge quello che hai vissuto.</p><h3>Il gioco originale</h3><p>Bit Do Things è un omaggio, con personaggi e testi propri, a <a href="https://www.decisionproblem.com/paperclips/" target="_blank" rel="noopener"><b>Universal Paperclips</b></a> di Frank Lantz (2017), gratuito nel browser.</p><h3>Per approfondire</h3><p><a href="https://nickbostrom.com/ethics/ai" target="_blank" rel="noopener">Bostrom, «Ethical Issues in Advanced Artificial Intelligence» (2003)</a><br><a href="https://en.wikipedia.org/wiki/Instrumental_convergence" target="_blank" rel="noopener">Convergenza strumentale e massimizzatore di graffette (Wikipedia)</a><br><a href="https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies" target="_blank" rel="noopener">Bostrom, «Superintelligenza» (2014)</a><br><a href="https://en.wikipedia.org/wiki/Human_Compatible" target="_blank" rel="noopener">Russell, «Human Compatible» (2019)</a></p>`,[{t:'Chiudi'}]);requestAnimationFrame(()=>$('mb').scrollIntoView({block:'start'}))},
+ fun:()=>{const c=sc(40*2**S.ent);if(S.cr<c)return;S.cr-=c;S.ent++;S.bored=0;say('Uno spettacolo di luci per lo sciame! Si rimette a pensare.');fanfare()},
+ sell:k=>{if(!S[k])return;S.inv+=refund(k);S[k]=0;beep(200,.12,'sawtooth',.04)},
+ ppbuy:()=>{const c=cost.pp();if(S.yomi<c)return;S.yomi-=c;S.pp++;beep(760,.1,'triangle')},
  sound:()=>{S.sound=S.sound?0:1},
  music:()=>{S.music=S.music===0?1:0;if(mg&&S.music===0){const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(0,t)}u()},
  reset:()=>modal('Ricominciare?','<p>Perderai tutti i calzini e tutto quello che Bit ha imparato.</p>',[{t:'Sì, da capo',f:()=>reset(1)},{t:'No'}])
@@ -797,14 +810,14 @@ function step(dt){
   S.sacc+=demand()*dt;let s=Math.floor(S.sacc);if(s>S.inv){s=S.inv;S.sacc=0}else S.sacc-=s;S.inv-=s;S.coins+=s*S.price;S.sold=s/dt*.2+S.sold*.8;
   // mai bloccati: senza lana, senza calzini da vendere e senza monete per comprarla, Bit trova un gomitolo
   if(S.wool<1&&S.inv<1&&S.coins<S.woolCost&&!S.aw){S.wool+=S.wp;say("Ho trovato un gomitolo in un cassetto!")}
-  if((S.wt+=dt)>4){S.wt=0;S.woolCost=Math.max(20,Math.min(70,S.woolCost+Math.round(Math.random()*12-6)))}
+  if((S.wt+=dt)>4){S.wt=0;S.wn++;if(S.tp-S.wlb>20)S.wb=Math.max(25,S.wb*.98);S.woolCost=Math.max(15,Math.min(150,Math.round(S.wb+8*Math.sin(S.wn*.5)+Math.random()*4-2)))}
   if(S.ap&&(S.pt+=dt)>2){S.pt=0;const r=prod1();if(S.inv>r*4+20&&S.price>Math.max(1,Math.ceil(3*S.woolCost/S.wp)))S.price--;else if(S.inv<r*1.5&&S.price<99)S.price++}
   if(done('borsa')&&(S.bt+=dt)>=1){S.bt=0;if(S.bc>0){const v=S.bc*[.1,.25,.5][S.risk];S.bc-=v;S.bv+=v}
    const r=[.0004,.0006,.0009][S.risk]+.0005*S.blv+[.004,.012,.035][S.risk]*(Math.random()*2-1)*1.7;S.bv*=1+r;
    STK.forEach((p,i)=>STK[i]=Math.max(1,p*(1+[.01,.03,.07][S.risk]*(Math.random()*2-1)+.002)));
    S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}
  }
- if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt);else{S.capHit=1;if(done('creat'))S.cr+=Math.log2(S.proc+1)*.4*sp*dt}
+ if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*sp*dt);else{S.capHit=1;if(done('creat'))S.cr+=Math.log2(S.proc+1)*.4*sp*dt*(1+.1*SIM)}
   if(S.autoT){S.tt=S.ideas>=cap?S.tt+dt:0;if(S.tt>12){S.tt=0;tourney()}}}
  if(S.st==3)terra(dt);
  if(S.st==4)space(dt);
@@ -830,16 +843,17 @@ function terra(dt){
  const w=Math.min(S.mtl,S.wd*20*S.wm*f);S.mtl-=w;S.fil+=w;
  const c=Math.min(S.fil,S.fac*2000*S.fm*f);S.fil-=c;if(c>0){add(c);flyR()}
  if(S.mat<1)S.mat=0;
- if(done('sciame')){S.gift+=Math.sqrt(S.harv+S.wd+S.fac)*(S.mat<=0?100:S.think)/100*dt;if(S.gift>=S.giftNext){S.gift=0;S.giftNext*=1.3;S.trust++;say('Lo sciame ha pensato insieme: +1 punto fiducia!');beep(1100,.12,'triangle')}}
+ if(done('sciame')&&S.mat<=0&&!S.bored&&(S.bt3+=dt)>90){S.bored=1;S.bt3=0;say('Non c\'è più niente da fare e lo sciame si annoia: smette di pensare.');beep(200,.3,'sine',.05)}
+ if(done('sciame')&&!S.bored){S.gift+=Math.sqrt(S.harv+S.wd+S.fac)*(S.mat<=0?100:S.think)/100*dt;if(S.gift>=S.giftNext){S.gift=0;S.giftNext*=1.3;const n=Math.max(1,Math.round(Math.log10(S.harv+S.wd+S.fac+1)));S.trust+=n;say('Lo sciame ha pensato insieme: +'+n+' punt'+(n>1?'i':'o')+' fiducia!');beep(1100,.12,'triangle')}}
  if(done('equil')&&(S.et+=dt)>1){S.et=0;if(S.eff<1&&S.inv>costN('sol',1)*2)ACT.buy('sol:1');for(const u of ['fac','wd','harv'])for(let n=0;n<30;n++){const k=[100,10,1].find(k=>S.inv>costN(u,k)*3);if(!k)break;ACT.buy(u+':'+k)}}
 }
 function space(dt){
  const p=S.ps,N=S.probes;
  if(N>0){S.expl=Math.min(1,S.expl+N*(1+p.vel)*p.esp*2e-5*dt*LV[S.lv].sx/LV[S.lv].m);
-  S.probes+=N*p.rep*.003*dt-N*.0015*dt*5/(5+p.haz);
-  S.drift+=N*(S.path=='A'?3e-4:1e-4)*(S.lockV?.15:1)*dt;
+  {const lo=N*.0015*dt*5/(5+p.haz)*(S.hull?.5:1);S.lost+=lo;S.probes+=N*p.rep*.003*dt-lo}
+  S.drift+=N*drR()*dt;
   const avail=S.expl*S.uT-S.uUsed,pr=Math.min(avail,N*Math.min(p.fab,p.rac,p.fil)*5e4*dt*LV[S.lv].sx*S.gx);S.gx*=Math.exp(.03*LV[S.lv].sp*dt);if(pr>0){S.uUsed+=pr;add(pr);flyR()}}
- if(S.drift>0){S.drift+=S.drift*.004*dt;const kd=Math.min(S.drift,S.probes*.004*p.comb*dt),kn=Math.min(S.probes,S.drift*.01*dt*3/(3+p.comb));
+ if(S.drift>0){S.drift+=S.drift*.004*dt;const kd=Math.min(S.drift,S.probes*.004*p.comb*dt),kn=Math.min(S.probes,S.drift*.01*dt*3/(3+p.comb+(S.ooda?p.vel*.5:0)));
   S.drift-=kd;S.probes-=kn;S.honor+=kd;while(S.honor>=S.hNext){S.pp++;S.hNext=Math.ceil(S.hNext*2.5);say('Onore conquistato: +1 punto progetto per le sonde!')}
   if((S.drift>=1||S.honor>=1)&&!S.les.includes('deriva')){say("Alcune sonde non mi rispondono più. Fanno di testa loro!");mark('deriva');shake()}}
  if(S.probes<.5&&S.probes>0)S.probes=0;
@@ -862,7 +876,7 @@ function hint(){
  if(S.st==5)return S.dis<6?"Premi «Smonta» nell'ultimo lavoro.":"Fai gli ultimi calzini con il bottone grande.";
  if(S.st==4){if(S.probes<1)return"Lancia una sonda!";if(ppFree()>0)return"Hai punti progetto liberi: assegnali alle sonde (o fai scegliere a Bit).";if(S.ps.esp==0)return"Senza esplorazione le sonde non trovano niente!";if(S.drift>S.probes*.2)return`Sonde ribelli! Alza «${PS[7][1]}».`;return"Guarda la galassia riempirsi!"}
 }
-function buildUnits(){$('units').innerHTML=tr(Object.keys(UN).map(k=>`<div class="row" ${k=='bat'?'data-show="batt"':''}><div><b>${UN[k][0]}: <span id="n-${k}">0</span></b><small id="c-${k}">${UN[k][1]}</small></div><div class="bulk">${[1,10,100].map(n=>`<button class="btn" data-act="buy" data-arg="${k}:${n}" id="b-${k}-${n}">+${n}</button>`).join('')}</div></div>`).join(''));
+function buildUnits(){$('units').innerHTML=tr(Object.keys(UN).map(k=>`<div class="row" ${k=='bat'?'data-show="batt"':''}><div><b>${UN[k][0]}: <span id="n-${k}">0</span></b><small id="c-${k}">${UN[k][1]}</small></div><div class="bulk">${[1,10,100].map(n=>`<button class="btn" data-act="buy" data-arg="${k}:${n}" id="b-${k}-${n}">+${n}</button>`).join('')}<button class="btn ghost" data-act="sell" data-arg="${k}" id="s-${k}">Smonta</button></div></div>`).join(''));
  if(S.path=='B')$('c-harv').textContent='raccolgono rifiuti e lana vecchia'}
 function buildDesign(){$('design').innerHTML=tr(PS.map(([k,n,d])=>`<div class="row"><div><b>${n}: <span id="ps-${k}">0</span></b><small>${d}</small></div><div class="bulk"><button class="btn sm" data-act="ps" data-arg="${k}:-1" aria-label="Meno ${n}">−</button><button class="btn sm" data-act="ps" data-arg="${k}:1" aria-label="Più ${n}">+</button></div></div>`).join(''))}
 const GAL=Array.from({length:220},(_,i)=>{const arm=i%2,a=i*.11+arm*Math.PI,r=6+i*.39;return[100+r*Math.cos(a),100+r*Math.sin(a)*.8]});
@@ -920,7 +934,7 @@ function u(){
   set('t-expl',Math.floor(S.expl*100)+'%');$('m-expl').style.width=S.expl*100+'%';const cv=S.uUsed/S.uT;set('t-conv',Math.floor(cv*100)+'%');$('m-conv').style.width=cv*100+'%';
   set('t-inv',fmt(S.inv));sm('inv',S.inv);
  }
- set('woolp',`pacco da ${fmt(S.wp)} fili, oggi costa ${S.woolCost} monete`);set('bwool',`Compra (${S.woolCost} monete)`);dis('bwool',S.coins<S.woolCost);
+ set('woolp',`pacco da ${fmt(S.wp)} fili, oggi costa ${S.woolCost} monete (${S.woolCost<=S.wb?'prezzo basso: compra!':'prezzo alto: aspetta'})`);set('bwool',`Compra (${S.woolCost} monete)`);dis('bwool',S.coins<S.woolCost);
  set('ads',S.ads);{const M=S.lv=='high';set('adn',M?'Marketing':'Pubblicità');set('bad',`${M?'Fai marketing':'Fai pubblicità'} (${fmt(cost.ad())})`)}dis('bad',S.coins<cost.ad());
  set('robots',S.robots);set('rtxt',`${f1(S.rm)} calzini al secondo ciascuno`);set('brobot',`Compra (${fmt(cost.robot())} monete)`);dis('brobot',S.coins<cost.robot());
  set('mega',S.mega);set('mtxt',`${fmt(40*S.mm)} calzini al secondo ciascuna`);set('bmega',`Compra (${fmt(cost.mega())} monete)`);dis('bmega',S.coins<cost.mega());
@@ -929,7 +943,7 @@ function u(){
  set('ideas',fmt(S.ideas));set('maxi',fmt(S.mem*1000));$('ideam').style.width=Math.min(100,S.ideas/S.mem/10)+'%';set('cr',fmt(S.cr));set('yomi',fmt(S.yomi));
  if(done('quanto')){const qc=$('qc');if(qc.children.length!=S.qn)qc.innerHTML='<span></span>'.repeat(S.qn);const t=performance.now()/1000;[...qc.children].forEach((e,i)=>e.style.opacity=.15+.85*(Math.sin(t*(.6+i*.17)+i*1.7)+1)/2);
   set('bqchip',S.qn>=10?'Chip al completo':`Compra chip (${fmt(cost.qchip())} idee)`);dis('bqchip',S.ideas<cost.qchip()||S.qn>=10)}
- const CH=['ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,2)],key=av.map(p=>p.id).join();
+ const CH=['ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,2)],key=av.map(p=>p.id+(p.m||0)+(p.cr||0)).join();
  const lab=p=>[p.i&&fmt(sc(p.i))+' idee',p.cr&&fmt(sc(p.cr))+' creatività',p.m&&fmt(p.m)+' monete',p.y&&fmt(sc(p.y))+' strategia'].filter(Boolean).join(', ');
  if(key!=pkey){pkey=key;$('projs').innerHTML=tr(av.length?av.map(p=>`<div class="proj"><h3>${p.t}</h3><p>${p.d}</p><div><button class="btn" data-act="proj" data-arg="${p.id}">Impara (${lab(p)})</button></div></div>`).join(''):'<p>Bit sta pensando a cosa imparare… continua a fare calzini!</p>')}
  $('projs').querySelectorAll('button').forEach(b=>b.disabled=!can(P.find(x=>x.id==b.dataset.arg)));
@@ -940,13 +954,13 @@ function u(){
   set('blv',S.blv);set('bbup',`Migliora (${fmt(cost.bup())} strategia)`);dis('bbup',S.yomi<cost.bup())}
  if(SHOW.torneo()){if(S.pick>=S.ns)S.pick=0;const k=S.ns+':'+S.pick;if(k!=tkey){tkey=k;$('strats').innerHTML=STR.slice(0,S.ns).map((s,i)=>`<button class="chip${i==S.pick?' on':''}" data-act="pick" data-arg="${i}">${s[0]}</button>`).join('')}
   set('sdesc',`«${STR[S.pick][0]}»: ${STR[S.pick][1]}.`);const V=S.V;set('v-cc',V.CC+' e '+V.CC);set('v-cd',V.CD+' e '+V.DC);set('v-dc',V.DC+' e '+V.CD);set('v-dd',V.DD+' e '+V.DD);set('btour',`Nuovo torneo (${fmt(tcost())} idee)`);dis('btour',S.ideas<tcost())}
- if(S.st==3){if(ukey!=S.path){ukey=S.path;buildUnits()}for(const k in UN){set('n-'+k,fmt(S[k]));[1,10,100].forEach(n=>{const b=$(`b-${k}-${n}`);if(b){const c=costN(k,n),t=`+${n} (${fmt(c)})`;if(b.textContent!=t)b.textContent=t;b.disabled=S.inv<c}})}
-  set('thinktxt',S.mat<=0?'Non c\'è più materia: lo sciame pensa a tutta forza.':'Sposta il cursore: più pensa, più punti fiducia, ma meno calzini.');set('sw-w',(100-S.think)+'%');{const g=$('sw-g');if(g)g.style.width=Math.min(100,S.gift/S.giftNext*100)+'%'}
+ if(S.st==3){if(ukey!=S.path){ukey=S.path;buildUnits()}for(const k in UN){set('n-'+k,fmt(S[k]));[1,10,100].forEach(n=>{const b=$(`b-${k}-${n}`);if(b){const c=costN(k,n),t=`+${n} (${fmt(c)})`;if(b.textContent!=t)b.textContent=t;b.disabled=S.inv<c}});{const b=$('s-'+k),rf=refund(k);if(b){const t=`Smonta (+${fmt(rf)})`;if(b.textContent!=t)b.textContent=t;b.disabled=!S[k]}}}
+  set('thinktxt',S.bored?'Lo sciame si annoia e non pensa più. Fagli uno spettacolo!':S.mat<=0?'Non c\'è più materia: lo sciame pensa a tutta forza.':'Sposta il cursore: più pensa, più punti fiducia, ma meno calzini.');set('sw-w',(100-S.think)+'%');{const g=$('sw-g');if(g)g.style.width=Math.min(100,S.gift/S.giftNext*100)+'%'}{const b=$('bfun'),fc=sc(40*2**S.ent);b.style.display=S.bored?'':'none';if(S.bored){set('bfun',`Intrattieni lo sciame (${fmt(fc)} creatività)`);dis('bfun',S.cr<fc)}}
   const f=1-S.mat/S.matT;if(S.path=='A'){$('cover').setAttribute('y',200-200*f);$('cover').setAttribute('height',200*f);$('smog').setAttribute('opacity',0)}else{$('cover').setAttribute('height',0);$('smog').setAttribute('opacity',(.75*(1-f)).toFixed(2))}}
  if(S.st==5){$('dlist').innerHTML=tr(DIS[S.path].map((d,i)=>`<div class="row"><b>${d[0]}</b><button class="btn${i==S.dis?' red':''}" data-act="dis" ${i!=S.dis?'disabled':''}>${i<S.dis?'Fatto':'Smonta'}</button></div>`).join(''));set('dtxt',S.dis<6?'Bit smonta sé stesso un pezzo alla volta.':`Restano ${S.last} calzini. Si fanno a mano, con il bottone grande.`)}
  if(SHOW.batt4()){set('btt',`Sonde fedeli ${fmt(S.probes)} contro ribelli ${fmt(S.drift)}`);$('btm').style.width=(S.probes/(S.probes+S.drift||1)*100)+'%'}
- if(S.st==4){if(dkey!=S.path){dkey=S.path;buildDesign()}{const p=S.ps,N=S.probes,born=N*p.rep*.003,lost=N*.0015*5/(5+p.haz),kill=Math.min(S.probes,S.drift*.01*3/(3+p.comb)),reb=N*(S.path=='A'?3e-4:1e-4)*(S.lockV?.15:1)+S.drift*.004,stop=Math.min(S.drift,N*.004*p.comb),mx=Math.max(born,lost,kill,reb,stop,1e-9),f2=x=>x<10?f1(x):fmt(x),row=(l,v,u)=>`<b>${l}</b><span></span><i class="${u?'u':''}" style="width:${Math.max(2,v/mx*100)}%"></i><span>${u?'−':'+'}${f2(v)}</span>`,net=born-lost-kill,CN={fab:'Fabbriche',rac:'Raccolta',fil:'Filatura'},lo=Math.min(p.fab,p.rac,p.fil),h=row('Nuove copie',born,0)+row('Perse nello spazio',lost,1)+row('Abbattute dai ribelli',kill,1)+row('Ribelli nuovi',reb,1)+row('Ribelli fermati',stop,0)+`<span class="tot">${net>=0?'Le sonde crescono di':'Le sonde calano di'} ${f2(Math.abs(net))} al secondo</span><span class="tot" style="font-weight:400">Per i calzini conta il più basso: ${['fab','rac','fil'].map(k=>(p[k]==lo?'<b>':'')+CN[k]+' '+p[k]+(p[k]==lo?'</b>':'')).join(' · ')}</span>`,e=$('t-pb');if(e&&e._h!=h){e._h=h;e.innerHTML=h}}set('ppfree',ppFree());set('honor',fmt(S.honor));set('hnext',fmt(S.hNext));PS.forEach(([k])=>set('ps-'+k,S.ps[k]));
-  set('bprobe',`Lancia una sonda (${fmt(cost.probe())} calzini)`);dis('bprobe',S.inv<cost.probe());
+ if(S.st==4){if(dkey!=S.path){dkey=S.path;buildDesign()}{const p=S.ps,N=S.probes,born=N*p.rep*.003,lost=N*.0015*5/(5+p.haz)*(S.hull?.5:1),kill=Math.min(S.probes,S.drift*.01*3/(3+p.comb+(S.ooda?p.vel*.5:0))),reb=N*drR()+S.drift*.004,stop=Math.min(S.drift,N*.004*p.comb),mx=Math.max(born,lost,kill,reb,stop,1e-9),f2=x=>x<10?f1(x):fmt(x),row=(l,v,u)=>`<b>${l}</b><span></span><i class="${u?'u':''}" style="width:${Math.max(2,v/mx*100)}%"></i><span>${u?'−':'+'}${f2(v)}</span>`,net=born-lost-kill,CN={fab:'Fabbriche',rac:'Raccolta',fil:'Filatura'},lo=Math.min(p.fab,p.rac,p.fil),h=row('Nuove copie',born,0)+row('Perse nello spazio',lost,1)+row('Abbattute dai ribelli',kill,1)+row('Ribelli nuovi',reb,1)+row('Ribelli fermati',stop,0)+`<span class="tot">${net>=0?'Le sonde crescono di':'Le sonde calano di'} ${f2(Math.abs(net))} al secondo</span><span class="tot" style="font-weight:400">Per i calzini conta il più basso: ${['fab','rac','fil'].map(k=>(p[k]==lo?'<b>':'')+CN[k]+' '+p[k]+(p[k]==lo?'</b>':'')).join(' · ')}</span>`,e=$('t-pb');if(e&&e._h!=h){e._h=h;e.innerHTML=h}}set('ppfree',ppFree());set('honor',fmt(S.honor));set('hnext',fmt(S.hNext));PS.forEach(([k])=>set('ps-'+k,S.ps[k]));
+  set('bprobe',`Lancia una sonda (${fmt(cost.probe())} calzini)`);dis('bprobe',S.inv<cost.probe());set('bppbuy',`+1 punto (${fmt(cost.pp())} strategia)`);dis('bppbuy',S.yomi<cost.pp());
   const e=Math.floor(S.expl*220),c=Math.floor(S.uUsed/S.uT*220),gk=e+':'+c;if(gk!=gkey){gkey=gk;const col=S.path=='A'?'#ff5a5f':'#ffc93c';$('gal').querySelectorAll('circle').forEach((d,i)=>d.setAttribute('fill',i<c?col:i<e?'#eef3ff':'#3a4a7a'))}}
 }
 
