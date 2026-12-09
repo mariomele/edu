@@ -1,0 +1,24 @@
+{
+ "name": "Bit Do Things",
+ "short_name": "Bit",
+ "lang": "it",
+ "description": "Un gioco su un robot che fa calzini.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#2b3a67",
+ "theme_color": "#2b3a67",
+ "icons": [
+  {
+   "src": "apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
