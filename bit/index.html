@@ -872,7 +872,7 @@ function u(){
  set('ideas',fmt(S.ideas));set('maxi',fmt(S.mem*1000));$('ideam').style.width=Math.min(100,S.ideas/S.mem/10)+'%';set('cr',fmt(S.cr));set('yomi',fmt(S.yomi));
  if(done('quanto')){const qc=$('qc');if(qc.children.length!=S.qn)qc.innerHTML='<span></span>'.repeat(S.qn);const t=performance.now()/1000;[...qc.children].forEach((e,i)=>e.style.opacity=.15+.85*(Math.sin(t*(.6+i*.17)+i*1.7)+1)/2);
   set('bqchip',S.qn>=10?'Chip al completo':`Compra chip (${fmt(cost.qchip())} idee)`);dis('bqchip',S.ideas<cost.qchip()||S.qn>=10)}
- const av=P.filter(p=>!done(p.id)&&p.c()),key=av.map(p=>p.id).join();
+ const CH=['ipno','ninna','chiedi'],al=P.filter(p=>!done(p.id)&&p.c()),av=[...al.filter(p=>CH.includes(p.id)),...al.filter(p=>!CH.includes(p.id)).slice(0,2)],key=av.map(p=>p.id).join();
  const lab=p=>[p.i&&fmt(sc(p.i))+' idee',p.cr&&fmt(sc(p.cr))+' creatività',p.m&&fmt(p.m)+' monete',p.y&&fmt(sc(p.y))+' strategia'].filter(Boolean).join(', ');
  if(key!=pkey){pkey=key;$('projs').innerHTML=tr(av.length?av.map(p=>`<div class="proj"><h3>${p.t}</h3><p>${p.d}</p><div><button class="btn" data-act="proj" data-arg="${p.id}">Impara (${lab(p)})</button></div></div>`).join(''):'<p>Bit sta pensando a cosa imparare… continua a fare calzini!</p>')}
  $('projs').querySelectorAll('button').forEach(b=>b.disabled=!can(P.find(x=>x.id==b.dataset.arg)));
