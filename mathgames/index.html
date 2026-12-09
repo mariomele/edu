@@ -67,10 +67,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips li{font-size:14px;font-weight:800;border:1.5px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
 .vai{font:400 26px var(--font-display);color:var(--p2);white-space:nowrap}
 
-.prossimi{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-sm);max-width:62ch}
-.prossimi li{padding-left:var(--space-lg);position:relative}
-.prossimi li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:12px;border:2px solid var(--soft);border-radius:3px}
-.prossimi b{font:400 24px/1 var(--font-display)}
 
 /* play sheet */
 .tavolo{padding:var(--space-xl) 0}
@@ -154,12 +150,6 @@ footer p{margin:0 0 var(--space-xs)}
       <ul class="giochi" id="lista"></ul>
     </section>
 
-    <section class="sezione" aria-labelledby="h-prossimi">
-      <h2 id="h-prossimi">Da aggiungere</h2>
-      <ul class="prossimi">
-        <li><b>Germogli</b> · si uniscono punti con curve che non si incrociano (John Conway e Michael Paterson, 1967).</li>
-      </ul>
-    </section>
   </div>
 
   <div id="tavolo" class="wrap tavolo" hidden>
@@ -219,6 +209,8 @@ window.NOMI = ['Blu', 'Rosso'];
 <script src="games/hex.js"></script>
 <script src="games/nim.js"></script>
 <script src="games/arriva-a-100.js"></script>
+<script src="games/germogli.js"></script>
+<script src="games/soffioni.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 $('lista').innerHTML = GIOCHI.map(g => `<li class="gioco"><a href="#${g.id}">${g.disegno}<div><h3>${g.nome}</h3><p>${g.frase}</p><ul class="chips">${g.chips.map(c => `<li>${c}</li>`).join('')}</ul></div><span class="vai" aria-hidden="true">Gioca →</span></a></li>`).join('');

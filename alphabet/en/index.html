@@ -368,7 +368,7 @@ body.guided{padding-bottom:150px}
  .dip{border:6px double #7a5a2a;border-radius:24px;padding:40px;text-align:center;color:#222;break-inside:avoid}
  .dip h1{font-size:40px;margin:6px 0 20px}.dip .dk{letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:0}.dip .dn{font-size:44px;font-weight:900;margin:4px 0 16px}
  .dip .name{background:none;justify-content:center}.dip .df{margin-top:28px;font-size:13px;color:#555}
- .sheet h1{font-size:30px;margin:0 0 6px}.sheet .nm{margin:0 0 18px;font-size:18px}
+ .sheet+.sheet{break-before:page}.sheet h1{font-size:30px;margin:0 0 6px}.sheet .nm{margin:0 0 18px;font-size:18px}
  .sheet .cells{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sheet .cell{border:2px solid #bbb;border-radius:14px;padding:10px;break-inside:avoid}
  .sheet .cell p{margin:0 0 6px;font-weight:800}.sheet .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .sheet .pair div{border:2px dashed #ccc;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;position:relative}
@@ -1350,9 +1350,10 @@ const printIt=html=>{let pa=$('#printArea');if(!pa){pa=document.createElement('d
 const nome0=ARC.nome;ARC.nome=function(){nome0();$('#arc').insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:14px"><button class="btn go" id="nmPrint" type="button">🖨️ ${VT2.dipBtn}</button></div>`);
   $('#nmPrint').onclick=()=>{const n=$('#nmIn').value.trim();if(!n){$('#nmIn').focus();return}
    printIt(`<div class="dip"><p class="dk">${VT2.dipK}</p><h1>${VT2.dipT}</h1><p>${VT2.dipTo}</p><p class="dn">${esc(n)}</p>${$('#nmOut').innerHTML}<p>${VT2.dipTxt}</p><p>${fmt(VT2.dipSt,{n:ALB.size,t:LETTERS.length})}</p><p class="df">${new Date().toLocaleDateString(VT2.date)} · mariomele.github.io/edu/alphabet</p></div>`)}};
-$('#shL').innerHTML=LETTERS.map(l=>`<option value="${l.id}">${esc(l.lab)}</option>`).join('');
-$('#shGo').addEventListener('click',()=>{const id=$('#shL').value,Lx=LI[id],rt=Object.keys(ROUTES).find(r=>r==='latino'&&hasRoute(r,id))||Object.keys(ROUTES).find(r=>hasRoute(r,id)),ks=routeKeys(rt,id);
-  printIt(`<div class="sheet"><h1>${esc(fmt(VT2.shT,{l:Lx.lab,pic:Lx.pic||'?'}))}</h1><p class="nm">${VT2.shName}: ______________________</p><div class="cells">${ks.map(k=>`<div class="cell"><p>${esc(ST[k].n)}${ST[k].d?' · '+esc(ST[k].d):''}</p><div class="pair"><div><small>${VT2.shTrace}</small><svg viewBox="0 0 1000 1000">${pathEl(k+'_'+id)}</svg></div><div><small>${VT2.shCopy}</small></div></div></div>`).join('')}</div></div>`)});
+$('#shL').innerHTML=`<option value="all">All letters (one per page)</option>`+LETTERS.map(l=>`<option value="${l.id}">${esc(l.lab)}</option>`).join('');
+const sheetH=id=>{const Lx=LI[id],rt=Object.keys(ROUTES).find(r=>r==='latino'&&hasRoute(r,id))||Object.keys(ROUTES).find(r=>hasRoute(r,id)),ks=routeKeys(rt,id);
+  return `<div class="sheet"><h1>${esc(fmt(VT2.shT,{l:Lx.lab,pic:Lx.pic||'?'}))}</h1><p class="nm">${VT2.shName}: ______________________</p><div class="cells">${ks.map(k=>`<div class="cell"><p>${esc(ST[k].n)}${ST[k].d?' · '+esc(ST[k].d):''}</p><div class="pair"><div><small>${VT2.shTrace}</small><svg viewBox="0 0 1000 1000">${pathEl(k+'_'+id)}</svg></div><div><small>${VT2.shCopy}</small></div></div></div>`).join('')}</div></div>`};
+$('#shGo').addEventListener('click',()=>{const v=$('#shL').value;printIt(v==='all'?LETTERS.map(l=>sheetH(l.id)).join(''):sheetH(v))});
 $('#resetAll').addEventListener('click',()=>{if(!confirm(VT2.resetQ))return;['vl-pts','vl-best','vl-album'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()});
 
 }
