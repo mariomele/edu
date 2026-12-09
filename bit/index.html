@@ -344,9 +344,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="row"><div style="flex:1 1 100%"><b>Idee: <span id="ideas">0</span> / <span id="maxi">1.000</span></b></div><div class="meter"><i id="ideam"></i></div></div>
     <div class="row" data-show="creat"><div><b>Creatività</b><small>cresce quando la testa di Bit è piena di idee</small></div><span class="num" id="cr">0</span></div>
     <div class="row" data-show="torneo"><div><b>Strategia</b><small>si vince nei tornei</small></div><span class="num" id="yomi">0</span></div>
-    <div data-show="quanto" class="row" style="display:block"><b>Computer quantistico</b><small>Premi «Calcola» quando i chip sono chiari: se sono scuri perdi idee!</small>
-      <div class="qc" id="qc"></div>
-      <div class="bulk"><button class="btn red" data-act="qcalc">Calcola!</button><button class="btn" data-act="qchip" id="bqchip">Compra chip</button></div></div>
+  </section>
+
+  <section class="card" data-show="quanto">
+    <div class="ch"><span class="emb" style="--hue:var(--aqua)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><h2>Computer quantistico</h2></div><p>Premi «Calcola» quando i chip sono chiari: se sono scuri perdi idee!</p>
+    <div class="qc" id="qc"></div>
+    <div class="bulk"><button class="btn red" data-act="qcalc">Calcola!</button><button class="btn" data-act="qchip" id="bqchip">Compra chip</button></div>
   </section>
 
   <section class="card" data-show="s2p">
