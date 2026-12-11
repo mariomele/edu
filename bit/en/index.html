@@ -184,6 +184,15 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 @media(max-width:599px){#stage .bubble{position:static;max-width:none;margin:0 0 var(--sp-1)}}
 /* side panel (wide screens): values shrink to icon + number, the name stays in the tooltip */
 @media(min-width:1100px){#kbar.two{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#kbar.two .kt small{display:none}#kbar.two .kc{min-height:32px;gap:2px;padding:2px 2px 2px 4px}#kbar.two .kc .kb{width:20px;height:20px;font-size:13px}#kbar.two .kc>svg{width:18px;height:18px}}
+/* value bar: one colour per family (money, making, wool, people, brain), a tinted chip and a ringed icon */
+#kbar .kc{--kg:var(--white);background:color-mix(in oklch,var(--kg) 16%,color-mix(in oklch,var(--navy) 70%,transparent))}
+#kbar .kc>svg{background:color-mix(in oklch,var(--kg) 30%,var(--white));box-shadow:0 0 0 2px var(--kg)}
+#kbar .kc[data-k=coins],#kbar .kc[data-k=price],#kbar .kc[data-k=inc],#kbar .kc[data-k=bor]{--kg:var(--mustard)}
+#kbar .kc[data-k=inv],#kbar .kc[data-k=robots],#kbar .kc[data-k=mega]{--kg:var(--mint)}
+#kbar .kc[data-k=wool],#kbar .kc[data-k=trust]{--kg:var(--coral)}
+#kbar .kc[data-k=dem]{--kg:var(--lilac)}
+#kbar .kc[data-k=ideas],#kbar .kc[data-k=proc],#kbar .kc[data-k=mem],#kbar .kc[data-k=yomi]{--kg:var(--eye)}
+#kbar .kc .kt small{color:color-mix(in oklch,var(--kg) 45%,var(--white));opacity:1}
 .unl{display:flex;gap:var(--sp-2);align-items:flex-start;margin:0;padding:var(--sp-2) 12px;border-radius:12px;background:color-mix(in oklch,var(--mustard) 16%,transparent);font-size:15px}.unl svg{width:20px;height:20px;flex:none;margin-top:2px}
 .proj.next{border-color:var(--mustard);box-shadow:0 4px 0 var(--mustard)}.nx{justify-self:start;background:var(--mustard);color:var(--navy);border-radius:var(--sp-3);padding:2px 12px;font-size:14px;font-weight:700}.forkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.forkp .proj{margin-top:0}
 .proj{border:3px solid var(--line);border-radius:18px;padding:12px 16px;background:var(--soft);margin-top:12px;display:grid;gap:8px;animation:rise .35s var(--ease-out)}
