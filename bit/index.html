@@ -1272,6 +1272,8 @@ function applyItem(){setTools();const it=S.it||'calzini';document.body.dataset.i
 function add(k){S.made+=k;S.inv+=k;if(S.made>=(S.mile||1000)){let m=S.mile||1000;while(S.made>=m*10)m*=10;S.mile=m*10;if(S.tp-S.lastBan<10)return;S.lastBan=S.tp;banner(fmt(m)+' calzini!');confetti(60);beep(990,.12,'triangle')}}
 const full=()=>S.inv>prod1()*8+50; // too many socks waiting: the scene pile wobbles
 const APS=[['eq','Equilibrio','tiene il magazzino né vuoto né pieno',()=>1],['vol','Vendi tanto','prezzo basso: vende tutto quello che fai',()=>S.made>=sc(2e4)],['svu','Svuota magazzino','abbassa forte finché i calzini fermi spariscono, anche in perdita',()=>S.made>=sc(1e5)],['hi','Prezzo alto','guadagna tanto su ogni calzino, anche se il magazzino si riempie',()=>S.made>=sc(5e5)],['inc','Più soldi','prova i prezzi e tiene quello che fa entrare più soldi',()=>S.made>=sc(3e6)],['bit','Bit sceglie','Bit cambia strategia da solo',()=>S.made>=sc(2e7)]],apOk=()=>APS.filter(a=>a[3]()),apN=k=>APS.find(a=>a[0]==k)||APS[0];
+const APT={eq:'Prezzo di equilibrio',vol:'Penetrazione di mercato',svu:'Liquidazione delle scorte',hi:'Scrematura del mercato',inc:'Massimizzazione del ricavo',bit:'Prezzo dinamico'},apL=a=>S.lv=='high'&&APT[a[0]]||a[1]; // a Difficile i nomi tecnici di economia
+
 // strategie del prezzo automatico: ogni 2 s una regola sposta il prezzo di 1 (Svuota: -15%)
 function apRule(k,r){const c=S.woolCost/S.wp,up=()=>{if(S.price<1e4)S.price++},dn=m=>{if(S.price>Math.max(1,Math.ceil(m*c)))S.price--};
  if(k=='vol'){if(S.inv>r*.5+5)dn(1.2);else if(S.inv<1)up()}
@@ -1353,7 +1355,7 @@ function step(dt){
   // mai bloccati: senza lana, senza calzini da vendere e senza monete per comprarla, Bit trova un gomitolo
   if(S.wool<1&&S.inv<1&&S.coins<S.woolCost&&!S.aw){S.wool+=S.wp;say("Ho trovato un gomitolo in un cassetto!")}
   if(S.tp-S.wlb>25){S.wlb=S.tp;S.wb=Math.max(1500,S.wb*.999)}if((S.wt+=dt)>.8){S.wt=0;S.wn++;S.woolCost=Math.max(1,Math.ceil(S.wb+600*Math.sin(S.wn)))}
-  if(S.ap&&(S.pt+=dt)>2){S.pt=0;apTick()}if(done('premio')){const o=apOk();if(o.length<(S.apn||1))S.apn=o.length;if(o.length>(S.apn||1)){S.apn=o.length;say('Nuova strategia di prezzo: '+o.at(-1)[1]+'!')}}
+  if(S.ap&&(S.pt+=dt)>2){S.pt=0;apTick()}if(done('premio')){const o=apOk();if(o.length<(S.apn||1))S.apn=o.length;if(o.length>(S.apn||1)){S.apn=o.length;say('Nuova strategia di prezzo: '+apL(o.at(-1))+'!')}}
   if(done('borsa')){if(!S.stk){S.stk=[];S.bc+=S.bv||0;S.bv=0;S.bsd=0;S.bt2=0}if((S.bt+=dt)>=1){S.bt=0;bShop();S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}if((S.bt2+=dt)>=2.5){S.bt2=0;bTick()}}
  }
  if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*TS[S.lv]*dt*AR('gom'));else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*TS[S.lv]*dt*(1+.1*SIM)*AR('bot')}
@@ -1515,7 +1517,7 @@ function u(){
  const sm=(k,v)=>{const o=prev[k];prev[k]=v;const d=o==null?0:(v-o)/du;prev['_'+k]=(prev['_'+k]||0)*.85+d*.15;rate('r-'+k,prev['_'+k])};
  if(S.st<3){
   set('t-coins',fmt(S.coins));set('t-inc','+$'+f1((S.sold||0)*S.price)+'/s');sm('coins',S.coins);
-  {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}};const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;{const bs=$('bapst'),o=apOk(),n=apN(S.aps);if(bs){bs.hidden=!done('premio')||o.length<2;const t='Strategia: '+n[1];if(bs.textContent!=t)bs.textContent=t}set('t-autop',S.ap?(o.length>1?n[2]+(S.aps=='bit'&&S.apb?' (ora: '+apN(S.apb)[1]+')':''):'lo sceglie Bit, provando'):'prezzo alto = meno clienti')}
+  {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}};const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;{const bs=$('bapst'),o=apOk(),n=apN(S.aps);if(bs){bs.hidden=!done('premio')||o.length<2;const t='Strategia: '+apL(n);if(bs.textContent!=t)bs.textContent=t}set('t-autop',S.ap?(o.length>1?n[2]+(S.aps=='bit'&&S.apb?' (ora: '+apL(apN(S.apb))+')':''):'lo sceglie Bit, provando'):'prezzo alto = meno clienti')}
   const d=sr();set('t-dem',Math.round(demand()*10)+'%');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6)),fc=i=>i<4?'var(--mustard)':i<7?'var(--mint)':'var(--lilac)';if(lit!=lastLit){lastLit=lit;$('faces').querySelectorAll('svg').forEach((v,i)=>{v.style.color=i<lit?fc(i):'transparent';v.style.opacity=i<lit?1:.3});const kf=document.querySelector('.kface');if(kf)kf.style.color=lit?fc(lit-1):'var(--muted)'}
   
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));{const M=Math.max(pr,d,1e-9);$('b-fai').style.transform=`scaleX(${pr/M})`;$('b-ven').style.transform=`scaleX(${d/M})`;set('v-fai',f1(pr)+'/s');set('v-ven',f1(d)+'/s')}
