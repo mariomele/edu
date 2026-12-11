@@ -180,7 +180,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 #t-inc{align-self:flex-start;font-size:14px;padding:2px 8px}
 .kbal .say{margin-top:auto;padding:8px 12px;border-radius:12px;background:color-mix(in oklch,var(--coral) 14%,transparent)}
 .kbal .say:empty{display:none}
-.kfc .faces{grid-template-columns:repeat(10,minmax(0,1fr));max-width:280px}
+.kfc .faces{grid-template-columns:repeat(5,minmax(0,1fr));max-width:160px}
 @media(max-width:599px){#tiles:has(>.k12){grid-template-columns:repeat(2,minmax(0,1fr))}.tiles>.k12:has(.kpr),.tiles>.k12.kbal{grid-column:1/-1}}
 @media(max-width:599px){#stage .bubble{position:static;max-width:none;margin:0 0 var(--sp-1)}}
 /* side panel (wide screens): values shrink to icon + number, the name stays in the tooltip */
@@ -234,7 +234,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
  #tiles>.k12:has(.kpr){order:2}
  #tiles>.k12.kfc{grid-column:1/-1;order:3;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-3);align-items:center}
  #tiles>.k12.kfc>.tl{grid-column:1/-1}
- #tiles>.k12.kfc .faces{grid-template-columns:repeat(5,22px);margin:0}
+ #tiles>.k12.kfc .faces{grid-template-columns:repeat(5,26px);gap:6px;margin:0}
  #tiles>.k12.kfc .kvd{margin:0}
  #tiles>.k12.kbal{order:4}
  #tiles>.k12:has(#t-inv),#tiles>.k12:has(#t-wool){order:5}
@@ -578,7 +578,7 @@ html{touch-action:manipulation}
 .kpr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.kpr .btn.sm{font-size:16px;white-space:nowrap}.kpr svg{width:64px;height:auto;aspect-ratio:110/64;flex:0 1 64px;min-width:44px}.kpr .kb{flex:none}.faces{display:grid;grid-template-columns:repeat(10,minmax(0,18px));gap:2px;margin:4px 0}.faces svg{width:100%;height:auto}.kface{color:var(--mustard)}.kb.ka[aria-pressed=false]{background:none;color:var(--muted);border:2px dashed var(--muted)}.tiles>.tile.k12:has(.kpr){flex-basis:148px}
 .kbr{display:flex;align-items:center;gap:12px}.kbr>svg{width:84px;height:38px;flex:none}.kdm{flex:1}.fvb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:13px;font-weight:700}.fvb i{height:10px;border-radius:5px;background:color-mix(in oklch,var(--muted) 25%,transparent);overflow:hidden}.fvb b{display:block;height:100%;border-radius:5px;background:var(--mint);transform-origin:left;transition:transform .4s var(--ease-out)}.fvb+.fvb b{background:var(--mustard)}.fvb em{font-style:normal;font-variant-numeric:tabular-nums;min-width:4ch;text-align:right}
 .kdm{display:grid;gap:4px;min-width:0}
-.kbal .say{font-size:14px;line-height:1.3}.kfc .faces{grid-template-columns:repeat(10,minmax(0,24px));gap:4px;margin-top:8px}.tiles>.tile.k12{flex:1 1 28%}
+.kbal .say{font-size:14px;line-height:1.3}.kfc .faces{grid-template-columns:repeat(5,minmax(0,28px));gap:6px;margin-top:8px}.tiles>.tile.k12{flex:1 1 28%}
 @media(max-width:599px){
  #scene{align-self:stretch;height:100%;min-height:120px;max-height:none;contain:size}
  .stagein{position:relative;margin-top:0;gap:var(--sp-3)}
@@ -1597,7 +1597,7 @@ const TILES={
  12:()=>`<div class="tile k12"><span class="tl">Monete</span><span class="tv" id="t-coins">0</span><span class="r" id="r-coins"></span><small id="t-inc" title="incasso dalle vendite"></small></div>
  <div class="tile k12"><span class="tl"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tag"/></svg>Prezzo</span><div class="kpr"><button class="kb" type="button" data-act="pdown" aria-label="Abbassa il prezzo">−</button>${tag}<button class="kb" type="button" data-act="pup" aria-label="Alza il prezzo">+</button></div><div class="kpo"><button class="btn tog" data-act="autop" id="bautop" aria-pressed="true" hidden>Auto</button><button class="btn strat" type="button" data-act="apst" id="bapst" title="Cambia strategia di prezzo" hidden></button></div><small id="t-autop"></small></div>
  <div class="tile k12 kbal"><span class="tl"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-factory"/></svg>Fai o vendi di più?</span><div class="kbr"><div class="kdm"><div class="fvb"><span>Fai</span><i><b id="b-fai"></b></i><em id="v-fai"></em></div><div class="fvb"><span>Vendi</span><i><b id="b-ven"></b></i><em id="v-ven"></em></div></div></div><span class="say" id="t-bal"></span></div>
- <div class="tile k12 kfc"><span class="tl"><svg class="ti" viewBox="0 0 20 20" aria-hidden="true" style="color:var(--lilac)"><use href="#face"/></svg>Quanto piace il prezzo</span><div class="faces" id="faces" title="Quanto piace il prezzo">${Array.from({length:10},()=>'<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#face"/></svg>').join('')}</div><div class="kvd"><b class="klike" id="t-like"></b><span class="ktip" id="t-tip"></span><small id="t-ask"></small></div><small>Richiesta: <b id="t-dem">0</b></small></div>
+ <div class="tile k12 kfc"><span class="tl"><svg class="ti" viewBox="0 0 20 20" aria-hidden="true" style="color:var(--lilac)"><use href="#face"/></svg>Quanto piace il prezzo</span><div class="faces" id="faces" title="Quanto piace il prezzo">${Array.from({length:5},()=>'<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#face"/></svg>').join('')}</div><div class="kvd"><b class="klike" id="t-like"></b><span class="ktip" id="t-tip"></span><small id="t-ask"></small></div><small>Richiesta: <b id="t-dem">0</b></small></div>
  <div class="tile k12"><span class="tl">Magazzino</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span></div>
  <div class="tile k12"><span class="tl">Lana</span><span class="tv" id="t-wool">0</span><span class="r" id="r-wool"></span><small id="t-wooltxt"></small></div>`,
  3:()=>`<h3 class="tgrp">Materia<small>obiettivo: trasformarla tutta in calzini. Per fare prima, compra più raccoglitori, filatori e fabbriche</small></h3><div class="tile"><span class="tl">${S.path=='A'?'Materia della Terra':'Rifiuti da riciclare'}</span><span class="tv" id="t-mat">0</span><div class="meter"><i id="m-mat"></i></div><small id="t-matp"></small></div>
@@ -1651,7 +1651,7 @@ function u(){
  if(S.st<3){
   set('t-coins',fmt(S.coins));set('t-inc','Incasso +$'+f1((S.sold||0)*S.price)+'/s');sm('coins',S.coins);
   {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}};const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;{const bs=$('bapst'),o=apOk(),n=apN(S.aps);if(bs){bs.hidden=!done('premio')||o.length<2;const t='Strategia: '+apL(n);if(bs.textContent!=t)bs.textContent=t}set('t-autop',S.ap?(o.length>1?n[2]+(S.aps=='bit'&&S.apb?' (ora: '+apL(apN(S.apb))+')':''):'lo sceglie Bit, provando'):'prezzo alto = meno clienti')}
-  const d=sr();set('t-ask',`Chiedono ${fmt(d)} calzini al secondo`);set('t-dem',Math.round(demand()*10)+'%');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6)),fc=i=>i<4?'var(--mustard)':i<7?'var(--mint)':'var(--lilac)';if(lit!=lastLit){lastLit=lit;$('faces').querySelectorAll('svg').forEach((v,i)=>{v.style.color=i<lit?fc(i):'transparent';v.style.opacity=i<lit?1:.3});{const j=lit<4?0:lit<7?1:lit<10?2:3;set('t-like',["Piace poco", "Piace", "Piace molto", "Piace tantissimo"][j]);$('faces').title=lit+'/10'}const kf=document.querySelector('.kface');if(kf)kf.style.color=lit?fc(lit-1):'var(--muted)'}
+  const d=sr();set('t-ask',`Chiedono ${fmt(d)} calzini al secondo`);set('t-dem',Math.round(demand()*10)+'%');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6)),fc=()=>lit<4?'var(--coral)':lit<7?'var(--mustard)':'var(--mint)';if(lit!=lastLit){lastLit=lit;const n5=Math.ceil(lit/2);$('faces').querySelectorAll('svg').forEach((v,i)=>{v.style.color=i<n5?fc():'var(--muted)';v.style.opacity=i<n5?1:.35});{const l=$('t-like');if(l)l.style.color=fc()}{const j=lit<4?0:lit<7?1:lit<10?2:3;set('t-like',["Piace poco", "Piace", "Piace molto", "Piace tantissimo"][j]);$('faces').title=lit+'/10'}const kf=document.querySelector('.kface');if(kf)kf.style.color=lit?fc(lit-1):'var(--muted)'}
   
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));{const M=Math.max(pr,d,1e-9);$('b-fai').style.transform=`scaleX(${pr/M})`;$('b-ven').style.transform=`scaleX(${d/M})`;set('v-fai',f1(pr)+'/s');set('v-ven',f1(d)+'/s')}
   set('t-tip',pr<1?["Abbassa il prezzo o fai pubblicità", "I clienti comprano", "Prova ad alzare il prezzo", "Alza il prezzo: guadagni di più"][lastLit<4?0:lastLit<7?1:lastLit<10?2:3]:diff>pr*.15?"Avanzano calzini: abbassa il prezzo":diff<-pr*.15?"Li vendi tutti: prova ad alzare il prezzo":"Il prezzo va bene così");$('t-bal').dataset.s=pr<1?'':Math.abs(diff)>pr*.15?'warn':'ok';set('t-bal',pr<1?'Senza macchine fai solo i calzini che clicchi.':diff>pr*.15?`Fai ${f1(pr)}/s ma i clienti ne vogliono ${f1(d)}/s: abbassa il prezzo!`:diff<-pr*.15?`I clienti ne vogliono ${f1(d)}/s, tu ne fai ${f1(pr)}/s: alza il prezzo!`:'Perfetto! Fai e vendi quasi uguale.');
