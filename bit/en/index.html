@@ -1810,8 +1810,8 @@ $('rackp').innerHTML=Array.from({length:12},(_,i)=>`<circle class="rl" cx="14" c
 $('rackm').innerHTML=Array.from({length:12},(_,i)=>`<rect x="24" y="${15+i*12}" width="12" height="6" rx="2" fill="var(--aqua)"/>`).join('');
 $('qbits').innerHTML=[[-20,20],[-7,20],[7,20],[20,20],[-15,48],[0,48],[15,48],[-9,72],[9,72],[0,92]].map(([x,y],i)=>`<circle class="qb" cx="${x}" cy="${y}" r="3.4" fill="var(--eye)" stroke="var(--navy)" stroke-width="1.5" style="animation-delay:${(-i*.31).toFixed(2)}s"/>`).join('');
 $('bsocks').innerHTML=[[5,0],[4,12],[3,24],[2,36]].flatMap(([n,h],r)=>Array.from({length:n},(_,i)=>{const x=37-(n-1)*6+i*12-11;return `<use href="#sock" x="${x}" y="${-24-h}" width="22" height="28" transform="rotate(${(-14+i*7+r*9)%20} ${x+11} ${-10-h})"/>`})).join('');
-/* la cesta si riempie col magazzino: secondi di scorta rispetto alle vendite (30 s = piena) */
-const bFill=()=>{const b=$('bsocks');if(!b)return;const sec=S.inv/Math.max(1,S.sold||0),n=S.inv<1?0:Math.max(1,Math.round(Math.min(1,sec/30)*14));[...b.children].forEach((g,i)=>g.style.display=i<n?'':'none');$('bsk').classList.toggle('full',n>=14)};
+/* la cesta si riempie col magazzino: secondi di scorta rispetto alle vendite (scala logaritmica: piena con 5 s di vendite) */
+const bFill=()=>{const b=$('bsocks');if(!b)return;const n=S.inv<1?0:Math.max(1,Math.round(Math.min(1,Math.log10(1+S.inv)/Math.log10(1+Math.max(100,S.sold||0)*5))*14));[...b.children].forEach((g,i)=>g.style.display=i<n?'':'none');$('bsk').classList.toggle('full',n>=14)};
 let lineKey='';
 function paintLine(){const k=S.it+done('genera');if(k==lineKey)return;lineKey=k;
  SLOTS.forEach((g,i)=>g.style.color=done('genera')?COLS[i%COLS.length]:ITEMS[S.it].col);
