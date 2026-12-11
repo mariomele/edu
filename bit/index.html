@@ -1270,7 +1270,7 @@ function applyItem(){setTools();const it=S.it||'calzini';document.body.dataset.i
 
 /* azioni */
 function add(k){S.made+=k;S.inv+=k;if(S.made>=(S.mile||1000)){let m=S.mile||1000;while(S.made>=m*10)m*=10;S.mile=m*10;if(S.tp-S.lastBan<10)return;S.lastBan=S.tp;banner(fmt(m)+' calzini!');confetti(60);beep(990,.12,'triangle')}}
-const full=()=>S.inv>prod1()*8+50; // auto-buyer pauses when stock piles up, or it spends more than sales bring in
+const full=()=>S.inv>prod1()*8+50; // too many socks waiting: the scene pile wobbles
 function buyWool(){if(S.coins<S.woolCost)return;S.coins-=S.woolCost;S.wool+=S.wp*(MAP.on.includes('for')?1.5:1);S.wb+=5;S.wbn=(S.wbn||0)+1;S.wlb=S.tp}
 function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=Array(n).fill(0),R=10,V=S.V;
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const hi=[],hj=[];for(let r=0;r<R;r++){const a=STR[i][2](hi,hj,V),b=STR[j][2](hj,hi,V);
@@ -1339,7 +1339,7 @@ $('think').addEventListener('input',e=>S.think=+e.target.value);
 function step(dt){
  if(!S.lv||S.ended)return;const sp=LV[S.lv].sp,before=S.made;S.tp+=dt;
  if(S.st<3){
-  S.acc+=prod1()*dt;let k=Math.floor(S.acc);if(k>S.wool){k=S.wool;S.acc=0}else S.acc-=k;S.wool-=k;if(S.wool<1&&S.aw&&!full())buyWool();if(k){add(k);flyR()}
+  S.acc+=prod1()*dt;let k=Math.floor(S.acc);if(k>S.wool){k=S.wool;S.acc=0}else S.acc-=k;S.wool-=k;if(S.wool<1&&S.aw)buyWool();if(k){add(k);flyR()}
   S.sacc+=sr()*dt;let s=Math.floor(S.sacc);if(s>S.inv){s=S.inv;S.sacc=0}else S.sacc-=s;S.inv-=s;S.coins+=s*S.price;S.sold=s/dt*.2+S.sold*.8;
   // mai bloccati: senza lana, senza calzini da vendere e senza monete per comprarla, Bit trova un gomitolo
   if(S.wool<1&&S.inv<1&&S.coins<S.woolCost&&!S.aw){S.wool+=S.wp;say("Ho trovato un gomitolo in un cassetto!")}
@@ -1511,7 +1511,7 @@ function u(){
   
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));{const M=Math.max(pr,d,1e-9);$('b-fai').style.transform=`scaleX(${pr/M})`;$('b-ven').style.transform=`scaleX(${d/M})`;set('v-fai',f1(pr)+'/s');set('v-ven',f1(d)+'/s')}
   set('t-bal',pr<1?'Senza macchine fai solo i calzini che clicchi.':diff>pr*.15?`Fai ${f1(pr)}/s ma i clienti ne vogliono ${f1(d)}/s: abbassa il prezzo!`:diff<-pr*.15?`I clienti ne vogliono ${f1(d)}/s, tu ne fai ${f1(pr)}/s: alza il prezzo!`:'Perfetto! Fai e vendi quasi uguale.');
-  set('t-inv',fmt(S.inv));sm('inv',S.inv);set('t-wool',fmt(S.wool));$('bautow').hidden=!done('autow');$('bautow').setAttribute('aria-pressed',!!S.aw);;sm('wool',S.wool);set('t-wooltxt',S.aw?(full()&&S.wool<1?'Bit aspetta: il magazzino è pieno':'Bit la ricompra da solo'):'fili rimasti: 1 filo = 1 calzino');
+  set('t-inv',fmt(S.inv));sm('inv',S.inv);set('t-wool',fmt(S.wool));$('bautow').hidden=!done('autow');$('bautow').setAttribute('aria-pressed',!!S.aw);;sm('wool',S.wool);set('t-wooltxt',S.aw?'Bit la ricompra da solo':'fili rimasti: 1 filo = 1 calzino');
  }else if(S.st==3){
   set('t-mat',fmt(S.mat));$('m-mat').style.width=(S.mat/S.matT*100)+'%';{const p=(1-S.mat/S.matT)*100;set('t-matp',(p>0&&p<1?p.toLocaleString('it-IT',{maximumSignificantDigits:2}):Math.floor(p))+'% già usata')}
   set('t-mtl',fmt(S.mtl));sm('mtl',S.mtl);set('t-fil',fmt(S.fil));sm('fil',S.fil);set('t-inv',fmt(S.inv));sm('inv',S.inv);
