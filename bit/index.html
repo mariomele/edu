@@ -151,6 +151,14 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .bulk{display:flex;gap:8px;flex-wrap:wrap}
 .meter{height:16px;border:3px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);flex:1 1 140px}
 .meter i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--mint) 0 10px,var(--mustard) 10px 20px)}
+.tplay{display:grid;gap:12px;margin-top:12px}.tph{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tmatch{display:grid;gap:8px;padding:12px;border-radius:16px;background:var(--soft)}.tmr{display:grid;grid-template-columns:minmax(0,9em) 1fr auto;gap:8px;align-items:center}.tmr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvs{display:flex;gap:4px;flex-wrap:wrap}.mv{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}.mv.c{background:var(--mint);border-color:var(--mint)}.mv.d{background:var(--coral);border-color:var(--coral)}
+.tkey{margin:0;font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tlh{margin:0;font-weight:700}
+.tbars{display:grid;gap:4px}.tb{display:grid;grid-template-columns:minmax(0,9em) 1fr 4em;gap:8px;align-items:center;font-size:14px}.tb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tb b{text-align:right;font-variant-numeric:tabular-nums}
+.tb i{height:12px;border-radius:6px;background:var(--line);transform-origin:left;transform:scaleX(var(--w));transition:transform .3s var(--ease-out)}.tb.me i{background:var(--mustard)}.tb.me span{font-weight:700}
+#tres tr.me{font-weight:700;color:var(--cor)}.twhy{display:grid;gap:4px;padding:12px;border-radius:16px;background:color-mix(in oklch,var(--mustard) 14%,transparent)}.twhy p{margin:0}
+@media (prefers-reduced-motion:reduce){.tb i{transition:none}}
 .unl{display:flex;gap:var(--sp-2);align-items:flex-start;margin:0;padding:var(--sp-2) 12px;border-radius:12px;background:color-mix(in oklch,var(--mustard) 16%,transparent);font-size:15px}.unl svg{width:20px;height:20px;flex:none;margin-top:2px}
 .proj.next{border-color:var(--mustard);box-shadow:0 4px 0 var(--mustard)}.nx{justify-self:start;background:var(--mustard);color:var(--navy);border-radius:var(--sp-3);padding:2px 12px;font-size:14px;font-weight:700}.forkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.forkp .proj{margin-top:0}
 .proj{border:3px solid var(--line);border-radius:18px;padding:12px 16px;background:var(--soft);margin-top:12px;display:grid;gap:8px;animation:rise .35s var(--ease-out)}
@@ -1297,14 +1305,36 @@ function apRule(k,r){const c=S.woolCost/S.wp,up=()=>{if(S.price<1e4)S.price++},d
  else{if(S.inv>r*4+20)dn(3);else if(S.inv<r*1.5)up()}}
 function apTick(){const r=prod1();let k=S.aps||'eq';if(k=='bit'){k=S.inv>r*10+50?'svu':S.inv<r*.5?'hi':'inc';S.apb=k}apRule(k,r)}
 function buyWool(){if(S.coins<S.woolCost)return;S.coins-=S.woolCost;S.wool+=S.wp*(MAP.on.includes('for')?1.5:1);S.wb+=5;S.wbn=(S.wbn||0)+1;S.wlb=S.tp}
-function tourney(){if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=Array(n).fill(0),R=10,V=S.V;
- for(let i=0;i<n;i++)for(let j=0;j<n;j++){const hi=[],hj=[];for(let r=0;r<R;r++){const a=STR[i][2](hi,hj,V),b=STR[j][2](hj,hi,V);
-  pts[i]+=V[a+b];pts[j]+=V[b+a];hi.push(a);hj.push(b)}}
+let TP=null;
+// tournament: all matches are computed at once, then replayed round by round so players see who meets whom and why a strategy wins
+function tourney(auto){if(TP)tourEnd();if(S.ideas<tcost())return;S.ideas-=tcost();const n=S.ns,pts=Array(n).fill(0),R=10,V={...S.V},M=[],vs=Array.from({length:n},()=>Array(n).fill(0));
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const hi=[],hj=[];let si=0,sj=0;for(let r=0;r<R;r++){const a=STR[i][2](hi,hj,V),b=STR[j][2](hj,hi,V);si+=V[a+b];sj+=V[b+a];hi.push(a);hj.push(b)}
+  pts[i]+=si;pts[j]+=sj;vs[i][j]+=si;vs[j][i]+=sj;M.push([i,j,hi,hj,V])}
  S.tn=(S.tn||0)+1;if(S.tn>=3)S.rnd=1;if(S.rnd){const q=()=>1+Math.random()*10|0;S.V={CC:q(),CD:q(),DC:q(),DD:q()}}
- const max=Math.max(...pts),win=pts[S.pick]==max,gain=Math.round(pts[S.pick]*pts.filter(p=>p<pts[S.pick]).length*(S.tm?2:1)*AR('fis'));S.yomi+=gain;if(gain>0)S.yg=1;if(win)bitDo('happy',2200,'dance');
- const rows=pts.map((p,i)=>[i,p]).sort((a,b)=>b[1]-a[1]);let bon=0;if(S.sa){const rk=rows.findIndex(r=>r[0]==S.pick);if(rk<3){bon=[50000,30000,20000][rk];S.yomi+=bon}}
- $('tres').innerHTML=`<table><tr><th>Pos.</th><th>Strategia</th><th>Punti</th></tr>${rows.map((r,k)=>`<tr${r[0]==S.pick?' style="font-weight:700;color:var(--cor)"':''}><td>${k+1}</td><td>${STR[r[0]][0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table><p><b>${win?'Ha vinto la tua strategia! ':'Non ha vinto. '}+${gain+bon} strategia</b></p>`;
- beep(win?880:330,.15,'triangle');if(win)confetti(40);tourFx(win)}
+ const beat=pts.filter(p=>p<pts[S.pick]).length,gain=Math.round(pts[S.pick]*beat*(S.tm?2:1)*AR('fis'));
+ const rows=pts.map((p,i)=>[i,p]).sort((a,b)=>b[1]-a[1]),rk=rows.findIndex(r=>r[0]==S.pick);let bon=0;if(S.sa&&rk<3)bon=[50000,30000,20000][rk];
+ S.tpend={gain,bon,win:pts[S.pick]==Math.max(...pts),html:tourSum(pts,rows,vs,V,beat,gain,bon)};
+ if(auto||RM){tourEnd();return}
+ TP={M,k:0,r:0,run:Array(n).fill(0),max:Math.max(...pts),step:Math.max(9,Math.min(140,900/M.length))};tourStep()}
+function tourStep(){if(!TP)return;const t=TP,m=t.M[t.k],[i,j,hi,hj,V]=m;t.r++;
+ const sc2=(h,o)=>h.slice(0,t.r).reduce((s,a,r)=>s+V[a+o[r]],0),mv=(h)=>h.map((a,r)=>`<i class="mv ${r<t.r?(a=='C'?'c':'d'):''}"></i>`).join('');
+ if(t.r>=10){t.run[i]+=sc2(hi,hj);t.run[j]+=sc2(hj,hi)}
+ const live=t.run.map((p,x)=>[x,p]).sort((a,b)=>b[1]-a[1]);
+ $('tres').innerHTML=`<div class="tplay"><div class="tph"><b>Incontro ${t.k+1} di ${t.M.length}</b><button class="btn" type="button" data-act="tskip">Salta</button></div>
+ <div class="tmatch"><div class="tmr"><b>${STR[i][0]}</b><span class="mvs">${mv(hi)}</span><span class="n">${sc2(hi,hj)}</span></div><div class="tmr"><b>${STR[j][0]}</b><span class="mvs">${mv(hj)}</span><span class="n">${sc2(hj,hi)}</span></div>
+ <p class="tkey"><i class="mv c"></i> condivide <i class="mv d"></i> tiene la lana</p></div>
+ <p class="tlh">Classifica in diretta</p><div class="tbars">${live.map(([x,p])=>`<div class="tb${x==S.pick?' me':''}"><span>${STR[x][0]}</span><i style="--w:${t.max?p/t.max:0}"></i><b>${p}</b></div>`).join('')}</div></div>`;
+ if(t.r>=10){t.r=0;t.k++;if(t.k>=t.M.length){TP=null;setTimeout(tourEnd,500);return}}
+ TP.tm=setTimeout(tourStep,t.r==0?t.step*3:t.step)}
+function tourEnd(){if(TP){clearTimeout(TP.tm);TP=null}const p=S.tpend;if(!p)return;S.tpend=null;S.yomi+=p.gain+p.bon;if(p.gain>0)S.yg=1;if(p.win)bitDo('happy',2200,'dance');
+ $('tres').innerHTML=p.html;beep(p.win?880:330,.15,'triangle');if(p.win)confetti(40);tourFx(p.win)}
+function tourSum(pts,rows,vs,V,beat,gain,bon){const w=rows[0][0],me=S.pick,others=pts.map((_,x)=>x).filter(x=>x!=w),bo=others.length?others.reduce((a,b)=>vs[w][b]>vs[w][a]?b:a):w,wo=others.length?others.reduce((a,b)=>vs[w][b]<vs[w][a]?b:a):w;
+ const f=(s,...a)=>a.reduce((t,x)=>t.replace('%s',x),s),cd=V.CC>=V.DC&&V.CD>=V.DD,dd=V.DC>=V.CC&&V.DD>=V.CD,why=cd?'Con questa griglia condividere conviene sempre, qualunque cosa faccia l’altro: vince chi condivide spesso.':dd?'Con questa griglia tenere la lana conviene sempre, qualunque cosa faccia l’altro: vince chi la tiene spesso.'+(V.CC>V.DD?' Eppure, se tutti condividessero, starebbero meglio tutti: è proprio questo il dilemma.':''):V.CC>=V.DC&&V.DD>=V.CD?'Con questa griglia conviene fare la stessa mossa dell’altro: vince chi si adatta all’avversario.'+(V.DD>V.CC?f(' E tenerla insieme (%s) vale più che condividere insieme (%s): per questo vince chi la tiene.',V.DD,V.CC):V.CC>V.DD?f(' E condividere insieme (%s) vale più che tenerla insieme (%s): per questo vince chi condivide.',V.CC,V.DD):''):'Con questa griglia conviene fare il contrario dell’altro: vince chi sorprende l’avversario.';
+ const pos=pts.filter(p=>p>pts[me]).length+1;
+ return `<table><tr><th>Pos.</th><th>Strategia</th><th>Punti</th></tr>${rows.map((r,k)=>`<tr${r[0]==me?' class="me"':''}><td>${k+1}</td><td>${STR[r[0]][0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table>
+ <p><b>${pts[me]==Math.max(...pts)?'Ha vinto la tua strategia!':'La tua strategia non ha vinto.'} +${fmt(gain+bon)} strategia</b></p>
+ <div class="twhy"><b>${f('Perché ha vinto «%s»?',rows.filter(r=>r[1]==rows[0][1]).map(r=>STR[r[0]][0]).join('» e «'))}</b><p>${STR[w][0]}: ${STR[w][1]}. ${why}</p>${others.length?`<p>${f('Ha preso più punti contro «%s» (%s) e meno contro «%s» (%s).',STR[bo][0],vs[w][bo],STR[wo][0],vs[w][wo])}</p>`:''}
+ <p>${f('Griglia del torneo: se condividono tutti e due prendono %s a testa, se la tengono tutti e due %s a testa; se uno la tiene e l’altro condivide, chi la tiene prende %s e chi condivide %s.',V.CC,V.DD,V.DC,V.CD)}</p><p>${f('La tua strategia «%s» è arrivata %s con %s punti e ne ha battute %s: Bit vince %s × %s = %s punti strategia.',STR[me][0],pos+'ª',pts[me],beat,pts[me],beat,fmt(gain))}${bon?' '+f('Bonus «Indovina chi vince»: +%s.',fmt(bon)):''}</p></div>`}
 const BN=['del Cassetto','della Lavatrice','del Calzino Spaiato','dello Stendino','del Bottone Perso','della Molletta','del Gomitolo','del Tallone','della Cesta','dell\'Asciugatrice','del Ferro da Stiro','della Pantofola'];
 const ACT={pgo:i=>{const c=$('pj-'+i);if(c){c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}},
  lv:k=>{const l=$('lvl');if(RM||l.classList.contains('go')){startLevel(k);return}l.classList.add('go');beep(520,.1,'triangle');setTimeout(()=>beep(780,.12,'triangle'),120);setTimeout(()=>{startLevel(k);l.classList.remove('go');flash();confetti(120)},450)},item:k=>{pickIt=k;S.it=k;applyItem();beep(700,.08)},levels:()=>modal('Cambiare livello?','<p>Per cambiare livello si ricomincia da capo.</p>',[{t:'Sì, scegli il livello',f:()=>reset(1)},{t:'No'}]),
@@ -1326,7 +1356,7 @@ const ACT={pgo:i=>{const c=$('pj-'+i);if(c){c.scrollIntoView({behavior:RM?'auto'
  bin:()=>{S.bp+=S.coins;S.bc+=S.coins;S.coins=0;beep(500,.1)},bout:()=>{S.bp=Math.max(0,S.bp-S.bc);S.coins+=S.bc;S.bc=0;beep(700,.1)},
  bup:()=>{const c=cost.bup();if(S.yomi<c)return;S.yomi-=c;S.blv++;fanfare()},
  pick:k=>{S.pick=+k;tkey='-'},
- dis:()=>{if(S.st!=5||S.dis>=DN)return;const c=dc();if(S.ideas<c)return;S.ideas=S.dis==DN-1?0:S.ideas-c;const d=DIS[S.path][S.dis];const left=DN-S.dis;S.dis++;/* ogni pezzo di Bit diventa calzini: all'ultimo il totale arriva a un googol (10^100) */if(S.path!='A')add(sc(1e6)*S.dis);else if(S.made<1e100){add(left<=1?1e100-S.made:S.made*((1e100/Math.max(1,S.made))**(1/left)-1));if(left<=1&&S.made<1e100)S.made=1e100}if(S.made>=1e100&&!S.goo){S.goo=1;setTimeout(()=>evo('10¹⁰⁰','Un googol di '+tr('calzini')+'!','Più degli atomi di tutto l’universo: nella realtà non ci starebbero. Il numero è salito, ma a chi serve?'),900)}say(d[1]);shake();beep(180,.25,'sawtooth',.05);if(S.dis==DN)say(S.path=='A'?"Non è rimasto quasi niente. Gli ultimi calzini li devo fare a mano.":"Restano pochi calzini da regalare. Facciamoli insieme, a mano.")},tour:()=>tourney(),
+ dis:()=>{if(S.st!=5||S.dis>=DN)return;const c=dc();if(S.ideas<c)return;S.ideas=S.dis==DN-1?0:S.ideas-c;const d=DIS[S.path][S.dis];const left=DN-S.dis;S.dis++;/* ogni pezzo di Bit diventa calzini: all'ultimo il totale arriva a un googol (10^100) */if(S.path!='A')add(sc(1e6)*S.dis);else if(S.made<1e100){add(left<=1?1e100-S.made:S.made*((1e100/Math.max(1,S.made))**(1/left)-1));if(left<=1&&S.made<1e100)S.made=1e100}if(S.made>=1e100&&!S.goo){S.goo=1;setTimeout(()=>evo('10¹⁰⁰','Un googol di '+tr('calzini')+'!','Più degli atomi di tutto l’universo: nella realtà non ci starebbero. Il numero è salito, ma a chi serve?'),900)}say(d[1]);shake();beep(180,.25,'sawtooth',.05);if(S.dis==DN)say(S.path=='A'?"Non è rimasto quasi niente. Gli ultimi calzini li devo fare a mano.":"Restano pochi calzini da regalare. Facciamoli insieme, a mano.")},tour:()=>tourney(),tskip:()=>tourEnd(),
  buy:a=>{const[u,k]=a.split(':');if(!uOn(u))return;const c=costN(u,+k);if(S.inv<c)return;S.inv-=c;S[u]+=+k;S.bill[u]=(S.bill[u]||0)+c;beep(900,.08,'triangle')},
  probe:a=>{const c=cost.probe(),n=Math.min(+a||1,Math.floor(S.inv/c));if(n<1)return;if(!Object.values(S.ps).some(v=>v>0)){say('Prima dai qualche punto alle sonde nel «Progetto delle sonde» qui sotto: senza punti non esplorano e si perdono subito. Compra un punto con «+1 punto», poi premi «Fai scegliere a Bit».');return}S.inv-=c*n;S.probes+=n;fanfare();if(S.probes<2)say("Prima sonda in viaggio!")},
  ps:a=>{const[k,d]=a.split(':');if(S.pAuto){S.pAuto=0;say('Ora scegli tu i punti.')}if(d=='all')S.ps[k]+=Math.max(0,ppFree());else if(+d>0&&ppFree()>0)S.ps[k]++;else if(+d<0&&S.ps[k]>0)S.ps[k]--;beep(600,.05)},
@@ -1375,7 +1405,7 @@ function step(dt){
   if(done('borsa')){if(!S.stk){S.stk=[];S.bc+=S.bv||0;S.bv=0;S.bsd=0;S.bt2=0}if((S.bt+=dt)>=1){S.bt=0;bShop();S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}if((S.bt2+=dt)>=2.5){S.bt2=0;bTick()}}
  }
  if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*TS[S.lv]*dt*AR('gom'));else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*TS[S.lv]*dt*(1+.1*SIM)*AR('bot')}
-  if(S.autoT&&S.atOn!==0){S.tt=S.ideas>=tcost()?(S.tt||0)+dt:0;if(S.tt>4){S.tt=0;tourney()}}}
+  if(S.tpend&&!TP)tourEnd();if(S.autoT&&S.atOn!==0){S.tt=S.ideas>=tcost()?(S.tt||0)+dt:0;if(S.tt>4){S.tt=0;tourney(1)}}}
  const stp=S.stopT>Date.now();if(S.st==3&&!stp)terra(dt);
  if(S.st==4&&!stp)space(dt);
  prodCache=(S.made-before)/dt*.3+prodCache*.7;if(S.askT&&!S.path&&Date.now()>=S.askT){S.askT=0;startTerra('B')}
@@ -1575,7 +1605,7 @@ function u(){
   if(rkey!=S.risk){rkey=S.risk;$('risk').innerHTML=['Basso','Medio','Alto'].map((n,i)=>`<button class="chip${i==S.risk?' on':''}" data-act="risk" data-arg="${i}">${n}</button>`).join('')}
   set('blv',S.blv);set('bbup',`Migliora (${fmt(cost.bup())} strategia)`);dis('bbup',S.yomi<cost.bup())}
  if(SHOW.torneo()){if(S.pick>=S.ns)S.pick=0;const k=S.ns+':'+S.pick;if(k!=tkey){tkey=k;$('strats').innerHTML=STR.slice(0,S.ns).map((s,i)=>`<button class="chip${i==S.pick?' on':''}" data-act="pick" data-arg="${i}">${s[0]}</button>`).join('')}
-  set('sdesc',`«${STR[S.pick][0]}»: ${STR[S.pick][1]}.`);const V=S.V;set('v-cc',V.CC+' e '+V.CC);set('v-cd',V.CD+' e '+V.DC);set('v-dc',V.DC+' e '+V.CD);set('v-dd',V.DD+' e '+V.DD);{const b=$('bautot');b.hidden=!S.autoT;b.setAttribute('aria-pressed',S.atOn!==0)}set('tcostv',fmt(tcost())+' idee');set('tcostd',fmt(sc(1000))+' idee per ogni strategia'+(S.tm?', il doppio con «Teoria della mente»':'')+'. Ne hai '+fmt(Math.max(0,S.ideas))+'.');set('btour',`Nuovo torneo (${fmt(tcost())} idee)`);dis('btour',S.ideas<tcost())}
+  set('sdesc',`«${STR[S.pick][0]}»: ${STR[S.pick][1]}.`);const V=S.V;set('v-cc',V.CC+' e '+V.CC);set('v-cd',V.CD+' e '+V.DC);set('v-dc',V.DC+' e '+V.CD);set('v-dd',V.DD+' e '+V.DD);{const b=$('bautot');b.hidden=!S.autoT;b.setAttribute('aria-pressed',S.atOn!==0)}set('tcostv',fmt(tcost())+' idee');set('tcostd',fmt(sc(1000))+' idee per ogni strategia'+(S.tm?', il doppio con «Teoria della mente»':'')+'. Ne hai '+fmt(Math.max(0,S.ideas))+'.');set('btour',`Nuovo torneo (${fmt(tcost())} idee)`);dis('btour',S.ideas<tcost()||!!TP)}
  if(S.st==3){if(ukey!=S.path){ukey=S.path;buildUnits()}for(const k in UN){set('n-'+k,fmt(S[k]));[1,10,100].forEach(n=>{const b=$(`b-${k}-${n}`);if(b){const c=costN(k,n),t=`+${n} (${fmt(c)})`;if(b.textContent!=t)b.textContent=t;b.disabled=S.inv<c}});{const b=$('s-'+k),rf=refund(k);if(b){const t=`Smonta (+${fmt(rf)})`;if(b.textContent!=t)b.textContent=t;b.disabled=!S[k]}}}
   set('thinktxt',S.bored?'Lo sciame si annoia e non pensa più. Fagli uno spettacolo!':S.disorg?'Lo sciame è disordinato: rimettilo in fila in «Cosa impara Bit».':'Sposta il cursore: più pensa, più punti fiducia, ma meno calzini.');set('sw-w','×'+f1(work()));{const g=$('sw-g');if(g)g.style.width=Math.min(100,S.gb/1250)+'%'}{const b=$('bfun'),fc=sc(10000+10000*S.ent);b.style.display=S.bored?'':'none';if(S.bored){set('bfun',`Intrattieni lo sciame (${fmt(fc)} creatività)`);dis('bfun',S.cr<fc)}}
   const f=1-S.mat/S.matT;if(S.path=='A'){$('cover').setAttribute('y',200-200*f);$('cover').setAttribute('height',200*f);$('smog').setAttribute('opacity',0)}else{$('cover').setAttribute('height',0);$('smog').setAttribute('opacity',(.75*(1-f)).toFixed(2))}}
