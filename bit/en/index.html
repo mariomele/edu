@@ -42,6 +42,7 @@
 /* Hallmark · dismissed 49 · le schede dei livelli sono grandi bottoni a tre righe da toccare, pensati per bambini che leggono il livello prima di scegliere */
 /* Hallmark · dismissed F4 · nella barra di Bit ci sono il livello e l'icona delle opzioni, non due inviti all'azione */
 /* Hallmark · dismissed F7 · gli angoli a pillola di controlli e gruppi di controlli sono il look giocattolo di Bit */
+/* Hallmark · waive 72 · span.kc, i chip dei valori a 4px dal bordo · barra di valori fitta nel pannello fisso da PC: più spazio farebbe uscire una riga dallo schermo */
 /* Hallmark · waive 80 · div.shero e #scene, il robot Bit disegnato · Bit è il personaggio del gioco e la scena mostra il lavoro sui calzini mentre succede */
 :root{color-scheme:light dark;
  --navy:oklch(26% .05 268);--white:oklch(99.4% .006 245);
@@ -545,7 +546,7 @@ main.band.grid>.card[hidden]{display:none}
 html{touch-action:manipulation}
 #fx use,#fx path,#fx rect,#fx circle,#fx ellipse{vector-effect:none}
 @media(max-width:599px){#scene{width:100%;height:clamp(104px,17vh,150px);max-height:none}.kbar{margin-bottom:8px}.kc{font-size:14px;min-height:34px;padding:4px 8px 4px 4px}.kc>svg{width:24px;height:24px}.kc small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media(min-width:1100px){.stagein{grid-template-rows:minmax(260px,1fr) auto auto;align-content:stretch;min-height:0}.scenewrap{min-height:260px;align-self:stretch;grid-template-rows:auto minmax(0,1fr)}#scene{width:100%;height:100%;min-height:120px;max-height:none}.stage{overflow-y:auto;scrollbar-width:none}.stage::-webkit-scrollbar{display:none}#stage .kbt{display:none}}
+@media(min-width:1100px){.stagein{grid-template-rows:minmax(200px,1fr) auto auto;align-content:stretch;min-height:0}.scenewrap{min-height:200px;align-self:stretch;grid-template-rows:auto minmax(0,1fr)}#scene{width:100%;height:100%;min-height:120px;max-height:none}.stage{overflow-y:auto;scrollbar-width:none}.stage::-webkit-scrollbar{display:none}#stage .kbt{display:none}}
 @media(min-width:600px) and (max-height:520px) and (orientation:landscape){.stagein{align-items:center;margin-top:4px}#scene{width:100%;height:min(36vh,150px);max-height:none}.bubble{min-height:0;font-size:14px;padding:4px 12px}.lbl,.madeS{display:none}.big{font-size:clamp(28px,5.5vw,44px)}.make{font-size:20px;padding:8px 16px;margin:4px 0 0}.maker{padding-bottom:4px;gap:4px}.kbar{margin-bottom:8px}.kc small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* «Come funziona» è un pannello che si apre dal pulsante «?» in alto */
 .map{position:fixed;z-index:60;top:72px;right:16px;width:min(760px,calc(100% - 32px));max-height:calc(100dvh - 96px);overflow:auto;margin:0;display:none;box-shadow:0 8px 0 var(--navy),0 20px 60px color-mix(in oklch,var(--navy) 50%,transparent)}
@@ -738,6 +739,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @keyframes tva{from{transform:translateY(-6px)}to{transform:translateY(8px)}}@keyframes tvs{50%{fill:var(--coral)}}
 @media(prefers-reduced-motion:reduce){.msk,.moth{display:none}#board.won #trophy,#board.lost,#board.lost #cloud{animation:none}}
 @media(prefers-reduced-motion:reduce){#todg .tw,.lb.arr,.qb,.rl,.nwb,#ball.arr,.mbot.arr,#scene.full #bsocks{animation:none}}
+
+/* Hallmark polish: spazi, contrasto, controlli */
+.pbt{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){.brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top .ib{min-width:40px;height:40px}.top .ib svg{width:20px;height:20px}}
+@media(min-width:1100px){
+ .scenewrap{position:relative;grid-template-rows:minmax(0,1fr)}
+ .scenewrap .bubble{position:absolute;top:var(--sp-2);left:var(--sp-2);z-index:2;max-width:64%;min-height:0;margin:0;font-size:15px;padding:8px 12px}
+ .madeS{margin-top:0}.madeS .sci{display:none}
+ .make{padding:12px 24px;margin-block:var(--sp-1) 0}
+ .stage .hint{padding:4px 12px}
+ #kbar.two .kc{padding:4px 4px 4px 8px}
+}
 </style>
 </head>
 <body>
@@ -1657,7 +1670,7 @@ function u(){
  if(S.st<3){
   set('t-coins',fmt(S.coins));set('t-inc','Sales +$'+f1((S.sold||0)*S.price)+'/s');sm('coins',S.coins);
   {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}};const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;{const bs=$('bapst'),o=apOk(),n=apN(S.aps);if(bs){bs.hidden=!done('premio')||o.length<2;bs.disabled=!S.ap;const t='Strategy: '+apL(n);if(bs.textContent!=t)bs.textContent=t}set('t-autop',S.ap?(o.length>1?n[2]+(S.aps=='bit'&&S.apb?' (now: '+apL(apN(S.apb))+')':''):'Bit picks it, by trying'):'high price = fewer customers')}
-  const d=sr();set('t-ask',`They ask for ${fmt(d)} socks a second`);set('t-dem',Math.round(demand()*10)+'%');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6)),fc=()=>lit<4?'var(--coral)':lit<7?'var(--mustard)':'var(--mint)';if(lit!=lastLit){lastLit=lit;const n5=Math.ceil(lit/2);$('faces').querySelectorAll('svg').forEach((v,i)=>{v.style.color=i<n5?fc():'var(--muted)';v.style.opacity=i<n5?1:.35});{const l=$('t-like');if(l)l.style.color=fc()}{const j=lit<4?0:lit<7?1:lit<10?2:3;set('t-like',["They like it a little", "They like it", "They like it a lot", "They love it"][j]);$('faces').title=lit+'/10'}const kf=document.querySelector('.kface');if(kf)kf.style.color=lit?fc(lit-1):'var(--muted)'}
+  const d=sr();set('t-ask',`They ask for ${fmt(d)} socks a second`);set('t-dem',Math.round(demand()*10)+'%');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6)),fc=()=>lit<4?'color-mix(in oklch,var(--coral) 70%,var(--white))':lit<7?'var(--mustard)':'var(--mint)';if(lit!=lastLit){lastLit=lit;const n5=Math.ceil(lit/2);$('faces').querySelectorAll('svg').forEach((v,i)=>{v.style.color=i<n5?fc():'var(--muted)';v.style.opacity=i<n5?1:.35});{const l=$('t-like');if(l)l.style.color=fc()}{const j=lit<4?0:lit<7?1:lit<10?2:3;set('t-like',["They like it a little", "They like it", "They like it a lot", "They love it"][j]);$('faces').title=lit+'/10'}const kf=document.querySelector('.kface');if(kf)kf.style.color=lit?fc(lit-1):'var(--muted)'}
   
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));{const M=Math.max(pr,d,1e-9);$('b-fai').style.transform=`scaleX(${pr/M})`;$('b-ven').style.transform=`scaleX(${d/M})`;set('v-fai',f1(pr)+'/s');set('v-ven',f1(d)+'/s')}
   set('t-tip',pr<1?["Lower the price or advertise", "Customers keep buying", "Try a higher price", "Raise the price: you earn more"][lastLit<4?0:lastLit<7?1:lastLit<10?2:3]:diff>pr*.15?"Socks pile up: lower the price":diff<-pr*.15?"You sell them all: try a higher price":"The price is right");$('t-bal').dataset.s=pr<1?'':Math.abs(diff)>pr*.15?'warn':'ok';set('t-bal',pr<1?'Without machines you only make the socks you click.':diff>pr*.15?`You make ${f1(pr)}/s but customers want ${f1(d)}/s: lower the price!`:diff<-pr*.15?`Customers want ${f1(d)}/s, you make ${f1(pr)}/s: raise the price!`:'Perfect! You make and sell about the same.');
