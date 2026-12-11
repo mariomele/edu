@@ -742,6 +742,25 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 
 .hwr{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin-top:4px}.hwr svg{width:28px;height:28px}#brain .row>div:has(.hwr){flex:1 1 0;min-width:0}.hwr b{font-size:13px;margin-left:4px}#bproc svg,#bmem svg{width:22px;height:22px;margin-right:4px;vertical-align:-5px}
 .oi{width:28px;height:28px;margin-right:8px;vertical-align:-8px}
+.rack{margin:var(--sp-3) 0 0;padding:var(--sp-3);border-radius:16px;background:color-mix(in oklch,var(--navy) 65%,var(--hy-ink));border:2px solid color-mix(in oklch,var(--mint) 25%,var(--navy));color:var(--white);display:grid;gap:var(--sp-2)}
+.rkh{display:flex;align-items:center;gap:8px;font:700 14px var(--font-body);color:color-mix(in oklch,var(--mint) 60%,var(--white))}.rkh svg{width:24px;height:24px}
+.rgpu,.rssd{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:4px;align-items:center}
+.rgpu i{display:block;filter:drop-shadow(0 0 4px color-mix(in oklch,var(--mint) 50%,transparent))}
+.rgpu svg{display:block;width:100%;height:auto}
+.rgpu rect{fill:color-mix(in oklch,var(--navy) 80%,var(--mint));stroke:var(--mint);stroke-width:1.5}
+.rgpu .fan circle{fill:var(--hy-ink);stroke:var(--mint);stroke-width:1}.rgpu .fan path{stroke:var(--mint);stroke-width:1.4;stroke-linecap:round}
+.rgpu .fan{transform-box:fill-box;transform-origin:center;animation:fanr .9s linear infinite;animation-delay:var(--d,0s)}
+.rgpu .pin{stroke:var(--mustard);stroke-width:1.6}
+.rssd i{position:relative;display:block;height:18px;border-radius:4px;border:2px solid var(--aqua);background:var(--hy-ink);overflow:hidden}
+.rssd i::before{content:"";position:absolute;inset:2px;border-radius:2px;background:var(--aqua);transform:scaleX(var(--f,0));transform-origin:left;transition:transform .4s var(--ease-out)}
+.rssd i::after{content:"";position:absolute;right:3px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--mint);animation:led .5s steps(2) infinite}
+.rssd i.full::before{background:var(--mustard)}.rssd i.full::after{animation:none;background:var(--mustard)}
+.rgpu b,.rssd b{font-size:13px;color:var(--white)}
+.rack .nw{animation:pop .5s var(--ease-out)}
+.rack figcaption{font-size:14px;color:color-mix(in oklch,var(--white) 75%,transparent)}
+#brain .meter{display:none}
+@keyframes fanr{to{transform:rotate(360deg)}}@keyframes led{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.rgpu .fan,.rssd i::after,.rack .nw{animation:none}}
 /* prezzo su una riga: cifra, poi Auto e strategia, la spiegazione sotto */
 #tiles>.k12:has(.kpr){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:var(--sp-3);row-gap:var(--sp-1);align-items:center}
 #tiles>.k12:has(.kpr)>.tl,#tiles>.k12:has(.kpr)>#t-autop{grid-column:1/-1}
@@ -873,8 +892,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <main class="band grid">
   <section class="card" data-show="s12">
     <div class="ch"><span class="emb" style="--hue:var(--mustard)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h2>Negozio</h2></div><p>Compra la lana e fai conoscere i tuoi calzini.</p>
-    <div class="row"><div><b>Lana</b><small id="woolp"></small></div><span style="display:flex;gap:8px"><button class="btn tog" data-act="autow" id="bautow" aria-pressed="true" hidden>Auto</button><button class="btn" data-act="wool" id="bwool">Compra</button></span></div>
-    <div class="row"><div><b><span id="adn">Pubblicità</span>: livello <span id="ads">0</span></b><small>ogni livello porta il 10% di clienti in più</small></div><button class="btn" data-act="ad" id="bad">Fai pubblicità</button></div>
+    <div class="row"><div><b><svg class="oi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-yarn"/></svg>Lana</b><small id="woolp"></small></div><span style="display:flex;gap:8px"><button class="btn tog" data-act="autow" id="bautow" aria-pressed="true" hidden>Auto</button><button class="btn" data-act="wool" id="bwool">Compra</button></span></div>
+    <div class="row"><div><b><svg class="oi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mega"/></svg><span id="adn">Pubblicità</span>: livello <span id="ads">0</span></b><small>ogni livello porta il 10% di clienti in più</small></div><button class="btn" data-act="ad" id="bad">Fai pubblicità</button></div>
   </section>
 
   <section class="card" data-show="s12">
@@ -884,10 +903,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   </section>
 
   <section class="card" data-show="s2" id="brain">
-    <div class="ch"><span class="emb" style="--hue:var(--lilac)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.5 1.5 2.6V17h4v-.5c0-1.1.7-2 1.5-2.6A6 6 0 0 0 12 3z"/></svg></span><h2>Il cervello di Bit</h2></div><p>Più le persone si fidano di Bit, più punti hai per dargli GPU (pensa più veloce) e SSD (ricorda di più). Anche nel mondo vero le IA ne vogliono così tante che i prezzi salgono.</p>
+    <div class="ch"><span class="emb" style="--hue:var(--lilac)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.5 1.5 2.6V17h4v-.5c0-1.1.7-2 1.5-2.6A6 6 0 0 0 12 3z"/></svg></span><h2>Il cervello di Bit</h2></div><p>Ogni punto fiducia compra a Bit una GPU (pensa più veloce) o un SSD (ricorda di più).</p>
+    <figure class="rack" aria-hidden="true"><div class="rkh"><svg viewBox="0 0 24 24"><use href="#i-gpu"/></svg>GPU: pensiero</div><div class="rgpu" id="rgpu"></div><div class="rkh"><svg viewBox="0 0 24 24"><use href="#i-ssd"/></svg>SSD: memoria</div><div class="rssd" id="rssd"></div><figcaption>Nel mondo vero le IA vogliono così tante GPU e SSD che i prezzi salgono.</figcaption></figure>
     <div class="row"><div><b>Punti fiducia</b><small id="next"></small></div><span class="num" id="trust">0</span></div>
-    <div class="row"><div><b>Velocità (GPU): <span id="proc">1</span></b><small id="proctxt"></small><span class="hwr" id="gpus" aria-hidden="true"></span></div><button class="btn" data-act="proc" id="bproc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gpu"/></svg>+1 velocità</button></div>
-    <div class="row"><div><b>Memoria (SSD): <span id="mem">1</span></b><small id="memtxt"></small><span class="hwr" id="ssds" aria-hidden="true"></span></div><button class="btn" data-act="mem" id="bmem"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ssd"/></svg>+1 memoria</button></div>
+    <div class="row"><div><b>Velocità (GPU): <span id="proc">1</span></b><small id="proctxt"></small></div><button class="btn" data-act="proc" id="bproc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gpu"/></svg>+1 velocità</button></div>
+    <div class="row"><div><b>Memoria (SSD): <span id="mem">1</span></b><small id="memtxt"></small></div><button class="btn" data-act="mem" id="bmem"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ssd"/></svg>+1 memoria</button></div>
     <div class="row"><div style="flex:1 1 100%"><b>Idee: <span id="ideas">0</span> / <span id="maxi">1.000</span></b></div><div class="meter"><i id="ideam"></i></div></div>
     <div class="row" data-show="creat"><div><b>Creatività</b><small>cresce quando la testa di Bit è piena di idee</small></div><span class="num" id="cr">0</span></div>
     <div class="row" data-show="torneo"><div><b>Strategia (yomi)</b><small>si vince nei tornei</small></div><span class="num" id="yomi">0</span></div>
@@ -1700,7 +1720,7 @@ function u(){
  set('robots',S.robots);set('rtxt',`${f1(S.rm)} calzini al secondo ciascuno`);set('brobot',S.made<sc(100)?`Dopo ${fmt(sc(100))} calzini`:`Compra ($${fmt(cost.robot())})`);dis('brobot',S.coins<cost.robot()||S.made<sc(100));
  set('mega',S.mega);set('mtxt',`${fmt(500*S.mm)} calzini al secondo ciascuna`);set('bmega',`Compra ($${fmt(cost.mega())})`);dis('bmega',S.coins<cost.mega());
  set('trust',S.trust);if(S.trust>lastTr&&lastTr>=0&&S.st>1){const g=S.trust-lastTr,t=$('trust'),r=BITE.getBoundingClientRect();pop(r.left+r.width/2,r.top+r.height*.3,'+'+g+' fiducia');bitDo('wow',1400);t.classList.remove('bump');void t.offsetWidth;t.classList.add('bump')}lastTr=S.trust;set('next','prossimo punto a '+fmt(S.next)+' calzini');set('proc',S.proc);set('mem',S.mem);dis('bproc',S.trust<1);dis('bmem',S.trust<1);
- {const hw=(id,v,u)=>{const e=$(id);if(!e||e.dataset.v==v)return;e.dataset.v=v;const n=Math.min(v,10);e.innerHTML=('<svg viewBox="0 0 24 24"><use href="#'+u+'"/></svg>').repeat(n)+(v>n?'<b>+'+(v-n)+'</b>':'')};hw('gpus',S.proc,'i-gpu');hw('ssds',S.mem,'i-ssd')}
+ {const R=$('rgpu'),D=$('rssd');if(R&&R.dataset.v!=S.proc){const o=+R.dataset.v||0,n=Math.min(S.proc,40);R.dataset.v=S.proc;R.innerHTML=Array.from({length:n},(_,i)=>'<i class="g'+(o&&i>=o?' nw':'')+'" style="--d:'+(-(i%7)*.13).toFixed(2)+'s"><svg viewBox="0 0 32 20"><rect x="1" y="2" width="30" height="14" rx="3"/><g class="fan"><circle cx="10" cy="9" r="5"/><path d="M10 4v10M5 9h10"/></g><g class="fan"><circle cx="22" cy="9" r="5"/><path d="M22 4v10M17 9h10"/></g><path class="pin" d="M5 16v3M9 16v3M13 16v3M17 16v3"/></svg></i>').join('')+(S.proc>n?'<b>+'+(S.proc-n)+'</b>':'')}if(D){const n=Math.min(S.mem,40);if(D.dataset.v!=S.mem){const o=+D.dataset.v||0;D.dataset.v=S.mem;D.innerHTML=Array.from({length:n},(_,i)=>'<i class="s'+(o&&i>=o?' nw':'')+'"></i>').join('')+(S.mem>n?'<b>+'+(S.mem-n)+'</b>':'')}const per=S.mem/n,k=S.ideas/1000/per;[...D.children].forEach((e,i)=>{if(e.tagName=='I'){const v=Math.max(0,Math.min(1,k-i)).toFixed(2);if(e.style.getPropertyValue('--f')!=v)e.style.setProperty('--f',v);e.classList.toggle('full',v=='1.00')}})}}
  set('proctxt',fmt(S.proc*10*LV[S.lv||'high'].sp)+' idee al secondo');set('memtxt','tiene fino a '+fmt(S.mem*1000)+' idee');
  set('ideas',fmt(S.ideas));set('maxi',fmt(S.mem*1000));$('ideam').style.width=Math.min(100,S.ideas/S.mem/10)+'%';set('cr',fmt(S.cr));set('yomi',fmt(S.yomi));set('tyomi',fmt(S.yomi));
  if(done('quanto')){const qc=$('qc');if(qc.children.length!=S.qn)qc.innerHTML='<span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"/></svg></span>'.repeat(S.qn);const t=performance.now()/1000;[...qc.children].forEach((e,i)=>e.style.setProperty('--q',((Math.sin(t*(.6+i*.17)+i*1.7)+1)/2).toFixed(2)));{const v=qsum(),g=v*360*LV[S.lv].sp*S.qn,n=$('qnow');$('qndl').style.setProperty('--a',(v*90).toFixed(1)+'deg');n.textContent=(g>=0?'+':'−')+fmt(Math.abs(g));n.className=g>=0?'up':'dn';document.querySelector('[data-act=qcalc]').classList.toggle('qgo',v>.3)}
