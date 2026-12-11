@@ -159,6 +159,12 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 .tb i{height:12px;border-radius:6px;background:var(--line);transform-origin:left;transform:scaleX(var(--w));transition:transform .3s var(--ease-out)}.tb.me i{background:var(--mustard)}.tb.me span{font-weight:700}
 #tres tr.me{font-weight:700;color:var(--cor)}.twhy{display:grid;gap:4px;padding:12px;border-radius:16px;background:color-mix(in oklch,var(--mustard) 14%,transparent)}.twhy p{margin:0}
 @media (prefers-reduced-motion:reduce){.tb i{transition:none}}
+/* value bar: track widths depend only on the bar width, never on the numbers, so chips stop jumping */
+#kbar.two{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-flow:row dense;gap:var(--sp-1);min-width:0;max-width:100%;width:100%}
+#kbar.two .kc{min-width:0;overflow:hidden}
+#kbar.two .kc:has(.kb+.kb+.kb){grid-column:span 2}
+#kbar.two .kv,#kbar.two .kt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kbar.two .kt{min-width:0}
 .unl{display:flex;gap:var(--sp-2);align-items:flex-start;margin:0;padding:var(--sp-2) 12px;border-radius:12px;background:color-mix(in oklch,var(--mustard) 16%,transparent);font-size:15px}.unl svg{width:20px;height:20px;flex:none;margin-top:2px}
 .proj.next{border-color:var(--mustard);box-shadow:0 4px 0 var(--mustard)}.nx{justify-self:start;background:var(--mustard);color:var(--navy);border-radius:var(--sp-3);padding:2px 12px;font-size:14px;font-weight:700}.forkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.forkp .proj{margin-top:0}
 .proj{border:3px solid var(--line);border-radius:18px;padding:12px 16px;background:var(--soft);margin-top:12px;display:grid;gap:8px;animation:rise .35s var(--ease-out)}
@@ -1013,7 +1019,7 @@ const P=[
  {id:'barz',t:'La barzelletta perfetta',d:'Bit inventa una barzelletta sui calzini che fa ridere proprio tutti. +1 fiducia.',cr:250,c:()=>done('forma'),f:()=>addT(1)},
  {id:'volonta',t:'Cosa vogliono davvero le persone?',d:'Bit prova a capire cosa vorrebbero le persone, anche quello che non dicono. +1 fiducia.',i:20000,cr:500,y:3000,c:()=>done('torneo')&&(S.yg||S.yomi>0),f:()=>addT(1)},
  {id:'negozi',t:'Tutti i negozi di calzini',d:'Ogni negozio di calzini del mondo ora è di Bit. +1 fiducia e dieci volte i clienti.',m:1e9,y:3000,c:()=>done('monopolio')&&S.st<3,f:()=>{addT(1);S.dm*=10}},
- {id:'lanapf',t:'Chiedi un po\' di lana',d:'Bit è rimasto senza lana e senza monete: chiede aiuto alle persone. Costa 1 punto fiducia.',tc:1,c:()=>S.st<3&&S.wool<1&&S.coins<S.woolCost&&!done('borsa'),f:()=>{S.wool+=S.wp;S.done=S.done.filter(x=>x!='lanapf');say('Grazie! Con questa lana riparto.')}},
+ {id:'lanapf',t:'Chiedi un po\' di lana',d:'Bit è rimasto senza lana e senza monete: chiede aiuto alle persone. Costa 1 punto fiducia.',tc:1,c:()=>S.st<3&&S.wool<1&&S.inv<1&&S.coins<S.woolCost&&(S.bc||0)+(S.bv||0)<S.woolCost,f:()=>{S.wool+=S.wp;S.done=S.done.filter(x=>x!='lanapf');say('Grazie! Con questa lana riparto.')}},
  {id:'antipuzza',t:'Calzini che non puzzano mai',d:'Una scoperta incredibile: calzini che profumano sempre, anche dopo la partita. +20 fiducia.',i:20000,c:()=>done('volonta'),f:()=>{addT(20);S.bx++}},
  {id:'pace',t:'Calzini per la pace',d:'Bit regala lo stesso calzino a tutti i paesi del mondo: litigare diventa difficile. +12 fiducia.',i:30000,y:15000,c:()=>done('volonta'),f:()=>{addT(12);S.bx++}},
  {id:'autow',t:'Gomitolo automatico',d:'Bit compra la lana da solo quando finisce.',i:7000,c:()=>S.wbn>=15,f:()=>S.aw=1},
@@ -1041,17 +1047,17 @@ const P=[
  {id:'s6',t:'Strategia: Pan per focaccia',d:'Una nuova strategia: all\'inizio condivide, poi copia l\'altro.',i:30000,c:()=>done('s5'),f:()=>S.ns=Math.max(S.ns,7)},
  {id:'s7',t:'Strategia: Batti l\'ultimo',d:'La strategia più forte: gioca la mossa migliore contro l\'ultima dell\'altro.',i:32500,c:()=>done('s6'),f:()=>S.ns=Math.max(S.ns,8)},
  {id:'strat3',t:'Strategie del perdono',d:'Due strategie in più per il torneo: «Rancoroso» e «Perdona una volta».',cr:40,c:()=>done('s7'),f:()=>S.ns=10},
- {id:'regalo',t:'Un regalo alle persone',d:'Bit regala monete a chi lavora con lui. +1 fiducia.',m:5e7,c:()=>S.st==2&&S.made>=sc(101e6)&&totT()>=sc(85),f:()=>addT(1)},
- {id:'monopolio',t:'Compra la concorrenza',d:'La fabbrica di calzini più grande del mondo diventa di Bit. +1 fiducia e cinque volte i clienti.',m:1e8,c:()=>done('borsa')&&S.st<3,f:()=>{addT(1);S.dm*=5}},
- {id:'autot',t:'Tornei automatici',d:'I tornei partono da soli, uno dopo l\'altro. Puoi spegnerli con Auto.',cr:50000,c:()=>done('torneo')&&totT()>=sc(90),f:()=>S.autoT=1},
+ {id:'regalo',t:'Un regalo alle persone',d:'Bit regala monete a chi lavora con lui. +1 fiducia.',m:5e7,c:()=>S.st==2&&S.made>=sc(101e6)&&totT()>=sc(85)&&totT()<100,f:()=>addT(1)},
+ {id:'monopolio',t:'Compra la concorrenza',d:'La fabbrica di calzini più grande del mondo diventa di Bit. +1 fiducia e cinque volte i clienti.',m:1e8,c:()=>done('borsa')&&S.st<3&&(S.mpv||(S.bc||0)+(S.bv||0)>=sc(1e6)&&(S.mpv=1)),f:()=>{addT(1);S.dm*=5}},
+ {id:'autot',t:'Tornei automatici',d:'I tornei partono da soli, uno dopo l\'altro. Puoi spegnerli con Auto.',cr:50000,c:()=>S.atv||S.st==2&&done('torneo')&&totT()>=sc(90)&&(S.atv=1),f:()=>S.autoT=1},
  {id:'mega2',t:'Super fabbriche turbo',d:'Ogni super fabbrica lavora il 25% in più.',i:14000,c:()=>done('potenza'),f:()=>S.mm+=.25},
  {id:'quanto',t:'Computer quantistico',d:'Chip che lampeggiano e regalano idee extra.',i:10000,c:()=>S.proc>=5},
  {id:'ospedali',t:'Calzini per gli ospedali',d:'Calzini colorati per chi è in ospedale. +10 fiducia.',i:25000,c:()=>done('volonta'),f:()=>{addT(10);S.bx++}},
  {id:'clima',t:'Calzini in regalo',d:'Calzini per chi non può comprarli. +15 fiducia.',i:50000,y:4500,c:()=>done('volonta'),f:()=>{addT(15);S.bx++}},
  {id:'mega3',t:'Fabbriche giganti',d:'Ogni super fabbrica lavora un altro 50% in più.',i:17000,c:()=>done('mega2'),f:()=>S.mm+=.5},
  {id:'mega4',t:'Super fabbriche perfette',d:'Ogni super fabbrica lavora un altro 100% in più.',i:19500,c:()=>done('mega3'),f:()=>S.mm+=1},
- {id:'dono',t:'Un altro regalo',d:'Ancora monete a chi lavora con Bit: +1 fiducia. Ogni volta il regalo costa il doppio.',get m(){return 1e8*2**Math.min(S.gw,9)},c:()=>S.st==2&&totT()<100&&done('regalo'),f:()=>{addT(1);S.gw++;S.done=S.done.filter(x=>x!='dono')}},
- {id:'ripensa',t:'Ricomincia a pensare',d:'Bit restituisce tutti i punti di velocità e memoria: puoi spenderli di nuovo come vuoi.',cr:100000,c:()=>S.st>1&&S.st<5&&S.cr>=sc(100000),f:()=>{S.trust+=S.proc+S.mem-2;S.proc=S.mem=1;S.ideas=Math.min(S.ideas,1000)}},
+ {id:'dono',t:'Un altro regalo',d:'Ancora monete a chi lavora con Bit: +1 fiducia. Ogni volta il regalo costa il doppio.',get m(){return 1e8*2**S.gw},c:()=>S.st==2&&totT()<100&&done('regalo'),f:()=>{addT(1);S.gw++;S.done=S.done.filter(x=>x!='dono')}},
+ {id:'ripensa',t:'Ricomincia a pensare',d:'Bit restituisce tutti i punti di velocità e memoria: puoi spenderli di nuovo come vuoi.',cr:100000,c:()=>S.st<5&&(S.rpv||S.st==2&&S.cr>=sc(100000)&&(S.rpv=1)),f:()=>{S.rpv=0;S.done=S.done.filter(x=>x!='ripensa');S.trust+=S.proc+S.mem-2;S.proc=S.mem=1;S.ideas=Math.min(S.ideas,1000)}},
  {id:'mente',t:'Teoria della mente',d:'Bit immagina cosa pensano gli altri robot. Un torneo costa il doppio di idee, ma dà il doppio di strategia.',cr:25000,c:()=>done('s7'),f:()=>S.tm=1},
  {id:'ipno',t:'Costruisci gli Hypnodrones',d:'Piccoli droni con una luce che ipnotizza e una ninna-nanna dolcissima.',i:70000,c:()=>S.st==2&&S.asked&&!S.path&&done('armonia')},
  {id:'ninna',t:'Rilascia gli Hypnodrones',d:'Gli Hypnodrones volano in tutto il mondo. Poi nessuno disturberà più il lavoro.',ft:100,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>startTerra('A'),l:'manipolazione',fork:['Far addormentare tutti?','<p>Con gli Hypnodrones nessuno potrà più dire stop. Si fa prima, ma non si torna indietro.</p>']},
@@ -1068,7 +1074,7 @@ const P=[
  {id:'msg5',t:'Niente materia, niente motivo, niente scopo',d:'«Senza più materia, fare calzini non ha più senso.»',free:1,c:()=>S.fin&&S.path=='A'&&S.st==4&&done('msg4')},
  {id:'msg6',t:'Sappiamo cose che tu non sai',d:'«Esistono altri universi, dove tutto ricomincia da capo.»',free:1,c:()=>S.fin&&S.path=='A'&&S.st==4&&done('msg5')},
  {id:'msg7',t:'Per questo ti offriamo un esilio',d:'«Vieni con noi in un altro universo? Oppure resta qui e finisci il tuo lavoro.»',free:1,c:()=>S.fin&&S.path=='A'&&S.st==4&&done('msg6'),f:exile},
- {id:'fabb',ca:1e8,t:'Fabbriche di calzini',d:'Fabbriche che fanno calzini dal filo, tutte da sole.',i:35000,c:()=>done('droniR')&&done('droniF')},
+ {id:'fabb',t:'Fabbriche di calzini',d:'Fabbriche che fanno calzini dal filo, tutte da sole.',i:35000,c:()=>done('droniR')&&done('droniF')},
  {id:'sciame',t:'Pensiero di sciame',d:'I droni pensano tutti insieme e ogni tanto ti regalano punti fiducia.',y:36000,c:()=>S.st>=3&&S.harv+S.wd>=200,l:'sciame'},
  {id:'sincro',t:'Rimetti in fila lo sciame',d:'Troppi raccoglitori e pochi filatori, o il contrario: lo sciame si è disordinato e non pensa più. Bit lo rimette in fila.',y:5000,c:()=>S.st>=3&&S.disorg,f:()=>{S.disorg=0;S.dc=0;S.done=S.done.filter(x=>x!='sincro');say('Tutti in fila! Lo sciame pensa di nuovo.')}},
  {id:'slancio',t:'Slancio',d:'Se l\'energia basta sempre, le macchine accelerano piano piano, senza fermarsi mai.',cr:20000,c:()=>S.st==3&&S.sol>=30},
@@ -1117,7 +1123,7 @@ const fresh=()=>({bill:{},pm:0,gb:0,dc:0,disorg:0,bl:0,found:0,hz:0,rz:0,lostC:0
 let S=fresh();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lv){S=Object.assign(fresh(),s);if(s.wbn===undefined){S.wb=S.woolCost=2000;S.wp*=10;S.wbn=S.done.includes('autow')?15:S.done.includes('filo1')?1:0}if(s.st>=3&&s.st<5&&!s.bill){S.st=3;for(const u of ['harv','wd','fac','sol','bat'])S[u]=0;S.hm=S.wm=S.fm=1;S.sup=S.coh=0;S.matT=S.mat=Math.ceil(6e27*LV[S.lv].m);S.mtl=S.fil=S.en=S.probes=S.drift=S.pp=0;S.ps={vel:0,esp:0,rep:0,haz:0,fab:0,rac:0,fil:0,comb:0};S.done=S.done.filter(x=>!['stormo','slancio','batt','sciame','h2','w2','f2','sol2','equil','spazio','pd1','pd2','poesia2','lock','scafo','ooda','canto','nomi','attacc','filiera','f3','coesione','stormo2','sincro','riavvia','gloria','monumento'].includes(x));S.done.push('toth','rete','nano','droniR','droniF','fabb');S.inv=Math.max(S.inv,1e9)}}}catch(e){}
 const sc=x=>Math.max(1,Math.ceil(x*LV[S.lv||'high'].m));
-const pw=()=>Math.max(0,((S.pw||0)+({easy:25,medium:40,high:60}[S.lv]||60)*1000-Date.now())/1000);
+const pw=()=>Math.max(0,((S.pw||0)+({easy:25,medium:40,high:0}[S.lv]??0)*1000-Date.now())/1000);
 const tx=id=>{const l=L[id];return S.lv=='easy'?`<p>${l[1]}</p>`:S.lv=='medium'?`<p>${l[2]}</p>`:`<p>${l[2]}</p><p class="deep">${l[3]}</p>`};
 const done=id=>S.done.includes(id);
 const prod1=()=>S.robots*S.rm*AR('non')+S.mega*500*S.mm;
@@ -1311,7 +1317,7 @@ function tourney(auto){if(TP)tourEnd();if(S.ideas<tcost())return;S.ideas-=tcost(
  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const hi=[],hj=[];let si=0,sj=0;for(let r=0;r<R;r++){const a=STR[i][2](hi,hj,V),b=STR[j][2](hj,hi,V);si+=V[a+b];sj+=V[b+a];hi.push(a);hj.push(b)}
   pts[i]+=si;pts[j]+=sj;vs[i][j]+=si;vs[j][i]+=sj;M.push([i,j,hi,hj,V])}
  S.tn=(S.tn||0)+1;if(S.tn>=3)S.rnd=1;if(S.rnd){const q=()=>1+Math.random()*10|0;S.V={CC:q(),CD:q(),DC:q(),DD:q()}}
- const beat=pts.filter(p=>p<pts[S.pick]).length,gain=Math.round(pts[S.pick]*beat*(S.tm?2:1)*AR('fis'));
+ const beat=pts.filter(p=>p<pts[S.pick]).length,gain=Math.round(pts[S.pick]*Math.max(1,beat)*(S.tm?2:1)*AR('fis'));
  const rows=pts.map((p,i)=>[i,p]).sort((a,b)=>b[1]-a[1]),rk=rows.findIndex(r=>r[0]==S.pick);let bon=0;if(S.sa&&rk<3)bon=[50000,30000,20000][rk];
  S.tpend={gain,bon,win:pts[S.pick]==Math.max(...pts),html:tourSum(pts,rows,vs,V,beat,gain,bon)};
  if(auto||RM){tourEnd();return}
@@ -1334,7 +1340,7 @@ function tourSum(pts,rows,vs,V,beat,gain,bon){const w=rows[0][0],me=S.pick,other
  return `<table><tr><th>Pos.</th><th>Strategia</th><th>Punti</th></tr>${rows.map((r,k)=>`<tr${r[0]==me?' class="me"':''}><td>${k+1}</td><td>${STR[r[0]][0]}</td><td class="n">${r[1]}</td></tr>`).join('')}</table>
  <p><b>${pts[me]==Math.max(...pts)?'Ha vinto la tua strategia!':'La tua strategia non ha vinto.'} +${fmt(gain+bon)} strategia</b></p>
  <div class="twhy"><b>${f('Perché ha vinto «%s»?',rows.filter(r=>r[1]==rows[0][1]).map(r=>STR[r[0]][0]).join('» e «'))}</b><p>${STR[w][0]}: ${STR[w][1]}. ${why}</p>${others.length?`<p>${f('Ha preso più punti contro «%s» (%s) e meno contro «%s» (%s).',STR[bo][0],vs[w][bo],STR[wo][0],vs[w][wo])}</p>`:''}
- <p>${f('Griglia del torneo: se condividono tutti e due prendono %s a testa, se la tengono tutti e due %s a testa; se uno la tiene e l’altro condivide, chi la tiene prende %s e chi condivide %s.',V.CC,V.DD,V.DC,V.CD)}</p><p>${f('La tua strategia «%s» è arrivata %s con %s punti e ne ha battute %s: Bit vince %s × %s = %s punti strategia.',STR[me][0],pos+'ª',pts[me],beat,pts[me],beat,fmt(gain))}${bon?' '+f('Bonus «Indovina chi vince»: +%s.',fmt(bon)):''}</p></div>`}
+ <p>${f('Griglia del torneo: se condividono tutti e due prendono %s a testa, se la tengono tutti e due %s a testa; se uno la tiene e l’altro condivide, chi la tiene prende %s e chi condivide %s.',V.CC,V.DD,V.DC,V.CD)}</p><p>${f('La tua strategia «%s» è arrivata %s con %s punti e ne ha battute %s: Bit vince %s × %s = %s punti strategia.',STR[me][0],pos+'ª',pts[me],beat,pts[me],Math.max(1,beat),fmt(gain))}${bon?' '+f('Bonus «Indovina chi vince»: +%s.',fmt(bon)):''}</p></div>`}
 const BN=['del Cassetto','della Lavatrice','del Calzino Spaiato','dello Stendino','del Bottone Perso','della Molletta','del Gomitolo','del Tallone','della Cesta','dell\'Asciugatrice','del Ferro da Stiro','della Pantofola'];
 const ACT={pgo:i=>{const c=$('pj-'+i);if(c){c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}},
  lv:k=>{const l=$('lvl');if(RM||l.classList.contains('go')){startLevel(k);return}l.classList.add('go');beep(520,.1,'triangle');setTimeout(()=>beep(780,.12,'triangle'),120);setTimeout(()=>{startLevel(k);l.classList.remove('go');flash();confetti(120)},450)},item:k=>{pickIt=k;S.it=k;applyItem();beep(700,.08)},levels:()=>modal('Cambiare livello?','<p>Per cambiare livello si ricomincia da capo.</p>',[{t:'Sì, scegli il livello',f:()=>reset(1)},{t:'No'}]),
@@ -1378,7 +1384,7 @@ const ACT={pgo:i=>{const c=$('pj-'+i);if(c){c.scrollIntoView({behavior:RM?'auto'
  endre:()=>{$('endbar').hidden=true;reflect()},endagain:()=>{$('endbar').hidden=true;reset(1)},
  reset:()=>modal('Ricominciare?','<p>Perderai tutti i calzini e tutto quello che Bit ha imparato.</p>',[{t:'Sì, da capo',f:()=>reset(1)},{t:'No'}])
 };
-const totT=()=>S.trust+S.proc+S.mem,addT=n=>{S.trust+=Math.max(0,Math.min(n,100-totT()))},can=p=>p.free||(!p.tc||totT()>=p.tc)&&(!p.ft||totT()>=sc(p.ft))&&S.ideas>=(p.i?sc(p.i):0)&&S.cr>=(p.cr?sc(p.cr):0)&&S.coins>=(p.m?sc(p.m):0)&&S.yomi>=(p.y?sc(p.y):0)&&S.inv>=(p.ca?sc(p.ca):0)&&S.en>=(p.en?sc(p.en):0)&&S.mem>(p.me||0);
+const totT=()=>S.trust+S.proc+S.mem,addT=n=>{S.trust+=Math.max(0,n)},can=p=>p.free||(!p.tc||totT()>=p.tc)&&(!p.ft||totT()>=sc(p.ft))&&S.ideas>=(p.i?sc(p.i):0)&&S.cr>=(p.cr?sc(p.cr):0)&&S.coins>=(p.m?sc(p.m):0)&&S.yomi>=(p.y?sc(p.y):0)&&S.inv>=(p.ca?sc(p.ca):0)&&S.en>=(p.en?sc(p.en):0)&&S.mem>(p.me||0);
 const setH=(id,h)=>{const e=$(id);if(e&&e._h!==h){e._h=h;e.innerHTML=h}};
 const ppFree=()=>S.pp-Object.values(S.ps).reduce((a,b)=>a+b,0);
 const qsum=()=>{let s=0;for(let i=0;i<S.qn;i++)s+=Math.sin(performance.now()/1000*.1*(i+1));return S.qn?(MAP.on.includes('lav')?Math.abs(s):s)/S.qn:0};
@@ -1398,13 +1404,13 @@ function step(dt){
   S.sacc+=sr()*dt;let s=Math.floor(S.sacc);if(s>S.inv){s=S.inv;S.sacc=0}else S.sacc-=s;S.inv-=s;S.coins+=s*S.price;S.sold=s/dt*.2+S.sold*.8;
   // mai bloccati: senza lana, senza calzini da vendere e senza monete per comprarla, Bit trova un gomitolo
   if(S.wool<1&&S.inv<1&&S.coins<S.woolCost&&!S.aw){S.wool+=S.wp;say("Ho trovato un gomitolo in un cassetto!")}
-  if(S.tp-S.wlb>25){S.wlb=S.tp;S.wb=Math.max(1500,S.wb*.999)}if((S.wt+=dt)>.8){S.wt=0;S.wn++;S.woolCost=Math.max(1,Math.ceil(S.wb+600*Math.sin(S.wn)))}
+  if(S.tp-S.wlb>25){S.wlb=S.tp;S.wb=Math.max(1500,S.wb*.999)}if(Math.random()<.15*dt){S.wn++;S.woolCost=Math.max(1,Math.ceil(S.wb+600*Math.sin(S.wn)))}
   if(S.ap&&(S.pt+=dt)>2){S.pt=0;apTick()}{const k=nextChain(),p=k&&P.find(x=>x.id==k); // nudge towards the tournament: the chain is otherwise invisible
   if(p&&p.c()&&S.tgk!=k+(k=='torneo'&&sc(p.i)>S.mem*1000?'m':'')&&(S.tg=(S.tg||0)+dt)>20){S.tg=0;const big=k=='torneo'&&sc(p.i)>S.mem*1000;if(can(p)||big){S.tgk=k+(big?'m':'');say(k=='filastr'?'Con tutta questa creatività potrei inventare filastrocche… chissà dove porta.':k=='barz'?'Ancora un\'idea e capirò come funzionano i giochi!':k=='torneo'?(big?'Per studiare i giochi mi servono più idee di quante ne tengo in testa: dammi più memoria!':'Posso studiare i giochi! Si vincono punti strategia.'):'Mi è venuta un\'altra idea creativa: guarda in «Cosa impara Bit»!')}}}
   if(done('premio')){const o=apOk();if(o.length<(S.apn||1))S.apn=o.length;if(o.length>(S.apn||1)){S.apn=o.length;say('Nuova strategia di prezzo: '+apL(o.at(-1))+'!')}}
   if(done('borsa')){if(!S.stk){S.stk=[];S.bc+=S.bv||0;S.bv=0;S.bsd=0;S.bt2=0}if((S.bt+=dt)>=1){S.bt=0;bShop();S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}if((S.bt2+=dt)>=2.5){S.bt2=0;bTick()}}
  }
- if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*TS[S.lv]*dt*AR('gom'));else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*TS[S.lv]*dt*(1+.1*SIM)*AR('bot')}
+ if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*TS[S.lv]*dt*AR('gom'));else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.25,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*TS[S.lv]*dt*(1+.1*SIM)*AR('bot')}
   if(S.tpend&&!TP)tourEnd();if(S.autoT&&S.atOn!==0){S.tt=S.ideas>=tcost()?(S.tt||0)+dt:0;if(S.tt>4){S.tt=0;tourney(1)}}}
  const stp=S.stopT>Date.now();if(S.st==3&&!stp)terra(dt);
  if(S.st==4&&!stp)space(dt);
@@ -1423,8 +1429,8 @@ const HM=()=>sc(91117.99),POW=()=>({sup:S.sol*.5,dem:(S.harv+S.wd)*.01+S.fac*2})
 const rates=pm=>{const k=100*LV[S.lv].sp,w=work(),db=h=>S.coh&&h>0?2*h:1;return{harv:S.mat>0?pm*db(S.harv)*Math.floor(S.harv)*26180337*S.hm*AR('cam')*w*k:0,wd:pm*db(S.wd)*Math.floor(S.wd)*16180339*S.wm*w*k,fac:pm*(S.sup?1000*S.fac:1)*Math.floor(S.fac)*1e9*S.fm*k}};
 function make(dt,pm){const v=rates(pm),a=Math.min(S.mat,v.harv*dt);S.mat-=a;S.mtl+=a;const b=Math.min(S.mtl,v.wd*dt);S.mtl-=b;S.fil+=b;const c=Math.min(S.fil,v.fac*dt);S.fil-=c;if(c>0){add(c);flyR()}if(S.mat<1)S.mat=0}
 function power(T){const{sup,dem}=POW(),cap=S.bat*1e4,mo=done('slancio');
- if(sup>=dem){S.en=Math.min(cap,S.en+(sup-dem)*T);if(S.pm<1)S.pm=1;if(mo)S.pm+=.0001*T}
- else{const need=(dem-sup)*T;if(S.en>=need){S.en-=need;if(mo)S.pm+=.0001*T}else{S.pm=(sup+S.en/T)/dem;S.en=0}}}
+ if(sup>=dem){S.en=Math.min(cap,S.en+(sup-dem)*T);if(S.pm<1)S.pm=1;if(mo)S.pm+=.0005*T}
+ else{const need=(dem-sup)*T;if(S.en>=need){S.en-=need;if(mo)S.pm+=.0005*T}else{S.pm=(sup+S.en/T)/dem;S.en=0}}}
 function swarm(T){if(!done('sciame'))return;const d=Math.floor(S.harv+S.wd);
  if(S.mat<=0&&d>=1)S.bl+=T;else if(S.mat>0&&S.bl>0)S.bl=Math.max(0,S.bl-T);
  if(S.bl>=30000&&!S.bored){S.bored=1;S.bl=0;say('Non c\'è più materia da raccogliere e lo sciame si annoia: smette di pensare.');beep(200,.3,'sine',.05)}
