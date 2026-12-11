@@ -222,6 +222,7 @@ body.night .stage,body.night main,body.night .dash{filter:brightness(.35) satura
 #stage .kbt svg{width:16px;height:16px}
 @media(prefers-reduced-motion:reduce){.kbt svg{transition:none}}
 #kbar .kb.kt2{background:var(--eye);color:var(--navy)}#kbar .kb.kt2 svg{width:80%;height:80%;fill:revert;stroke:revert}#kbar .kb.kt2:disabled{background:none;color:var(--muted)}
+.klike{display:block;font:700 15px var(--font-body);color:var(--lilac);margin-top:var(--sp-1)}
 .unl{display:flex;gap:var(--sp-2);align-items:flex-start;margin:0;padding:var(--sp-2) 12px;border-radius:12px;background:color-mix(in oklch,var(--mustard) 16%,transparent);font-size:15px}.unl svg{width:20px;height:20px;flex:none;margin-top:2px}
 .proj.next{border-color:var(--mustard);box-shadow:0 4px 0 var(--mustard)}.nx{justify-self:start;background:var(--mustard);color:var(--navy);border-radius:var(--sp-3);padding:2px 12px;font-size:14px;font-weight:700}.forkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.forkp .proj{margin-top:0}
 .proj{border:3px solid var(--line);border-radius:18px;padding:12px 16px;background:var(--soft);margin-top:12px;display:grid;gap:8px;animation:rise .35s var(--ease-out)}
@@ -563,7 +564,7 @@ html{touch-action:manipulation}
 .kdm{display:grid;gap:4px;min-width:0}
 .kbal .say{font-size:14px;line-height:1.3}.kfc .faces{grid-template-columns:repeat(10,minmax(0,24px));gap:4px;margin-top:8px}.tiles>.tile.k12{flex:1 1 28%}
 @media(max-width:599px){
- #scene{align-self:stretch;height:100%;min-height:96px;max-height:120px;contain:size}
+ #scene{align-self:stretch;height:100%;min-height:120px;max-height:none;contain:size}
  .stagein{position:relative;margin-top:0;gap:var(--sp-3)}
  .stage .bubble{position:absolute;z-index:2;top:0;left:0;max-width:55%;font-size:13px;padding:4px 8px}
  .stage .bubble{transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
@@ -584,7 +585,7 @@ html{touch-action:manipulation}
  .tiles>.tile.wide,.tiles>.tile.k12.wide{flex-basis:100%}
  .tiles>.tile.k12:has(.kpr){flex-basis:40%}
  .tiles .pile{display:none}
- .tiles .tile:not(.wide) small:not(#t-autop,#t-inc){display:none}
+ .tiles .tile:not(.wide) small:not(#t-autop,#t-inc,#t-ask){display:none}
  .tiles .r{font-size:12px}
  .tiles .tile .tl{font-size:13px;gap:4px}.tiles .ti{width:20px;height:20px}
 }
@@ -1579,7 +1580,7 @@ const TILES={
  12:()=>`<div class="tile k12"><span class="tl">Coins</span><span class="tv" id="t-coins">0</span><span class="r" id="r-coins"></span><small id="t-inc" title="sales income"></small></div>
  <div class="tile k12"><span class="tl"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tag"/></svg>Price</span><div class="kpr"><button class="kb" type="button" data-act="pdown" aria-label="Lower the price">−</button>${tag}<button class="kb" type="button" data-act="pup" aria-label="Raise the price">+</button></div><div class="kpo"><button class="btn tog" data-act="autop" id="bautop" aria-pressed="true" hidden>Auto</button><button class="btn strat" type="button" data-act="apst" id="bapst" title="Change price strategy" hidden></button></div><small id="t-autop"></small></div>
  <div class="tile k12 kbal"><span class="tl"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-factory"/></svg>Making or selling more?</span><div class="kbr"><div class="kdm"><div class="fvb"><span>Make</span><i><b id="b-fai"></b></i><em id="v-fai"></em></div><div class="fvb"><span>Sell</span><i><b id="b-ven"></b></i><em id="v-ven"></em></div></div></div><span class="say" id="t-bal"></span></div>
- <div class="tile k12 kfc"><span class="tl"><svg class="ti" viewBox="0 0 20 20" aria-hidden="true" style="color:var(--lilac)"><use href="#face"/></svg>How much people like the price</span><div class="faces" id="faces" title="How much people like the price">${Array.from({length:10},()=>'<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#face"/></svg>').join('')}</div><small>Demand: <b id="t-dem">0</b></small></div>
+ <div class="tile k12 kfc"><span class="tl"><svg class="ti" viewBox="0 0 20 20" aria-hidden="true" style="color:var(--lilac)"><use href="#face"/></svg>How much people like the price</span><div class="faces" id="faces" title="How much people like the price">${Array.from({length:10},()=>'<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#face"/></svg>').join('')}</div><b class="klike" id="t-like"></b><small id="t-ask"></small><small>Demand: <b id="t-dem">0</b></small></div>
  <div class="tile k12"><span class="tl">Warehouse</span><span class="tv" id="t-inv">0</span><span class="r" id="r-inv"></span></div>
  <div class="tile k12"><span class="tl">Wool</span><span class="tv" id="t-wool">0</span><span class="r" id="r-wool"></span><small id="t-wooltxt"></small></div>`,
  3:()=>`<h3 class="tgrp">Matter<small>goal: turn all of it into socks. To go faster, buy more harvesters, spinners and factories</small></h3><div class="tile"><span class="tl">${S.path=='A'?'Earth’s matter':'Trash to recycle'}</span><span class="tv" id="t-mat">0</span><div class="meter"><i id="m-mat"></i></div><small id="t-matp"></small></div>
@@ -1633,7 +1634,7 @@ function u(){
  if(S.st<3){
   set('t-coins',fmt(S.coins));set('t-inc','+$'+f1((S.sold||0)*S.price)+'/s');sm('coins',S.coins);
   {const ba=$('bautop');if(ba){ba.hidden=!done('premio');ba.setAttribute('aria-pressed',!!S.ap)}};const tv=$('tagv');if(tv&&tv.textContent!=S.price)tv.textContent=S.price;{const bs=$('bapst'),o=apOk(),n=apN(S.aps);if(bs){bs.hidden=!done('premio')||o.length<2;const t='Strategy: '+apL(n);if(bs.textContent!=t)bs.textContent=t}set('t-autop',S.ap?(o.length>1?n[2]+(S.aps=='bit'&&S.apb?' (now: '+apL(apN(S.apb))+')':''):'Bit picks it, by trying'):'high price = fewer customers')}
-  const d=sr();set('t-dem',Math.round(demand()*10)+'%');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6)),fc=i=>i<4?'var(--mustard)':i<7?'var(--mint)':'var(--lilac)';if(lit!=lastLit){lastLit=lit;$('faces').querySelectorAll('svg').forEach((v,i)=>{v.style.color=i<lit?fc(i):'transparent';v.style.opacity=i<lit?1:.3});const kf=document.querySelector('.kface');if(kf)kf.style.color=lit?fc(lit-1):'var(--muted)'}
+  const d=sr();set('t-ask',`Customers ask for ${fmt(d)} socks a second`);set('t-dem',Math.round(demand()*10)+'%');const lit=Math.min(10,Math.ceil(Math.log2(d+1)*1.6)),fc=i=>i<4?'var(--mustard)':i<7?'var(--mint)':'var(--lilac)';if(lit!=lastLit){lastLit=lit;$('faces').querySelectorAll('svg').forEach((v,i)=>{v.style.color=i<lit?fc(i):'transparent';v.style.opacity=i<lit?1:.3});set('t-like',["Customers like it a little: lower the price or advertise", "Customers like it: they keep buying", "Customers like it a lot: try a higher price", "Customers love it: raise the price, you earn more"][lit<4?0:lit<7?1:lit<10?2:3]+' ('+lit+'/10)');const kf=document.querySelector('.kface');if(kf)kf.style.color=lit?fc(lit-1):'var(--muted)'}
   
   const pr=prod1(),diff=pr-d,ang=Math.max(-14,Math.min(14,diff/Math.max(1,pr,d)*14));{const M=Math.max(pr,d,1e-9);$('b-fai').style.transform=`scaleX(${pr/M})`;$('b-ven').style.transform=`scaleX(${d/M})`;set('v-fai',f1(pr)+'/s');set('v-ven',f1(d)+'/s')}
   set('t-bal',pr<1?'Without machines you only make the socks you click.':diff>pr*.15?`You make ${f1(pr)}/s but customers want ${f1(d)}/s: lower the price!`:diff<-pr*.15?`Customers want ${f1(d)}/s, you make ${f1(pr)}/s: raise the price!`:'Perfect! You make and sell about the same.');
