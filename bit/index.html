@@ -1355,7 +1355,9 @@ function step(dt){
   // mai bloccati: senza lana, senza calzini da vendere e senza monete per comprarla, Bit trova un gomitolo
   if(S.wool<1&&S.inv<1&&S.coins<S.woolCost&&!S.aw){S.wool+=S.wp;say("Ho trovato un gomitolo in un cassetto!")}
   if(S.tp-S.wlb>25){S.wlb=S.tp;S.wb=Math.max(1500,S.wb*.999)}if((S.wt+=dt)>.8){S.wt=0;S.wn++;S.woolCost=Math.max(1,Math.ceil(S.wb+600*Math.sin(S.wn)))}
-  if(S.ap&&(S.pt+=dt)>2){S.pt=0;apTick()}if(done('premio')){const o=apOk();if(o.length<(S.apn||1))S.apn=o.length;if(o.length>(S.apn||1)){S.apn=o.length;say('Nuova strategia di prezzo: '+apL(o.at(-1))+'!')}}
+  if(S.ap&&(S.pt+=dt)>2){S.pt=0;apTick()}{const k=S.st==2&&done('creat')&&['filastr','canzone','enigma','forma','barz','torneo'].find(x=>!done(x)),p=k&&P.find(x=>x.id==k); // nudge towards the tournament: the chain is otherwise invisible
+  if(p&&p.c()&&S.tgk!=k+(k=='torneo'&&sc(p.i)>S.mem*1000?'m':'')&&(S.tg=(S.tg||0)+dt)>20){S.tg=0;const big=k=='torneo'&&sc(p.i)>S.mem*1000;if(can(p)||big){S.tgk=k+(big?'m':'');say(k=='filastr'?'Con tutta questa creatività potrei inventare filastrocche… chissà dove porta.':k=='barz'?'Ancora un\'idea e capirò come funzionano i giochi!':k=='torneo'?(big?'Per studiare i giochi mi servono più idee di quante ne tengo in testa: dammi più memoria!':'Posso studiare i giochi! Si vincono punti strategia.'):'Mi è venuta un\'altra idea creativa: guarda in «Cosa impara Bit»!')}}}
+  if(done('premio')){const o=apOk();if(o.length<(S.apn||1))S.apn=o.length;if(o.length>(S.apn||1)){S.apn=o.length;say('Nuova strategia di prezzo: '+apL(o.at(-1))+'!')}}
   if(done('borsa')){if(!S.stk){S.stk=[];S.bc+=S.bv||0;S.bv=0;S.bsd=0;S.bt2=0}if((S.bt+=dt)>=1){S.bt=0;bShop();S.bh.push(S.bc+S.bv);if(S.bh.length>60)S.bh.shift()}if((S.bt2+=dt)>=2.5){S.bt2=0;bTick()}}
  }
  if(S.st>1){const cap=S.mem*1000;if(S.ideas<cap)S.ideas=Math.min(cap,S.ideas+S.proc*10*TS[S.lv]*dt*AR('gom'));else{S.capHit=1;if(S.ideas>cap)S.ideas=Math.max(cap,S.ideas-(S.ideas-cap)*dt/3);if(done('creat'))S.cr+=Math.max(.1,(Math.log10(S.proc)*S.proc**1.1+S.proc-1)/4)*TS[S.lv]*dt*(1+.1*SIM)*AR('bot')}
