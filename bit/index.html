@@ -1862,7 +1862,7 @@ let lastC=0,coinT=0;
 function fx3(){const st=S.st,A=S.path=='A',s=$('bg3'),fr=S.matT?Math.max(0,S.mat/S.matT):1,n=Math.round(fr*8);
  s.setAttribute('display',st==3?'inline':'none');
  if(st==3)[...s.children].forEach((g,i)=>{const[ho,tr,tp]=g.children;ho.style.display=A&&i<n&&i%2==0?'':'none';tr.style.display=(A?i<n&&i%2:i>=n)?'':'none';tp.style.display=!A&&i<n?'':'none'});
- const nd=st==3?Math.max(S.path?10:0,Math.min(14,Math.ceil(Math.log2(S.harv+S.wd+S.fac+1))*2)):st==2&&done('ipno')&&!S.path?8:0;[...$('swarm').children].forEach((g,i)=>g.style.display=i<nd?'':'none');
+ const nd=st==3?Math.max(S.path?10:0,Math.min(14,Math.ceil(Math.log2(S.harv+S.wd+S.fac+1))*2)):st==2&&!S.path?(done('ipno')?8:4):0;[...$('swarm').children].forEach((g,i)=>g.style.display=i<nd?'':'none');
  const sp=$('space');sp.setAttribute('display',st==4?'inline':'none');
  if(st==4){$('earth3').style.fill=A?'oklch(62% .02 260)':'var(--aqua)';const np=Math.min(12,Math.ceil(Math.log10(S.probes+1)*2)),nr=Math.min(6,Math.ceil(Math.log10(S.drift+1)*1.5));
   [...sp.querySelectorAll('.pr')].forEach((g,i)=>g.style.display=(i<12?i<np:i-12<nr)?'':'none')}
