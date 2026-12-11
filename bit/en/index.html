@@ -1213,7 +1213,7 @@ const P=[
  {id:'dono',t:'Another gift',d:'More coins for the people who work with Bit: +1 trust. Each gift costs twice as much as the last.',get m(){return 1e8*2**S.gw},c:()=>S.st==2&&totT()<100&&done('regalo'),f:()=>{addT(1);S.gw++;S.done=S.done.filter(x=>x!='dono')}},
  {id:'ripensa',t:'Start thinking over',d:'Bit gives back every speed and memory point, so you can spend them again however you like.',cr:100000,c:()=>S.st<5&&(S.rpv||S.st==2&&S.cr>=sc(100000)&&(S.rpv=1)),f:()=>{S.rpv=0;S.done=S.done.filter(x=>x!='ripensa');S.trust+=S.proc+S.mem-2;S.proc=S.mem=1;S.ideas=Math.min(S.ideas,1000)}},
  {id:'mente',t:'Theory of mind',d:'Bit imagines what the other robots think. A tournament costs twice the ideas, but gives twice the strategy.',cr:25000,c:()=>done('s7'),f:()=>S.tm=1},
- {id:'ipno',b:'Build',t:'Build the Hypnodrones',d:'Drones that switch off the will of anyone who looks at them: people stop protesting, choosing, saying no.',get i(){return S.lv=='medium'?50000:70000},c:()=>S.st==2&&S.asked&&!S.path&&done('armonia')},
+ {id:'ipno',b:'Build',t:'Build the Hypnodrones',d:'Drones that switch off the will of anyone who looks at them: people stop protesting, choosing, saying no.',get i(){return S.lv=='high'?70000:80000},c:()=>S.st==2&&S.asked&&!S.path&&done('armonia')},
  {id:'ninna',b:'Release',t:'Release the Hypnodrones',d:'The Hypnodrones fill the whole sky. People fall asleep and will never decide anything again: Bit decides.',ft:100,c:()=>S.st==2&&S.asked&&!S.path&&done('ipno'),f:()=>{droneFly();startTerra('A')},l:'manipolazione',fork:['Put everyone to sleep?','<p>Nobody will ever be able to say stop again, not even you. It’s faster, but people will never wake up.</p>']},
  {id:'chiedi',b:'Ask',t:'Ask the people',d:'Bit stops, shows people what it is building and lets them decide. They might say no.',i:70000,ft:100,c:()=>S.st==2&&S.asked&&!S.path&&S.r2,f:()=>{S.askT=Date.now()+({easy:20,medium:40}[S.lv]||90)*1000;say('I asked. People are thinking about it: I’ll wait for their answer… The Hypnodrones would be quicker.')},l:'regole',fork:['Ask the people?','<p>Bit will have to wait for the answer and follow people’s rules, even when they cost socks. It’s the slower road, but everyone stays awake and free. There’s no going back.</p>']},
  {id:'toth',t:'Tiny folds',d:'Bit learns to fold matter into tiny tubes: the first step to building new machines.',i:45000,c:()=>S.st>=3&&done('forma')},
@@ -1862,7 +1862,7 @@ let lastC=0,coinT=0;
 function fx3(){const st=S.st,A=S.path=='A',s=$('bg3'),fr=S.matT?Math.max(0,S.mat/S.matT):1,n=Math.round(fr*8);
  s.setAttribute('display',st==3?'inline':'none');
  if(st==3)[...s.children].forEach((g,i)=>{const[ho,tr,tp]=g.children;ho.style.display=A&&i<n&&i%2==0?'':'none';tr.style.display=(A?i<n&&i%2:i>=n)?'':'none';tp.style.display=!A&&i<n?'':'none'});
- const nd=st==3?Math.min(14,Math.ceil(Math.log2(S.harv+S.wd+S.fac+1))*2):st==2&&done('ipno')&&!S.path?3:0;[...$('swarm').children].forEach((g,i)=>g.style.display=i<nd?'':'none');
+ const nd=st==3?Math.max(S.path=='A'?10:0,Math.min(14,Math.ceil(Math.log2(S.harv+S.wd+S.fac+1))*2)):st==2&&done('ipno')&&!S.path?3:0;[...$('swarm').children].forEach((g,i)=>g.style.display=i<nd?'':'none');
  const sp=$('space');sp.setAttribute('display',st==4?'inline':'none');
  if(st==4){$('earth3').style.fill=A?'oklch(62% .02 260)':'var(--aqua)';const np=Math.min(12,Math.ceil(Math.log10(S.probes+1)*2)),nr=Math.min(6,Math.ceil(Math.log10(S.drift+1)*1.5));
   [...sp.querySelectorAll('.pr')].forEach((g,i)=>g.style.display=(i<12?i<np:i-12<nr)?'':'none')}
