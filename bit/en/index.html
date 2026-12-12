@@ -1202,7 +1202,7 @@ const P=[
  {id:'filo3',t:'Lattice wool',d:'Every yarn ball makes twice the socks.',i:7500,c:()=>done('filo2'),f:()=>S.wp*=2},
  {id:'filo4',t:'Foam wool',d:'Every yarn ball makes three times the socks.',i:12000,c:()=>done('filo3'),f:()=>S.wp*=3},
  {id:'filo5',t:'Quantum wool',d:'Eleven times the socks from every yarn ball. Shows up when wool gets really expensive.',i:15000,c:()=>S.woolCost>=12500,f:()=>S.wp*=11},
- {id:'borsa',b:'Open the market',t:'Learn the stock market',d:'Bit invests dollars to make them grow.',i:10000,c:()=>totT()>=sc(8)&&S.mega>=1&&S.tp-(S.megaT??0)>=180,l:'borsa'},
+ {id:'borsa',b:'Open the market',t:'Learn the stock market',d:'Bit invests dollars to make them grow.',i:10000,c:()=>totT()>=sc(8)&&S.mega>=3*LK(),l:'borsa'},
  {id:'robot2',t:'Speedier minibots',d:'Every robot works another 50% more.',i:2500,c:()=>done('dati'),f:()=>S.rm+=.5},
  {id:'robot3',t:'Optimized minibots',d:'Every robot works another 75% more.',i:5000,c:()=>done('robot2'),f:()=>S.rm+=.75},
  {id:'hadw',t:'The washing machine secret',d:'With the washing machine mystery solved, Bit understands how socks spin: every robot works 500% more.',i:6000,c:()=>done('enigma'),f:()=>S.rm+=5},
@@ -1534,7 +1534,7 @@ const ACT={pgo:i=>{const c=$('pj-'+i);if(!c||!c.offsetParent){const p=P.find(x=>
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<1e4)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
  robot:()=>{const c=cost.robot();if(S.coins<c)return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Hmm… something’s moving…")},
- mega:()=>{const c=cost.mega();if(S.coins<c)return;S.coins-=c;S.mega++;if(S.mega==1)S.megaT=S.tp;fanfare();shake()},
+ mega:()=>{const c=cost.mega();if(S.coins<c)return;S.coins-=c;S.mega++;fanfare();shake()},
  ad:()=>{const c=cost.ad();if(S.coins<c)return;S.coins-=c;S.ads++;beep(660,.15,'sawtooth',.03)},
  proc:()=>{if(S.trust<1||!payChip(1))return;S.trust--;S.proc++;beep(760,.1,'triangle')},
  mem:()=>{if(S.trust<1||!payChip(0))return;S.trust--;S.mem++;beep(760,.1,'triangle')},
@@ -1700,7 +1700,7 @@ function nxGo(p,d){if(done(p.id)||p.c())return true;if(d>6)return false;const cl
 function nextP(){const L=P.filter(p=>!done(p.id)&&!p.c()&&nxGo(p,0)).map(p=>{const f=nxc(p).filter(x=>!nxOk(x)),d=f.filter(x=>/^done/.test(x));return[p,f,d.length?d.every(x=>{const q=P.find(z=>z.id==x.slice(6,-2));return q&&q.c()})?1:2:0]});if(!L.length)return null;L.sort((a,b)=>a[2]-b[2]);return[L[0][0],[...new Set(L[0][1].map(nxNeed))]]}
 let nxk='';function showNext(){const e=$('pnext');if(!e)return;const r=nextP(),h=r?tr(`<h3>Next reward: ${pn(r[0])}</h3><p>${r[0].d}</p>${ul(r[0])}<b>Unlocks with:</b><ul>${r[1].map(x=>`<li>${x}</li>`).join('')}</ul>`):'';if(h!=nxk){nxk=h;e.innerHTML=h;e.hidden=!h}}
 const LK=()=>({easy:1,medium:2}[S.lv]||3);
-function tneed(){const k=LK(),D=[S.robots>0,done('potenza'),done('borsa'),done('torneo'),done('quanto'),!!S.path],i=D.indexOf(false);if(i<0)return[6,''];return[i,[()=>'Buy your first minibot in the shop.',()=>S.robots<25*k?`You need ${25*k} minibots: you have ${S.robots}.`:'',()=>S.mega<1?'Build your first super factory in the Workshop.':S.tp-(S.megaT??0)<180?`Let the super factories run for a while: the next milestone arrives in ${Math.max(1,Math.ceil((180-S.tp+(S.megaT??0))/60))} min.`:totT()<sc(8)?`You need ${sc(8)} trust points: you have ${totT()}.`:'',()=>!done('barz')?`First Bit must learn “${pn(P.find(x=>x.id=='barz'))}”.`:(S.bmax||0)<sc(1e5)?`Put at least $${fmt(sc(1e5))} in the stock market (your best so far: $${fmt(S.bmax||0)}).`:'',()=>(S.tn||0)<k?`Play ${k} dilemma tournament${k>1?'s':''}: so far ${S.tn||0}.`:S.proc<5?`Bit’s brain needs speed 5: now it is ${S.proc}.`:'',()=>S.qn<1+k?`Buy ${1+k} quantum chips: you have ${S.qn}.`:'The big choice is coming soon: keep playing.'][i]()]}
+function tneed(){const k=LK(),D=[S.robots>0,done('potenza'),done('borsa'),done('torneo'),done('quanto'),!!S.path],i=D.indexOf(false);if(i<0)return[6,''];return[i,[()=>'Buy your first minibot in the shop.',()=>S.robots<25*k?`You need ${25*k} minibots: you have ${S.robots}.`:'',()=>S.mega<1?'Build your first super factory in the Workshop.':S.mega<3*k?`You need ${3*k} super factories: you have ${S.mega}.`:totT()<sc(8)?`You need ${sc(8)} trust points: you have ${totT()}.`:'',()=>!done('barz')?`First Bit must learn “${pn(P.find(x=>x.id=='barz'))}”.`:(S.bmax||0)<sc(1e5)?`Put at least $${fmt(sc(1e5))} in the stock market (your best so far: $${fmt(S.bmax||0)}).`:'',()=>(S.tn||0)<k?`Play ${k} dilemma tournament${k>1?'s':''}: so far ${S.tn||0}.`:S.proc<5?`Bit’s brain needs speed 5: now it is ${S.proc}.`:'',()=>S.qn<1+k?`Buy ${1+k} quantum chips: you have ${S.qn}.`:'The big choice is coming soon: keep playing.'][i]()]}
 function hint(){
  if(S.st==1){if(S.wool<1)return"Out of wool! Buy some in the shop.";if(S.robots==0&&S.coins>=cost.robot())return"You have enough dollars for a minibot!";if(S.made<10)return"Click the giant sock!";return"Keep making socks… and watch Bit."}
  if(S.st==2){if(S.trust>0)return`You have ${S.trust} trust point${S.trust>1?'s':''}! Tap here: I’ll take you to “Bit’s brain”, then press “+1 speed” or “+1 memory”.`;if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return innerWidth>=768?"":"There’s something new in “What Bit learns”.";
