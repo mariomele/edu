@@ -62,26 +62,49 @@ def cover_nash(t):
             + body + '<text x="282" y="243" text-anchor="middle" font-size="30" fill="#ffd23f" stroke="#c99a00" stroke-width="1.5">★</text>'
             '</svg>')
 
+def cover_scacchi(t):
+    # a 1-bit desktop window with the board in perspective and a knight in front
+    P = lambda u, v: (200 + (u - 4) * 225 / (6 + v), 1680 / (6 + v) - 20)
+    sq = ''
+    for v in range(8):
+        for u in range(8):
+            if (u + v) % 2 == 0:
+                pts = [P(u, v), P(u + 1, v), P(u + 1, v + 1), P(u, v + 1)]
+                sq += '<path d="M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'z"/>'
+    edge = [P(0, 0), P(8, 0), P(8, 8), P(0, 8)]
+    stripes = ''.join(f'<rect x="34" y="{50+i*3}" width="332" height="1"/>' for i in range(6))
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><defs><pattern id="cs" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><rect width="2" height="2" fill="#000"/><rect x="2" y="2" width="2" height="2" fill="#000"/></pattern>'
+            '<pattern id="cg" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#fff"/><rect width="1" height="1" fill="#000"/></pattern></defs>'
+            '<rect width="400" height="300" fill="url(#cs)"/><rect x="36" y="40" width="336" height="236" fill="#000"/><rect x="30" y="34" width="336" height="236" fill="#fff" stroke="#000" stroke-width="3"/>'
+            f'<g fill="#000">{stripes}</g><rect x="140" y="47" width="120" height="20" fill="#fff"/>'
+            f'<text x="200" y="62" text-anchor="middle" font-family="Geneva,Verdana,sans-serif" font-weight="700" font-size="13" fill="#000">{html.escape(t["chess"])}</text>'
+            '<rect x="33" y="70" width="330" height="198" fill="#fff"/><path d="M33 70h330v40H33z" fill="url(#cg)" opacity=".6"/>'
+            f'<g fill="url(#cg)" stroke="none">{sq}</g><path d="M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in edge) + 'z" fill="none" stroke="#000" stroke-width="2.5"/>'
+            '<g transform="translate(232 112) scale(4.2)" stroke="#000" stroke-width=".6" stroke-linejoin="round"><path d="M9 28h15v-3h-2l-1-6 3-3-1-6-4-4-2 2-5 4-2 4 2 2 4-2-3 7h-2v2H9z" fill="#fff"/><path d="M17 9h2v2h-2z" fill="#000"/></g>'
+            '<text x="58" y="250" font-family="Geneva,Verdana,sans-serif" font-weight="700" font-size="34" fill="#000" stroke="#fff" stroke-width="6" paint-order="stroke">SBAM!</text></svg>')
+
 T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc='Piccoli progetti per bambini e curiosi, da esplorare con le mani. Di Mario Mele.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
    cap='«Insegnare giocando», motto latino', h1='Imparare giocando', lead='Piccoli progetti per bambini e curiosi, da esplorare con le mani.',
-   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], nash=['Condividi', 'Arraffa'],
+   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], nash=['Condividi', 'Arraffa'], chess="Scacchi d'Arme",
    foot='Un progetto di <b>Mario Mele</b>', play='Gioca', it_only='',
    P=[('alphabet/', 'Il viaggio delle lettere', 'Da una testa di bue egizia alla nostra A: cinquemila anni di scrittura in 3D, con mappe e giochi.', ['66 scritture', 'Mappa del mondo', 'Parole sorelle'], cover_lettere),
       ('mathgames/', 'Giochi da quaderno', 'Tredici giochi matematici per due persone, con carta e penna o su questo schermo.', ['Polpo quadrato', 'Hex', 'Nim', 'Ordine e caos'], cover_quaderno),
       ('bit/', 'Bit Do Things', 'Un robot deve fare più calzini possibile. Un gioco incrementale che alla fine fa pensare all\'intelligenza artificiale.', ['3 livelli', 'Borsa', 'Dilemma'], cover_bit),
       ('cipolla/', 'Il Gioco di Cipolla', 'Intelligente, sprovveduto, bandito o stupido? Le leggi della stupidità di Carlo M. Cipolla, per giudicare le azioni.', ['12 storie', 'Lo specchio', '5 leggi'], cover_cipolla),
-      ('nash/', 'Il Tavolo di Nash', 'Rigori, dilemma del prigioniero ed equilibri: la teoria dei giochi di von Neumann, Morgenstern e Nash, giocando.', ['4 livelli', 'Equilibri di Nash', 'Torneo'], cover_nash)]),
+      ('nash/', 'Il Tavolo di Nash', 'Rigori, dilemma del prigioniero ed equilibri: la teoria dei giochi di von Neumann, Morgenstern e Nash, giocando.', ['4 livelli', 'Equilibri di Nash', 'Torneo'], cover_nash),
+      ('scacchi/', "Scacchi d'Arme", 'Scacchi animati in bianco e nero, come sui primi computer: fanti, torri, cavalieri a cavallo e maghi combattono a ogni cattura.', ['Bianco o Nero', '3 livelli', 'Musica'], cover_scacchi)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='“Teaching by playing”, a Latin motto', h1='Learning by playing', lead='Small projects for kids and curious minds, to explore hands-on.',
-   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], nash=['Share', 'Grab'],
+   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], nash=['Share', 'Grab'], chess='Chess at Arms',
    foot='A project by <b>Mario Mele</b>', play='Play', it_only=' <span class="it-only">(in Italian)</span>',
    P=[('alphabet/en/', 'The Journey of the Letters', 'From an Egyptian ox head to our A: five thousand years of writing in 3D, with maps and games.', ['66 scripts', 'World map', 'Sister words'], cover_lettere),
       ('mathgames/', 'Notebook games', 'Thirteen math games for two players, on paper or on this screen.', ['Square octopus', 'Hex', 'Nim', 'Order and chaos'], cover_quaderno),
       ('bit/en/', 'Bit Do Things', 'A robot must make as many socks as it can: an idle game that ends up making you think about AI.', ['3 levels', 'Stock market', 'Dilemma'], cover_bit),
       ('cipolla/en/', "Cipolla's Game", "Clever, helpless, bandit or stupid? Carlo M. Cipolla's laws of stupidity, to judge actions.", ['12 stories', 'The mirror', '5 laws'], cover_cipolla),
-      ('nash/en/', "Nash's Table", "Penalties, the prisoner's dilemma and equilibria: the game theory of von Neumann, Morgenstern and Nash, by playing.", ['4 levels', 'Nash equilibria', 'Tournament'], cover_nash)]),
+      ('nash/en/', "Nash's Table", "Penalties, the prisoner's dilemma and equilibria: the game theory of von Neumann, Morgenstern and Nash, by playing.", ['4 levels', 'Nash equilibria', 'Tournament'], cover_nash),
+      ('scacchi/?lang=en', 'Chess at Arms', 'Animated black-and-white chess, as on the first computers: soldiers, towers, mounted knights and wizards fight on every capture.', ['White or Black', '3 levels', 'Music'], cover_scacchi)]),
 }
 
 ZOOM = "if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}"
@@ -176,4 +199,4 @@ if __name__ == '__main__':
     if out:
         (out / 'og-it.html').write_text(og(T['it'])); (out / 'og-en.html').write_text(og(T['en']))
     for f in ['index.html', 'en/index.html']:
-        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 5 and 'Ludendo docere' in s, f
+        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 6 and 'Ludendo docere' in s, f

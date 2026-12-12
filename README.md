@@ -2,6 +2,15 @@
 
 Small interactive projects to learn by playing. · Piccoli progetti interattivi per imparare giocando.
 
+## scacchi — Scacchi d'Arme · Chess at Arms
+
+**English.** Chess against the computer, drawn in black-and-white pixels inside an old desktop window, in English and Italian. The pieces are a medieval army (foot soldiers, stone towers, knights on horseback, bishops, a sorceress queen and a bearded king) who walk to their squares and fight on every capture, each in its own way. Play White or Black, three levels, synthesized sound effects and optional medieval background music. All drawings and sounds are original.
+
+- English: https://mariomele.github.io/edu/scacchi/?lang=en
+- Italiano: https://mariomele.github.io/edu/scacchi/
+
+**Italiano.** Scacchi contro il computer, disegnati in pixel bianchi e neri dentro una vecchia finestra da scrivania. I pezzi sono un esercito medievale (fanti, torri di pietra, cavalieri a cavallo, vescovi, una regina maga e un re con la barba) che camminano fino alla casa e combattono a ogni cattura, ognuno a modo suo. Si gioca col Bianco o col Nero, tre livelli, effetti sonori sintetizzati e musica medievale di sottofondo a scelta. Disegni e suoni sono originali.
+
 ## nash — Il Tavolo di Nash · Nash's Table
 
 **English.** A game for kids and teens, in English and Italian, about the game theory of John von Neumann, Oskar Morgenstern and John Nash. Four levels: penalties against a goalkeeper who learns the player's habits (zero-sum games and von Neumann's minimax: kicking at random is the best defence); the prisoner's dilemma, solved one question at a time (dominant strategy, Nash equilibrium, why the equilibrium is not the best outcome for both); an equilibrium hunt on six boards with the underlining method (the dilemma, a coordination game, chicken, the stag hunt, a penalty with no pure equilibrium, Hotelling's ice cream sellers); and a repeated tournament against five opponents with secret characters, as in Axelrod's, where tit for tat beats both always sharing and always grabbing. A timeline page tells the true story from 1928 to the 1994 Nobel Prize.
