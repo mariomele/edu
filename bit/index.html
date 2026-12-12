@@ -404,7 +404,7 @@ body[data-path=A] .de{fill:var(--de-a);animation-duration:.5s}
 #mb a{color:var(--link);text-underline-offset:3px}#mb a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 /* layout: Bit fisso, un solo quadro che scorre */
 .stage{position:sticky;top:var(--stick,0px);z-index:12;--focus:var(--focus-on-sky)}
-.quadro{position:sticky;top:var(--stageh,200px);z-index:11;display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;padding:var(--sp-2) max(4vw,16px);background:var(--paper);border-bottom:3px solid var(--line)}
+.quadro{position:sticky;top:var(--stageh,200px);z-index:11;display:flex;gap:var(--sp-2);overflow-x:auto;scrollbar-width:none;--qp:max(4vw,16px);padding:var(--sp-2) var(--qp);background:var(--paper);border-bottom:3px solid var(--line)}
 .quadro::-webkit-scrollbar{display:none}
 .qd{flex:none;display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-4) 0 var(--sp-3);border-radius:999px;border:3px solid var(--line);background:var(--card);color:var(--ink);font:600 16px var(--font-display);cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 var(--line);transition:transform .12s var(--ease-out)}
 .qd:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
@@ -456,7 +456,7 @@ body[data-st="3"] .make svg,body[data-st="4"] .make svg{width:24px;height:30px}
  .bubble{margin-left:4%;min-height:72px}
  .maker{padding-bottom:0}
  .quadro,.dash,main.band{grid-column:2}
- .quadro{top:0;padding-inline:var(--sp-5)}
+ .quadro{top:0;--qp:var(--sp-5);padding-inline:var(--qp)}
  .dash{padding:var(--sp-4) var(--sp-5)}
  .dash .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-2)}
  .dash .tv{font-size:26px}
@@ -626,9 +626,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .madeS .sci{display:block;font-size:.72em;font-weight:600;opacity:.75}
 @media(max-width:599px){.madeS .sci{display:none}}
 /* schede: una sfumatura dice che la fila continua */
-.quadro::before,.quadro::after{content:'‹';flex:none;width:56px;position:sticky;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s var(--ease-out);display:flex;align-items:center;font:700 30px/1 var(--font-display);color:var(--white)}
-.quadro::before{order:-1;left:0;margin-right:-56px;background:linear-gradient(90deg,var(--paper),transparent)}
-.quadro::after{content:'›';justify-content:flex-end;order:99;right:0;margin-left:-56px;background:linear-gradient(270deg,var(--paper),transparent)}
+.quadro::before,.quadro::after{content:'‹';flex:none;width:56px;position:sticky;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s var(--ease-out);display:flex;align-items:center;font:700 30px/1 var(--font-display);color:var(--ink);align-self:stretch;margin-block:calc(-1 * var(--sp-2))}
+.quadro::before{order:-1;left:calc(-1 * var(--qp));margin-right:-56px;padding-left:8px;background:linear-gradient(90deg,var(--paper) 45%,transparent)}
+.quadro::after{content:'›';justify-content:flex-end;order:99;right:calc(-1 * var(--qp));margin-left:-56px;padding-right:8px;background:linear-gradient(270deg,var(--paper) 45%,transparent)}
 .quadro.ml::before,.quadro.mr::after{opacity:1}
 #bit:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 /* computer: i tre livelli in fila, tutto visibile senza scorrere */
