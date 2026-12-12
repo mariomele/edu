@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sala Giochi 1-bit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' shape-rendering='crispEdges'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='3' y='3' width='26' height='22' fill='%23fff' stroke='%23000' stroke-width='2'/%3E%3Crect x='7' y='7' width='18' height='12' fill='%23000'/%3E%3Cpath d='M10 13h2v2h-2zM20 13h2v2h-2zM14 16h4v1h-4z' fill='%23fff'/%3E%3Crect x='6' y='27' width='20' height='3' fill='%23000'/%3E%3C/svg%3E">
+<meta name="description" content="Tre giochi originali in bianco e nero, come sui computer degli anni '80 e '90: scacchi che combattono, air hockey al bar e una fuga a piattaforme con duelli di spada.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Imparare giocando">
+<meta property="og:title" content="Sala Giochi 1-bit · 1-bit Game Room">
+<meta property="og:description" content="Tre giochi in bianco e nero, come sulle scrivanie dei computer di fine anni '80: Scacchi d'Arme, Disco Volante e Fuga dalla Rocca. In italiano e in inglese.">
+<meta property="og:url" content="https://mariomele.github.io/edu/mac/">
+<meta property="og:image" content="https://mariomele.github.io/edu/mac/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#fff repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/2px 2px;font:bold 13px/1.35 Geneva,Verdana,sans-serif;color:#000;min-height:100dvh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:4px;height:24px;padding:0 8px;background:#fff;border-bottom:1px solid #000;position:sticky;top:0;z-index:2}
+.bar span,.bar a,.bar button{padding:2px 10px;color:#000;text-decoration:none;font:inherit;background:none;border:0;cursor:pointer}
+.bar a:hover,.bar button:hover,.bar a:focus-visible,.bar button:focus-visible{background:#000;color:#fff;outline:none}
+.bar .sp{flex:1}
+.bar a{white-space:nowrap}
+.bar .on{background:#000;color:#fff}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 12px 40px;gap:28px;flex-wrap:wrap}
+.win{width:min(600px,100%);background:#fff;border:1px solid #000;box-shadow:2px 2px 0 #000}
+.tt{position:relative;height:20px;border-bottom:1px solid #000;background:repeating-linear-gradient(#fff 0 3px,#000 3px 4px) 0 1px/100% 16px no-repeat;background-clip:content-box;padding:2px 2px}
+.tt b{position:absolute;left:50%;top:1px;transform:translateX(-50%);background:#fff;padding:0 10px;font-size:13px;white-space:nowrap}
+.tt i{position:absolute;left:8px;top:3px;width:13px;height:13px;border:1px solid #000;background:#fff;outline:2px solid #fff}
+.info{display:flex;justify-content:space-between;padding:3px 10px;border-bottom:1px solid #000;font-weight:normal;font-size:12px}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;padding:26px 12px 22px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#000;padding:4px;outline:none}
+.ic svg{width:96px;height:96px;shape-rendering:crispEdges;image-rendering:pixelated}
+.ic span{padding:1px 6px;text-align:center}
+.ic div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ic small{font-weight:normal;font-size:11.5px;text-align:center;max-width:170px;line-height:1.3}
+.ic:hover svg,.ic:focus-visible svg{filter:invert(1)}
+.ic:hover span,.ic:focus-visible span{background:#000;color:#fff}
+.desk{display:flex;flex-direction:column;gap:22px;align-items:center}
+.desk div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.desk svg{width:48px;height:48px;shape-rendering:crispEdges}
+.desk span{background:#fff;padding:0 5px}
+.note{width:min(600px,100%);background:#fff;border:1px solid #000;box-shadow:2px 2px 0 #000;padding:10px 14px;font-weight:normal;font-size:12.5px}
+.note p{margin:0 0 6px}.note p:last-child{margin:0}
+.note a{color:#000}
+@media (max-width:560px){.bar span,.bar a,.bar button{padding:2px 6px}#clock{display:none}.icons{grid-template-columns:1fr;gap:22px}.ic{flex-direction:row;gap:14px;justify-content:flex-start}.ic svg{width:72px;height:72px;flex:none}.ic div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.ic small{text-align:left}.desk{display:none}}
+</style></head><body>
+<nav class="bar"><span aria-hidden="true">◉</span><a href="../" data-it="Imparare giocando" data-en="Learn by playing">Imparare giocando</a><span class="sp"></span>
+<button id="it" type="button">Italiano</button><button id="en" type="button">English</button><span id="clock"></span></nav>
+<main>
+<div style="display:flex;flex-direction:column;gap:18px;align-items:center;width:min(600px,100%)">
+<section class="win" aria-labelledby="t1">
+<div class="tt"><i></i><b id="t1" data-it="Sala Giochi 1-bit" data-en="1-bit Game Room">Sala Giochi 1-bit</b></div>
+<div class="info"><span data-it="3 elementi" data-en="3 items">3 elementi</span><span data-it="pronti a giocare" data-en="ready to play">pronti a giocare</span></div>
+<div class="icons">
+<a class="ic" href="../scacchi/" data-href="../scacchi/">
+<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" fill="#fff" stroke="#000"/><path d="M3 3h6v6H3zM15 3h6v6h-6zM9 9h6v6H9zM21 9h6v6h-6zM3 15h6v6H3zM15 15h6v6h-6zM9 21h6v6H9zM21 21h6v6h-6z" fill="#000" opacity=".25"/><path d="M8 28h15v-3h-2l-1-6 3-3-1-6-4-4-2 2-5 4-2 4 2 2 4-2-3 7h-2v2H8z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M16 9h2v2h-2z"/><path d="M22 4l2 3 3-1-2 3 2 2-3 0-1 3-1-3-3 0 2-2-2-3 3 1z" fill="#000"/></svg>
+<div><span data-it="Scacchi d’Arme" data-en="Chess at Arms">Scacchi d’Arme</span>
+<small data-it="Scacchi animati: i pezzi combattono a ogni cattura." data-en="Animated chess: pieces fight on every capture.">Scacchi animati: i pezzi combattono a ogni cattura.</small></div></a>
+<a class="ic" href="disco/" data-href="disco/">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 24L8 8h16l6 16z" fill="#fff" stroke="#000"/><path d="M5 22l4-11h14l4 11z" fill="#000" opacity=".2"/><path d="M12 8h8v1h-8z"/><ellipse cx="13" cy="15" rx="3" ry="1.4" fill="#000"/><path d="M10 20h12v3H10z" fill="#000"/><ellipse cx="16" cy="20" rx="6" ry="2" fill="#fff" stroke="#000"/><path d="M14.5 15h3v5h-3z" fill="#fff" stroke="#000" stroke-width=".8"/><ellipse cx="16" cy="15" rx="2" ry=".9" fill="#fff" stroke="#000" stroke-width=".8"/><path d="M2 24h28v4H2z" fill="#000"/></svg>
+<div><span data-it="Disco Volante" data-en="Flying Saucer">Disco Volante</span>
+<small data-it="Air hockey al Bar Cometa contro cinque avversari." data-en="Air hockey at the Comet Bar against five opponents.">Air hockey al Bar Cometa contro cinque avversari.</small></div></a>
+<a class="ic" href="rocca/" data-href="rocca/">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 30V10h4v3h3v-3h4v3h2v-3h4v3h3v-3h4v20z" fill="#fff" stroke="#000"/><path d="M5 17h22M5 23h22M10 11v6M22 11v6M15 17v6M8 23v6M24 23v6" stroke="#000" stroke-width=".6" opacity=".6"/><path d="M12 30v-7a4 4 0 0 1 8 0v7z" fill="#000"/><path d="M13.5 23v7M16 21.5v8.5M18.5 23v7" stroke="#fff" stroke-width=".8"/><path d="M15 2h1v8h-1z"/><path d="M16 2h6l-2 2 2 2h-6z" fill="#000"/></svg>
+<div><span data-it="Fuga dalla Rocca" data-en="Escape from the Keep">Fuga dalla Rocca</span>
+<small data-it="Corri, salta, arrampicati e duella con le guardie." data-en="Run, jump, climb and duel with the guards.">Corri, salta, arrampicati e duella con le guardie.</small></div></a>
+</div></section>
+<div class="note">
+<p data-it="Tre giochi in bianco e nero, come sulle scrivanie dei computer di fine anni ’80: finestre a righe, menu a tendina e pixel soltanto neri o bianchi." data-en="Three black-and-white games, as on the computer desktops of the late ’80s: striped windows, pull-down menus and pixels that are only black or white.">Tre giochi in bianco e nero, come sulle scrivanie dei computer di fine anni ’80: finestre a righe, menu a tendina e pixel soltanto neri o bianchi.</p>
+<p data-it="Sono ispirati ai generi di allora (scacchi animati, air hockey in prospettiva, avventura a piattaforme con la spada), ma personaggi, disegni e suoni sono nuovi. Si gioca col mouse, con la tastiera o col dito." data-en="They are inspired by the genres of the time (animated chess, perspective air hockey, a sword-fighting platform adventure), but characters, drawings and sounds are new. Play with the mouse, the keyboard or a finger.">Sono ispirati ai generi di allora (scacchi animati, air hockey in prospettiva, avventura a piattaforme con la spada), ma personaggi, disegni e suoni sono nuovi. Si gioca col mouse, con la tastiera o col dito.</p>
+</div>
+</div>
+<aside class="desk" aria-hidden="true">
+<div><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" fill="#fff" stroke="#000"/><path d="M4 14h3v1H4z"/><path d="M17 12h3v2h-3z" fill="#000"/></svg><span data-it="Disco rigido" data-en="Hard disk">Disco rigido</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M5 6h14l-1.5 16h-11z" fill="#fff" stroke="#000"/><path d="M4 4h16v2H4zM10 2h4v2h-4z" fill="#fff" stroke="#000"/><path d="M9 9v10M12 9v10M15 9v10" stroke="#000"/></svg><span data-it="Cestino" data-en="Trash">Cestino</span></div>
+</aside>
+</main>
+<script>
+const qs=new URLSearchParams(location.search).get('lang');
+let lang=qs==='en'||qs==='it'?qs:(localStorage.getItem('salaLang')||(/^it/i.test(navigator.language)?'it':'en'));
+function setLang(l){lang=l;localStorage.setItem('salaLang',l);document.documentElement.lang=l;
+  document.querySelectorAll('[data-it]').forEach(e=>e.textContent=e.dataset[l]);
+  document.querySelectorAll('[data-href]').forEach(a=>a.href=a.dataset.href+(l==='en'?'?lang=en':'?lang=it'));
+  document.querySelector('.bar a').href=l==='en'?'../en/':'../';
+  document.title=l==='en'?'1-bit Game Room':'Sala Giochi 1-bit';
+  document.getElementById('it').classList.toggle('on',l==='it');document.getElementById('en').classList.toggle('on',l==='en');}
+document.getElementById('it').onclick=()=>setLang('it');document.getElementById('en').onclick=()=>setLang('en');
+const ck=()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString(lang==='it'?'it-IT':'en-GB',{hour:'2-digit',minute:'2-digit'});
+setLang(lang);ck();setInterval(ck,20000);
+</script>
+</body></html>

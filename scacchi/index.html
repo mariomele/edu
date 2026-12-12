@@ -118,14 +118,14 @@ const TXT={
   it:{title:"Scacchi d'Arme",turn:'Tocca a te',two:'Due giocatori',turnw:'Tocca al Bianco',turnb:'Tocca al Nero',think:'Il computer ci pensa…',move:'Mossa in corso…',check:'Scacco! Difendi il Re',
     white:'Bianco',black:'Nero',mate:w=>`Scacco matto! Vince il ${w}.`,stale:'Stallo: la partita è patta.',kings:'Restano solo i Re: patta.',
     game:'Partita',newg:'Nuova partita',pw:'Gioca col Bianco',pb:'Gioca col Nero',sound:'Effetti sonori',music:'Musica',view:'Vista',v3:'In prospettiva (3D)',v2:'Dall’alto (2D)',level:'Livello',easy:'Facile',med:'Medio',hard:'Difficile',
-    lang:'Lingua',about:'Informazioni…',play:'Gioca',popCheck:'SCACCO!',popPromo:'PROMOSSO!',
+    lang:'Lingua',about:'Informazioni…',hall:'◂ Sala giochi',play:'Gioca',popCheck:'SCACCO!',popPromo:'PROMOSSO!',
     info:["Scacchi d'Arme","Fanti, torri, cavalieri e maghi si danno battaglia.",'Clicca un tuo pezzo, poi la casa dove andare.','Colore o due giocatori: menu Partita.'],
     you:'Tu',cpu:'Computer',pts:'punti',
     hit:{P:'SDENG!',R:'BUM!',N:'SBAM!',B:'ZAP!',Q:'KRAK!',K:'ZAC!'}},
   en:{title:'Chess at Arms',turn:'Your move',two:'Two players',turnw:'White to move',turnb:'Black to move',think:'The computer is thinking…',move:'Moving…',check:'Check! Defend your King',
     white:'White',black:'Black',mate:w=>`Checkmate! ${w} wins.`,stale:'Stalemate: the game is drawn.',kings:'Only the Kings remain: draw.',
     game:'Game',newg:'New game',pw:'Play White',pb:'Play Black',sound:'Sound effects',music:'Music',view:'View',v3:'Perspective (3D)',v2:'From above (2D)',level:'Level',easy:'Easy',med:'Medium',hard:'Hard',
-    lang:'Language',about:'About…',play:'Play',popCheck:'CHECK!',popPromo:'PROMOTED!',
+    lang:'Language',about:'About…',hall:'◂ Game room',play:'Play',popCheck:'CHECK!',popPromo:'PROMOTED!',
     info:['Chess at Arms','Soldiers, towers, knights and wizards do battle.','Click one of your pieces, then where it should go.','Colour or two players: Game menu.'],
     you:'You',cpu:'Computer',pts:'points',
     hit:{P:'CLANG!',R:'BOOM!',N:'WHAM!',B:'ZAP!',Q:'KRAK!',K:'SLASH!'}},
@@ -444,7 +444,7 @@ const FONT='bold 12px Geneva, Verdana, sans-serif';
 let mode=PREF.mode==='two'?'two':'cpu'; // 'cpu' contro il computer, 'two' due persone sullo stesso schermo
 let open=-1,hover=-1,alertBox=null,sound=PREF.sound??true,music=PREF.music??false,level=PREF.level||2;
 const MENUS=()=>[
-  {t:'♞',items:[[t('about'),()=>showInfo()]]},
+  {t:'♞',items:[[t('about'),()=>showInfo()],[t('hall'),()=>location.href='../mac/'+(lang==='en'?'?lang=en':'')]]},
   {t:t('game'),items:[[t('newg'),()=>newGame()],['-'],[t('pw'),()=>setMode('cpu','w'),()=>mode==='cpu'&&human==='w'],[t('pb'),()=>setMode('cpu','b'),()=>mode==='cpu'&&human==='b'],[t('two'),()=>setMode('two','w'),()=>mode==='two'],['-'],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;music?startMusic():stopMusic();savePref();},()=>music]]},
   {t:t('view'),items:[[t('v3'),()=>setView('3d'),()=>view==='3d'],[t('v2'),()=>setView('2d'),()=>view==='2d']]},
   {t:t('level'),items:[1,2,3].map(n=>[t(['easy','med','hard'][n-1]),()=>{level=n;savePref();},()=>level===n])},

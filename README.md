@@ -2,6 +2,15 @@
 
 Small interactive projects to learn by playing. · Piccoli progetti interattivi per imparare giocando.
 
+## mac — Sala Giochi 1-bit · 1-bit Game Room
+
+**English.** A black-and-white desktop, as on the computers of the late '80s, with three original games in English and Italian. Chess at Arms (below). Flying Saucer: perspective air hockey at the Comet Bar against five opponents of rising skill (a barman, a grandmother, a mechanic, a robot and a champion), each with their own lines and expressions. Escape from the Keep: a platform adventure where Lia, an apprentice clockmaker, runs, jumps, climbs ledges, steps carefully over spikes, beats a timed gate and duels the guards with strikes and parries through five rooms; keyboard or on-screen buttons on phones. Characters, drawings and sounds are new, inspired only by the genres of the time.
+
+- English: https://mariomele.github.io/edu/mac/?lang=en
+- Italiano: https://mariomele.github.io/edu/mac/
+
+**Italiano.** Una scrivania in bianco e nero, come sui computer di fine anni '80, con tre giochi originali in italiano e in inglese. Scacchi d'Arme (qui sotto). Disco Volante: air hockey in prospettiva al Bar Cometa contro cinque avversari sempre più bravi (il barista, la nonna, il meccanico, un robot e la campionessa), ognuno con le sue battute e le sue facce. Fuga dalla Rocca: un'avventura a piattaforme in cui Lia, apprendista orologiaia, corre, salta, si arrampica sui cornicioni, passa piano sulle punte, supera un cancello a tempo e duella con le guardie parando e colpendo, in cinque stanze; tastiera o pulsanti sullo schermo del telefono. Personaggi, disegni e suoni sono nuovi, ispirati solo ai generi di allora.
+
 ## scacchi — Scacchi d'Arme · Chess at Arms
 
 **English.** Chess against the computer, drawn in black-and-white pixels inside an old desktop window, in English and Italian. The pieces are a medieval army (foot soldiers, stone towers, knights on horseback, bishops, a sorceress queen and a bearded king) who walk to their squares and fight on every capture, each in its own way. Play White or Black against the computer, or two people on the same screen with the board turning toward whoever moves; three levels, a counter of captured pieces and points, synthesized sound effects and optional medieval background music. All drawings and sounds are original.
