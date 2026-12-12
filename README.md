@@ -4,12 +4,12 @@ Small interactive projects to learn by playing. · Piccoli progetti interattivi 
 
 ## scacchi — Scacchi d'Arme · Chess at Arms
 
-**English.** Chess against the computer, drawn in black-and-white pixels inside an old desktop window, in English and Italian. The pieces are a medieval army (foot soldiers, stone towers, knights on horseback, bishops, a sorceress queen and a bearded king) who walk to their squares and fight on every capture, each in its own way. Play White or Black, three levels, a counter of captured pieces and points, synthesized sound effects and optional medieval background music. All drawings and sounds are original.
+**English.** Chess against the computer, drawn in black-and-white pixels inside an old desktop window, in English and Italian. The pieces are a medieval army (foot soldiers, stone towers, knights on horseback, bishops, a sorceress queen and a bearded king) who walk to their squares and fight on every capture, each in its own way. Play White or Black against the computer, or two people on the same screen with the board turning toward whoever moves; three levels, a counter of captured pieces and points, synthesized sound effects and optional medieval background music. All drawings and sounds are original.
 
 - English: https://mariomele.github.io/edu/scacchi/?lang=en
 - Italiano: https://mariomele.github.io/edu/scacchi/
 
-**Italiano.** Scacchi contro il computer, disegnati in pixel bianchi e neri dentro una vecchia finestra da scrivania. I pezzi sono un esercito medievale (fanti, torri di pietra, cavalieri a cavallo, vescovi, una regina maga e un re con la barba) che camminano fino alla casa e combattono a ogni cattura, ognuno a modo suo. Si gioca col Bianco o col Nero, tre livelli, con il conto dei pezzi mangiati e dei punti, effetti sonori sintetizzati e musica medievale di sottofondo a scelta. Disegni e suoni sono originali.
+**Italiano.** Scacchi contro il computer, disegnati in pixel bianchi e neri dentro una vecchia finestra da scrivania. I pezzi sono un esercito medievale (fanti, torri di pietra, cavalieri a cavallo, vescovi, una regina maga e un re con la barba) che camminano fino alla casa e combattono a ogni cattura, ognuno a modo suo. Si gioca col Bianco o col Nero contro il computer, oppure in due sullo stesso schermo con la scacchiera che si gira verso chi deve muovere; tre livelli, con il conto dei pezzi mangiati e dei punti, effetti sonori sintetizzati e musica medievale di sottofondo a scelta. Disegni e suoni sono originali.
 
 ## nash — Il Tavolo di Nash · Nash's Table
 

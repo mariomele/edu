@@ -115,24 +115,24 @@ function best(st,d){
 
 // ===== Testi IT / EN =====
 const TXT={
-  it:{title:"Scacchi d'Arme",turn:'Tocca a te',think:'Il computer ci pensa…',move:'Mossa in corso…',check:'Scacco! Difendi il Re',
+  it:{title:"Scacchi d'Arme",turn:'Tocca a te',two:'Due giocatori',turnw:'Tocca al Bianco',turnb:'Tocca al Nero',think:'Il computer ci pensa…',move:'Mossa in corso…',check:'Scacco! Difendi il Re',
     white:'Bianco',black:'Nero',mate:w=>`Scacco matto! Vince il ${w}.`,stale:'Stallo: la partita è patta.',kings:'Restano solo i Re: patta.',
     game:'Partita',newg:'Nuova partita',pw:'Gioca col Bianco',pb:'Gioca col Nero',sound:'Effetti sonori',music:'Musica',level:'Livello',easy:'Facile',med:'Medio',hard:'Difficile',
     lang:'Lingua',about:'Informazioni…',play:'Gioca',popCheck:'SCACCO!',popPromo:'PROMOSSO!',
-    info:["Scacchi d'Arme","Fanti, torri, cavalieri e maghi si danno battaglia.",'Clicca un tuo pezzo, poi la casa dove andare.','Scegli il colore nel menu Partita.'],
+    info:["Scacchi d'Arme","Fanti, torri, cavalieri e maghi si danno battaglia.",'Clicca un tuo pezzo, poi la casa dove andare.','Colore o due giocatori: menu Partita.'],
     you:'Tu',cpu:'Computer',pts:'punti',
     hit:{P:'SDENG!',R:'BUM!',N:'SBAM!',B:'ZAP!',Q:'KRAK!',K:'ZAC!'}},
-  en:{title:'Chess at Arms',turn:'Your move',think:'The computer is thinking…',move:'Moving…',check:'Check! Defend your King',
+  en:{title:'Chess at Arms',turn:'Your move',two:'Two players',turnw:'White to move',turnb:'Black to move',think:'The computer is thinking…',move:'Moving…',check:'Check! Defend your King',
     white:'White',black:'Black',mate:w=>`Checkmate! ${w} wins.`,stale:'Stalemate: the game is drawn.',kings:'Only the Kings remain: draw.',
     game:'Game',newg:'New game',pw:'Play White',pb:'Play Black',sound:'Sound effects',music:'Music',level:'Level',easy:'Easy',med:'Medium',hard:'Hard',
     lang:'Language',about:'About…',play:'Play',popCheck:'CHECK!',popPromo:'PROMOTED!',
-    info:['Chess at Arms','Soldiers, towers, knights and wizards do battle.','Click one of your pieces, then where it should go.','Pick your colour in the Game menu.'],
+    info:['Chess at Arms','Soldiers, towers, knights and wizards do battle.','Click one of your pieces, then where it should go.','Colour or two players: Game menu.'],
     you:'You',cpu:'Computer',pts:'points',
     hit:{P:'CLANG!',R:'BOOM!',N:'WHAM!',B:'ZAP!',Q:'KRAK!',K:'SLASH!'}},
 };
 // preferenze salvate; ?lang=it|en nell'indirizzo vince su tutto
 let PREF={};try{PREF=JSON.parse(localStorage.getItem('scacchiArme'))||{};}catch(e){}
-const savePref=()=>{try{localStorage.setItem('scacchiArme',JSON.stringify({lang,sound,music,level}));}catch(e){}};
+const savePref=()=>{try{localStorage.setItem('scacchiArme',JSON.stringify({lang,sound,music,level,mode}));}catch(e){}};
 let lang=new URLSearchParams(location.search).get('lang')||PREF.lang||((navigator.language||'').startsWith('it')?'it':'en');
 if(!TXT[lang])lang='en';
 const t=k=>TXT[lang][k];
@@ -350,10 +350,11 @@ function drawScene(){
 
 // ===== Interfaccia Mac =====
 const FONT='bold 12px Geneva, Verdana, sans-serif';
+let mode=PREF.mode==='two'?'two':'cpu'; // 'cpu' contro il computer, 'two' due persone sullo stesso schermo
 let open=-1,hover=-1,alertBox=null,sound=PREF.sound??true,music=PREF.music??false,level=PREF.level||2;
 const MENUS=()=>[
   {t:'♞',items:[[t('about'),()=>showInfo()]]},
-  {t:t('game'),items:[[t('newg'),()=>newGame()],['-'],[t('pw'),()=>{human='w';newGame();},()=>human==='w'],[t('pb'),()=>{human='b';newGame();},()=>human==='b'],['-'],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;music?startMusic():stopMusic();savePref();},()=>music]]},
+  {t:t('game'),items:[[t('newg'),()=>newGame()],['-'],[t('pw'),()=>setMode('cpu','w'),()=>mode==='cpu'&&human==='w'],[t('pb'),()=>setMode('cpu','b'),()=>mode==='cpu'&&human==='b'],[t('two'),()=>setMode('two','w'),()=>mode==='two'],['-'],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;music?startMusic():stopMusic();savePref();},()=>music]]},
   {t:t('level'),items:[1,2,3].map(n=>[t(['easy','med','hard'][n-1]),()=>{level=n;savePref();},()=>level===n])},
   {t:t('lang'),items:[['Italiano',()=>setLang('it'),()=>lang==='it'],['English',()=>setLang('en'),()=>lang==='en']]},
 ];
@@ -373,10 +374,10 @@ function drawUI(){
     c.fillText(m.t,x+8,14);x+=m.w;});
   c.fillStyle='#000';c.textAlign='right';c.fillText(new Date().toLocaleTimeString(lang==='it'?'it-IT':'en-GB'),W-10,14);c.textAlign='left';
   // pezzi mangiati e punti: tu a sinistra, il computer a destra
-  for(const[who,x]of[[human,8],[opp(human),W-160]]){
+  for(const[who,x]of mode==='two'?[['w',8],['b',W-160]]:[[human,8],[opp(human),W-160]]){
     const list=[...caps[who]].sort((a,b)=>PTS[b.toUpperCase()]-PTS[a.toUpperCase()]),pt=list.reduce((n,p)=>n+PTS[p.toUpperCase()],0);
     c.fillStyle='#fff';c.fillRect(x,43,152,32);c.strokeStyle='#000';c.lineWidth=1;c.strokeRect(x+.5,43.5,151,31);
-    c.fillStyle='#000';c.font=FONT;c.textAlign='left';c.fillText(t(who===human?'you':'cpu'),x+5,56);
+    c.fillStyle='#000';c.font=FONT;c.textAlign='left';c.fillText(mode==='two'?t(who==='w'?'white':'black'):t(who===human?'you':'cpu'),x+5,56);
     c.textAlign='right';c.fillText(pt+' '+t('pts'),x+147,56);
     c.textAlign='left';c.font='13px "Apple Symbols","Segoe UI Symbol","DejaVu Sans",sans-serif';
     list.forEach((p,i)=>c.fillText(GLY[p],x+4+i*9.5,71));
@@ -533,17 +534,18 @@ const PTS={P:1,N:3,B:3,R:5,Q:9},GLY={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'
 let st,sprites=[],sel=-1,targets=[],lastMove=null,busy=false,over=false,status='',gid=0;
 function rebuild(){sprites=[];st.b.forEach((p,s)=>{if(p!=='.'){const[u,v]=uv(s);sprites.push({p,sq:s,u,v,ou:0,ov:0,z:0,rot:0,sx:1,sy:1,alpha:1,flash:0,arm:0,step:0,ph:Math.random()*6});}});}
 let endKey=null;
+function setMode(m,h){mode=m;human=h;savePref();newGame();}
 function refreshStatus(){
   if(!st)return;
   if(over){status=endKey();alertBox&&!alertBox.info&&(alertBox.lines=[status],alertBox.btn=t('newg'));return;}
-  status=busy?t('move'):st.turn!==human?t('think'):inCheck(st)?t('check'):t('turn');
+  status=busy?t('move'):st.turn!==human?t('think'):inCheck(st)?t('check'):t(mode==='two'?'turn'+st.turn:'turn');
 }
 function newGame(){
-  gid++;st={b:[...'RNBQKBNRPPPPPPPP'+'.'.repeat(32)+'pppppppprnbqkbnr'],turn:'w',castle:{K:1,Q:1,k:1,q:1},ep:-1};
+  gid++;if(mode==='two')human='w';st={b:[...'RNBQKBNRPPPPPPPP'+'.'.repeat(32)+'pppppppprnbqkbnr'],turn:'w',castle:{K:1,Q:1,k:1,q:1},ep:-1};
   caps={w:[],b:[]};rebuild();sel=-1;targets=[];lastMove=null;over=false;busy=false;tweens.length=missiles.length=parts.length=pops.length=beams.length=0;alertBox=null;
   refreshStatus();aiTurn();
 }
-function aiTurn(){if(over||st.turn===human)return;const id=gid;status=t('think');setTimeout(()=>{if(id===gid)play(best(st,level));},80);}
+function aiTurn(){if(over||st.turn===human||mode==='two')return;const id=gid;status=t('think');setTimeout(()=>{if(id===gid)play(best(st,level));},80);}
 function finish(fn){over=true;endKey=fn;status=fn();alertBox={lines:[status],btn:t('newg'),fn:newGame};}
 async function play(m){
   const id=gid;busy=true;refreshStatus();
@@ -554,6 +556,9 @@ async function play(m){
   if(!legal(st).length){const w=st.turn==='w'?'black':'white';return finish(chk?()=>t('mate')(t(w)):()=>t('stale'));}
   if(st.b.every(p=>p==='.'||p.toUpperCase()==='K'))return finish(()=>t('kings'));
   if(chk){pop(t('popCheck'),sprites.find(s=>s.sq===kingSq(st.b,st.turn)));SFX.check();}
+  if(mode==='two'){ // gira la scacchiera verso chi deve muovere
+    busy=true;refreshStatus();await new Promise(r=>setTimeout(r,chk?900:500));if(id!==gid)return;
+    human=st.turn;rebuild();busy=false;SFX.click();pop(t('turn'+st.turn),{u:4,v:2.5,ou:0,ov:0});}
   refreshStatus();aiTurn();
 }
 
