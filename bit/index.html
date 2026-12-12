@@ -1201,7 +1201,7 @@ const P=[
  {id:'filo3',t:'Lana a reticolo',d:'Ogni gomitolo fa il doppio dei calzini.',i:7500,c:()=>done('filo2'),f:()=>S.wp*=2},
  {id:'filo4',t:'Lana schiumosa',d:'Ogni gomitolo fa il triplo dei calzini.',i:12000,c:()=>done('filo3'),f:()=>S.wp*=3},
  {id:'filo5',t:'Lana quantistica',d:'Undici volte i calzini da ogni gomitolo. Compare quando la lana costa tantissimo.',i:15000,c:()=>S.woolCost>=12500,f:()=>S.wp*=11},
- {id:'borsa',b:'Apri la Borsa',t:'Impara la borsa',d:'Bit investe i dollari per farli crescere.',i:10000,c:()=>totT()>=sc(8)&&S.mega>=1,l:'borsa'},
+ {id:'borsa',b:'Apri la Borsa',t:'Impara la borsa',d:'Bit investe i dollari per farli crescere.',i:10000,c:()=>totT()>=sc(8)&&S.mega>=1&&S.tp-(S.megaT??0)>=180,l:'borsa'},
  {id:'robot2',t:'Robottini più svelti',d:'Ogni robottino lavora un altro 50% in più.',i:2500,c:()=>done('dati'),f:()=>S.rm+=.5},
  {id:'robot3',t:'Robottini ottimizzati',d:'Ogni robottino lavora un altro 75% in più.',i:5000,c:()=>done('robot2'),f:()=>S.rm+=.75},
  {id:'hadw',t:'Il segreto della lavatrice',d:'Risolto il mistero della lavatrice, Bit capisce come girano i calzini: ogni robottino lavora il 500% in più.',i:6000,c:()=>done('enigma'),f:()=>S.rm+=5},
@@ -1533,7 +1533,7 @@ const ACT={pgo:i=>{const c=$('pj-'+i);if(!c||!c.offsetParent){const p=P.find(x=>
  wool:()=>{buyWool();beep(300,.1,'triangle')},
  pup:()=>{if(S.price<1e4)S.price++;beep(700,.05)},pdown:()=>{if(S.price>1)S.price--;beep(400,.05)},
  robot:()=>{const c=cost.robot();if(S.coins<c)return;S.coins-=c;S.robots++;beep(880,.12,'triangle');if(S.robots==1&&S.st==1)say("Mmh… qualcosa si muove…")},
- mega:()=>{const c=cost.mega();if(S.coins<c)return;S.coins-=c;S.mega++;fanfare();shake()},
+ mega:()=>{const c=cost.mega();if(S.coins<c)return;S.coins-=c;S.mega++;if(S.mega==1)S.megaT=S.tp;fanfare();shake()},
  ad:()=>{const c=cost.ad();if(S.coins<c)return;S.coins-=c;S.ads++;beep(660,.15,'sawtooth',.03)},
  proc:()=>{if(S.trust<1||!payChip(1))return;S.trust--;S.proc++;beep(760,.1,'triangle')},
  mem:()=>{if(S.trust<1||!payChip(0))return;S.trust--;S.mem++;beep(760,.1,'triangle')},
@@ -1700,7 +1700,7 @@ function nxGo(p,d){if(done(p.id)||p.c())return true;if(d>6)return false;const cl
 function nextP(){const L=P.filter(p=>!done(p.id)&&!p.c()&&nxGo(p,0)).map(p=>{const f=nxc(p).filter(x=>!nxOk(x)),d=f.filter(x=>/^done/.test(x));return[p,f,d.length?d.every(x=>{const q=P.find(z=>z.id==x.slice(6,-2));return q&&q.c()})?1:2:0]});if(!L.length)return null;L.sort((a,b)=>a[2]-b[2]);return[L[0][0],[...new Set(L[0][1].map(nxNeed))]]}
 let nxk='';function showNext(){const e=$('pnext');if(!e)return;const r=nextP(),h=r?tr(`<h3>Prossimo premio: ${pn(r[0])}</h3><p>${r[0].d}</p>${ul(r[0])}<b>Si sblocca con:</b><ul>${r[1].map(x=>`<li>${x}</li>`).join('')}</ul>`):'';if(h!=nxk){nxk=h;e.innerHTML=h;e.hidden=!h}}
 const LK=()=>({easy:1,medium:2}[S.lv]||3);
-function tneed(){const k=LK(),D=[S.robots>0,done('potenza'),done('borsa'),done('torneo'),done('quanto'),!!S.path],i=D.indexOf(false);if(i<0)return[6,''];return[i,[()=>'Compra il primo robottino nel negozio.',()=>S.robots<25*k?`Servono ${25*k} robottini: ne hai ${S.robots}.`:'',()=>S.mega<1?'Costruisci la prima super fabbrica nell’Officina.':totT()<sc(8)?`Servono ${sc(8)} punti fiducia: ne hai ${totT()}.`:'',()=>!done('barz')?`Prima Bit deve imparare «${pn(P.find(x=>x.id=='barz'))}».`:(S.bmax||0)<sc(1e5)?`Metti almeno $${fmt(sc(1e5))} in Borsa (finora al massimo $${fmt(S.bmax||0)}).`:'',()=>(S.tn||0)<k?`Gioca ${k} torne${k>1?'i':'o'} del dilemma: finora ${S.tn||0}.`:S.proc<5?`Serve velocità 5 nel cervello di Bit: ora è ${S.proc}.`:'',()=>S.qn<1+k?`Compra ${1+k} chip quantistici: ne hai ${S.qn}.`:'La grande scelta arriva presto: continua a giocare.'][i]()]}
+function tneed(){const k=LK(),D=[S.robots>0,done('potenza'),done('borsa'),done('torneo'),done('quanto'),!!S.path],i=D.indexOf(false);if(i<0)return[6,''];return[i,[()=>'Compra il primo robottino nel negozio.',()=>S.robots<25*k?`Servono ${25*k} robottini: ne hai ${S.robots}.`:'',()=>S.mega<1?'Costruisci la prima super fabbrica nell’Officina.':S.tp-(S.megaT??0)<180?`Lascia lavorare un po’ le super fabbriche: la prossima tappa arriva tra ${Math.max(1,Math.ceil((180-S.tp+(S.megaT??0))/60))} min.`:totT()<sc(8)?`Servono ${sc(8)} punti fiducia: ne hai ${totT()}.`:'',()=>!done('barz')?`Prima Bit deve imparare «${pn(P.find(x=>x.id=='barz'))}».`:(S.bmax||0)<sc(1e5)?`Metti almeno $${fmt(sc(1e5))} in Borsa (finora al massimo $${fmt(S.bmax||0)}).`:'',()=>(S.tn||0)<k?`Gioca ${k} torne${k>1?'i':'o'} del dilemma: finora ${S.tn||0}.`:S.proc<5?`Serve velocità 5 nel cervello di Bit: ora è ${S.proc}.`:'',()=>S.qn<1+k?`Compra ${1+k} chip quantistici: ne hai ${S.qn}.`:'La grande scelta arriva presto: continua a giocare.'][i]()]}
 function hint(){
  if(S.st==1){if(S.wool<1)return"Finita la lana! Comprala nel negozio.";if(S.robots==0&&S.coins>=cost.robot())return"Hai abbastanza dollari per un robottino!";if(S.made<10)return"Clicca il calzino gigante!";return"Continua a fare calzini… e guarda Bit."}
  if(S.st==2){if(S.trust>0)return`Hai ${S.trust} punt${S.trust>1?'i':'o'} fiducia! Tocca qui: ti porto al «Cervello di Bit», premi «+1 velocità» o «+1 memoria».`;if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return innerWidth>=768?"":"C'è qualcosa di nuovo in «Cosa impara Bit».";
