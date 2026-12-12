@@ -31,13 +31,13 @@ const W=512,H=342,cv=document.getElementById('c'),g=cv.getContext('2d',{willRead
 const PREF=JSON.parse(localStorage.getItem('roccaFuga')||'{}');
 const qlang=new URLSearchParams(location.search).get('lang');
 let lang=qlang==='en'||qlang==='it'?qlang:PREF.lang||(/^it/i.test(navigator.language)?'it':'en');
-let sound=PREF.sound??true,best=PREF.best||0;
-const savePref=()=>localStorage.setItem('roccaFuga',JSON.stringify({lang,sound,best}));
+let sound=PREF.sound??true,music=PREF.music??true,best=PREF.best||0;
+const savePref=()=>localStorage.setItem('roccaFuga',JSON.stringify({lang,sound,music,best}));
 const touch=matchMedia('(pointer:coarse)').matches;
 
 // ===== Testi =====
 const TXT={
- it:{title:'Fuga dalla Rocca',about:'Informazioni…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',sound:'Suono',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',step:'PASSO',hitb:'SPADA',
+ it:{title:'Fuga dalla Rocca',about:'Informazioni…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',sound:'Suono',music:'Musica',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',step:'PASSO',hitb:'SPADA',
   rooms:['La cella','Il corridoio','Le punte','Il cancello','La porta'],
   info:['Lia, apprendista orologiaia, è chiusa nella Rocca. Aiutala a uscire!',touch?'◀ ▶ corri · ▲ salta e arrampicati · ▼ scendi':'← → corri · ↑ salta e arrampicati · ↓ scendi dal bordo',
    touch?'PASSO acceso: cammini piano, anche sulle punte':'Maiusc + freccia: passo prudente, anche sulle punte',touch?'Con la spada: SPADA colpisci, ▲ pari':'Con la spada: Spazio colpisce, ↑ para'],
@@ -45,7 +45,7 @@ const TXT={
   sword:touch?'La spada! SPADA colpisci, ▲ pari':'La spada! Spazio colpisce, ↑ para',potion:'Pozione: +1 vita',nosword:'Senza spada non puoi difenderti!',
   died:{fall:'Lia è caduta troppo in basso.',spike:'Lia è finita sulle punte.',pit:'Lia è caduta nel vuoto.',sword:'Le guardie hanno preso Lia.',rock:'Un masso ha colpito Lia.'},
   win:t=>['Lia è fuori dalla Rocca!',`Tempo: ${t}`],best:t=>`Record: ${t}`,locked:'La porta è chiusa: prima batti il capitano.'},
- en:{title:'Escape from the Keep',about:'About…',hall:'◂ Game room',game:'Game',newg:'Restart',sound:'Sound',lang:'Language',play:'Play',again:'Try again',more:'Play again',step:'STEP',hitb:'SWORD',
+ en:{title:'Escape from the Keep',about:'About…',hall:'◂ Game room',game:'Game',newg:'Restart',sound:'Sound',music:'Music',lang:'Language',play:'Play',again:'Try again',more:'Play again',step:'STEP',hitb:'SWORD',
   rooms:['The cell','The corridor','The spikes','The gate','The door'],
   info:['Lia, an apprentice clockmaker, is locked in the Keep. Help her escape!',touch?'◀ ▶ run · ▲ jump and climb · ▼ climb down':'← → run · ↑ jump and climb · ↓ climb down a ledge',
    touch?'STEP on: walk slowly, even over spikes':'Shift + arrow: careful step, even over spikes',touch?'With the sword: SWORD strikes, ▲ parries':'With the sword: Space strikes, ↑ parries'],
@@ -328,7 +328,7 @@ function respawn(){alertBox=null;const cp=lia.cp||{x:lia.x,r:lia.r,dir:1},sw=lia
 const FONT='bold 12px Geneva, Verdana, sans-serif';
 const MENUS=()=>[
   {t:'♜',items:[[t('about'),()=>showInfo()],[t('hall'),()=>location.href='../'+(lang==='en'?'?lang=en':'')]]},
-  {t:t('game'),items:[[t('newg'),()=>{reset();}],['-'],[t('sound'),()=>{sound=!sound;savePref();},()=>sound]]},
+  {t:t('game'),items:[[t('newg'),()=>{reset();}],['-'],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;savePref();},()=>music]]},
   {t:t('lang'),items:[['Italiano',()=>setLang('it'),()=>lang==='it'],['English',()=>setLang('en'),()=>lang==='en']]}];
 let menus;
 function setLang(l){lang=l;savePref();document.documentElement.lang=l;document.title=t('title');menus=MENUS();document.getElementById('bs').textContent=t('step');document.getElementById('bx').textContent=t('hitb');if(alertBox&&alertBox.info)showInfo();}
@@ -388,7 +388,21 @@ cv.addEventListener('pointermove',e=>{const[x,y]=pos(e);cv.style.cursor=y<20||al
 
 // ===== Ciclo =====
 let lastT=0;
-function tick(dt){time+=dt;if(!alertBox&&open<0)step(dt);else{pressed={};if(!over)startT+=dt;}}
+// ===== Musica: un tema originale in scala orientale; nei duelli entrano i tamburi e il passo si fa più svelto =====
+const MN=n=>146.83*Math.pow(2,n/12); // 0 = re
+const SC=[0,1,4,5,7,8,10,12,13,16,17,19]; // re, mi bemolle, fa diesis, sol, la, si bemolle, do…
+const TUNE=[[7,null,8,7,5,null,4,null],[5,4,1,null,0,null,null,null],[4,5,7,null,8,10,8,7],[5,null,4,1,0,null,null,null],
+            [12,null,10,8,7,null,8,null],[10,8,7,5,4,null,null,null],[7,8,10,null,8,7,5,4],[1,null,0,null,null,null,null,null]];
+let rNext=0,rStep=0;
+function score(){const A=music&&AC&&sound?AC:null;if(!A||over){rNext=0;return;}
+  const duel=['eng','adv','strike','parry','blocked','hurt'].includes(lia.st),e=duel?.16:.26;if(rNext<A.currentTime)rNext=A.currentTime+.05;
+  while(rNext<A.currentTime+.3){const bar=Math.floor(rStep/8)%8,i=rStep%8,dl=rNext-A.currentTime;
+    if(i===0)osc(MN(-12),e*8,'triangle',.05,0,dl),osc(MN(-5),e*8,'triangle',.025,0,dl); // bordone
+    const m=TUNE[bar][i];if(m!==null&&!(duel&&i%2))osc(MN(SC[m%12]+12*Math.floor(m/12)),e*(duel?1.1:1.8),duel?'square':'triangle',duel?.02:.035,0,dl);
+    if(duel){if(i%4===0)osc(90,.12,'sine',.12,45,dl);if(i%4===2||i===7)nz(.05,.05,1200,dl);}
+    else if(i===4)nz(.04,.025,900,dl);
+    rNext+=e;rStep++;}}
+function tick(dt){score();time+=dt;if(!alertBox&&open<0)step(dt);else{pressed={};if(!over)startT+=dt;}}
 function frame(ts){const dt=Math.max(0,Math.min(.04,(ts-lastT)/1000||0));lastT=ts;tick(dt);scene();ui();crush();requestAnimationFrame(frame);}
 menus=MENUS();reset();setLang(lang);room=0;showInfo();requestAnimationFrame(frame);
 // immagine di anteprima (og.png): apri con #og e fai lo screenshot a 1200×630
