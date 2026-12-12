@@ -120,12 +120,14 @@ const TXT={
     game:'Partita',newg:'Nuova partita',pw:'Gioca col Bianco',pb:'Gioca col Nero',sound:'Effetti sonori',music:'Musica',level:'Livello',easy:'Facile',med:'Medio',hard:'Difficile',
     lang:'Lingua',about:'Informazioni…',play:'Gioca',popCheck:'SCACCO!',popPromo:'PROMOSSO!',
     info:["Scacchi d'Arme","Fanti, torri, cavalieri e maghi si danno battaglia.",'Clicca un tuo pezzo, poi la casa dove andare.','Scegli il colore nel menu Partita.'],
+    you:'Tu',cpu:'Computer',pts:'punti',
     hit:{P:'SDENG!',R:'BUM!',N:'SBAM!',B:'ZAP!',Q:'KRAK!',K:'ZAC!'}},
   en:{title:'Chess at Arms',turn:'Your move',think:'The computer is thinking…',move:'Moving…',check:'Check! Defend your King',
     white:'White',black:'Black',mate:w=>`Checkmate! ${w} wins.`,stale:'Stalemate: the game is drawn.',kings:'Only the Kings remain: draw.',
     game:'Game',newg:'New game',pw:'Play White',pb:'Play Black',sound:'Sound effects',music:'Music',level:'Level',easy:'Easy',med:'Medium',hard:'Hard',
     lang:'Language',about:'About…',play:'Play',popCheck:'CHECK!',popPromo:'PROMOTED!',
     info:['Chess at Arms','Soldiers, towers, knights and wizards do battle.','Click one of your pieces, then where it should go.','Pick your colour in the Game menu.'],
+    you:'You',cpu:'Computer',pts:'points',
     hit:{P:'CLANG!',R:'BOOM!',N:'WHAM!',B:'ZAP!',Q:'KRAK!',K:'SLASH!'}},
 };
 // preferenze salvate; ?lang=it|en nell'indirizzo vince su tutto
@@ -370,7 +372,16 @@ function drawUI(){
     if(open===i){c.fillStyle='#000';c.fillRect(x,0,m.w,19);c.fillStyle='#fff';}else c.fillStyle='#000';
     c.fillText(m.t,x+8,14);x+=m.w;});
   c.fillStyle='#000';c.textAlign='right';c.fillText(new Date().toLocaleTimeString(lang==='it'?'it-IT':'en-GB'),W-10,14);c.textAlign='left';
-  c.textAlign='center';c.lineJoin='round';
+  // pezzi mangiati e punti: tu a sinistra, il computer a destra
+  for(const[who,x]of[[human,8],[opp(human),W-160]]){
+    const list=[...caps[who]].sort((a,b)=>PTS[b.toUpperCase()]-PTS[a.toUpperCase()]),pt=list.reduce((n,p)=>n+PTS[p.toUpperCase()],0);
+    c.fillStyle='#fff';c.fillRect(x,43,152,32);c.strokeStyle='#000';c.lineWidth=1;c.strokeRect(x+.5,43.5,151,31);
+    c.fillStyle='#000';c.font=FONT;c.textAlign='left';c.fillText(t(who===human?'you':'cpu'),x+5,56);
+    c.textAlign='right';c.fillText(pt+' '+t('pts'),x+147,56);
+    c.textAlign='left';c.font='13px "Apple Symbols","Segoe UI Symbol","DejaVu Sans",sans-serif';
+    list.forEach((p,i)=>c.fillText(GLY[p],x+4+i*9.5,71));
+  }
+  c.font=FONT;c.textAlign='center';c.lineJoin='round';
   for(const p of pops){const k=Math.min(1,(1.2-p.life)*6),yy=Math.max(58,p.y-(1.2-p.life)*18);
     c.font=`bold ${Math.round(11+11*k)}px Geneva, Verdana, sans-serif`;c.lineWidth=4;c.strokeStyle='#fff';c.strokeText(p.t,p.x,yy);c.fillStyle='#000';c.fillText(p.t,p.x,yy);}
   c.font=FONT;c.lineWidth=1;c.textAlign='left';
@@ -517,6 +528,8 @@ async function animateMove(m){
 }
 
 // ===== Stato di gioco =====
+let caps={w:[],b:[]}; // pezzi mangiati da ciascun colore
+const PTS={P:1,N:3,B:3,R:5,Q:9},GLY={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 let st,sprites=[],sel=-1,targets=[],lastMove=null,busy=false,over=false,status='',gid=0;
 function rebuild(){sprites=[];st.b.forEach((p,s)=>{if(p!=='.'){const[u,v]=uv(s);sprites.push({p,sq:s,u,v,ou:0,ov:0,z:0,rot:0,sx:1,sy:1,alpha:1,flash:0,arm:0,step:0,ph:Math.random()*6});}});}
 let endKey=null;
@@ -527,7 +540,7 @@ function refreshStatus(){
 }
 function newGame(){
   gid++;st={b:[...'RNBQKBNRPPPPPPPP'+'.'.repeat(32)+'pppppppprnbqkbnr'],turn:'w',castle:{K:1,Q:1,k:1,q:1},ep:-1};
-  rebuild();sel=-1;targets=[];lastMove=null;over=false;busy=false;tweens.length=missiles.length=parts.length=pops.length=beams.length=0;alertBox=null;
+  caps={w:[],b:[]};rebuild();sel=-1;targets=[];lastMove=null;over=false;busy=false;tweens.length=missiles.length=parts.length=pops.length=beams.length=0;alertBox=null;
   refreshStatus();aiTurn();
 }
 function aiTurn(){if(over||st.turn===human)return;const id=gid;status=t('think');setTimeout(()=>{if(id===gid)play(best(st,level));},80);}
@@ -535,6 +548,7 @@ function finish(fn){over=true;endKey=fn;status=fn();alertBox={lines:[status],btn
 async function play(m){
   const id=gid;busy=true;refreshStatus();
   await animateMove(m);if(id!==gid)return;
+  if(m.cap!=='.')caps[side(m.piece)].push(m.cap);
   st=make(st,m);lastMove=m;rebuild();busy=false;
   const chk=inCheck(st);
   if(!legal(st).length){const w=st.turn==='w'?'black':'white';return finish(chk?()=>t('mate')(t(w)):()=>t('stale'));}

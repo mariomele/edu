@@ -93,7 +93,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('bit/', 'Bit Do Things', 'Un robot deve fare più calzini possibile. Un gioco incrementale che alla fine fa pensare all\'intelligenza artificiale.', ['3 livelli', 'Borsa', 'Dilemma'], cover_bit),
       ('cipolla/', 'Il Gioco di Cipolla', 'Intelligente, sprovveduto, bandito o stupido? Le leggi della stupidità di Carlo M. Cipolla, per giudicare le azioni.', ['12 storie', 'Lo specchio', '5 leggi'], cover_cipolla),
       ('nash/', 'Il Tavolo di Nash', 'Rigori, dilemma del prigioniero ed equilibri: la teoria dei giochi di von Neumann, Morgenstern e Nash, giocando.', ['4 livelli', 'Equilibri di Nash', 'Torneo'], cover_nash),
-      ('scacchi/', "Scacchi d'Arme", 'Scacchi animati in bianco e nero, come sui primi computer: fanti, torri, cavalieri a cavallo e maghi combattono a ogni cattura.', ['Bianco o Nero', '3 livelli', 'Musica'], cover_scacchi)]),
+      ('scacchi/', "Scacchi d'Arme", 'Scacchi animati in bianco e nero, come sui primi computer: fanti, torri, cavalieri a cavallo e maghi combattono a ogni cattura.', ['Bianco o Nero', 'Punti', 'Musica'], cover_scacchi)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='“Teaching by playing”, a Latin motto', h1='Learning by playing', lead='Small projects for kids and curious minds, to explore hands-on.',
@@ -104,7 +104,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('bit/en/', 'Bit Do Things', 'A robot must make as many socks as it can: an idle game that ends up making you think about AI.', ['3 levels', 'Stock market', 'Dilemma'], cover_bit),
       ('cipolla/en/', "Cipolla's Game", "Clever, helpless, bandit or stupid? Carlo M. Cipolla's laws of stupidity, to judge actions.", ['12 stories', 'The mirror', '5 laws'], cover_cipolla),
       ('nash/en/', "Nash's Table", "Penalties, the prisoner's dilemma and equilibria: the game theory of von Neumann, Morgenstern and Nash, by playing.", ['4 levels', 'Nash equilibria', 'Tournament'], cover_nash),
-      ('scacchi/?lang=en', 'Chess at Arms', 'Animated black-and-white chess, as on the first computers: soldiers, towers, mounted knights and wizards fight on every capture.', ['White or Black', '3 levels', 'Music'], cover_scacchi)]),
+      ('scacchi/?lang=en', 'Chess at Arms', 'Animated black-and-white chess, as on the first computers: soldiers, towers, mounted knights and wizards fight on every capture.', ['White or Black', 'Points', 'Music'], cover_scacchi)]),
 }
 
 ZOOM = "if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}"
