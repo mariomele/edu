@@ -368,7 +368,7 @@ function drawSprite(sp){
   const sh=g.createLinearGradient(160-.35*s*FS,0,160+.35*s*FS,0);const lt=isW(sp.p);sh.addColorStop(0,lt?'rgba(255,255,255,.12)':'rgba(255,255,255,.22)');sh.addColorStop(.55,'rgba(0,0,0,0)');sh.addColorStop(1,lt?'rgba(0,0,0,.3)':'rgba(0,0,0,.15)');
   g.fillStyle=sh;g.fillRect(0,0,320,320);g.globalCompositeOperation='source-over';
   const r=sp.rot||sp.dying?320:Math.ceil(s*fs*.95*Math.max(1,sp.sx)),up=sp.rot||sp.dying?320:Math.ceil(s*fs*1.55*Math.max(1,sp.sy)+sp.z*s);
-  crisp(160-r,280-up,2*r,up+14);
+  sp.hit=crisp(160-r,280-up,2*r,up+14);if(sp.hit){sp.hit.ox=Math.round(x)-160;sp.hit.oy=Math.round(y)-280;}
   g=G;g.imageSmoothingEnabled=false;g.drawImage(SC.canvas,-160,-280);
   g.restore();
 }
@@ -381,6 +381,8 @@ function crisp(x0,y0,w,h){
   for(let y=1;y<=h;y++)for(let x=1;x<=w;x++){const j=y*W2+x;
     if(!A[j]&&(A[j-1]||A[j+1]||A[j-W2]||A[j+W2])){const i=j*4;d[i]=d[i+1]=d[i+2]=0;d[i+3]=255;}}
   SC.putImageData(im,x0-1,y0-1);
+  for(let j=0;j<A.length;j++)if(d[j*4+3])A[j]=1; // sagoma col contorno: serve a cliccare il pezzo esatto
+  return{x0,y0,w,h,A};
 }
 function drawMissile(m){
   const k=m.t,uu=m.a[0]+(m.b[0]-m.a[0])*k,vv=m.a[1]+(m.b[1]-m.a[1])*k,z=m.z0+(.5-m.z0)*k+Math.sin(Math.PI*k)*m.h,[x,y,s]=P(uu,vv);
@@ -664,10 +666,12 @@ function floorSq(x,y){let u,v;if(view==='2d'){u=(x-CX3)/Q2+4;v=4-(y-CY2)/Q2;}els
   return u<0||u>=8||v<0||v>=8?-1:F(Math.floor(v)*8+Math.floor(u));}
 function pick(x,y){
   if(view==='2d')return floorSq(x,y);
-  const hits=sprites.filter(sp=>{const[sx,sy,s]=P(sp.u,sp.v);return Math.abs(x-sx)<.3*s*FS&&y<sy+.05*s&&y>sy-HT[sp.p.toUpperCase()]*s*FS;})
-    .sort((a,b)=>a.v-b.v).map(sp=>sp.sq);
-  const fl=floorSq(x,y),tg=s=>targets.some(m=>m.to===s);
-  return hits.find(tg)??(tg(fl)?fl:undefined)??hits[0]??fl;
+  // si guarda il pixel sotto il puntatore: vince il pezzo davanti, ma se non si può usare conta la casa sul pavimento
+  const px=x|0,py=y|0,on=sp=>{const h=sp.hit;if(!h)return false;const W2=h.w+2,cx=px-h.ox-h.x0+1,cy=py-h.oy-h.y0+1;return cx>=0&&cy>=0&&cx<W2&&cy<h.h+2&&h.A[cy*W2+cx];};
+  const hits=sprites.filter(on).sort((a,b)=>a.v-b.v).map(sp=>sp.sq);
+  const fl=floorSq(x,y),tg=s=>targets.some(m=>m.to===s),ok=s=>s>=0&&(tg(s)||side(st.b[s])===human);
+  const top=hits[0]===sel?hits[1]:hits[0]; // il pezzo già scelto non copre le sue case d'arrivo
+  return hits.find(tg)??(ok(top)?top:undefined)??(ok(fl)?fl:undefined)??hits[0]??fl;
 }
 function menuDown(x,y){
   if(y<20){const i=menus.findIndex(m=>x>=m.x&&x<m.x+m.w);open=i===open?-1:i;hover=-1;return true;}
