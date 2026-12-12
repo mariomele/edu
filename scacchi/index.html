@@ -117,14 +117,14 @@ function best(st,d){
 const TXT={
   it:{title:"Scacchi d'Arme",turn:'Tocca a te',two:'Due giocatori',turnw:'Tocca al Bianco',turnb:'Tocca al Nero',think:'Il computer ci pensa…',move:'Mossa in corso…',check:'Scacco! Difendi il Re',
     white:'Bianco',black:'Nero',mate:w=>`Scacco matto! Vince il ${w}.`,stale:'Stallo: la partita è patta.',kings:'Restano solo i Re: patta.',
-    game:'Partita',newg:'Nuova partita',pw:'Gioca col Bianco',pb:'Gioca col Nero',sound:'Effetti sonori',music:'Musica',level:'Livello',easy:'Facile',med:'Medio',hard:'Difficile',
+    game:'Partita',newg:'Nuova partita',pw:'Gioca col Bianco',pb:'Gioca col Nero',sound:'Effetti sonori',music:'Musica',view:'Vista',v3:'In prospettiva (3D)',v2:'Dall’alto (2D)',level:'Livello',easy:'Facile',med:'Medio',hard:'Difficile',
     lang:'Lingua',about:'Informazioni…',play:'Gioca',popCheck:'SCACCO!',popPromo:'PROMOSSO!',
     info:["Scacchi d'Arme","Fanti, torri, cavalieri e maghi si danno battaglia.",'Clicca un tuo pezzo, poi la casa dove andare.','Colore o due giocatori: menu Partita.'],
     you:'Tu',cpu:'Computer',pts:'punti',
     hit:{P:'SDENG!',R:'BUM!',N:'SBAM!',B:'ZAP!',Q:'KRAK!',K:'ZAC!'}},
   en:{title:'Chess at Arms',turn:'Your move',two:'Two players',turnw:'White to move',turnb:'Black to move',think:'The computer is thinking…',move:'Moving…',check:'Check! Defend your King',
     white:'White',black:'Black',mate:w=>`Checkmate! ${w} wins.`,stale:'Stalemate: the game is drawn.',kings:'Only the Kings remain: draw.',
-    game:'Game',newg:'New game',pw:'Play White',pb:'Play Black',sound:'Sound effects',music:'Music',level:'Level',easy:'Easy',med:'Medium',hard:'Hard',
+    game:'Game',newg:'New game',pw:'Play White',pb:'Play Black',sound:'Sound effects',music:'Music',view:'View',v3:'Perspective (3D)',v2:'From above (2D)',level:'Level',easy:'Easy',med:'Medium',hard:'Hard',
     lang:'Language',about:'About…',play:'Play',popCheck:'CHECK!',popPromo:'PROMOTED!',
     info:['Chess at Arms','Soldiers, towers, knights and wizards do battle.','Click one of your pieces, then where it should go.','Colour or two players: Game menu.'],
     you:'You',cpu:'Computer',pts:'points',
@@ -132,7 +132,7 @@ const TXT={
 };
 // preferenze salvate; ?lang=it|en nell'indirizzo vince su tutto
 let PREF={};try{PREF=JSON.parse(localStorage.getItem('scacchiArme'))||{};}catch(e){}
-const savePref=()=>{try{localStorage.setItem('scacchiArme',JSON.stringify({lang,sound,music,level,mode}));}catch(e){}};
+const savePref=()=>{try{localStorage.setItem('scacchiArme',JSON.stringify({lang,sound,music,level,mode,view}));}catch(e){}};
 let lang=new URLSearchParams(location.search).get('lang')||PREF.lang||((navigator.language||'').startsWith('it')?'it':'en');
 if(!TXT[lang])lang='en';
 const t=k=>TXT[lang][k];
@@ -151,7 +151,9 @@ function compose(){
 }
 // prospettiva: u = colonna 0..8, v = traversa 0..8 dal lato di chi gioca (0 = vicino)
 const CX=256,HY=-509.3,HK=19259,SK=1170,D0=24,FS=1.3; // FS: figure più grandi della casa, come nei giochi dell'epoca // davanti y≈293, in fondo y≈92
-const P=(u,v)=>{const D=D0+v;return[CX+(u-4)*SK/D,HY+HK/D,SK/D];};
+let view=PREF.view==='2d'?'2d':'3d'; // '3d' in prospettiva, '2d' scacchiera vista dall'alto
+const Q2=32,CY2=178.5; // vista 2D: lato della casa in pixel, centro verticale
+const P=(u,v)=>{if(view==='2d')return[CX+(u-4)*Q2,CY2+(4-v)*Q2,Q2];const D=D0+v;return[CX+(u-4)*SK/D,HY+HK/D,SK/D];};
 let human='w';
 const F=s=>human==='w'?s:63-s;            // casa reale <-> casa sullo schermo (si gira la scacchiera se giochi col Nero)
 const uv=s=>[(F(s)&7)+.5,(F(s)>>3)+.5];
@@ -305,8 +307,17 @@ const PS={P:1.25}; // i fanti disegnati più grandi: sporgono dietro la prima fi
 const HT={P:1.06,R:1.1,N:1.15,B:1.1,Q:1.15,K:1.2};
 
 const SC=(()=>{const c=document.createElement('canvas');c.width=c.height=320;return c.getContext('2d');})();
+function drawToken(sp,x,y,s){ // vista 2D: pedina tonda col simbolo del pezzo
+  const w=isW(sp.p)!==(sp.flash>0&&Math.floor(time*24)%2===0),k=1+sp.z*.35;
+  g.save();g.globalAlpha=sp.alpha;g.translate(x,y-sp.z*s*.5);g.rotate(sp.rot);g.scale(sp.sx*k,sp.sy*k);
+  if(sp.z>.05){g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(2,4+sp.z*s*.5,.4*s,0,7);g.fill();}
+  g.beginPath();g.arc(0,0,.42*s,0,7);g.fillStyle=w?'#fff':'#000';g.fill();g.lineWidth=2;g.strokeStyle='#000';g.stroke();
+  g.font=Math.round(.72*s)+'px "Apple Symbols","Segoe UI Symbol",serif';g.textAlign='center';g.textBaseline='middle';
+  const T=sp.p.toUpperCase();g.fillStyle=w?'#000':'#fff';g.fillText(GLY[w?T:T.toLowerCase()],0,1);g.restore(); // bianco: simbolo a contorno; nero: simbolo pieno in bianco
+}
 function drawSprite(sp){
   const[x,y,s]=P(sp.u+sp.ou,sp.v+sp.ov);
+  if(view==='2d')return drawToken(sp,x,y,s);
   g.save();g.globalAlpha=sp.alpha;g.translate(x,y);
   g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,0,(sp.p.toUpperCase()==='N'?.42:.3)*s*FS,.09*s*FS,0,0,7);g.fill();
   const G=g;g=SC;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,320,320);g.translate(160,280);
@@ -349,14 +360,15 @@ let hoverSq=-1;
 function drawScene(){
   g.setLineDash([]);g.globalAlpha=1;
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
-  const yF=P(0,8.4)[1];g.fillStyle='#000';for(let y=40;y<yF;y+=2)g.fillRect(0,y,W,1); // parete a righe
-  g.fillStyle='#000';g.fillRect(0,yF-2,W,2);
+  const yF=P(0,8.4)[1];if(view==='3d'){g.fillStyle='#000';for(let y=40;y<yF;y+=2)g.fillRect(0,y,W,1); // parete a righe
+  g.fillStyle='#000';g.fillRect(0,yF-2,W,2);}
+  if(view==='2d'){g.fillStyle='#c4c4c4';g.fillRect(0,0,W,H);}else{
   for(let v=-3;v<9;v++)for(let x=-14;x<22;x++){quad(x,v,x+1,v+1);g.fillStyle=((x+v)%2+2)%2?'#fff':'#d2d2d2';g.fill();} // pavimento a piastrelle
   g.strokeStyle='#000';g.lineWidth=1;for(let x=-14;x<=22;x++){const a=P(x,-3),b=P(x,9);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}
-  for(let v=-3;v<=9;v++){const a=P(-14,v),b=P(22,v);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}
+  for(let v=-3;v<=9;v++){const a=P(-14,v),b=P(22,v);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}}
   const fa=P(-.35,-.35),fb=P(8.35,-.35); // cornice con bordo frontale
-  g.fillStyle='#000';g.fillRect(fa[0]-2,fa[1],fb[0]-fa[0]+4,10);
-  g.fillStyle='#fff';for(let x=fa[0]+3;x<fb[0]-3;x+=6)g.fillRect(x,fa[1]+3,3,1);
+  if(view==='3d'){g.fillStyle='#000';g.fillRect(fa[0]-2,fa[1],fb[0]-fa[0]+4,10);
+  g.fillStyle='#fff';for(let x=fa[0]+3;x<fb[0]-3;x+=6)g.fillRect(x,fa[1]+3,3,1);}
   quad(-.35,-.35,8.35,8.35);g.fillStyle='#4a4a4a';g.fill();g.lineWidth=2;g.stroke();
   quad(-.12,-.12,8.12,8.12);g.fillStyle='#fff';g.fill();
   for(let s=0;s<64;s++)if(((s&7)+(s>>3))%2===0){quad(s&7,s>>3,(s&7)+1,(s>>3)+1);g.fillStyle=HATCH;g.fill();}
@@ -368,8 +380,9 @@ function drawScene(){
   if(!busy&&!over&&inCheck(st)&&Math.floor(time*3)%2){sqQuad(kingSq(st.b,st.turn),.03);g.fillStyle='#000';g.fill();}
   if(sel>=0){g.lineWidth=3;g.strokeStyle='#000';sqQuad(sel,.05);g.stroke();g.lineWidth=1;g.strokeStyle='#fff';sqQuad(sel,.12);g.stroke();}
   for(const m of targets){const[x,y,s]=P(...uv(m.to));g.beginPath();
-    if(m.cap!=='.'){g.ellipse(x,y,.36*s,.13*s,0,0,7);g.lineWidth=2;g.strokeStyle='#000';g.stroke();}
-    else{g.ellipse(x,y,.13*s,.05*s,0,0,7);g.fillStyle='#000';g.fill();g.lineWidth=1;g.strokeStyle='#fff';g.stroke();}}
+    const fy=view==='2d'?1:.36; // in 2D i segni sono cerchi, in 3D ellissi schiacciate
+    if(m.cap!=='.'){g.ellipse(x,y,.46*s,.46*s*fy,0,0,7);g.lineWidth=2;g.strokeStyle='#000';g.stroke();}
+    else{g.ellipse(x,y,.13*s,.13*s*fy,0,0,7);g.fillStyle='#000';g.fill();g.lineWidth=1;g.strokeStyle='#fff';g.stroke();}}
   const k=sp=>sp.v+sp.ov+(sp.dying?.01:0);
   [...sprites].sort((p,q)=>k(q)-k(p)).forEach(drawSprite);
   missiles.forEach(drawMissile);beams.forEach(drawBeam);parts.forEach(drawPart);
@@ -382,10 +395,12 @@ let open=-1,hover=-1,alertBox=null,sound=PREF.sound??true,music=PREF.music??fals
 const MENUS=()=>[
   {t:'♞',items:[[t('about'),()=>showInfo()]]},
   {t:t('game'),items:[[t('newg'),()=>newGame()],['-'],[t('pw'),()=>setMode('cpu','w'),()=>mode==='cpu'&&human==='w'],[t('pb'),()=>setMode('cpu','b'),()=>mode==='cpu'&&human==='b'],[t('two'),()=>setMode('two','w'),()=>mode==='two'],['-'],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;music?startMusic():stopMusic();savePref();},()=>music]]},
+  {t:t('view'),items:[[t('v3'),()=>setView('3d'),()=>view==='3d'],[t('v2'),()=>setView('2d'),()=>view==='2d']]},
   {t:t('level'),items:[1,2,3].map(n=>[t(['easy','med','hard'][n-1]),()=>{level=n;savePref();},()=>level===n])},
   {t:t('lang'),items:[['Italiano',()=>setLang('it'),()=>lang==='it'],['English',()=>setLang('en'),()=>lang==='en']]},
 ];
 let menus=MENUS();
+function setView(v){view=v;savePref();parts.length=0;} // le schegge cadute hanno coordinate della vista vecchia
 function setLang(l){lang=l;savePref();document.documentElement.lang=l;document.title=t('title');menus=MENUS();if(alertBox&&alertBox.info)showInfo();refreshStatus();}
 function drawUI(){
   const c=ux;c.clearRect(0,0,W,H);c.font=FONT;c.lineWidth=1;
@@ -594,9 +609,10 @@ async function play(m){
 
 // ===== Input =====
 const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-cv.clientLeft)*W/cv.clientWidth,(e.clientY-r.top-cv.clientTop)*H/cv.clientHeight];};
-function floorSq(x,y){if(y<=HY+1)return -1;const D=HK/(y-HY),v=D-D0,u=(x-CX)*D/SK+4;
+function floorSq(x,y){let u,v;if(view==='2d'){u=(x-CX)/Q2+4;v=4-(y-CY2)/Q2;}else{if(y<=HY+1)return -1;const D=HK/(y-HY);v=D-D0;u=(x-CX)*D/SK+4;}
   return u<0||u>=8||v<0||v>=8?-1:F(Math.floor(v)*8+Math.floor(u));}
 function pick(x,y){
+  if(view==='2d')return floorSq(x,y);
   const hits=sprites.filter(sp=>{const[sx,sy,s]=P(sp.u,sp.v);return Math.abs(x-sx)<.3*s*FS&&y<sy+.05*s&&y>sy-HT[sp.p.toUpperCase()]*s*FS;})
     .sort((a,b)=>a.v-b.v).map(sp=>sp.sq);
   const fl=floorSq(x,y),tg=s=>targets.some(m=>m.to===s);
