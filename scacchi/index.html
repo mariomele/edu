@@ -12,9 +12,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A chess game against the computer drawn in black-and-white pixels inside an old desktop window with a menu bar, in Italian and English. The pieces are a medieval army: foot soldiers, stone towers, knights on horseback, bishops, a sorceress queen and a bearded king, who walk to their squares and fight when they capture. You can play White or Black, with optional medieval background music. Also called animated chess, combat chess, retro 1-bit chess.">
 <style>
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;height:100dvh;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center;background:#fff repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/2px 2px}
-canvas{display:block;width:min(96vw,calc(96vh*512/342));aspect-ratio:512/342;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer}
+canvas{display:block;width:min(calc(100vw - 8px),calc((100dvh - 8px)*var(--ar,1.497)));aspect-ratio:var(--ar,1.497);touch-action:manipulation;-webkit-tap-highlight-color:transparent;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer}
 </style></head><body>
 <canvas id="c" width="512" height="342"></canvas>
 <script>
@@ -138,7 +138,7 @@ if(!TXT[lang])lang='en';
 const t=k=>TXT[lang][k];
 
 // ===== Grafica 1-bit =====
-const W=512,H=342,cv=document.getElementById('c'),out=cv.getContext('2d');
+let W=512,H=342;const cv=document.getElementById('c'),out=cv.getContext('2d');
 const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;return c.getContext('2d',{willReadFrequently:true});};
 let g=mk();const ux=mk(); // g: scena in grigi (poi retinata) · ux: interfaccia (soglia netta)
 const BT=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v+.5)*16);
@@ -151,9 +151,18 @@ function compose(){
 }
 // prospettiva: u = colonna 0..8, v = traversa 0..8 dal lato di chi gioca (0 = vicino)
 const CX=256,HY=-509.3,HK=19259,SK=1170,D0=24,FS=1.3; // FS: figure più grandi della casa, come nei giochi dell'epoca // davanti y≈293, in fondo y≈92
-let view=PREF.view==='2d'?'2d':'3d'; // '3d' in prospettiva, '2d' scacchiera vista dall'alto
-const Q2=32,CY2=178.5; // vista 2D: lato della casa in pixel, centro verticale
-const P=(u,v)=>{if(view==='2d')return[CX+(u-4)*Q2,CY2+(4-v)*Q2,Q2];const D=D0+v;return[CX+(u-4)*SK/D,HY+HK/D,SK/D];};
+let view=(PREF.view||(innerWidth<innerHeight?'2d':'3d'))==='2d'?'2d':'3d'; // telefono in verticale: si parte dall'alto // '3d' in prospettiva, '2d' scacchiera vista dall'alto
+let Q2=32,CY2=178.5,CX3=256,CY3=192,Z3=1; // 2D: lato della casa e centro; 3D: centro e zoom della scena
+const P=(u,v)=>{if(view==='2d')return[CX3+(u-4)*Q2,CY2+(4-v)*Q2,Q2];const D=D0+v;return[CX3+(u-4)*SK/D*Z3,CY3+(HY+HK/D-192)*Z3,SK/D*Z3];};
+// finestra: orizzontale 512×342 come il Mac; sul telefono in verticale diventa stretta e alta
+function layout(){
+  const port=innerWidth<innerHeight&&location.hash!=='#og';
+  W=port?400:512;H=port?Math.max(342,Math.min(620,Math.round(W*(innerHeight-8)/(innerWidth-8)))):342;
+  for(const c of[cv,g.canvas,ux.canvas]){c.width=W;c.height=H;}
+  document.documentElement.style.setProperty('--ar',W/H);
+  const top=39,bot=H-22;CX3=W/2;Z3=Math.min(1,W/512);CY3=(top+bot)/2+(192-179.5)*Z3; // 179.5: centro area nella finestra classica
+  Q2=Math.max(32,Math.floor(Math.min(W-12,bot-top-10)/8.7));CY2=(top+bot)/2;
+}
 let human='w';
 const F=s=>human==='w'?s:63-s;            // casa reale <-> casa sullo schermo (si gira la scacchiera se giochi col Nero)
 const uv=s=>[(F(s)&7)+.5,(F(s)>>3)+.5];
@@ -307,13 +316,43 @@ const PS={P:1.25}; // i fanti disegnati più grandi: sporgono dietro la prima fi
 const HT={P:1.06,R:1.1,N:1.15,B:1.1,Q:1.15,K:1.2};
 
 const SC=(()=>{const c=document.createElement('canvas');c.width=c.height=320;return c.getContext('2d');})();
-function drawToken(sp,x,y,s){ // vista 2D: pedina tonda col simbolo del pezzo
-  const w=isW(sp.p)!==(sp.flash>0&&Math.floor(time*24)%2===0),k=1+sp.z*.35;
-  g.save();g.globalAlpha=sp.alpha;g.translate(x,y-sp.z*s*.5);g.rotate(sp.rot);g.scale(sp.sx*k,sp.sy*k);
-  if(sp.z>.05){g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.arc(2,4+sp.z*s*.5,.4*s,0,7);g.fill();}
-  g.beginPath();g.arc(0,0,.42*s,0,7);g.fillStyle=w?'#fff':'#000';g.fill();g.lineWidth=2;g.strokeStyle='#000';g.stroke();
-  g.font=Math.round(.72*s)+'px "Apple Symbols","Segoe UI Symbol",serif';g.textAlign='center';g.textBaseline='middle';
-  const T=sp.p.toUpperCase();g.fillStyle=w?'#000':'#fff';g.fillText(GLY[w?T:T.toLowerCase()],0,1);g.restore(); // bianco: simbolo a contorno; nero: simbolo pieno in bianco
+// vista 2D: sagome disegnate a vettori, poi ridotte a pixel netti (solo bianco o nero, niente grigi da retinare)
+const ICON={ // unità = casa; base a y .86
+  P(c,L){c.arc(.5,.27,.13,0,7);c.moveTo(.62,.44);c.ellipse(.5,.44,.17,.05,0,0,7);c.moveTo(.42,.48);c.lineTo(.37,.72);c.lineTo(.63,.72);c.lineTo(.58,.48);c.closePath();base(c,.24);},
+  R(c,L){c.moveTo(.27,.14);c.lineTo(.37,.14);c.lineTo(.37,.22);c.lineTo(.45,.22);c.lineTo(.45,.14);c.lineTo(.55,.14);c.lineTo(.55,.22);c.lineTo(.63,.22);c.lineTo(.63,.14);c.lineTo(.73,.14);
+    c.lineTo(.73,.34);c.lineTo(.66,.38);c.lineTo(.67,.7);c.lineTo(.33,.7);c.lineTo(.34,.38);c.lineTo(.27,.34);c.closePath();base(c,.22);
+    L.push([.3,.34,.7,.34],[.35,.66,.65,.66]);},
+  N(c,L){c.moveTo(.3,.72);c.lineTo(.34,.56);c.bezierCurveTo(.4,.48,.47,.46,.48,.4);c.lineTo(.36,.46);c.lineTo(.27,.47);c.lineTo(.21,.4);c.lineTo(.23,.33);
+    c.lineTo(.4,.2);c.lineTo(.43,.1);c.lineTo(.5,.17);c.bezierCurveTo(.66,.16,.76,.3,.76,.48);c.lineTo(.72,.72);c.closePath();base(c,.24);
+    L.push([.52,.22,.67,.62],[.29,.41,.29,.42],['eye',.4,.27]);},
+  B(c,L){c.arc(.5,.1,.055,0,7);c.moveTo(.5,.15);c.bezierCurveTo(.3,.3,.33,.48,.4,.52);c.lineTo(.6,.52);c.bezierCurveTo(.67,.48,.7,.3,.5,.15);
+    c.moveTo(.4,.55);c.lineTo(.36,.72);c.lineTo(.64,.72);c.lineTo(.6,.55);c.closePath();c.rect(.36,.51,.28,.05);base(c,.24);
+    L.push([.5,.24,.5,.42],[.43,.33,.57,.33]);},
+  Q(c,L){for(const x of[.22,.36,.5,.64,.78])c.moveTo(x+.05,.15),c.arc(x,.15,.05,0,7);
+    c.moveTo(.22,.18);c.lineTo(.33,.42);c.lineTo(.36,.18);c.lineTo(.45,.4);c.lineTo(.5,.17);c.lineTo(.55,.4);c.lineTo(.64,.18);c.lineTo(.67,.42);c.lineTo(.78,.18);
+    c.lineTo(.68,.5);c.lineTo(.64,.72);c.lineTo(.36,.72);c.lineTo(.32,.5);c.closePath();base(c,.22);L.push([.32,.5,.68,.5]);},
+  K(c,L){c.rect(.465,.04,.07,.2);c.rect(.4,.09,.2,.06);c.moveTo(.29,.46);c.bezierCurveTo(.18,.26,.4,.22,.5,.33);c.bezierCurveTo(.6,.22,.82,.26,.71,.46);c.closePath();
+    c.moveTo(.31,.5);c.lineTo(.36,.72);c.lineTo(.64,.72);c.lineTo(.69,.5);c.closePath();base(c,.22);L.push([.3,.48,.7,.48],[.5,.33,.5,.46]);},
+};
+function base(c,w){c.rect(.5-w-.04,.72,2*(w+.04),.06);c.rect(.5-w-.08,.78,2*(w+.08),.08);}
+const ICONS={};
+function icon(T,w,N){const key=T+w+N;if(ICONS[key])return ICONS[key];
+  const S=4,big=document.createElement('canvas');big.width=big.height=N*S;const c=big.getContext('2d');c.scale(N*S,N*S);c.lineJoin='round';
+  const L=[];c.beginPath();ICON[T](c,L);
+  c.lineWidth=.16;c.strokeStyle='#fff';c.stroke(); // alone bianco: si stacca anche dalle case tratteggiate
+  c.fillStyle=w?'#fff':'#000';c.fill('nonzero');c.lineWidth=.06;c.strokeStyle='#000';c.stroke();
+  c.strokeStyle=w?'#000':'#fff';c.lineWidth=.045;c.lineCap='round';
+  for(const l of L){c.beginPath();if(l[0]==='eye'){c.arc(l[1],l[2],.03,0,7);c.fillStyle=w?'#000':'#fff';c.fill();}else{c.moveTo(l[0],l[1]);c.lineTo(l[2],l[3]);c.stroke();}}
+  const d=c.getImageData(0,0,N*S,N*S).data,o=document.createElement('canvas');o.width=o.height=N;const oc=o.getContext('2d'),im=oc.createImageData(N,N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let a=0,l=0;
+    for(let j=0;j<S;j++)for(let i=0;i<S;i++){const k=((y*S+j)*N*S+x*S+i)*4,al=d[k+3]/255;a+=al;l+=al*d[k];}
+    const q=(y*N+x)*4;if(a>S*S*.45){const v=l/a>127?255:0;im.data[q]=im.data[q+1]=im.data[q+2]=v;im.data[q+3]=255;}}
+  oc.putImageData(im,0,0);return ICONS[key]=o;}
+function drawToken(sp,x,y,s){
+  const w=isW(sp.p)!==(sp.flash>0&&Math.floor(time*24)%2===0),k=1+sp.z*.35,N=Math.round(s);
+  g.save();g.globalAlpha=sp.alpha;g.translate(Math.round(x),Math.round(y-sp.z*s*.5));
+  if(sp.z>.05){g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(2,s*.36+sp.z*s*.5,.3*s,.1*s,0,0,7);g.fill();}
+  g.rotate(sp.rot);g.scale(sp.sx*k,sp.sy*k);g.imageSmoothingEnabled=false;g.drawImage(icon(sp.p.toUpperCase(),w,N),-N/2,-N/2);g.restore();
 }
 function drawSprite(sp){
   const[x,y,s]=P(sp.u+sp.ou,sp.v+sp.ov);
@@ -363,9 +402,9 @@ function drawScene(){
   const yF=P(0,8.4)[1];if(view==='3d'){g.fillStyle='#000';for(let y=40;y<yF;y+=2)g.fillRect(0,y,W,1); // parete a righe
   g.fillStyle='#000';g.fillRect(0,yF-2,W,2);}
   if(view==='2d'){g.fillStyle='#c4c4c4';g.fillRect(0,0,W,H);}else{
-  for(let v=-3;v<9;v++)for(let x=-14;x<22;x++){quad(x,v,x+1,v+1);g.fillStyle=((x+v)%2+2)%2?'#fff':'#d2d2d2';g.fill();} // pavimento a piastrelle
-  g.strokeStyle='#000';g.lineWidth=1;for(let x=-14;x<=22;x++){const a=P(x,-3),b=P(x,9);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}
-  for(let v=-3;v<=9;v++){const a=P(-14,v),b=P(22,v);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}}
+  for(let v=-12;v<9;v++)for(let x=-24;x<32;x++){quad(x,v,x+1,v+1);g.fillStyle=((x+v)%2+2)%2?'#fff':'#d2d2d2';g.fill();} // pavimento a piastrelle
+  g.strokeStyle='#000';g.lineWidth=1;for(let x=-24;x<=32;x++){const a=P(x,-12),b=P(x,9);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}
+  for(let v=-12;v<=9;v++){const a=P(-24,v),b=P(32,v);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}}
   const fa=P(-.35,-.35),fb=P(8.35,-.35); // cornice con bordo frontale
   if(view==='3d'){g.fillStyle='#000';g.fillRect(fa[0]-2,fa[1],fb[0]-fa[0]+4,10);
   g.fillStyle='#fff';for(let x=fa[0]+3;x<fb[0]-3;x+=6)g.fillRect(x,fa[1]+3,3,1);}
@@ -417,15 +456,15 @@ function drawUI(){
   c.fillStyle='#000';c.textAlign='right';c.fillText(new Date().toLocaleTimeString(lang==='it'?'it-IT':'en-GB'),W-10,14);c.textAlign='left';
   // pezzi mangiati e punti: tu a sinistra, il computer a destra
   // barra in basso come il piede di una finestra: pezzi mangiati e punti, una metà per parte
-  c.fillStyle='#fff';c.fillRect(1,320,W-2,21);c.fillStyle='#000';c.fillRect(0,319,W,1);c.fillRect(W/2,322,1,17);
+  c.fillStyle='#fff';const by=H-22;c.fillRect(1,by+1,W-2,21);c.fillStyle='#000';c.fillRect(0,by,W,1);c.fillRect(W/2,by+3,1,17);
   for(const[who,x]of mode==='two'?[['w',8],['b',W/2+8]]:[[human,8],[opp(human),W/2+8]]){
     const list=[...caps[who]].sort((a,b)=>PTS[b.toUpperCase()]-PTS[a.toUpperCase()]),pt=list.reduce((n,p)=>n+PTS[p.toUpperCase()],0);
     const lab=mode==='two'?t(who==='w'?'white':'black'):t(who===human?'you':'cpu'),act=!over&&st&&st.turn===who;
     c.font=FONT;c.textAlign='left';const lw=c.measureText(lab).width;
-    if(act){c.fillStyle='#000';c.fillRect(x-4,322,lw+8,16);c.fillStyle='#fff';}else c.fillStyle='#000'; // chi deve muovere è in negativo
-    c.fillText(lab,x,335);c.fillStyle='#000';c.textAlign='right';c.fillText(pt+' '+t('pts'),x+W/2-16,335);
+    if(act){c.fillStyle='#000';c.fillRect(x-4,by+3,lw+8,16);c.fillStyle='#fff';}else c.fillStyle='#000'; // chi deve muovere è in negativo
+    c.fillText(lab,x,by+16);c.fillStyle='#000';c.textAlign='right';c.fillText(pt+' '+t('pts'),x+W/2-16,by+16);
     c.textAlign='left';c.font='13px "Apple Symbols","Segoe UI Symbol","DejaVu Sans",sans-serif';
-    list.forEach((p,i)=>c.fillText(GLY[p],x+lw+10+i*8.5,336));
+    const gap=Math.min(8.5,(W/2-lw-78)/Math.max(1,list.length));list.forEach((p,i)=>c.fillText(GLY[p],x+lw+10+i*gap,by+17));
   }
   c.font=FONT;c.textAlign='center';c.lineJoin='round';
   for(const p of pops){const k=Math.min(1,(1.2-p.life)*6),yy=Math.max(58,p.y-(1.2-p.life)*18);
@@ -609,7 +648,7 @@ async function play(m){
 
 // ===== Input =====
 const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-cv.clientLeft)*W/cv.clientWidth,(e.clientY-r.top-cv.clientTop)*H/cv.clientHeight];};
-function floorSq(x,y){let u,v;if(view==='2d'){u=(x-CX)/Q2+4;v=4-(y-CY2)/Q2;}else{if(y<=HY+1)return -1;const D=HK/(y-HY);v=D-D0;u=(x-CX)*D/SK+4;}
+function floorSq(x,y){let u,v;if(view==='2d'){u=(x-CX3)/Q2+4;v=4-(y-CY2)/Q2;}else{x=CX+(x-CX3)/Z3;y=192+(y-CY3)/Z3;if(y<=HY+1)return -1;const D=HK/(y-HY);v=D-D0;u=(x-CX)*D/SK+4;}
   return u<0||u>=8||v<0||v>=8?-1:F(Math.floor(v)*8+Math.floor(u));}
 function pick(x,y){
   if(view==='2d')return floorSq(x,y);
@@ -638,7 +677,7 @@ cv.addEventListener('mousedown',e=>{
 });
 cv.addEventListener('mousemove',e=>{
   const[x,y]=pos(e);
-  if(open<0){hoverSq=alertBox||y<39||y>318?-1:pick(x,y);
+  if(open<0){hoverSq=alertBox||y<39||y>H-24?-1:pick(x,y);
     const ok=hoverSq>=0&&!busy&&!over&&st.turn===human&&(side(st.b[hoverSq])===human||targets.some(m=>m.to===hoverSq));
     cv.style.cursor=ok||y<20||alertBox?'pointer':'default';return;}
   if(y<20){const i=menus.findIndex(m=>x>=m.x&&x<m.x+m.w);if(i>=0)open=i;hover=-1;return;}
@@ -658,6 +697,7 @@ function frame(ts){
   drawScene();drawUI();compose();
   requestAnimationFrame(frame);
 }
+layout();addEventListener('resize',()=>{layout();parts.length=0;});
 setLang(lang);newGame();showInfo();requestAnimationFrame(frame);
 
 // immagine di anteprima (og.png): apri con #og e fai lo screenshot a 1200×630
