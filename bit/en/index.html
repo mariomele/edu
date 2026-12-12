@@ -1301,7 +1301,7 @@ const done=id=>S.done.includes(id);
 const prod1=()=>S.robots*S.rm*AR('non')+S.mega*500*S.mm;
 const demand=()=>80/S.price*1.1**S.ads*S.dm*AR('sal');
 const sr=()=>{const d=demand();return 7*Math.min(1,d/100)*d**1.15};
-const cost={robot:()=>S.robots?Math.ceil((1.1**S.robots+5)*100):500,mega:()=>S.mega?Math.ceil(1.07**S.mega*1e5):5e4,ad:()=>1e4*2**S.ads,qchip:()=>sc(10000+5000*S.qn),bup:()=>sc(Math.floor((S.blv+1)**Math.E*100)),probe:()=>sc(1e17),pp:()=>sc(Math.floor((S.pp+1)**1.47*500))};
+const cost={robot:()=>S.robots?Math.ceil((1.1**S.robots+5)*100):500,mega:()=>Math.ceil(1.07**S.mega*5e4),ad:()=>1e4*2**S.ads,qchip:()=>sc(10000+5000*S.qn),bup:()=>sc(Math.floor((S.blv+1)**Math.E*100)),probe:()=>sc(1e17),pp:()=>sc(Math.floor((S.pp+1)**1.47*500))};
 const refund=u=>S.bill[u]||0;
 const costN=(u,k)=>{let c=0;for(let j=0;j<k;j++)c+=sc(ucost(u,S[u]+j));return c};
 const tcost=()=>S.tf?0:sc(1000)*S.ns*(S.tm?2:1);
