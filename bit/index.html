@@ -922,6 +922,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <section class="dash" aria-label="Cruscotto"><div class="map card" id="map"><button class="mh" type="button" aria-expanded="false" aria-controls="mapb"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span><b>Come funziona</b><small>Cosa produce cosa, e quali leve hai</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mb" id="mapb"></div></div><div class="tiles" id="tiles"></div></section>
 
 <main class="band grid">
+  <section class="card" data-show="tappe">
+    <div class="ch"><span class="emb" style="--hue:var(--mint)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span><h2>Le tappe di Bit</h2></div><p>Le grandi svolte di Bit, una alla volta. La prossima si scopre quando usi un po’ quella di adesso.</p>
+    <ol class="tsteps" id="tsteps" aria-label="Le tappe"></ol>
+    <p class="tnow" id="tnow"></p>
+    <p class="tneed" id="tneed" hidden></p>
+    <div id="tapp" class="forkp"></div>
+  </section>
+
   <section class="card" id="grw"><div class="ch"><span class="emb" style="--hue:var(--mint)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 4 3 6-7"/></svg></span><h2>Andamento</h2></div><p>Calzini e soldi nel tempo: più la linea sale ripida, più cresci in fretta. Le icone sono i tuoi premi.</p><div class="grz" role="group"><button class="btn tog" type="button" data-act="grz" data-arg="1" aria-pressed="true">Ultimi 10 minuti</button><button class="btn tog" type="button" data-act="grz" data-arg="2" aria-pressed="false">Ultima ora</button><button class="btn tog" type="button" data-act="grz" data-arg="0" aria-pressed="false">Dall’inizio</button></div><svg class="grs" id="grs" viewBox="0 0 380 140" role="img" aria-label="Andamento"></svg><details class="why gleg" id="gleg"><summary>Linee del grafico <span class="glsum" id="glsum"></span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="grl" role="group"><button class="glk" type="button" data-act="grk" data-arg="1" aria-pressed="true"><i class="g1"></i>Calzini fatti <b id="grv1"></b> <small id="grd1"></small></button><button class="glk" type="button" data-act="grk" data-arg="2" aria-pressed="true"><i class="g2"></i>Patrimonio (cassa + borsa) <b id="grv2"></b> <small id="grd2"></small></button><button class="glk" type="button" data-act="grk" data-arg="3" aria-pressed="false"><i class="g3"></i>Prezzo calzino <b id="grv3"></b> <small id="grd3"></small></button><button class="glk" type="button" data-act="grk" data-arg="4" aria-pressed="false"><i class="g4"></i>Incasso <b id="grv4"></b> <small id="grd4"></small></button><button class="glk" type="button" data-act="grk" data-arg="5" aria-pressed="false"><i class="g5"></i>Prezzo lana <b id="grv5"></b> <small id="grd5"></small></button><button class="glk" type="button" data-act="grk" data-arg="6" aria-pressed="false"><i class="g6"></i>Cassa <b id="grv6"></b> <small id="grd6"></small></button></div></details><details class="why gleg" id="gnote"><summary>Premi sul grafico <span class="glsum" id="gnsum"></span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="gre" id="gre"></ol></details></section>
     <section class="card" data-show="s12">
     <div class="ch"><span class="emb" style="--hue:var(--mustard)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h2>Negozio</h2></div><p>Compra la lana e fai conoscere i tuoi calzini.</p>
@@ -954,13 +962,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="bulk"><button class="btn red" data-act="qcalc">Calcola!</button><button class="btn" data-act="qchip" id="bqchip">Compra chip</button></div>
   </section>
 
-  <section class="card" data-show="tappe">
-    <div class="ch"><span class="emb" style="--hue:var(--mint)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span><h2>Le tappe di Bit</h2></div><p>Le grandi svolte di Bit, una alla volta. La prossima si scopre quando usi un po’ quella di adesso.</p>
-    <ol class="tsteps" id="tsteps" aria-label="Le tappe"></ol>
-    <p class="tnow" id="tnow"></p>
-    <p class="tneed" id="tneed" hidden></p>
-    <div id="tapp" class="forkp"></div>
-  </section>
+  
 
   <section class="card" data-show="s2p">
     <div class="ch"><span class="emb" style="--hue:var(--aqua)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></svg></span><h2>Cosa impara Bit</h2></div><p>Spendi idee, creatività e strategia per far crescere Bit.</p>

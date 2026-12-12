@@ -923,6 +923,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 <section class="dash" aria-label="Dashboard"><div class="map card" id="map"><button class="mh" type="button" aria-expanded="false" aria-controls="mapb"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span><b>How it works</b><small>What makes what, and which levers you have</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="mb" id="mapb"></div></div><div class="tiles" id="tiles"></div></section>
 
 <main class="band grid">
+  <section class="card" data-show="tappe">
+    <div class="ch"><span class="emb" style="--hue:var(--mint)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span><h2>Bit’s milestones</h2></div><p>Bit’s big turning points, one at a time. You discover the next one once you have used the current one a bit.</p>
+    <ol class="tsteps" id="tsteps" aria-label="Milestones"></ol>
+    <p class="tnow" id="tnow"></p>
+    <p class="tneed" id="tneed" hidden></p>
+    <div id="tapp" class="forkp"></div>
+  </section>
+
   <section class="card" id="grw"><div class="ch"><span class="emb" style="--hue:var(--mint)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 4 3 6-7"/></svg></span><h2>Growth</h2></div><p>Socks and money over time: the steeper the line, the faster you grow. The icons are your prizes.</p><div class="grz" role="group"><button class="btn tog" type="button" data-act="grz" data-arg="1" aria-pressed="true">Last 10 minutes</button><button class="btn tog" type="button" data-act="grz" data-arg="2" aria-pressed="false">Last hour</button><button class="btn tog" type="button" data-act="grz" data-arg="0" aria-pressed="false">From the start</button></div><svg class="grs" id="grs" viewBox="0 0 380 140" role="img" aria-label="Growth"></svg><details class="why gleg" id="gleg"><summary>Chart lines <span class="glsum" id="glsum"></span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="grl" role="group"><button class="glk" type="button" data-act="grk" data-arg="1" aria-pressed="true"><i class="g1"></i>Socks made <b id="grv1"></b> <small id="grd1"></small></button><button class="glk" type="button" data-act="grk" data-arg="2" aria-pressed="true"><i class="g2"></i>Net worth (cash + stocks) <b id="grv2"></b> <small id="grd2"></small></button><button class="glk" type="button" data-act="grk" data-arg="3" aria-pressed="false"><i class="g3"></i>Sock price <b id="grv3"></b> <small id="grd3"></small></button><button class="glk" type="button" data-act="grk" data-arg="4" aria-pressed="false"><i class="g4"></i>Income <b id="grv4"></b> <small id="grd4"></small></button><button class="glk" type="button" data-act="grk" data-arg="5" aria-pressed="false"><i class="g5"></i>Wool price <b id="grv5"></b> <small id="grd5"></small></button><button class="glk" type="button" data-act="grk" data-arg="6" aria-pressed="false"><i class="g6"></i>Cash <b id="grv6"></b> <small id="grd6"></small></button></div></details><details class="why gleg" id="gnote"><summary>Prizes on the chart <span class="glsum" id="gnsum"></span><svg class="gchev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ol class="gre" id="gre"></ol></details></section>
     <section class="card" data-show="s12">
     <div class="ch"><span class="emb" style="--hue:var(--mustard)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5z"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h2>Shop</h2></div><p>Buy wool and spread the word about your socks.</p>
@@ -955,13 +963,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <div class="bulk"><button class="btn red" data-act="qcalc">Compute!</button><button class="btn" data-act="qchip" id="bqchip">Buy chip</button></div>
   </section>
 
-  <section class="card" data-show="tappe">
-    <div class="ch"><span class="emb" style="--hue:var(--mint)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg></span><h2>Bit’s milestones</h2></div><p>Bit’s big turning points, one at a time. You discover the next one once you have used the current one a bit.</p>
-    <ol class="tsteps" id="tsteps" aria-label="Milestones"></ol>
-    <p class="tnow" id="tnow"></p>
-    <p class="tneed" id="tneed" hidden></p>
-    <div id="tapp" class="forkp"></div>
-  </section>
+  
 
   <section class="card" data-show="s2p">
     <div class="ch"><span class="emb" style="--hue:var(--aqua)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></svg></span><h2>What Bit learns</h2></div><p>Spend ideas, creativity and strategy to help Bit grow.</p>
