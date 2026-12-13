@@ -1312,7 +1312,7 @@ const done=id=>S.done.includes(id);
 const prod1=()=>S.robots*S.rm*AR('non')+S.mega*500*S.mm;
 const demand=()=>80/S.price*1.1**S.ads*S.dm*AR('sal');
 const sr=()=>{const d=demand();return 7*Math.min(1,d/100)*d**1.15};
-const cost={robot:()=>S.robots?Math.ceil((1.1**S.robots+5)*100):500,mega:()=>Math.ceil(1.07**S.mega*5e4),ad:()=>1e4*2**S.ads,qchip:()=>sc(10000+5000*S.qn),bup:()=>sc(Math.floor((S.blv+1)**Math.E*100)),probe:()=>sc(1e17),pp:()=>sc(Math.floor((S.pp+1)**1.47*500))};
+const cost={robot:()=>S.robots?Math.ceil((1.07**S.robots+5)*100):500,mega:()=>Math.ceil(1.07**S.mega*5e4),ad:()=>1e4*2**S.ads,qchip:()=>sc(10000+5000*S.qn),bup:()=>sc(Math.floor((S.blv+1)**Math.E*100)),probe:()=>sc(1e17),pp:()=>sc(Math.floor((S.pp+1)**1.47*500))};
 const refund=u=>S.bill[u]||0;
 const costN=(u,k)=>{let c=0;for(let j=0;j<k;j++)c+=sc(ucost(u,S[u]+j));return c};
 const tcost=()=>S.tf?0:sc(1000)*S.ns*(S.tm?2:1);
@@ -1711,7 +1711,7 @@ const NXP={wbn:[1,2],woolCost:[1,2],robots:[1,2],mega:[1,2],coins:[1,2],harv:[3]
 function nxGo(p,d){if(done(p.id)||p.c())return true;if(d>6)return false;const cl=nxc(p);if(!cl)return false;const v=cl.map(x=>[x,nxOk(x)]);if(v.some(([,o])=>o===null))return false;const f=v.filter(([,o])=>!o).map(([x])=>x);if(!f.length||f.some(x=>/S\.st/.test(x)||!nxPh(x)))return false;return f.every(x=>{const m=x.match(/^done\('(\w+)'\)$/);if(!m)return true;const q=P.find(z=>z.id==m[1]);return !!q&&nxGo(q,d+1)})}
 function nextP(){const L=P.filter(p=>!done(p.id)&&!p.c()&&nxGo(p,0)).map(p=>{const f=nxc(p).filter(x=>!nxOk(x)),d=f.filter(x=>/^done/.test(x));return[p,f,d.length?d.every(x=>{const q=P.find(z=>z.id==x.slice(6,-2));return q&&q.c()})?1:2:0]});if(!L.length)return null;L.sort((a,b)=>a[2]-b[2]);return[L[0][0],[...new Set(L[0][1].map(nxNeed))]]}
 let nxk='';function showNext(){const e=$('pnext');if(!e)return;const r=nextP(),h=r?tr(`<h3>Prossimo premio: ${pn(r[0])}</h3><p>${r[0].d}</p>${ul(r[0])}<b>Si sblocca con:</b><ul>${r[1].map(x=>`<li>${x}</li>`).join('')}</ul>`):'';if(h!=nxk){nxk=h;e.innerHTML=h;e.hidden=!h}}
-const LK=()=>({easy:1,medium:2}[S.lv]||3),RB=()=>[20,30,50][LK()-1];
+const LK=()=>({easy:1,medium:2}[S.lv]||3),RB=()=>[20,40,60][LK()-1];
 function tneed(){const k=LK(),D=[S.robots>0,done('potenza'),done('borsa'),done('torneo'),done('quanto'),!!S.path],i=D.indexOf(false);if(i<0)return[6,''];return[i,[()=>'Compra il primo robottino nel negozio.',()=>S.robots<RB()?`Servono ${RB()} robottini: ne hai ${S.robots}.`:'',()=>S.mega<1?'Costruisci la prima super fabbrica nell’Officina.':S.mega<2+k?`Servono ${2+k} super fabbriche: ne hai ${S.mega}.`:totT()<sc(8)?`Servono ${sc(8)} punti fiducia: ne hai ${totT()}.`:'',()=>!done('barz')?`Prima Bit deve imparare «${pn(P.find(x=>x.id=='barz'))}».`:(S.bmax||0)<sc(1e5)?`Metti almeno $${fmt(sc(1e5))} in Borsa (finora al massimo $${fmt(S.bmax||0)}).`:'',()=>(S.tn||0)<2+k?`Gioca ${2+k} tornei del dilemma: finora ${S.tn||0}.`:S.proc<5?`Serve velocità 5 nel cervello di Bit: ora è ${S.proc}.`:'',()=>S.qn<1+k?`Compra ${1+k} chip quantistici: ne hai ${S.qn}.`:'La grande scelta arriva presto: continua a giocare.'][i]()]}
 function hint(){
  if(S.st==1){if(S.wool<1)return"Finita la lana! Comprala nel negozio.";if(S.robots==0&&S.coins>=cost.robot())return"Hai abbastanza dollari per un robottino!";if(S.made<10)return"Clicca il calzino gigante!";return"Continua a fare calzini… e guarda Bit."}
