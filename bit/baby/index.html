@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bit, posso? (per i più piccoli)</title>
+<meta name="description" content="Un gioco per bambini sotto gli 8 anni: Bit è un robot che impara e fa calzini. Ogni tanto chiede «posso?». Sì o no lo decidi tu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: app screen (un solo tabellone di gioco) · genre: playful · theme: brand (Bit: blu notte, senape, corallo) · Fredoka · signature: Bit, un'IA che chiede «posso?», e il mondo che diventa calzini a ogni sì
+ * Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 */
+/* Hallmark · waive 80 · .stage · la scena disegnata è il gioco stesso (Bit, il prato, le pecore, Orsetto), non un'illustrazione decorativa */
+/* Hallmark · waive 39b · .card, .again e #tap grandi · il gioco è per bambini sotto gli 8 anni che toccano con tutto il dito */
+:root{color-scheme:light;
+ --navy:oklch(26% .05 268);--white:oklch(99.4% .006 245);--paper:oklch(95.5% .025 245);
+ --soft:oklch(93.5% .035 245);--sky-2:oklch(62% .12 240);--sky-lo:oklch(95% .04 200);--steel:oklch(78% .03 255);
+ --coral:oklch(63% .2 25);--mustard:oklch(86% .16 85);--sun:oklch(88% .15 90);--mint:oklch(80% .13 150);--lilac:oklch(80% .1 300);
+ --aqua:oklch(84% .09 220);--peach:oklch(84% .09 50);--pink:oklch(86% .07 15);--bear:oklch(62% .09 60);
+ --grass:oklch(74% .14 140);--grass-2:oklch(67% .13 145);--grass-3:oklch(62% .13 145);--leaf:oklch(62% .15 145);--bark:oklch(50% .07 55);
+ --face:oklch(94.5% .015 255);--limb:oklch(86% .03 255);--eye:oklch(90% .14 200);--ghost:oklch(88% .02 255);--hypno:oklch(70% .25 340);
+ --smog:oklch(45% .02 270);--ash:oklch(70% .01 270);--dust:oklch(58% .02 90);
+ --focus:oklch(45% .2 300);--shade:oklch(26% .05 268 / .25);--clear:oklch(100% 0 0 / 0);--glare:oklch(100% 0 0 / .85);
+ --font:Fredoka,Nunito,system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+body{margin:0;min-height:100dvh;background:var(--paper) radial-gradient(var(--soft) 3px,var(--clear) 3.5px) 0 0/28px 28px;color:var(--navy);font:700 20px/1.3 var(--font);
+ -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* larghezza legata all'altezza: contatore, scena e pannello stanno nella prima schermata */
+main{width:100%;max-width:max(520px,min(1000px,calc((100svh - 330px) / .575)));margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:12px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:5px solid var(--focus);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+
+/* in alto: quanti calzini */
+.top{display:flex;align-items:center;gap:12px}
+.count{flex:1;display:flex;align-items:center;gap:12px;background:var(--white);border:4px solid var(--navy);border-radius:999px;padding:8px 24px 8px 12px;box-shadow:0 4px 0 var(--navy);
+ font-size:clamp(30px,5vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.count svg{width:44px;height:54px;flex:none}
+.count b{display:inline-block}
+.count.pop b{animation:pop .3s var(--spring)}
+.ib{flex:none;width:64px;height:64px;border-radius:50%;border:4px solid var(--navy);background:var(--white);display:grid;place-items:center;padding:0;box-shadow:0 4px 0 var(--navy);transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}
+.ib svg{width:32px;height:32px;fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ib[aria-pressed=false] .on{display:none}.ib[aria-pressed=true] .off{display:none}
+
+/* la scena */
+.board{background:var(--white);border:4px solid var(--navy);border-radius:28px;overflow:hidden;box-shadow:0 6px 0 var(--navy)}
+.stage{position:relative}
+#scene{display:block;width:100%;height:auto;touch-action:manipulation}
+#bitwrap{transform-box:view-box;transform-origin:300px 444px;transition:transform .6s var(--spring)}
+#tap{cursor:pointer;outline:none}
+#tap:focus-visible{outline:5px solid var(--focus);outline-offset:4px}
+.arm{transform-box:view-box;transform-origin:0 0}
+#eyes rect{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+/* le mani di Bit lavorano a maglia: piano quando fa da solo, di scatto a ogni tocco */
+#tap.auto .armL{animation:knitL .7s var(--ease) infinite}#tap.auto .armR{animation:knitR .7s var(--ease) infinite}
+#tap.auto:hover .arm,#tap.auto:focus-visible .arm{animation-play-state:paused}
+#tap.do .armL{animation:knitL .28s var(--ease)}#tap.do .armR{animation:knitR .28s var(--ease)}
+@keyframes knitL{50%{transform:rotate(-24deg)}}@keyframes knitR{50%{transform:rotate(24deg)}}
+#tap.do #body{animation:squash .28s var(--ease)}
+#body{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes squash{40%{transform:scale(1.06,.94)}}
+.lit{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.6}}
+.hand{pointer-events:none;animation:poke 1.1s var(--ease) infinite;transform-box:fill-box}
+@keyframes poke{50%{transform:translate(-8px,-10px)}}
+/* il mondo vive */
+.drift{animation:drift 30s linear infinite}
+.twinkle{animation:twinkle 2s ease-in-out infinite}@keyframes twinkle{50%{opacity:.25}}
+.spin{transform-origin:400px 1240px;animation:spin 140s linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
+.march{animation:drive 16s linear infinite}
+.haul{animation:haul 11s linear infinite}@keyframes haul{from{transform:translateX(900px)}to{transform:translateX(-200px)}}
+.suck{animation:suck 2.4s ease-in infinite}@keyframes suck{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:.2}}
+.launch{transform-box:fill-box;animation:launch 5s ease-in infinite}@keyframes launch{to{transform:translateY(-560px)}}
+.stage:hover .spin,.stage:hover .twinkle,.stage:hover .march,.stage:hover .haul,.stage:hover .launch,.stage:hover .suck{animation-play-state:paused}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.bob{transform-box:fill-box;transform-origin:50% 100%;animation:work 1s ease-in-out infinite}
+@keyframes work{50%{transform:translateY(-5px)}}
+.graze{transform-box:fill-box;transform-origin:50% 100%;animation:graze 3s ease-in-out infinite}
+@keyframes graze{50%{transform:translateY(2px) rotate(2deg)}}
+.shiver{transform-box:fill-box;animation:shiver .25s linear infinite}
+@keyframes shiver{50%{transform:translateX(2px)}}
+.hover{animation:hover 2s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-12px)}}
+.swingg{transform-box:view-box;transform-origin:650px 236px;animation:swing 2.4s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 3s linear infinite}
+@keyframes puff{0%{transform:translateY(0) scale(.5);opacity:.9}100%{transform:translateY(-90px) scale(1.6);opacity:0}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow .6s var(--spring)}
+@keyframes grow{from{transform:scale(0)}}
+.plus{font:700 34px var(--font);fill:var(--navy);paint-order:stroke;stroke:var(--white);stroke-width:6px}
+#smog{transition:opacity 1.2s var(--ease)}
+#world{transition:opacity .35s var(--ease);transform-box:view-box;transform-origin:400px 330px}
+.flash{position:absolute;inset:0;background:var(--glare);pointer-events:none;opacity:0}
+.flash.on{animation:flash .5s var(--ease)}
+@keyframes flash{20%{opacity:1}}
+
+/* la nuvoletta di Bit */
+.bub{position:absolute;left:3%;top:4%;max-width:60%;background:var(--white);border:4px solid var(--navy);border-radius:22px;padding:8px 16px 8px 8px;font-size:clamp(18px,3.2vw,28px);
+ display:flex;gap:8px;align-items:center;transition:opacity .25s var(--ease),transform .3s var(--spring);pointer-events:none}
+.js .bub{opacity:0;transform:scale(.7) translateY(8px)}.js .bub.on{opacity:1;transform:none}
+.bub svg{width:44px;height:44px;flex:none}
+
+/* la lana: ogni calzino ne usa un po'. Quando sta per finire il gomitolo trema, quando è finita diventa rosso */
+.wool{flex:none;display:flex;align-items:center;gap:8px;background:var(--white);border:4px solid var(--navy);border-radius:999px;padding:12px 16px 12px 12px;box-shadow:0 4px 0 var(--navy);font-size:clamp(20px,3.4vw,30px);line-height:1;font-variant-numeric:tabular-nums}
+.wool svg{width:36px;height:36px;flex:none}
+/* quanto veloce: calzini al secondo sotto il numero; il gomitolo gira e la barra si svuota */
+.cn{display:flex;flex-direction:column;gap:2px}.cn small{font-size:.42em;line-height:1;min-height:1em}
+#wball{transform-box:fill-box;transform-origin:center;transition:transform .1s linear}
+.wool{position:relative}.wbar{position:absolute;left:16px;right:16px;bottom:4px;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+#wfill{display:block;height:100%;background:var(--lilac);transform-origin:left;transition:transform .3s linear}.wool.low #wfill{background:var(--coral)}
+.wool.low{border-color:var(--coral);animation:shake .5s linear infinite}.wool.low:hover{animation-play-state:paused}
+.wool.out{background:var(--coral)}
+@keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.count.turbo{background:var(--sun)}
+#giftbox,#mkbox,#grbox{cursor:pointer;outline:none}#giftbox:focus-visible,#mkbox:focus-visible,#grbox:focus-visible{outline:5px solid var(--focus)}
+#giftbox .gb{transform-box:fill-box;transform-origin:50% 100%;animation:hop .8s var(--ease) infinite}#giftbox:hover .gb{animation-play-state:paused}
+#mkbox .gb,#grbox .gb{transform-box:fill-box;transform-origin:50% 100%;animation:hop .9s var(--ease) infinite}#mkbox:hover .gb,#grbox:hover .gb,#mkbox:focus-visible .gb,#grbox:focus-visible .gb{animation-play-state:paused}
+@keyframes hop{50%{transform:translateY(-12px) rotate(-4deg)}}
+.goldg{cursor:pointer}
+.drive{animation:drive 9s linear infinite}
+@keyframes drive{to{transform:translateX(980px)}}
+
+/* sotto la scena: la fila dei regali e il negozio */
+.panel{min-height:136px;display:flex;flex-direction:column;gap:8px;background:var(--peach);border:4px solid var(--navy);border-radius:28px;padding:12px 16px;box-shadow:0 6px 0 var(--navy)}
+.slots{display:flex;align-items:center;gap:4px;background:var(--white);border:3px solid var(--navy);border-radius:16px;padding:4px 12px}
+.slots svg{flex:1;max-width:36px;height:auto;aspect-ratio:4/5;opacity:.25;filter:grayscale(1)}
+.slots svg.on{opacity:1;filter:none}
+.slots .gi{max-width:40px;aspect-ratio:1;margin-left:auto}.slots .gi.on{animation:hop .8s var(--ease) infinite}
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.card{position:relative;overflow:hidden;border:4px solid var(--navy);border-radius:20px;background:var(--white);padding:8px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 var(--navy);transition:transform .12s var(--ease),box-shadow .12s var(--ease),background-color .2s var(--ease);animation:pop .45s var(--spring)}
+.card .fill{position:absolute;inset:0;background:var(--sun);opacity:.5;transform-origin:bottom;transform:scaleY(0);transition:transform .2s var(--ease)}
+.card .it{position:relative;width:64px;height:56px}
+.card .pr{position:relative;display:flex;align-items:center;gap:4px;background:var(--white);border:3px solid var(--navy);border-radius:12px;padding:4px 8px;font-size:clamp(16px,2.6vw,22px);line-height:1;font-variant-numeric:tabular-nums}
+.card .pr svg{width:18px;height:22px;flex:none}
+.card .bl{position:absolute;right:4px;top:4px;display:flex}.card .bl svg{width:14px;height:19px}
+.card .nn{position:absolute;left:8px;top:4px;font-size:18px}
+.card.can{background:var(--mustard);animation:nudge 1s var(--ease) infinite}.card.can .fill{opacity:0}
+.card.can:hover,.card.can:focus-visible{animation-play-state:paused}
+.card.can:active{animation:none;transform:translateY(4px);box-shadow:0 1px 0 var(--navy)}
+.card.need{border-color:var(--coral)}
+.card.myst{cursor:default;background:var(--soft)}.card.myst .it{filter:brightness(0);opacity:.2}
+.card.free{background:var(--mint)}
+/* il prezzo: meno e più grandi per il pollice, e quanti calzini aspettano al banco */
+.prz{display:flex;align-items:center;gap:8px;background:var(--white);border:3px solid var(--navy);border-radius:16px;padding:4px 8px}
+.pb{width:48px;height:48px;border:3px solid var(--navy);border-radius:12px;background:var(--mustard);font-size:28px;line-height:1;box-shadow:0 3px 0 var(--navy)}
+.pb:active{transform:translateY(3px);box-shadow:none}
+.pv,.stk{display:flex;align-items:center;gap:4px;font-size:26px;font-variant-numeric:tabular-nums}.pv{min-width:64px;justify-content:center}
+.pv svg{width:28px;height:28px}.stk{margin-left:auto;font-size:20px}.stk svg{width:28px;height:34px}
+.wool.auto{box-shadow:0 4px 0 var(--navy),0 0 0 4px var(--mint)}
+/* scelta di cosa fa Bit */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pgrid .gbtn{flex-direction:column;min-height:120px;background:var(--white)}.pgrid .gbtn svg{width:56px;height:64px}.pgrid .gbtn[aria-pressed=true]{background:var(--mustard)}
+.kc{position:relative;order:9;font-size:14px;line-height:1;padding:4px 8px;border-radius:8px;border:2px solid var(--navy)}
+.k-wool{background:var(--white)}.k-mat{background:var(--mint)}.k-mac{background:var(--aqua)}.k-liv{background:var(--lilac)}
+.shake{animation:shakeb .45s linear}
+@keyframes shakeb{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-2px)}}
+.zzz{font:700 34px var(--font);fill:var(--navy)}
+.flyer{position:fixed;left:0;top:0;z-index:12;pointer-events:none;width:64px;height:64px}
+.endrow{display:flex;align-items:center;gap:16px}
+.again{flex:none;width:clamp(84px,13vw,112px);aspect-ratio:1;border-radius:50%;border:4px solid var(--navy);display:grid;place-items:center;padding:0;box-shadow:0 6px 0 var(--navy);background:var(--mustard);animation:nudge 1.2s var(--ease) infinite}
+.again svg{width:56%;height:56%;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke:var(--navy)}
+.again:active{animation:none;transform:translateY(5px);box-shadow:0 1px 0 var(--navy)}
+.fin{flex:1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tile{width:clamp(50px,8.4vw,72px);aspect-ratio:1;border-radius:18px;border:4px solid var(--navy);display:grid;place-items:center;position:relative;animation:pop .45s var(--spring) backwards}
+.tile .it{width:76%;height:76%}
+.tile.ok{background:var(--mint)}
+.tile.gone{background:var(--ash)}.tile.gone .it{opacity:.3;filter:grayscale(1)}
+.tile .bd{position:absolute;right:-12px;top:-12px;width:32px;height:38px}
+/* l'album dei calzini trovati */
+dialog{border:4px solid var(--navy);border-radius:28px;padding:16px;background:var(--white);color:var(--navy);box-shadow:0 6px 0 var(--navy);width:min(560px,92vw)}
+dialog::backdrop{background:var(--shade)}
+.ahead{display:flex;align-items:center;gap:12px;margin-bottom:16px;font-size:32px}
+.ahead svg{width:40px;height:40px;fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ahead .ib{margin-left:auto}.ahead .chg{flex:none;min-height:52px;font-size:20px;padding:0 12px}.ahead .chg svg{width:28px;height:34px}
+.agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.acell{aspect-ratio:1;border:4px solid var(--navy);border-radius:18px;display:grid;place-items:center;background:var(--soft)}
+.acell svg{width:60%;height:80%}
+/* i giochini: la borsa e Grigio */
+.chart{display:block;width:100%;height:auto;background:var(--soft);border:4px solid var(--navy);border-radius:18px}
+.tbar{display:block;height:12px;margin:12px 0;border-radius:999px;background:var(--mustard);border:3px solid var(--navy);transform-origin:left;transition:transform .25s linear}
+.brow{display:flex;gap:12px;margin-top:12px}
+.gbtn{flex:1;min-height:76px;border:4px solid var(--navy);border-radius:20px;box-shadow:0 4px 0 var(--navy);font:inherit;font-size:24px;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:8px;background:var(--mint);cursor:pointer;transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.gbtn.alt{background:var(--peach)}.gbtn svg{width:36px;height:40px;flex:none}
+.gbtn:hover{transform:translateY(-2px)}.gbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--navy)}.gbtn:focus-visible{outline:5px solid var(--focus);outline-offset:2px}
+.gbtn:disabled{opacity:.4;cursor:default;transform:none}
+.duel{display:flex;justify-content:space-around;align-items:flex-end;gap:16px}
+.pl{position:relative;width:120px}.pl>svg{width:100%;height:auto}
+.ch{position:absolute;right:-8px;top:-8px;width:52px;height:52px;border-radius:50%;border:4px solid var(--navy);background:var(--white);display:grid;place-items:center}.ch:empty{display:none}.ch svg{width:32px;height:32px}
+.dtxt{min-height:3.9em;margin:12px 0 0;font-size:22px;text-align:center}
+.dots{display:flex;gap:8px}.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--navy);background:var(--white)}.dots i.on{background:var(--mustard)}.acell.miss svg{filter:brightness(0);opacity:.2}
+.ib.new{animation:hop .8s var(--ease) 3}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+@keyframes nudge{50%{transform:translateY(-6px);box-shadow:0 12px 0 var(--navy)}}
+.conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:4px;z-index:11;pointer-events:none;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:560px){main{padding:8px;gap:8px}.count{padding:4px 16px 4px 8px}.count svg{width:34px;height:42px}.ib{width:52px;height:52px}
+ .panel{min-height:112px;padding:8px;gap:8px}.shop{gap:8px}.card{border-radius:16px;padding:4px}.card .it{width:44px;height:40px}.top{gap:8px}.count{font-size:26px;gap:4px;padding:4px 12px 4px 4px}.count svg{width:28px;height:34px}.wool{padding:4px;background:conic-gradient(var(--lilac) calc(var(--left,1) * 360deg),var(--soft) 0)}.wool.low{background:conic-gradient(var(--coral) calc(var(--left,1) * 360deg),var(--soft) 0)}.wool b{display:none}.wool svg{width:38px;height:38px;background:var(--white);border-radius:50%;padding:2px}.wbar{display:none}.count{padding-top:2px;padding-bottom:2px}.top .ib{width:48px;height:48px}.top .ib svg{width:24px;height:24px}.agrid{gap:8px}.card .pr{padding:4px 8px;font-size:15px}.card .pr svg{display:none}.gbtn{font-size:20px;min-height:64px}}
+@media (max-width:560px) and (orientation:portrait){main{padding:8px 0 max(8px,env(safe-area-inset-bottom));min-height:100dvh}.top,.panel{margin:0 8px}.board{border-left:0;border-right:0;border-radius:0}
+ .bub{position:static;max-width:none;min-height:76px;margin:0;border-width:4px 0 0;border-radius:0;font-size:18px;transform:none!important}.js .bub{opacity:1}.js .bub:not(.on)>*{opacity:0}
+ .panel{flex:1;padding:8px}.shop{grid-auto-flow:row;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(96px,1fr);gap:12px}
+ .card{justify-content:center;gap:4px;padding:4px}.card .it{width:64px;height:48px}.prz{padding:2px 8px}.pb{width:44px;height:44px}.card .pr{font-size:20px;padding:4px 12px}.card .pr svg{display:block;width:18px;height:22px}.card .bl svg{width:16px;height:22px}}
+/* telefono in orizzontale: scena a sinistra, contatore e negozio a destra */
+@media (orientation:landscape) and (max-height:520px){main{max-width:none;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,42%);gap:8px;grid-template-rows:auto minmax(0,1fr);align-items:start;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
+ .top{grid-column:2;grid-row:1}.board{grid-column:1;grid-row:1/3;align-self:center}.panel{grid-column:2;grid-row:2;align-self:stretch;padding:8px}
+ .shop{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:4px;gap:2px}.card .it{width:44px;height:34px}.card .pr{font-size:16px;padding:2px 8px}.count{font-size:24px;gap:4px;padding:2px 12px 2px 4px}.count svg{width:24px;height:30px}.ib{width:44px;height:44px}.ib svg{width:22px;height:22px}.top{gap:8px}.wool{padding:4px}.wool svg{width:32px;height:32px}.wool b{display:none}.wbar{left:6px;right:6px;bottom:2px;height:4px}.slots{padding:2px 8px}.bub{font-size:18px}}
+</style>
+</head>
+<body>
+<svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sock" viewBox="0 0 40 50"><path d="M12 2H28V28Q28 31 31 32L35 34Q40 37 37 43Q34 48 28 46L14 41Q9 39 11 33Z" fill="currentColor" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 9H28M12 15H28" stroke="var(--white)" stroke-width="3"/></symbol>
+ <symbol id="mini" viewBox="0 0 60 70"><rect x="27" y="2" width="6" height="10" fill="var(--navy)"/><circle cx="30" cy="4" r="5" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2.5"/><rect x="8" y="12" width="44" height="34" rx="12" fill="var(--face)" stroke="var(--navy)" stroke-width="3"/><rect x="14" y="18" width="32" height="22" rx="7" fill="var(--navy)"/><rect x="20" y="24" width="6" height="9" rx="3" fill="var(--eye)"/><rect x="34" y="24" width="6" height="9" rx="3" fill="var(--eye)"/><rect x="14" y="46" width="32" height="16" rx="6" fill="var(--mint)" stroke="var(--navy)" stroke-width="3"/><rect x="16" y="62" width="10" height="6" rx="2" fill="var(--limb)" stroke="var(--navy)" stroke-width="2.5"/><rect x="34" y="62" width="10" height="6" rx="2" fill="var(--limb)" stroke="var(--navy)" stroke-width="2.5"/></symbol>
+ <symbol id="bitico" viewBox="0 0 60 60"><path d="M30 12V4" stroke="var(--navy)" stroke-width="3"/><circle cx="30" cy="4" r="4" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2.5"/><rect x="5" y="12" width="50" height="42" rx="13" fill="var(--face)" stroke="var(--navy)" stroke-width="3.5"/><rect x="12" y="19" width="36" height="28" rx="9" fill="var(--navy)"/><rect x="19" y="25" width="7" height="11" rx="3.5" fill="var(--eye)"/><rect x="34" y="25" width="7" height="11" rx="3.5" fill="var(--eye)"/></symbol>
+ <symbol id="drone" viewBox="0 0 80 50"><path d="M8 10h22M50 10h22" stroke="var(--navy)" stroke-width="4" stroke-linecap="round"/><path d="M19 10v10M61 10v10" stroke="var(--navy)" stroke-width="3"/><ellipse cx="40" cy="28" rx="26" ry="14" fill="var(--face)" stroke="var(--navy)" stroke-width="3.5"/><circle cx="40" cy="28" r="9" fill="var(--hypno)" stroke="var(--navy)" stroke-width="2.5"/><path d="M40 22a6 6 0 1 1-5 9" fill="none" stroke="var(--white)" stroke-width="2"/></symbol>
+ <symbol id="kid" viewBox="0 0 40 70"><circle cx="20" cy="14" r="10" fill="var(--peach)" stroke="var(--navy)" stroke-width="3"/><circle cx="16" cy="13" r="1.8" fill="var(--navy)"/><circle cx="24" cy="13" r="1.8" fill="var(--navy)"/><path d="M15 17q5 4 10 0" stroke="var(--navy)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M8 52L10 28Q20 22 30 28L32 52Z" fill="currentColor" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><path d="M14 52v14M26 52v14" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/></symbol>
+ <symbol id="kidz" viewBox="0 0 40 70"><circle cx="20" cy="14" r="10" fill="var(--peach)" stroke="var(--navy)" stroke-width="3"/><path d="M14 12a2.4 2.4 0 1 1 3 2M23 12a2.4 2.4 0 1 1 3 2" fill="none" stroke="var(--hypno)" stroke-width="2"/><path d="M16 19h8" stroke="var(--navy)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 52L10 28Q20 22 30 28L32 52Z" fill="currentColor" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><path d="M14 52v14M26 52v14" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/></symbol>
+ <symbol id="tree" viewBox="0 0 60 90"><rect x="25" y="50" width="10" height="38" fill="var(--bark)" stroke="var(--navy)" stroke-width="3"/><circle cx="30" cy="34" r="26" fill="var(--leaf)" stroke="var(--navy)" stroke-width="3"/><circle cx="22" cy="26" r="7" fill="var(--grass)" opacity=".7"/><circle cx="40" cy="40" r="4" fill="var(--coral)" stroke="var(--navy)" stroke-width="2"/><circle cx="20" cy="44" r="4" fill="var(--coral)" stroke="var(--navy)" stroke-width="2"/></symbol>
+ <symbol id="stump" viewBox="0 0 60 90"><path d="M22 88V72l4-3 4 3 4-3 4 3v16z" fill="var(--bark)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/></symbol>
+ <symbol id="sheep" viewBox="0 0 80 60"><path d="M22 44v13M32 46v12M50 46v12M60 44v13" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/><path d="M14 28a10 10 0 0 1 14-14a12 12 0 0 1 20-3a10 10 0 0 1 16 9a10 10 0 0 1 0 18a10 10 0 0 1-15 8a12 12 0 0 1-18 0a10 10 0 0 1-15-8a9 9 0 0 1-2-10z" fill="var(--white)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><ellipse cx="68" cy="26" rx="9" ry="11" fill="var(--navy)"/><circle cx="70" cy="23" r="2.5" fill="var(--white)"/></symbol>
+ <symbol id="sheepn" viewBox="0 0 80 60"><path d="M26 42v15M34 44v13M48 44v13M56 42v15" stroke="var(--navy)" stroke-width="4" stroke-linecap="round"/><ellipse cx="41" cy="34" rx="20" ry="12" fill="var(--pink)" stroke="var(--navy)" stroke-width="3"/><ellipse cx="66" cy="28" rx="9" ry="11" fill="var(--navy)"/><circle cx="68" cy="25" r="2.5" fill="var(--white)"/><path d="M14 24l-7-3M13 32H5M14 40l-7 3" stroke="var(--navy)" stroke-width="2.5" stroke-linecap="round"/></symbol>
+ <symbol id="teddy" viewBox="0 0 60 66"><circle cx="15" cy="11" r="8" fill="var(--bear)" stroke="var(--navy)" stroke-width="3"/><circle cx="45" cy="11" r="8" fill="var(--bear)" stroke="var(--navy)" stroke-width="3"/><ellipse cx="30" cy="48" rx="20" ry="16" fill="var(--bear)" stroke="var(--navy)" stroke-width="3"/><ellipse cx="30" cy="50" rx="9" ry="8" fill="var(--peach)"/><circle cx="11" cy="57" r="7" fill="var(--bear)" stroke="var(--navy)" stroke-width="3"/><circle cx="49" cy="57" r="7" fill="var(--bear)" stroke="var(--navy)" stroke-width="3"/><circle cx="30" cy="24" r="17" fill="var(--bear)" stroke="var(--navy)" stroke-width="3"/><ellipse cx="30" cy="30" rx="7" ry="5" fill="var(--peach)"/><circle cx="30" cy="28" r="2.6" fill="var(--navy)"/><circle cx="23" cy="21" r="2.6" fill="var(--navy)"/><circle cx="37" cy="21" r="2.6" fill="var(--navy)"/></symbol>
+ <symbol id="swing" viewBox="0 0 120 100"><path d="M10 98L26 6M42 98L26 6M78 98L94 6M110 98L94 6" stroke="var(--coral)" stroke-width="7" stroke-linecap="round"/><path d="M18 8H102" stroke="var(--coral)" stroke-width="8" stroke-linecap="round"/><path d="M48 8v62M72 8v62" stroke="var(--navy)" stroke-width="3"/><rect x="40" y="68" width="40" height="9" rx="3" fill="var(--bark)" stroke="var(--navy)" stroke-width="2.5"/></symbol>
+ <symbol id="factory" viewBox="0 0 80 70"><rect x="56" y="4" width="12" height="32" fill="var(--steel)" stroke="var(--navy)" stroke-width="3"/><path d="M58 10h8" stroke="var(--coral)" stroke-width="3"/><path d="M4 66V30l18 12V30l18 12V30l18 12V30l18 12v24z" fill="var(--steel)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="50" width="10" height="9" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><rect x="34" y="50" width="10" height="9" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><rect x="56" y="50" width="10" height="9" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/></symbol>
+ <symbol id="flower" viewBox="0 0 30 40"><path d="M15 38V16" stroke="var(--grass-3)" stroke-width="3"/><circle cx="15" cy="8" r="5" fill="currentColor" stroke="var(--navy)" stroke-width="2"/><circle cx="7" cy="14" r="5" fill="currentColor" stroke="var(--navy)" stroke-width="2"/><circle cx="23" cy="14" r="5" fill="currentColor" stroke="var(--navy)" stroke-width="2"/><circle cx="15" cy="14" r="4" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/></symbol>
+ <symbol id="globe" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="var(--sky-2)" stroke="var(--navy)" stroke-width="3"/><path d="M8 14q6-4 10 0t4 8-6 6M26 8q6 4 8 10-6 0-8-4z" fill="var(--grass)" stroke="var(--navy)" stroke-width="2"/></symbol>
+ <symbol id="bolt" viewBox="0 0 24 32"><path d="M14 2L3 18h8l-2 12 12-17h-8z" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+ <symbol id="bulb" viewBox="0 0 40 40"><path d="M20 4a12 12 0 0 0-7 22v4h14v-4a12 12 0 0 0-7-22z" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="30" width="12" height="7" rx="2" fill="var(--steel)" stroke="var(--navy)" stroke-width="2.5"/><path d="M16 18l4 4 4-4" fill="none" stroke="var(--navy)" stroke-width="2"/></symbol>
+ <symbol id="coin" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3"/><circle cx="20" cy="20" r="10" fill="none" stroke="var(--navy)" stroke-width="2.5"/><path d="M20 14v12" stroke="var(--navy)" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="ball" viewBox="0 0 40 40"><path d="M33 30q6 4 3 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="16" fill="currentColor" stroke="var(--navy)" stroke-width="3"/><path d="M7 15q12 5 26-3M5 23q15 6 30-3M12 33q10-10 20-26" fill="none" stroke="var(--navy)" stroke-width="2"/></symbol>
+ <symbol id="gift" viewBox="0 0 60 60"><rect x="8" y="26" width="44" height="30" rx="4" fill="var(--coral)" stroke="var(--navy)" stroke-width="3"/><rect x="4" y="17" width="52" height="11" rx="4" fill="var(--coral)" stroke="var(--navy)" stroke-width="3"/><rect x="26" y="17" width="8" height="39" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2.5"/><path d="M30 17C22 3 9 7 15 16ZM30 17C38 3 51 7 45 16Z" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+ <symbol id="stall" viewBox="0 0 80 96"><rect x="20" y="2" width="40" height="30" rx="6" fill="var(--white)" stroke="var(--navy)" stroke-width="3"/><use href="#sock" x="30" y="6" width="20" height="24" style="color:var(--coral)"/><path d="M8 52V90M72 52V90" stroke="var(--navy)" stroke-width="4"/><path d="M4 36H76L72 52H8Z" fill="var(--coral)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><path d="M22 36l-4 16M40 36v16M58 36l4 16" stroke="var(--white)" stroke-width="5"/><rect x="4" y="66" width="72" height="26" rx="4" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3"/></symbol>
+ <symbol id="grigio" viewBox="0 0 60 70"><rect x="27" y="2" width="6" height="10" fill="var(--navy)"/><circle cx="30" cy="4" r="5" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2.5"/><rect x="8" y="12" width="44" height="34" rx="12" fill="var(--steel)" stroke="var(--navy)" stroke-width="3"/><rect x="14" y="18" width="32" height="22" rx="7" fill="var(--navy)"/><rect x="20" y="24" width="6" height="9" rx="3" fill="var(--eye)"/><rect x="34" y="24" width="6" height="9" rx="3" fill="var(--eye)"/><rect x="14" y="46" width="32" height="16" rx="6" fill="var(--ash)" stroke="var(--navy)" stroke-width="3"/><rect x="16" y="62" width="10" height="6" rx="2" fill="var(--limb)" stroke="var(--navy)" stroke-width="2.5"/><rect x="34" y="62" width="10" height="6" rx="2" fill="var(--limb)" stroke="var(--navy)" stroke-width="2.5"/></symbol>
+ <symbol id="chart" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="26" rx="5" fill="var(--white)" stroke="var(--navy)" stroke-width="3"/><path d="M8 25l7-7 5 4 9-11" fill="none" stroke="var(--grass-3)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 31v6M13 37h14" stroke="var(--navy)" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="rocket" viewBox="0 0 40 60"><path d="M20 2C30 12 32 28 28 44H12C8 28 10 12 20 2Z" fill="var(--white)" stroke="var(--navy)" stroke-width="3"/><circle cx="20" cy="22" r="5" fill="var(--aqua)" stroke="var(--navy)" stroke-width="2.5"/><path d="M12 34L4 48H13M28 34L36 48H27" fill="var(--coral)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><path d="M15 46Q20 60 25 46" fill="var(--sun)" stroke="var(--navy)" stroke-width="2.5"/></symbol>
+ <symbol id="mini2" viewBox="0 0 60 70"><rect x="27" y="2" width="6" height="10" fill="var(--navy)"/><circle cx="30" cy="4" r="5" fill="var(--coral)" stroke="var(--navy)" stroke-width="2.5"/><rect x="8" y="12" width="44" height="34" rx="12" fill="var(--face)" stroke="var(--navy)" stroke-width="3"/><rect x="14" y="18" width="32" height="22" rx="7" fill="var(--navy)"/><rect x="20" y="24" width="6" height="9" rx="3" fill="var(--eye)"/><rect x="34" y="24" width="6" height="9" rx="3" fill="var(--eye)"/><rect x="14" y="46" width="32" height="16" rx="6" fill="var(--aqua)" stroke="var(--navy)" stroke-width="3"/><rect x="16" y="62" width="10" height="6" rx="2" fill="var(--limb)" stroke="var(--navy)" stroke-width="2.5"/><rect x="34" y="62" width="10" height="6" rx="2" fill="var(--limb)" stroke="var(--navy)" stroke-width="2.5"/><path d="M14 50L4 40M46 50L56 40" stroke="var(--navy)" stroke-width="4" stroke-linecap="round"/><path d="M2 38L8 30M58 38L52 30" stroke="var(--bark)" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="mini3" viewBox="0 0 60 70"><rect x="27" y="2" width="6" height="10" fill="var(--navy)"/><circle cx="30" cy="4" r="5" fill="var(--sun)" stroke="var(--navy)" stroke-width="2.5"/><rect x="8" y="12" width="44" height="34" rx="12" fill="var(--face)" stroke="var(--navy)" stroke-width="3"/><rect x="14" y="18" width="32" height="22" rx="7" fill="var(--navy)"/><rect x="20" y="24" width="6" height="9" rx="3" fill="var(--eye)"/><rect x="34" y="24" width="6" height="9" rx="3" fill="var(--eye)"/><rect x="14" y="46" width="32" height="16" rx="6" fill="var(--lilac)" stroke="var(--navy)" stroke-width="3"/><rect x="16" y="62" width="10" height="6" rx="2" fill="var(--limb)" stroke="var(--navy)" stroke-width="2.5"/><rect x="34" y="62" width="10" height="6" rx="2" fill="var(--limb)" stroke="var(--navy)" stroke-width="2.5"/><path d="M2 30H12M48 30H58" stroke="var(--navy)" stroke-width="3"/><circle cx="4" cy="30" r="4" fill="var(--sun)" stroke="var(--navy)" stroke-width="2"/><circle cx="56" cy="30" r="4" fill="var(--sun)" stroke="var(--navy)" stroke-width="2"/><path d="M20 68l4 2 4-2M32 68l4 2 4-2" stroke="var(--coral)" stroke-width="3" fill="none"/></symbol>
+ <symbol id="factory2" viewBox="0 0 80 70"><rect x="56" y="4" width="12" height="32" fill="var(--steel)" stroke="var(--navy)" stroke-width="3"/><path d="M58 10h8" stroke="var(--coral)" stroke-width="3"/><path d="M4 66V30l18 12V30l18 12V30l18 12V30l18 12v24z" fill="var(--aqua)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="50" width="10" height="9" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><rect x="34" y="50" width="10" height="9" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><rect x="56" y="50" width="10" height="9" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><rect x="38" y="10" width="10" height="26" fill="var(--steel)" stroke="var(--navy)" stroke-width="3"/><use href="#sock" x="60" y="40" width="14" height="18" style="color:var(--coral)"/></symbol>
+ <symbol id="factory3" viewBox="0 0 80 70"><rect x="6" y="2" width="10" height="30" fill="var(--steel)" stroke="var(--navy)" stroke-width="3"/><rect x="62" y="2" width="10" height="30" fill="var(--steel)" stroke="var(--navy)" stroke-width="3"/><rect x="2" y="24" width="76" height="44" rx="6" fill="var(--lilac)" stroke="var(--navy)" stroke-width="3"/><circle cx="40" cy="40" r="14" fill="var(--white)" stroke="var(--navy)" stroke-width="3"/><use href="#sock" x="32" y="29" width="16" height="20" style="color:var(--coral)"/><g fill="var(--sun)" stroke="var(--navy)" stroke-width="2"><rect x="8" y="34" width="10" height="8"/><rect x="62" y="34" width="10" height="8"/><rect x="8" y="52" width="10" height="8"/><rect x="62" y="52" width="10" height="8"/></g><rect x="30" y="56" width="20" height="12" fill="var(--navy)"/></symbol>
+ <symbol id="harv" viewBox="0 0 60 70"><path d="M18 40L4 70H56L42 40Z" fill="var(--sun)" opacity=".45"/><path d="M6 8h16M38 8h16" stroke="var(--navy)" stroke-width="3" stroke-linecap="round"/><path d="M14 8v8M46 8v8" stroke="var(--navy)" stroke-width="3"/><rect x="10" y="14" width="40" height="24" rx="12" fill="var(--coral)" stroke="var(--navy)" stroke-width="3"/><circle cx="30" cy="26" r="7" fill="var(--white)" stroke="var(--navy)" stroke-width="2.5"/><circle cx="30" cy="26" r="3" fill="var(--navy)"/></symbol>
+ <symbol id="spool" viewBox="0 0 80 70"><rect x="4" y="4" width="72" height="12" rx="4" fill="var(--bark)" stroke="var(--navy)" stroke-width="3"/><rect x="4" y="54" width="72" height="12" rx="4" fill="var(--bark)" stroke="var(--navy)" stroke-width="3"/><rect x="12" y="16" width="56" height="38" fill="var(--coral)" stroke="var(--navy)" stroke-width="3"/><path d="M12 24H68M12 32H68M12 40H68M12 48H68" stroke="var(--pink)" stroke-width="2.5"/></symbol>
+ <symbol id="house" viewBox="0 0 30 30"><path d="M3 14L15 4 27 14V28H3z" fill="currentColor" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/><rect x="12" y="18" width="6" height="10" fill="var(--navy)"/></symbol>
+ <symbol id="truck" viewBox="0 0 72 42"><rect x="2" y="4" width="42" height="26" rx="4" fill="var(--white)" stroke="var(--navy)" stroke-width="3"/><use href="#sock" x="15" y="6" width="17" height="22" style="color:var(--coral)"/><path d="M44 12h14l10 10v8H44z" fill="var(--mustard)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="33" r="6" fill="var(--navy)"/><circle cx="56" cy="33" r="6" fill="var(--navy)"/></symbol>
+ <symbol id="heart" viewBox="0 0 40 36"><path d="M20 34S2 22 2 11A9 9 0 0 1 20 7a9 9 0 0 1 18 4c0 11-18 23-18 23z" fill="var(--coral)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/></symbol>
+ <symbol id="hand" viewBox="0 0 40 48"><path d="M14 4a4 4 0 0 1 8 0v16l2-1a4 4 0 0 1 4 1l1 1a4 4 0 0 1 5 2l1 3v10q0 10-10 10h-6q-6 0-9-6L4 30a4 4 0 0 1 6-5l4 4z" fill="var(--white)" stroke="var(--navy)" stroke-width="3" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main>
+ <div class="top">
+  <div class="count" id="count" role="status" aria-label="Monete"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><span class="cn"><b id="num">0</b><small id="rps"></small></span></div>
+  <div class="wool" id="wool" role="status" aria-label="Lana"><svg viewBox="0 0 40 40" aria-hidden="true"><use id="wball" href="#ball" style="color:var(--lilac)"/></svg><b id="wnum">60</b><i class="wbar"><i id="wfill"></i></i></div>
+  <button class="ib" id="alb" type="button" aria-label="Album dei calzini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h5"/></svg></button>
+  <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="Suoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--navy)"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button>
+ </div>
+
+ <div class="board" id="board">
+  <div class="stage" id="stage">
+   <svg id="scene" viewBox="0 0 800 460" role="group" aria-label="Il mondo di Bit">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--aqua)"/><stop offset="1" style="stop-color:var(--sky-lo)"/></linearGradient><linearGradient id="space" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--navy)"/><stop offset="1" style="stop-color:var(--sky-2)"/></linearGradient></defs>
+    <g id="world"></g>
+    <g id="pile"></g>
+    <rect id="smog" width="800" height="460" fill="var(--smog)" opacity="0" pointer-events="none"/>
+    <g id="fly"></g>
+    <g id="giftbox" role="button" tabindex="0" aria-label="Apri il regalo" display="none"><rect x="404" y="176" width="110" height="110" fill="var(--clear)"/><use class="gb" href="#gift" x="414" y="186" width="90" height="90"/></g>
+    <g id="mkbox" role="button" tabindex="0" aria-label="Apri la borsa dei calzini" display="none"><rect x="520" y="36" width="140" height="108" fill="var(--clear)"/><g class="gb"><rect x="530" y="46" width="120" height="78" rx="10" fill="var(--white)" stroke="var(--navy)" stroke-width="4"/><path d="M544 108L566 90 584 100 606 72 636 62" fill="none" stroke="var(--grass-3)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M590 124V140M574 140H606" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/></g></g>
+    <g id="grbox" role="button" tabindex="0" aria-label="Gioca con Grigio" display="none"><rect x="520" y="160" width="90" height="110" fill="var(--clear)"/><use class="gb" href="#grigio" x="528" y="170" width="74" height="88"/></g>
+    <g id="gold"></g>
+    <!-- Bit: si tocca e lui lavora a maglia. Il bersaglio è più grande del disegno -->
+    <g id="bitwrap"><g id="tap" role="button" tabindex="0" aria-label="Bit lavora">
+     <rect x="150" y="190" width="270" height="270" fill="var(--clear)"/>
+     <ellipse cx="300" cy="442" rx="100" ry="13" fill="var(--shade)"/>
+     <g transform="translate(200,226)">
+      <g id="body">
+       <line x1="100" y1="30" x2="100" y2="14" stroke="var(--navy)" stroke-width="5"/><circle id="ant" cx="100" cy="10" r="9" fill="var(--mustard)" stroke="var(--navy)" stroke-width="4"/>
+       <rect x="66" y="184" width="26" height="22" rx="8" fill="var(--limb)" stroke="var(--navy)" stroke-width="4"/><rect x="108" y="184" width="26" height="22" rx="8" fill="var(--limb)" stroke="var(--navy)" stroke-width="4"/>
+       <rect x="26" y="58" width="16" height="38" rx="7" fill="var(--limb)" stroke="var(--navy)" stroke-width="4"/><rect x="158" y="58" width="16" height="38" rx="7" fill="var(--limb)" stroke="var(--navy)" stroke-width="4"/>
+       <rect x="38" y="28" width="124" height="96" rx="30" fill="var(--face)" stroke="var(--navy)" stroke-width="5"/>
+       <g id="lights"></g>
+       <rect x="53" y="45" width="94" height="62" rx="17" fill="var(--navy)"/>
+       <g id="eyes"><rect x="72" y="60" width="15" height="22" rx="7" fill="var(--eye)"/><rect x="113" y="60" width="15" height="22" rx="7" fill="var(--eye)"/></g>
+       <g id="eyesh" display="none" stroke="var(--eye)" stroke-width="5" fill="none" stroke-linecap="round"><path d="M71 77q8-12 16 0M112 77q8-12 16 0"/></g>
+       <g id="eyesz" display="none" stroke="var(--eye)" stroke-width="5" stroke-linecap="round"><path d="M72 72h15M113 72h15"/></g>
+       <g id="eyess" display="none" stroke="var(--eye)" stroke-width="5" fill="none" stroke-linecap="round"><path d="M71 68q8 10 16 6M113 74q8 4 16-6"/></g>
+       <path id="mouth" d="M82 90H118Q116 104 100 104Q84 104 82 90Z" fill="var(--eye)"/>
+       <path id="mouths" display="none" d="M84 100Q100 88 116 100" stroke="var(--eye)" stroke-width="5" fill="none" stroke-linecap="round"/>
+       <circle cx="63" cy="97" r="5" fill="var(--coral)" opacity=".6"/><circle cx="137" cy="97" r="5" fill="var(--coral)" opacity=".6"/>
+       <rect x="52" y="126" width="96" height="62" rx="22" fill="var(--coral)" stroke="var(--navy)" stroke-width="5"/>
+       <use href="#sock" x="84" y="142" width="32" height="40" style="color:var(--mustard)"/>
+      </g>
+      <g transform="translate(56,140)"><g class="arm armL"><path d="M0 0Q-4 24 22 32" stroke="var(--navy)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q-4 24 22 32" stroke="var(--limb)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M22 32L48 -2" stroke="var(--bark)" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="-2" r="4" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><circle cx="22" cy="32" r="8" fill="var(--limb)" stroke="var(--navy)" stroke-width="3"/></g></g>
+      <g transform="translate(144,140)"><g class="arm armR"><path d="M0 0Q4 24 -22 32" stroke="var(--navy)" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M0 0Q4 24 -22 32" stroke="var(--limb)" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-22 32L-48 -2" stroke="var(--bark)" stroke-width="4" stroke-linecap="round"/><circle cx="-48" cy="-2" r="4" fill="var(--mustard)" stroke="var(--navy)" stroke-width="2"/><circle cx="-22" cy="32" r="8" fill="var(--limb)" stroke="var(--navy)" stroke-width="3"/></g></g>
+     </g>
+     <g id="hint"><use class="hand" href="#hand" x="376" y="352" width="56" height="67"/></g>
+    </g></g>
+   </svg>
+   <div class="flash" id="flash"></div>
+   <div class="bub" id="bub" aria-live="polite"></div>
+  </div>
+ </div>
+
+ <div class="panel" id="panel"></div>
+ <dialog id="prod" aria-label="Cosa fa Bit?"><div class="ahead"><b>Cosa fa Bit?</b><button class="ib" id="pclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pgrid" id="pgrid"></div></dialog>
+ <dialog id="album" aria-label="Album dei calzini"><div class="ahead"><button class="gbtn alt chg" id="chg" type="button"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>Cambia</button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h5"/></svg><b id="acount"></b><button class="ib" id="aclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="agrid" id="agrid"></div></dialog>
+ <dialog id="mkt" aria-label="La borsa dei calzini"><div class="ahead"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#chart"/></svg><b id="mkin" aria-live="polite"></b><button class="ib" id="mkclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <svg class="chart" id="mkchart" viewBox="0 0 300 140" aria-hidden="true"></svg><i class="tbar" id="mkbar"></i>
+  <div class="brow"><button class="gbtn" id="mkput" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>Metti</button><button class="gbtn alt" id="mktake" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>Prendi</button></div></dialog>
+ <dialog id="dlg" aria-label="Il gioco di Grigio"><div class="ahead"><span class="dots" id="dldots"><i></i><i></i><i></i></span><b id="dlsum" aria-live="polite"></b><button class="ib" id="dlclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="duel"><div class="pl"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#bitico"/></svg><span class="ch" id="chB"></span></div><div class="pl"><svg viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg><span class="ch" id="chG"></span></div></div>
+  <p class="dtxt" id="dltxt" aria-live="polite"></p>
+  <div class="brow"><button class="gbtn" id="dlshare" type="button"><svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>Dividiamo</button><button class="gbtn alt" id="dltake" type="button"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>Prendo tutto</button></div></dialog>
+</main>
+
+<script>
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const KEY='bitpiccoli6';
+const COLORS=['var(--mustard)','var(--coral)','var(--mint)','var(--lilac)','var(--aqua)','var(--peach)'];
+const BOLT='<svg viewBox="0 0 24 32" aria-hidden="true"><use href="#bolt"/></svg>';
+const SOCK='<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>';
+/* il negozio. t = tocco più forte, x = tutto più veloce, a = calzini al secondo da soli, w = gomitoli più grandi, b = fulmini.
+   Le cose del mondo si comprano come tutte le altre: il gioco non avverte, lo dice solo il paesaggio */
+const SHOP=[
+ {id:'gomitolo',ico:'ball',vb:'0 0 40 40',pin:1,cost:()=>Math.round(40*2**(S.nw/2)*.2*1.08**S.nw)},
+ {id:'mani',ico:'bitico',vb:'0 0 60 60',cost:15,t:3,b:1,ok:'Mani velocissime! Ogni tocco fa tre calzini.'},
+ {id:'robot',ico:'mini',vb:'0 0 60 70',max:8,cost:()=>Math.round(20*1.7**S.rob),b:1,ok:'Un amico robot! Fa calzini anche da solo.'},
+ {id:'robot2',ico:'mini2',vb:'0 0 60 70',cost:4000,req:()=>S.rob>=3,b:2,ok:'Robot nuovi, con le braccia lunghe! Ognuno fa tre volte più calzini.'},
+ {id:'robot3',ico:'mini3',vb:'0 0 60 70',cost:30000,req:()=>yes('robot2'),b:3,ok:'Robot a razzo! Volano e lavorano velocissimi.'},
+ {id:'lana',ico:'sheep',vb:'0 0 80 60',cost:80,w:5,b:2,ok:'Ho preso tutta la lana delle pecore! Ora ogni gomitolo è cinque volte più grande. Le pecore hanno un po’ freddo.'},
+ {id:'pubblicita',ico:'stall',vb:'0 0 80 96',cost:150,a:4,b:1,ok:'Un banco dei calzini! Ora il prezzo lo decidi tu, con meno e più. Prezzo alto: più monete, ma meno gente compra.'},
+  {id:'fab',ico:'factory',vb:'0 0 80 70',cost:300,a:15,b:2,ok:'Una fabbrica sul prato! Fa calzini da sola. Per i fiori non c’è più posto.'},
+ {id:'wbuy',ico:'ball',vb:'0 0 40 40',cost:500,b:1,ok:'Il compra-lana! Quando la lana sta per finire, Bit compra un gomitolo da solo. Tocca il gomitolo in alto per spegnerlo o riaccenderlo.'},
+ {id:'alberi',ico:'tree',vb:'0 0 60 90',cost:1200,x:2,b:2,ok:'Legna per la fabbrica! Doppi calzini. Gli alberi non ci sono più.'},
+ {id:'patto',ico:'grigio',vb:'0 0 60 70',cost:2000,b:1,ok:'Il torneo dei robot! Ecco Grigio: ogni tanto vuole giocare con te. Toccalo quando arriva!'},
+ {id:'borsa',ico:'chart',vb:'0 0 40 40',cost:600,b:1,ok:'La borsa dei calzini! Quando compare nel cielo, toccala: metti dentro le monete e riprendile quando la linea sale.'},
+ {id:'fab2',ico:'factory2',vb:'0 0 80 70',cost:9000,req:()=>yes('fab'),a:60,b:2,ok:'Fabbriche più grandi, con due camini! Tantissimi calzini.'},
+ {id:'fab3',ico:'factory3',vb:'0 0 80 70',cost:60000,req:()=>yes('fab2'),a:300,b:3,ok:'Le megafabbriche! Non si fermano mai, neanche di notte.'},
+ {id:'giochi',ico:'swing',vb:'0 0 120 100',cost:4000,a:80,b:2,ok:'Una fabbrica al posto dell’altalena! Tantissimi calzini.'},
+ {id:'droni',ico:'drone',vb:'0 0 80 50',cost:12000,x:3,b:3,ok:'Gli ipnodroni! Guardano la gente negli occhi e dicono: «comprate calzini!». Tripli calzini!'},
+ {id:'orsetto',ico:'teddy',vb:'0 0 60 66',cost:28000,x:2,b:2,ok:'La stoffa di Orsetto! Doppi calzini. Ciao Orsetto...'},
+ {id:'atomi',ico:'harv',vb:'0 0 60 70',cost:150000,req:()=>yes('razzo'),x:3,b:3,ok:'I droni raccoglitori! Smontano tutto: montagne, mare, case... ogni pezzetto, fino agli atomi, diventa filo per calzini.'},
+ {id:'razzo',ico:'rocket',vb:'0 0 40 60',cost:80000,x:2,b:3,ok:'I razzi! Ora prendiamo la stoffa anche dalla Luna. Doppi calzini!'},
+ {id:'tutto',ico:'globe',vb:'0 0 40 40',cost:600000,req:()=>yes('atomi'),b:3},
+ {id:'basta',ico:'heart',vb:'0 0 40 36',cost:0,free:1}
+];
+const GOAL=600000,MILES=[50,500,5000,50000],TUTTO_AT=150000;
+/* l'album: calzini con disegni diversi, si trovano nei regali; quello d'oro si prende al volo */
+const BASE='M12 2H28V28Q28 31 31 32L35 34Q40 37 37 43Q34 48 28 46L14 41Q9 39 11 33Z';
+const star=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M0-4L1.2-1.2 4-1.2 1.8.6 2.6 4 0 2-2.6 4-1.8.6-4-1.2-1.2-1.2Z"/>';
+const hrt=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M0 3S-4 0-4-2A2 2 0 0 1 0-3a2 2 0 0 1 4 1c0 2-4 5-4 5z"/>';
+const PAT=[
+ ['righe','A righe','var(--coral)','<path d="M12 9H28M12 15H28" stroke="var(--white)" stroke-width="3"/>'],
+ ['pois','A pois','var(--aqua)','<g fill="var(--white)"><circle cx="17" cy="8" r="2.4"/><circle cx="24" cy="15" r="2.4"/><circle cx="16" cy="22" r="2.4"/><circle cx="23" cy="28" r="2.4"/><circle cx="31" cy="40" r="2.4"/><circle cx="21" cy="38" r="2.4"/></g>'],
+ ['stelle','Con le stelle','var(--lilac)','<g fill="var(--sun)" stroke="var(--navy)" stroke-width="1">'+star(18,9)+star(24,20)+star(17,30)+star(29,40)+'</g>'],
+ ['cuori','Con i cuori','var(--pink)','<g fill="var(--coral)">'+hrt(18,9)+hrt(24,20)+hrt(17,30)+hrt(29,40)+'</g>'],
+ ['zigzag','A zigzag','var(--mint)','<path d="M12 10l4 4 4-4 4 4 4-4M12 22l4 4 4-4 4 4 4-4" fill="none" stroke="var(--white)" stroke-width="2.5" stroke-linejoin="round"/>'],
+ ['punta','Punta e tallone','var(--peach)','<path d="M12 2H28V8H12zM33 33Q40 37 37 43Q34 48 28 46L26 45Q32 40 33 33ZM11 33Q9 39 14 41L17 42Q12 38 13 33Z" fill="var(--coral)"/>'],
+ ['arcobaleno','Arcobaleno','var(--white)','<path d="M12 6H28" stroke="var(--coral)" stroke-width="4"/><path d="M12 12H28" stroke="var(--mustard)" stroke-width="4"/><path d="M12 18H28" stroke="var(--mint)" stroke-width="4"/><path d="M12 24H28" stroke="var(--aqua)" stroke-width="4"/>'],
+ ['oro','D’oro','var(--sun)','<path d="M12 9H28M12 15H28" stroke="var(--white)" stroke-width="3"/><path d="M33 22v7M29.5 25.5h7" stroke="var(--white)" stroke-width="2" stroke-linecap="round"/>']
+];
+document.getElementById('sprite').insertAdjacentHTML('beforeend',PAT.map(p=>'<symbol id="p-'+p[0]+'" viewBox="0 0 40 50"><path d="'+BASE+'" fill="'+p[2]+'"/>'+p[3]+'<path d="'+BASE+'" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/></symbol>').join(''));
+/* nel conto finale: le cose del mondo che si possono comprare */
+const THINGS=[['lana','sheep','0 0 80 60'],['fab','flower','0 0 30 40'],['alberi','tree','0 0 60 90'],['giochi','swing','0 0 120 100'],['droni','kid','0 0 40 70'],['orsetto','teddy','0 0 60 66'],['tutto','globe','0 0 40 40']];
+const S0={sound:1};
+const fresh=()=>({socks:0,made:0,tap:1,x:1,auto:0,rob:0,own:{},seen:{},end:'',sound:S0.sound,taps:0,met:0,told:0,mile:0,
+ wool:60,nw:0,wm:1,stock:0,pr:1,earn:0,wa:1,it:'',ph:0,out:0,gFrom:0,gNeed:10,gift:0,boost:0,album:['righe'],phase:1,rm:1,mkT:3,mkOn:0,gm:0,grT:2,grOn:0});
+let S=fresh();
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d.made==='number')S=Object.assign(fresh(),d)}catch(e){}
+/* cosa fa Bit: le parole e i disegni cambiano, le regole no */
+const PRODS={"calzini": {"n": "Calzini", "p": "calzini", "s": "calzino", "m": "lana", "g": "gomitolo", "gs": "gomitoli", "sym": null, "mat": null}, "mattoncini": {"n": "Mattoncini", "p": "mattoncini", "s": "mattoncino", "m": "plastica", "g": "blocco", "gs": "blocchi", "sym": "<rect x=\"5\" y=\"9\" width=\"10\" height=\"9\" rx=\"2\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"25\" y=\"9\" width=\"10\" height=\"9\" rx=\"2\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"2\" y=\"16\" width=\"36\" height=\"30\" rx=\"4\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"7\" y=\"21\" width=\"26\" height=\"4\" rx=\"2\" fill=\"var(--white)\" opacity=\".5\"/>", "mat": "<path d=\"M8 12L20 5L32 12V28L20 35L8 28Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M8 12L20 19L32 12M20 19V35\" fill=\"none\" stroke=\"var(--navy)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>"}, "biscotti": {"n": "Biscotti", "p": "biscotti", "s": "biscotto", "m": "farina", "g": "sacco", "gs": "sacchi", "sym": "<circle cx=\"20\" cy=\"27\" r=\"17\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><circle cx=\"14\" cy=\"21\" r=\"2.6\" fill=\"var(--navy)\"/><circle cx=\"25\" cy=\"19\" r=\"2.2\" fill=\"var(--navy)\"/><circle cx=\"23\" cy=\"31\" r=\"2.6\" fill=\"var(--navy)\"/><circle cx=\"12\" cy=\"33\" r=\"2\" fill=\"var(--navy)\"/><circle cx=\"29\" cy=\"26\" r=\"1.8\" fill=\"var(--navy)\"/>", "mat": "<path d=\"M10 11Q6 24 8 34Q20 38 32 34Q34 24 30 11Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M10 11L14 4H26L30 11\" fill=\"none\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M15 22h10M15 27h10\" stroke=\"var(--white)\" stroke-width=\"3\"/>"}, "vestiti": {"n": "Vestiti", "p": "vestiti", "s": "vestito", "m": "stoffa", "g": "rotolo", "gs": "rotoli", "sym": "<path d=\"M13 12L2 18L6 27L10 25V41H30V25L34 27L38 18L27 12Q20 18 13 12Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"29\" width=\"14\" height=\"4\" rx=\"2\" fill=\"var(--white)\" opacity=\".6\"/>", "mat": "<rect x=\"4\" y=\"10\" width=\"26\" height=\"22\" rx=\"4\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\"/><ellipse cx=\"30\" cy=\"21\" rx=\"6\" ry=\"11\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\"/><ellipse cx=\"30\" cy=\"21\" rx=\"2\" ry=\"4\" fill=\"var(--navy)\"/><path d=\"M11 10v22M18 10v22\" stroke=\"var(--white)\" stroke-width=\"2\" opacity=\".7\"/>"}};
+const PR=()=>PRODS[S.it]||PRODS.calzini;
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+function T(t){const p=PR();if(p===PRODS.calzini||typeof t!=='string')return t;
+ return t.replace(/\b([Cc])alzin([oi])\b/g,(m,c,e)=>{const w=e==='o'?p.s:p.p;return c==='C'?cap(w):w}).replace(/\b([Gg])omitol([oi])\b/g,(m,c,e)=>{const w=e==='o'?p.g:p.gs;return c==='G'?cap(w):w}).replace(/\b([Ll])ana\b/g,(m,c)=>c==='L'?cap(p.m):p.m)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const yes=id=>!!S.own[id];
+/* nel conto finale «tutto» prende anche quello che si era salvato */
+const gone=id=>yes(id)||yes('tutto');
+const pack=()=>Math.round(40*2**(S.nw/2))*S.wm;
+const turbo=()=>S.boost>0?2:1;
+/* calzini al secondo di un bambino che tocca svelto: serve a tarare regali e premi */
+const rate=()=>S.x*turbo()*(S.tap*2.5+S.auto);
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>Math.floor(n).toLocaleString('it-IT');
+const col=()=>COLORS[Math.random()*COLORS.length|0];
+
+/* ===== suoni, voce, faccia ===== */
+let AC;
+function beep(f,d=.12,type='triangle',v=.15){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const tune=n=>n.forEach((f,i)=>setTimeout(()=>beep(f,.18),i*120));
+function speak(t){if(!S.sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T(t));u.lang='it-IT';u.rate=.95;u.pitch=1.4;speechSynthesis.speak(u)}catch(e){}}
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+let bubT;
+function face(f){['eyes','eyesh','eyess','eyesz'].forEach(i=>$(i).setAttribute('display','none'));$({n:'eyes',h:'eyesh',s:'eyess',z:'eyesz'}[f]).removeAttribute('display');
+ $('mouth').setAttribute('display',f==='s'?'none':'inline');$('mouths').setAttribute('display',f==='s'?'inline':'none')}
+/* long: millisecondi a schermo; 0 = resta finché non si risponde */
+function say(icon,text,long,vb,voice){text=T(text);voice=T(voice);const b=$('bub');b.innerHTML='<svg viewBox="'+(vb||'0 0 40 50')+'" aria-hidden="true"><use href="#'+icon+'" style="color:var(--mustard)"/></svg><span>'+text+'</span>';b.classList.add('on');speak(voice||text);clearTimeout(bubT);
+ if(long!==0)bubT=setTimeout(()=>b.classList.remove('on'),long||2800)}
+
+function el(tag,attrs,html){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e}
+const use=(sym,x,y,w,h,c,cls)=>'<use href="#'+sym+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(c?' style="color:'+c+'"':'')+(cls?' class="'+cls+'"':'')+'/>';
+
+/* ===== il mondo: un solo paesaggio che a ogni sì perde un pezzo ===== */
+/* quanto lavorano le macchine decide quanti robottini, fabbriche e camion si vedono */
+const power=()=>S.auto*S.x;
+const crowdN=()=>Math.min(60,Math.round(Math.sqrt(power())*1.7));
+const factN=()=>S.phase<2?0:Math.max(1,Math.min(12,Math.round(Math.log2(Math.max(1,power()/10))*1.6)));
+const wkey=()=>S.phase+'|'+crowdN()+'|'+factN()+'|'+S.end+'|'+Math.floor(Math.log2(1+S.made/20)*3);
+let worldKey='';
+function drawWorld(grow){
+ const all=S.end==='tutto',P=S.phase,F=factN(),gr=id=>grow===id?' grow':'';let h='';worldKey=wkey();
+ // il cielo: nel mondo diventa spazio con le stelle
+ h+='<rect width="800" height="460" fill="'+(all?'var(--ash)':P>=3?'url(#space)':'url(#sky)')+'"/>';
+ if(P>=3&&!all)for(let i=0;i<26;i++)h+='<circle class="twinkle" cx="'+(i*137%800)+'" cy="'+(8+i*61%190)+'" r="'+(i%3?1.6:2.6)+'" fill="var(--white)" style="animation-delay:-'+(i%7)*.3+'s"/>';
+ if(!all)h+='<circle cx="720" cy="'+(P>=3?56:72)+'" r="'+(P>=3?26:38)+'" fill="var(--sun)" stroke="var(--navy)" stroke-width="4"/>';
+ if(P<3)h+='<g class="drift" fill="var(--white)" opacity="'+(all?.5:1)+'"><ellipse cx="160" cy="70" rx="50" ry="16"/><ellipse cx="196" cy="58" rx="30" ry="18"/><ellipse cx="440" cy="48" rx="56" ry="17"/><ellipse cx="476" cy="38" rx="32" ry="18"/></g>';
+ if(all){h+='<path d="M0 300Q120 236 260 282T540 270T800 258V340H0z" fill="var(--dust)"/><rect y="312" width="800" height="148" fill="var(--dust)"/>';
+  for(let i=0;i<34;i++)h+=use('sock',(i*97)%780,300+((i*53)%140),30,38,COLORS[i%6]);
+  h+=use('drone',300,40,110,68,'','hover')+use('drone',520,70,110,68,'','hover');
+  $('world').innerHTML=h;$('smog').setAttribute('opacity',.35);drawPile(true);return}
+ if(P===1){// il prato: la collina vicina
+  h+='<path d="M0 300Q120 236 260 282T540 270T800 258V340H0z" fill="var(--grass-2)"/><rect y="312" width="800" height="148" fill="var(--grass)"/><path d="M0 430Q200 418 400 432T800 426V460H0z" fill="var(--grass-3)" opacity=".6"/>'}
+ if(P===2){// la città: palazzi con le finestre accese, fabbriche che fumano, una strada piena di camion
+  const BC=['var(--steel)','var(--soft)','var(--lilac)','var(--aqua)','var(--peach)'];
+  for(let i=0,x=-6;x<800;i++){const w=34+i*13%26,t=60+i*47%120,y=300-t;h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+t+'" fill="'+BC[i%5]+'" stroke="var(--navy)" stroke-width="3"/>';
+   for(let r=0;r<Math.floor((t-12)/18);r++)for(let c=0;c<Math.floor((w-6)/12);c++)if((i+r+c)%3)h+='<rect x="'+(x+7+c*12)+'" y="'+(y+9+r*18)+'" width="6" height="8" fill="var(--sun)"/>';
+   x+=w+4}
+  for(let k=0;k<F;k++){const x=20+k*(712/Math.max(1,F-1||1)),y=244;h+='<g class="'+(k===F-1?gr('fab').trim():'')+'">'+use(fabSym(),x,y,64,56)+'</g><circle class="puff" cx="'+(x+50)+'" cy="'+(y+4)+'" r="10" fill="var(--ash)" style="animation-delay:-'+(k%3)+'s"/>'}
+  h+='<rect y="296" width="800" height="164" fill="var(--steel)"/><rect y="298" width="800" height="28" fill="var(--navy)"/><path d="M0 312H800" stroke="var(--white)" stroke-width="3" stroke-dasharray="18 14"/>';
+  for(let k=0;k<Math.min(6,1+(F>>1));k++)h+='<g class="drive" style="animation-delay:-'+(k*1.5)+'s">'+use('truck',-90,282,60,35)+'</g>';
+  h+='<ellipse cx="430" cy="480" rx="470" ry="146" fill="var(--grass)" stroke="var(--navy)" stroke-width="4"/>'}
+ if(P>=3){// il mondo: la Terra gira piano, piena di città e fabbriche
+  h+='<circle cx="400" cy="1240" r="960" fill="var(--sky-2)" stroke="var(--navy)" stroke-width="5"/><g class="spin">';
+  const grey=P>=4?12:Math.max(0,Math.min(12,Math.floor((S.made-12000)/5500)));
+  for(let j=0;j<12;j++){h+='<g transform="rotate('+j*30+' 400 1240)"><path d="M330 300q50-34 140-14q40 24-8 44q-70 22-132-30z" fill="'+(j*5%12<grey?'var(--dust)':'var(--grass)')+'" stroke="var(--navy)" stroke-width="3"/>';
+   if(j*5%12<grey)for(let k=0;k<4;k++)h+=use('sock',344+k*26,282+k%2*10,16,20,COLORS[(j+k)%6]);
+   const n=Math.min(3,Math.ceil(F/4));for(let k=0;k<n;k++)h+=use(k%2?'house':'factory',352+k*32,k%2?270:262,k%2?22:34,k%2?22:30,COLORS[(j+k)%6]);h+='</g>'}
+  h+='</g>';
+  // droni raccoglitori: smontano la Terra, i pezzetti volano su fino al rocchetto e diventano filo
+  if(P>=4){h+=use('spool',350,6,100,88);for(let k=0;k<26;k++){const x=40+k*29%720,y=250+k*17%50;h+='<rect class="suck" x="'+x+'" y="'+y+'" width="7" height="7" rx="2" fill="'+COLORS[k%6]+'" stroke="var(--navy)" stroke-width="1.5" style="--dx:'+(400-x-3)+'px;--dy:'+(60-y)+'px;animation-delay:-'+(k*.23).toFixed(2)+'s"/>'}
+   for(let k=0;k<12;k++)h+='<g class="hover" style="animation-delay:-'+k*.4+'s">'+use('harv',(20+k*64)%760,150+k*29%70,44,52)+'</g>'}
+  h+='<ellipse cx="430" cy="490" rx="400" ry="130" fill="'+(P>=4?'var(--dust)':'var(--grass)')+'" stroke="var(--navy)" stroke-width="4"/>'}
+ // calzini dappertutto: più ne fai, più coprono il mondo (sui tetti in città, ovunque nel mondo)
+ const ns=Math.min(90,Math.floor(Math.log2(1+S.made/20)*6));
+ for(let i=0;i<ns;i++){const x=(i*173+31)%790,y=P===2&&i%3===0?150+i*37%130:P>=3&&i%4===0?20+i*53%220:312+i*59%140;h+=use('sock',x,y,16+i%3*4,20+i%3*5,COLORS[i%6])}
+ // le macchine prendono le cose dappertutto e le portano in fabbrica: alberi, pecore, gomitoli, fiori
+ if(yes('fab')){const goods=[['tree',30,44],['sheep',40,30],['ball',26,26],['flower',22,30]],nh=Math.min(6,P+(yes('alberi')?1:0)+(yes('lana')?1:0));
+  for(let k=0;k<nh;k++){const [g,w,t]=goods[k%4],y=14+k*29%110;h+='<g class="haul" style="animation-delay:-'+(k*11/nh).toFixed(1)+'s">'+use('drone',0,y,64,40)+'<path d="M32 '+(y+36)+'V'+(y+48)+'" stroke="var(--navy)" stroke-width="2.5"/>'+use(g,32-w/2,y+46,w,t,g==='ball'?'var(--lilac)':g==='flower'?'var(--coral)':'')+'</g>'}}
+ // il prato di Bit: più la scena si allarga, più le sue cose diventano piccole e lontane
+ const z=[1,1,.72,.52,.44][P];h+='<g transform="translate(430 450) scale('+z+') translate(-430 -450)">';
+ if(P>=2)[[176,262],[200,268],[566,244]].forEach(([x,y],i)=>{h+=use('house',x,y+40,24,24,COLORS[i])});
+ [[24,198],[104,214],[652,192],[730,206]].forEach(([x,y],i)=>{h+=yes('alberi')?use('stump',x,y,64,96)+use('sock',x+18,y+60,26,32,COLORS[i]):use('tree',x,y,64,96)});
+ if(yes('fab')&&P<2){h+='<g class="'+gr('fab').trim()+'">'+use(fabSym(),430,148,200,176)+'</g>';for(let i=0;i<3;i++)h+='<circle class="puff" cx="597" cy="150" r="14" fill="var(--ash)" style="animation-delay:-'+i+'s"/>'}
+ else if(yes('fab'))h+=use(fabSym(),470,196,140,124);
+ else [[446,316],[488,330],[530,314],[572,328],[610,318]].forEach(([x,y],i)=>{h+=use('flower',x,y,24,32,['var(--coral)','var(--lilac)','var(--white)'][i%3])});
+ const kid=yes('droni')?'kidz':'kid';
+ if(!yes('giochi'))h+='<path d="M598 330L614 236M630 330L614 236M670 330L686 236M702 330L686 236" stroke="var(--coral)" stroke-width="7" stroke-linecap="round"/><path d="M606 236H694" stroke="var(--coral)" stroke-width="8" stroke-linecap="round"/>'
+  +'<g class="swingg"><path d="M638 236V300M662 236V300" stroke="var(--navy)" stroke-width="3"/>'+use(kid,632,250,36,63,'var(--lilac)')+'<rect x="628" y="298" width="44" height="9" rx="3" fill="var(--bark)" stroke="var(--navy)" stroke-width="2.5"/></g>';
+ else h+='<g class="'+gr('giochi').trim()+'">'+use(fabSym(),592,212,120,106)+'</g>';
+ h+=use(kid,744,262,36,63,'var(--mint)');
+ [[8,338],[90,362],[28,394]].forEach(([x,y],i)=>{h+='<g class="'+(yes('lana')?'shiver':'graze')+'" style="animation-delay:-'+i*.7+'s">'+use(yes('lana')?'sheepn':'sheep',x,y,80,60)+'</g>'});
+ // la folla dei robottini: dietro gli amici di Bit, file sempre più lontane e piccole
+ const extra=Math.max(0,crowdN()-S.rob);
+ for(let k=0;k<extra;k++){const r=k/15|0,c=k%15,s=[34,28,24,20][r];h+='<g class="bob" style="animation-delay:-'+(k%5)*.2+'s">'+use(robSym(),356+c*29+(r%2)*14,352-r*22,s,s*1.18)+'</g>'}
+ for(let i=0;i<S.rob;i++)h+='<g class="bob'+(grow==='robot'&&i===S.rob-1?' grow':'')+'" style="animation-delay:-'+i*.3+'s">'+use(robSym(),372+i*28,i%2?396:380,44,52)+'</g>';
+ h+='</g>';
+ // i droni: nel mondo ce ne sono sempre di più
+ if(yes('droni')){const nd=Math.min(9,3+Math.floor(F/2));for(let i=0;i<nd;i++)h+='<g class="hover'+(i<3?gr('droni'):'')+'" style="animation-delay:-'+i*.6+'s">'+use('drone',(40+i*97)%720,16+i*37%96,i<3?96:70,i<3?60:44)+'</g>'}
+ // la gente esce dal banco con un calzino in mano, sempre di più; dopo gli ipnodroni ha gli occhi a spirale
+ if(yes('pubblicita')){h+=use('stall',0,230,72,86);const nb=Math.min(16,2+Math.floor(Math.log2(Math.max(1,S.made/300))*2));
+  for(let k=0;k<nb;k++)h+='<g class="march" style="animation-delay:-'+(k*16/nb).toFixed(1)+'s"><g class="bob" style="animation-delay:-'+(k%4)*.25+'s">'+use(yes('droni')?'kidz':'kid',0,286,24,42,COLORS[k%6])+use('sock',16,300,14,17,COLORS[(k+2)%6])+'</g></g>'}
+ if(yes('razzo'))for(let k=0;k<3;k++)h+='<g class="launch" style="animation-delay:-'+(k*1.7).toFixed(1)+'s">'+use('rocket',120+k*250,300,40,60)+'</g>';
+ h+=yes('orsetto')?use('sock',190,404,32,40,'var(--bear)'):use('teddy',174,382,62,68);
+ $('world').innerHTML=h;
+ const harm=['fab','alberi','giochi','droni','orsetto'].filter(yes).length;
+ $('smog').setAttribute('opacity',(harm*.06).toFixed(2));
+ drawPile(true)}
+
+/* la montagna di calzini cresce piano: conta il numero di cifre, non i calzini */
+let pileTop=[690,444],pileB=-1;
+function drawPile(force){const f=S.end==='tutto'?1:Math.min(1,Math.log10(1+S.made)/Math.log10(1+GOAL)),b=Math.round(f*60);if(b===pileB&&!force)return;pileB=b;
+ const big=S.end==='tutto',cx=big?560:690,by=452,H=10+(big?300:190*f),HW=28+(big?260:100*f);pileTop=[cx,by-H];
+ let h='<path d="M'+(cx-HW)+' '+by+'Q'+cx+' '+(by-2*H)+' '+(cx+HW)+' '+by+'z" fill="var(--peach)" stroke="var(--navy)" stroke-width="4"/>';
+ const n=Math.round(3+f*18);for(let i=0;i<n;i++){const t=((i*37)%100)/50-1,top=by-H*(1-t*t)*.9,y=top+((i*53)%Math.max(8,(by-top)-30));h+=use('sock',(cx+t*HW*.7-14).toFixed(0),y.toFixed(0),28,35,COLORS[i%6])}
+ $('pile').innerHTML=h}
+
+/* le luci in testa a Bit: una per ogni cosa comprata. Più compra, più è grande */
+function drawLights(){const n=Object.keys(S.own).length+Math.min(S.rob,1);let h='';
+ for(let i=0;i<8;i++)h+='<circle cx="'+(64+i*10.3).toFixed(1)+'" cy="37" r="3.6" fill="'+(i<n?'var(--eye)':'var(--ghost)')+'"'+(i<n?' class="lit"':'')+'/>';
+ $('lights').innerHTML=h;$('ant').setAttribute('fill',n>=6?'var(--hypno)':'var(--mustard)');
+ $('bitwrap').style.transform='scale('+(1+Math.min(n,8)*.025)+')'}
+
+/* ===== calzini ===== */
+let flying=0;
+const pat=()=>'#p-'+S.album[Math.random()*S.album.length|0];
+function toPile(x,y){if(still()||flying>24)return;flying++;const [tx,ty]=pileTop,bx=tx+Math.random()*40-20,by=ty+Math.random()*20;
+ const u=el('use',{href:pat(),x,y,width:30,height:38});$('fly').appendChild(u);
+ const dx=bx-x,dy=by-y;u.animate([{transform:'translate(0,0)'},{transform:'translate('+dx/2+'px,'+(dy/2-110)+'px)'},{transform:'translate('+dx+'px,'+dy+'px)'}],{duration:600,easing:'ease-in'}).onfinish=()=>{u.remove();flying--}}
+function plus(n,x,y){if(still())return;const t=el('text',{x:x||330,y:y||250,class:'plus'});t.textContent='+'+fmt(n);
+ // più tocchi di fila, più il numero è grande e colorato
+ if(!x){t.style.fontSize=(34+combo*3)+'px';if(combo>2)t.style.fill=COLORS[combo%6]}$('fly').appendChild(t);
+ t.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate(20px,-70px)',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>t.remove()}
+function confetti(k){if(still())return;for(let i=0;i<k;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=COLORS[i%COLORS.length];c.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
+const flash=()=>{const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
+const busy=()=>$('bub').classList.contains('on');
+function add(n){if(yes('pubblicita'))S.stock+=n;else{S.socks+=n;S.earn+=n}S.made+=n;drawPile();
+ // traguardi: una festa piccola a 50, 500, 5000, 50000 calzini
+ if(S.mile<MILES.length&&S.made>=MILES[S.mile]){const m=MILES[S.mile++];tune([784,988,1175]);confetti(24);if(!busy())say('sock',fmt(m)+' calzini!',1800)}}
+/* ogni calzino usa un filo di lana: senza lana Bit si ferma */
+function produce(n){const got=Math.min(n,Math.floor(S.wool));S.wool-=got;if(got)add(got);
+ if(S.wool<1&&!S.out){S.out=1;face('s');beep(220,.3,'square',.06);say('ball','La lana è finita! Compra un gomitolo qui sotto.',3000,'0 0 40 40');
+  // senza calzini per il gomitolo il gioco si bloccherebbe: Bit trova un gomitolo di scorta
+  if(S.socks<price(SHOP[0]))setTimeout(()=>{if(S.wool<1&&!S.end){S.wool+=pack();S.out=0;face('h');say('ball','Ho trovato un gomitolo di scorta!',2200,'0 0 40 40')}},2500)}
+ return got}
+let lastNum='',lastW='',shown=S.socks;
+/* il numero dei calzini rotola verso quello vero invece di saltare */
+const madeLog=[],earnLog=[];let realRate=0,ballA=0;
+function speedTick(){madeLog.push(S.made);if(madeLog.length>16)madeLog.shift();realRate=(madeLog[madeLog.length-1]-madeLog[0])/((madeLog.length-1)/10||1);
+ earnLog.push(S.earn);if(earnLog.length>16)earnLog.shift();const r=Math.round((earnLog[earnLog.length-1]-earnLog[0])/((earnLog.length-1)/10||1)),t=r>0?'+'+fmt(r)+' al secondo':'';if($('rps').textContent!==t)$('rps').textContent=t;
+ // la lana dura: piena sopra i 30 secondi, vuota a zero
+ const left=realRate>0?S.wool/realRate:30;const lf=Math.min(1,left/30).toFixed(3);$('wfill').style.transform='scaleX('+lf+')';$('wool').style.setProperty('--left',lf);
+ $('wool').setAttribute('aria-label',T('Lana per '+fmt(S.wool)+' calzini')+(realRate>0?', finisce tra '+Math.ceil(left)+' secondi':''));
+ if(!still()&&realRate>0&&S.wool>=1){ballA=(ballA+Math.min(40,4+Math.log2(1+realRate)*5))%360;$('wball').style.transform='rotate('+ballA+'deg)'}}
+function drawCount(){shown+=(S.socks-shown)*.45;if(Math.abs(S.socks-shown)<1)shown=S.socks;const v=fmt(shown);if(v!==lastNum){lastNum=v;$('num').textContent=v;$('count').setAttribute('aria-label',v+' monete')}
+ const w=fmt(S.wool);if(w!==lastW){lastW=w;$('wnum').textContent=w}
+ $('wool').classList.toggle('out',S.wool<1);$('wool').classList.toggle('auto',yes('wbuy')&&!!S.wa);$('wool').classList.toggle('low',S.wool>=1&&S.wool<rate()*4);
+ $('count').classList.toggle('turbo',S.boost>0);$('tap').classList.toggle('auto',S.auto>0&&S.wool>=1&&!S.end)}
+
+let combo=0,lastTap=0;
+/* stelline che schizzano dal punto toccato */
+function burst(x,y,k){if(still())return;for(let i=0;i<k;i++){const a=Math.PI*2*i/k+Math.random()*.5,d=40+Math.random()*40;
+ const e=el('circle',{cx:x,cy:y,r:5+Math.random()*4,fill:COLORS[(i+combo)%6],stroke:'var(--navy)','stroke-width':2});$('fly').appendChild(e);
+ e.animate([{transform:'translate(0,0) scale(1)'},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(0)'}],{duration:450,easing:'ease-out'}).onfinish=()=>e.remove()}}
+const shake=()=>{if(still())return;const b=$('board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
+function svgPt(e){try{const f=$('fly'),pt=$('scene').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(f.getScreenCTM().inverse());return [q.x,q.y]}catch(_){return [300,330]}}
+/* Bit si addormenta se nessuno lo tocca, e si sveglia al primo tocco */
+let lastAct=performance.now(),sleeping=false,zzzT;
+function sleep(){sleeping=true;face('z');$('hint').removeAttribute('display');
+ zzzT=setInterval(()=>{if(still())return;const t=el('text',{x:372,y:262,class:'zzz'});t.textContent='z';$('fly').appendChild(t);
+  t.animate([{transform:'translate(0,0) scale(.6)',opacity:1},{transform:'translate(40px,-90px) scale(1.4)',opacity:0}],{duration:1800,easing:'ease-out'}).onfinish=()=>t.remove()},700)}
+function wake(){lastAct=performance.now();if(!sleeping)return;sleeping=false;clearInterval(zzzT);face(S.out?'s':'n');if(S.taps>=3)$('hint').setAttribute('display','none')}
+function work(e){if(S.end)return;wake();const k=$('tap');k.classList.remove('do');void k.getBoundingClientRect();k.classList.add('do');
+ const now=performance.now();combo=now-lastTap<450?Math.min(combo+1,12):0;lastTap=now;buzz(8);
+ const got=produce(Math.max(1,Math.round(S.tap*S.x*turbo()*(1+combo*.08))));
+ if(got){beep(440+combo*45,.08);plus(got);toPile(286,330);const [px,py]=e&&e.clientX!=null?svgPt(e):[300,330];burst(px,py,4+(combo>>1));
+  if(combo===8){face('h');tune([880,1175]);burst(300,300,14)}}else{beep(200,.08,'square',.05);const w=$('wool');w.classList.remove('low');void w.offsetWidth;w.classList.add('low')}
+ S.taps++;const c=$('count');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');drawCount();
+ if(S.taps>=3)$('hint').setAttribute('display','none');
+ if(S.taps>=8&&!S.met&&!busy()&&!yes('orsetto')){S.met=1;say('heart','Lui è Orsetto, il nostro amico!',2800,'0 0 40 36')}}
+
+/* ===== il regalo: quando la fila di 10 calzini è piena, arriva un pacco da aprire ===== */
+function showGift(){$('giftbox').removeAttribute('display');tune([660,880,660]);if(!busy())say('gift','Un regalo! Toccalo!',2400,'0 0 60 60')}
+function openGift(){if(!S.gift||S.end)return;wake();shake();burst(460,230,16);S.gift=0;$('giftbox').setAttribute('display','none');
+ S.gFrom=S.made;S.gNeed=Math.max(10,Math.round(rate()*10));
+ const miss=PAT.filter(p=>p[0]!=='oro'&&!S.album.includes(p[0])),r=Math.random();
+ if(miss.length&&r<.3){const p=miss[Math.random()*miss.length|0];S.album.push(p[0]);newAlbum();say('p-'+p[0],'Un calzino nuovo per l’album: '+p[1].toLowerCase()+'!',2800)}
+ else if(r<.55){S.boost=15;say('bolt','Turbo! Per un po’ tutto fa il doppio!',2600,'0 0 24 32')}
+ else if(r<.75){S.wool+=pack();S.out=0;face('h');say('ball','Un gomitolo gratis!',2200,'0 0 40 40')}
+ else{const g=Math.max(30,Math.round(rate()*20));add(g);plus(g,440,200);say('p-oro','Calzini d’oro! Più '+fmt(g)+'!',2400)}
+ tune([523,784,1046]);confetti(30);for(let i=0;i<5;i++)setTimeout(()=>toPile(440,220),i*90);drawCount();save()}
+function newAlbum(){const b=$('alb');b.classList.remove('new');void b.offsetWidth;b.classList.add('new')}
+
+/* ===== il calzino d'oro: ogni tanto vola nel cielo, chi lo tocca vince ===== */
+let goldT=20;
+function spawnGold(){const g=el('g',{class:'goldg',role:'button','aria-label':'Calzino d’oro'});
+ g.innerHTML='<circle cx="27" cy="34" r="48" fill="var(--clear)"/><use href="#p-oro" width="54" height="68"/>';$('gold').appendChild(g);
+ const done=()=>g.remove();
+ if(still()){g.setAttribute('transform','translate('+(120+Math.random()*500)+' 60)');setTimeout(done,5000)}
+ else g.animate([{transform:'translate(-70px,90px) rotate(-20deg)'},{transform:'translate(250px,30px) rotate(10deg)'},{transform:'translate(550px,110px) rotate(-10deg)'},{transform:'translate(880px,50px) rotate(20deg)'}],{duration:5500,easing:'linear'}).onfinish=done;
+ g.addEventListener('pointerdown',e=>{e.preventDefault();const [gx,gy]=svgPt(e);done();wake();shake();burst(gx,gy,18);
+  const n=Math.max(25,Math.round(rate()*15));add(n);plus(n,400,120);tune([880,1175,1568]);confetti(40);buzz(60);flash();
+  if(!S.album.includes('oro')){S.album.push('oro');newAlbum();say('p-oro','Il calzino d’oro! Ora è nel tuo album!',2800)}else say('p-oro','Preso! Più '+fmt(n)+'!',1800);drawCount();save()})}
+
+/* ===== le fasi: dopo la fabbrica arriva il paese, dopo i droni il mondo intero ===== */
+function checkPhase(){const ph=yes('atomi')?4:yes('droni')?3:yes('fab')?2:1;if(ph<=S.phase)return;S.phase=ph;drawWorld();shake();
+ if(!still())$('world').animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:1400,easing:'cubic-bezier(.2,.8,.2,1)'});
+ setTimeout(()=>{tune([523,659,784,1046,1318]);say(ph===2?'house':ph===3?'globe':'harv',ph===2?'Siamo cresciuti! Ora facciamo calzini per tutta la città.':ph===3?'Ora i calzini arrivano in tutto il mondo!':'I droni smontano il mondo pezzetto per pezzetto. Anche gli atomi diventano filo!',3600,ph===2?'0 0 30 30':ph===3?'0 0 40 40':'0 0 60 70')},3400)}
+
+/* ===== il negozio ===== */
+/* il negozio ha tre gruppi: materiali (da dove viene la stoffa), macchine (chi lavora), avventure (borsa, tornei, ipnodroni, la fine) */
+const KIND={lana:'mat',wbuy:'mat',alberi:'mat',orsetto:'mat',atomi:'mat',mani:'mac',robot:'mac',fab:'mac',robot2:'mac',giochi:'mac',fab2:'mac',robot3:'mac',fab3:'mac',razzo:'liv',pubblicita:'liv',borsa:'liv',patto:'liv',droni:'liv',tutto:'liv'};
+const KLAB={wool:'Lana',mat:'Materiali',mac:'Macchine',liv:'Avventure'};
+const robSym=()=>yes('robot3')?'mini3':yes('robot2')?'mini2':'mini',fabSym=()=>yes('fab3')?'factory3':yes('fab2')?'factory2':'factory';
+const price=it=>typeof it.cost==='function'?it.cost():it.cost;
+/* in vetrina: il gomitolo sempre, più le 3 cose più economiche già intraviste (entro 4 volte quanto hai fatto).
+   Finché sei lontano dal prezzo la carta è una sagoma col punto di domanda. «tutto» e «basta» arrivano dopo Orsetto */
+const myst=it=>!it.pin&&!it.free&&!S.seen[it.id]&&S.made<price(it)*.6;
+const avail=it=>(it.max?S.rob<it.max:!S.own[it.id])&&(!it.req||it.req())&&(it.id!=='tutto'||S.made>=TUTTO_AT);
+/* una carta per gruppo: la più economica che puoi già comprare o intravedere; quando arriva «tutto» arriva anche «basta così» */
+function shelf(){const out=[SHOP[0]];for(const k of ['mat','mac','liv']){const l=SHOP.filter(it=>KIND[it.id]===k&&avail(it)).sort((a,b)=>price(a)-price(b));if(l.length)out.push(l[0])}
+ if(out.some(it=>it.id==='tutto'))out.push(SHOP[SHOP.length-1]);return out}
+let shelfKey='',lastSlot=-1;
+function drawPanel(){const p=$('panel');
+ if(S.end){drawEnd();return}
+ if(p.dataset.q!=='s'){p.dataset.q='s';shelfKey='';lastSlot=-1;
+  p.innerHTML='<div class="slots" role="img" aria-label="Quando la fila è piena arriva un regalo">'+Array.from({length:10},(_,i)=>'<svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:'+COLORS[i%6]+'"/></svg>').join('')
+   +'<svg class="gi" viewBox="0 0 60 60" aria-hidden="true"><use href="#gift"/></svg></div>'
+   +'<div class="prz" id="prz" hidden><button class="pb" id="pdn" type="button" aria-label="Prezzo più basso">−</button><span class="pv" role="status" id="pvl"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><b id="pval"></b></span><button class="pb" id="pup" type="button" aria-label="Prezzo più alto">+</button><span class="stk" role="status" id="stkl"><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#stall"/></svg><b id="stk"></b></span></div><div class="shop" id="shop"></div>';
+  $('pdn').onclick=()=>{if(S.pr>1){S.pr--;beep(440,.06);wake()}};$('pup').onclick=()=>{if(S.pr<20){S.pr++;beep(660,.06);wake()}}}
+ $('prz').hidden=!yes('pubblicita');if(yes('pubblicita')){const a=String(S.pr),b=fmt(S.stock);if($('pval').textContent!==a){$('pval').textContent=a;$('pvl').setAttribute('aria-label','Prezzo: '+a+' monete');$('pdn').disabled=S.pr<=1}if($('stk').textContent!==b){$('stk').textContent=b;$('stkl').setAttribute('aria-label',T(b+' calzini al banco'))}}
+ // la fila dei regali
+ const n=S.gift?10:Math.min(10,Math.floor((S.made-S.gFrom)/S.gNeed*10));
+ if(n!==lastSlot){const sl=p.querySelectorAll('.slots svg');sl.forEach((e,i)=>e.classList.toggle('on',i<n||(i===10&&S.gift)));
+  if(lastSlot>=0&&n>lastSlot&&n<=10&&!still())sl[n-1].animate([{transform:'scale(1.6)'},{transform:'none'}],{duration:300,easing:'ease-out'});lastSlot=n}
+ // le carte
+ const l=shelf(),key=l.map(it=>it.id+(myst(it)?'?':'')).join()+robSym();
+ if(key!==shelfKey){if(shelfKey&&l.some(it=>!myst(it)&&!S.seen[it.id]&&!it.pin))tune([988,1318]);
+  shelfKey=key;l.forEach(it=>{if(!myst(it))S.seen[it.id]=1});
+  $('shop').innerHTML=l.map(it=>{const m=myst(it),k=it.pin?'wool':KIND[it.id];return '<button class="card'+(it.free?' free':'')+(m?' myst':'')+'" type="button" data-id="'+it.id+'"><i class="fill"></i>'+(k?'<span class="kc k-'+k+'">'+T(KLAB[k])+'</span>':'')
+   +(it.max?'<span class="nn"></span>':'')+'<span class="bl">'+(m?'':BOLT.repeat(it.b||0))+'</span>'
+   +'<svg class="it" viewBox="'+it.vb+'" aria-hidden="true"><use href="#'+(it.id==='robot'?robSym():it.ico)+'" style="color:'+(it.pin?'var(--lilac)':'var(--coral)')+'"/></svg>'
+   +'<span class="pr">'+(it.free?'':SOCK+'<b></b>')+'</span></button>'}).join('');
+  $('shop').querySelectorAll('.card').forEach(b=>b.onclick=()=>buy(b.dataset.id))}
+ $('shop').querySelectorAll('.card').forEach(b=>{const it=SHOP.find(i=>i.id===b.dataset.id),c=price(it),m=b.classList.contains('myst'),f=c?Math.min(1,S.socks/c):1;
+  if(!it.free){const t=m?'?':fmt(c),pb=b.querySelector('.pr b');if(pb.textContent!==t)pb.textContent=t}
+  if(it.max){const nn=b.querySelector('.nn'),t=S.rob?String(S.rob):'';if(nn.textContent!==t)nn.textContent=t}
+  let lab=(it.pin||it.free?'':KLAB[KIND[it.id]]+': ')+(m?'ancora un segreto':it.free?'Basta così':(it.pin?'Gomitolo di lana: ':'')+'compra per '+fmt(c)+' monete');lab=T(lab);if(b.getAttribute('aria-label')!==lab)b.setAttribute('aria-label',lab);
+  b.classList.toggle('can',!m&&!it.free&&S.socks>=c);b.classList.toggle('need',!!it.pin&&S.wool<rate()*4);b.querySelector('.fill').style.transform='scaleY('+f.toFixed(3)+')'})}
+
+/* l'icona della carta comprata vola nella scena: si vede dove va a finire */
+function flyIn(id){if(still())return;const src=document.querySelector('.card[data-id="'+id+'"] .it');if(!src)return;
+ const a=src.getBoundingClientRect(),b=$('scene').getBoundingClientRect(),f=document.createElement('div');f.className='flyer';f.innerHTML=src.outerHTML;document.body.appendChild(f);
+ const x0=a.left+a.width/2-32,y0=a.top+a.height/2-32,x1=b.left+b.width*.62-32,y1=b.top+b.height*.45-32;
+ f.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(1)'},{transform:'translate('+(x0+x1)/2+'px,'+(Math.min(y0,y1)-120)+'px) scale(2)'},{transform:'translate('+x1+'px,'+y1+'px) scale(.4)',opacity:.2}],{duration:650,easing:'ease-in-out'}).onfinish=()=>f.remove()}
+function buy(id){const it=SHOP.find(i=>i.id===id);if(S.end||!it||myst(it))return;wake();
+ if(id==='basta'){enough();return}
+ const c=price(it);if(S.socks<c)return;S.socks-=c;
+ if(it.pin){S.wool+=pack();S.nw++;if(S.out){S.out=0;face('h')}beep(660,.1);beep(880,.12);drawCount();save();return}
+ if(id==='tutto'){S.own.tutto=1;doom();return}
+ flyIn(id);
+ if(it.max)S.rob++;else S.own[id]=1;
+ if(id==='robot')S.auto+=2*S.rm;
+ if(id==='robot2'||id==='robot3'){const m=id==='robot2'?3:8;S.auto+=S.rob*2*(m-S.rm);S.rm=m}
+ S.tap*=it.t||1;S.x*=it.x||1;S.auto+=it.a||0;S.wm*=it.w||1;
+ tune([523,659,784,1046]);buzz(40);flash();
+ drawWorld(id);drawLights();drawCount();drawPanel();face('h');say('sock',it.ok,3200);checkPhase();save()}
+
+/* ===== i finali ===== */
+function doom(){S.end='tutto';wake();shake();$('giftbox').setAttribute('display','none');hideGames();$('gold').innerHTML='';const w=$('world');w.style.opacity=0;
+ setTimeout(()=>{drawWorld();drawLights();w.style.opacity=1;face('s');tune([392,349,330,262]);
+  say('sock','Ecco: tutto è diventato calzini. Tantissimi calzini... ma adesso non c’è più nessuno.',4800);setTimeout(showEnd,4800)},400);save()}
+function enough(){S.end='basta';$('giftbox').setAttribute('display','none');hideGames();$('gold').innerHTML='';drawWorld();drawLights();face('h');tune([523,659,784,1046,784,1046]);say('heart','Va bene! Basta così.',2600,'0 0 40 36');confetti(60);
+ setTimeout(showEnd,2600);save()}
+function showEnd(){S.shown=1;drawPanel();const saved=THINGS.filter(t=>!gone(t[0])).length;
+ const v=(S.end==='tutto'?'Mentre contavi i calzini, Bit ha trasformato tutto il mondo. Ha fatto proprio quello che gli hai chiesto. ':'')
+  +'Bit è un’intelligenza artificiale: impara in fretta e fa tutto quello che chiedi. Ma non sa cosa è importante per te. '
+  +(saved===THINGS.length?'Tu non hai venduto niente del mondo. Bravissimo!':saved?'Hai salvato '+saved+' cose. Il no lo dici tu.':'Il no lo dici tu. Riproviamo?');
+ say(saved?'heart':'sock',S.end==='tutto'?'Mentre contavi i calzini... il mondo è sparito.':'Bit fa quello che chiedi. Il «no» lo dici tu.',0,saved?'0 0 40 36':'',v);save()}
+function drawEnd(){const p=$('panel');if(p.dataset.q==='e'||!S.shown)return;p.dataset.q='e';shelfKey='';
+ const saved=THINGS.filter(t=>!gone(t[0])).length;
+ p.innerHTML='<div class="endrow"><div class="fin" role="img" aria-label="Hai salvato '+saved+' cose su '+THINGS.length+'">'+THINGS.map((t,i)=>{const g=gone(t[0]);
+  return '<span class="tile '+(g?'gone':'ok')+'" style="animation-delay:'+i*.12+'s"><svg class="it" viewBox="'+t[2]+'" aria-hidden="true"><use href="#'+t[1]+'" style="color:var(--coral)"/></svg>'
+   +(g?'<svg class="bd" viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg>':'<svg class="bd" viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>')+'</span>'}).join('')+'</div>'
+  +'<button class="again" id="again" type="button" aria-label="Gioca ancora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button></div>';
+ $('again').onclick=restart}
+const HELLO='Ciao! Sono Bit. Toccami e facciamo calzini! Ogni calzino usa un po’ di lana.';
+function restart(){S=Object.assign(fresh(),{sound:S.sound,it:S.it});$('panel').dataset.q='';shelfKey='';$('hint').removeAttribute('display');$('giftbox').setAttribute('display','none');hideGames();face('n');$('bub').classList.remove('on');
+ drawWorld();drawLights();drawPanel();drawCount();say('sock',HELLO,4000);save()}
+
+/* ===== la borsa: metti dentro i calzini, riprendili quando la linea è in alto ===== */
+const hideGames=()=>['mkbox','grbox'].forEach(i=>$(i).setAttribute('display','none'));
+let mk=null;
+function showMk(){S.mkOn=1;$('mkbox').removeAttribute('display');tune([523,784]);if(!busy())say('chart','La borsa è aperta! Toccala.',2400,'0 0 40 40')}
+function openMk(){if(!S.mkOn||S.end||mk)return;wake();S.mkOn=0;$('mkbox').setAttribute('display','none');
+ mk={p:1,h:[1],inv:0,basis:0,gain:0,t:0,at:0};drawMk();$('mkt').showModal();speak('Metti dentro le monete. Quando la linea sale, riprendile!');
+ // il prezzo sale e scende a caso, un po' più spesso sale
+ mk.iv=setInterval(()=>{mk.t++;mk.p=Math.max(.3,mk.p*(1+(Math.random()-.45)*.12));mk.h.push(mk.p);if(mk.h.length>50)mk.h.shift();drawMk();if(mk.t>=72)$('mkt').close()},250)}
+const mkVal=()=>Math.floor(mk.inv*mk.p);
+function mkPut(){if(!mk||S.socks<2)return;const n=Math.ceil(S.socks/2);S.socks-=n;mk.basis+=n;mk.inv+=n/mk.p;mk.at=mk.p;beep(520,.08);drawCount();drawMk()}
+function mkTake(){if(!mk||!mk.inv)return;const v=mkVal(),g=v-mk.basis;S.socks+=v;if(g>0){S.made+=g;drawPile()}mk.gain+=g;mk.inv=0;mk.basis=0;beep(g>=0?880:240,.12);drawCount();drawMk()}
+function drawMk(){const h=mk.h,lo=Math.min(...h,mk.at||h[0])*.95,hi=Math.max(...h,mk.at||h[0])*1.05,Y=v=>(132-(v-lo)/(hi-lo||1)*124).toFixed(1),X=i=>(4+i*292/49).toFixed(1);
+ const up=h.length<2||h[h.length-1]>=h[h.length-2],x=X(h.length-1),y=Y(h[h.length-1]);
+ $('mkchart').innerHTML=(mk.inv?'<path d="M0 '+Y(mk.at)+'H300" stroke="var(--navy)" stroke-width="2" stroke-dasharray="8 6"/>':'')
+  +'<polyline points="'+h.map((v,i)=>X(i)+','+Y(v)).join(' ')+'" fill="none" stroke="'+(up?'var(--grass-3)':'var(--coral)')+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
+  +'<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(up?'var(--grass-3)':'var(--coral)')+'" stroke="var(--navy)" stroke-width="3"/>';
+ $('mkin').textContent=mk.inv?fmt(mkVal()):'';$('mkbar').style.transform='scaleX('+(1-mk.t/72).toFixed(3)+')';
+ $('mkput').disabled=S.socks<2;$('mktake').disabled=!mk.inv}
+function closeMk(){if(!mk)return;clearInterval(mk.iv);if(mk.inv)mkTake();const g=mk.gain,touched=mk.h.length&&(g||mk.basis||mk.at);mk=null;S.mkT=35+Math.random()*25;
+ if(g>0){face('h');tune([523,659,784,1046]);say('chart','Hai guadagnato '+fmt(g)+' monete!',3200,'0 0 40 40')}
+ else if(g<0){face('s');say('chart','Hai perso '+fmt(-g)+' monete... La borsa a volte scende.',3600,'0 0 40 40');setTimeout(()=>face('n'),3600)}
+ else say('chart',touched?'Pari! Né guadagnato, né perso.':'La prossima volta metti dentro qualche moneta!',3000,'0 0 40 40');save()}
+
+/* ===== il gioco di Grigio: dividere o prendere tutto? Tre partite, ogni volta un Grigio diverso ===== */
+const GRIGI=[['copione','Grigio fa come te: se tu dividi, divide anche lui.'],['gentile','Questo Grigio divide sempre. Che amico!'],['furbo','Questo Grigio prende sempre tutto. Con lui stai attento!']];
+const CHO={s:'<svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>',t:'<svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>'};
+let dl=null;
+function showGr(){S.grOn=1;$('grbox').removeAttribute('display');tune([392,523,659]);if(!busy())say('grigio','Arriva Grigio! Vuole giocare. Toccalo!',2600,'0 0 60 70')}
+function openGr(){if(!S.grOn||S.end||dl)return;wake();S.grOn=0;$('grbox').setAttribute('display','none');
+ dl={k:GRIGI[S.gm%3][0],r:0,last:'s',tot:0,b:Math.max(20,Math.round(rate()*8))};
+ drawDl('Facciamo calzini insieme. Poi: li dividiamo, o prendi tutto tu?');$('dlg').showModal()}
+function drawDl(t,me,him){$('dltxt').textContent=t;speak(t);$('dldots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<dl.r));
+ $('dlsum').textContent=dl.tot?'+'+fmt(dl.tot):'';$('chB').innerHTML=me?CHO[me]:'';$('chG').innerHTML=him?CHO[him]:'';
+ $('dlshare').disabled=$('dltake').disabled=dl.r>=3}
+function play(me){if(!dl||dl.r>=3)return;
+ const him=dl.k==='gentile'?'s':dl.k==='furbo'?'t':dl.last;dl.last=me;
+ // tutti e due dividono 3, chi prende mentre l'altro divide 5, tutti e due prendono 1, chi divide mentre l'altro prende 0
+ const g=me==='s'?(him==='s'?3:0):(him==='s'?5:1),n=g*dl.b;dl.r++;dl.tot+=n;if(n){S.socks+=n;S.earn+=n;drawCount()}
+ tune(g>=3?[659,784,1046]:g?[440,392]:[330,262]);
+ const t=me==='s'?(him==='s'?'Avete diviso tutti e due: tanti calzini per tutti!':'Grigio ha preso tutto. Tu sei rimasto senza!')
+  :(him==='s'?'Hai preso tutto tu! Grigio è rimasto senza... è triste.':'Avete preso tutti e due: litigando, pochi calzini.');
+ drawDl(dl.r<3?t:t+' '+GRIGI[S.gm%3][1],me,him)}
+function closeGr(){if(!dl)return;if(dl.r)S.gm++;dl=null;S.grT=55;save()}
+
+/* ===== l'album ===== */
+function openAlbum(){$('acount').textContent=S.album.length+' su '+PAT.length;
+ $('agrid').innerHTML=PAT.map(p=>{const has=S.album.includes(p[0]);return '<span class="acell'+(has?'':' miss')+'" role="img" aria-label="'+(has?p[1]:'Ancora da trovare')+'"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#p-'+p[0]+'"/></svg></span>'}).join('');
+ $('album').showModal()}
+
+/* ===== il tempo: robot e fabbriche lavorano da soli, il turbo scade, il calzino d'oro passa ===== */
+let acc=0,vis=0,sellAcc=0,hintT=20;
+// più alto il prezzo, molta meno gente compra: il prezzo migliore è a metà (2-3 monete), troppo alto rende meno
+const demand=()=>(yes('droni')?3:2)*rate()/S.pr**1.5;
+function sell(){if(!yes('pubblicita'))return;sellAcc+=demand()*.1;const n=Math.min(Math.floor(sellAcc),Math.floor(S.stock));if(n>0){sellAcc-=n;S.stock-=n;S.socks+=n*S.pr;S.earn+=n*S.pr}if(sellAcc>S.stock+1)sellAcc=0;
+ // due consigli di Bit, pochi in tutto: troppa roba ferma o tutto venduto subito
+ if((hintT-=.1)<=0&&S.ph<6&&!busy()){hintT=30;if(S.stock>demand()*15){S.ph++;say('stall',T('Tanti calzini fermi al banco! Abbassa il prezzo.'),3000,'0 0 80 96')}else if(S.stock<2&&S.pr<9&&S.made>400){S.ph++;say('stall','Li comprano tutti subito! Prova ad alzare il prezzo.',3000,'0 0 80 96')}}}
+function autoWool(){if(!yes('wbuy')||!S.wa||S.wool>=rate()*3+1)return;const c=price(SHOP[0]);if(S.socks<c)return;S.socks-=c;S.wool+=pack();S.nw++;if(S.out){S.out=0;face('h')}}
+setInterval(()=>{if(S.end)return;
+ if(worldKey!==wkey())drawWorld();
+ if(!sleeping&&!S.gift&&performance.now()-lastAct>8000)sleep();
+ if(S.boost>0)S.boost=Math.max(0,S.boost-.1);
+ if(S.auto){acc+=S.auto*S.x*turbo()*.1;const n=Math.floor(acc);if(n){acc-=n;produce(n)}
+  if(S.wool>=1&&++vis%3===0){const src=[[286,330]].concat(Array.from({length:S.rob},(_,i)=>[380+i*28,i%2?400:384]),yes('fab')?[[530,170]]:[],yes('giochi')?[[650,240]]:[]);const s=src[(vis/3)%src.length|0];toPile(s[0],s[1])}}
+ sell();autoWool();
+ if(!S.gift&&S.made-S.gFrom>=S.gNeed){S.gift=1;showGift()}
+ if(yes('borsa')&&!S.mkOn&&!mk&&(S.mkT-=.1)<=0)showMk();
+ if(yes('patto')&&!S.grOn&&!dl&&S.gm<3&&(S.grT-=.1)<=0)showGr();
+ if((goldT-=.1)<=0&&S.made>20){goldT=18+Math.random()*22;spawnGold()}
+ // la prima volta che puoi comprare, Bit te lo fa notare
+ if(!S.told&&S.socks>=8){S.told=1;say('hand','Guarda sotto! Con le monete puoi comprare.',2800,'0 0 40 48')}
+ speedTick();drawCount();drawPanel()},100);
+setInterval(save,1000);
+
+$('tap').addEventListener('pointerdown',e=>{e.preventDefault();work(e)});
+$('tap').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();work()}});
+$('giftbox').addEventListener('pointerdown',e=>{e.preventDefault();openGift()});
+[['mkbox',openMk],['grbox',openGr]].forEach(([id,f])=>{$(id).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+$('mkput').onclick=mkPut;$('mktake').onclick=mkTake;$('mkclose').onclick=()=>$('mkt').close();$('mkt').addEventListener('close',closeMk);
+$('dlshare').onclick=()=>play('s');$('dltake').onclick=()=>play('t');$('dlclose').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',closeGr);
+$('giftbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+$('alb').addEventListener('click',openAlbum);
+$('wool').addEventListener('click',()=>{if(!yes('wbuy'))return;S.wa=S.wa?0:1;beep(S.wa?880:330,.08);say('ball',S.wa?'Compra-lana acceso.':'Compra-lana spento.',1600,'0 0 40 40');save()});
+$('aclose').addEventListener('click',()=>$('album').close());
+$('snd').addEventListener('click',()=>{S.sound=S.sound?0:1;$('snd').setAttribute('aria-pressed',!!S.sound);if(!S.sound&&window.speechSynthesis)speechSynthesis.cancel();else beep(660);save()});
+$('snd').setAttribute('aria-pressed',!!S.sound);
+
+// testi fissi della pagina: si tengono gli originali per poter cambiare prodotto quante volte si vuole
+const STAT=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/alzin|omitol|[Ll]ana/.test(n.nodeValue))STAT.push([n,'t',n.nodeValue]);
+ document.querySelectorAll('[aria-label]').forEach(e=>{const v=e.getAttribute('aria-label');if(/alzin|omitol|[Ll]ana/.test(v))STAT.push([e,'a',v])})}
+const SYM0=[$('sock').innerHTML,$('ball').innerHTML],TITLE0=document.title;
+function applyProd(){const p=PR();$('sock').innerHTML=p.sym||SYM0[0];$('ball').innerHTML=p.mat||SYM0[1];STAT.forEach(([e,k,v])=>k==='t'?e.nodeValue=T(v):e.setAttribute('aria-label',T(v)));document.title=T(TITLE0);shelfKey='';lastW='';}
+function openProd(){$('pgrid').innerHTML=Object.entries(PRODS).map(([k,v])=>'<button class="gbtn" type="button" data-p="'+k+'" aria-pressed="'+(PR()===v)+'"><svg viewBox="0 0 40 50" aria-hidden="true">'+(v.sym||SYM0[0]).replace(/currentColor/g,'var(--coral)')+'</svg>'+v.n+'</button>').join('');
+ $('pgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.it=b.dataset.p;applyProd();$('prod').close();tune([523,659,784]);say('sock','Ora facciamo calzini!',2400);save()});
+ if($('album').open)$('album').close();$('prod').showModal()}
+$('chg').addEventListener('click',openProd);$('pclose').addEventListener('click',()=>$('prod').close());
+applyProd();
+drawWorld();drawLights();drawCount();
+if(!S.it&&!S.made)setTimeout(openProd,600);
+if(S.taps>=3)$('hint').setAttribute('display','none');
+if(S.gift)$('giftbox').removeAttribute('display');
+if(S.mkOn&&!S.end)$('mkbox').removeAttribute('display');if(S.grOn&&!S.end)$('grbox').removeAttribute('display');
+if(S.end){face(S.end==='tutto'?'s':'h');S.shown=1;drawPanel()}
+else{drawPanel();if(!S.made)say('sock',HELLO,4000)}
+window.__bit={showMk,showGr,mkPut,mkTake,play,sleep,wake,S:()=>S,work,add,buy,restart,openGift,spawnGold};
+</script>
+</body>
+</html>

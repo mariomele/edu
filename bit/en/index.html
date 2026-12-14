@@ -339,7 +339,7 @@ body[data-st="3"] .mbot,body[data-st="4"] .mbot{animation:hover 1.6s var(--ease-
 #items .chip:hover svg{animation:hop .3s var(--ease-out) infinite alternate}
 #items .chip.on{transform:scale(1.03)}#items .chip.on svg{animation:hop .4s var(--ease-out) infinite alternate}
 .lvb{position:relative;overflow:hidden;animation:rise .5s var(--ease-out) both}
-#lvl .lvb:nth-child(1){animation-delay:.55s}#lvl .lvb:nth-child(2){animation-delay:.68s}#lvl .lvb:nth-child(3){animation-delay:.81s}
+a.lvb{text-decoration:none}#lvl .lvb:nth-child(1){animation-delay:.42s}#lvl .lvb:nth-child(2){animation-delay:.68s}#lvl .lvb:nth-child(3){animation-delay:.81s}
 .lvb::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,color-mix(in oklch,white 65%,transparent) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
 .lvb:hover::after{transition:transform .6s var(--ease-out);transform:translateX(110%)}
 .lvb.rec{animation:rise .5s .81s var(--ease-out) both,pulse 2s 1.6s var(--ease-in-out) infinite}
@@ -635,7 +635,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #bit:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 /* computer: i tre livelli in fila, tutto visibile senza scorrere */
 @media(min-width:720px) and (max-height:860px){.logo{font-size:64px}.shero>svg{width:172px;height:auto}}
-@media(min-width:720px){.splash{width:min(100%,760px)}.splash .box{max-width:none}.lvs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvs .lvb{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:2px}.lvs .lvb .socks{grid-row:auto;margin-bottom:var(--sp-1)}}
+@media(min-width:720px){.splash{width:min(100%,760px)}.splash .box{max-width:none}.lvs{grid-template-columns:repeat(4,minmax(0,1fr))}.lvs .lvb{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:2px}.lvs .lvb .socks{grid-row:auto;margin-bottom:var(--sp-1)}}
 @media(prefers-reduced-motion:reduce){.quadro::before,.quadro::after{transition:none}}
 /* fase Terra: la catena dei droni, chi fa cosa e cosa manca */
 .pwc{display:block}.pwc .tot{display:block;margin-top:var(--sp-3)}
@@ -1077,6 +1077,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <div class="chips" id="items" style="margin:0 0 var(--sp-4)"></div>
   <h2>Pick a level</h2>
   <div class="lvs">
+    <a class="lvb" href="https://mariomele.github.io/edu/bit/baby/" hreflang="it"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--lilac)"/></svg></span><b>Baby</b><span>For the littlest (in Italian)</span><small>Played by tapping: Bit talks, shows everything and sometimes asks «may I?».</small></a>
     <button class="lvb" data-act="lv" data-arg="easy"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mint)"/></svg></span><b>Easy</b><span>Up to age 8</span><small>Bit is fast, always gives you a tip and discovers ideas about AI with you.</small></button>
     <button class="lvb" data-act="lv" data-arg="medium"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--aqua)"/></svg><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--aqua)"/></svg></span><b>Medium</b><span>Up to age 16</span><small>Slower pace, a few tips and lots of ideas to discover.</small></button>
     <button class="lvb rec" data-act="lv" data-arg="high"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg></span><span class="badge">Recommended</span><b>Hard</b><span>Age 16 and up</span><small>The full game, no tips.</small></button>
