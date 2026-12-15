@@ -272,7 +272,7 @@ dialog::backdrop{background:var(--shade)}
   <div class="count" id="count" role="status" aria-label="Monete"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><span class="cn"><b id="num">0</b><small id="rps"></small></span></div>
   <div class="wool" id="wool" role="status" aria-label="Lana"><svg viewBox="0 0 40 40" aria-hidden="true"><use id="wball" href="#ball" style="color:var(--lilac)"/></svg><b id="wnum">60</b><i class="wbar"><i id="wfill"></i></i></div>
   <button class="ib" id="alb" type="button" aria-label="Album dei calzini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h5"/></svg></button>
-  <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="Suoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--navy)"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button>
+  <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="Musica e suoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--navy)"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button>
  </div>
 
  <div class="board" id="board">
@@ -410,6 +410,21 @@ const col=()=>COLORS[Math.random()*COLORS.length|0];
 let AC;
 function beep(f,d=.12,type='triangle',v=.15){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const tune=n=>n.forEach((f,i)=>setTimeout(()=>beep(f,.18),i*120));
+/* musica: una ninna nanna pentatonica che cambia tono e passo a ogni livello; segue lo stesso tasto dei suoni */
+const SONG=[[0,2,4,7,4,2,0,-1],[4,7,9,7,4,2,4,-1],[0,4,7,9,7,4,2,0],[2,4,2,0,-3,0,2,-1]],MK={1:[60,92],2:[62,100],3:[65,108],4:[57,84]};
+let mg2,mt2=0,ms2=0;
+function music(){if(!S.sound){if(mg2)mg2.gain.setTargetAtTime(0,AC.currentTime,.3);return}
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}if(AC.state!=='running'){AC.resume().catch(()=>{});return}
+ if(!mg2){mg2=AC.createGain();mg2.gain.value=0;mg2.connect(AC.destination);mt2=AC.currentTime}
+ mg2.gain.setTargetAtTime(.05,AC.currentTime,.4);const[key,bpm]=MK[S.phase]||MK[1],e=60/bpm/2,PT=[0,2,4,7,9];
+ const n=(o,m,d,v,w)=>{const os=AC.createOscillator(),g=AC.createGain();os.type=w;os.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(0,o);g.gain.linearRampToValueAtTime(v,o+.02);g.gain.exponentialRampToValueAtTime(.001,o+d);os.connect(g);g.connect(mg2);os.start(o);os.stop(o+d+.05)};
+ if(mt2<AC.currentTime)mt2=AC.currentTime+.05;
+ while(mt2<AC.currentTime+.5){const bar=Math.floor(ms2/8)%SONG.length,p=ms2%8,st=SONG[bar][p];
+  if(st>=0)n(mt2,key+12+st,e*1.8,.5,'triangle');
+  if(p===0)n(mt2,key-12+[0,9,5,7][bar],e*7,.6,'sine');if(p===4)n(mt2,key-5+[0,9,5,7][bar],e*3,.3,'sine');
+  if(p%2&&S.phase>=2)n(mt2,key+24+PT[(ms2*3)%5],e*.4,.12,'sine');
+  mt2+=e;ms2++}}
+setInterval(music,200);
 function speak(t){if(!S.sound||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(T(t));u.lang='it-IT';u.rate=.95;u.pitch=1.4;speechSynthesis.speak(u)}catch(e){}}
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 let bubT;
@@ -785,7 +800,7 @@ $('giftbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.p
 $('alb').addEventListener('click',openAlbum);
 $('wool').addEventListener('click',()=>{if(!yes('wbuy'))return;S.wa=S.wa?0:1;beep(S.wa?880:330,.08);say('ball',S.wa?'Compra-lana acceso.':'Compra-lana spento.',1600,'0 0 40 40');save()});
 $('aclose').addEventListener('click',()=>$('album').close());
-$('snd').addEventListener('click',()=>{S.sound=S.sound?0:1;$('snd').setAttribute('aria-pressed',!!S.sound);if(!S.sound&&window.speechSynthesis)speechSynthesis.cancel();else beep(660);save()});
+$('snd').addEventListener('click',()=>{S.sound=S.sound?0:1;music();$('snd').setAttribute('aria-pressed',!!S.sound);if(!S.sound&&window.speechSynthesis)speechSynthesis.cancel();else beep(660);save()});
 $('snd').setAttribute('aria-pressed',!!S.sound);
 
 // testi fissi della pagina: si tengono gli originali per poter cambiare prodotto quante volte si vuole
