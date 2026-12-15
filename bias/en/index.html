@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mind's Funfair</title>
+<meta name="claude:search" content="Educational game about the cognitive biases studied by Daniel Kahneman, Amos Tversky and Dan Ariely: anchoring, the framing effect, sunk costs, the decoy effect, the power of free and the IKEA effect. A barker in a top hat runs four booths at a funfair, a rigged number wheel, six signs to judge, a plush-toy claw machine and a sweet stall with paper frogs to fold; first he tricks you, then he uses your own answers to show you how he did it. Red-striped big top, yellow signs and fairground illustrations.">
+<meta name="description" content="Four booths that trick you and then show you how: anchoring, the framing effect, sunk costs and Dan Ariely's pricing tricks, the mind's tricks discovered by Kahneman, Tversky and Ariely.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/bias/">
+<link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/bias/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learning by playing">
+<meta property="og:title" content="The Mind's Funfair">
+<meta property="og:description" content="Anchoring, framing, sunk costs, decoys and free stuff: four booths that trick you and then reveal the trick.">
+<meta property="og:url" content="https://mariomele.github.io/edu/bias/en/">
+<meta property="og:image" content="https://mariomele.github.io/edu/bias/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Professor Shortcut with a top hat in front of the booths of a red-striped funfair, next to the words The Mind's Funfair.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* English version of ../index.html: change both together.
+   VOICE: un imbonitore simpatico e sfacciato; le spiegazioni sono quelle vere degli esperimenti
+   IDEA: un luna park sotto il tendone: ogni bias è una bancarella, ogni bancarella ha un trucco
+   PICTURE: il Professor Scorciatoia davanti alle tre bancarelle; dentro, la macchina di ogni gioco
+   COLOUR and TYPE: tendone rosso a strisce, cartelli gialli, turchese per chi resiste; Fredoka + Nunito come gli altri giochi edu */
+:root{color-scheme:light dark;--bg:light-dark(#d4372a,#3d1210);--stripe:light-dark(#c62f23,#34100e);--panel:light-dark(#fff,#241514);--ink:light-dark(#1d1412,#fbeee9);--soft:light-dark(#6b5650,#c9aaa2);--line:light-dark(#f0e0db,#4a2c28);--tint:light-dark(#fdf0ea,#33201e);--on:#1d1412;--y:#ffcc33;--y-d:#c9960a;--tq:#1fb5a3;--tq-d:#137c70;--tqi:light-dark(#0f7d70,#5fe0cf);--red:#e5412f;--red-d:#9a2a1e;--redi:light-dark(#c42f23,#ff8a7a);--shade:#00000038;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-pop:cubic-bezier(.3,1.7,.5,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:repeating-linear-gradient(90deg,var(--bg) 0 64px,var(--stripe) 64px 128px);background-color:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(32px,4.6vw,52px);color:#fff}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px}h4{font-size:18px}
+p{margin:0 0 .7em}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:#00000026}
+.logo{display:flex;gap:10px;align-items:center;font:700 22px/1.3 Fredoka,sans-serif;color:#fff;text-decoration:none}.logo svg{width:40px;height:40px}
+nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+nav a{color:#fff;text-decoration:none;font:800 16px Nunito,sans-serif;padding:8px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.lang{color:#fff;font:800 15px Nunito,sans-serif;text-decoration:none;border:2px solid #ffffff80;border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}.lang:hover{background:#ffffff26}
+nav a.on{background:var(--y);color:var(--on)}nav a:not(.on):hover{background:#ffffff26}
+@media(max-width:820px){nav{flex-basis:100%}nav a{padding:8px 10px;font-size:15px}}
+main{flex:1}
+.wrap{width:min(100% - 32px,1180px);margin:0 auto;padding:10px 0 40px}
+.lead{color:#ffeae4;font-size:18px;max-width:62ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:16px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border-radius:26px;padding:20px;padding:clamp(16px,2.4vw,28px);box-shadow:0 8px 0 var(--shade)}
+.btn{--sh:var(--y-d);font:700 18px/1.3 Fredoka,sans-serif;border:0;border-radius:16px;padding:12px 20px;min-height:50px;background:var(--y);color:var(--on);box-shadow:0 5px 0 var(--sh);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .16s var(--ease-out)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
+.btn:disabled{cursor:default;transform:none;opacity:.5}
+.btn.alt{--sh:var(--line);background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+.btn.tq{--sh:var(--tq-d);background:var(--tq);color:#03241f}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.cta .btn{flex:1 1 auto}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.kick{color:var(--soft);font-weight:800;font-size:15px;margin:0 0 4px}
+.note{background:light-dark(#fff4cc,#3b2c12);border-radius:14px;padding:12px 16px;font-size:16px}
+.msg{font-weight:800;min-height:1.5em;margin:8px 0 0;color:var(--redi)}
+.opts{display:grid;gap:10px;margin:12px 0}.opts .btn{justify-content:flex-start;text-align:left;font:600 17px/1.35 Nunito,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input{font:700 22px/1.3 Fredoka,sans-serif;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--tint);color:var(--ink);width:9em;min-height:52px}
+input:focus{border-color:var(--y);outline:0}
+label{font-weight:800;display:block;margin-bottom:6px}
+.pill{display:inline-block;padding:6px 13px;border-radius:999px;font-weight:800;font-size:14px;background:var(--tint)}
+.pill.c{background:var(--red);color:#fff}.pill.r{background:var(--tq);color:#03241f}
+/* il professore che parla */
+.prof{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:end;margin-bottom:14px}
+.prof svg{width:78px;height:128px}
+.bub{background:var(--tint);border-radius:20px 20px 20px 4px;padding:12px 16px;font-weight:700;margin:0}
+.stamp{display:inline-block;font:700 clamp(30px,5vw,46px)/1 Fredoka,sans-serif;color:var(--redi);border:5px solid currentColor;border-radius:16px;padding:8px 18px;transform:rotate(-4deg);margin:6px 0 16px;animation:pop .5s var(--ease-pop)}
+.stamp.ok{color:var(--tqi)}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-top:20px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.fair{width:100%;height:auto;display:block}
+.fair a{cursor:pointer}.fair a:hover .bo,.fair a:focus .bo{transform:translateY(-6px)}.bo{transition:transform .2s var(--ease-out)}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
+@media(max-width:1000px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.levels{grid-template-columns:minmax(0,1fr)}}
+.lv{background:var(--panel);border-radius:22px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 8px 0 var(--shade);display:flex;flex-direction:column;gap:6px;transition:transform .16s var(--ease-out)}
+.lv:hover{transform:translateY(-4px) rotate(-.6deg)}
+.lv .no{font:700 44px/1 Fredoka,sans-serif;color:var(--y);text-shadow:0 3px 0 var(--y-d)}
+.lv .who{font-size:15px;color:var(--soft);font-weight:800}
+.tick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+@media(max-width:760px){.tick{grid-template-columns:minmax(0,1fr)}}
+.q{font-size:20px;font-weight:700}
+/* ruota: il Contanumeri */
+.stage{display:grid;place-items:center;min-height:300px;background:var(--tint)}
+.cn{background:var(--y);border-radius:30px 30px 18px 18px;padding:16px 18px 20px;box-shadow:0 8px 0 var(--y-d);text-align:center;max-width:100%}
+.cn .pl{display:inline-block;background:var(--red);color:#fff;font:700 20px Fredoka,sans-serif;padding:4px 16px;border-radius:999px;margin-bottom:12px}
+.lights{height:12px;margin:0 6px 12px;background:radial-gradient(circle,#fff 3px,#ff8a7a 4px,transparent 5px) 0 0/20px 12px}
+.reels{display:flex;gap:8px;background:#2a1a12;padding:14px;border-radius:16px;justify-content:center}
+.reel{width:clamp(40px,8.5vw,62px);height:clamp(62px,12vw,90px);background:#fffdf7;color:#1d1412;border-radius:10px;font:700 clamp(38px,7.4vw,60px)/1 Fredoka,sans-serif;display:grid;place-items:center;box-shadow:inset 0 7px 8px #0003,inset 0 -7px 8px #0003}
+.reel.off{color:#e4d8d2}
+.cn .u{font:700 18px Fredoka,sans-serif;margin-top:10px;color:var(--on);min-height:1.2em}
+/* risultati */
+.rev{margin-top:22px}
+.rev .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.rev .top2{grid-template-columns:minmax(0,1fr)}}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 14px}
+.big2 div{background:var(--tint);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px}
+.big2 b{display:block;font:700 clamp(34px,5vw,46px)/1.05 Fredoka,sans-serif}
+.big2 .hi b{color:var(--redi)}.big2 .lo b{color:var(--tqi)}
+.dev{display:grid;gap:12px}
+.dev p{margin:0 0 4px;font-size:15px}
+.trk{position:relative;height:24px;background:var(--tint);border-radius:8px}
+.trk::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.trk i{position:absolute;top:4px;bottom:4px;border-radius:6px}
+.hi-c{color:var(--redi);font-weight:800}.lo-c{color:var(--tqi);font-weight:800}
+.trk i.hi{background:var(--red)}.trk i.lo{background:var(--tq)}
+.studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
+.study{background:var(--tint);border-radius:18px;padding:14px 16px}
+.study p{font-size:15px}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:800;margin-top:6px}
+.bar i{display:block;height:20px;border-radius:7px;width:var(--w);background:var(--y)}
+.bar i.hi{background:var(--red)}.bar i.lo{background:var(--tq)}
+.bar b{font:700 17px Fredoka,sans-serif;white-space:nowrap}
+h3.sec{margin-top:22px}
+.defend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:light-dark(#e2f7f3,#123a35);border-radius:18px;padding:14px 18px;margin-top:16px}
+.defend b.k{font:700 34px/1 Fredoka,sans-serif;color:var(--tqi)}
+/* vetrine: i cartelli */
+.sign{background:var(--y);color:var(--on);border-radius:22px;padding:22px 24px 26px;box-shadow:0 8px 0 var(--y-d);transform:rotate(-1.5deg);max-width:440px;width:100%;text-align:center;position:relative}
+.sign::before,.sign::after{content:"";position:absolute;top:-34px;width:4px;height:34px;background:var(--ink)}
+.sign::before{left:22%}.sign::after{right:22%}
+.sign .shop{font:700 17px/1.3 Fredoka,sans-serif;background:#fff;border-radius:999px;display:inline-block;padding:4px 14px;margin-bottom:12px}
+.sign .claim{font:700 clamp(30px,4.6vw,42px)/1.08 Fredoka,sans-serif;text-wrap:balance}
+.stage .sign{margin-top:34px}
+.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
+.rate .btn{padding:10px 0;font-size:22px}
+.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--soft);margin-top:6px}
+.pairs{display:grid;gap:14px;margin-top:12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;padding-bottom:14px;border-bottom:2px solid var(--line)}
+.pair .eq{font:700 34px/1 Fredoka,sans-serif;align-self:center}
+.pair .cd{background:var(--tint);border-radius:14px;padding:10px 12px;font-size:15px}
+.pair .cd b{font-family:Fredoka,sans-serif;font-size:18px;display:block;line-height:1.3}
+.pair .res{grid-column:1/-1;font-weight:800;font-size:15px;margin:0}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.pair .eq{justify-self:center}}
+.stars{color:var(--y-d);font-size:18px;letter-spacing:1px}
+/* dolci: la rana di carta */
+.fr{margin:0;text-align:center}.frog{width:min(100%,240px);height:auto;display:block;margin:0 auto}
+.fr figcaption{font:700 20px/1.3 Fredoka,sans-serif;margin-top:6px}
+/* gru */
+.gru{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
+.mv{transition:transform .9s cubic-bezier(.45,0,.3,1)}
+.pr{transition:transform .25s;transform-box:fill-box}
+#pl{transform-origin:right top}#pr{transform-origin:left top}
+#cl.open #pl{transform:rotate(28deg)}#cl.open #pr{transform:rotate(-28deg)}
+.meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;margin:4px 0 12px}
+.meter div{background:var(--tint);border-radius:14px;padding:8px 6px;font-size:14px;font-weight:800}
+.meter b{display:block;font:700 30px/1.1 Fredoka,sans-serif}
+.meter .over b{color:var(--redi)}
+.limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.coins{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.coin{width:26px;height:26px;border-radius:50%;background:var(--y);border:3px solid var(--y-d)}
+.coin.x{background:var(--red);border-color:var(--red-d)}.coin.e{background:none;border-style:dashed}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:800;color:var(--soft)}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--y)}
+.leg .x::before{background:var(--red)}.leg .e::before{background:none;border:2px dashed var(--y-d)}
+/* svelato */
+.tally{display:grid;gap:10px;margin-top:12px}
+.tl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--tint);border-radius:16px;padding:12px 16px}
+.tl-row b{font-family:Fredoka,sans-serif;font-size:19px}
+.tl-row a{color:inherit}
+.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+@media(max-width:600px){.sys{grid-template-columns:minmax(0,1fr)}}
+.sys div{border-radius:18px;padding:14px 18px}
+.sys .s1{background:var(--y);color:var(--on)}.sys .s2{background:var(--tq);color:#03241f}
+.sys b{font:700 26px Fredoka,sans-serif;display:block}
+.ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:2px solid var(--line)}
+.ev .yr{font:700 26px/1.1 Fredoka,sans-serif;color:var(--redi)}
+.ev p{margin:0}
+h2.white{color:#fff;margin-top:34px}
+footer{color:#ffffffc0;padding:22px;text-align:center;font-size:14px}footer a{color:#fff}
+.pop{animation:pop .45s var(--ease-pop)}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.stamp.ok,.stamp{transform-origin:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="prof" viewBox="0 0 140 230">
+  <ellipse cx="70" cy="224" rx="48" ry="6" fill="#00000033"/>
+  <rect x="52" y="168" width="14" height="52" rx="5" fill="#2a1a17"/><rect x="74" y="168" width="14" height="52" rx="5" fill="#2a1a17"/>
+  <ellipse cx="56" cy="220" rx="13" ry="6" fill="#1d1412"/><ellipse cx="86" cy="220" rx="13" ry="6" fill="#1d1412"/>
+  <path d="M36 122 Q20 108 14 88" stroke="#c62f23" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="14" cy="84" r="8" fill="#f6c9a6"/>
+  <path d="M34 118 Q70 102 106 118 L114 180 Q70 192 26 180 Z" fill="#e5412f"/>
+  <path d="M46 116 L44 182 M58 110 L58 186 M82 110 L82 186 M94 116 L96 182" stroke="#ffffff55" stroke-width="4"/>
+  <path d="M70 112 L57 148 L70 178 L83 148 Z" fill="#fff"/>
+  <circle cx="70" cy="140" r="2.6" fill="#1d1412"/><circle cx="70" cy="154" r="2.6" fill="#1d1412"/>
+  <path d="M58 110 L70 117 L58 124 Z M82 110 L70 117 L82 124 Z" fill="#ffcc33"/><circle cx="70" cy="117" r="3.5" fill="#c9960a"/>
+  <path d="M106 122 Q122 138 120 158" stroke="#c62f23" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="120" cy="160" r="8" fill="#f6c9a6"/>
+  <path d="M124 222 L120 150 Q119 138 110 140" stroke="#1d1412" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <circle cx="41" cy="80" r="6" fill="#efb893"/><circle cx="99" cy="80" r="6" fill="#efb893"/>
+  <circle cx="70" cy="78" r="30" fill="#f6c9a6"/>
+  <path d="M54 66 Q60 62 66 66" stroke="#3a2520" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 62 Q81 56 88 62" stroke="#3a2520" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="74" r="3.6" fill="#1d1412"/><circle cx="81" cy="73" r="3.6" fill="#1d1412"/>
+  <circle cx="81" cy="73" r="9" fill="#ffffff44" stroke="#c9960a" stroke-width="2.6"/><path d="M89 78 Q98 98 92 116" stroke="#c9960a" stroke-width="1.6" fill="none"/>
+  <ellipse cx="70" cy="85" rx="5" ry="6" fill="#e9a785"/>
+  <path d="M70 92 C61 86 49 88 45 95 C42 101 35 99 36 92 C40 99 51 98 58 96 C64 95 68 95.5 70 96 C72 95.5 76 95 82 96 C89 98 100 99 104 92 C105 99 98 101 95 95 C91 88 79 86 70 92Z" fill="#3a2520"/>
+  <path d="M62 101 Q70 107 79 100" stroke="#3a2520" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <rect x="44" y="8" width="52" height="42" rx="4" fill="#1d1412"/><rect x="44" y="36" width="52" height="8" fill="#ffcc33"/><ellipse cx="70" cy="50" rx="40" ry="7" fill="#1d1412"/>
+ </symbol>
+</svg>
+<header class="top">
+  <a class="logo" href="#inizio"><svg viewBox="0 0 140 120" aria-hidden="true"><use href="#prof" x="0" y="0" width="140" height="230"/></svg>The Mind's Funfair</a>
+  <nav id="nav"></nav>
+  <a class="lang" href="https://mariomele.github.io/edu/bias/" lang="it" hreflang="it" aria-label="Italiano">IT</a>
+</header>
+<main>
+
+<section class="view" id="v-inizio">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Professor Shortcut wants to fool you.</h1>
+    <p class="lead">He has four booths and a trick for each one. Play, fall for it, and at the end he reveals how he did it, with your own answers right in front of you. These are the mind's tricks discovered by Daniel Kahneman and Amos Tversky, plus the pricing tricks studied by Dan Ariely: they work on everyone, scientists included.</p>
+    <div class="cta"><button class="btn" id="go-tk">Buy a ticket</button><a class="btn alt" href="#svelato">How it ends</a></div>
+   </div>
+   <svg class="fair" viewBox="0 0 800 430" role="img" aria-label="Professor Shortcut in his top hat in front of four booths: the Number Wheel, the Signs, the Claw and the Sweet Stall">
+    <path d="M0 40 Q200 95 400 40 T800 40" stroke="#1d1412" stroke-width="2" fill="none"/>
+    <g fill="#ffcc33"><circle cx="40" cy="50" r="7"/><circle cx="110" cy="62" r="7"/><circle cx="180" cy="67" r="7"/><circle cx="250" cy="66" r="7"/><circle cx="320" cy="58" r="7"/><circle cx="460" cy="26" r="7"/><circle cx="530" cy="16" r="7"/><circle cx="600" cy="13" r="7"/><circle cx="670" cy="16" r="7"/><circle cx="740" cy="26" r="7"/></g>
+    <ellipse cx="480" cy="408" rx="310" ry="16" fill="#00000030"/>
+    <a href="#ruota" aria-label="Booth 1: the Number Wheel"><g class="bo" transform="translate(190 120)">
+     <rect x="8" y="40" width="9" height="250" fill="#5b3a2e"/><rect x="113" y="40" width="9" height="250" fill="#5b3a2e"/>
+     <path d="M-8 42 L65 0 L138 42 Z" fill="#1fb5a3"/><rect x="-6" y="40" width="142" height="28" fill="#ffcc33"/>
+     <g fill="#1fb5a3"><circle cx="6" cy="68" r="12"/><circle cx="42" cy="68" r="12"/><circle cx="78" cy="68" r="12"/><circle cx="114" cy="68" r="12"/></g>
+     <g fill="#fff"><circle cx="24" cy="68" r="12"/><circle cx="60" cy="68" r="12"/><circle cx="96" cy="68" r="12"/><circle cx="132" cy="68" r="12"/></g>
+     <circle cx="65" cy="150" r="44" fill="#ffcc33" stroke="#1d1412" stroke-width="4"/>
+     <circle cx="65" cy="150" r="22" fill="none" stroke="#e5412f" stroke-width="44" stroke-dasharray="17.3 17.3"/>
+     <circle cx="65" cy="150" r="8" fill="#1d1412"/><path d="M65 98 L57 86 L73 86 Z" fill="#1d1412"/>
+     <rect x="-6" y="210" width="142" height="80" rx="6" fill="#fff"/><rect x="-6" y="210" width="142" height="14" fill="#e5412f"/>
+     <text x="65" y="262" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1d1412">The Wheel</text>
+    </g></a>
+    <a href="#vetrine" aria-label="Booth 2: the Signs"><g class="bo" transform="translate(345 140)">
+     <rect x="8" y="40" width="9" height="230" fill="#5b3a2e"/><rect x="113" y="40" width="9" height="230" fill="#5b3a2e"/>
+     <path d="M-8 42 L65 0 L138 42 Z" fill="#ffcc33"/><rect x="-6" y="40" width="142" height="28" fill="#e5412f"/>
+     <g fill="#ffcc33"><circle cx="6" cy="68" r="12"/><circle cx="42" cy="68" r="12"/><circle cx="78" cy="68" r="12"/><circle cx="114" cy="68" r="12"/></g>
+     <g fill="#fff"><circle cx="24" cy="68" r="12"/><circle cx="60" cy="68" r="12"/><circle cx="96" cy="68" r="12"/><circle cx="132" cy="68" r="12"/></g>
+     <path d="M40 96 L40 112 M90 96 L90 112" stroke="#1d1412" stroke-width="3"/>
+     <rect x="18" y="112" width="94" height="62" rx="10" fill="#ffcc33" stroke="#1d1412" stroke-width="3" transform="rotate(-4 65 143)"/>
+     <text x="65" y="152" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#1d1412" transform="rotate(-4 65 143)">75%</text>
+     <rect x="-6" y="190" width="142" height="80" rx="6" fill="#fff"/><rect x="-6" y="190" width="142" height="14" fill="#ffcc33"/>
+     <text x="65" y="242" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1d1412">The Signs</text>
+    </g></a>
+    <a href="#gru" aria-label="Booth 3: the Plush Claw"><g class="bo" transform="translate(500 110)">
+     <rect x="0" y="20" width="126" height="276" rx="16" fill="#1fb5a3"/>
+     <rect x="0" y="0" width="126" height="42" rx="14" fill="#e5412f"/>
+     <text x="63" y="29" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#fff">The Claw</text>
+     <rect x="10" y="52" width="106" height="140" rx="6" fill="#d9f4f6"/>
+     <path d="M70 42 L70 94" stroke="#3a2a24" stroke-width="2.5"/><rect x="61" y="92" width="18" height="9" rx="3" fill="#ffcc33"/>
+     <path d="M64 101 q-9 9 -3 20 M76 101 q9 9 3 20" stroke="#7a6a64" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <g><circle cx="32" cy="178" r="14" fill="#ff8fa3"/><circle cx="58" cy="182" r="13" fill="#c39bff"/><circle cx="96" cy="178" r="14" fill="#ffcc33"/><ellipse cx="78" cy="160" rx="18" ry="14" fill="#3fbf5a"/><circle cx="90" cy="150" r="9" fill="#3fbf5a"/><circle cx="93" cy="148" r="2.4" fill="#1d1412"/></g>
+     <rect x="14" y="212" width="40" height="36" rx="6" fill="#0f5e55"/><rect x="80" y="218" width="16" height="22" rx="4" fill="#ffcc33"/>
+    </g></a>
+    <a href="#dolci" aria-label="Booth 4: the Sweet Stall"><g class="bo" transform="translate(655 130)">
+     <rect x="8" y="40" width="9" height="240" fill="#5b3a2e"/><rect x="113" y="40" width="9" height="240" fill="#5b3a2e"/>
+     <path d="M-8 42 L65 0 L138 42 Z" fill="#e5412f"/><rect x="-6" y="40" width="142" height="28" fill="#1fb5a3"/>
+     <g fill="#e5412f"><circle cx="6" cy="68" r="12"/><circle cx="42" cy="68" r="12"/><circle cx="78" cy="68" r="12"/><circle cx="114" cy="68" r="12"/></g>
+     <g fill="#fff"><circle cx="24" cy="68" r="12"/><circle cx="60" cy="68" r="12"/><circle cx="96" cy="68" r="12"/><circle cx="132" cy="68" r="12"/></g>
+     <path d="M26 198 L34 130 L74 130 L82 198 Z" fill="#fff"/><path d="M44 130 L46 198 M54 130 L54 198 M64 130 L62 198" stroke="#e5412f" stroke-width="6"/>
+     <g fill="#fff6d6" stroke="#c9960a" stroke-width="2"><circle cx="38" cy="126" r="9"/><circle cx="54" cy="120" r="10"/><circle cx="70" cy="126" r="9"/><circle cx="46" cy="110" r="8"/><circle cx="62" cy="108" r="8"/></g>
+     <path d="M100 198 L100 132" stroke="#fff" stroke-width="4"/><circle cx="100" cy="122" r="15" fill="#ff8fa3"/><path d="M100 114 a8 8 0 1 1 -8 8 a4 4 0 1 1 4 -4" stroke="#fff" stroke-width="3" fill="none"/>
+     <rect x="-6" y="200" width="142" height="80" rx="6" fill="#fff"/><rect x="-6" y="200" width="142" height="14" fill="#1fb5a3"/>
+     <text x="65" y="252" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1d1412">Sweets</text>
+    </g></a>
+    <svg x="12" y="150" width="170" height="280" viewBox="0 0 140 230"><use href="#prof"/></svg>
+   </svg>
+  </div>
+
+  <div class="tick">
+   <div class="panel" id="biglietto">
+    <p class="kick">Before you go in</p>
+    <h2>The entry ticket</h2>
+    <div class="prof"><svg viewBox="0 0 140 230" aria-hidden="true"><use href="#prof"/></svg><p class="bub">An easy-peasy little question. Answer off the top of your head, no pen and paper!</p></div>
+    <p class="q">A pen and an eraser cost €1.10 in total. The pen costs €1 more than the eraser. How much does the eraser cost?</p>
+    <form id="t-f" novalidate>
+     <label for="t-in">The eraser costs</label>
+     <div class="row"><b>€</b><input id="t-in" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="t-msg"><button class="btn">Go in</button></div>
+     <p class="msg" id="t-msg" aria-live="polite"></p>
+    </form>
+   </div>
+   <div class="panel" id="t-rev" hidden></div>
+  </div>
+
+  <h2 class="white">The four booths</h2>
+  <div class="levels" id="levels"></div>
+ </div>
+</section>
+
+<section class="view" id="v-ruota" hidden>
+ <div class="wrap">
+  <h1>The Number Wheel</h1>
+  <p class="lead">Four hard questions. Before each one, the Professor pulls a random number out of his Number-o-Matic. “It has nothing to do with anything,” he swears.</p>
+  <div class="two">
+   <div class="panel stage">
+    <div class="cn" aria-label="The Number-o-Matic" data-impeccable-ignore="nested-cards">
+     <span class="pl">Number-o-Matic</span>
+     <div class="lights"></div>
+     <div class="reels" id="r-reels" aria-live="polite"></div>
+     <div class="u" id="r-u"></div>
+    </div>
+   </div>
+   <div class="panel" id="r-card"></div>
+  </div>
+  <div class="panel rev" id="r-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-vetrine" hidden>
+ <div class="wrap">
+  <h1>The Signs</h1>
+  <p class="lead">The Professor writes the fair's newsletter and wants your opinion on six signs. Go with your gut: there are no right answers.</p>
+  <div class="two">
+   <div class="panel stage" id="v-stage"></div>
+   <div class="panel" id="v-card"></div>
+  </div>
+  <div class="panel rev" id="v-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-gru" hidden>
+ <div class="wrap">
+  <h1>The Plush Claw</h1>
+  <p class="lead">The Giant Dragon is inside. Every try costs one token. Easy, right?</p>
+  <div class="two">
+   <div class="panel stage">
+    <svg class="gru" viewBox="0 0 300 380" role="img" aria-label="The plush-toy claw machine: the claw, the green Giant Dragon among the plush toys and the prize chute on the left">
+     <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eefcff"/><stop offset="1" stop-color="#bfe6ee"/></linearGradient></defs>
+     <rect x="0" y="20" width="300" height="360" rx="22" fill="#1fb5a3"/>
+     <rect x="16" y="56" width="268" height="222" rx="8" fill="url(#gl)"/>
+     <rect x="18" y="206" width="66" height="72" fill="#137c70"/>
+     <rect x="22" y="200" width="58" height="10" rx="3" fill="#1d1412"/>
+     <g>
+      <circle cx="104" cy="262" r="20" fill="#ff8fa3"/><circle cx="96" cy="244" r="5" fill="#ff8fa3"/><circle cx="112" cy="244" r="5" fill="#ff8fa3"/>
+      <circle cx="146" cy="266" r="19" fill="#c39bff"/><circle cx="188" cy="262" r="21" fill="#ffcc33"/><circle cx="230" cy="266" r="19" fill="#8fd3ff"/><circle cx="268" cy="260" r="17" fill="#ff9f43"/>
+      <circle cx="126" cy="246" r="16" fill="#8fd3ff"/><circle cx="166" cy="244" r="15" fill="#ff8fa3"/><circle cx="250" cy="242" r="15" fill="#c39bff"/><circle cx="210" cy="244" r="14" fill="#ff9f43"/>
+      <g fill="#1d1412"><circle cx="99" cy="259" r="2"/><circle cx="109" cy="259" r="2"/><circle cx="183" cy="259" r="2"/><circle cx="193" cy="259" r="2"/></g>
+     </g>
+     <g id="dr" class="mv" style="transform:translate(200px,224px)">
+      <path d="M-22 -14 L-16 -30 L-10 -16 L-4 -32 L2 -16 L8 -30 L12 -14 Z" fill="#2a9c46"/>
+      <ellipse cx="0" cy="0" rx="27" ry="20" fill="#3fbf5a"/><ellipse cx="2" cy="6" rx="15" ry="10" fill="#c8f0a8"/>
+      <circle cx="20" cy="-14" r="13" fill="#3fbf5a"/><circle cx="24" cy="-17" r="3" fill="#1d1412"/><circle cx="25" cy="-18" r="1" fill="#fff"/>
+      <path d="M28 -9 q4 2 2 5" stroke="#1d1412" stroke-width="1.6" fill="none"/>
+      <path d="M-26 4 q-14 -2 -16 -14 q8 4 14 2" fill="#2a9c46"/>
+     </g>
+     <g id="cl" class="mv open" style="transform:translate(52px,80px)">
+      <line x1="0" y1="-160" x2="0" y2="0" stroke="#3a2a24" stroke-width="3"/>
+      <rect x="-15" y="-4" width="30" height="15" rx="4" fill="#ffcc33" stroke="#c9960a" stroke-width="2"/>
+      <path id="pl" class="pr" d="M-8 11 q-14 14 -4 31" stroke="#7a6a64" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path id="pr" class="pr" d="M8 11 q14 14 4 31" stroke="#7a6a64" stroke-width="5" fill="none" stroke-linecap="round"/>
+     </g>
+     <path d="M0 278 H300 V358 Q300 380 278 380 H22 Q0 380 0 358 Z" fill="#1fb5a3"/>
+     <rect x="18" y="292" width="66" height="60" rx="8" fill="#0f5e55"/><text x="51" y="327" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#bff3ea">prizes</text>
+     <rect x="112" y="294" width="128" height="30" rx="6" fill="#fff" transform="rotate(-3 176 309)"/>
+     <text x="176" y="314" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#1d1412" transform="rotate(-3 176 309)">Wins: 1 time in 40</text>
+     <rect x="258" y="300" width="18" height="36" rx="5" fill="#ffcc33"/><rect x="265" y="306" width="4" height="24" rx="2" fill="#1d1412"/>
+     <rect x="0" y="0" width="300" height="58" rx="22" fill="#e5412f"/>
+     <text x="150" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#fff">The Claw</text>
+     <g fill="#ffcc33"><circle cx="30" cy="29" r="6"/><circle cx="62" cy="29" r="6"/><circle cx="238" cy="29" r="6"/><circle cx="270" cy="29" r="6"/></g>
+    </svg>
+   </div>
+   <div class="panel" id="g-card"></div>
+  </div>
+  <div class="panel rev" id="g-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-dolci" hidden>
+ <div class="wrap">
+  <h1>The Sweet Stall</h1>
+  <p class="lead">Popcorn, chocolates, drinks and a machine that folds paper frogs. Here the Professor rigs nothing: he only changes the prices and puts you to work a little. Choose the way you really would.</p>
+  <div class="two">
+   <div class="panel stage" id="d-stage"></div>
+   <div class="panel" id="d-card"></div>
+  </div>
+  <div class="panel rev" id="d-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-svelato" hidden>
+ <div class="wrap">
+  <h1>All the tricks, revealed</h1>
+  <p class="lead">The Professor is no magician. He only uses the shortcuts your mind takes on its own, every day, without asking your permission.</p>
+  <div class="two">
+   <div class="panel">
+    <h2 id="sv-h">Your scoreboard</h2>
+    <div class="tally" id="sv-tally"></div>
+    <div class="cta"><button class="btn alt" id="reset">Start over</button></div>
+   </div>
+   <div class="panel">
+    <h2>Two minds in one head</h2>
+    <p>Kahneman describes the mind as two characters. The Professor always talks to the first one, and hopes the second one is asleep.</p>
+    <div class="sys">
+     <div class="s1"><b>System 1</b>Fast and automatic, always on. It answers before you ask: it reads words, clings to numbers, hates losing. It's almost always right, and that's why you trust it.</div>
+     <div class="s2"><b>System 2</b>Slow and effortful: it does the sums, checks, changes its mind. But it's lazy: if System 1 sounds sure, System 2 signs without reading.</div>
+    </div>
+    <h3 class="sec">Four questions to defend yourself</h3>
+    <div class="defend"><b class="k">1</b><p>Facing a number: <b>what was my estimate before I saw it?</b></p></div>
+    <div class="defend"><b class="k">2</b><p>Facing a sentence: <b>if I flip it around, do I change my mind?</b></p></div>
+    <div class="defend"><b class="k">3</b><p>Facing money already spent: <b>if I were starting from scratch now, would I begin this?</b></p></div>
+    <div class="defend"><b class="k">4</b><p>Facing a deal: <b>if the option nobody wants and the word “free” disappeared, would I still choose the same?</b></p></div>
+   </div>
+  </div>
+  <h2 class="white">Who was Daniel Kahneman</h2>
+  <div class="panel">
+   <div class="ev"><span class="yr">1934</span><p>Born in Tel Aviv, he grows up in Paris, where as a child he survives the Nazi occupation. He becomes a psychologist in Israel.</p></div>
+   <div class="ev"><span class="yr">1969</span><p>At the Hebrew University of Jerusalem he meets Amos Tversky. They will work together for almost thirty years, inventing experiments like the ones at these booths.</p></div>
+   <div class="ev"><span class="yr">1974</span><p>The paper on “heuristics and biases” comes out in <i>Science</i>: the mind's shortcuts and the errors they produce. Anchoring and the rigged wheel are in it.</p></div>
+   <div class="ev"><span class="yr">1979</span><p>Prospect theory: a loss weighs on us more than a gain of the same size. Two years later, the framing effect.</p></div>
+   <div class="ev"><span class="yr">2002</span><p>The Nobel Prize in economics, awarded to a psychologist. Tversky had died in 1996, and Kahneman said the prize belonged to both of them.</p></div>
+   <div class="ev"><span class="yr">2011</span><p>He writes <i>Thinking, Fast and Slow</i>: the book of the two systems.</p></div>
+   <div class="ev"><span class="yr">2024</span><p>He dies at 90. His tricks live on: advertising, shops and negotiations all use them. Knowing them is how you avoid being fooled.</p></div>
+  </div>
+  <h2 class="white">And Dan Ariely, at the Sweet Stall</h2>
+  <div class="panel">
+   <div class="ev"><span class="yr">1967</span><p>Born in New York, he grows up in Israel. At 18 an accident with a signal flare burns most of his body: three years in hospital, and the question of how we decide, even when we get it wrong, never leaves him.</p></div>
+   <div class="ev"><span class="yr">2008</span><p><i>Predictably Irrational</i> comes out. It takes Kahneman's ideas to the supermarket: prices, deals, subscriptions, gifts. The decoy, free stuff and the Social Security number used as an anchor are all in it.</p></div>
+   <div class="ev"><span class="yr">2021</span><p>A 2012 study he co-authored, about signing at the top of a form supposedly making people more honest, is retracted: the data from one experiment were fake. That's a lesson too: a result counts when other researchers find it again. The Sweet Stall tricks have been found again by other researchers, sometimes weaker.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>A game from “Learning by playing”. Experiments and figures from the studies of Kahneman, Tversky, Ariely and the researchers cited at each booth. <a href="https://mariomele.github.io/edu/en/">More games</a></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const wait=ms=>new Promise(r=>setTimeout(r,RM.matches?Math.min(ms,40):ms));
+const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+const pct=x=>(x>=0?'+':'−')+fmt(Math.round(Math.abs(x)*100))+'%';
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PROF='<svg viewBox="0 0 140 230" aria-hidden="true"><use href="#prof"/></svg>';
+const prof=(t,id='')=>`<div class="prof">${PROF}<p class="bub pop" ${id?`id="${id}"`:''} aria-live="polite">${t}</p></div>`;
+const stamp=c=>c?'<p class="stamp">You fell for it!</p>':'<p class="stamp ok">You resisted!</p>';
+const bars=(rows,max,u='')=>rows.map(([l,v,c])=>`<div class="bar"><span>${l}</span><span><i class="${c||''}" style="--w:${Math.max(3,v/max*100)}%"></i></span><b>${fmt(v)}${u}</b></div>`).join('');
+const study=(h,p,b)=>`<div class="study"><h4>${h}</h4><p>${p}</p>${b||''}</div>`;
+const defend=t=>`<div class="defend"><b class="k">?</b><p>${t}</p></div>`;
+// English numbers: commas separate thousands, the dot is the decimal point
+const num=s=>{const v=parseFloat(String(s).replace(/[\s,]/g,''));return isFinite(v)?v:NaN};
+
+let S={res:{}};
+const save=()=>{try{localStorage.setItem('bias1-en',JSON.stringify(S))}catch(e){}};
+const mark=(k,c)=>{S.res[k]=c?'c':'r';save();nav()};
+
+const ST=[
+ {k:'ruota',t:'The Number Wheel',n:'The Wheel',b:'Anchoring',d:'Four hard questions and a random number before each one. What harm can a random number do?'},
+ {k:'vetrine',t:'The Signs',n:'The Signs',b:'Framing effect',d:'Six fair signs to judge on gut feeling. There are no right answers, the Professor swears.'},
+ {k:'gru',t:'The Plush Claw',n:'The Claw',b:'Sunk costs',d:'Twenty tokens and a Giant Dragon to grab. You decide when to stop. Or do you?'},
+ {k:'dolci',t:'The Sweet Stall',n:'The Sweets',b:'Decoy, free, do-it-yourself',d:'Popcorn, chocolates and a paper frog to fold with your own hands. No tricks, just prices. Honest.'}];
+const NAMES={biglietto:['The ticket','System 1'],ruota:['The Number Wheel','Anchoring'],vetrine:['The Signs','Framing effect'],gru:['The Plush Claw','Sunk costs'],dolci:['The Sweet Stall','Decoy, free, do-it-yourself']};
+const VIEWS=['inizio','ruota','vetrine','gru','dolci','svelato'];
+const badge=k=>S.res[k]?`<span class="pill ${S.res[k]}">${S.res[k]==='c'?'You fell for it':'You resisted'}</span>`:'';
+
+function nav(){
+ const cur=location.hash.slice(1)||'inizio';
+ $('#nav').innerHTML=[['inizio','Entrance'],...ST.map((s,i)=>[s.k,(i+1)+' '+s.n]),['svelato','Revealed']].map(([k,t])=>`<a href="#${k}" class="${k===cur?'on':''}">${t}${S.res[k]?' ✓':''}</a>`).join('');
+ $('#levels').innerHTML=ST.map((s,i)=>`<a class="lv" href="#${s.k}"><span class="no">${i+1}</span><h3>${s.t}</h3><span class="who">${s.b}</span><span>${s.d}</span>${badge(s.k)}</a>`).join('');
+}
+function route(){
+ let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inizio';
+ VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);nav();scrollTo(0,0);
+ if(v==='ruota'&&R.i===undefined)rStart();
+ if(v==='vetrine'&&V.i===undefined)vStart();
+ if(v==='gru'&&G.ph===undefined)gStart();
+ if(v==='dolci'&&D.i===undefined)dStart();
+ if(v==='svelato')svelato();
+}
+
+/* ---------- THE TICKET ---------- */
+$('#go-tk').onclick=()=>{$('#biglietto').scrollIntoView({behavior:RM.matches?'auto':'smooth'});$('#t-in').focus({preventScroll:true})};
+$('#t-f').onsubmit=e=>{
+ e.preventDefault();
+ const s=$('#t-in').value.trim();
+ let n=parseFloat(s.replace(/[^\d.]/g,''));
+ if(!isFinite(n)){$('#t-msg').textContent='Type a price, for example 0.20.';return}
+ if(n>=1&&!/\./.test(s))n/=100; // typed it in cents
+ $('#t-msg').textContent='';S.tk=n;mark('biglietto',Math.abs(n-.05)>.001);tkRev();
+};
+function tkRev(){
+ const n=S.tk,c=S.res.biglietto==='c',ten=Math.abs(n-.1)<.001;
+ const box=$('#t-rev');box.hidden=false;
+ box.innerHTML=stamp(c)+prof(ten?'You said 10 cents, right? Almost everybody does. Ha-ha!':c?`You said €${fmt(n)}… Let's do the sums together.`:'Five cents, well done! But I bet “10 cents” crossed your mind, just for a second.')+
+ `<p>If the eraser cost <b>€0.10</b>, the pen (€1 more) would cost €1.10, and together they would make <b>€1.20</b>. The eraser costs <b>€0.05</b>: pen €1.05 plus eraser €0.05 makes €1.10.</p>
+ <h3>How he did it</h3>
+ <p>“10 cents” arrives on its own, in a flash, before any arithmetic. That's the work of <b>System 1</b>, the fast part of the mind. Checking it takes <b>System 2</b>, the slow part, which is lazy and often just trusts it.</p>
+ <p class="note">More than half of the students at Harvard, MIT and Princeton answered 10 cents (Shane Frederick, 2005). Every one of the Professor's booths talks to System 1.</p>
+ <div class="cta"><a class="btn" href="#ruota">First booth: the Wheel</a></div>`;
+}
+
+/* ---------- 1. THE WHEEL (anchoring) ---------- */
+const RQ=[
+ {s:'Gandhi',c:n=>`Did Gandhi die before or after the age of <b>${fmt(n)}</b>?`,o:['Before age','After age'],q:'How old was Gandhi when he died, do you think?',u:'years',t:78,a:[9,140],f:'Gandhi died in 1948, at 78.'},
+ {s:'The tallest redwood',c:n=>`Is the tallest redwood in the world shorter or taller than <b>${fmt(n)} meters</b>?`,o:['Shorter than','Taller than'],q:'How tall is it, do you think?',u:'meters',t:116,a:[55,366],f:'It\'s called Hyperion, it grows in California and it\'s about 116 meters tall.'},
+ {s:'The Po',c:n=>`Is the Po, Italy's longest river, shorter or longer than <b>${fmt(n)} km</b>?`,o:['Shorter than','Longer than'],q:'How many kilometers long is the Po, do you think?',u:'km',t:652,a:[95,2400],f:'The Po is 652 km long: it\'s Italy\'s longest river.'},
+ {s:'The surface of the Sun',c:n=>`Is the surface of the Sun cooler or hotter than <b>${fmt(n)} °C</b>?`,o:['Cooler than','Hotter than'],q:'How many degrees is it on the surface of the Sun, do you think?',u:'°C',t:5500,a:[900,40000],f:'The surface of the Sun is about 5,500 °C.'}];
+const RL=['First of all, a random number from my Number-o-Matic. It has nothing to do with the question, Professor\'s honor!','Another random number. Pay it no mind, it just warms the machine up.','You pull the lever this time, so you can see it\'s all above board.','Last spin! The number doesn\'t matter: only your answer counts.'];
+const R={};
+function reels(n){
+ const d=n==null?'':String(n),cells=[];
+ for(let i=0;i<5;i++){const ch=d[d.length-5+i];cells.push(`<span class="reel${ch===undefined?' off':''}"${ch===undefined?' aria-hidden="true" data-impeccable-ignore="low-contrast"':''}>${ch===undefined?'0':ch}</span>`)}
+ $('#r-reels').innerHTML=cells.join('');
+}
+function rStart(){Object.assign(R,{i:0,hi:shuffle([1,1,0,0]),ans:[],busy:0});$('#r-rev').hidden=true;reels(null);$('#r-u').textContent='';rSpin()}
+const rAnchor=i=>RQ[i].a[R.hi[i]];
+function rSpin(){
+ $('#r-card').innerHTML=`<p class="kick">Question ${R.i+1} of 4</p>`+prof(RL[R.i])+`<div class="cta"><button class="btn" id="r-go">Pull the lever</button></div>`;
+ $('#r-go').onclick=async()=>{
+  $('#r-go').disabled=true;$('#r-u').textContent='';
+  const end=Date.now()+(RM.matches?0:1300);
+  while(Date.now()<end){reels(Math.random()*99999|0);await wait(70)}
+  reels(rAnchor(R.i));$('#r-u').textContent=RQ[R.i].u;rCmp();
+ };
+}
+function rCmp(){
+ const q=RQ[R.i],n=rAnchor(R.i);
+ $('#r-card').innerHTML=`<p class="kick">Question ${R.i+1} of 4</p>`+prof('Here\'s the number. Now you answer:')+`<p class="q">${q.c(n)}</p><div class="opts">${q.o.map(o=>`<button class="btn alt">${o} ${fmt(n)}</button>`).join('')}</div>`;
+ $('#r-card').querySelectorAll('.opts .btn').forEach(b=>b.onclick=rEst);
+}
+function rEst(){
+ const q=RQ[R.i];
+ $('#r-card').innerHTML=`<p class="kick">Question ${R.i+1} of 4</p>`+prof('And now your estimate. Forget my number, mind you!')+
+ `<form id="r-f" novalidate><label for="r-in">${q.q}</label><div class="row"><input id="r-in" inputmode="decimal" autocomplete="off"><b>${q.u}</b><button class="btn">Confirm</button></div><p class="msg" id="r-msg" aria-live="polite"></p></form>`;
+ $('#r-in').focus();
+ $('#r-f').onsubmit=e=>{
+  e.preventDefault();const v=num($('#r-in').value);
+  if(!(v>0)){$('#r-msg').textContent='Type a number bigger than zero.';return}
+  R.ans.push(v);R.i++;
+  if(R.i<4){reels(null);$('#r-u').textContent='';rSpin()}else rRev();
+ };
+}
+function rRev(){
+ const rows=RQ.map((q,i)=>({q,n:rAnchor(i),hi:R.hi[i],v:R.ans[i],r:Math.log(R.ans[i]/q.t)}));
+ const mh=avg(rows.filter(x=>x.hi).map(x=>x.r)),ml=avg(rows.filter(x=>!x.hi).map(x=>x.r)),c=mh-ml>Math.log(1.15);
+ mark('ruota',c);
+ $('#r-card').innerHTML=prof('Done! Look below to see what happened.')+`<div class="cta"><button class="btn alt" id="r-again">Play again</button></div>`;
+ $('#r-again').onclick=rStart;
+ const box=$('#r-rev');box.hidden=false;
+ box.innerHTML=`<div class="top2"><div>${stamp(c)}${prof(c?'Ha-ha! My Number-o-Matic is rigged: for each question it knows only two numbers, one very low and one very high. And you clung to the one I gave you.':'Drat! My Number-o-Matic is rigged (only two numbers per question, one very low and one very high), but you didn\'t get dragged along. Very few people manage that!')}
+ <div class="big2"><div class="hi">After a high number, your estimates compared with the truth<b>${pct(Math.exp(mh)-1)}</b></div><div class="lo">After a low number, your estimates compared with the truth<b>${pct(Math.exp(ml)-1)}</b></div></div></div>
+ <div><h3>Your four answers</h3><p class="kick">The black line is the true value; the bar shows how far your estimate strayed from it.</p><div class="dev">${rows.map(x=>{const w=Math.min(Math.abs(x.r)/Math.log(6),1)*50;return `<div><p><b>${x.q.s}</b>: wheel number <span class="${x.hi?'hi-c':'lo-c'}">${fmt(x.n)} (${x.hi?'high':'low'})</span>, you ${fmt(x.v)}, true ${fmt(x.q.t)} ${x.q.u} → <b>${pct(Math.exp(x.r)-1)}</b></p><div class="trk" role="img" aria-label="${pct(Math.exp(x.r)-1)} compared with the truth"><i class="${x.hi?'hi':'lo'}" style="left:${x.r>=0?50:50-w}%;width:${Math.max(w,.6)}%"></i></div></div>`}).join('')}</div>
+ <p class="kick" style="margin-top:10px">${RQ.map(q=>q.f).join(' ')}</p></div></div>
+ <h3 class="sec">How he did it</h3>
+ <p>When you don't know an answer, the mind doesn't start from zero: it starts from the first number in front of it and moves away from there. But it stops too soon, still close to where it started. That's <b>anchoring</b>. It works even when you know the number is random, and even when it's absurd: nobody believes Gandhi died at 140, and yet that 140 pulls the answer up. Meanwhile the high number brings big things to mind, the low one small things, and System 1 uses them without telling you.</p>
+ <div class="studies">
+  ${study('The rigged wheel','Tversky and Kahneman, 1974. A wheel of fortune that only stopped at 10 or 65. Then they asked: what percentage of UN countries are African?',bars([['wheel on 10',25,'lo'],['wheel on 65',45,'hi']],50,'%'))}
+  ${study('The redwood','Kahneman, Exploratorium museum in San Francisco. Before the estimate: “is the tallest redwood more or less than … tall?”',bars([['after 55 m',86,'lo'],['after 366 m',257,'hi']],260,' m'))}
+  ${study('The Social Security number','Ariely, Loewenstein and Prelec, 2003. MIT students wrote down the last two digits of their Social Security number, then bid on wine, chocolates and a keyboard. Those with the highest digits typically bid about three times as much.')}
+  ${study('The judges and the dice','Englich, Mussweiler and Strack, 2006. Experienced judges rolled a pair of loaded dice before deciding the sentence for a shoplifter.',bars([['dice on 3',5,'lo'],['dice on 9',8,'hi']],8,' months'))}
+ </div>
+ <h3 class="sec">Where you'll meet it</h3>
+ <p>The crossed-out price, “was €199, now €99”. The first figure thrown out in a negotiation. The “limit 12 per customer” sign at the supermarket: in an experiment with canned soup, people bought about twice as many.</p>
+ ${defend('Before you look at someone else\'s number, write down your own. And ask yourself: <b>what are the reasons that number could be wrong?</b>')}
+ <div class="cta"><a class="btn" href="#vetrine">Second booth: the Signs</a></div>`;
+}
+
+/* ---------- 2. THE SIGNS (framing effect) ---------- */
+const VI=[
+ {k:'bo',t:'c',sh:'Glendale Woods',cl:'600 trees in danger',x:'A pest threatens the 600 trees in the woods. The forest rangers propose two plans. Which do you choose?',o:['<b>Plan A</b>: 200 trees will be saved.','<b>Plan B</b>: a 1 in 3 chance of saving all 600, a 2 in 3 chance of saving none.']},
+ {k:'hr',t:'r',sh:'Red\'s Burger Shop',cl:'75% lean meat',x:'How healthy does this burger seem to you?'},
+ {k:'nl',t:'r',sh:'NoseFree spray, for colds',cl:'Doesn\'t work for 1 person in 10',x:'How much do you trust this spray?'},
+ {k:'hv',t:'r',sh:'Green\'s Burger Shop',cl:'Meat with 25% fat',x:'How healthy does this burger seem to you?'},
+ {k:'rb',t:'r',sh:'BreatheEasy spray, for colds',cl:'Works for 9 people in 10',x:'How much do you trust this spray?'},
+ {k:'po',t:'c',sh:'Windy Cape Harbor',cl:'600 boats in danger',x:'A storm threatens the 600 boats in the harbor. The captain proposes two plans. Which do you choose?',o:['<b>Plan C</b>: 400 boats will sink.','<b>Plan D</b>: a 1 in 3 chance that no boat sinks, a 2 in 3 chance that all 600 sink.']}];
+const VL=['First sign. Tell me what you would do.','An honest opinion, for the fair\'s newsletter.','They sell this one at the booth next door.','Another burger, from another shop.','Last spray, I promise.','Last sign: another mess to sort out.'];
+const V={};
+const VK=Object.fromEntries(VI.map(v=>[v.k,v]));
+function vStart(){Object.assign(V,{i:0,a:{}});$('#v-rev').hidden=true;vShow()}
+function vShow(){
+ const it=VI[V.i];
+ $('#v-stage').innerHTML=`<div data-impeccable-ignore="nested-cards" class="sign pop"><span class="shop">${it.sh}</span><div class="claim">${it.cl}</div></div>`;
+ $('#v-card').innerHTML=`<p class="kick">Sign ${V.i+1} of 6</p>`+prof(VL[V.i])+`<p class="q">${it.x}</p>`+
+ (it.t==='c'?`<div class="opts">${it.o.map((o,j)=>`<button class="btn alt" data-v="${j}">${o}</button>`).join('')}</div>`
+ :`<div class="rate">${[1,2,3,4,5].map(j=>`<button class="btn alt" data-v="${j}" aria-label="${j} out of 5">${j}</button>`).join('')}</div><div class="ends"><span>not at all</span><span>very much</span></div>`);
+ $('#v-card').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{V.a[it.k]=+b.dataset.v;V.i++;V.i<6?vShow():vRev()});
+}
+const st=n=>`<span class="stars" aria-label="${n} out of 5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
+function vRev(){
+ const a=V.a,plan=(k,j)=>VK[k].o[j].replace(/<\/?b>/g,'').split(':')[0];
+ const P=[
+  {c:a.bo!==a.po,eq:'200 saved out of 600 is the same as 400 lost out of 600',l:['bo','po'],ans:[plan('bo',a.bo),plan('po',a.po)],
+   r:a.bo!==a.po?(a.bo===0?'You chose the safe plan when it was about trees being <i>saved</i>, and the gamble when it was about boats that <i>sink</i>. They\'re the same two plans.':'You chose the gamble for the saved trees and the sure thing for the sinking boats: same plans, opposite choices.'):'You chose the same kind of plan both times: consistent!'},
+  {c:a.hr>a.hv,eq:'75% lean meat means 25% fat',l:['hr','hv'],ans:[st(a.hr),st(a.hv)],
+   r:a.hr>a.hv?'The same burger seemed healthier to you when it was called “lean” than when it was called “fat”.':'You gave the two burgers the same score, or a higher one to the “fat” one: the word didn\'t move you.'},
+  {c:a.rb>a.nl,eq:'Works for 9 in 10 means it doesn\'t work for 1 in 10',l:['rb','nl'],ans:[st(a.rb),st(a.nl)],
+   r:a.rb>a.nl?'You trusted the spray that “works” more than the one that “doesn\'t work”. They work exactly the same.':'You trusted both sprays the same, or the one that “doesn\'t work” more: the frame didn\'t get you.'}];
+ const n=P.filter(p=>p.c).length,c=n>0;mark('vetrine',c);
+ $('#v-stage').innerHTML=`<div data-impeccable-ignore="nested-cards" class="sign"><span class="shop">The trick</span><div class="claim">Same things, different words</div></div>`;
+ $('#v-card').innerHTML=prof('Thanks for your opinions! Now take a good look at the signs, two by two.')+`<div class="cta"><button class="btn alt" id="v-again">Play again</button></div>`;
+ $('#v-again').onclick=vStart;
+ const box=$('#v-rev');box.hidden=false;
+ box.innerHTML=`<div class="top2"><div>${stamp(c)}${prof(c?`I got you ${n===1?'once':n+' times'} out of 3! I showed you the same things twice, changing only the words.`:'Consistent all three times! I showed you the same things twice with different words, and you didn\'t fall for it. Very rare.')}</div>
+ <div><h3>The signs, two by two</h3><div class="pairs">${P.map(p=>`<div class="pair"><div class="cd"><b>${VK[p.l[0]].cl}</b>${VK[p.l[0]].sh}<br>You: ${p.ans[0]}</div><span class="eq" aria-label="equals">=</span><div class="cd"><b>${VK[p.l[1]].cl}</b>${VK[p.l[1]].sh}<br>You: ${p.ans[1]}</div><p class="res"><span class="pill ${p.c?'c':'r'}">${p.c?'Fell for it':'Consistent'}</span> ${p.r}</p></div>`).join('')}</div></div></div>
+ <h3 class="sec">How he did it</h3>
+ <p>Each pair said exactly the same thing: only the <b>frame</b> changed. “Saved” or “sink”, “lean” or “fat”, “works” or “doesn't work”. System 1 hears the word first, and only afterwards (maybe) the number. And there's more: when a choice talks about gains we prefer to play it safe, when it talks about losses we're ready to gamble to avoid them. A loss weighs about twice as much as a gain of the same size: Kahneman and Tversky call it <b>loss aversion</b>.</p>
+ <div class="studies">
+  ${study('The mysterious disease','Tversky and Kahneman, 1981. Same problem: 600 people in danger. How many choose the safe plan?',bars([['“200 saved”',72,'lo'],['“400 die”',22,'hi']],100,'%'))}
+  ${study('The doctors and the operation','McNeil and colleagues, 1982. Experienced doctors had to choose between surgery and radiation therapy. How many choose surgery?',bars([['“90% survive”',84,'lo'],['“10% die”',50,'hi']],100,'%'))}
+  ${study('The meat','Levin and Gaeth, 1988. The same ground beef, labeled “75% lean” or “25% fat”, was judged tastier, leaner and of better quality with the first label.')}
+ </div>
+ <h3 class="sec">Where you'll meet it</h3>
+ <p>“99% fat-free”, “a discount for paying cash” instead of “a surcharge for paying by card”, “only 3% fail”. Whoever writes the sign chooses the frame, and with the frame they choose a little of your answer too.</p>
+ ${defend('Flip the sentence around: “75% lean” becomes “25% fat”. <b>If your answer changes, it was the frame deciding, not you.</b>')}
+ <div class="cta"><a class="btn" href="#gru">Third booth: the Claw</a></div>`;
+}
+
+/* ---------- 3. THE CLAW (sunk costs) ---------- */
+const G={};
+const HOME=52,SURE=8,P=1/40;
+const GL=['Ooh! So close!','It was almost yours! Did you see how it gets closer to the chute?','The dragon slips, but it\'s closer and closer to the exit…','Just a teeny bit more to the left and it would have dropped in!'];
+const GO=['With everything you\'ve put in, stopping now would mean you wasted it all!','You\'re in it now. One more and you\'ll get it, I can feel it.','Think how many tokens you\'ve already invested in that dragon!','Quit right now? After all that effort?','Well, at this point… what difference does one more make?'];
+const at=(el,x,y,d=900)=>{el.style.transitionDuration=(RM.matches?0:d)+'ms';el.style.transform=`translate(${x}px,${y}px)`};
+function gStart(){
+ Object.assign(G,{ph:'set',coins:20,lim:0,spent:0,won:0,dx:200,busy:0,said:0,tix:null});
+ $('#g-rev').hidden=true;at($('#dr'),200,224,0);at($('#cl'),HOME,80,0);$('#cl').classList.add('open');
+ $('#g-card').innerHTML=prof('Welcome to the Claw! The Giant Dragon is right there waiting for you. Each try costs just 1 token.')+
+ `<p>You have <b>20 tokens</b>. At the booth next door there's a <b>small plush toy, guaranteed</b>: it costs <b>${SURE} tokens</b>. On the glass of the claw machine, in small print, it says: wins 1 time in 40.</p>
+ <p class="q">Before you start, decide: how many tokens at most do you want to put in the claw?</p>
+ <div class="limits">${[3,5,8,12].map(n=>`<button class="btn" data-n="${n}">${n}</button>`).join('')}</div>`;
+ $('#g-card').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{G.lim=+b.dataset.n;G.ph='play';gPlay(`Deal: ${G.lim} tokens at most. Go on, have a go!`)});
+}
+function gPlay(t){
+ const over=G.spent>G.lim;
+ $('#g-card').innerHTML=prof(t,'g-bub')+
+ `<div class="meter"><div>Tokens<b>${G.coins}</b></div><div class="${over?'over':''}">In the claw<b>${G.spent}</b></div><div>Your limit<b>${G.lim}</b></div></div>
+ ${G.coins<SURE?`<p class="note">Now you no longer have enough for the guaranteed plush toy (${SURE} tokens).</p>`:''}
+ <div class="cta"><button class="btn" id="g-try" ${G.coins<1?'disabled':''}>Try! (1 token)</button><button class="btn alt" id="g-stop">That's it, I'm done</button></div>`;
+ $('#g-try').onclick=gTry;$('#g-stop').onclick=gTix;
+}
+async function gTry(){
+ if(G.busy||G.coins<1)return;G.busy=1;G.coins--;G.spent++;
+ $('#g-try').disabled=$('#g-stop').disabled=true;
+ const cl=$('#cl'),dr=$('#dr'),win=Math.random()<P;
+ at(cl,G.dx,80);await wait(950);
+ at(cl,G.dx,178,700);await wait(750);
+ cl.classList.remove('open');await wait(300);
+ at(cl,G.dx,90,700);at(dr,G.dx,136,700);await wait(750);
+ if(win){
+  at(cl,HOME,90);at(dr,HOME,136);await wait(950);
+  cl.classList.add('open');at(dr,HOME,360,600);await wait(700);
+  G.won=1;G.busy=0;at(cl,HOME,80,300);return gTix();
+ }
+ const x=92+Math.random()*22;
+ at(cl,x,90,800);at(dr,x,136,800);await wait(820);
+ cl.classList.add('open');at(dr,x,224,450);G.dx=x;await wait(500);
+ at(cl,HOME,80,700);await wait(300);
+ let t;
+ if(G.coins===0)t='Out of tokens! What a shame, it was right there…';
+ else if(G.coins<SURE&&!G.said){G.said=1;t='Now you don\'t have enough for the guaranteed plush toy… so you might as well keep going, right?'}
+ else if(G.spent<G.lim)t=GL[G.spent%GL.length];
+ else if(G.spent===G.lim)t=`There you go, you've put in ${G.lim} tokens: your limit. Still, it would be a shame to throw them away right now, the dragon is sooo close!`;
+ else t=GO[(G.spent-G.lim-1)%GO.length];
+ G.busy=0;gPlay(t);
+ if(G.coins===0)setTimeout(gTix,RM.matches?0:1400);
+}
+function gTix(){
+ if(G.busy)return;G.ph='tix';
+ const pre=G.won?`Nooo! You got the Giant Dragon! That happens once in 40…`:G.coins>=SURE?`You stopped with ${G.coins} tokens: enough for the guaranteed plush toy.`:`You stopped with ${G.coins} tokens: the guaranteed plush toy cost ${SURE}.`;
+ $('#g-card').innerHTML=prof(pre+' Before you go, one last question for my survey.')+
+ `<p class="q">For tonight you bought a €15 ticket for the Ferris Wheel. Then a friend gives you a ticket for the Roller Coaster, which you like much more. They're at the same time, and neither can be refunded or resold. Where do you go?</p>
+ <div class="opts"><button class="btn alt" data-t="ruota">On the Ferris Wheel</button><button class="btn alt" data-t="russe">On the Roller Coaster</button></div>`;
+ $('#g-card').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{G.tix=b.dataset.t;gRev()});
+}
+function gRev(){
+ G.ph='done';
+ const over=Math.max(0,G.spent-G.lim),cg=over>0,ct=G.tix==='ruota',c=cg||ct;mark('gru',c);
+ $('#g-card').innerHTML=prof('Thanks for playing the Claw! The tally is below.')+`<div class="cta"><button class="btn alt" id="g-again">Play again</button></div>`;
+ $('#g-again').onclick=gStart;
+ const dots=Array.from({length:Math.max(G.spent,G.lim)},(_,i)=>`<i class="coin${i>=G.spent?' e':i>=G.lim?' x':''}"></i>`).join('');
+ const box=$('#g-rev');box.hidden=false;
+ box.innerHTML=`<div class="top2"><div>${stamp(c)}${prof(c?(cg&&ct?'Double whammy! You went past your limit and you picked the worse evening. All so as not to “waste” what you\'d already spent.':cg?'Got you! You had set a limit, then I whispered “at this point…” and you went past it.':'You resisted at the claw, but I got you with the ticket: you picked the worse evening just so as not to “waste” the €15.'):'No luck for me: limit respected and the better evening. Money already spent doesn\'t boss you around!')}</div>
+ <div><h3>Your tokens</h3><p>${cg?`You had decided on <b>${G.lim}</b> tokens at most. You put in <b>${G.spent}</b>: <b class="hi-c">${over} over your limit</b>.`:`You had decided on <b>${G.lim}</b> tokens at most and you put in <b>${G.spent}</b>. The Professor didn't budge you.`}</p>
+ <div class="coins" role="img" aria-label="${G.spent} tokens put in the claw, limit ${G.lim}">${dots}</div>
+ <div class="leg"><span>within the limit</span>${over?'<span class="x">over the limit</span>':''}${G.spent<G.lim?'<span class="e">saved</span>':''}</div>
+ <p style="margin-top:12px">${ct?'And for tonight you picked the <b>Ferris Wheel</b>, which you like less, because you had paid for it.':'And for tonight you picked the <b>Roller Coaster</b>, without letting the paid ticket hold you back. Right!'} The €15 is spent either way: going on the Ferris Wheel won't give it back, it just makes you lose the better evening as well.</p></div></div>
+ <h3 class="sec">How he did it</h3>
+ <p>Every try had the same chance of winning: 1 in 40, always, the first token just like the fifteenth. The dragon “almost at the exit”? I dropped it near there myself, every time: a little show to make you believe you were one step away. Money, time and effort already spent are <b>sunk costs</b>: they don't come back, whatever you decide. And yet they weigh on you, because stopping means admitting you wasted them, and the mind hates losses. So you keep going, and lose more.</p>
+ <div class="studies">
+  ${study('Two ski trips','Arkes and Blumer, 1985. You paid $100 for one trip and $50 for another you\'d enjoy more; they\'re on the same day. How many choose the one they paid more for?',bars([['the pricier trip',54,'hi'],['the better one',46,'lo']],100,'%'))}
+  ${study('The theater season ticket','Arkes and Blumer, 1985. At random, some theatergoers got a discounted season ticket. Those who had paid full price went to more shows in the first half of the season: so as not to “waste” the money.')}
+  ${study('The Concorde effect','France and the United Kingdom kept funding the supersonic Concorde airliner for years, even when it was clear it would never make money. That\'s where this error got its nickname.')}
+ </div>
+ <h3 class="sec">Where you'll meet it</h3>
+ <p>The boring movie you watch to the end because you paid for the ticket. The plate you finish even though you're full. The video game you've put a hundred hours into and no longer enjoy. The project everyone knows is wrong, but “we've already spent so much on it”.</p>
+ ${defend('Ask yourself: <b>if I were starting from scratch now, knowing what I know, would I begin this?</b> If the answer is no, the money already spent is not a good reason to carry on.')}
+ <div class="cta"><a class="btn" href="#dolci">Fourth booth: the Sweets</a></div>`;
+}
+
+/* ---------- 4. THE SWEETS (Dan Ariely: decoy, free, IKEA effect) ---------- */
+const DI=[
+ {k:'pop',sh:'The Sweet Stall',cl:'Hot popcorn',x:'You\'re hungry. Which one do you get?',o:[['P','Small','€3'],['M','Medium','€6.50'],['G','Large','€7']]},
+ {k:'rm',v:1,cl:'Machine-made frog',x:'How many cents do you bid for this frog? (0 to 100)'},
+ {k:'c1',sh:'The Sweet Stall',cl:'Chocolates',x:'You can only have one. Which?',o:[['T','Dark chocolate truffle','15¢'],['K','Fruit candy','1¢']]},
+ {k:'bib',sh:'The Sweet Stall',cl:'Cold drinks',x:'You\'re thirsty. Which one do you get?',o:[['P','Small','€3'],['G','Large','€7']]},
+ {k:'ry',v:1,f:1,cl:'Your frog',x:'How many cents do you bid to keep your frog? (0 to 100)'},
+ {k:'c2',sh:'The Sweet Stall',cl:'Chocolates on sale',x:'Today, 1 cent off everything! You can only have one. Which?',o:[['T','Dark chocolate truffle','14¢'],['K','Fruit candy','FREE']]}];
+const DL=['Welcome to my stall! Freshly made popcorn, three sizes.','Look at my paper-frog machine: a marvel. Make a bid!','A chocolate? Just one, mind.','All that salt must have made you thirsty.','Now I\'ll have you fold one yourself. It\'s easy!','Last round of chocolates: today I\'m giving a discount!'];
+const FOLD=['Fold the sheet in half','Fold the corners up','Make the front legs','Make the back legs','Draw the eyes'];
+const FOLDL=['Like that, nice and straight!','Steady fingers, good hands.','That\'s shaping up to be a first-class frog!','All it needs now is a face.'];
+const frog=s=>`<svg class="frog pop" viewBox="0 0 200 180" role="img" aria-label="${s<5?`The green sheet, folded ${s} times out of 5`:'A green paper frog'}">`+
+ (s===0?'<rect x="45" y="35" width="110" height="110" fill="#3fbf5a" transform="rotate(45 100 90)"/><path d="M22 90 H178" stroke="#1d1412" stroke-width="2" stroke-dasharray="6 6"/>'
+ :s===1?'<path d="M22 110 H178 L100 32 Z" fill="#3fbf5a"/>'
+ :'<path d="M58 125 H142 L100 45 Z" fill="#3fbf5a"/><path d="M100 45 L78 90 L100 125 Z M100 45 L122 90 L100 125 Z" fill="#2a9c46"/>'+
+  (s>=3?'<path d="M76 80 L46 52 L70 92 Z M124 80 L154 52 L130 92 Z" fill="#3fbf5a"/>':'')+
+  (s>=4?'<path d="M60 122 L30 158 L84 128 Z M140 122 L170 158 L116 128 Z" fill="#2a9c46"/>':'')+
+  (s>=5?'<circle cx="88" cy="70" r="8" fill="#fff"/><circle cx="112" cy="70" r="8" fill="#fff"/><circle cx="89" cy="71" r="3.5" fill="#1d1412"/><circle cx="111" cy="71" r="3.5" fill="#1d1412"/>':''))+'</svg>';
+const D={};
+function dStart(){Object.assign(D,{i:0,f:0,a:{}});$('#d-rev').hidden=true;dShow()}
+function dNext(){D.i++;D.i<DI.length?dShow():dRev()}
+function dShow(){
+ const it=DI[D.i],head=`<p class="kick">Stop ${D.i+1} of ${DI.length}</p>`,folding=it.f&&D.f<5;
+ $('#d-stage').innerHTML=it.v?`<figure class="fr">${frog(it.f?D.f:5)}<figcaption>${folding?'Your sheet':it.cl}</figcaption></figure>`
+  :`<div data-impeccable-ignore="nested-cards" class="sign pop"><span class="shop">${it.sh}</span><div class="claim">${it.cl}</div></div>`;
+ if(folding){
+  $('#d-card').innerHTML=head+prof(D.f?FOLDL[D.f-1]:DL[D.i])+`<p class="q">Step ${D.f+1} of 5</p><div class="cta"><button class="btn" id="d-fold">${FOLD[D.f]}</button></div>`;
+  $('#d-fold').onclick=()=>{D.f++;dShow()};$('#d-fold').focus();return;
+ }
+ if(it.v){
+  $('#d-card').innerHTML=head+prof(it.f?'What a masterpiece! Now I\'m putting it up for auction. If you want to keep it, make your bid.':DL[D.i])+
+  `<form id="d-f" novalidate><label for="d-in">${it.x}</label><div class="row"><input id="d-in" inputmode="numeric" autocomplete="off" aria-describedby="d-msg"><b>¢</b><button class="btn">Bid</button></div><p class="msg" id="d-msg" aria-live="polite"></p></form>`;
+  $('#d-in').focus();
+  $('#d-f').onsubmit=e=>{
+   e.preventDefault();const v=num($('#d-in').value);
+   if(!(v>=0)){$('#d-msg').textContent='Type a number of cents, even 0.';return}
+   if(v>100){$('#d-msg').textContent='100 cents at most: it\'s only paper, after all!';return}
+   D.a[it.k]=Math.round(v);dNext();
+  };
+  return;
+ }
+ $('#d-card').innerHTML=head+prof(DL[D.i])+`<p class="q">${it.x}</p><div class="opts">${it.o.map(([v,n,pr])=>`<button class="btn alt" data-v="${v}"><span><b>${n}</b> · ${pr}</span></button>`).join('')}</div>`;
+ $('#d-card').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{D.a[it.k]=b.dataset.v;dNext()});
+}
+function dRev(){
+ const a=D.a,lab=k=>{const o=DI.find(x=>x.k===k).o.find(o=>o[0]===a[k]);return `${o[1]}, ${o[2]}`};
+ const esca=a.pop==='M'||(a.pop==='G'&&a.bib==='P'),zero=a.c1==='T'&&a.c2==='K',ikea=a.ry>=a.rm+10&&a.ry>=a.rm*1.25;
+ const P=[
+  {c:esca,l:[['Popcorn','Small €3, Medium €6.50, Large €7'],['Drink','Small €3, Large €7']],ans:[lab('pop'),lab('bib')],
+   r:a.pop==='M'?'You went for the decoy itself: the Medium costs just 50 cents less than the Large. I put it there so that nobody would choose it!':esca?'With the Medium next to it, the Large looked like a bargain to you. Without the Medium, at the same prices, you took the small one.':'With or without the Medium, the decoy didn\'t push you toward the Large.'},
+  {c:zero,l:[['Chocolates','Truffle 15¢, candy 1¢'],['On sale','Truffle 14¢, candy free']],ans:[lab('c1'),lab('c2')],
+   r:zero?'You preferred the truffle as long as the candy cost 1 cent. As soon as it became free, you took the candy: and yet the truffle still cost 14 cents more.':'The word “free” didn\'t make you change your choice.'},
+  {c:ikea,l:[['Machine-made frog','folded by the Professor'],['Your frog','folded by you']],ans:[a.rm+'¢',a.ry+'¢'],
+   r:ikea?`For your frog you bid ${a.ry-a.rm} cents more. They're identical, I drew them the same: the only difference is that you folded one of them.`:'You gave the two frogs about the same value: the effort didn\'t make you fall in love with yours.'}];
+ const n=P.filter(p=>p.c).length,c=n>0;mark('dolci',c);
+ $('#d-stage').innerHTML=`<div data-impeccable-ignore="nested-cards" class="sign"><span class="shop">The trick</span><div class="claim">Same prices, different choices</div></div>`;
+ $('#d-card').innerHTML=prof('Thanks for shopping! Now let\'s put your choices side by side.')+`<div class="cta"><button class="btn alt" id="d-again">Play again</button></div>`;
+ $('#d-again').onclick=dStart;
+ const box=$('#d-rev');box.hidden=false;
+ box.innerHTML=`<div class="top2"><div>${stamp(c)}${prof(c?`I got you ${n===1?'once':n+' times'} out of 3, and I didn't rig a thing: I just added a decoy, wrote “free” and had you fold a sheet of paper.`:'Three out of three, no luck for me! Decoy, free and do-it-yourself didn\'t budge you. At the supermarket, though, nobody warns you first.')}</div>
+ <div><h3>Your choices, two by two</h3><div class="pairs">${P.map(p=>`<div class="pair"><div class="cd"><b>${p.l[0][0]}</b>${p.l[0][1]}<br>You: ${p.ans[0]}</div><span class="eq" aria-label="compare">↔</span><div class="cd"><b>${p.l[1][0]}</b>${p.l[1][1]}<br>You: ${p.ans[1]}</div><p class="res"><span class="pill ${p.c?'c':'r'}">${p.c?'Fell for it':'Consistent'}</span> ${p.r}</p></div>`).join('')}</div></div></div>
+ <h3 class="sec">How he did it</h3>
+ <p>Three tricks studied by <b>Dan Ariely</b>, who took Kahneman's ideas and brought them to prices and deals. The <b>decoy</b>: an option nobody wants, put there only to make the one next to it look like a bargain. The Medium at €6.50 isn't there to sell mediums: it's there to make you think “for 50 cents more I'll get the Large”. The <b>power of free</b>: zero isn't a price like any other. Faced with “free”, System 1 stops comparing and only sees that there's nothing to lose: the same fear of losses as at the Signs. The <b>IKEA effect</b>: what we build with our own hands seems nicer to us and worth more, even when it's just like all the others.</p>
+ <div class="studies">
+  ${study('The Economist subscription','Ariely, with 100 MIT students. Web $59, print $125, print + web $125. How many choose print + web? Then he removed the “print only” decoy, which nobody chose.',bars([['with the decoy',84,'hi'],['without the decoy',32,'lo']],100,'%'))}
+  ${study('The truffle and the Kiss','Shampanier, Mazar and Ariely, 2007. A chocolate truffle against a small Hershey\'s Kiss, for a few cents. Taking one cent off both, so that the Kiss became free, was enough for many to switch to the Kiss: even though the price difference stayed exactly the same.')}
+  ${study('The paper frogs','Norton, Mochon and Ariely, 2012. People who had folded a paper frog or crane bid on average 23 cents to keep it: almost five times what people who hadn\'t folded it bid for the same frog.')}
+ </div>
+ <h3 class="sec">Where you'll meet it</h3>
+ <p>The movie theater menu with three sizes of popcorn. The phone whose “medium” storage costs almost as much as the large. Free shipping over €30, which makes you add an €8 item so you don't have to pay €4. Flat-pack furniture, cakes to decorate, plush toys you build in the store.</p>
+ <p class="note">The decoy works best when the offers are numbers in a row, like on a price list: with real products to look at and touch, other researchers found it much weaker.</p>
+ ${defend('Remove the option nobody would choose and remove the word “free”: <b>would you still choose the same thing?</b>')}
+ <div class="cta"><a class="btn" href="#svelato">All the tricks, revealed</a></div>`;
+}
+
+/* ---------- REVEALED ---------- */
+function svelato(){
+ const ks=['biglietto','ruota','vetrine','gru','dolci'],done=ks.filter(k=>S.res[k]),n=done.filter(k=>S.res[k]==='c').length;
+ $('#sv-h').textContent=done.length?`He fooled you ${n} ${n===1?'time':'times'} out of ${done.length}`:'Your scoreboard';
+ $('#sv-tally').innerHTML=ks.map(k=>`<div class="tl-row"><span><b>${NAMES[k][0]}</b><br>${NAMES[k][1]}</span>${S.res[k]?badge(k):`<a class="btn alt" href="#${k==='biglietto'?'inizio':k}">Play</a>`}</div>`).join('')+
+ (done.length===ks.length?`<p class="note">${n>=3?'Welcome to the club: almost everyone falls for these, even the scientists who study them. Kahneman said he hadn\'t become much better at avoiding them: but he recognized them, and that\'s enough to stop and think.':n?'Some tricks got you, some didn\'t. Now you know them all: next time you see them in a shop or an ad, you\'ll have a moment\'s head start.':'You resisted everything! But careful: here you knew you were in a game full of tricks. In real life nobody tells you beforehand.'}</p>`:'');
+}
+$('#reset').onclick=()=>{S={res:{}};save();R.i=V.i=G.ph=D.i=undefined;$('#t-rev').hidden=true;$('#t-in').value='';location.hash='inizio';route()};
+
+/* start: restore the saved state */
+function boot(d){
+ if(d&&d.S)S=d.S;else{try{S=JSON.parse(localStorage.getItem('bias1-en'))||{}}catch(e){S={}}}
+ S.res=S.res||{};
+ if(S.res.biglietto&&S.tk!=null){$('#t-in').value=fmt(S.tk);tkRev()}
+ route();
+}
+addEventListener('hashchange',route);
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
