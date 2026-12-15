@@ -159,11 +159,16 @@ button:disabled{opacity:.5;cursor:default}
 .lvc{position:relative;display:flex;align-items:center;gap:12px;background:var(--white);border:5px solid var(--navy);border-radius:28px;padding:12px 24px 12px 12px;box-shadow:0 8px 0 var(--navy)}
 .lvc svg{width:72px;height:72px;color:var(--coral)}.lvc span{display:flex;flex-direction:column}.lvc small{font-size:20px}.lvc b{font-size:clamp(28px,6vw,48px);line-height:1}
 /* il prezzo: meno e più grandi per il pollice, e quanti calzini aspettano al banco */
-.prz{display:flex;align-items:center;gap:8px;background:var(--white);border:3px solid var(--navy);border-radius:16px;padding:4px 8px}
+.prz{display:flex;flex-direction:column;gap:4px;background:var(--white);border:3px solid var(--navy);border-radius:16px;padding:4px 8px}
+.prow{display:flex;align-items:center;gap:8px}
+.pv{flex-direction:column;gap:0;line-height:1}.pv small{font-size:14px}.pv span{display:flex;align-items:center;gap:4px}
+/* quanta gente vuole comprare a questo prezzo: omini accesi su 5 */
+.ppl{display:flex;gap:2px;margin-left:auto}.ppl svg{width:20px;height:35px;color:var(--soft);opacity:.35;filter:grayscale(1);transition:opacity .3s var(--ease)}.ppl svg.on{opacity:1;filter:none;color:var(--coral)}
+.pmsg{margin:0;padding:4px 8px;border-radius:10px;font-size:15px;line-height:1.25}.pmsg.lo{background:var(--aqua)}.pmsg.ok{background:var(--mint)}.pmsg.hi{background:var(--peach)}
 .pb{width:48px;height:48px;border:3px solid var(--navy);border-radius:12px;background:var(--mustard);font-size:28px;line-height:1;box-shadow:0 3px 0 var(--navy)}
 .pb:active{transform:translateY(3px);box-shadow:none}
-.pv,.stk{display:flex;align-items:center;gap:4px;font-size:26px;font-variant-numeric:tabular-nums}.pv{min-width:64px;justify-content:center}
-.pv svg{width:28px;height:28px}.stk{margin-left:auto;font-size:20px}.stk svg{width:28px;height:34px}
+.pv{display:flex;align-items:center;font-size:26px;font-variant-numeric:tabular-nums;min-width:64px}
+.pv svg{width:28px;height:28px}
 .wool.auto{box-shadow:0 4px 0 var(--navy),0 0 0 4px var(--mint)}
 /* scelta di cosa fa Bit */
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -217,7 +222,7 @@ dialog::backdrop{background:var(--shade)}
 @media (max-width:560px) and (orientation:portrait){main{padding:8px 0 max(8px,env(safe-area-inset-bottom));min-height:100dvh}.top,.panel{margin:0 8px}.board{border-left:0;border-right:0;border-radius:0}
  .bub{position:static;max-width:none;min-height:76px;margin:0;border-width:4px 0 0;border-radius:0;font-size:18px;transform:none!important}.js .bub{opacity:1}.js .bub:not(.on)>*{opacity:0}
  .panel{flex:1;padding:8px}.shop{grid-auto-flow:row;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(96px,1fr);gap:12px}
- .card{justify-content:center;gap:4px;padding:4px}.panel:has(.evt:not([hidden])) :is(.slots,.kc){display:none}.evt{min-height:48px;font-size:18px}.card .it{width:64px;height:48px}.prz{padding:2px 8px}.pb{width:44px;height:44px}.card .pr{font-size:20px;padding:4px 12px}.card .pr svg{display:block;width:18px;height:22px}.card .bl svg{width:16px;height:22px}}
+ .card{justify-content:center;gap:4px;padding:4px}.panel:has(.prz:not([hidden])) .kc{display:none}.panel:has(.evt:not([hidden])) :is(.slots,.kc){display:none}.evt{min-height:48px;font-size:18px}.card .it{width:64px;height:48px}.prz{padding:2px 8px}.pb{width:44px;height:44px}.card .pr{font-size:20px;padding:4px 12px}.card .pr svg{display:block;width:18px;height:22px}.card .bl svg{width:16px;height:22px}}
 /* telefono in orizzontale: scena a sinistra, contatore e negozio a destra */
 @media (orientation:landscape) and (max-height:520px){main{max-width:none;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,42%);gap:8px;grid-template-rows:auto minmax(0,1fr);align-items:start;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left))}
  .top{grid-column:2;grid-row:1}.board{grid-column:1;grid-row:1/3;align-self:center}.panel{grid-column:2;grid-row:2;align-self:stretch;padding:8px}
@@ -422,7 +427,8 @@ const use=(sym,x,y,w,h,c,cls)=>'<use href="#'+sym+'" x="'+x+'" y="'+y+'" width="
 const power=()=>S.auto*S.x;
 const crowdN=()=>Math.min(60,Math.round(Math.sqrt(power())*1.7));
 const factN=()=>S.phase<2?0:Math.max(1,Math.min(12,Math.round(Math.log2(Math.max(1,power()/10))*1.6)));
-const wkey=()=>S.phase+'|'+crowdN()+'|'+factN()+'|'+S.end+'|'+Math.floor(Math.log2(1+S.made/20)*3);
+let qLit=3;
+const wkey=()=>qLit+'|'+S.phase+'|'+crowdN()+'|'+factN()+'|'+S.end+'|'+Math.floor(Math.log2(1+S.made/20)*3);
 let worldKey='';
 function drawWorld(grow){
  const all=S.end==='tutto',P=S.phase,F=factN(),gr=id=>grow===id?' grow':'';let h='';worldKey=wkey();
@@ -484,7 +490,10 @@ function drawWorld(grow){
  // i droni: nel mondo ce ne sono sempre di più
  if(yes('droni')){const nd=Math.min(9,3+Math.floor(F/2));for(let i=0;i<nd;i++)h+='<g class="hover'+(i<3?gr('droni'):'')+'" style="animation-delay:-'+i*.6+'s">'+use('drone',(40+i*97)%720,16+i*37%96,i<3?96:70,i<3?60:44)+'</g>'}
  // la gente esce dal banco con un calzino in mano, sempre di più; dopo gli ipnodroni ha gli occhi a spirale
- if(yes('pubblicita')){h+=use('stall',0,230,72,86);const nb=Math.min(16,2+Math.floor(Math.log2(Math.max(1,S.made/300))*2));
+ if(yes('pubblicita')){
+  // la fila davanti al banco: più è lunga, più il prezzo piace (2 persone per ogni omino acceso nel pannello)
+  for(let k=qLit*2-1;k>=0;k--)h+='<g class="bob" style="animation-delay:-'+(k%4)*.3+'s">'+use(yes('droni')?'kidz':'kid',70+k*24,276,28,50,COLORS[(k+1)%6])+'</g>';
+  h+=use('stall',0,230,72,86);const nb=Math.min(16,2+Math.floor(Math.log2(Math.max(1,S.made/300))*2));
   for(let k=0;k<nb;k++)h+='<g class="march" style="animation-delay:-'+(k*16/nb).toFixed(1)+'s"><g class="bob" style="animation-delay:-'+(k%4)*.25+'s">'+use(yes('droni')?'kidz':'kid',0,286,24,42,COLORS[k%6])+use('sock',16,300,14,17,COLORS[(k+2)%6])+'</g></g>'}
  if(yes('razzo'))for(let k=0;k<3;k++)h+='<g class="launch" style="animation-delay:-'+(k*1.7).toFixed(1)+'s">'+use('rocket',120+k*250,300,40,60)+'</g>';
  h+=yes('orsetto')?use('sock',190,404,32,40,'var(--bear)'):use('teddy',174,382,62,68);
@@ -622,10 +631,13 @@ function drawPanel(){const p=$('panel');
  if(p.dataset.q!=='s'){p.dataset.q='s';shelfKey='';lastSlot=-1;
   p.innerHTML='<div class="slots" role="img" aria-label="Quando la fila è piena arriva un regalo">'+Array.from({length:10},(_,i)=>'<svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:'+COLORS[i%6]+'"/></svg>').join('')
    +'<svg class="gi" viewBox="0 0 60 60" aria-hidden="true"><use href="#gift"/></svg></div>'
-   +'<div class="prz" id="prz" hidden><button class="pb" id="pdn" type="button" aria-label="Prezzo più basso">−</button><span class="pv" role="status" id="pvl"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><b id="pval"></b></span><button class="pb" id="pup" type="button" aria-label="Prezzo più alto">+</button><span class="stk" role="status" id="stkl"><svg viewBox="0 0 80 96" aria-hidden="true"><use href="#stall"/></svg><b id="stk"></b></span></div><div class="evts"><button class="evt" id="evMk" type="button" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#chart"/></svg>La borsa è aperta!</button><button class="evt alt" id="evGr" type="button" hidden><svg viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg>Grigio vuole giocare!</button></div><div class="shop" id="shop"></div>';
+   +'<div class="prz" id="prz" hidden><div class="prow"><button class="pb" id="pdn" type="button" aria-label="Prezzo più basso">−</button><span class="pv" role="status" id="pvl"><small>Prezzo</small><span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><b id="pval"></b></span></span><button class="pb" id="pup" type="button" aria-label="Prezzo più alto">+</button><span class="ppl" id="ppl" role="img">'+'<svg viewBox="0 0 40 70" aria-hidden="true"><use href="#kid"/></svg>'.repeat(5)+'</span></div><p class="pmsg" id="pmsg" aria-live="polite"></p></div><div class="evts"><button class="evt" id="evMk" type="button" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#chart"/></svg>La borsa è aperta!</button><button class="evt alt" id="evGr" type="button" hidden><svg viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg>Grigio vuole giocare!</button></div><div class="shop" id="shop"></div>';
   $('evMk').onclick=openMk;$('evGr').onclick=openGr;
   $('pdn').onclick=()=>{if(S.pr>1){S.pr--;beep(440,.06);wake()}};$('pup').onclick=()=>{if(S.pr<20){S.pr++;beep(660,.06);wake()}}}
- $('evMk').hidden=!S.mkOn;$('evGr').hidden=!S.grOn;$('prz').hidden=!yes('pubblicita');if(yes('pubblicita')){const a=String(S.pr),b=fmt(S.stock);if($('pval').textContent!==a){$('pval').textContent=a;$('pvl').setAttribute('aria-label','Prezzo: '+a+' monete');$('pdn').disabled=S.pr<=1}if($('stk').textContent!==b){$('stk').textContent=b;$('stkl').setAttribute('aria-label',T(b+' calzini al banco'))}}
+ $('evMk').hidden=!S.mkOn;$('evGr').hidden=!S.grOn;$('prz').hidden=!yes('pubblicita');if(yes('pubblicita')){const a=String(S.pr),b=fmt(S.stock);if($('pval').textContent!==a){$('pval').textContent=a;$('pvl').setAttribute('aria-label','Prezzo: '+a+' monete');$('pdn').disabled=S.pr<=1}const ra=demand()/Math.max(.5,realRate,S.auto*S.x*turbo()),k=ra>1.4?'lo':ra<.6?'hi':'ok',lit=Math.max(1,Math.min(5,Math.round(ra*2.5))),
+  m=T(k==='lo'?'Troppo basso: comprano tutti, ma guadagni poco. Premi +':k==='hi'?'Troppo caro: pochi in fila, '+b+' calzini fermi. Premi −':'Prezzo giusto! Bella fila al banco.');
+  if($('pmsg').textContent!==m){$('pmsg').textContent=m;$('pmsg').className='pmsg '+k}
+  if($('ppl').dataset.n!=lit){$('ppl').dataset.n=lit;qLit=lit;$('ppl').querySelectorAll('svg').forEach((e,i)=>e.classList.toggle('on',i<lit));$('ppl').setAttribute('aria-label',lit+' persone su 5 vogliono comprare')}}
  // la fila dei regali
  const n=S.gift?10:Math.min(10,Math.floor((S.made-S.gFrom)/S.gNeed*10));
  if(n!==lastSlot){const sl=p.querySelectorAll('.slots svg');sl.forEach((e,i)=>e.classList.toggle('on',i<n||(i===10&&S.gift)));
