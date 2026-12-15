@@ -209,6 +209,8 @@ dialog::backdrop{background:var(--shade)}
 .duel{display:flex;justify-content:space-around;align-items:flex-end;gap:16px}
 .pl{position:relative;width:120px}.pl>svg{width:100%;height:auto}
 .ch{position:absolute;right:-8px;top:-8px;width:52px;height:52px;border-radius:50%;border:4px solid var(--navy);background:var(--white);display:grid;place-items:center}.ch:empty{display:none}.ch svg{width:32px;height:32px}
+#dldots{gap:4px}#dldots i{width:auto;min-width:40px;height:32px;border-radius:16px;font-style:normal;font-size:14px;display:grid;place-items:center;padding:0 4px}#dldots i.now{background:var(--sun)}#dldots i.zero{background:var(--soft)}#dlsum{font-size:22px;white-space:nowrap}
+.pl .nm{display:block;text-align:center;font-size:18px}#dlg .pl{width:96px}#grfig{transform-origin:50% 100%}#grfig.think{animation:shake .3s ease-in-out infinite}.ch svg{animation:pop .3s var(--ease)}.pay i{font-style:normal}
 .dtxt{min-height:3.9em;margin:12px 0 0;font-size:22px;text-align:center}
 .dots{display:flex;gap:8px}.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--navy);background:var(--white)}.dots i.on{background:var(--mustard)}.acell.miss svg{filter:brightness(0);opacity:.2}
 .ib.new{animation:hop .8s var(--ease) 3}
@@ -218,7 +220,7 @@ dialog::backdrop{background:var(--shade)}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (max-width:560px){main{padding:8px;gap:8px}.count{padding:4px 16px 4px 8px}.count svg{width:34px;height:42px}.ib{width:52px;height:52px}
- .panel{min-height:112px;padding:8px;gap:8px}.shop{gap:8px}.card{border-radius:16px;padding:4px}.card .it{width:44px;height:40px}.top{gap:8px}.count{font-size:26px;gap:4px;padding:4px 12px 4px 4px}.count svg{width:28px;height:34px}.wool{padding:4px;background:conic-gradient(var(--lilac) calc(var(--left,1) * 360deg),var(--soft) 0)}.wool.low{background:conic-gradient(var(--coral) calc(var(--left,1) * 360deg),var(--soft) 0)}.wool b{display:none}.wool svg{width:38px;height:38px;background:var(--white);border-radius:50%;padding:2px}.wbar{display:none}.count{padding-top:2px;padding-bottom:2px}.top .ib{width:48px;height:48px}.top .ib svg{width:24px;height:24px}.agrid{gap:8px}.card .pr{padding:4px 8px;font-size:15px}.card .pr svg{display:none}.gbtn{font-size:20px;min-height:64px}}
+ .panel{min-height:112px;padding:8px;gap:8px}.shop{gap:8px}.card{border-radius:16px;padding:4px}.card .it{width:44px;height:40px}.top{gap:8px}.count{font-size:26px;gap:4px;padding:4px 12px 4px 4px}.count svg{width:28px;height:34px}.wool{padding:4px;background:conic-gradient(var(--lilac) calc(var(--left,1) * 360deg),var(--soft) 0)}.wool.low{background:conic-gradient(var(--coral) calc(var(--left,1) * 360deg),var(--soft) 0)}.wool b{display:none}.wool svg{width:38px;height:38px;background:var(--white);border-radius:50%;padding:2px}.wbar{display:none}.count{padding-top:2px;padding-bottom:2px}.top .ib{width:48px;height:48px}.top .ib svg{width:24px;height:24px}.agrid{gap:8px}.card .pr{padding:4px 8px;font-size:15px}.card .pr svg{display:none}.gbtn{font-size:20px;min-height:64px}#dlg .gbtn{padding:0 8px;line-height:1.1}#dlg .gbtn svg{width:28px;height:32px}}
 @media (max-width:560px) and (orientation:portrait){main{padding:8px 0 max(8px,env(safe-area-inset-bottom));min-height:100dvh}.top,.panel{margin:0 8px}.board{border-left:0;border-right:0;border-radius:0}
  .bub{position:static;max-width:none;min-height:76px;margin:0;border-width:4px 0 0;border-radius:0;font-size:18px;transform:none!important}.js .bub{opacity:1}.js .bub:not(.on)>*{opacity:0}
  .panel{flex:1;padding:8px}.shop{grid-auto-flow:row;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(96px,1fr);gap:12px}
@@ -326,10 +328,10 @@ dialog::backdrop{background:var(--shade)}
  <dialog id="mkt" aria-label="La borsa dei calzini"><div class="ahead"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#chart"/></svg><b id="mkin" aria-live="polite"></b><button class="ib" id="mkclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <svg class="chart" id="mkchart" viewBox="0 0 300 140" aria-hidden="true"></svg><i class="tbar" id="mkbar"></i><p class="dtxt" id="mktxt" aria-live="polite"></p>
   <div class="brow"><button class="gbtn" id="mkput" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>Metti</button><button class="gbtn alt" id="mktake" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>Prendi</button></div></dialog>
- <dialog id="dlg" aria-label="Il gioco di Grigio"><div class="ahead"><span class="dots" id="dldots"><i></i><i></i><i></i></span><b id="dlsum" aria-live="polite"></b><button class="ib" id="dlclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="duel"><div class="pl"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#bitico"/></svg><span class="ch" id="chB"></span></div><div class="pl"><svg viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg><span class="ch" id="chG"></span></div></div>
+ <dialog id="dlg" aria-label="Il gioco di Grigio"><div class="ahead"><span class="dots rnd" id="dldots"><i>1</i><i>2</i><i>3</i></span><b id="dlsum" aria-live="polite"></b><button class="ib" id="dlclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="duel"><div class="pl"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#bitico"/></svg><span class="ch" id="chB"></span><b class="nm">Tu</b></div><div class="pl"><svg id="grfig" viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg><span class="ch" id="chG"></span><b class="nm">Grigio</b></div></div>
   <div class="pay" id="pay" aria-hidden="true"></div><p class="dtxt" id="dltxt" aria-live="polite"></p>
-  <div class="brow"><button class="gbtn" id="dlshare" type="button"><svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>Dividiamo</button><button class="gbtn alt" id="dltake" type="button"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>Prendo tutto</button></div></dialog>
+  <div class="brow"><button class="gbtn" id="dlshare" type="button"><svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>Dividiamo</button><button class="gbtn alt" id="dltake" type="button"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>Prendo tutto</button><button class="gbtn good" id="dlnext" type="button" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><span id="dlnt">Avanti</span></button></div></dialog>
 </main>
 
 <script>
@@ -745,20 +747,23 @@ const CHO={s:'<svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></
 let dl=null;
 function showGr(){S.grOn=1;$('grbox').removeAttribute('display');tune([392,523,659]);if(!busy())say('grigio','Arriva Grigio! Vuole giocare. Toccalo!',2600,'0 0 60 70')}
 function openGr(){if(!S.grOn||S.end||dl)return;wake();S.grOn=0;$('grbox').setAttribute('display','none');
- dl={k:GRIGI[S.gm%3][0],r:0,last:'s',tot:0,b:Math.max(20,Math.round(rate()*8))};
+ dl={k:GRIGI[S.gm%3][0],r:0,last:'s',tot:0,h:[],res:0,b:Math.max(20,Math.round(rate()*8))};
  drawDl('Facciamo calzini insieme. Poi: li dividiamo, o prendi tutto tu?');$('dlg').showModal()}
-const PAYS=[['s','s',3,3],['s','t',0,5],['t','s',5,0],['t','t',1,1]],PWHY={ss:'Dividete: bene tutti e due',st:'Lui ti frega',ts:'Tu freghi lui',tt:'Litigate: poco a tutti'};
-function drawDl(t,me,him){$('pay').innerHTML='<p class="phd">Cosa succede se…</p>'+PAYS.map(([a,b,g,h])=>'<span class="'+(a===me&&b===him?'on':'')+'"><i><small>Tu</small>'+CHO[a]+'<small>Grigio</small>'+CHO[b]+'</i><em>'+PWHY[a+b]+'</em><b>Tu '+fmt(g*dl.b)+'</b><b class="gr">Grigio '+fmt(h*dl.b)+'</b></span>').join('');$('dltxt').textContent=t;speak(t);$('dldots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<dl.r));
+const PAYS=[['s','s',3,3],['s','t',0,5],['t','s',5,0],['t','t',1,1]],PWHY={ss:'Dividete: bene tutti e due',st:'Grigio prende tutto',ts:'Tu prendi tutto',tt:'Litigate: poco a tutti'};
+function drawDl(t,me,him){$('pay').innerHTML='<p class="phd">Cosa succede se…</p>'+PAYS.map(([a,b,g,h])=>'<span class="'+(a===me&&b===him?'on':'')+'"><i><small>Tu</small>'+CHO[a]+'<small>Grigio</small>'+CHO[b]+'</i><em>'+PWHY[a+b]+'</em><b>Tu '+fmt(g*dl.b)+'</b><b class="gr">Grigio '+fmt(h*dl.b)+'</b></span>').join('');$('dltxt').textContent=t;speak(t);$('dldots').querySelectorAll('i').forEach((d,i)=>{d.textContent=i<dl.r?'+'+fmt(dl.h[i]):i+1;d.className=i<dl.r?(dl.h[i]?'on':'zero'):i===dl.r&&!dl.res?'now':''});
  $('dlsum').textContent=dl.tot?'+'+fmt(dl.tot):'';$('chB').innerHTML=me?CHO[me]:'';$('chG').innerHTML=him?CHO[him]:'';
- $('dlshare').disabled=$('dltake').disabled=dl.r>=3}
-function play(me){if(!dl||dl.r>=3)return;
+ $('dlshare').hidden=$('dltake').hidden=!!dl.res;$('dlshare').disabled=$('dltake').disabled=!!dl.wait;$('dlnext').hidden=!dl.res;$('dlnt').textContent=dl.r>=3?'Fatto! +'+fmt(dl.tot):'Avanti'}
+// dopo ogni partita il bambino vede il risultato e va avanti con un tasto solo
+function nextDl(){if(!dl||dl.wait)return;if(dl.r>=3){$('dlg').close();return}dl.res=0;drawDl('Partita '+(dl.r+1)+'. Dividiamo, o prendi tutto tu?')}
+function play(me){if(!dl||dl.r>=3||dl.res||dl.wait)return;
  const him=dl.k==='gentile'?'s':dl.k==='furbo'?'t':dl.last;dl.last=me;
  // tutti e due dividono 3, chi prende mentre l'altro divide 5, tutti e due prendono 1, chi divide mentre l'altro prende 0
- const g=me==='s'?(him==='s'?3:0):(him==='s'?5:1),n=g*dl.b;dl.r++;dl.tot+=n;if(n){S.socks+=n;S.earn+=n;drawCount()}
- tune(g>=3?[659,784,1046]:g?[440,392]:[330,262]);
+ const g=me==='s'?(him==='s'?3:0):(him==='s'?5:1),n=g*dl.b;dl.r++;dl.tot+=n;dl.h.push(n);if(n){S.socks+=n;S.earn+=n;drawCount()}
+ const d=dl;d.wait=1;$('chB').innerHTML=CHO[me];$('chG').innerHTML='';$('grfig').classList.add('think');$('dltxt').textContent='Grigio ci pensa…';$('dlshare').disabled=$('dltake').disabled=true;
+ setTimeout(()=>{$('grfig').classList.remove('think');if(dl!==d)return;d.wait=0;d.res=1;tune(g>=3?[659,784,1046]:g?[440,392]:[330,262]);
  const t=me==='s'?(him==='s'?'Avete diviso tutti e due: tanti calzini per tutti!':'Grigio ha preso tutto. Tu sei rimasto senza!')
   :(him==='s'?'Hai preso tutto tu! Grigio è rimasto senza... è triste.':'Avete preso tutti e due: litigando, pochi calzini.');
- drawDl(dl.r<3?t+' Più '+fmt(n)+'.':t+' '+GRIGI[S.gm%3][1]+' In tutto '+fmt(dl.tot)+' monete, come '+secs(dl.tot)+' di lavoro.',me,him)}
+ drawDl(dl.r<3?t+' Più '+fmt(n)+'.':GRIGI[S.gm%3][1]+' In tutto '+fmt(dl.tot)+' monete!',me,him)},still()?0:800)}
 function closeGr(){if(!dl)return;if(dl.r){S.gm++;if(dl.tot)say('grigio','Torneo finito: '+fmt(dl.tot)+' monete, come '+secs(dl.tot)+' di lavoro!',3200,'0 0 60 70')}dl=null;S.grT=30;save()}
 
 /* ===== l'album ===== */
@@ -795,7 +800,7 @@ $('tap').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.re
 $('giftbox').addEventListener('pointerdown',e=>{e.preventDefault();openGift()});
 [['mkbox',openMk],['grbox',openGr]].forEach(([id,f])=>{$(id).addEventListener('pointerdown',e=>{e.preventDefault();f()});$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
 $('mkput').onclick=mkPut;$('mktake').onclick=mkTake;$('mkclose').onclick=()=>$('mkt').close();$('mkt').addEventListener('close',closeMk);
-$('dlshare').onclick=()=>play('s');$('dltake').onclick=()=>play('t');$('dlclose').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',closeGr);
+$('dlshare').onclick=()=>play('s');$('dltake').onclick=()=>play('t');$('dlnext').onclick=nextDl;$('dlclose').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',closeGr);
 $('giftbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 $('alb').addEventListener('click',openAlbum);
 $('wool').addEventListener('click',()=>{if(!yes('wbuy'))return;S.wa=S.wa?0:1;beep(S.wa?880:330,.08);say('ball',S.wa?'Compra-lana acceso.':'Compra-lana spento.',1600,'0 0 40 40');save()});
