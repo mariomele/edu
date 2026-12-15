@@ -76,6 +76,21 @@ def cover_ariely(t):
             '<path d="M58 32l6 14" stroke="#d9a441" stroke-width="2"/><g transform="rotate(14 70 58)"><path d="M58 48h22v22H58l-5-11z" fill="#fffaf0" stroke="#d9a441" stroke-width="2"/><text x="69" y="65" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1d2725">€</text></g></g>'
             '</svg>')
 
+def cover_parole(t):
+    # the evening paper's front page with the green parrot editor perched on top
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#1b1a17"/>'
+            '<g transform="rotate(-3 180 170)"><rect x="34" y="56" width="270" height="222" fill="#fffdf7"/>'
+            f'<text x="48" y="92" font-family="Fredoka" font-weight="700" font-size="24" fill="#1b1a17">{html.escape(t["pw"][0])}</text>'
+            '<path d="M44 102h250M44 107h250" stroke="#1b1a17" stroke-width="2.5"/>'
+            f'<text x="48" y="138" font-family="Fredoka" font-weight="700" font-size="19" fill="#1b1a17">{html.escape(t["pw"][1])}</text>'
+            '<rect x="48" y="148" width="112" height="22" fill="#ffe14d"/><text x="104" y="165" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="#1b1a17">???</text>'
+            '<rect x="48" y="182" width="236" height="78" fill="#e9e2d2"/><rect x="48" y="210" width="236" height="20" fill="#9a9aa3"/><rect x="150" y="182" width="26" height="78" fill="#9a9aa3"/>'
+            '<rect x="112" y="212" width="34" height="15" rx="4" fill="#d8342c"/><rect x="156" y="190" width="14" height="32" rx="4" fill="#2b59c3"/></g>'
+            '<g transform="translate(250 20)"><path d="M54 150l-8 26h14zM76 150l-4 26h14z" fill="#1a8a48"/><ellipse cx="62" cy="122" rx="38" ry="50" fill="#2fbf6a"/><ellipse cx="70" cy="134" rx="21" ry="33" fill="#a8e66e"/>'
+            '<path d="M28 104q-10 36 12 64 16-18 12-56z" fill="#1a8a48"/><circle cx="74" cy="64" r="32" fill="#2fbf6a"/><ellipse cx="86" cy="62" rx="13" ry="14" fill="#fff"/><circle cx="88" cy="62" r="5.5" fill="#1b1a17"/>'
+            '<path d="M98 64q24-2 20 26-8-10-20-8z" fill="#f2b632"/><path d="M40 52q34-24 70-6l-4 8q-32-14-62 6z" fill="#2b59c3"/><path d="M54 40q36-18 72 0-14 10-24 6-22-10-44 0z" fill="#2b59c3"/>'
+            '<g transform="rotate(-30 92 136)"><rect x="64" y="132" width="52" height="8" rx="2" fill="#d8342c"/></g></g></svg>')
+
 def cover_scacchi(t):
     # a 1-bit desktop window with the board in perspective and a knight in front
     P = lambda u, v: (200 + (u - 4) * 225 / (6 + v), 1680 / (6 + v) - 20)
@@ -100,7 +115,7 @@ def cover_scacchi(t):
 T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc='Piccoli progetti per bambini e curiosi, da esplorare con le mani. Di Mario Mele.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
    cap='«Insegnare giocando», motto latino', h1='Imparare giocando', lead='Piccoli progetti per bambini e curiosi, da esplorare con le mani.',
-   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', nash=['Condividi', 'Arraffa'], chess='Sala Giochi 1-bit',
+   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', nash=['Condividi', 'Arraffa'], pw=['Il Gazzettino', 'Due auto si sono'], chess='Sala Giochi 1-bit',
    foot='Un progetto di <b>Mario Mele</b>', play='Gioca', it_only='',
    P=[('alphabet/', 'Il viaggio delle lettere', 'Da una testa di bue egizia alla nostra A: cinquemila anni di scrittura in 3D, con mappe e giochi.', ['66 scritture', 'Mappa del mondo', 'Parole sorelle'], cover_lettere),
       ('mathgames/', 'Giochi matematici', 'Diciannove giochi matematici: tredici per due persone, con carta e penna o su questo schermo, e sei da soli contro l\'intuito.', ['Hex', 'Nim', 'Banco di Bayes', 'Hotel Infinito'], cover_quaderno),
@@ -108,11 +123,12 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('cipolla/', 'Il Gioco di Cipolla', 'Intelligente, sprovveduto, bandito o stupido? Le leggi della stupidità di Carlo M. Cipolla, per giudicare le azioni.', ['12 storie', 'Lo specchio', '5 leggi'], cover_cipolla),
       ('nash/', 'Il Tavolo di Nash', 'Rigori, dilemma del prigioniero ed equilibri: la teoria dei giochi di von Neumann, Morgenstern e Nash, giocando.', ['4 livelli', 'Equilibri di Nash', 'Torneo'], cover_nash),
       ('ariely/', 'I Grandi Magazzini Prevedibili', 'Sei piani, sei trucchi di Dan Ariely: esca, gratis, dotazione e altri. Prima ti fregano, poi alla cassa ti mostrano come.', ['6 piani', 'Lo scontrino', 'Studi ritirati'], cover_ariely),
+      ('linguaggio/', 'Parole Storte', 'Un pappagallo direttore di giornale ti frega con le parole: falsi ricordi, domande guida, verità illusoria, eufemismi ed effetto Stroop. Poi ti mostra come.', ['5 pagine', 'Falsi ricordi', 'Ricerche vere'], cover_parole),
       ('mac/', 'Sala Giochi 1-bit', 'Tre giochi in bianco e nero come sui primi computer: scacchi che combattono, air hockey al bar e una fuga a colpi di spada.', ['Scacchi', 'Air hockey', 'Spade'], cover_scacchi)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='“Teaching by playing”, a Latin motto', h1='Learning by playing', lead='Small projects for kids and curious minds, to explore hands-on.',
-   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', nash=['Share', 'Grab'], chess='1-bit Game Room',
+   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', nash=['Share', 'Grab'], pw=['The Gazette', 'Two cars'], chess='1-bit Game Room',
    foot='A project by <b>Mario Mele</b>', play='Play', it_only=' <span class="it-only">(in Italian)</span>',
    P=[('alphabet/en/', 'The Journey of the Letters', 'From an Egyptian ox head to our A: five thousand years of writing in 3D, with maps and games.', ['66 scripts', 'World map', 'Sister words'], cover_lettere),
       ('mathgames/', 'Math games', 'Nineteen math games: thirteen for two players, on paper or on this screen, and six to play alone against your intuition.', ['Hex', 'Nim', 'Bayes\'s Bank', 'Infinite Hotel'], cover_quaderno),
@@ -120,6 +136,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('cipolla/en/', "Cipolla's Game", "Clever, helpless, bandit or stupid? Carlo M. Cipolla's laws of stupidity, to judge actions.", ['12 stories', 'The mirror', '5 laws'], cover_cipolla),
       ('nash/en/', "Nash's Table", "Penalties, the prisoner's dilemma and equilibria: the game theory of von Neumann, Morgenstern and Nash, by playing.", ['4 levels', 'Nash equilibria', 'Tournament'], cover_nash),
       ('ariely/en/', 'The Predictable Department Store', "Six floors, six of Dan Ariely's tricks: decoys, free, ownership and more. First they fool you, then the checkout shows you how.", ['6 floors', 'The receipt', 'Retracted studies'], cover_ariely),
+      ('linguaggio/en/', 'Twisted Words', 'A parrot newspaper editor fools you with words: false memories, leading questions, illusory truth, euphemisms and the Stroop effect. Then he shows you how.', ['5 pages', 'False memories', 'Real research'], cover_parole),
       ('mac/?lang=en', '1-bit Game Room', 'Three black-and-white games as on the first computers: fighting chess, air hockey at the bar and a sword-fighting escape.', ['Chess', 'Air hockey', 'Swords'], cover_scacchi)]),
 }
 
@@ -215,4 +232,4 @@ if __name__ == '__main__':
     if out:
         (out / 'og-it.html').write_text(og(T['it'])); (out / 'og-en.html').write_text(og(T['en']))
     for f in ['index.html', 'en/index.html']:
-        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 7 and 'Ludendo docere' in s, f
+        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 8 and 'Ludendo docere' in s, f

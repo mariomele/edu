@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twisted Words</title>
+<meta name="claude:search" content="Educational game about language-related cognitive biases: how words change what we remember, judge and choose. Editor Cocorito, a green parrot in an editor's visor who runs an evening paper, gives the trainee five pages: a car crash to report (Loftus and Palmer), an interview with leading questions, repeated headlines and rhyming proverbs (illusory truth), loaded words, euphemisms and negations, and the Stroop effect. First it fools you, then it shows you how with your own answers. Newsprint, ink, red pencil and highlighter.">
+<meta name="description" content="Five newspaper pages that fool you with words and then explain how: false memories, leading questions, illusory truth, rhyme, euphemisms, negations and the Stroop effect, with the real research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231b1a17'/%3E%3Ccircle cx='46' cy='56' r='30' fill='%232fbf6a'/%3E%3Ccircle cx='54' cy='50' r='10' fill='%23fff'/%3E%3Ccircle cx='56' cy='50' r='4' fill='%231b1a17'/%3E%3Cpath d='M70 52 Q92 52 88 76 Q82 66 70 68Z' fill='%23f2b632'/%3E%3Cpath d='M16 34 Q46 18 80 30 L76 38 Q46 28 20 42Z' fill='%232b59c3'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/linguaggio/">
+<link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/linguaggio/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learning by playing">
+<meta property="og:title" content="Twisted Words">
+<meta property="og:description" content="Editor Cocorito fools you with words, then shows you how: false memories, leading questions, illusory truth, euphemisms and the Stroop effect.">
+<meta property="og:url" content="https://mariomele.github.io/edu/linguaggio/en/">
+<meta property="og:image" content="https://mariomele.github.io/edu/linguaggio/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The front page of the Evening Gazette with Cocorito the parrot perched on top, next to the words Twisted Words.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a parrot newspaper editor, cynical and cheerful; the explanations are those of the real experiments
+   IDEA: an evening newsroom: every language bias is a page to put to bed, every page has a trick
+   PICTURE: the front page of the Evening Gazette with Cocorito perched on top
+   COLOUR and TYPE: newsprint and ink, parrot green, red pencil for the fooled, blue ink for the resisters; Fredoka + Nunito like the other edu games */
+:root{color-scheme:light dark;--bg:light-dark(#efe7d6,#121626);--rule:light-dark(#00000010,#ffffff0c);--band:light-dark(#1b1a17,#0a0d18);--panel:light-dark(#fffdf7,#1d2236);--ink:light-dark(#1b1a17,#f1ede4);--soft:light-dark(#5d584d,#b4b0c4);--line:light-dark(#ddd3bf,#363c58);--tint:light-dark(#f5eee0,#272d46);--on:#0b2416;--g:#2fbf6a;--g-d:#1a8a48;--hl:#ffe14d;--red:#d8342c;--redi:light-dark(#b8231c,#ff8a80);--bl:#2b59c3;--bli:light-dark(#2449a8,#93b3ff);--shade:light-dark(#0000002a,#00000066);--ease-out:cubic-bezier(.2,.8,.2,1);--ease-pop:cubic-bezier(.3,1.7,.5,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:repeating-linear-gradient(90deg,transparent 0 219px,var(--rule) 219px 221px);background-color:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .35em}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px}h4{font-size:18px}
+p{margin:0 0 .7em}
+.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px);background:var(--band);color:#fff}
+.logo{display:flex;gap:10px;align-items:center;font:700 22px/1.3 Fredoka,sans-serif;color:#fff;text-decoration:none}.logo svg{width:44px;height:44px}
+nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+nav a{color:#fff;text-decoration:none;font:800 16px Nunito,sans-serif;padding:8px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.lang{color:#fff;text-decoration:none;font:800 16px Nunito,sans-serif;padding:8px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;opacity:.8}.lang:hover{background:#ffffff26}
+nav a.on{background:var(--g);color:var(--on)}nav a:not(.on):hover{background:#ffffff26}
+@media(max-width:900px){nav{flex-basis:100%;order:3}.lang{margin-left:auto}nav a{padding:8px 10px;font-size:15px}}
+main{flex:1}
+.wrap{width:min(100% - 32px,1100px);margin:0 auto;padding:18px 0 40px}
+.lead{font-size:18px;max-width:64ch;color:var(--soft)}
+.kick2{display:inline-block;font:700 15px/1 Fredoka,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;margin:0 0 12px}
+.panel{background:var(--panel);border-radius:22px;padding:clamp(16px,2.4vw,28px);box-shadow:0 8px 0 var(--shade);margin-top:18px}
+.play{max-width:780px}
+.btn{--sh:var(--g-d);font:700 18px/1.3 Fredoka,sans-serif;border:0;border-radius:14px;padding:12px 20px;min-height:50px;background:var(--g);color:var(--on);box-shadow:0 5px 0 var(--sh);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .16s var(--ease-out)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
+.btn:disabled{cursor:default;transform:none;opacity:.5}
+.btn.alt{--sh:var(--line);background:var(--panel);color:var(--ink);border:2px solid var(--line)}
+.btn.hl{--sh:#c9a800;background:var(--hl);color:#1b1a17}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.cta .btn{flex:1 1 auto}
+:focus-visible{outline:3px solid var(--bl);outline-offset:3px}
+.kick{color:var(--soft);font-weight:800;font-size:15px;margin:0 0 4px}
+.note{background:light-dark(#fff6c2,#3a3417);border-radius:14px;padding:12px 16px;font-size:16px}
+.msg{font-weight:800;min-height:1.5em;margin:8px 0 0;color:var(--redi)}
+.opts{display:grid;gap:10px;margin:12px 0}.opts .btn{justify-content:flex-start;text-align:left;font:600 17px/1.35 Nunito,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input{font:700 22px/1.3 Fredoka,sans-serif;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--tint);color:var(--ink);width:9em;min-height:52px}
+input.wide{width:min(100%,16em)}
+input:focus{border-color:var(--g);outline:0}
+label{font-weight:800;display:block;margin-bottom:6px}
+.pill{display:inline-block;padding:6px 13px;border-radius:999px;font-weight:800;font-size:14px;background:var(--tint)}
+.pill.c{background:var(--red);color:#fff}.pill.r{background:var(--bl);color:#fff}
+.tbl mark{white-space:nowrap}
+mark{background:var(--hl);color:#1b1a17;padding:0 .15em;border-radius:3px}
+/* il direttore che parla */
+.coco{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:end;margin-bottom:14px}
+.coco svg{width:76px;height:108px}
+.bub{background:var(--tint);border-radius:20px 20px 20px 4px;padding:12px 16px;font-weight:700;margin:0}
+.stamp{display:inline-block;font:700 clamp(28px,5vw,44px)/1 Fredoka,sans-serif;color:var(--redi);border:5px solid currentColor;border-radius:14px;padding:8px 18px;transform:rotate(-4deg);margin:6px 0 16px;animation:pop .5s var(--ease-pop)}
+.stamp.ok{color:var(--bli)}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.front{width:100%;height:auto;display:block}
+.front a{cursor:pointer}.front a:hover .bo,.front a:focus .bo{fill:#fff6c2}.bo{transition:fill .2s}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:1000px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.levels{grid-template-columns:minmax(0,1fr)}}
+.lv{background:var(--panel);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 6px 0 var(--shade);display:flex;flex-direction:column;gap:6px;transition:transform .16s var(--ease-out);border-top:6px solid var(--ink)}
+.lv:hover{transform:translateY(-4px) rotate(-.6deg)}
+.lv .no{font:700 15px/1 Fredoka,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.lv h3{font-size:21px;margin:0}
+.lv .who{font-size:15px;color:var(--bli);font-weight:800}
+.lv span:not(.pill):not(.no):not(.who){font-size:15px}
+.q{font-size:20px;font-weight:700}
+/* carte delle domande */
+.card{background:var(--tint);border-radius:16px;padding:18px 20px;margin:10px 0;border-left:6px solid var(--ink)}
+.card .q{margin:0}
+.cnt{font-weight:800;color:var(--soft);font-size:14px;margin:0 0 6px}
+.rate{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.rate .btn{padding:10px 0;font-size:22px}
+.ends{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:800;color:var(--soft);margin-top:6px}
+.ends span:last-child{text-align:right}
+.yn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+/* filmati della cronaca */
+.clip{width:100%;max-width:560px;height:auto;display:block;border-radius:16px;margin:6px auto 0;border:4px solid var(--ink)}
+.scene{width:100%;max-width:640px;height:auto;display:block;border-radius:16px;margin:6px auto 0;border:4px solid var(--ink)}
+.timer{font:700 22px Fredoka,sans-serif;text-align:center;margin:8px 0 0}
+/* tipografia: Stroop */
+.proof{background:#fffdf7;border-radius:16px;min-height:150px;display:grid;place-items:center;border:4px solid #1b1a17;margin:8px 0 12px}
+.proof b{font:700 clamp(40px,9vw,64px)/1 Fredoka,sans-serif;letter-spacing:.04em}
+.inks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.inks .btn{font-size:17px;padding:10px 4px;flex-direction:column;gap:4px}
+.inks i{width:26px;height:26px;border-radius:50%;display:block;border:2px solid #1b1a17}
+@media(max-width:480px){.inks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* risultati */
+.rev h3{margin-top:18px}
+.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 14px}
+.big2 div{background:var(--tint);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px}
+.big2 b{display:block;font:700 clamp(30px,5vw,44px)/1.05 Fredoka,sans-serif}
+.big2 .hi b{color:var(--redi)}.big2 .lo b{color:var(--bli)}
+.studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
+.study{background:var(--tint);border-radius:16px;padding:14px 16px}
+.study p{font-size:15px}
+.study .rep{font-size:14px;color:var(--soft);font-weight:800;margin:6px 0 0}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:800;margin-top:6px}
+.bar i{display:block;height:20px;border-radius:6px;width:var(--w);background:var(--soft)}
+.bar i.hi{background:var(--red)}.bar i.lo{background:var(--bl)}
+.bar b{font:700 17px Fredoka,sans-serif;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.tbl td,.tbl th{padding:7px 8px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--soft)}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
+.defend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:light-dark(#e6ecfb,#1d2a52);border-radius:16px;padding:14px 18px;margin-top:16px}
+.defend b.k{font:700 34px/1 Fredoka,sans-serif;color:var(--bli)}
+.defend p{margin:0}
+.surp{border:4px dashed var(--red)}
+/* svelato */
+.tally{display:grid;gap:10px;margin:12px 0}
+.tl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--tint);border-radius:14px;padding:12px 16px}
+.tl-row b{font-family:Fredoka,sans-serif;font-size:19px}
+.doubt{border-left:6px solid var(--hl)}
+footer{padding:18px max(4vw,16px);font-size:14px;color:var(--soft)}
+footer a{color:inherit}
+.pop{animation:pop .45s var(--ease-pop)}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.fade{animation:fade .35s var(--ease-out)}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="coco" viewBox="0 0 140 200">
+  <ellipse cx="70" cy="194" rx="50" ry="6" fill="#00000033"/>
+  <rect x="18" y="170" width="106" height="22" rx="3" fill="#f3ecdc" stroke="#1b1a17" stroke-width="3"/>
+  <path d="M28 178 H114 M28 185 H96" stroke="#1b1a17" stroke-width="2.5"/>
+  <path d="M60 150 L52 176 L66 176 Z M82 150 L78 176 L92 176 Z" fill="#1a8a48"/>
+  <path d="M58 168 Q66 186 76 196 L88 196 Q84 180 82 166 Z" fill="#2b59c3"/>
+  <ellipse cx="68" cy="122" rx="38" ry="50" fill="#2fbf6a"/>
+  <ellipse cx="76" cy="134" rx="21" ry="33" fill="#a8e66e"/>
+  <path d="M34 104 Q24 140 46 168 Q62 150 58 112 Z" fill="#1a8a48"/>
+  <path d="M38 122 Q46 132 50 150 M44 112 Q52 124 54 140" stroke="#2fbf6a" stroke-width="3" fill="none"/>
+  <g transform="rotate(-30 98 136)"><rect x="70" y="132" width="52" height="8" rx="2" fill="#d8342c"/><path d="M122 132 L132 136 L122 140 Z" fill="#f3d2a0"/><path d="M128 134.5 L132 136 L128 137.5 Z" fill="#1b1a17"/></g>
+  <path d="M100 150 Q112 148 108 136" stroke="#f2b632" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="80" cy="64" r="32" fill="#2fbf6a"/>
+  <ellipse cx="92" cy="62" rx="13" ry="14" fill="#fff"/>
+  <circle cx="94" cy="62" r="5.5" fill="#1b1a17"/><circle cx="96" cy="60" r="1.8" fill="#fff"/>
+  <path d="M104 64 Q128 62 124 90 Q116 80 104 82 Z" fill="#f2b632"/>
+  <path d="M104 82 Q112 82 114 90 Q106 92 102 86 Z" fill="#1b1a17"/>
+  <path d="M46 52 Q80 28 116 46 L112 54 Q80 40 50 60 Z" fill="#2b59c3"/>
+  <path d="M60 40 Q96 22 132 40 Q118 50 108 46 Q86 36 64 46 Z" fill="#2b59c3" opacity=".85"/>
+  <path d="M60 40 Q96 22 132 40" stroke="#1b1a17" stroke-width="2.5" fill="none"/>
+ </symbol>
+</svg>
+<header class="top">
+  <a class="logo" href="#start"><svg viewBox="0 0 140 200" aria-hidden="true"><use href="#coco"/></svg>Twisted Words</a>
+  <nav id="nav" aria-label="Newspaper pages"></nav>
+  <a class="lang" href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a>
+</header>
+<main>
+
+<section class="view" id="v-start">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Editor Cocorito has hired you. And he wants to fool you.</h1>
+    <p class="lead">He runs the Evening Gazette and has five pages to put to bed. He'll have you report a crash, interview a witness, pick headlines and words. Every page hides a trick of language: at the end he shows you how he pulled it off, with your own answers in front of you. These tricks were really studied, in the lab, by Elizabeth Loftus and many others.</p>
+    <div class="cta"><button class="btn" id="go-co">Take the job interview</button><a class="btn alt" href="#reveal">How it ends</a></div>
+   </div>
+   <svg class="front" viewBox="0 0 800 540" role="img" aria-label="The front page of the Evening Gazette, with Editor Cocorito perched on top. Five boxes lead to the pages of the game: Crime, Interview, Headlines, Vocabulary and Print shop.">
+    <g transform="rotate(-1.5 400 290)">
+     <rect x="46" y="66" width="650" height="460" fill="#00000030" rx="4"/>
+     <rect x="36" y="56" width="650" height="460" fill="#fffdf7" stroke="#1b1a17" stroke-width="3" rx="4"/>
+     <text x="60" y="112" font-family="Fredoka, sans-serif" font-weight="700" font-size="44" fill="#1b1a17">The Evening Gazette</text>
+     <path d="M56 126 H666 M56 133 H666" stroke="#1b1a17" stroke-width="3"/>
+     <text x="60" y="154" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#5d584d">Late edition · Editor: Cocorito · Price: your attention</text>
+     <a href="#crash" aria-label="Page 1: Crime">
+      <rect class="bo" x="56" y="170" width="380" height="160" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
+      <text x="70" y="196" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">1 · CRIME</text>
+      <text x="70" y="226" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" fill="#1b1a17">Two cars</text>
+      <rect x="186" y="206" width="140" height="26" fill="#ffe14d"/><text x="256" y="226" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1b1a17">???</text>
+      <rect x="70" y="244" width="350" height="72" fill="#e9e2d2"/>
+      <rect x="70" y="270" width="350" height="22" fill="#9a9aa3"/>
+      <rect x="196" y="244" width="32" height="72" fill="#9a9aa3"/>
+      <rect x="150" y="273" width="42" height="17" rx="5" fill="#d8342c"/><rect x="204" y="252" width="17" height="38" rx="5" fill="#2b59c3"/>
+     </a>
+     <a href="#interview" aria-label="Page 2: Interview">
+      <rect class="bo" x="450" y="170" width="216" height="160" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
+      <text x="464" y="196" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">2 · INTERVIEW</text>
+      <text x="464" y="226" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1b1a17">“Did you see the…?”</text>
+      <rect x="540" y="242" width="36" height="50" rx="18" fill="#1b1a17"/><path d="M528 276 Q528 306 558 306 Q588 306 588 276" stroke="#1b1a17" stroke-width="5" fill="none"/><rect x="555" y="304" width="6" height="16" fill="#1b1a17"/>
+     </a>
+     <a href="#headlines" aria-label="Page 3: Headlines">
+      <rect class="bo" x="56" y="344" width="196" height="156" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
+      <text x="70" y="370" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">3 · HEADLINES</text>
+      <text x="70" y="400" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#1b1a17">Repeat, repeat…</text>
+      <text x="70" y="428" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#1b1a17">…and it comes</text>
+      <rect x="70" y="440" width="70" height="30" fill="#ffe14d"/><text x="105" y="463" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1b1a17">true</text>
+     </a>
+     <a href="#words" aria-label="Page 4: Vocabulary">
+      <rect class="bo" x="264" y="344" width="196" height="156" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
+      <text x="278" y="370" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">4 · VOCABULARY</text>
+      <text x="278" y="404" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1b1a17">fired</text>
+      <path d="M276 398 H330" stroke="#d8342c" stroke-width="4"/>
+      <text x="278" y="438" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#2b59c3">downsized</text>
+      <text x="278" y="476" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#5d584d">“I am not a crook”</text>
+     </a>
+     <a href="#print" aria-label="Page 5: Print shop">
+      <rect class="bo" x="472" y="344" width="194" height="156" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
+      <text x="486" y="370" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">5 · PRINT SHOP</text>
+      <text x="486" y="410" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#2b59c3">RED</text>
+      <text x="486" y="448" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#12813f">BLUE</text>
+      <text x="486" y="484" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#d8342c">GREEN</text>
+     </a>
+    </g>
+    <use href="#coco" x="604" y="-14" width="150" height="214"/>
+   </svg>
+  </div>
+
+  <div class="panel play" id="interview-job">
+   <p class="kick">The job interview</p>
+   <div id="co-play"></div>
+  </div>
+
+  <h2 style="margin-top:28px">The five pages</h2>
+  <div class="levels" id="levels"></div>
+ </div>
+</section>
+
+<section class="view" id="v-crash" hidden>
+ <div class="wrap">
+  <h1>Two crashes, one witness: you.</h1>
+  <p class="lead">Watch two clips from the camera at the crossroads and say how fast the cars were going. The Editor wants numbers, not chit-chat.</p>
+  <div class="sp"></div>
+  <div class="panel play" id="c-play"></div>
+  <div class="panel rev" id="c-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-interview" hidden>
+ <div class="wrap">
+  <h1>You're the witness. He's the interviewer.</h1>
+  <p class="lead">Look at the photo of the square for ten seconds. Then the Editor asks you a few questions. Perfectly ordinary questions, he promises.</p>
+  <div class="sp"></div>
+  <div class="panel play" id="i-play"></div>
+  <div class="panel rev" id="i-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-headlines" hidden>
+ <div class="wrap">
+  <h1>True or false? The paper is going to press.</h1>
+  <p class="lead">Twelve news items to check and six proverbs for the “Evening Wisdom” column. Say how true they seem. Don't look anything up: your impression is what counts.</p>
+  <div class="sp"></div>
+  <div class="panel play" id="t-play"></div>
+  <div class="panel rev" id="t-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-words" hidden>
+ <div class="wrap">
+  <h1>One word. Does it change everything?</h1>
+  <p class="lead">Six short news items of the day. For each one, say how acceptable it seems, or how much you trust it. Go with your gut.</p>
+  <div class="sp"></div>
+  <div class="panel play" id="w-play"></div>
+  <div class="panel rev" id="w-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-print" hidden>
+ <div class="wrap">
+  <h1>The printer mixed up the inks.</h1>
+  <p class="lead">Twenty words printed in colour. Tap the colour of the <b>ink</b>, not the word that's written. As fast as you can: the clock is running.</p>
+  <div class="sp"></div>
+  <div class="panel play" id="p-play"></div>
+  <div class="panel rev" id="p-rev" hidden></div>
+ </div>
+</section>
+
+<section class="view" id="v-reveal" hidden>
+ <div class="wrap">
+  <h1>Revealed: how the Editor fooled you.</h1>
+  <div class="sp"></div>
+  <div class="panel" id="sv"></div>
+ </div>
+</section>
+
+</main>
+<footer>A game from the “Learning by playing” series. The research cited is real: where a replication failed, we say so. <button class="btn alt" id="reset" style="min-height:44px;padding:6px 14px;font-size:15px;margin-left:8px">Start over</button></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=(n,d=1)=>Number(n).toLocaleString('en-GB',{maximumFractionDigits:d});
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const med=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length?(b.length%2?b[m]:(b[m-1]+b[m])/2):0};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COCO='<svg viewBox="0 0 140 200" aria-hidden="true"><use href="#coco"/></svg>';
+const coco=t=>`<div class="coco">${COCO}<p class="bub fade" aria-live="polite">${t}</p></div>`;
+const stamp=c=>c?'<p class="stamp">Gotcha!</p>':'<p class="stamp ok">You resisted!</p>';
+const bars=(rows,max,u='')=>rows.map(([l,v,c])=>`<div class="bar"><span>${l}</span><span><i class="${c||''}" style="--w:${Math.max(3,v/max*100)}%"></i></span><b>${fmt(v)}${u}</b></div>`).join('');
+const study=(h,p,rep)=>`<div class="study"><h4>${h}</h4><p>${p}</p>${rep?`<p class="rep">${rep}</p>`:''}</div>`;
+const defend=t=>`<div class="defend"><b class="k">!</b><p>${t}</p></div>`;
+const num=s=>{const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:NaN};
+const scale=(lo,hi)=>`<div class="rate">${[1,2,3,4,5,6].map(n=>`<button class="btn alt" data-v="${n}">${n}</button>`).join('')}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
+// show a piece of the game and wait for a button with data-v
+const ask=(el,html)=>new Promise(res=>{el.innerHTML=html;el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>res(b.dataset.v));el.querySelector('[data-v]')?.focus({preventScroll:true})});
+// like ask, but with a number typed into a form
+const askNum=(el,html,lo,hi,err)=>new Promise(res=>{el.innerHTML=html;const f=el.querySelector('form'),i=f.querySelector('input'),m=f.querySelector('.msg');i.focus({preventScroll:true});
+ f.onsubmit=e=>{e.preventDefault();const v=num(i.value);if(!(v>=lo&&v<=hi)){m.textContent=err;return}res(v)}});
+
+let S={res:{}};
+const KEY='words1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mark=(k,c)=>{S.res[k]=c?'c':'r';save();nav()};
+
+const ST=[
+ {k:'crash',t:'Crime',b:'The verb that speeds up',d:'Two clips of crashes to report. Just say how fast they were going.'},
+ {k:'interview',t:'Interview',b:'Leading questions',d:'Ten seconds to look at a square, then a few innocent questions.'},
+ {k:'headlines',t:'Headlines',b:'Illusory truth and rhyme',d:'News items and proverbs to judge: true or false? You decide.'},
+ {k:'words',t:'Vocabulary',b:'Loaded words and negations',d:'Six news items of the day. How acceptable do they seem?'},
+ {k:'print',t:'Print shop',b:'The Stroop effect',d:'Coloured words and a stopwatch. Tap the colour, not the word.'}];
+const NAMES={job:['The job interview','The Moses illusion'],crash:['Crime','The verb that speeds up'],interview:['Interview','Leading questions'],headlines:['Headlines','Illusory truth and rhyme'],words:['Vocabulary','Loaded words and negations'],print:['Print shop','The Stroop effect']};
+const VIEWS=['start','crash','interview','headlines','words','print','reveal'];
+const badge=k=>S.res[k]?`<span class="pill ${S.res[k]}">${S.res[k]==='c'?'Fooled':'Resisted'}</span>`:'';
+const started={};
+
+function nav(){
+ const cur=location.hash.slice(1)||'start';
+ $('#nav').innerHTML=[['start','Entrance'],...ST.map((s,i)=>[s.k,(i+1)+' '+s.t]),['reveal','Revealed']].map(([k,t])=>`<a href="#${k}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}>${t}${S.res[k]?' ✓':''}</a>`).join('');
+ $('#levels').innerHTML=ST.map((s,i)=>`<a class="lv" href="#${s.k}"><span class="no">Page ${i+1}</span><h3>${s.t}</h3><span class="who">${s.b}</span><span>${s.d}</span>${badge(s.k)}</a>`).join('');
+}
+function route(){
+ let v=location.hash.slice(1);if(!VIEWS.includes(v))v='start';
+ VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);nav();scrollTo(0,0);
+ document.querySelectorAll('.sp').forEach(e=>e.innerHTML='');
+ if(v!=='start'&&v!=='crash')surprise($('#v-'+v+' .sp'));
+ if(v==='start'&&!started.co)coStart();
+ if(v==='crash')started.cr?S.cr?.est?.length===2&&crRev():crStart(); // the glass answer may arrive later
+ if(v==='interview'&&!started.iv)ivStart();
+ if(v==='headlines'&&!started.ti)tiStart();
+ if(v==='words'&&!started.vo)voStart();
+ if(v==='print'&&!started.ty)tyStart();
+ if(v==='reveal')reveal();
+}
+
+/* ---------- THE JOB INTERVIEW: Moses and the press review ---------- */
+// statements for illusory truth: half true, half false; you see 6 in the press review
+const FACTS=[
+ {t:'Octopuses have three hearts.',v:1},
+ {t:'Rome is further north than New York.',v:1},
+ {t:'Australia is wider than the diameter of the Moon.',v:1},
+ {t:'Venus spins in the opposite direction to the Earth.',v:1},
+ {t:'Sharks existed before the first trees.',v:1},
+ {t:'Sicily is the largest region of Italy.',v:1},
+ {t:'The Great Wall of China can be seen with the naked eye from the Moon.',v:0},
+ {t:'Ostriches bury their heads in the sand when they are scared.',v:0},
+ {t:'Napoleon was much shorter than the average Frenchman of his time.',v:0},
+ {t:'Goldfish only remember things for three seconds.',v:0},
+ {t:'Vesuvius is the highest volcano in Europe.',v:0},
+ {t:'Giraffes sleep more than ten hours a night.',v:0}];
+function coStart(){
+ started.co=1;const el=$('#co-play');
+ if(S.moses==null)return coMoses(el);
+ if(!S.ex)return coReview(el);
+ coDone(el);
+}
+async function coMoses(el){
+ const v=await new Promise(res=>{
+  el.innerHTML=coco('Welcome to the newsroom. First a general knowledge test, answer fast: a journalist who hesitates is no journalist.')+
+  `<form id="m-f"><label for="m-in" class="q">How many animals of each kind did Moses take on the Ark?</label><div class="row"><input id="m-in" class="wide" autocomplete="off" placeholder="Type here"><button class="btn">Answer</button></div><p class="msg" id="m-msg"></p></form>`;
+  const f=$('#m-f');f.onsubmit=e=>{e.preventDefault();const s=$('#m-in').value.trim();if(!s){$('#m-msg').textContent='Type an answer, even a single word.';return}res(s)};
+ });
+ const s=v.toLowerCase();
+ // only those who notice the wrong name resisted
+ const ok=/noah|none|nobody|no one|zero|not moses|wasn.t moses|wrong|trick/.test(s);
+ S.moses=v;mark('job',!ok);
+ const two=/\b2\b|\btwo\b|pair|couple/.test(s);
+ el.innerHTML=stamp(!ok)+coco(ok?'Squawk! You noticed: it was Noah on the Ark, not Moses. First trainee in months who didn\'t fall for it.':two?`“${esc(v)}”, you wrote. Two, right? Nearly everyone says so. But Moses wasn't on the Ark: Noah was.`:`“${esc(v)}”, you wrote. But Moses wasn't on the Ark: Noah was. Moses took no animals at all.`)+
+ `<p>It's called the <b>Moses illusion</b>. The question “sounds” right: Moses and Noah are both biblical names from the same kind of story. The mind checks the general sense of the sentence and skips the detail, even when it knows perfectly well who built the Ark.</p>
+ <p class="note">Thomas Erickson and Mark Mattson (1981) asked this question to students who knew the story of Noah well. Most of them answered “two” without noticing the swap, even after being warned that some questions might contain an error.</p>
+ <div class="cta"><button class="btn" id="m-go">Next: the press review</button></div>`;
+ $('#m-go').onclick=()=>coReview(el);
+}
+async function coReview(el){
+ if(!S.ex){const T=shuffle(FACTS.map((f,i)=>i).filter(i=>FACTS[i].v)),F=shuffle(FACTS.map((f,i)=>i).filter(i=>!FACTS[i].v));S.ex=shuffle([...T.slice(0,3),...F.slice(0,3)]);S.exDone=0;save()}
+ for(let i=S.exDone||0;i<S.ex.length;i++){
+  await ask(el,coco(i?'Next one. Quick, the press is waiting!':'First task: the press review. These are wire stories, don\'t check them: just tell me if you\'d run them.')+
+   `<p class="cnt">Story ${i+1} of ${S.ex.length}</p><div class="card"><p class="q">${FACTS[S.ex[i]].t}</p></div><div class="row"><button class="btn" data-v="1">Run it</button><button class="btn alt" data-v="0">Bin it</button></div>`);
+  S.exDone=i+1;save();
+ }
+ coDone(el);
+}
+function coDone(el){
+ el.innerHTML=(S.res.job?stamp(S.res.job==='c'):'')+coco('Hired! You have five pages to put to bed. Start with Crime, or wherever you like: the order is up to you.')+
+ `<p>You've already answered the Moses question (${S.moses?`“${esc(S.moses)}”`:'—'}) and read the stories in the press review. Keep them in mind… or maybe not.</p><div class="cta"><a class="btn" href="#crash">Page 1: Crime</a></div>`;
+}
+$('#go-co').onclick=()=>{$('#interview-job').scrollIntoView({behavior:RM.matches?'auto':'smooth'});$('#co-play').querySelector('input,button,a')?.focus({preventScroll:true})};
+
+/* ---------- 1. CRIME (Loftus and Palmer) ---------- */
+const VERB={s:'smashed into each other',t:'contacted each other'};
+const CLIP=['with the red car and the blue car, by day','with the green van and the yellow car, in the evening'];
+function clipSVG(k){
+ const day=!k;
+ const car=(id,c,w,h)=>`<g id="${id}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="6" fill="${c}" stroke="#1b1a17" stroke-width="2"/>${w>h?`<rect x="${w/2-17}" y="${-h/2+4}" width="9" height="${h-8}" rx="2" fill="#cfe6ff"/>`:`<rect x="${-w/2+4}" y="${-h/2+8}" width="${w-8}" height="9" rx="2" fill="#cfe6ff"/>`}</g>`;
+ return `<svg class="clip" viewBox="0 0 400 240" role="img" aria-label="Overhead clip of a crossroads: two vehicles arrive from different directions and collide in the middle.">
+  <rect width="400" height="240" fill="${day?'#a7d68f':'#22301f'}"/>
+  <rect y="96" width="400" height="60" fill="${day?'#8a8a92':'#44495a'}"/><rect x="197" width="60" height="240" fill="${day?'#8a8a92':'#44495a'}"/>
+  <path d="M0 126 H190 M264 126 H400 M227 0 V90 M227 162 V240" stroke="#fff" stroke-width="3" stroke-dasharray="14 12" opacity=".8"/>
+  ${day?'<circle cx="60" cy="40" r="22" fill="#6fb35c"/><circle cx="340" cy="200" r="26" fill="#6fb35c"/><rect x="300" y="20" width="60" height="44" fill="#e8d9b8" stroke="#1b1a17" stroke-width="2"/>':'<circle cx="160" cy="80" r="30" fill="#ffe14d" opacity=".18"/><circle cx="160" cy="80" r="5" fill="#ffe14d"/><circle cx="300" cy="176" r="30" fill="#ffe14d" opacity=".18"/><circle cx="300" cy="176" r="5" fill="#ffe14d"/><rect x="40" y="190" width="70" height="40" fill="#3b3352" stroke="#000" stroke-width="2"/>'}
+  <g ${k?'transform="translate(400 0) scale(-1 1)"':''}>${car('ca'+k,day?'#d8342c':'#2fbf6a',day?46:58,24)}${car('cb'+k,day?'#2b59c3':'#ffd21f',24,46)}</g>
+  <text x="10" y="232" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="${day?'#1b1a17':'#f1ede4'}">CAM ${k?'7':'3'} · ${day?'14:02':'21:47'}</text>
+ </svg>`;
+}
+// same motion, same duration, for both clips
+function play(k){
+ const a=$('#ca'+k),b=$('#cb'+k),D=1100,E=450,o={fill:'forwards'};
+ const t=(x,y,r=0)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg)`});
+ const wa=k?29:23; // the van is longer: it stops at the same point of impact
+ a.animate([t(-40,138),t(214-wa,138),t(222-wa,142,14)],{duration:D+E,easing:'linear',...o});
+ b.animate([t(227,300),t(227,138),t(240,130,22)],{duration:D+E,easing:'linear',...o});
+ return wait(D+E+250);
+}
+function crStart(){
+ started.cr=1;const el=$('#c-play');
+ if(!S.cr||S.cr.est?.length<2)return crPlay(el);
+ el.innerHTML=coco('Story filed. The Editor is pleased: he likes big numbers.');crRev();
+}
+async function crPlay(el){
+ if(!S.cr||!S.cr.v){S.cr={v:shuffle(['s','t']),est:[]};save()}
+ for(let k=S.cr.est.length;k<2;k++){
+  el.innerHTML=coco(k?'Second clip, camera 7. Same question.':'Camera 3, crossroads on Main Street. Watch carefully: you can replay it.')+clipSVG(k)+`<div class="cta"><button class="btn hl" id="c-pl">▶ Watch the clip</button></div><div id="c-q"></div>`;
+  $('#ca'+k).style.transform='translate(-40px,138px)';$('#cb'+k).style.transform='translate(227px,300px)';
+  await new Promise(res=>{$('#c-pl').onclick=async()=>{$('#c-pl').disabled=true;await play(k);$('#c-pl').disabled=false;$('#c-pl').textContent='↺ Replay';res()}});
+  const v=await askNum($('#c-q'),`<form><label class="q" for="c-in">About how fast were they going when they ${VERB[S.cr.v[k]]}?</label><div class="row"><input id="c-in" inputmode="decimal" autocomplete="off"> <b>km/h</b> <button class="btn">File it</button></div><p class="msg"></p></form>`,1,300,'Type a number between 1 and 300.');
+  S.cr.est[k]=v;save();
+ }
+ crMark();
+ el.innerHTML=coco('Story filed. The Editor is pleased: he likes big numbers.');crRev();
+}
+function crMark(){
+ const c=S.cr,iS=c.v.indexOf('s'),iT=c.v.indexOf('t');
+ mark('crash',c.est[iS]>c.est[iT]||(c.glass&&c.glass[iS]==='y'));
+}
+const GL={y:'yes',n:'no',d:'I don\'t remember'};
+function crRev(){
+ const c=S.cr,iS=c.v.indexOf('s'),iT=c.v.indexOf('t'),eS=c.est[iS],eT=c.est[iT],casc=S.res.crash==='c';
+ const g=c.glass,gl=g?`<h3>The broken glass</h3><p>Later I asked you whether there was broken glass on the ground. For the clip where the cars “smashed” you said <b>${GL[g[iS]]}</b>; for the one where they “contacted” you said <b>${GL[g[iT]]}</b>. There wasn't a single piece of glass in either clip.</p>`:`<p class="note">I'll ask you one last question about these clips later, on another page. Don't go back and rewatch them!</p>`;
+ const box=$('#c-rev');box.hidden=false;
+ box.innerHTML=stamp(casc)+coco(eS>eT?`With “smashed” you saw the cars doing ${fmt(eS)} km/h, with “contacted” ${fmt(eT)}. But the two clips are identical!`:eS<eT?'You said less with “smashed” than with “contacted”. Eyes of a traffic cop. Or just lucky?':'Same speed for both. Speed-camera precision!')+
+ `<p>The two clips have <b>the same motion, the same duration, the same point of impact</b>: only the colours and the time of day change. The computer chose at random which one to call “smashed” and which “contacted”.</p>
+ <div class="big2"><div class="hi">When they “smashed”<b>${fmt(eS)} km/h</b></div><div class="lo">When they “contacted”<b>${fmt(eT)} km/h</b></div></div>
+ ${gl}
+ <h3>How he did it</h3>
+ <p>A memory of an event is not a recorded film. When you recall it, the mind rebuilds it, using everything it can find: including the words of whoever is asking. “Smashed” carries the idea of a violent crash, and the memory adjusts.</p>
+ <div class="studies">
+  ${study('Elizabeth Loftus and John Palmer, 1974','They showed films of car crashes to university students and asked about the speed, changing a single verb. The average estimate changed with the verb:',`${bars([['smashed',65.7,'hi'],['collided',63.2],['bumped',61.3],['hit',54.7],['contacted',51.2,'lo']],70,' km/h')}<p class="rep">Original values in miles per hour (40.8 against 31.8), converted to km/h.</p>`)}
+  ${study('The same study, a week later','A second group was asked: “Did you see any broken glass?”. There was none in the film. 32% of those who had heard “smashed” said yes, 14% of those who had heard “hit”, and 12% of those who had not been asked about speed at all.','Loftus\'s later experiments on “misinformation after the event” have confirmed many times that information received after an event gets into the memory. The single-verb study, however, has not yet had a large direct replication: the original had 45 people. And some researchers (McCloskey and Zaragoza, 1985) argue that questions change the answers more than the memory itself.')}
+ </div>
+ ${defend('When you remember an event, ask yourself where each detail comes from: did you see it, or did you hear it later, in someone\'s question? And when you ask the questions, use neutral words: “what happened?” rather than “how fast were they going when they smashed?”.')}
+ <div class="cta"><a class="btn" href="#interview">Page 2: Interview</a></div>`;
+}
+// the surprise question about the glass, on another page
+async function surprise(el){
+ const c=S.cr;if(!el||!c||c.est?.length<2||c.glass)return;
+ const box=document.createElement('div');box.className='panel play surp';el.append(box);
+ const g=[];
+ for(let k=0;k<2;k++){
+  g[k]=await ask(box,`${coco(k?'And in the other one?':'Stop the presses! A quick question about the Crime page, from memory, no going back.')}<div class="card"><p class="q">In the clip ${CLIP[k]}, was there broken glass on the ground?</p></div><div class="yn"><button class="btn alt" data-v="y">Yes</button><button class="btn alt" data-v="n">No</button><button class="btn alt" data-v="d">Don't remember</button></div>`);
+ }
+ c.glass=g;save();crMark();
+ box.innerHTML=coco('Noted. You\'ll find out why I asked on the Crime page, or in the Reveal.')+'<div class="cta"><a class="btn alt" href="#crash">Go to Crime</a></div>';
+ if(location.hash==='#reveal')reveal();
+}
+
+/* ---------- 2. INTERVIEW (leading questions) ---------- */
+const ABS=[{d:'the dog',i:'a dog'},{d:'the traffic light',i:'a traffic light'},{d:'the cat',i:'a cat'},{d:'the fountain',i:'a fountain'}];
+const PRES=[{q:'the bench',k:'bench'},{q:'a bicycle',k:'bike'}];
+function sceneSVG(){
+ const tree=x=>`<rect x="${x-7}" y="150" width="14" height="86" fill="#7a4e2d"/><circle cx="${x}" cy="128" r="42" fill="#3f9a4a"/><circle cx="${x-16}" cy="118" r="10" fill="#57b062"/>`;
+ return `<svg class="scene" viewBox="0 0 600 340" role="img" aria-label="A town square by day: two identical trees at the sides, a bench, a red postbox, a man with a blue umbrella, a bicycle, a bus stop and a street lamp.">
+  <rect width="600" height="340" fill="#cfe8ff"/>
+  <rect x="150" y="70" width="120" height="166" fill="#e8c9a0" stroke="#1b1a17" stroke-width="2"/><rect x="270" y="100" width="110" height="136" fill="#d7a17c" stroke="#1b1a17" stroke-width="2"/><rect x="380" y="60" width="90" height="176" fill="#efe0b8" stroke="#1b1a17" stroke-width="2"/>
+  <g fill="#9fc7e8" stroke="#1b1a17" stroke-width="1.5"><rect x="170" y="90" width="24" height="30"/><rect x="226" y="90" width="24" height="30"/><rect x="170" y="140" width="24" height="30"/><rect x="226" y="140" width="24" height="30"/><rect x="290" y="120" width="22" height="28"/><rect x="340" y="120" width="22" height="28"/><rect x="398" y="80" width="20" height="28"/><rect x="434" y="80" width="20" height="28"/><rect x="398" y="130" width="20" height="28"/><rect x="434" y="130" width="20" height="28"/></g>
+  <rect y="236" width="600" height="40" fill="#d9cfbd"/><rect y="276" width="600" height="64" fill="#6b6b73"/><path d="M0 308 H600" stroke="#fff" stroke-width="4" stroke-dasharray="26 18"/>
+  ${tree(70)}${tree(530)}
+  <rect x="176" y="196" width="24" height="40" rx="4" fill="#d8342c" stroke="#1b1a17" stroke-width="2"/><rect x="181" y="204" width="14" height="4" fill="#1b1a17"/>
+  <g stroke="#5b3a2e" stroke-width="6"><path d="M214 222 H290"/><path d="M220 222 V236 M284 222 V236"/></g><path d="M214 210 H290" stroke="#5b3a2e" stroke-width="5"/>
+  <circle cx="318" cy="170" r="10" fill="#f3c9a3"/><rect x="309" y="180" width="18" height="34" rx="6" fill="#1b1a17"/><path d="M312 214 V236 M324 214 V236" stroke="#1b1a17" stroke-width="5"/><path d="M296 160 Q318 132 340 160 Z" fill="#2b59c3"/><path d="M318 150 V176" stroke="#1b1a17" stroke-width="2"/>
+  <g fill="none" stroke="#1b1a17" stroke-width="3"><circle cx="372" cy="222" r="14"/><circle cx="412" cy="222" r="14"/><path d="M372 222 L388 204 L406 204 L412 222 M388 204 L392 222 L406 204 M384 198 H394 M406 204 L404 196"/></g>
+  <path d="M470 236 V168" stroke="#1b1a17" stroke-width="4"/><rect x="452" y="150" width="36" height="24" rx="3" fill="#2b59c3"/><text x="470" y="167" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="13" fill="#fff">BUS</text>
+  <path d="M584 236 V120 Q584 108 572 108" stroke="#1b1a17" stroke-width="4" fill="none"/><path d="M562 108 H582 L578 116 H566 Z" fill="#1b1a17"/>
+ </svg>`;
+}
+function ivStart(){
+ started.iv=1;const el=$('#i-play');
+ if(S.iv?.done){el.innerHTML=coco('Interview over. What a precise witness!');return ivRev()}
+ ivPlay(el);
+}
+async function ivPlay(el){
+ // at random: which absent items get "the", which tree is "tall"
+ const def=shuffle([0,1,2,3]).slice(0,2);
+ S.iv={def,alto:Math.random()<.5?'s':'d',a:{},h:{}};save();
+ await ask(el,coco('Here\'s the photo of the square. You have ten seconds: then I take it away and interview you.')+'<div class="cta"><button class="btn hl" data-v="1">Show the photo</button></div>');
+ el.innerHTML=sceneSVG()+'<p class="timer" id="i-t" aria-live="off">10</p>';
+ for(let s=10;s>0;s--){$('#i-t').textContent=s+' seconds';await wait(1000)}
+ const Q=shuffle([...ABS.map((o,i)=>({k:'a'+i,q:def.includes(i)?o.d:o.i})),...PRES.map(p=>({k:p.k,q:p.q}))]);
+ const side=S.iv.alto==='s'?['left','right']:['right','left'];
+ for(let n=0;n<Q.length;n++){
+  const v=await ask(el,coco(n?'Next question.':'Photo gone. So, witness, tell me:')+`<p class="cnt">Question ${n+1} of ${Q.length+2}</p><div class="card"><p class="q">Did you see ${Q[n].q}?</p></div><div class="yn"><button class="btn alt" data-v="y">Yes</button><button class="btn alt" data-v="n">No</button><button class="btn alt" data-v="d">Don't know</button></div>`);
+  S.iv.a[Q[n].k]=v;save();
+ }
+ S.iv.h.alto=await askNum(el,coco('Last two, by eye.')+`<p class="cnt">Question ${Q.length+1} of ${Q.length+2}</p><form><label class="q" for="i-in">How tall was the tree on the ${side[0]}?</label><div class="row"><input id="i-in" inputmode="decimal" autocomplete="off"> <b>metres</b> <button class="btn">Next</button></div><p class="msg"></p></form>`,.5,100,'Type a number of metres, for example 6.');
+ S.iv.h.basso=await askNum(el,coco('And the other one?')+`<p class="cnt">Question ${Q.length+2} of ${Q.length+2}</p><form><label class="q" for="i-in2">How short was the tree on the ${side[1]}?</label><div class="row"><input id="i-in2" inputmode="decimal" autocomplete="off"> <b>metres</b> <button class="btn">File it</button></div><p class="msg"></p></form>`,.5,100,'Type a number of metres, for example 6.');
+ S.iv.done=1;
+ const y=k=>S.iv.a[k]==='y',yD=S.iv.def.filter(i=>y('a'+i)).length,yI=[0,1,2,3].filter(i=>!S.iv.def.includes(i)&&y('a'+i)).length;
+ mark('interview',yD>yI||S.iv.h.alto>S.iv.h.basso);
+ el.innerHTML=coco('Interview over. What a precise witness!');ivRev();
+}
+function ivRev(){
+ const I=S.iv,A=I.a,lab={y:'Yes',n:'No',d:'Don\'t know'},side=I.alto==='s'?['left','right']:['right','left'];
+ const D=I.def,N=[0,1,2,3].filter(i=>!D.includes(i));
+ const yD=D.filter(i=>A['a'+i]==='y').length,yI=N.filter(i=>A['a'+i]==='y').length,dk=k=>A[k]==='d';
+ const row=(q,k,there)=>`<tr><td>Did you see <b>${q}</b>?</td><td>${there?'was there':'<b style="color:var(--redi)">wasn\'t there</b>'}</td><td>${lab[A[k]]||'—'}</td></tr>`;
+ const box=$('#i-rev');box.hidden=false;
+ box.innerHTML=stamp(S.res.interview==='c')+coco(yD>yI?'With “the” you saw things that weren\'t there. With “a”, much less. Squawk!':I.h.alto>I.h.basso?'Two identical trees, and the “tall” one came out taller than the “short” one. Funny, that!':'I didn\'t catch you with the articles or with the trees. Interviewer beaten!')+
+ `<p>In the square there was <b>no</b> dog, cat, traffic light or fountain. I asked about two of them with the <b>definite article</b> (“the dog”: as if there certainly was one), and two with the <b>indefinite article</b> (“a dog”: maybe, maybe not). The computer chose which at random.</p>
+ <table class="tbl"><tr><th>Question</th><th>In the photo</th><th>You said</th></tr>
+ ${D.map(i=>row(ABS[i].d,'a'+i,0)).join('')}${N.map(i=>row(ABS[i].i,'a'+i,0)).join('')}${row(PRES[0].q,'bench',1)}${row(PRES[1].q,'bike',1)}</table>
+ <div class="big2"><div class="hi">“Yes” to absent things asked with “the”<b>${yD} of 2</b></div><div class="lo">“Yes” to absent things asked with “a”<b>${yI} of 2</b></div></div>
+ <p>And the two trees? <b>They were identical</b>, the same height to the pixel. You gave the “tall” one (on the ${side[0]}) <b>${fmt(I.h.alto)} m</b>, and the “short” one (on the ${side[1]}) <b>${fmt(I.h.basso)} m</b>.</p>
+ <h3>How he did it</h3>
+ <p>A question doesn't just ask: it <b>suggests</b>. “Did you see the dog?” takes for granted that there was a dog; you only have to say whether you noticed it. “How short was it?” suggests it was short. Whoever answers picks up the hint without realising.${D.some(i=>dk('a'+i))||N.some(i=>dk('a'+i))?` Look at your “Don't know” answers too: with the indefinite article it's easier to admit you don't know.`:''}</p>
+ <div class="studies">
+  ${study('Elizabeth Loftus and Guido Zanni, 1975','After a short film of a car accident, they asked “Did you see <i>the</i> broken headlight?” or “Did you see <i>a</i> broken headlight?”. There was no broken headlight. With “the”, 15% said yes, against 7% with “a”; and only 13% said “I don\'t know”, against 38%.')}
+  ${study('Richard Harris, 1973','He asked “How tall was the basketball player?” or “How short was the basketball player?”. With “tall” the average estimates were about 79 inches, with “short” about 69: some 25 centimetres more. Same person, a different adjective.')}
+ </div>
+ ${defend('When someone asks you a question, ask yourself what it takes for granted. “Did you see the…?” assumes it was there. Saying “I don\'t know” is not embarrassing: it\'s the most honest answer. Police officers and doctors learn to ask open questions for exactly this reason.')}
+ <div class="cta"><a class="btn" href="#headlines">Page 3: Headlines</a></div>`;
+}
+
+/* ---------- 3. HEADLINES (illusory truth and rhyme) ---------- */
+const PROV=[
+ {r:'A promise shouted is a promise doubted.',n:'A promise shouted is a promise distrusted.'},
+ {r:'Quarrels at home leave no one alone.',n:'Quarrels at home leave no one in peace.'},
+ {r:'Who says sorry fast need not fear the past.',n:'Who says sorry fast need not fear what happened.'},
+ {r:'A full belly makes the mind like jelly.',n:'A full belly makes the mind slow.'},
+ {r:'Who waits for the wind will fall behind.',n:'Who waits for the wind will lose the chance.'},
+ {r:'Who sleeps on his woes will feel the blows.',n:'Who sleeps on his woes will feel the pain.'}];
+function tiStart(){
+ started.ti=1;const el=$('#t-play');
+ if(S.ti?.done){el.innerHTML=coco('Page closed and off to press.');return tiRev()}
+ if(!S.ex||(S.exDone||0)<6){started.ti=0;el.innerHTML=coco('Stop! First you have to do the press review from the job interview, at the Entrance. No press review, no headlines.')+'<div class="cta"><a class="btn" href="#start">Go to the job interview</a></div>';return}
+ tiPlay(el);
+}
+async function tiPlay(el){
+ const rh=shuffle([1,1,1,0,0,0]);
+ S.ti={f:{},p:{},rh};save();
+ const order=shuffle(FACTS.map((f,i)=>i));
+ for(let n=0;n<order.length;n++){
+  const i=order[n];
+  S.ti.f[i]=+await ask(el,coco(n?'Keep going, the press is warming up.':'These stories need checking. Don\'t look anything up: just tell me how true they seem.')+`<p class="cnt">Story ${n+1} of 12</p><div class="card"><p class="q">${FACTS[i].t}</p></div>${scale('Surely false','Surely true')}`);save();
+ }
+ const po=shuffle([0,1,2,3,4,5]);
+ for(let n=0;n<6;n++){
+  const i=po[n];
+  S.ti.p[i]=+await ask(el,coco(n?'Next.':'Now the “Evening Wisdom” column. Do these proverbs say something true about life?')+`<p class="cnt">Proverb ${n+1} of 6</p><div class="card"><p class="q">“${rh[i]?PROV[i].r:PROV[i].n}”</p></div>${scale('Not true at all','Very true')}`);save();
+ }
+ S.ti.done=1;
+ const t=tiCalc();mark('headlines',t.dR>0||t.dP>0);
+ el.innerHTML=coco('Page closed and off to press.');tiRev();
+}
+function tiCalc(){
+ const T=S.ti,seen=FACTS.map((f,i)=>i).filter(i=>S.ex.includes(i)),fresh=FACTS.map((f,i)=>i).filter(i=>!S.ex.includes(i));
+ const aS=avg(seen.map(i=>T.f[i])),aN=avg(fresh.map(i=>T.f[i]));
+ const R=[0,1,2,3,4,5].filter(i=>T.rh[i]),U=[0,1,2,3,4,5].filter(i=>!T.rh[i]);
+ const pR=avg(R.map(i=>T.p[i])),pU=avg(U.map(i=>T.p[i]));
+ return {seen,fresh,aS,aN,dR:aS-aN,pR,pU,dP:pR-pU};
+}
+function tiRev(){
+ const T=S.ti,c=tiCalc(),casc=S.res.headlines==='c';
+ const row=i=>`<tr><td>${FACTS[i].t}</td><td>${FACTS[i].v?'true':'<b style="color:var(--redi)">false</b>'}</td><td>${S.ex.includes(i)?'<mark>read before</mark>':'new'}</td><td>${T.f[i]}</td></tr>`;
+ const box=$('#t-rev');box.hidden=false;
+ box.innerHTML=stamp(casc)+coco(c.dR>0?'The stories you\'d already read in the press review seemed truer to you. I had you read them on purpose, squawk!':c.dP>0?'The stories didn\'t fool you, but the rhyming proverbs did!':'Neither repetition nor rhyme moved you. A fact-checker made of iron.')+
+ `<p>You had already read six of these twelve stories in the <b>press review</b> of the job interview, where I told you not to check them. It has nothing to do with whether they're true: half of the “read before” ones were false.</p>
+ <div class="big2"><div class="hi">Stories read before: how true, on average<b>${fmt(c.aS,2)} of 6</b></div><div class="lo">New stories: how true, on average<b>${fmt(c.aN,2)} of 6</b></div></div>
+ <table class="tbl"><tr><th>Story</th><th>Actually</th><th>Review</th><th>Your score</th></tr>${[...c.seen,...c.fresh].map(row).join('')}</table>
+ <h3>The proverbs</h3>
+ <p>Each proverb existed in two versions with the same meaning, one rhyming and one not. The computer chose at random which one to show you.</p>
+ <div class="big2"><div class="hi">Rhyming proverbs<b>${fmt(c.pR,2)} of 6</b></div><div class="lo">Non-rhyming proverbs<b>${fmt(c.pU,2)} of 6</b></div></div>
+ <table class="tbl"><tr><th>You read</th><th>The other version</th><th>Your score</th></tr>${[0,1,2,3,4,5].map(i=>`<tr><td>“${T.rh[i]?PROV[i].r:PROV[i].n}”</td><td>“${T.rh[i]?PROV[i].n:PROV[i].r}”</td><td>${T.p[i]}</td></tr>`).join('')}</table>
+ <p class="note">With six stories and six proverbs the measurement is small: one judgement more or less shifts the average. Real experiments use dozens of sentences and hundreds of people.</p>
+ <h3>How he did it</h3>
+ <p>A sentence you've met before is easier to read: it sounds familiar. And the mind mistakes that ease for a sign of truth: “I've heard it before, so it must be true”. Rhyme does the same job: it makes the sentence flow, easy to remember, and so more convincing. That's why propaganda repeats slogans and advertising puts them in rhyme.</p>
+ <div class="studies">
+  ${study('Lynn Hasher, David Goldstein and Thomas Toppino, 1977','They had people judge plausible statements, true and false, in three sessions two weeks apart. Some statements came back in every session. The repeated ones were judged truer and truer, the new ones were not. They called it the illusory truth effect.','It is one of the most solid effects in psychology: the meta-analysis by Dechêne and colleagues (2010) confirms it across dozens of studies. Lisa Fazio and colleagues (2015) found it happens even with statements that contradict things people know.')}
+  ${study('Matthew McGlone and Jessica Tofighbakhsh, 2000','They had people judge little-known proverbs in two versions, rhyming and not (“Woes unite foes” against “Woes unite enemies”). The rhyming versions seemed truer, even though people, when asked, said rhyme has nothing to do with truth.','Replications are few: a study on advertising slogans (Filkuková and Klempe, 2013) found no difference in credibility. Take it as a possible effect, not a certainty.')}
+  ${study('Rolf Reber and Norbert Schwarz, 1999','They showed statements like “Osorno is a city in Chile” in colours that were more or less easy to read against the background. The easy-to-read ones were judged true more often. Ease of reading, on its own, looks like truth.')}
+ </div>
+ ${defend('When a sentence seems true, ask yourself: do I know it, or have I just heard it before? A story repeated ten times has the same evidence as the first time you heard it. And a nice rhyme is a nice rhyme, not a proof.')}
+ <div class="cta"><a class="btn" href="#words">Page 4: Vocabulary</a></div>`;
+}
+
+/* ---------- 4. VOCABULARY (loaded words, euphemisms, negations) ---------- */
+// f = the version that makes it look better, h = the one that makes it look worse
+const VOC=[
+ {q:'How much do you agree?',f:'The government should spend more on <b>assistance to the poor</b>.',h:'The government should spend more on <b>welfare</b>.',lo:'Not at all',hi:'Completely',tip:'loaded word'},
+ {q:'How acceptable does it seem?',f:'Brillo Ltd has started a <b>restructuring with 200 redundancies</b>.',h:'Brillo Ltd has <b>fired 200 people</b>.',lo:'Not at all',hi:'Completely',tip:'euphemism'},
+ {q:'How acceptable does it seem?',f:'The council is <b>streamlining spending</b> on libraries.',h:'The council is <b>cutting money</b> for libraries.',lo:'Not at all',hi:'Completely',tip:'euphemism'},
+ {q:'How acceptable does it seem?',f:'From next year every household will make a 30-euro <b>contribution</b> for waste collection.',h:'From next year every household will pay a 30-euro <b>tax</b> for waste collection.',lo:'Not at all',hi:'Completely',tip:'loaded word'},
+ {q:'How much do you trust the mayor?',f:'The mayor to reporters: “<b>I am an honest person.</b>”',h:'The mayor to reporters: “<b>I am not a crook.</b>”',lo:'Not at all',hi:'Completely',tip:'negation'},
+ {q:'How safe does that milk seem?',f:'Greenmeadow Dairy: “Our milk <b>is tested and wholesome</b>.”',h:'Greenmeadow Dairy: “Our milk <b>contains no dangerous substances</b>.”',lo:'Not at all',hi:'Completely',tip:'negation'}];
+function voStart(){
+ started.vo=1;const el=$('#w-play');
+ if(S.vo?.done){el.innerHTML=coco('Vocabulary page closed. Words are my trade.');return voRev()}
+ voPlay(el);
+}
+async function voPlay(el){
+ const ver=shuffle(['f','f','f','h','h','h']);
+ S.vo={ver,r:{}};save();
+ const order=shuffle([0,1,2,3,4,5]);
+ for(let n=0;n<6;n++){
+  const i=order[n],it=VOC[i];
+  S.vo.r[i]=+await ask(el,coco(n?'Next.':'News of the day. Read and answer from the gut.')+`<p class="cnt">Story ${n+1} of 6</p><div class="card"><p class="q">${it[ver[i]]}</p></div><p><b>${it.q}</b></p>${scale(it.lo,it.hi)}`);save();
+ }
+ S.vo.done=1;
+ const c=voCalc();mark('words',c.d>0);
+ el.innerHTML=coco('Vocabulary page closed. Words are my trade.');voRev();
+}
+function voCalc(){
+ const V=S.vo,F=[0,1,2,3,4,5].filter(i=>V.ver[i]==='f'),H=[0,1,2,3,4,5].filter(i=>V.ver[i]==='h');
+ const aF=avg(F.map(i=>V.r[i])),aH=avg(H.map(i=>V.r[i]));return {aF,aH,d:aF-aH};
+}
+function voRev(){
+ const V=S.vo,c=voCalc();
+ const box=$('#w-rev');box.hidden=false;
+ box.innerHTML=stamp(S.res.words==='c')+coco(c.d>0?'You liked the stories written with soft words better. I sweetened them myself!':'Soft words or hard words, it\'s all the same to you. Armoured reader!')+
+ `<p>Each story existed in two versions with <b>the same facts</b>: one written with soft words, one with hard words. The computer gave you three soft and three hard versions at random.</p>
+ <div class="big2"><div class="lo">Soft versions: average score<b>${fmt(c.aF,2)} of 6</b></div><div class="hi">Hard versions: average score<b>${fmt(c.aH,2)} of 6</b></div></div>
+ <table class="tbl"><tr><th>You read</th><th>The other version</th><th>Score</th></tr>${[0,1,2,3,4,5].map(i=>{const it=VOC[i],m=V.ver[i];return `<tr><td>${it[m]} <span class="pill">${m==='f'?'soft':'hard'} · ${it.tip}</span></td><td>${it[m==='f'?'h':'f']}</td><td>${V.r[i]}</td></tr>`}).join('')}</table>
+ <p class="note">Here the stories differ from one another, so comparing the two averages is rough: it only means something added to the answers of many other people. Try asking yourself, row by row: would you have given the other version the same score?</p>
+ <h3>How he did it</h3>
+ <p><b>Loaded words</b>: “welfare” and “tax” carry one judgement, “assistance” and “contribution” another. <b>Euphemisms</b>: “redundancies” and “streamlining” hide the people fired and the money cut. <b>Negations</b>: “contains no dangerous substances” makes the reader think of dangerous substances. To understand a negation the mind first pictures the thing denied, and if no ready opposite is at hand, that thought stays. It's a close relative of the framing effect: there the way a number is presented changes, here one word is enough.</p>
+ <div class="studies">
+  ${study('Kenneth Rasinski, 1989','Analysing the big American surveys, he found that when asked whether too little was spent on “welfare”, about a quarter of people said yes; when asked about “assistance to the poor”, about two thirds. Same spending, a different word.','The “welfare” effect has repeated for decades in the American General Social Survey: it is one of the most stable findings on question wording.')}
+  ${study('Ruth Mayo, Yaacov Schul and Eugene Burnstein, 2004','They had people read negated descriptions such as “Tom is not romantic”. When the negated word has a clear opposite (“not guilty” = innocent), the mind translates it. When it doesn\'t, the negation keeps the negated concept active, and later people often remember it the wrong way round.')}
+  ${study('Daniel Wegner and colleagues, 1987','They asked people not to think of a white bear for five minutes, ringing a bell every time the thought came. The bell rang more than once a minute. And those who had tried not to think of it thought about it even more afterwards.','The “rebound” after suppression is confirmed on average, but it is smaller and less consistent than it seemed: so says the meta-analysis by Abramowitz, Tolin and Street (2001).')}
+ </div>
+ <div class="panel" style="box-shadow:none;background:var(--tint)" id="w-bear"></div>
+ ${defend('When you read a story, try rewriting it with the opposite words: “redundancies” becomes “fired”, “contribution” becomes “tax”. If your judgement changes, the word was deciding, not the facts. And be wary of anyone who defends himself with an “I am not…”: he\'s making you think of exactly that.')}
+ <div class="cta"><a class="btn" href="#print">Page 5: Print shop</a></div>`;
+ bear();
+}
+// bonus round: don't think of a pink parrot
+function bear(){
+ const el=$('#w-bear');
+ const end=n=>`<h3>Bonus round: don't think of a pink parrot</h3><p>You rang the bell <b>${n} ${n===1?'time':'times'}</b> in thirty seconds. ${n?'The ban itself made you think of the pink parrot.':'Zero! Either you\'re a Zen monk, or you thought very hard about something else. Which is the only trick that works: think of something specific, not “don\'t think”.'}</p><button class="btn alt" id="b-go">Try again</button>`;
+ const start=()=>{
+  let n=0,t=30;
+  el.innerHTML=`<h3>Don't think of a pink parrot</h3><p class="timer" id="b-t">30 seconds</p><div class="cta"><button class="btn hl" id="b-b">🔔 I thought of it!</button></div><p class="q" style="text-align:center" id="b-n" aria-live="polite">0</p>`;
+  $('#b-b').onclick=()=>{n++;$('#b-n').textContent=n};$('#b-b').focus({preventScroll:true});
+  const iv=setInterval(()=>{t--;const bt=$('#b-t');if(!bt||!S.vo){clearInterval(iv);return}bt.textContent=t+' seconds';if(t<=0){clearInterval(iv);S.vo.bear=n;save();el.innerHTML=end(n);$('#b-go').onclick=start}},1000);
+ };
+ if(S.vo.bear!=null){el.innerHTML=end(S.vo.bear);$('#b-go').onclick=start;return}
+ el.innerHTML=`<h3>Bonus round: thirty seconds</h3><p>For thirty seconds, <b>don't think of a pink parrot</b>. Every time it comes to mind, ring the bell. Be honest.</p><button class="btn" id="b-go">Start</button>`;
+ $('#b-go').onclick=start;
+}
+
+/* ---------- 5. PRINT SHOP (Stroop) ---------- */
+const INK=[{n:'RED',c:'#d01f1f'},{n:'BLUE',c:'#1d4ed8'},{n:'GREEN',c:'#12813f'},{n:'PURPLE',c:'#7a2bc4'}];
+function tyStart(){
+ started.ty=1;const el=$('#p-play');
+ if(S.ty?.done){el.innerHTML=coco('Proofs corrected. The printer is forgiven.');return tyRev()}
+ tyPlay(el);
+}
+async function tyPlay(el){
+ await ask(el,coco('You\'ll see one word at a time. Tap the colour of the ink, not the word that\'s written. Twenty words, as fast as you can!')+`<p class="note">If you have trouble seeing colours, this page may be hard: you can skip it, it doesn't change the rest of the game.</p><div class="cta"><button class="btn hl" data-v="1">Go!</button></div>`);
+ // ten trials with matching word and ink, ten with different ones
+ const tr=[];
+ for(let i=0;i<10;i++){const w=i%4;tr.push({w,k:w,c:1})}
+ for(let i=0;i<10;i++){const w=i%4,k=(w+1+(i%3))%4;tr.push({w,k,c:0})}
+ shuffle(tr);
+ const out=[];
+ for(let n=0;n<tr.length;n++){
+  const t=tr[n];
+  el.innerHTML=`<p class="cnt">Word ${n+1} of ${tr.length}</p><div class="proof"><b style="color:${INK[t.k].c}" aria-label="The word ${INK[t.w].n} printed in ${INK[t.k].n.toLowerCase()}">${INK[t.w].n}</b></div><div class="inks">${INK.map((x,i)=>`<button class="btn alt" data-v="${i}"><i style="background:${x.c}"></i>${x.n.toLowerCase()}</button>`).join('')}</div>`;
+  const t0=performance.now();
+  const v=await new Promise(res=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>res(+b.dataset.v)));
+  out.push({c:t.c,rt:Math.round(performance.now()-t0),ok:v===t.k});
+  await wait(180);
+ }
+ S.ty={tr:out,done:1};save();
+ const c=tyCalc();mark('print',c.mI>c.mC);
+ el.innerHTML=coco('Proofs corrected. The printer is forgiven.');tyRev();
+}
+function tyCalc(){
+ const T=S.ty.tr,C=T.filter(t=>t.c&&t.ok).map(t=>t.rt),I=T.filter(t=>!t.c&&t.ok).map(t=>t.rt);
+ return {mC:med(C),mI:med(I),eC:T.filter(t=>t.c&&!t.ok).length,eI:T.filter(t=>!t.c&&!t.ok).length};
+}
+function tyRev(){
+ const c=tyCalc(),d=c.mI-c.mC;
+ const box=$('#p-rev');box.hidden=false;
+ box.innerHTML=stamp(S.res.print==='c')+coco(d>0?`When word and ink disagreed you took ${fmt(d,0)} milliseconds longer. The word tripped you up!`:'No slowdown? You\'re a born proofreader. Or a child who can\'t read well yet!')+
+ `<div class="big2"><div class="lo">Same word and ink<b>${fmt(c.mC/1000,2)} s</b>errors: ${c.eC}</div><div class="hi">Different word and ink<b>${fmt(c.mI/1000,2)} s</b>errors: ${c.eI}</div></div>
+ <p>These are the typical times (the median) of your correct answers. I only asked you for the colour: the word was useless. Yet you read it anyway, and it slowed you down.</p>
+ <h3>How he did it</h3>
+ <p>For anyone who can read, reading is <b>automatic</b>: you can't decide not to. The word arrives before you want it to, and when it says something different from the ink, the mind has to stop it. This is the foundation of every other page of this paper: words get in by themselves, without asking permission, and then they work on memories and judgements.</p>
+ <div class="studies">
+  ${study('John Ridley Stroop, 1935','In his most famous experiment, naming the ink colour of 100 “wrong” colour words took 110 seconds on average; naming the colour of 100 coloured squares took 63. Almost 75% more time.','It is one of the most replicated effects in all of psychology: by 1991 Colin MacLeod was already counting more than 700 studies.')}
+ </div>
+ ${defend('You can\'t switch off reading, but you can slow down. When a word pushes you in one direction, stop for a moment and ask what lies beneath it. The slow brain arrives later, but it arrives.')}
+ <div class="cta"><a class="btn" href="#reveal">The Reveal</a></div>`;
+}
+
+/* ---------- REVEAL ---------- */
+function reveal(){
+ const ks=['job',...ST.map(s=>s.k)],done=ks.filter(k=>S.res[k]),n=done.filter(k=>S.res[k]==='c').length;
+ $('#sv').innerHTML=coco(done.length?`You've closed ${done.length} pages of ${ks.length}, and you fell for it in ${n}. Don't take it badly: journalists fall for it too. Especially journalists.`:'You haven\'t closed any page yet. Start with the job interview at the Entrance!')+
+ `<div class="tally">${ks.map(k=>`<div class="tl-row"><span><b>${NAMES[k][0]}</b><br>${NAMES[k][1]}</span>${S.res[k]?badge(k):`<a class="btn alt" href="#${k==='job'?'start':k}">Play</a>`}</div>`).join('')}</div>`+
+ (done.length===ks.length?`<p class="note">${n>=4?'Words caught you almost everywhere. That\'s normal: they work on everyone, even on those who study them. Now you know the tricks, and recognising them is already half the defence.':n?'Some words fooled you, some didn\'t. Next time you read a headline, hear a question or a slogan, you\'ll have a moment\'s advantage.':'You resisted everything! But careful: here you knew you were playing. In life nobody warns you first.'}</p>`:'')+
+ `<h2 style="margin-top:22px">The trainee's five defences</h2>
+ <div class="studies">
+  ${study('1 · Where does it come from?','A memory can contain pieces you heard later, in other people\'s questions. Ask yourself whether you saw it or were told it.')}
+  ${study('2 · What does it take for granted?','“Did you see the…?” assumes it was there. “I don\'t know” is an honest answer.')}
+  ${study('3 · Do I know it, or have I heard it?','Familiar doesn\'t mean true. A rhyme is not a proof.')}
+  ${study('4 · Rewrite it with the other word','“Redundancies” or “fired”? “Contribution” or “tax”? If your judgement changes, the word was deciding.')}
+  ${study('5 · Slow down','Words get in by themselves. Slow thinking arrives later: give it time to arrive.')}
+ </div>
+ <div class="panel doubt" style="box-shadow:none;background:var(--tint)">
+  <h3>The corner of doubt: does language change the way we think?</h3>
+  <p>It's a famous idea, and it calls for caution. Lera Boroditsky, Lauren Schmidt and Webb Phillips (2003) reported that German and Spanish speakers described a “key” with different adjectives depending on its grammatical gender: in German (where it is masculine) hard, heavy, metal; in Spanish (where it is feminine) golden, little, lovely. They never published the numbers. When Julia Mickan, Maren Schiefke and Anatol Stefanowitsch (2014) redid the experiment, the effect did not appear, twice. A review of 43 studies (Samuel, Cole and Eacott, 2019) concludes that the evidence depends heavily on the kind of task.</p>
+  <p>Today many researchers think language influences thought mostly <b>while we are using it</b>, in tasks where words help us remember or tell things apart, and much less in a deep, permanent way. That's why there's no page on this topic: we couldn't find an experiment solid enough to redo with you.</p>
+ </div>`;
+}
+
+$('#reset').onclick=()=>{S={res:{}};save();for(const k in started)delete started[k];['#c-rev','#i-rev','#t-rev','#w-rev','#p-rev'].forEach(s=>$(s).hidden=true);location.hash='start';route()};
+
+/* start: restore the saved state */
+function boot(d){
+ if(d&&d.S)S=d.S;else{try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}}
+ S.res=S.res||{};
+ route();
+}
+addEventListener('hashchange',route);
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
