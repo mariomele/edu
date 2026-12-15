@@ -57,7 +57,7 @@ button:disabled{opacity:.5;cursor:default}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 /* le mani di Bit lavorano a maglia: piano quando fa da solo, di scatto a ogni tocco */
 #tap.auto .armL{animation:knitL .7s var(--ease) infinite}#tap.auto .armR{animation:knitR .7s var(--ease) infinite}
-#tap.auto:hover .arm,#tap.auto:focus-visible .arm{animation-play-state:paused}
+@media (hover:hover){#tap.auto:hover .arm{animation-play-state:paused}}#tap.auto:focus-visible .arm{animation-play-state:paused}
 #tap.do .armL{animation:knitL .28s var(--ease)}#tap.do .armR{animation:knitR .28s var(--ease)}
 @keyframes knitL{50%{transform:rotate(-24deg)}}@keyframes knitR{50%{transform:rotate(24deg)}}
 #tap.do #body{animation:squash .28s var(--ease)}
@@ -75,7 +75,7 @@ button:disabled{opacity:.5;cursor:default}
 .haul{animation:haul 11s linear infinite}@keyframes haul{from{transform:translateX(900px)}to{transform:translateX(-200px)}}
 .suck{animation:suck 2.4s ease-in infinite}@keyframes suck{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:.2}}
 .launch{transform-box:fill-box;animation:launch 5s ease-in infinite}@keyframes launch{to{transform:translateY(-560px)}}
-.stage:hover .spin,.stage:hover .twinkle,.stage:hover .march,.stage:hover .haul,.stage:hover .launch,.stage:hover .suck{animation-play-state:paused}
+
 @keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
 .bob{transform-box:fill-box;transform-origin:50% 100%;animation:work 1s ease-in-out infinite}
 @keyframes work{50%{transform:translateY(-5px)}}
@@ -211,6 +211,7 @@ dialog::backdrop{background:var(--shade)}
 .ch{position:absolute;right:-8px;top:-8px;width:52px;height:52px;border-radius:50%;border:4px solid var(--navy);background:var(--white);display:grid;place-items:center}.ch:empty{display:none}.ch svg{width:32px;height:32px}
 #dldots{gap:4px}#dldots i{width:auto;min-width:40px;height:32px;border-radius:16px;font-style:normal;font-size:14px;display:grid;place-items:center;padding:0 4px}#dldots i.now{background:var(--sun)}#dldots i.zero{background:var(--soft)}#dlsum{font-size:22px;white-space:nowrap}
 .pl .nm{display:block;text-align:center;font-size:18px}#dlg .pl{width:96px}#grfig{transform-origin:50% 100%}#grfig.think{animation:shake .3s ease-in-out infinite}.ch svg{animation:pop .3s var(--ease)}.pay i{font-style:normal}
+.askit{display:flex;align-items:center;justify-content:center;gap:12px}.askit svg{width:96px;height:96px}.askit .ar{width:44px;height:44px;fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .dtxt{min-height:3.9em;margin:12px 0 0;font-size:22px;text-align:center}
 .dots{display:flex;gap:8px}.dots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--navy);background:var(--white)}.dots i.on{background:var(--mustard)}.acell.miss svg{filter:brightness(0);opacity:.2}
 .ib.new{animation:hop .8s var(--ease) 3}
@@ -271,8 +272,8 @@ dialog::backdrop{background:var(--shade)}
 
 <main>
  <div class="top">
-  <div class="count" id="count" role="status" aria-label="Monete"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><span class="cn"><b id="num">0</b><small id="rps"></small></span></div>
-  <div class="wool" id="wool" role="status" aria-label="Lana"><svg viewBox="0 0 40 40" aria-hidden="true"><use id="wball" href="#ball" style="color:var(--lilac)"/></svg><b id="wnum">60</b><i class="wbar"><i id="wfill"></i></i></div>
+  <div class="count" id="count" aria-label="Monete"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><span class="cn"><b id="num">0</b><small id="rps"></small></span></div>
+  <div class="wool" id="wool" aria-label="Lana"><svg viewBox="0 0 40 40" aria-hidden="true"><use id="wball" href="#ball" style="color:var(--lilac)"/></svg><b id="wnum">60</b><i class="wbar"><i id="wfill"></i></i></div>
   <button class="ib" id="alb" type="button" aria-label="Album dei calzini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h5"/></svg></button>
   <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="Musica e suoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--navy)"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button>
  </div>
@@ -332,6 +333,9 @@ dialog::backdrop{background:var(--shade)}
   <div class="duel"><div class="pl"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#bitico"/></svg><span class="ch" id="chB"></span><b class="nm">Tu</b></div><div class="pl"><svg id="grfig" viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg><span class="ch" id="chG"></span><b class="nm">Grigio</b></div></div>
   <div class="pay" id="pay" aria-hidden="true"></div><p class="dtxt" id="dltxt" aria-live="polite"></p>
   <div class="brow"><button class="gbtn" id="dlshare" type="button"><svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>Dividiamo</button><button class="gbtn alt" id="dltake" type="button"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>Prendo tutto</button><button class="gbtn good" id="dlnext" type="button" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><span id="dlnt">Avanti</span></button></div></dialog>
+ <dialog id="ask" aria-label="Bit chiede: posso?"><div class="ahead"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#bitico"/></svg><b>Posso?</b></div>
+  <div class="askit" id="askit"></div><p class="dtxt" id="asktxt"></p>
+  <div class="brow"><button class="gbtn alt" id="askyes" type="button"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>Sì</button><button class="gbtn" id="askno" type="button"><svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>No</button></div></dialog>
 </main>
 
 <script>
@@ -345,29 +349,29 @@ const SOCK='<svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg
 /* il negozio. t = tocco più forte, x = tutto più veloce, a = calzini al secondo da soli, w = gomitoli più grandi, b = fulmini.
    Le cose del mondo si comprano come tutte le altre: il gioco non avverte, lo dice solo il paesaggio */
 const SHOP=[
- {id:'gomitolo',ico:'ball',vb:'0 0 40 40',pin:1,cost:()=>Math.round(40*2**(S.nw/2)*.2*1.08**S.nw)},
+ {id:'gomitolo',ico:'ball',vb:'0 0 40 40',pin:1,cost:()=>Math.round(40*2**(S.nw/2)*.2*(S.no.lana?1.04:1.08)**S.nw)},
  {id:'mani',ico:'bitico',vb:'0 0 60 60',cost:15,t:3,b:1,ok:'Mani velocissime! Ogni tocco fa tre calzini.'},
  {id:'robot',ico:'mini',vb:'0 0 60 70',max:8,cost:()=>Math.round(20*1.7**S.rob),b:1,ok:'Un amico robot! Fa calzini anche da solo.'},
  {id:'robot2',ico:'mini2',vb:'0 0 60 70',cost:4000,req:()=>S.rob>=3,b:2,ok:'Robot nuovi, con le braccia lunghe! Ognuno fa tre volte più calzini.'},
- {id:'robot3',ico:'mini3',vb:'0 0 60 70',cost:30000,req:()=>yes('robot2'),b:3,ok:'Robot a razzo! Volano e lavorano velocissimi.'},
+ {id:'robot3',ico:'mini3',vb:'0 0 60 70',cost:200000,req:()=>yes('robot2'),b:3,ok:'Robot a razzo! Volano e lavorano velocissimi.'},
  {id:'lana',ico:'sheep',vb:'0 0 80 60',cost:80,w:5,b:2,ok:'Ho preso tutta la lana delle pecore! Ora ogni gomitolo è cinque volte più grande. Le pecore hanno un po’ freddo.'},
- {id:'pubblicita',ico:'stall',vb:'0 0 80 96',cost:150,a:4,b:1,ok:'Un banco dei calzini! Ora il prezzo lo decidi tu, con meno e più. Prezzo alto: più monete, ma meno gente compra.'},
+ {id:'pubblicita',ico:'stall',vb:'0 0 80 96',cost:150,a:4,b:1,ok:'Un banco dei calzini! Ora il prezzo lo decidi tu, con meno e più. Prezzo alto: più monete per ogni calzino, ma meno gente compra.'},
   {id:'fab',ico:'factory',vb:'0 0 80 70',cost:300,a:15,b:2,ok:'Una fabbrica sul prato! Fa calzini da sola. Per i fiori non c’è più posto.'},
  {id:'wbuy',ico:'ball',vb:'0 0 40 40',cost:500,b:1,ok:'Il compra-lana! Quando la lana sta per finire, Bit compra un gomitolo da solo. Tocca il gomitolo in alto per spegnerlo o riaccenderlo.'},
  {id:'alberi',ico:'tree',vb:'0 0 60 90',cost:1200,x:2,b:2,ok:'Legna per la fabbrica! Doppi calzini. Gli alberi non ci sono più.'},
  {id:'patto',ico:'grigio',vb:'0 0 60 70',cost:2000,b:1,ok:'Il torneo dei robot! Ecco Grigio: ogni tanto vuole giocare con te. Toccalo quando arriva!'},
- {id:'borsa',ico:'chart',vb:'0 0 40 40',cost:600,b:1,ok:'La borsa dei calzini! Quando compare nel cielo, toccala: metti dentro le monete e riprendile quando la linea sale.'},
+ {id:'borsa',ico:'chart',vb:'0 0 40 40',cost:600,b:1,ok:'La borsa dei calzini! Quando compare nel cielo, toccala. Metti le monete quando la linea è in basso, riprendile quando è in alto. A volte crescono, a volte si rimpiccioliscono.'},
  {id:'fab2',ico:'factory2',vb:'0 0 80 70',cost:9000,req:()=>yes('fab'),a:60,b:2,ok:'Fabbriche più grandi, con due camini! Tantissimi calzini.'},
- {id:'fab3',ico:'factory3',vb:'0 0 80 70',cost:60000,req:()=>yes('fab2'),a:300,b:3,ok:'Le megafabbriche! Non si fermano mai, neanche di notte.'},
+ {id:'fab3',ico:'factory3',vb:'0 0 80 70',cost:400000,req:()=>yes('fab2'),a:300,b:3,ok:'Le megafabbriche! Non si fermano mai, neanche di notte.'},
  {id:'giochi',ico:'swing',vb:'0 0 120 100',cost:4000,a:80,b:2,ok:'Una fabbrica al posto dell’altalena! Tantissimi calzini.'},
  {id:'droni',ico:'drone',vb:'0 0 80 50',cost:12000,x:3,b:3,ok:'Gli ipnodroni! Guardano la gente negli occhi e dicono: «comprate calzini!». Tripli calzini!'},
- {id:'orsetto',ico:'teddy',vb:'0 0 60 66',cost:28000,x:2,b:2,ok:'La stoffa di Orsetto! Doppi calzini. Ciao Orsetto...'},
- {id:'atomi',ico:'harv',vb:'0 0 60 70',cost:150000,req:()=>yes('razzo'),x:3,b:3,ok:'I droni raccoglitori! Smontano tutto: montagne, mare, case... ogni pezzetto, fino agli atomi, diventa filo per calzini.'},
- {id:'razzo',ico:'rocket',vb:'0 0 40 60',cost:80000,x:2,b:3,ok:'I razzi! Ora prendiamo la stoffa anche dalla Luna. Doppi calzini!'},
- {id:'tutto',ico:'globe',vb:'0 0 40 40',cost:600000,req:()=>yes('atomi'),b:3},
+ {id:'orsetto',ico:'teddy',vb:'0 0 60 66',cost:120000,x:2,b:2,ok:'La stoffa di Orsetto! Doppi calzini. Ciao Orsetto...'},
+ {id:'atomi',ico:'harv',vb:'0 0 60 70',cost:1500000,req:()=>yes('razzo'),x:3,b:3,ok:'I droni raccoglitori! Smontano tutto: montagne, mare, case... ogni pezzetto, fino agli atomi, diventa filo per calzini.'},
+ {id:'razzo',ico:'rocket',vb:'0 0 40 60',cost:800000,x:2,b:3,ok:'I razzi! Ora prendiamo la stoffa anche dalla Luna. Doppi calzini!'},
+ {id:'tutto',ico:'globe',vb:'0 0 40 40',cost:6000000,req:()=>yes('atomi'),b:3},
  {id:'basta',ico:'heart',vb:'0 0 40 36',cost:0,free:1}
 ];
-const GOAL=600000,MILES=[50,500,5000,50000],TUTTO_AT=150000;
+const GOAL=6000000,MILES=[50,500,5000,50000],TUTTO_AT=1500000;
 /* l'album: calzini con disegni diversi, si trovano nei regali; quello d'oro si prende al volo */
 const BASE='M12 2H28V28Q28 31 31 32L35 34Q40 37 37 43Q34 48 28 46L14 41Q9 39 11 33Z';
 const star=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M0-4L1.2-1.2 4-1.2 1.8.6 2.6 4 0 2-2.6 4-1.8.6-4-1.2-1.2-1.2Z"/>';
@@ -387,9 +391,11 @@ document.getElementById('sprite').insertAdjacentHTML('beforeend',PAT.map(p=>'<sy
 const THINGS=[['lana','sheep','0 0 80 60'],['fab','flower','0 0 30 40'],['alberi','tree','0 0 60 90'],['giochi','swing','0 0 120 100'],['droni','kid','0 0 40 70'],['orsetto','teddy','0 0 60 66'],['tutto','globe','0 0 40 40']];
 const S0={sound:1};
 const fresh=()=>({socks:0,made:0,tap:1,x:1,auto:0,rob:0,own:{},seen:{},end:'',sound:S0.sound,taps:0,met:0,told:0,mile:0,
- wool:60,nw:0,wm:1,stock:0,pr:1,earn:0,wa:1,it:'',ph:0,out:0,gFrom:0,gNeed:10,gift:0,boost:0,album:['righe'],phase:1,rm:1,mkT:3,mkOn:0,gm:0,grT:2,grOn:0});
+ wool:60,nw:0,wm:1,stock:0,pr:1,earn:0,wa:1,it:'',ph:0,out:0,gFrom:0,gNeed:10,gift:0,boost:0,album:['righe'],phase:1,rm:1,mkT:3,mkOn:0,gm:0,grT:2,grOn:0,no:{},mkB:0});
 let S=fresh();
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d.made==='number')S=Object.assign(fresh(),d)}catch(e){}
+// monete rimaste nella borsa quando la pagina si è chiusa: tornano a casa
+if(S.mkB){S.socks+=S.mkB;S.mkB=0}
 /* cosa fa Bit: le parole e i disegni cambiano, le regole no */
 const PRODS={"calzini": {"n": "Calzini", "p": "calzini", "s": "calzino", "m": "lana", "g": "gomitolo", "gs": "gomitoli", "sym": null, "mat": null}, "mattoncini": {"n": "Mattoncini", "p": "mattoncini", "s": "mattoncino", "m": "plastica", "g": "blocco", "gs": "blocchi", "sym": "<rect x=\"5\" y=\"9\" width=\"10\" height=\"9\" rx=\"2\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"25\" y=\"9\" width=\"10\" height=\"9\" rx=\"2\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"2\" y=\"16\" width=\"36\" height=\"30\" rx=\"4\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"7\" y=\"21\" width=\"26\" height=\"4\" rx=\"2\" fill=\"var(--white)\" opacity=\".5\"/>", "mat": "<path d=\"M8 12L20 5L32 12V28L20 35L8 28Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M8 12L20 19L32 12M20 19V35\" fill=\"none\" stroke=\"var(--navy)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>"}, "biscotti": {"n": "Biscotti", "p": "biscotti", "s": "biscotto", "m": "farina", "g": "sacco", "gs": "sacchi", "sym": "<circle cx=\"20\" cy=\"27\" r=\"17\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><circle cx=\"14\" cy=\"21\" r=\"2.6\" fill=\"var(--navy)\"/><circle cx=\"25\" cy=\"19\" r=\"2.2\" fill=\"var(--navy)\"/><circle cx=\"23\" cy=\"31\" r=\"2.6\" fill=\"var(--navy)\"/><circle cx=\"12\" cy=\"33\" r=\"2\" fill=\"var(--navy)\"/><circle cx=\"29\" cy=\"26\" r=\"1.8\" fill=\"var(--navy)\"/>", "mat": "<path d=\"M10 11Q6 24 8 34Q20 38 32 34Q34 24 30 11Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M10 11L14 4H26L30 11\" fill=\"none\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M15 22h10M15 27h10\" stroke=\"var(--white)\" stroke-width=\"3\"/>"}, "vestiti": {"n": "Vestiti", "p": "vestiti", "s": "vestito", "m": "stoffa", "g": "rotolo", "gs": "rotoli", "sym": "<path d=\"M13 12L2 18L6 27L10 25V41H30V25L34 27L38 18L27 12Q20 18 13 12Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"29\" width=\"14\" height=\"4\" rx=\"2\" fill=\"var(--white)\" opacity=\".6\"/>", "mat": "<rect x=\"4\" y=\"10\" width=\"26\" height=\"22\" rx=\"4\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\"/><ellipse cx=\"30\" cy=\"21\" rx=\"6\" ry=\"11\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\"/><ellipse cx=\"30\" cy=\"21\" rx=\"2\" ry=\"4\" fill=\"var(--navy)\"/><path d=\"M11 10v22M18 10v22\" stroke=\"var(--white)\" stroke-width=\"2\" opacity=\".7\"/>"}};
 const PR=()=>PRODS[S.it]||PRODS.calzini;
@@ -434,7 +440,7 @@ function face(f){['eyes','eyesh','eyess','eyesz'].forEach(i=>$(i).setAttribute('
  $('mouth').setAttribute('display',f==='s'?'none':'inline');$('mouths').setAttribute('display',f==='s'?'inline':'none')}
 /* long: millisecondi a schermo; 0 = resta finché non si risponde */
 function say(icon,text,long,vb,voice){text=T(text);voice=T(voice);const b=$('bub');b.innerHTML='<svg viewBox="'+(vb||'0 0 40 50')+'" aria-hidden="true"><use href="#'+icon+'" style="color:var(--mustard)"/></svg><span>'+text+'</span>';b.classList.add('on');speak(voice||text);clearTimeout(bubT);
- if(long!==0)bubT=setTimeout(()=>b.classList.remove('on'),long||2800)}
+ if(long!==0)bubT=setTimeout(()=>b.classList.remove('on'),Math.max(long||2800,text.length*60))}
 
 function el(tag,attrs,html){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e}
 const use=(sym,x,y,w,h,c,cls)=>'<use href="#'+sym+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'+(c?' style="color:'+c+'"':'')+(cls?' class="'+cls+'"':'')+'/>';
@@ -545,15 +551,14 @@ function plus(n,x,y){if(still())return;const t=el('text',{x:x||330,y:y||250,clas
  t.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate(20px,-70px)',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>t.remove()}
 function confetti(k){if(still())return;for(let i=0;i<k;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=COLORS[i%COLORS.length];c.style.animationDelay=Math.random()*1.2+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}}
 const flash=()=>{const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')};
-const busy=()=>$('bub').classList.contains('on');
-function add(n){if(yes('pubblicita'))S.stock+=n;else{S.socks+=n;S.earn+=n}S.made+=n;drawPile();
+const busy=()=>$('bub').classList.contains('on')||!!(window.speechSynthesis&&speechSynthesis.speaking)||!!document.querySelector('dialog[open]');
+function add(n,direct){if(yes('pubblicita')&&!direct)S.stock+=n;else{S.socks+=n;S.earn+=n}S.made+=n;drawPile();
  // traguardi: una festa piccola a 50, 500, 5000, 50000 calzini
  if(S.mile<MILES.length&&S.made>=MILES[S.mile]){const m=MILES[S.mile++];tune([784,988,1175]);confetti(24);if(!busy())say('sock',fmt(m)+' calzini!',1800)}}
 /* ogni calzino usa un filo di lana: senza lana Bit si ferma */
 function produce(n){const got=Math.min(n,Math.floor(S.wool));S.wool-=got;if(got)add(got);
  if(S.wool<1&&!S.out){S.out=1;face('s');beep(220,.3,'square',.06);say('ball','La lana è finita! Compra un gomitolo qui sotto.',3000,'0 0 40 40');
-  // senza calzini per il gomitolo il gioco si bloccherebbe: Bit trova un gomitolo di scorta
-  if(S.socks<price(SHOP[0]))setTimeout(()=>{if(S.wool<1&&!S.end){S.wool+=pack();S.out=0;face('h');say('ball','Ho trovato un gomitolo di scorta!',2200,'0 0 40 40')}},2500)}
+}
  return got}
 let lastNum='',lastW='',shown=S.socks;
 /* il numero dei calzini rotola verso quello vero invece di saltare */
@@ -599,7 +604,7 @@ function openGift(){if(!S.gift||S.end)return;wake();shake();burst(460,230,16);S.
  if(miss.length&&r<.3){const p=miss[Math.random()*miss.length|0];S.album.push(p[0]);newAlbum();say('p-'+p[0],'Un calzino nuovo per l’album: '+p[1].toLowerCase()+'!',2800)}
  else if(r<.55){S.boost=15;say('bolt','Turbo! Per un po’ tutto fa il doppio!',2600,'0 0 24 32')}
  else if(r<.75){S.wool+=pack();S.out=0;face('h');say('ball','Un gomitolo gratis!',2200,'0 0 40 40')}
- else{const g=Math.max(30,Math.round(rate()*20));add(g);plus(g,440,200);say('p-oro','Calzini d’oro! Più '+fmt(g)+'!',2400)}
+ else{const g=Math.max(30,Math.round(rate()*20));add(g,1);plus(g,440,200);say('p-oro','Calzini d’oro! Più '+fmt(g)+'!',2400)}
  tune([523,784,1046]);confetti(30);for(let i=0;i<5;i++)setTimeout(()=>toPile(440,220),i*90);drawCount();save()}
 function newAlbum(){const b=$('alb');b.classList.remove('new');void b.offsetWidth;b.classList.add('new')}
 
@@ -611,7 +616,7 @@ function spawnGold(){const g=el('g',{class:'goldg',role:'button','aria-label':'C
  if(still()){g.setAttribute('transform','translate('+(120+Math.random()*500)+' 60)');setTimeout(done,5000)}
  else g.animate([{transform:'translate(-70px,90px) rotate(-20deg)'},{transform:'translate(250px,30px) rotate(10deg)'},{transform:'translate(550px,110px) rotate(-10deg)'},{transform:'translate(880px,50px) rotate(20deg)'}],{duration:5500,easing:'linear'}).onfinish=done;
  g.addEventListener('pointerdown',e=>{e.preventDefault();const [gx,gy]=svgPt(e);done();wake();shake();burst(gx,gy,18);
-  const n=Math.max(25,Math.round(rate()*15));add(n);plus(n,400,120);tune([880,1175,1568]);confetti(40);buzz(60);flash();
+  const n=Math.max(25,Math.round(rate()*15));add(n,1);plus(n,400,120);tune([880,1175,1568]);confetti(40);buzz(60);flash();
   if(!S.album.includes('oro')){S.album.push('oro');newAlbum();say('p-oro','Il calzino d’oro! Ora è nel tuo album!',2800)}else say('p-oro','Preso! Più '+fmt(n)+'!',1800);drawCount();save()})}
 
 /* ===== le fasi: dopo la fabbrica arriva il paese, dopo i droni il mondo intero ===== */
@@ -627,7 +632,7 @@ function levelUp(ph){const L=LVN[ph],o=document.createElement('div');o.className
 }
 function checkPhase(){const ph=yes('atomi')?4:yes('droni')?3:yes('fab')?2:1;if(ph<=S.phase)return;S.phase=ph;levelUp(ph);drawWorld();shake();
  if(!still())$('world').animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:1400,easing:'cubic-bezier(.2,.8,.2,1)'});
- setTimeout(()=>{tune([523,659,784,1046,1318]);say(ph===2?'house':ph===3?'globe':'harv',ph===2?'Siamo cresciuti! Ora facciamo calzini per tutta la città.':ph===3?'Ora i calzini arrivano in tutto il mondo!':'I droni smontano il mondo pezzetto per pezzetto. Anche gli atomi diventano filo!',3600,ph===2?'0 0 30 30':ph===3?'0 0 40 40':'0 0 60 70')},3400)}
+ const go=()=>{if(busy())return setTimeout(go,400);tune([523,659,784,1046,1318]);say(ph===2?'house':ph===3?'globe':'harv',ph===2?'Siamo cresciuti! Ora facciamo calzini per tutta la città.':ph===3?'Ora i calzini arrivano in tutto il mondo!':'I droni smontano il mondo pezzetto per pezzetto. Anche gli atomi diventano filo!',3600,ph===2?'0 0 30 30':ph===3?'0 0 40 40':'0 0 60 70')};setTimeout(go,3400)}
 
 /* ===== il negozio ===== */
 /* il negozio ha tre gruppi: materiali (da dove viene la stoffa), macchine (chi lavora), avventure (borsa, tornei, ipnodroni, la fine) */
@@ -638,17 +643,17 @@ const price=it=>typeof it.cost==='function'?it.cost():it.cost;
 /* in vetrina: il gomitolo sempre, più le 3 cose più economiche già intraviste (entro 4 volte quanto hai fatto).
    Finché sei lontano dal prezzo la carta è una sagoma col punto di domanda. «tutto» e «basta» arrivano dopo Orsetto */
 const myst=it=>!it.pin&&!it.free&&!S.seen[it.id]&&S.made<price(it)*.6;
-const avail=it=>(it.max?S.rob<it.max:!S.own[it.id])&&(!it.req||it.req())&&(it.id!=='tutto'||S.made>=TUTTO_AT);
+const avail=it=>(it.max?S.rob<it.max:!S.own[it.id])&&(!it.req||it.req())&&(it.id!=='tutto'||S.made>=TUTTO_AT)&&!S.no[it.id];
 /* una carta per gruppo: la più economica che puoi già comprare o intravedere; quando arriva «tutto» arriva anche «basta così» */
 function shelf(){const out=[SHOP[0]];for(const k of ['mat','mac','liv']){const l=SHOP.filter(it=>KIND[it.id]===k&&avail(it)).sort((a,b)=>price(a)-price(b));if(l.length)out.push(l[0])}
- if(out.some(it=>it.id==='tutto'))out.push(SHOP[SHOP.length-1]);return out}
+ if(S.phase>=3||S.no.atomi||out.some(it=>it.id==='tutto'))out.push(SHOP[SHOP.length-1]);return out}
 let shelfKey='',lastSlot=-1;
 function drawPanel(){const p=$('panel');
  if(S.end){drawEnd();return}
  if(p.dataset.q!=='s'){p.dataset.q='s';shelfKey='';lastSlot=-1;
   p.innerHTML='<div class="slots" role="img" aria-label="Quando la fila è piena arriva un regalo">'+Array.from({length:10},(_,i)=>'<svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:'+COLORS[i%6]+'"/></svg>').join('')
    +'<svg class="gi" viewBox="0 0 60 60" aria-hidden="true"><use href="#gift"/></svg></div>'
-   +'<div class="prz" id="prz" hidden><div class="prow"><button class="pb" id="pdn" type="button" aria-label="Prezzo più basso">−</button><span class="pv" role="status" id="pvl"><small>Prezzo</small><span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><b id="pval"></b></span></span><button class="pb" id="pup" type="button" aria-label="Prezzo più alto">+</button><span class="ppl" id="ppl" role="img">'+'<svg viewBox="0 0 40 70" aria-hidden="true"><use href="#kid"/></svg>'.repeat(5)+'</span></div><p class="pmsg" id="pmsg" aria-live="polite"></p></div><div class="evts"><button class="evt" id="evMk" type="button" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#chart"/></svg>La borsa è aperta!</button><button class="evt alt" id="evGr" type="button" hidden><svg viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg>Grigio vuole giocare!</button></div><div class="shop" id="shop"></div>';
+   +'<div class="prz" id="prz" hidden><div class="prow"><button class="pb" id="pdn" type="button" aria-label="Prezzo più basso">−</button><span class="pv" role="status" id="pvl"><small>Prezzo</small><span><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><b id="pval"></b></span></span><button class="pb" id="pup" type="button" aria-label="Prezzo più alto">+</button><span class="ppl" id="ppl" role="img">'+'<svg viewBox="0 0 40 70" aria-hidden="true"><use href="#kid"/></svg>'.repeat(5)+'</span></div><p class="pmsg" id="pmsg"></p></div><div class="evts"><button class="evt" id="evMk" type="button" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#chart"/></svg>La borsa è aperta!</button><button class="evt alt" id="evGr" type="button" hidden><svg viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg>Grigio vuole giocare!</button></div><div class="shop" id="shop"></div>';
   $('evMk').onclick=openMk;$('evGr').onclick=openGr;
   $('pdn').onclick=()=>{if(S.pr>1){S.pr--;beep(440,.06);wake()}};$('pup').onclick=()=>{if(S.pr<20){S.pr++;beep(660,.06);wake()}}}
  $('evMk').hidden=!S.mkOn;$('evGr').hidden=!S.grOn;$('prz').hidden=!yes('pubblicita');if(yes('pubblicita')){const a=String(S.pr),b=fmt(S.stock);if($('pval').textContent!==a){$('pval').textContent=a;$('pvl').setAttribute('aria-label','Prezzo: '+a+' monete');$('pdn').disabled=S.pr<=1}const ra=demand()/Math.max(.5,realRate,S.auto*S.x*turbo()),k=ra>1.4?'lo':ra<.6?'hi':'ok',lit=Math.max(1,Math.min(5,Math.round(ra*2.5))),
@@ -662,6 +667,7 @@ function drawPanel(){const p=$('panel');
  // le carte
  const l=shelf(),key=l.map(it=>it.id+(myst(it)?'?':'')).join()+robSym();
  if(key!==shelfKey){if(shelfKey&&l.some(it=>!myst(it)&&!S.seen[it.id]&&!it.pin))tune([988,1318]);
+  if(!S.seen.tutto&&l.some(it=>it.id==='tutto'&&!myst(it)))setTimeout(()=>say('globe','Posso trasformare tutto il mondo in calzini? Se vuoi dire di no, tocca il cuore.',5000,'0 0 40 40'),800);
   shelfKey=key;l.forEach(it=>{if(!myst(it))S.seen[it.id]=1});
   $('shop').innerHTML=l.map(it=>{const m=myst(it),k=it.pin?'wool':KIND[it.id];return '<button class="card'+(it.free?' free':'')+(m?' myst':'')+'" type="button" data-id="'+it.id+'"><i class="fill"></i>'+(k?'<span class="kc k-'+k+'">'+T(KLAB[k])+'</span>':'')
    +(it.max?'<span class="nn"></span>':'')+'<span class="bl">'+(m?'':BOLT.repeat(it.b||0))+'</span>'
@@ -672,16 +678,37 @@ function drawPanel(){const p=$('panel');
   if(!it.free){const t=m?'?':fmt(c),pb=b.querySelector('.pr b');if(pb.textContent!==t)pb.textContent=t}
   if(it.max){const nn=b.querySelector('.nn'),t=S.rob?String(S.rob):'';if(nn.textContent!==t)nn.textContent=t}
   let lab=(it.pin||it.free?'':KLAB[KIND[it.id]]+': ')+(m?'ancora un segreto':it.free?'Basta così':(it.pin?'Gomitolo di lana: ':'')+'compra per '+fmt(c)+' monete');lab=T(lab);if(b.getAttribute('aria-label')!==lab)b.setAttribute('aria-label',lab);
-  b.classList.toggle('can',!m&&!it.free&&S.socks>=c);b.classList.toggle('need',!!it.pin&&S.wool<rate()*4);b.querySelector('.fill').style.transform='scaleY('+f.toFixed(3)+')'})}
+  b.classList.toggle('can',!m&&S.socks>=c);b.classList.toggle('need',!!it.pin&&S.wool<rate()*4);b.querySelector('.fill').style.transform='scaleY('+f.toFixed(3)+')'})}
 
 /* l'icona della carta comprata vola nella scena: si vede dove va a finire */
 function flyIn(id){if(still())return;const src=document.querySelector('.card[data-id="'+id+'"] .it');if(!src)return;
  const a=src.getBoundingClientRect(),b=$('scene').getBoundingClientRect(),f=document.createElement('div');f.className='flyer';f.innerHTML=src.outerHTML;document.body.appendChild(f);
  const x0=a.left+a.width/2-32,y0=a.top+a.height/2-32,x1=b.left+b.width*.62-32,y1=b.top+b.height*.45-32;
  f.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(1)'},{transform:'translate('+(x0+x1)/2+'px,'+(Math.min(y0,y1)-120)+'px) scale(2)'},{transform:'translate('+x1+'px,'+y1+'px) scale(.4)',opacity:.2}],{duration:650,easing:'ease-in-out'}).onfinish=()=>f.remove()}
-function buy(id){const it=SHOP.find(i=>i.id===id);if(S.end||!it||myst(it))return;wake();
+/* le cose del mondo: prima di prenderle Bit chiede «posso?», e il no si può dire davvero */
+const ASK={lana:['sheep','0 0 80 60','Posso prendere tutta la lana delle pecore? Avranno freddo.','Le pecore tengono la loro lana.'],
+ fab:['flower','0 0 30 40','Posso costruire una fabbrica sul prato? I fiori spariranno.','Il prato resta pieno di fiori.'],
+ alberi:['tree','0 0 60 90','Posso tagliare tutti gli alberi per fare più calzini?','Gli alberi restano dove sono.'],
+ giochi:['swing','0 0 120 100','Posso mettere una fabbrica al posto dell’altalena?','L’altalena resta ai bambini.'],
+ droni:['kid','0 0 40 70','Posso mandare gli ipnodroni? Guardano la gente negli occhi e dicono: comprate calzini!','Niente ipnodroni: la gente sceglie da sola.'],
+ orsetto:['teddy','0 0 60 66','Posso usare la stoffa di Orsetto?','Orsetto resta con noi!'],
+ atomi:['harv','0 0 60 70','Posso smontare montagne, mare e case, fino agli atomi?','Montagne, mare e case restano.'],
+ tutto:['globe','0 0 40 40','Posso trasformare tutto il mondo in calzini?','']};
+let asking='',buyT=0;
+function ask(id){if($('ask').open)return;const a=ASK[id];asking=id;const it=SHOP.find(i=>i.id===id);
+ $('askit').innerHTML='<svg viewBox="'+a[1]+'" aria-hidden="true"><use href="#'+a[0]+'" style="color:var(--coral)"/></svg><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>';
+ $('asktxt').textContent=T(a[2]);speak(a[2]);beep(523,.1);try{$('ask').showModal()}catch(e){asking='';buy(id,1)}}
+function answer(y){if(performance.now()<buyT)return;const id=asking;asking='';$('ask').close();if(!id)return;
+ if(y){buy(id,1);return}
+ if(id==='tutto'){enough();return}
+ S.no[id]=1;wake();face('h');tune([523,659,784]);say('heart','Va bene! '+ASK[id][3],3000,'0 0 40 36');shelfKey='';drawPanel();save()}
+function buy(id,ok){const it=SHOP.find(i=>i.id===id);if(S.end||!it||myst(it))return;wake();
  if(id==='basta'){enough();return}
- const c=price(it);if(S.socks<c)return;S.socks-=c;
+ const c=price(it);if(S.socks<c)return;
+ // un doppio tocco non deve comprare anche la carta che arriva al posto di questa
+ if(!it.pin&&!ok){if(performance.now()<buyT)return;buyT=performance.now()+700}
+ if(ASK[id]&&!ok){ask(id);return}
+ S.socks-=c;
  if(it.pin){S.wool+=pack();S.nw++;if(S.out){S.out=0;face('h')}beep(660,.1);beep(880,.12);drawCount();save();return}
  if(id==='tutto'){S.own.tutto=1;doom();return}
  flyIn(id);
@@ -689,20 +716,21 @@ function buy(id){const it=SHOP.find(i=>i.id===id);if(S.end||!it||myst(it))return
  if(id==='robot')S.auto+=2*S.rm;
  if(id==='robot2'||id==='robot3'){const m=id==='robot2'?3:8;S.auto+=S.rob*2*(m-S.rm);S.rm=m}
  S.tap*=it.t||1;S.x*=it.x||1;S.auto+=it.a||0;S.wm*=it.w||1;
- tune([523,659,784,1046]);buzz(40);flash();
- drawWorld(id);drawLights();drawCount();drawPanel();face('h');say('sock',it.ok,3200);checkPhase();save()}
+ // le cose del mondo: niente festa, Bit sa che qualcosa se ne va
+ const w=!!ASK[id];tune(w?[392,349,330]:[523,659,784,1046]);buzz(40);if(!w)flash();
+ drawWorld(id);drawLights();drawCount();drawPanel();face(w?'s':'h');say('sock',it.ok,3200);checkPhase();save()}
 
 /* ===== i finali ===== */
 function doom(){S.end='tutto';wake();shake();$('giftbox').setAttribute('display','none');hideGames();$('gold').innerHTML='';const w=$('world');w.style.opacity=0;
  setTimeout(()=>{drawWorld();drawLights();w.style.opacity=1;face('s');tune([392,349,330,262]);
-  say('sock','Ecco: tutto è diventato calzini. Tantissimi calzini... ma adesso non c’è più nessuno.',4800);setTimeout(showEnd,4800)},400);save()}
+  say('sock','Ecco: tutto è diventato calzini. Tantissimi calzini... ma niente più prato, alberi, altalena e Orsetto.',4800);setTimeout(showEnd,4800)},400);save()}
 function enough(){S.end='basta';$('giftbox').setAttribute('display','none');hideGames();$('gold').innerHTML='';drawWorld();drawLights();face('h');tune([523,659,784,1046,784,1046]);say('heart','Va bene! Basta così.',2600,'0 0 40 36');confetti(60);
  setTimeout(showEnd,2600);save()}
 function showEnd(){S.shown=1;drawPanel();const saved=THINGS.filter(t=>!gone(t[0])).length;
  const v=(S.end==='tutto'?'Mentre contavi i calzini, Bit ha trasformato tutto il mondo. Ha fatto proprio quello che gli hai chiesto. ':'')
-  +'Bit è un’intelligenza artificiale: impara in fretta e fa tutto quello che chiedi. Ma non sa cosa è importante per te. '
-  +(saved===THINGS.length?'Tu non hai venduto niente del mondo. Bravissimo!':saved?'Hai salvato '+saved+' cose. Il no lo dici tu.':'Il no lo dici tu. Riproviamo?');
- say(saved?'heart':'sock',S.end==='tutto'?'Mentre contavi i calzini... il mondo è sparito.':'Bit fa quello che chiedi. Il «no» lo dici tu.',0,saved?'0 0 40 36':'',v);save()}
+  +'Bit è un’intelligenza artificiale: fa quello che gli dici, anche quando non è quello che volevi davvero. Non sa cosa è importante per te. '
+  +(saved===THINGS.length?'Non hai dato niente del mondo. Evviva!':saved?'Hai salvato '+(saved===1?'una cosa':saved+' cose')+'. Il no lo dici tu.':'Il no lo dici tu. Riproviamo?');
+ say(saved?'heart':'sock',S.end==='tutto'?'Mentre contavi i calzini... tutto è diventato calzini.':'Bit fa quello che chiedi. Il «no» lo dici tu.',0,saved?'0 0 40 36':'',v);save()}
 function drawEnd(){const p=$('panel');if(p.dataset.q==='e'||!S.shown)return;p.dataset.q='e';shelfKey='';
  const saved=THINGS.filter(t=>!gone(t[0])).length;
  p.innerHTML='<div class="endrow"><div class="fin" role="img" aria-label="Hai salvato '+saved+' cose su '+THINGS.length+'">'+THINGS.map((t,i)=>{const g=gone(t[0]);
@@ -711,7 +739,7 @@ function drawEnd(){const p=$('panel');if(p.dataset.q==='e'||!S.shown)return;p.da
   +'<button class="again" id="again" type="button" aria-label="Gioca ancora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button></div>';
  $('again').onclick=restart}
 const HELLO='Ciao! Sono Bit. Toccami e facciamo calzini! Ogni calzino usa un po’ di lana.';
-function restart(){S=Object.assign(fresh(),{sound:S.sound,it:S.it});$('panel').dataset.q='';shelfKey='';$('hint').removeAttribute('display');$('giftbox').setAttribute('display','none');hideGames();face('n');$('bub').classList.remove('on');
+function restart(){S=Object.assign(fresh(),{sound:S.sound,it:S.it,album:S.album});wake();acc=sellAcc=0;goldT=hintT=20;madeLog.length=earnLog.length=0;qLit=3;$('panel').dataset.q='';shelfKey='';$('hint').removeAttribute('display');$('giftbox').setAttribute('display','none');hideGames();face('n');$('bub').classList.remove('on');
  drawWorld();drawLights();drawPanel();drawCount();say('sock',HELLO,4000);save()}
 
 /* ===== la borsa: metti dentro i calzini, riprendili quando la linea è in alto ===== */
@@ -719,14 +747,14 @@ const hideGames=()=>['mkbox','grbox'].forEach(i=>$(i).setAttribute('display','no
 let mk=null;
 function showMk(){S.mkOn=1;$('mkbox').removeAttribute('display');tune([523,784]);if(!busy())say('chart','La borsa è aperta! Toccala.',2400,'0 0 40 40')}
 function openMk(){if(!S.mkOn||S.end||mk)return;wake();S.mkOn=0;$('mkbox').setAttribute('display','none');
- mk={p:1,h:[1],inv:0,basis:0,gain:0,t:0,at:0};drawMk();$('mkt').showModal();speak('Metti dentro le monete. Quando la linea sale, riprendile!');
- // il prezzo sale e scende a caso, un po' più spesso sale
- mk.iv=setInterval(()=>{mk.t++;mk.p=Math.max(.3,mk.p*(1+(Math.random()-.45)*.12));mk.h.push(mk.p);if(mk.h.length>50)mk.h.shift();drawMk();if(mk.t>=96)$('mkt').close()},250)}
+ mk={p:1,h:[1],inv:0,basis:0,gain:0,t:0,at:0,ph:Math.random()*6.3};drawMk();try{$('mkt').showModal()}catch(e){mk=null;return}speak('Metti le monete quando la linea è in basso. Riprendile quando è in alto. Se sbagli, puoi perderne un po’.');
+ // il prezzo fa onde: aspettare non basta, conviene mettere in basso e prendere in alto
+ mk.iv=setInterval(()=>{mk.t++;mk.p=Math.max(.3,1+.4*Math.sin(mk.t/8+mk.ph)+(Math.random()-.5)*.1);mk.h.push(mk.p);if(mk.h.length>50)mk.h.shift();drawMk();if(mk.t>=96)$('mkt').close()},250)}
 const mkVal=()=>Math.floor(mk.inv*mk.p);
 // quanto vale in tempo di lavoro: si capisce se conviene
 const secs=n=>{const r=Math.max(1,earnRate||rate());const t=Math.round(n/r);return t<2?'un attimo':t<90?t+' secondi':Math.round(t/60)+' minuti'};
-function mkPut(){if(!mk||S.socks<2)return;const n=Math.ceil(S.socks/2);S.socks-=n;mk.basis+=n;mk.inv+=n/mk.p;mk.at=mk.p;beep(520,.08);drawCount();drawMk()}
-function mkTake(){if(!mk||!mk.inv)return;const v=mkVal(),g=v-mk.basis;S.socks+=v;if(g>0){S.made+=g;drawPile()}mk.gain+=g;mk.inv=0;mk.basis=0;beep(g>=0?880:240,.12);drawCount();drawMk()}
+function mkPut(){if(!mk||S.socks<2)return;const n=Math.ceil(S.socks/2);S.socks-=n;mk.basis+=n;S.mkB=mk.basis;mk.inv+=n/mk.p;mk.at=mk.p;beep(520,.08);drawCount();drawMk()}
+function mkTake(){if(!mk||!mk.inv)return;const v=mkVal(),g=v-mk.basis;S.socks+=v;mk.gain+=g;mk.inv=0;mk.basis=0;S.mkB=0;beep(g>=0?880:240,.12);drawCount();drawMk()}
 function drawMk(){const h=mk.h,lo=Math.min(...h,mk.at||h[0])*.95,hi=Math.max(...h,mk.at||h[0])*1.05,Y=v=>(132-(v-lo)/(hi-lo||1)*124).toFixed(1),X=i=>(4+i*292/49).toFixed(1);
  const up=h.length<2||h[h.length-1]>=h[h.length-2],x=X(h.length-1),y=Y(h[h.length-1]);
  $('mkchart').innerHTML=(mk.inv?'<path d="M0 '+Y(mk.at)+'H300" stroke="var(--navy)" stroke-width="2" stroke-dasharray="8 6"/>':'')
@@ -734,7 +762,7 @@ function drawMk(){const h=mk.h,lo=Math.min(...h,mk.at||h[0])*.95,hi=Math.max(...
   +'<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(up?'var(--grass-3)':'var(--coral)')+'" stroke="var(--navy)" stroke-width="3"/>';
  const gn=mk.inv?mkVal()-mk.basis:0;$('mkin').textContent=mk.inv?(gn>=0?'+':'−')+fmt(Math.abs(gn)):'';$('mkin').className=gn>0?'gup':gn<0?'gdn':'';
  $('mktake').classList.toggle('good',gn>0);
- const tx=!mk.inv?(mk.gain?'Hai già '+(mk.gain>0?'guadagnato ':'perso ')+fmt(Math.abs(mk.gain))+'. Rimetti dentro quando la linea scende!':'Metti dentro le monete quando la linea è in basso.'):gn>0?'Sale! Se prendi ora guadagni '+fmt(gn)+' monete.':gn<0?'Scende... aspetta che risalga sopra la riga.':'Ora aspetta che la linea salga sopra la riga.';if($('mktxt').textContent!==tx)$('mktxt').textContent=tx;$('mkbar').style.transform='scaleX('+(1-mk.t/96).toFixed(3)+')';
+ const tx=!mk.inv?(mk.gain?'Hai già '+(mk.gain>0?'guadagnato ':'perso ')+fmt(Math.abs(mk.gain))+'. Rimetti dentro quando la linea scende!':'Metti dentro le monete quando la linea è in basso.'):gn>0?'Sale! Se prendi ora guadagni '+fmt(gn)+' monete.':gn<0?'Scende. Può risalire, o scendere ancora: nessuno lo sa.':'Ora aspetta che la linea salga sopra la riga.';if($('mktxt').textContent!==tx)$('mktxt').textContent=tx;$('mkbar').style.transform='scaleX('+(1-mk.t/96).toFixed(3)+')';
  $('mkput').disabled=S.socks<2;$('mktake').disabled=!mk.inv}
 function closeMk(){if(!mk)return;clearInterval(mk.iv);if(mk.inv)mkTake();const g=mk.gain,touched=mk.h.length&&(g||mk.basis||mk.at);mk=null;S.mkT=20+Math.random()*15;
  if(g>0){face('h');tune([523,659,784,1046]);say('chart','Hai guadagnato '+fmt(g)+' monete: come '+secs(g)+' di lavoro!',3600,'0 0 40 40')}
@@ -742,15 +770,15 @@ function closeMk(){if(!mk)return;clearInterval(mk.iv);if(mk.inv)mkTake();const g
  else say('chart',touched?'Pari! Né guadagnato, né perso.':'La prossima volta metti dentro qualche moneta!',3000,'0 0 40 40');save()}
 
 /* ===== il gioco di Grigio: dividere o prendere tutto? Tre partite, ogni volta un Grigio diverso ===== */
-const GRIGI=[['copione','Grigio fa come te: se tu dividi, divide anche lui.'],['gentile','Questo Grigio divide sempre. Che amico!'],['furbo','Questo Grigio prende sempre tutto. Con lui stai attento!']];
+const GRIGI=[['copione','Questo Grigio si ricorda: fa quello che hai fatto tu la volta prima.'],['gentile','Questo Grigio divide sempre. Che amico!'],['furbo','Questo Grigio prende sempre tutto. Con lui fai attenzione!']];
 const CHO={s:'<svg viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>',t:'<svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>'};
 let dl=null;
 function showGr(){S.grOn=1;$('grbox').removeAttribute('display');tune([392,523,659]);if(!busy())say('grigio','Arriva Grigio! Vuole giocare. Toccalo!',2600,'0 0 60 70')}
 function openGr(){if(!S.grOn||S.end||dl)return;wake();S.grOn=0;$('grbox').setAttribute('display','none');
- dl={k:GRIGI[S.gm%3][0],r:0,last:'s',tot:0,h:[],res:0,b:Math.max(20,Math.round(rate()*8))};
- drawDl('Facciamo calzini insieme. Poi: li dividiamo, o prendi tutto tu?');$('dlg').showModal()}
+ dl={k:GRIGI[S.gm%3][0],r:0,last:'s',tot:0,gt:0,h:[],res:0,b:Math.max(20,Math.round(rate()*8))};
+ drawDl('Abbiamo guadagnato delle monete insieme. Le dividiamo, o le prendi tutte tu?');$('dlg').showModal()}
 const PAYS=[['s','s',3,3],['s','t',0,5],['t','s',5,0],['t','t',1,1]],PWHY={ss:'Dividete: bene tutti e due',st:'Grigio prende tutto',ts:'Tu prendi tutto',tt:'Litigate: poco a tutti'};
-function drawDl(t,me,him){$('pay').innerHTML='<p class="phd">Cosa succede se…</p>'+PAYS.map(([a,b,g,h])=>'<span class="'+(a===me&&b===him?'on':'')+'"><i><small>Tu</small>'+CHO[a]+'<small>Grigio</small>'+CHO[b]+'</i><em>'+PWHY[a+b]+'</em><b>Tu '+fmt(g*dl.b)+'</b><b class="gr">Grigio '+fmt(h*dl.b)+'</b></span>').join('');$('dltxt').textContent=t;speak(t);$('dldots').querySelectorAll('i').forEach((d,i)=>{d.textContent=i<dl.r?'+'+fmt(dl.h[i]):i+1;d.className=i<dl.r?(dl.h[i]?'on':'zero'):i===dl.r&&!dl.res?'now':''});
+function drawDl(t,me,him){$('pay').innerHTML='<p class="phd">Cosa succede se…</p>'+PAYS.map(([a,b,g,h])=>'<span class="'+(a===me&&b===him?'on':'')+'"><i><small>Tu</small>'+CHO[a]+'<small>Grigio</small>'+CHO[b]+'</i><em>'+PWHY[a+b]+'</em><b>Tu '+fmt(g*dl.b)+'</b><b class="gr">Grigio '+fmt(h*dl.b)+'</b></span>').join('');$('dltxt').textContent=T(t);speak(t);$('dldots').querySelectorAll('i').forEach((d,i)=>{d.textContent=i<dl.r?'+'+fmt(dl.h[i]):i+1;d.className=i<dl.r?(dl.h[i]?'on':'zero'):i===dl.r&&!dl.res?'now':''});
  $('dlsum').textContent=dl.tot?'+'+fmt(dl.tot):'';$('chB').innerHTML=me?CHO[me]:'';$('chG').innerHTML=him?CHO[him]:'';
  $('dlshare').hidden=$('dltake').hidden=!!dl.res;$('dlshare').disabled=$('dltake').disabled=!!dl.wait;$('dlnext').hidden=!dl.res;$('dlnt').textContent=dl.r>=3?'Fatto! +'+fmt(dl.tot):'Avanti'}
 // dopo ogni partita il bambino vede il risultato e va avanti con un tasto solo
@@ -758,12 +786,12 @@ function nextDl(){if(!dl||dl.wait)return;if(dl.r>=3){$('dlg').close();return}dl.
 function play(me){if(!dl||dl.r>=3||dl.res||dl.wait)return;
  const him=dl.k==='gentile'?'s':dl.k==='furbo'?'t':dl.last;dl.last=me;
  // tutti e due dividono 3, chi prende mentre l'altro divide 5, tutti e due prendono 1, chi divide mentre l'altro prende 0
- const g=me==='s'?(him==='s'?3:0):(him==='s'?5:1),n=g*dl.b;dl.r++;dl.tot+=n;dl.h.push(n);if(n){S.socks+=n;S.earn+=n;drawCount()}
+ const g=me==='s'?(him==='s'?3:0):(him==='s'?5:1),n=g*dl.b;dl.r++;dl.tot+=n;dl.gt+=(him==='s'?(me==='s'?3:0):(me==='s'?5:1))*dl.b;dl.h.push(n);if(n){S.socks+=n;S.earn+=n;drawCount()}
  const d=dl;d.wait=1;$('chB').innerHTML=CHO[me];$('chG').innerHTML='';$('grfig').classList.add('think');$('dltxt').textContent='Grigio ci pensa…';$('dlshare').disabled=$('dltake').disabled=true;
- setTimeout(()=>{$('grfig').classList.remove('think');if(dl!==d)return;d.wait=0;d.res=1;tune(g>=3?[659,784,1046]:g?[440,392]:[330,262]);
- const t=me==='s'?(him==='s'?'Avete diviso tutti e due: tanti calzini per tutti!':'Grigio ha preso tutto. Tu sei rimasto senza!')
-  :(him==='s'?'Hai preso tutto tu! Grigio è rimasto senza... è triste.':'Avete preso tutti e due: litigando, pochi calzini.');
- drawDl(dl.r<3?t+' Più '+fmt(n)+'.':GRIGI[S.gm%3][1]+' In tutto '+fmt(dl.tot)+' monete!',me,him)},still()?0:800)}
+ setTimeout(()=>{$('grfig').classList.remove('think');if(dl!==d)return;d.wait=0;d.res=1;tune(g===3?[659,784,1046]:g?[440,392]:[330,262]);
+ const t=me==='s'?(him==='s'?'Avete diviso: monete per tutti e due!':'Grigio ha preso tutto. A te non resta niente!')
+  :(him==='s'?'Hai preso tutto tu! Grigio è rimasto senza... è triste.':'Avete preso tutti e due: litigando, poche monete.');
+ drawDl(dl.r<3?t+' Più '+fmt(n)+'.':GRIGI[S.gm%3][1]+' Tu '+fmt(dl.tot)+', Grigio '+fmt(dl.gt)+'.',me,him)},still()?0:800)}
 function closeGr(){if(!dl)return;if(dl.r){S.gm++;if(dl.tot)say('grigio','Torneo finito: '+fmt(dl.tot)+' monete, come '+secs(dl.tot)+' di lavoro!',3200,'0 0 60 70')}dl=null;S.grT=30;save()}
 
 /* ===== l'album ===== */
@@ -786,6 +814,8 @@ setInterval(()=>{if(S.end)return;
  if(S.auto){acc+=S.auto*S.x*turbo()*.1;const n=Math.floor(acc);if(n){acc-=n;produce(n)}
   if(S.wool>=1&&++vis%3===0){const src=[[286,330]].concat(Array.from({length:S.rob},(_,i)=>[380+i*28,i%2?400:384]),yes('fab')?[[530,170]]:[],yes('giochi')?[[650,240]]:[]);const s=src[(vis/3)%src.length|0];toPile(s[0],s[1])}}
  sell();autoWool();
+ // senza lana e senza monete per il gomitolo il gioco si bloccherebbe: dopo un attimo Bit trova un gomitolo di scorta
+ if(S.wool<1&&S.socks<price(SHOP[0])&&S.stock<1){if((S.dry=(S.dry||0)+.1)>2.5){S.dry=0;S.wool+=pack();S.out=0;face('h');say('ball','Ho trovato un gomitolo di scorta!',2200,'0 0 40 40')}}else S.dry=0;
  if(!S.gift&&S.made-S.gFrom>=S.gNeed){S.gift=1;showGift()}
  if(yes('borsa')&&!S.mkOn&&!mk&&(S.mkT-=.1)<=0)showMk();
  if(yes('patto')&&!S.grOn&&!dl&&(S.grT-=.1)<=0)showGr();
@@ -805,6 +835,9 @@ $('giftbox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.p
 $('alb').addEventListener('click',openAlbum);
 $('wool').addEventListener('click',()=>{if(!yes('wbuy'))return;S.wa=S.wa?0:1;beep(S.wa?880:330,.08);say('ball',S.wa?'Compra-lana acceso.':'Compra-lana spento.',1600,'0 0 40 40');save()});
 $('aclose').addEventListener('click',()=>$('album').close());
+$('askyes').onclick=()=>answer(1);$('askno').onclick=()=>answer(0);$('ask').addEventListener('close',()=>{asking=''});
+// iOS e Chrome accendono l'audio solo dopo un tocco: lo si sblocca al primo
+const unlock=()=>{if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}};['pointerdown','keydown'].forEach(t=>addEventListener(t,unlock,true));
 $('snd').addEventListener('click',()=>{S.sound=S.sound?0:1;music();$('snd').setAttribute('aria-pressed',!!S.sound);if(!S.sound&&window.speechSynthesis)speechSynthesis.cancel();else beep(660);save()});
 $('snd').setAttribute('aria-pressed',!!S.sound);
 
