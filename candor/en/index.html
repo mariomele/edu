@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candor: watch a face change</title>
+<meta name="description" content="Point a camera or load a video: Candor learns how someone normally looks and sounds, then shows every change. It never claims to catch a lie.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/candor/">
+<link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/candor/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Learning by playing">
+<meta property="og:title" content="Candor: watch a face change">
+<meta property="og:description" content="Turn on the camera or pick a video: Candor learns how someone normally looks and sounds, then replays every change. It never claims to catch a lie.">
+<meta property="og:url" content="https://mariomele.github.io/edu/candor/en/">
+<meta property="og:image" content="https://mariomele.github.io/edu/candor/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Candor logo, the words Watch a face change, and a replay card showing a head tilt of 26.4 degrees next to the answer Inconclusive.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: app screen · genre: playful · theme: Hum (deal 1/3, seed lie-detector-style-face-voice-analysis-b080·e4882855·2026-12-15·r0) · redesign: full
+ * nav: top bar, wordmark, the question and the honest status · signature: the video stage, face marked live, that stops to replay each change · states: start, getting ready, live, replay, result
+ * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · v2.0.0 */
+/* Hallmark · reworded "Load an interview or turn on the webcam" to "Watch a face change" · the owner asked for words a child can read */
+/* Hallmark · reworded "Preparing the analysis" to "Getting ready" · the owner asked for words a child can read */
+/* Hallmark · reworded "Establishing the baseline" to "Learning what normal looks like" · the owner asked for words a child can read */
+/* Hallmark · reworded "What it measures" to "What it watches" · the owner asked for words a child can read */
+/* Hallmark · reworded "What it cannot know" to "What it can’t know" · the owner asked for words a child can read */
+/* Hallmark · reworded "Privacy" to "Your privacy" · the owner asked for words a child can read */
+/* Hallmark · waive 39b · only "Turn on my camera" and "Pick a video" on the start sheet, 72px · a child starts here, and bigger targets are easier for small hands */
+/* Hallmark · waive 28b · the video element is 2px and invisible · the canvas draws every frame, so a poster would never be seen */
+/* Hallmark · dropped 0.25, 00:00 from the first screen · the quiet-moment rule and the clock live in the sound line, which shows up once a video or the camera starts */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a kid still meets numbers like dBFS; every label leads with a plain word and the unit comes second */
+@import url("../tokens.css");
+@import url("../base.css");
+
+:root {
+  /* bigger steps for young readers, same 1.2 ratio */
+  --text-md: 1.125rem; --text-lg: 1.35rem; --text-xl: 1.62rem; --text-2xl: 1.944rem; --text-3xl: 2.333rem;
+  --text-display: 2.8rem; --text-section: 1.944rem; --text-title: 1.35rem;
+    --color-scrim: oklch(20% 0.014 255 / 0.82);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .08 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  --fibre: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='f'><feTurbulence type='turbulence' baseFrequency='.012 .09' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
+body { background: var(--grain), var(--fibre), var(--color-paper); font-weight: 500; }
+.wrap { max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--space-lg); }
+@media (max-width: 40rem) { .wrap { padding: var(--space-sm); } }
+.muted { color: var(--color-muted); }
+.num { font-variant-numeric: tabular-nums; }
+.small { font-size: var(--text-sm); }
+
+/* card-stock controls */
+.btn { --edge: 5px; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 54px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; color: var(--color-ink); cursor: pointer; text-decoration: none; white-space: nowrap;
+  background: var(--grain), var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap); }
+.btn--primary { background: var(--grain), var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep), 2px calc(var(--edge) + 4px) 10px -3px var(--color-scrim); transition-timing-function: var(--ease-spring); }
+.btn--big { min-height: 72px; padding: 0 var(--space-xl); font-size: var(--text-lg); border-radius: 20px; }
+@media (max-width: 40rem) { .btn--big { min-height: 60px; padding: 0 var(--space-md); font-size: var(--text-md); } }
+.btn--small { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+.btn:hover { --edge: 7px; translate: 0 -2px; }
+.btn:active { --edge: 1px; translate: 0 4px; }
+.btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; translate: none; }
+input:focus-visible + .btn { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); padding-bottom: var(--space-md); }
+.brand { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-xl); font-weight: 600; letter-spacing: var(--tracking-display); }
+.brand svg { width: 36px; height: 36px; }
+.q { flex: 1 1 260px; min-height: 52px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-card); color: var(--color-ink); font-size: var(--text-md); }
+.q::placeholder { color: var(--color-muted); }
+.q:hover { border-color: var(--color-ink-2); }
+.q:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 1px; }
+.truth { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-paper); font-size: var(--text-md); font-weight: 600; }
+
+/* desk: stage 70 %, panel 30 % */
+.desk { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: var(--space-md); }
+@media (max-width: 62rem) { .desk { grid-template-columns: minmax(0, 1fr); } }
+.stage { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; background: var(--color-ink); box-shadow: var(--shadow-card); }
+#sc { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+#vid { position: absolute; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+.tag { position: absolute; margin: 0; padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-scrim); color: var(--color-card); font-size: var(--text-sm); font-weight: 600; }
+.tl { top: var(--space-md); left: var(--space-md); } .tr { top: var(--space-md); right: var(--space-md); }
+.tag.sal { background: var(--color-accent-3); color: var(--color-ink); } .tag.lime { background: var(--color-accent); color: var(--color-accent-ink); }
+#sub { position: absolute; left: 6%; right: 6%; bottom: 6%; max-width: none; text-align: center; font-size: clamp(1.1rem, 2.3vw, 2rem); font-weight: 600; line-height: 1.25; color: var(--color-card); text-shadow: 0 2px 6px var(--color-ink), 0 0 2px var(--color-ink); }
+.cap { position: absolute; left: var(--space-md); bottom: var(--space-md); display: flex; gap: var(--space-xs); pointer-events: none; }
+.cap span { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-scrim); color: var(--color-card); font-size: var(--text-sm); font-weight: 600; }
+.cap span:empty { display: none; }
+
+/* start and getting ready: a paper sheet over the stage */
+.sheet { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-md); padding: var(--space-lg); text-align: center; background: var(--grain), var(--fibre), var(--color-paper-2); }
+.sheet h1 { max-width: 16ch; font-size: clamp(2rem, 4.6vw, var(--text-display)); }
+.sheet h2 { font-size: clamp(1.6rem, 3.4vw, var(--text-3xl)); }
+.sheet .lead { font-size: var(--text-lg); max-width: 40ch; }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; justify-content: center; }
+.note { max-width: 46ch; font-size: var(--text-sm); color: var(--color-muted); }
+.prog { width: min(420px, 70vw); height: 14px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; box-shadow: inset 0 0 0 1px var(--color-rule); }
+.prog i { display: block; height: 100%; width: 0; border-radius: var(--radius-pill); background: var(--color-mint-deep); }
+
+/* side panel */
+.side { display: flex; flex-direction: column; gap: var(--space-sm); }
+.card { padding: var(--space-md); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: var(--shadow-card); }
+.hd { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-xs); }
+.label { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-muted); }
+.now h3 { margin-top: var(--space-2xs); font-size: var(--text-xl); }
+.now p { margin-top: var(--space-2xs); color: var(--color-ink-2); }
+.gauges { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); }
+.gauge canvas { display: block; width: 100%; height: 108px; }
+.gauge b { display: block; font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.gauge small { display: block; font-size: var(--text-xs); color: var(--color-muted); }
+.crops { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); margin-top: var(--space-xs); }
+.crops canvas { display: block; width: 100%; aspect-ratio: 2 / 1; border-radius: var(--radius-input); background: var(--color-paper-3); }
+.crops p { display: flex; justify-content: space-between; margin-top: var(--space-2xs); font-size: var(--text-sm); }
+.crops b { font-variant-numeric: tabular-nums; }
+#meas { list-style: none; margin: var(--space-xs) 0 0; padding: 0; font-size: var(--text-sm); }
+#meas li { display: grid; grid-template-columns: minmax(0, 1fr) auto 76px; gap: var(--space-xs); padding: var(--space-xs) 0; border-top: 1px solid var(--color-rule); }
+#meas li span:nth-child(n+2) { font-variant-numeric: tabular-nums; text-align: right; }
+#meas li span:last-child { color: var(--color-muted); }
+#meas li .hot { color: var(--color-accent-2); font-weight: 600; }
+
+/* replay panel */
+.an { gap: var(--space-sm); }
+.segs { display: grid; grid-auto-flow: column; gap: var(--space-2xs); }
+.segs i { height: 8px; border-radius: var(--radius-pill); background: var(--color-paper-3); }
+.segs i.on { background: var(--color-ink); }
+.an h2 { font-size: var(--text-2xl); }
+#aQuote { font-size: var(--text-lg); line-height: 1.35; }
+#aQuote:empty, #aDesc:empty { display: none; }
+#aSub { font-size: var(--text-sm); font-weight: 600; }
+.why { background: var(--grain), var(--color-mint); box-shadow: none; }
+.why p { margin-top: var(--space-2xs); }
+.stat { display: flex; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; }
+.stat b { font-size: var(--text-3xl); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.resume { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--space-xs); border-top: 1px solid var(--color-rule); }
+.resume b { font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+
+/* timeline */
+.col { display: grid; gap: var(--space-md); align-content: start; }
+.track { padding: var(--space-md); }
+.bh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); margin-bottom: var(--space-2xs); }
+.bh h2 { font-size: var(--text-lg); }
+.key { display: inline-flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+.key i { width: 16px; height: 16px; border-radius: 4px; background: color-mix(in oklab, var(--color-accent-3) 45%, var(--color-card)); }
+.sp { flex: 1; }
+#chips { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+#chips button { min-width: 44px; min-height: 44px; padding: 0 var(--space-xs); border: 2px solid var(--color-ink); border-radius: 12px; background: none; font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-ink); cursor: pointer; transition: translate var(--dur-micro) var(--ease-snap), background-color var(--dur-micro) var(--ease-snap); }
+#chips button:hover { translate: 0 -2px; background: color-mix(in oklab, var(--color-accent) 40%, transparent); } #chips button:active { translate: 0 2px; }
+#chips button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.tc { font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tc span + span { color: var(--color-muted); font-weight: 500; }
+#wf, #ch { display: block; width: 100%; height: 112px; cursor: pointer; }
+
+/* controls under the stage */
+.tools { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+.tools .sp { min-width: var(--space-md); }
+details.more { position: relative; }
+details.more summary { list-style: none; }
+details.more summary::-webkit-details-marker { display: none; }
+.menu { position: absolute; right: 0; bottom: calc(100% + var(--space-xs)); z-index: var(--z-dropdown); display: grid; gap: var(--space-xs); width: max-content; max-width: 90vw; padding: var(--space-md); border-radius: var(--radius-card); background: var(--grain), var(--color-card); box-shadow: var(--shadow-card), inset 0 0 0 1px var(--color-rule); }
+@media (max-width: 40rem) { details.more { width: 100%; } .menu { position: static; width: 100%; margin-top: var(--space-xs); } }
+.chk { display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; font-size: var(--text-md); cursor: pointer; }
+.chk input { width: 24px; height: 24px; accent-color: var(--color-ink); }
+select { min-height: 52px; padding: 0 var(--space-sm); border: 1px solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-card); color: var(--color-ink); font-size: var(--text-md); }
+select:focus-visible, .chk input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.hint { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* the result */
+.desk:has(#verdict:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
+.desk:has(#verdict:not([hidden])) > :not(#verdict) { display: none; }
+.verdict { display: grid; align-content: start; gap: var(--space-lg); padding: clamp(var(--space-md), 3vw, var(--space-xl)); border-radius: var(--radius-card); background: var(--grain), var(--fibre), var(--color-paper-2); box-shadow: var(--shadow-card); }
+.vtop { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; justify-content: space-between; }
+.vtop h2 { font-size: var(--text-display); }
+.vgrid { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); }
+@media (max-width: 62rem) { .vgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .verdict { display: flex; flex-direction: column; } .vtop { display: contents; } .vtop .row { order: 9; flex-direction: column; align-items: stretch; } #portrait { max-width: 240px; } }
+#portrait { display: block; width: 100%; aspect-ratio: 1; border-radius: var(--radius-card); background: var(--color-paper-3); }
+.vgrid h3 { font-size: var(--text-lg); }
+.vgrid ol { margin: var(--space-xs) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
+.vgrid li { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.vgrid li small { display: block; margin-top: var(--space-3xs); font-size: var(--text-sm); color: var(--color-muted); }
+.assess { display: grid; gap: var(--space-sm); justify-items: start; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--grain), var(--color-accent); }
+.assess h3 { font-size: var(--text-xl); }
+.assess .pill { min-height: 56px; font-size: var(--text-2xl); }
+.assess p { max-width: 70ch; }
+
+/* before anything starts: only the stage and the settings, nothing to decode */
+body:not(.on) .desk { grid-template-columns: minmax(0, 1fr); }
+body:not(.on) .stage { width: min(100%, 1100px); margin-inline: auto; aspect-ratio: auto; }
+body:not(.on) .sheet { position: relative; min-height: 0; padding-block: var(--space-2xl); }
+body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none; }
+.sheet details.more .menu { right: auto; left: 50%; translate: -50% 0; text-align: left; }
+
+/* what it does, in three cards */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-md); margin-top: var(--space-xl); padding-bottom: var(--space-2xl); }
+.facts h2 { font-size: var(--text-lg); }
+.facts p { margin-top: var(--space-xs); color: var(--color-ink-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="var(--color-accent)"/><circle cx="12.5" cy="15" r="3" fill="var(--color-ink)"/><circle cx="23.5" cy="15" r="3" fill="var(--color-ink)"/><path d="M11 24c4 3 10 3 14 0" stroke="var(--color-ink)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Candor</div>
+    <input class="q" id="q" placeholder="What was asked? (optional)" aria-label="The question that was asked">
+    <div class="truth" title="No face or voice can prove that someone is lying.">Lie or truth? <span class="pill">Inconclusive</span></div>
+    <a class="btn btn--small" href="../" lang="it" hreflang="it">Italiano</a>
+  </header>
+
+  <div class="desk" id="con">
+    <div class="col">
+    <div class="stage" id="stage">
+      <video id="vid" playsinline></video>
+      <canvas id="sc" aria-label="The video, with the face marked"></canvas>
+      <p id="sub" hidden></p>
+      <p class="tag tl" id="tagL" hidden></p>
+      <p class="tag tr" id="tagR" hidden></p>
+      <div class="cap" id="cap" hidden><span id="capL"></span><span id="capR"></span></div>
+      <div class="sheet" id="start">
+        <h1>Watch a face change</h1>
+        <p class="lead">It learns how someone looks and sounds, then shows every change.</p>
+        <div class="row"><button class="btn btn--primary btn--big" data-cam>Turn on my camera</button><label class="btn btn--big" for="file">Pick a video</label></div>
+        <details class="more">
+          <summary class="btn btn--small">Settings</summary>
+          <div class="menu">
+            <select id="lang" aria-label="Subtitles"><option value="translate">Subtitles in English</option><option value="transcribe">Subtitles in the video’s language</option><option value="off">No subtitles</option></select>
+            <label class="chk"><input type="checkbox" id="auto" checked> Stop and replay each change</label>
+            <label class="chk"><input type="checkbox" id="snd" checked> Little sounds</label>
+          </div>
+        </details>
+        <p class="note">It can’t catch a lie: no face can prove that. Everything stays on this computer.</p>
+        <p class="note" id="state">Loading the face model…</p>
+      </div>
+      <div class="sheet" id="prep" hidden>
+        <h2 id="prepT">Getting ready</h2>
+        <div class="prog"><i id="prepBar"></i></div>
+        <p class="muted" id="prepS"></p>
+        <button class="btn btn--primary" id="goNow">Start now</button>
+        <p class="note">Subtitles show up once the words are ready.</p>
+      </div>
+    </div>
+
+  <section class="card track">
+    <div class="bh" id="wfHead">
+      <h2>Sound</h2>
+      <span class="key" title="Quieter than −40 dBFS for 0.25 s or more"><i></i>Quiet moments</span>
+      <span class="sp"></span>
+      <span class="label">Moments</span><span id="chips"></span>
+      <span class="tc"><span id="tc">00:00.00</span> <span id="dur"></span></span>
+    </div>
+    <canvas id="wf" title="Click to jump there" aria-label="The sound, with numbered moments"></canvas>
+    <p class="hint">Click the sound line to jump there, or a number to replay that moment. Space pauses.</p>
+    <div id="chWrap" hidden>
+      <div class="bh"><span class="label" id="chL"></span><span class="label" id="chS"></span><span class="sp"></span><span class="label num" id="chMax"></span></div>
+      <canvas id="ch" aria-label="The measurement around this moment"></canvas>
+    </div>
+  </section>
+
+  <div class="tools">
+    <button class="btn btn--primary" id="stop">I’m done: show the result</button>
+    <button class="btn" data-cam>Camera</button>
+    <input type="file" id="file" accept="video/*,audio/*" hidden>
+    <label class="btn" for="file">Pick a video</label>
+    <span class="sp"></span>
+  </div>
+
+    </div>
+
+    <aside class="side" id="live">
+      <div class="card now">
+        <div class="hd"><p class="label" id="oCat">Watching</p><span class="label num" id="oTime"></span></div>
+        <h3 id="oTitle">Learning what normal looks like</h3>
+        <p id="oDesc">The first 12 seconds show how this person usually looks and sounds.</p>
+      </div>
+      <div class="gauges">
+        <div class="card gauge"><p class="label">How high the voice is</p><canvas id="gP" aria-hidden="true"></canvas><b id="gPv">•••</b><small id="gPs">learning normal</small></div>
+        <div class="card gauge"><p class="label">How loud</p><canvas id="gI" aria-hidden="true"></canvas><b id="gIv">…</b><small id="gIs">learning normal</small></div>
+      </div>
+      <div class="card">
+        <p class="label">Eyes and mouth, up close</p>
+        <div class="crops">
+          <div><canvas id="cE" aria-label="Close-up of the eyes"></canvas><p>Head tilt <b id="cEv">…</b></p></div>
+          <div><canvas id="cM" aria-label="Close-up of the mouth"></canvas><p>Mouth <b id="cMv">…</b></p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd"><p class="label">Right now</p><span class="label" id="baseLab">compared with normal</span></div>
+        <ul id="meas"></ul>
+      </div>
+    </aside>
+
+    <aside class="side an" id="anal" hidden>
+      <div class="hd"><p class="label">Replay</p><span class="label num" id="aN"></span></div>
+      <div class="segs" id="segs"></div>
+      <h2 id="aTitle"></h2>
+      <p id="aSub"></p>
+      <p id="aQuote"></p>
+      <div class="stat"><b id="aStat"></b><span id="aStatL"></span></div>
+      <p id="aDesc"></p>
+      <div class="card why"><p class="label">Why this can happen</p><p id="aMean"></p></div>
+      <p class="small muted">Signs like this can’t show a lie.</p>
+      <div class="resume"><span>Back to the video in</span><b id="aLeft"></b></div>
+      <div class="prog" style="width:100%"><i id="aBar"></i></div>
+    </aside>
+
+    <section class="verdict" id="verdict" hidden>
+      <div class="vtop"><h2>Final verdict</h2><div class="row"><button class="btn" id="vAgain">Watch again</button><label class="btn" for="file">Pick another video</label><button class="btn" data-cam>Use my camera</button></div></div>
+      <div class="vgrid">
+        <div><canvas id="portrait" aria-label="The clearest picture of the face"></canvas><p class="small muted" id="vMeta" style="margin-top:var(--space-xs)"></p></div>
+        <div><h3>What was said</h3><ol id="vQuotes"></ol></div>
+        <div><h3>Biggest changes</h3><ol id="vObs"></ol></div>
+      </div>
+      <div class="assess">
+        <h3>Lie or truth?</h3>
+        <span class="pill">Inconclusive</span>
+        <p id="vWhy"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="facts">
+    <div class="card"><h2>What it watches</h2><p>Eyes, eyebrows, head, mouth, how high and how loud the voice is, pauses, speed and repeated words. Each is compared with the same person’s first 12 seconds. Every number is measured, never made up.</p></div>
+    <div class="card"><h2>What it can’t know</h2><p>No sign means “lying”. In 206 studies people spotted lies 54% of the time, about as good as a coin toss (Bond and DePaulo, 2006), and most of 158 cues turned out weak or missing (DePaulo and others, 2003). So the answer stays “Inconclusive”.</p></div>
+    <div class="card"><h2>Your privacy</h2><p>Face, voice and words are worked out on this device and never sent anywhere. The face model (MediaPipe) and the speech model (Whisper) download once. Use it to learn about faces, never to judge a person.</p></div>
+  </section>
+</div>
+
+<script type="module">
+{
+const $ = id => document.getElementById(id);
+const vid = $('vid'), sc = $('sc');
+// colours and face come from the design tokens; lime/cyan/sal draw on the video, green/blue on paper
+const css = getComputedStyle(document.documentElement), tok = n => css.getPropertyValue('--' + n).trim();
+const al = (c, a) => c.replace(/\)$/, ` / ${a})`);
+const C = {lime: tok('color-accent'), cyan: tok('color-sugar'), sal: tok('color-accent-3'), green: tok('color-mint-deep'), blue: tok('color-accent-2'),
+  ink: tok('color-ink'), mut: tok('color-muted'), line: tok('color-rule'), dim: tok('color-rule'), card: tok('color-card'), paper3: tok('color-paper-3')};
+const F = tok('font-body');
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const BASE_S = 12, RING = 14, REPLAY_MS = 4000;
+
+// landmark groups (MediaPipe face mesh)
+const LIPS = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
+const EYES = [33,133,159,145,263,362,386,374,70,300,105,334,468,473];
+const BROWU = [[70,63,105,66,107],[336,296,334,293,300]], BROWL = [[46,53,52,65,55],[285,295,282,283,276]];
+const DOTS = [...LIPS, 33,133,159,145,263,362,386,374, ...BROWU.flat()];
+
+// event types. sig: recorded signal for the graph. reg: zoom region.
+const T = {
+  tilt:  {cat:'Head', col:C.blue, title:'Head tilt', reg:'eyes', lab:'Line between the eyes', sig:'roll', sl:'Head tilt', sub:'how far it leans, in degrees', statL:'Tilt of the head',
+          mean:'A tilt can come with doubt or hesitation, or simply show attention to the listener.'},
+  turn:  {cat:'Head', col:C.blue, title:'The speaker turns away', reg:'face', lab:'Face orientation', sig:'yaw', sl:'Head turn', sub:'left or right, in degrees', statL:'Turn in under a second',
+          mean:'Turning can mean searching for words, looking at someone off camera, or a moment of distraction.'},
+  brows: {cat:'Face', col:C.blue, title:'Raised eyebrows', reg:'brow', lab:'Brow contours', sig:'brow', sl:'Brow raise', sub:'how high, 0 to 100', statL:'More than normal',
+          mean:'Raised brows often add emphasis to a word or signal surprise.'},
+  smile: {cat:'Face', col:C.blue, title:'A smile', reg:'mouth', lab:'Outer lip contours', sig:'smile', sl:'Smile', sub:'how big, 0 to 100', statL:'How big the smile is',
+          mean:'A smile can soften a statement, cover embarrassment, or show genuine pleasure.'},
+  press: {cat:'Face', col:C.blue, title:'Pressed lips', reg:'mouth', lab:'Outer lip contours', sig:'press', sl:'Lip press', sub:'how tight, 0 to 100', statL:'More than normal',
+          mean:'Pressing the lips can hold back a word, or simply show concentration.'},
+  gaze:  {cat:'Eyes', col:C.blue, title:'Gaze moves away', reg:'eyes', lab:'Gaze direction', sig:'look', sl:'Gaze off-axis', sub:'how far away, 0 to 100', statL:'Looking away',
+          mean:'Looking away helps many people think and remember. Truthful speakers do it too.'},
+  blinks:{cat:'Eyes', col:C.blue, title:'Burst of blinks', reg:'eyes', lab:'Eyelids', sig:'blink', sl:'Eye closure', sub:'how closed, 0 to 100', statL:'Blinks in 3 seconds',
+          mean:'Blinking rises with tiredness, bright light, dry eyes, concentration or nerves.'},
+  pause: {cat:'Pausing', col:C.blue, title:'A long pause', reg:'face', lab:'Speaker', sig:'level', sl:'Audio level', sub:'how loud, in dBFS', statL:'Quiet before talking again',
+          mean:'A pause can buy time to choose words, recall a detail, or think the question through.'},
+  peak:  {cat:'Voice', col:C.blue, title:'The voice rises', reg:'mouth', lab:'Speaker', sig:'hz', sl:'Voice pitch', sub:'how high, in Hz', statL:'Highest the voice went',
+          mean:'Pitch rises with emphasis, emotion, or a question.'},
+  loud:  {cat:'Loudness', col:C.blue, title:'The voice gets louder', reg:'mouth', lab:'Speaker', sig:'level', sl:'Audio level', sub:'how loud, in dBFS', statL:'Louder than normal',
+          mean:'A louder voice can mark emphasis, conviction, irritation, or just distance from the microphone.'},
+  repeat:{cat:'Words', col:C.blue, title:'Repeated words', reg:'mouth', lab:'Phrase repetition', sig:'level', sl:'Audio level', sub:'how loud, in dBFS', statL:'',
+          mean:'Repetition can buy time to put the next thought into words.'},
+  filler:{cat:'Pausing', col:C.blue, title:'Filler words', reg:'mouth', lab:'Hesitation', sig:'level', sl:'Audio level', sub:'how loud, in dBFS', statL:'“Um” words in this sentence',
+          mean:'Fillers are normal in speech; they rise when a thought is being formed.'},
+  rate:  {cat:'Talking speed', col:C.blue, title:'Speech rhythm changes', reg:'face', lab:'Speaker', sig:'level', sl:'Audio level', sub:'how loud, in dBFS', statL:'Speed compared with normal',
+          mean:'Pace changes with confidence, emotion, how rehearsed an answer is, or simply the topic.'},
+};
+
+let lm = null, ac, an, abuf, elSrc, micSrc, stream, vurl, worker, outGain;
+let mode = '', running = false, t0 = 0, lastVT = -1, frame = 0, offset = 0, token = 0;
+let recs, wave, events, chunks, textEv, cur, base, acc, st, ring, pool, rpool, RP, cam, portrait, meter, lvl, hz, lastHz;
+
+const say = t => { $('state').textContent = t; };
+const sgn = x => (x < 0 ? '−' : '+') + Math.abs(x);
+const fmt = t => String(Math.floor(t / 60)).padStart(2, '0') + ':' + (t % 60).toFixed(2).padStart(5, '0');
+const median = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[s.length >> 1] : null; };
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const tNow = () => mode === 'cam' ? (performance.now() - t0) / 1000 : vid.currentTime;
+
+// ---------- face model (if it fails, voice analysis still runs)
+(async () => {
+  const {FaceLandmarker, FilesetResolver} = await import(MP + '/vision_bundle.mjs');
+  const fs = await FilesetResolver.forVisionTasks(MP + '/wasm');
+  const opt = d => ({baseOptions:{modelAssetPath:MODEL, delegate:d}, runningMode:'VIDEO', numFaces:1, outputFaceBlendshapes:true, outputFacialTransformationMatrixes:true});
+  try { lm = await FaceLandmarker.createFromOptions(fs, opt('GPU')); } catch { lm = await FaceLandmarker.createFromOptions(fs, opt('CPU')); }
+})().then(() => say('Ready.'), e => say('The face part needs internet. Only the voice will work. ' + e.message));
+
+// ---------- pitch by normalised autocorrelation, 70–400 Hz
+function pitch(b, sr) {
+  const n = 1024, lo = Math.floor(sr / 400), hi = Math.min(Math.floor(sr / 70), b.length - n);
+  let e0 = 0; for (let i = 0; i < n; i++) e0 += b[i] * b[i];
+  const r = new Float32Array(hi + 1); let best = 0;
+  for (let l = lo; l <= hi; l++) {
+    let s = 0, e1 = 0;
+    for (let i = 0; i < n; i++) { s += b[i] * b[i + l]; e1 += b[i + l] * b[i + l]; }
+    r[l] = s / Math.sqrt(e0 * e1 + 1e-12); if (r[l] > best) best = r[l];
+  }
+  if (best < 0.6) return 0;
+  for (let l = lo + 1; l < hi; l++) if (r[l] >= 0.9 * best && r[l] >= r[l - 1] && r[l] >= r[l + 1]) return sr / l; // first strong peak: avoids octave errors
+  return 0;
+}
+{ const t = new Float32Array(4096); for (let i = 0; i < t.length; i++) t[i] = Math.sin(2 * Math.PI * 200 * i / 48000);
+  console.assert(Math.abs(pitch(t, 48000) - 200) < 3, 'pitch self-check failed'); }
+
+// transcript cues: repeated word runs and fillers
+const FILL = new Set(['uh','um','umm','er','erm','ah','hmm','uhm','mm','ehm','eh']);
+const words = s => s.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
+function repeats(ws) {
+  for (let n = 3; n >= 1; n--) for (let i = 0; i + 2 * n <= ws.length; i++) {
+    const g = ws.slice(i, i + n).join(' ');
+    if (n === 1 && g.length < 3) continue;
+    let k = 1; while (ws.slice(i + k * n, i + k * n + n).join(' ') === g) k++;
+    if (k >= 2) return {i, n, k, g};
+  }
+  return null;
+}
+console.assert(repeats(words('You could, you could, you could have oversight')).k === 3, 'repeat self-check failed');
+
+// ---------- sounds: quiet synthesised cues
+function tone(f, d, v = .06, type = 'sine', f2) {
+  if (!ac || !$('snd').checked) return;
+  const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g).connect(outGain); o.start(t); o.stop(t + d + .02);
+}
+function whoosh() {
+  if (!ac || !$('snd').checked) return;
+  const n = ac.sampleRate * .6, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(), t = ac.currentTime;
+  f.type = 'bandpass'; f.Q.value = 2; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(3000, t + .55);
+  g.gain.value = .05; s.buffer = b; s.connect(f).connect(g).connect(outGain); s.start(t);
+}
+const sfx = {open: () => { whoosh(); tone(90, .35, .08); }, freeze: () => tone(1400, .08, .04, 'triangle'), tick: () => tone(1800, .03, .025), resume: () => { tone(660, .4, .035); setTimeout(() => tone(990, .5, .03), 90); }, verdict: () => { tone(220, 1.2, .05, 'sine', 180); tone(330, 1.2, .03); }};
+
+// ---------- state
+function reset() {
+  recs = []; wave = []; events = []; chunks = []; textEv = []; cur = null; base = null; RP = null; portrait = null; lvl = -120; hz = 0; lastHz = 0;
+  acc = {t:[], roll:[], yaw:[], brow:[], smile:[], press:[], look:[], mm:[], blinks:0, hz:[], lvl:[]};
+  st = {since:{}, last:{}, bl:[], shut:false, gazeFrom:null, qFrom:null, spoke:false, start:null, lt:null, lastReplay:-1e9, med:null, ticked:0};
+  cam = {cx:.5, cy:.5, z:1};
+  meter = {hz:[], lv:[], look:[], mm:[], brow:[], bl:[]};
+  ring = []; pool ??= Array.from({length:RING + 2}, () => document.createElement('canvas')); rpool ??= Array.from({length:RING + 2}, () => document.createElement('canvas'));
+  $('verdict').hidden = true; showAnal(false); renderChips(); obs(null); renderMeas();
+}
+
+function audio() {
+  if (!ac) { ac = new AudioContext(); an = ac.createAnalyser(); an.fftSize = 4096; abuf = new Float32Array(an.fftSize); outGain = ac.createGain(); outGain.connect(ac.destination); }
+  ac.resume();
+}
+const stopCam = () => { stream?.getTracks().forEach(t => t.stop()); stream = null; };
+
+async function startCam() {
+  let s;
+  try { s = await navigator.mediaDevices.getUserMedia({video:{width:1280, height:720}, audio:true}); }
+  catch (e) { say('The camera did not start (' + e.name + '). Open this page in Chrome and say yes to camera and microphone.'); $('start').hidden = false; return; }
+  stopCam(); reset(); audio(); stream = s; mode = 'cam'; token++;
+  elSrc?.disconnect(); micSrc?.disconnect(); micSrc = ac.createMediaStreamSource(s); micSrc.connect(an);
+  if (vurl) { URL.revokeObjectURL(vurl); vurl = null; }
+  vid.removeAttribute('src'); vid.srcObject = s; vid.muted = true;
+  await vid.play(); go();
+}
+for (const b of document.querySelectorAll('[data-cam]')) b.onclick = startCam;
+
+$('file').onchange = async () => {
+  const f = $('file').files[0]; if (!f) return; $('file').value = '';
+  stopCam(); reset(); audio(); mode = 'file'; const my = ++token;
+  micSrc?.disconnect(); micSrc = null;
+  elSrc ??= ac.createMediaElementSource(vid);
+  elSrc.disconnect(); elSrc.connect(an); elSrc.connect(ac.destination);
+  if (vurl) URL.revokeObjectURL(vurl);
+  vurl = URL.createObjectURL(f); vid.srcObject = null; vid.src = vurl; vid.muted = false; vid.pause();
+  $('start').hidden = true; $('prep').hidden = false; $('prepT').textContent = 'Getting ready';
+  bar(5, 'Listening to the sound…');
+  let pcm = null;
+  try {
+    const ab = await ac.decodeAudioData(await f.arrayBuffer());
+    if (my !== token) return;
+    wave = bins(ab);
+    offset = firstSpeech(); // trim silent opening footage
+    const oc = new OfflineAudioContext(1, Math.ceil(ab.duration * 16000), 16000), src = oc.createBufferSource();
+    src.buffer = ab; src.connect(oc.destination); src.start(); pcm = (await oc.startRendering()).getChannelData(0);
+  } catch (e) { bar(100, 'This video has no sound we can read, so only the face is watched.'); }
+  if (my !== token) return;
+  const task = $('lang').value;
+  if (!pcm || task === 'off') return begin(my);
+  bar(10, 'Getting the word reader (about 250 MB, only the first time)…');
+  transcribe(pcm, task, my);
+};
+const bar = (p, s) => { $('prepBar').style.width = p + '%'; $('prepS').textContent = s; };
+$('goNow').onclick = () => begin(token);
+
+function begin(my) {
+  if (my !== token || running) return;
+  $('prep').hidden = true;
+  if (offset > 0.5) { vid.currentTime = offset; flash('Skipped ' + fmt(offset) + ' of silence at the start'); }
+  vid.play().catch(() => {}); go();
+}
+function go() { document.body.classList.add('on'); $('stop').parentNode.append(document.querySelector('details.more')); $('start').hidden = true; running = true; t0 = performance.now(); sfx.resume(); }
+
+function bins(ab) { // 50 ms bins of the whole track: waveform and quiet intervals
+  const d = ab.getChannelData(0), n = Math.floor(ab.sampleRate * .05), w = [];
+  for (let i = 0; i * n < d.length; i++) {
+    let e = 0, p = 0; const end = Math.min(d.length, (i + 1) * n);
+    for (let j = i * n; j < end; j++) { const x = d[j]; e += x * x; const a = x < 0 ? -x : x; if (a > p) p = a; }
+    w.push({rms: Math.sqrt(e / (end - i * n)), pk: p});
+  }
+  return w;
+}
+function firstSpeech() { const i = wave.findIndex(b => b && 20 * Math.log10(b.rms + 1e-9) > -35); return i > 0 ? Math.max(0, i * .05 - .4) : 0; }
+
+// ---------- Whisper transcript in a worker (transformers.js)
+function transcribe(pcm, task, my) {
+  worker?.terminate();
+  const code = `import {pipeline, env} from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+env.allowLocalModels = false;
+self.onmessage = async ({data}) => {
+  try {
+    const files = {};
+    const asr = await pipeline('automatic-speech-recognition', 'Xenova/whisper-small', {progress_callback: p => {
+      if (p.status === 'progress') { files[p.file] = [p.loaded, p.total]; let a = 0, b = 0; for (const [x, y] of Object.values(files)) { a += x; b += y; } self.postMessage({type:'load', a, b}); }
+    }});
+    self.postMessage({type:'run'});
+    const out = await asr(data.pcm, {task: data.task, chunk_length_s: 30, stride_length_s: 5, return_timestamps: true});
+    self.postMessage({type:'done', chunks: out.chunks || []});
+  } catch (e) { self.postMessage({type:'err', msg: String(e.message || e)}); }
+};`;
+  worker = new Worker(URL.createObjectURL(new Blob([code], {type:'text/javascript'})), {type:'module'});
+  let ts = 0;
+  worker.onmessage = ({data:m}) => {
+    if (my !== token) return;
+    if (m.type === 'load') bar(10 + 50 * m.a / (m.b || 1), `Getting the word reader: ${(m.a / 1e6).toFixed(0)} of ${(m.b / 1e6).toFixed(0)} MB`);
+    if (m.type === 'run') { ts = performance.now(); const tick = () => { if (my !== token || chunks.length || $('prep').hidden) return; bar(65, `Writing down the words… ${((performance.now() - ts) / 1000).toFixed(0)} s`); setTimeout(tick, 500); }; tick(); }
+    if (m.type === 'done') { setTranscript(m.chunks); bar(100, `Words ready: ${chunks.length} sentences.`); begin(my); }
+    if (m.type === 'err') { bar(100, 'The words could not be read: ' + m.msg); console.warn(m.msg); setTimeout(() => begin(my), 1500); }
+  };
+  worker.postMessage({pcm, task}, [pcm.buffer]);
+}
+
+// Whisper loops on unclear audio: cut runs of the same word after 4, drop chunks that are mostly a loop
+const clean = t => { const w = t.trim().split(/\s+/), o = []; for (const x of w) { const n = o.length; if (n >= 4 && o.slice(n - 4).every(y => y.toLowerCase() === x.toLowerCase())) continue; o.push(x); } return o.length < w.length * .5 ? '' : o.join(' '); };
+function setTranscript(cs) {
+  chunks = cs.map(c => ({a: c.timestamp[0] ?? 0, b: c.timestamp[1] ?? (c.timestamp[0] ?? 0) + 3, text: clean(c.text)})).filter(c => c.text && !/^\[.*\]$|^\(.*\)$/.test(c.text));
+  for (const c of chunks) { c.w = words(c.text); c.rate = c.w.length / Math.max(.5, c.b - c.a); }
+  buildTextEv(vid.currentTime);
+}
+// transcript cues still ahead of time `from` (rebuilt after a seek)
+function buildTextEv(from) {
+  textEv = [];
+  for (const c of chunks) {
+    if (base?.rate && c.a >= base.to && c.w.length >= 5 && Math.abs(c.rate / base.rate - 1) > .4)
+      textEv.push({type:'rate', t: c.a, val: c.rate, stat: pct(c.rate, base.rate), quote: c.text, desc: `${c.rate.toFixed(1)} words a second; normal is ${base.rate.toFixed(1)}.`});
+    const r = repeats(c.w);
+    if (r) textEv.push({type:'repeat', t: c.a + (c.b - c.a) * r.i / c.w.length, val: r.k, stat: r.k + '×', statL: '“' + r.g + '”', quote: c.text, desc: `“${r.g}” is said ${r.k} times in a row.`});
+    const fl = c.w.filter(w => FILL.has(w)).length;
+    if (fl >= 2) textEv.push({type:'filler', t: c.a, val: fl, stat: String(fl), quote: c.text, desc: `${fl} “um” and “uh” words in one sentence.`});
+  }
+  textEv = textEv.filter(e => e.t >= from - .2).sort((a, b) => a.t - b.t);
+}
+const chunkAt = t => chunks.find(c => t >= c.a - .3 && t <= c.b + .3);
+
+// ---------- per frame
+function face(now) {
+  const r = lm.detectForVideo(vid, now);
+  let pts = r.faceLandmarks?.[0]; const cats = r.faceBlendshapes?.[0]?.categories;
+  if (!pts || !cats) { cur = null; return null; }
+  if (mode === 'cam') pts = pts.map(p => ({x: 1 - p.x, y: p.y})); // display coordinates: mirrored like a mirror
+  const s = {}; for (const c of cats) s[c.categoryName] = c.score;
+  const W = vid.videoWidth, H = vid.videoHeight;
+  let [a, b] = eyes(pts);
+  const roll = Math.atan2((b.y - a.y) * H, (b.x - a.x) * W) * 180 / Math.PI;
+  const m = r.facialTransformationMatrixes?.[0]?.data;
+  const yaw = m ? Math.atan2(m[8], m[10]) * 180 / Math.PI : 0;
+  let mm = 0; if (cur) { for (const i of LIPS) mm += Math.hypot((pts[i].x - cur.pts[i].x) * W, (pts[i].y - cur.pts[i].y) * H); mm /= LIPS.length; }
+  const blink = (s.eyeBlinkLeft + s.eyeBlinkRight) / 2;
+  const look = blink < .35 ? Math.max(s.eyeLookOutLeft, s.eyeLookInLeft, s.eyeLookUpLeft, s.eyeLookDownLeft, s.eyeLookOutRight, s.eyeLookInRight, s.eyeLookUpRight, s.eyeLookDownRight) : 0;
+  return cur = {pts, roll, yaw, mm, blink, look,
+    brow: (s.browInnerUp + s.browOuterUpLeft + s.browOuterUpRight) / 3,
+    smile: (s.mouthSmileLeft + s.mouthSmileRight) / 2,
+    press: (s.mouthPressLeft + s.mouthPressRight + s.mouthRollLower + s.mouthRollUpper) / 4};
+}
+function eyes(p) { let a = p[468], b = p[473]; return a.x > b.x ? [b, a] : [a, b]; }
+
+function voice(t) {
+  an.getFloatTimeDomainData(abuf);
+  let e = 0, pk = 0; for (let i = 0; i < 2048; i++) { const x = abuf[i]; e += x * x; const a = x < 0 ? -x : x; if (a > pk) pk = a; }
+  const rms = Math.sqrt(e / 2048);
+  lvl = rms > 1e-7 ? 20 * Math.log10(rms) : -120;
+  if (mode === 'cam') { const i = Math.floor(t / .05), w = wave[i]; if (!w) wave[i] = {rms, pk}; else { w.rms = Math.max(w.rms, rms); w.pk = Math.max(w.pk, pk); } }
+  hz = 0;
+  if (lvl > -40 && ++frame % 2 === 0) { hz = pitch(abuf, ac.sampleRate); if (hz) lastHz = performance.now(); }
+  if (lvl > -40) { meter.lv.push([t, lvl]); if (hz) meter.hz.push([t, hz]); }
+  if (!base) { if (lvl > -40) acc.lvl.push(lvl); if (hz) acc.hz.push(hz); return; }
+  // hesitation: silence ≥1 s between speech
+  if (lvl < -40) st.qFrom ??= t;
+  else { if (st.qFrom != null && st.spoke && t - st.qFrom >= 1) fire('pause', t, {val: t - st.qFrom, stat: (t - st.qFrom).toFixed(1) + ' s', desc: `Quiet for ${(t - st.qFrom).toFixed(1)} seconds before talking again.`}); st.qFrom = null; st.spoke = true; }
+  if (hz && base.hz) { const d = 12 * Math.log2(hz / base.hz);
+    if (hold('peak', d > 4, .15, t)) fire('peak', t, {val: hz, stat: Math.round(hz) + ' Hz', desc: `The voice goes up to ${Math.round(hz)} Hz, ${Math.round((hz / base.hz - 1) * 100)}% higher than normal (${Math.round(base.hz)} Hz).`}); }
+  if (base.lvl != null && hold('loud', lvl > base.lvl + 8, .3, t)) fire('loud', t, {val: lvl - base.lvl, stat: sgn((lvl - base.lvl).toFixed(1)) + ' dB', desc: `${(lvl - base.lvl).toFixed(1)} dB louder than normal.`});
+}
+
+function hold(k, cond, need, t) { if (cond) { st.since[k] ??= t; return t - st.since[k] >= need; } st.since[k] = null; return false; }
+
+function detect(t, f) {
+  // blinks are counted always (needed for the baseline rate)
+  let blinkOn = false;
+  if (!st.shut && f.blink > .5) { st.shut = blinkOn = true; st.bl.push(t); meter.bl.push(t); } else if (st.shut && f.blink < .3) st.shut = false;
+  st.bl = st.bl.filter(x => t - x < 3);
+  if (!base) {
+    acc.t.push(t); for (const k of ['roll', 'yaw', 'brow', 'smile', 'press', 'look', 'mm']) acc[k].push(f[k]); if (blinkOn) acc.blinks++;
+    return;
+  }
+  const d = f.roll - base.roll;
+  if (hold('tilt', Math.abs(d) > 10, .3, t)) fire('tilt', t, {val: f.roll, stat: sgn(f.roll.toFixed(1)) + '°', desc: `The head leans ${Math.abs(d).toFixed(1)}° more than normal.`});
+  const old = recAt(t - .8);
+  if (old?.yaw != null && Math.abs(f.yaw - old.yaw) > 22) fire('turn', t, {val: f.yaw - old.yaw, stat: Math.abs(f.yaw - old.yaw).toFixed(0) + '°', desc: `The face turns ${Math.abs(f.yaw - old.yaw).toFixed(0)}° in less than a second.`});
+  if (hold('brows', f.brow > base.brow + .2, .25, t)) fire('brows', t, {val: f.brow, stat: pct(f.brow, base.brow), desc: 'The eyebrows go up much higher than normal.'});
+  if (hold('smile', f.smile > .5 && f.smile > base.smile + .3, .4, t)) fire('smile', t, {val: f.smile, stat: Math.round(f.smile * 100) + '%', desc: 'The corners of the mouth go up.'});
+  if (hold('press', f.press > base.press + .2, .5, t)) fire('press', t, {val: f.press, stat: pct(f.press, base.press), desc: 'The lips squeeze together.'});
+  if (f.look > .5) { st.gazeFrom ??= t; if (t - st.gazeFrom >= 1.5) fire('gaze', t, {val: t - st.gazeFrom, stat: (t - st.gazeFrom).toFixed(1) + ' s', desc: `The eyes look away for ${(t - st.gazeFrom).toFixed(1)} seconds.`}); } else st.gazeFrom = null;
+  if (st.bl.length >= 4) fire('blinks', t, {val: st.bl.length, stat: String(st.bl.length), desc: `${st.bl.length} blinks in 3 seconds; normal is ${base.blinks.toFixed(0)} a minute.`});
+}
+// near-zero baseline: a % would be meaningless, show the absolute change instead
+const pct = (v, b) => Math.abs(b) < .1 ? (v - b >= 0 ? '+' : '−') + Math.abs(v - b).toFixed(1) + ' abs' : sgn(Math.round((v / b - 1) * 100)) + '%';
+function recAt(t) { for (let i = recs.length - 1, n = 0; i >= 0 && n < 200; i--, n++) { const r = recs[i]; if (r.t <= t) return r.t > t - .4 ? r : null; } return null; }
+
+function setBase(t) {
+  const b = {from: st.start, to: t};
+  for (const k of ['roll', 'yaw', 'brow', 'smile', 'press', 'look', 'mm']) b[k] = acc[k].length ? median(acc[k]) : 0;
+  b.lookPct = acc.look.length ? 100 * acc.look.filter(x => x > .5).length / acc.look.length : 0;
+  b.blinks = acc.blinks * 60 / Math.max(1, t - st.start);
+  b.hz = acc.hz.length > 20 ? median(acc.hz) : null;
+  b.lvl = acc.lvl.length > 20 ? median(acc.lvl) : null;
+  const bc = chunks.filter(c => c.a < t + 3), all = bc.length ? bc : chunks;
+  b.rate = all.length ? mean(all.map(c => c.rate)) : null;
+  base = b;
+  $('baseLab').textContent = `baseline ${fmt(b.from).slice(0, 5)}–${fmt(t).slice(0, 5)}`;
+  obs(null);
+  buildTextEv(t); // speech-rhythm cues need the baseline rate
+}
+
+function fire(type, t, x) {
+  if (t - (st.last[type] ?? -99) < 8 && t >= (st.last[type] ?? -99)) return;
+  if (events.some(e => e.type === type && Math.abs(e.t - t) < 4)) return; // already seen (after a seek)
+  st.last[type] = t;
+  const c = chunkAt(t);
+  const ev = {type, t, ...x, quote: x.quote ?? c?.text ?? '', pts: cur?.pts ?? null};
+  const last = ring[ring.length - 1];
+  if (last) { const k = document.createElement('canvas'); k.width = last.c.width; k.height = last.c.height; k.getContext('2d').drawImage(last.c, 0, 0); k.toBlob(b => ev.blob = b, 'image/jpeg', .85); }
+  events.push(ev); events.sort((a, b) => a.t - b.t);
+  renderChips(); obs(ev);
+  if ($('auto').checked && !RP && performance.now() - st.lastReplay > 9000) replay(ev, true);
+}
+
+// ---------- analytical replay: zoom, slow motion 1/4×, freeze, countdown
+function replay(ev, fromRing) {
+  const n = events.indexOf(ev) + 1;
+  let frames = null;
+  if (fromRing) {
+    frames = ring.filter(r => r.t >= ev.t - .65 && r.t <= ev.t + .01).map((r, i) => {
+      const c = rpool[i]; c.width = r.c.width; c.height = r.c.height; c.getContext('2d').drawImage(r.c, 0, 0); return {c, pts: r.pts, t: r.t}; });
+    if (frames.length < 2) frames = null;
+  }
+  RP = {ev, n, frames, img: null, t0: performance.now(), was: mode === 'file' && !vid.paused, phase: '', ticks: 4};
+  if (!frames && ev.blob) createImageBitmap(ev.blob).then(b => { if (RP?.ev === ev) RP.img = b; });
+  if (mode === 'file') vid.pause();
+  st.lastReplay = performance.now();
+  showAnal(true, ev, n); sfx.open();
+}
+function endReplay() {
+  const was = RP.was; RP = null; showAnal(false); sfx.resume();
+  if (was) vid.play();
+}
+
+function showAnal(on, ev, n) {
+  $('live').hidden = on; $('anal').hidden = !on; $('wf').hidden = on; $('wfHead').hidden = on; $('chWrap').hidden = !on; $('cap').hidden = !on;
+  $('sub').hidden = true; $('tagR').hidden = !on;
+  if (!on) { $('tagL').hidden = true; return; }
+  const d = T[ev.type];
+  $('aN').textContent = `${n} of ${events.length}`;
+  $('segs').innerHTML = events.map((_, i) => `<i class="${i === n - 1 ? 'on' : ''}"></i>`).join('');
+  $('aTitle').textContent = d.title;
+  $('aQuote').textContent = ev.quote ? '“' + clip(ev.quote) + '”' : '';
+  $('aSub').textContent = d.cat + ' · ' + fmt(ev.t); $('aSub').style.color = d.col;
+  $('aDesc').textContent = ev.desc || '';
+  $('aMean').textContent = d.mean;
+  $('aStat').textContent = ev.stat; $('aStat').style.color = d.col;
+  $('aStatL').textContent = ev.statL || d.statL;
+  $('capL').textContent = d.lab; $('capR').textContent = fmt(ev.t);
+  $('chL').textContent = d.sl; $('chS').textContent = d.sub;
+}
+const clip = s => s.length > 120 ? s.slice(0, 118).replace(/[\s,;:]+\S*$/, '') + '…' : s;
+
+// ---------- drawing helpers
+function ctx2(c) {
+  const w = c.clientWidth, h = c.clientHeight, d = devicePixelRatio || 1;
+  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [g, w, h];
+}
+function box(ps, pad = 0) {
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const [x, y] of ps) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const px = (x1 - x0) * pad, py = (y1 - y0) * pad; return {x0: x0 - px, y0: y0 - py, x1: x1 + px, y1: y1 + py};
+}
+function corners(g, b, len, col, lw) {
+  g.strokeStyle = col; g.lineWidth = lw; g.beginPath();
+  for (const [x, y, sx, sy] of [[b.x0, b.y0, 1, 1], [b.x1, b.y0, -1, 1], [b.x0, b.y1, 1, -1], [b.x1, b.y1, -1, -1]]) { g.moveTo(x + sx * len, y); g.lineTo(x, y); g.lineTo(x, y + sy * len); }
+  g.stroke();
+}
+function tagAt(g, text, x, y, col, w, h) {
+  g.font = '600 14px ' + F;
+  const tw = g.measureText(text).width + 16, th = 26;
+  x = Math.max(4, Math.min(x, w - tw - 4)); y = Math.max(4, Math.min(y, h - th - 4));
+  g.fillStyle = al(C.ink, .85); g.beginPath(); g.roundRect(x, y, tw, th, 13); g.fill();
+  g.fillStyle = col; g.fillText(text, x + 8, y + 18); return {x, y, w: tw, h: th};
+}
+function leader(g, t, p, col) {
+  const sx = p[0] > t.x + t.w / 2 ? t.x + t.w : t.x, sy = t.y + t.h / 2;
+  g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx, sy); g.lineTo((sx + p[0]) / 2, sy); g.lineTo(p[0], p[1]); g.stroke();
+  dot(g, p, col, 4);
+}
+function dot(g, p, col, r) { g.fillStyle = C.ink; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], r, 0, 7); g.fill(); g.stroke(); }
+function poly(g, ps, col, close, dots) {
+  g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); ps.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (close) g.closePath(); g.stroke();
+  if (dots) for (const p of ps) { g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], 3, 0, 7); g.fill(); }
+}
+
+// camera: a view window over the source, so the speaker stays prominent and replays can zoom
+function view(cm, W, H, cw, ch) {
+  const asp = cw / ch; let bw, bh;
+  if (W / H > asp) { bw = W; bh = W / asp; } else { bh = H; bw = H * asp; }
+  const vw = bw / cm.z, vh = bh / cm.z;
+  let vx = cm.cx * W - vw / 2, vy = cm.cy * H - vh / 2;
+  vx = vw <= W ? Math.min(Math.max(vx, 0), W - vw) : (W - vw) / 2;
+  vy = vh <= H ? Math.min(Math.max(vy, 0), H - vh) : (H - vh) / 2;
+  return {vx, vy, vw, vh, k: cw / vw, crop: W / vw};
+}
+function region(pts, kind) {
+  if (!pts) return null;
+  const ids = kind === 'eyes' ? EYES : kind === 'mouth' ? LIPS : kind === 'brow' ? [...BROWU.flat(), ...BROWL.flat(), 10, 159, 386] : null;
+  return box((ids ? ids.map(i => pts[i]) : pts).map(p => [p.x, p.y]), kind === 'face' ? .15 : kind === 'mouth' ? .6 : .35);
+}
+function camFor(r, W, H, cw, ch, max) {
+  const asp = cw / ch, bw = W / H > asp ? W : H * asp, bh = bw / asp;
+  const z = Math.max(1, Math.min(max, bw / ((r.x1 - r.x0) * W), bh / ((r.y1 - r.y0) * H)));
+  return {cx: (r.x0 + r.x1) / 2, cy: (r.y0 + r.y1) / 2, z};
+}
+
+// ---------- main stage
+function drawStage() {
+  const [g, w, h] = ctx2(sc);
+  let src = vid, pts = cur?.pts, flip = mode === 'cam', W = vid.videoWidth, H = vid.videoHeight, target, d, mt;
+  if (RP) {
+    const e = performance.now() - RP.t0, fr = RP.frames; d = T[RP.ev.type];
+    if (fr) {
+      if (e < 500) { RP.phase = 'zoom'; mt = fr[0].t; }
+      else if (e < 2900) { RP.phase = 'slow'; mt = fr[0].t + (e - 500) / 1000 * .25; }
+      else { if (RP.phase !== 'freeze') sfx.freeze(); RP.phase = 'freeze'; mt = fr[fr.length - 1].t; }
+      let f = fr[0]; for (const x of fr) if (x.t <= mt + 1e-3) f = x;
+      src = f.c; pts = f.pts ?? RP.ev.pts; flip = false; W = f.c.width; H = f.c.height;
+    } else { if (RP.phase !== 'freeze') sfx.freeze(); RP.phase = 'freeze'; mt = RP.ev.t; src = RP.img; pts = RP.ev.pts; flip = false; W = src?.width; H = src?.height; }
+    RP.mt = mt;
+    const r = region(RP.ev.pts ?? pts, d.reg);
+    target = r ? camFor(r, W || 16, H || 9, w, h, 6) : {cx: .5, cy: .5, z: 1};
+    const left = Math.max(0, REPLAY_MS - e);
+    $('aLeft').textContent = (left / 1000).toFixed(1) + ' s'; $('aBar').style.width = (100 * e / REPLAY_MS) + '%';
+    const sec = Math.ceil(left / 1000); if (sec < RP.ticks) { RP.ticks = sec; if (sec > 0) sfx.tick(); }
+    $('tagL').hidden = false;
+    $('tagL').className = 'tag tl ' + (RP.phase === 'freeze' ? 'sal' : 'lime');
+    $('tagL').textContent = RP.phase === 'freeze' ? 'Freeze' : RP.phase === 'slow' ? 'Slow motion, ¼ speed' : 'Zooming in';
+    if (e >= REPLAY_MS) { endReplay(); return; }
+  } else {
+    // keep the speaker prominent: frame the face at about 40% of the height
+    const r = pts && W ? region(pts, 'face') : null;
+    target = r ? {cx: .3 * .5 + .7 * (r.x0 + r.x1) / 2, cy: .3 * .5 + .7 * (r.y0 + r.y1) / 2, z: Math.max(1, Math.min(1.7, .45 / (r.y1 - r.y0)))} : {cx: .5, cy: .5, z: 1};
+    $('tagL').hidden = !(mode === 'file' && running && vid.paused && !vid.ended); $('tagL').className = 'tag tl'; $('tagL').textContent = 'Paused';
+  }
+  const kf = RP ? .18 : .03;
+  cam.cx += (target.cx - cam.cx) * kf; cam.cy += (target.cy - cam.cy) * kf; cam.z += (target.z - cam.z) * kf;
+  if (!src || !W) return;
+  const V = view(cam, W, H, w, h);
+  g.save(); g.scale(V.k, V.k); g.translate(-V.vx, -V.vy);
+  if (flip) { g.translate(W, 0); g.scale(-1, 1); }
+  g.drawImage(src, 0, 0, W, H); g.restore();
+  if (RP) $('tagR').textContent = V.crop.toFixed(1) + '× closer';
+  if (!pts) return;
+  const P = p => [(p.x * W - V.vx) * V.k, (p.y * H - V.vy) * V.k];
+  if (RP) overReplay(g, w, h, P, pts, d); else overLive(g, w, h, P, pts);
+}
+
+function overLive(g, w, h, P, pts) {
+  const fb = box(pts.map(P), .08);
+  corners(g, fb, Math.min(30, (fb.x1 - fb.x0) * .12), al(C.card, .9), 2);
+  g.fillStyle = al(C.lime, .6); for (const i of DOTS) { const [x, y] = P(pts[i]); g.fillRect(x - 1, y - 1, 2, 2); }
+  const [a, b] = eyes(pts).map(P);
+  g.strokeStyle = C.cyan; g.lineWidth = 2; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); dot(g, a, C.cyan, 5); dot(g, b, C.cyan, 5);
+  const t1 = tagAt(g, sgn(Math.round(cur?.roll ?? 0)) + '°', fb.x0 - 90, a[1] - 90, C.card, w, h); leader(g, t1, a, C.cyan);
+  const mb = box(LIPS.map(i => P(pts[i])), .35);
+  corners(g, mb, 8, C.sal, 1.5);
+  const t2 = tagAt(g, 'Mouth', fb.x0 - 120, mb.y1 + 10, C.card, w, h); leader(g, t2, [mb.x0, mb.y0 + (mb.y1 - mb.y0) / 2], C.sal);
+}
+
+function overReplay(g, w, h, P, pts, d) {
+  corners(g, {x0: 0, y0: 0, x1: w, y1: h}, Math.min(80, w * .07), C.lime, 6);
+  if (d.reg === 'eyes' || d.reg === 'face') {
+    const [a, b] = eyes(pts).map(P), ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    g.setLineDash([8, 7]); g.strokeStyle = al(C.card, .8); g.lineWidth = 1.5; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(a[0] + Math.hypot(b[0] - a[0], b[1] - a[1]) * 1.3, a[1]); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = C.cyan; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    const r = Math.hypot(b[0] - a[0], b[1] - a[1]) * .45; g.strokeStyle = C.lime; g.lineWidth = 3; g.beginPath(); g.arc(a[0], a[1], r, Math.min(0, ang), Math.max(0, ang)); g.stroke();
+    dot(g, a, C.cyan, 7); dot(g, b, C.cyan, 7);
+    const t = tagAt(g, sgn((ang * 180 / Math.PI).toFixed(1)) + '°', b[0] + 40, b[1] + 30, C.cyan, w, h); leader(g, t, b, C.cyan);
+    if (d.reg === 'face') corners(g, box(pts.map(P), .05), 24, al(C.card, .9), 2);
+  }
+  if (d.reg === 'mouth') {
+    const lp = LIPS.map(i => P(pts[i])); poly(g, lp, C.lime, true, true);
+    const t1 = tagAt(g, 'Corner', P(pts[291])[0] + 60, P(pts[291])[1] - 90, C.sal, w, h); leader(g, t1, P(pts[291]), C.sal);
+    const t2 = tagAt(g, 'Lower lip', P(pts[17])[0] - 220, P(pts[17])[1] + 40, C.lime, w, h); leader(g, t2, P(pts[17]), C.lime);
+  }
+  if (d.reg === 'brow') {
+    for (const br of BROWU) poly(g, br.map(i => P(pts[i])), C.lime, false, true);
+    for (const br of BROWL) poly(g, br.map(i => P(pts[i])), C.cyan, false, true);
+    const p = P(pts[105]); const t = tagAt(g, 'Eyebrows', p[0] - 160, p[1] - 80, C.lime, w, h); leader(g, t, p, C.lime);
+  }
+}
+
+// ---------- side panel: crops, gauges, measurements, observation
+function blit(g, src, r, cw, ch, flip) {
+  const W = src.videoWidth || src.width, H = src.videoHeight || src.height;
+  const asp = cw / ch; let w = (r.x1 - r.x0) * W, h = (r.y1 - r.y0) * H; if (w / h < asp) w = h * asp; else h = w / asp;
+  const cx = (r.x0 + r.x1) / 2 * W, cy = (r.y0 + r.y1) / 2 * H; // display space (mirrored for the webcam)
+  g.save(); if (flip) { g.translate(cw, 0); g.scale(-1, 1); }
+  g.drawImage(src, (flip ? W - cx : cx) - w / 2, cy - h / 2, w, h, 0, 0, cw, ch); g.restore();
+  return p => [(p.x * W - (cx - w / 2)) / w * cw, (p.y * H - (cy - h / 2)) / h * ch];
+}
+function drawCrops() {
+  for (const [id, kind] of [['cE', 'eyes'], ['cM', 'mouth']]) {
+    const [g, w, h] = ctx2($(id)); if (!cur) continue;
+    const P = blit(g, vid, region(cur.pts, kind), w, h, mode === 'cam');
+    if (kind === 'eyes') { const [a, b] = eyes(cur.pts).map(P); g.strokeStyle = C.cyan; g.lineWidth = 2; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); dot(g, a, C.cyan, 4); dot(g, b, C.cyan, 4); }
+    else { g.strokeStyle = al(C.lime, .85); g.lineWidth = 1.5; g.beginPath(); LIPS.forEach((i, j) => { const p = P(cur.pts[i]); j ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath(); g.stroke(); }
+    corners(g, {x0: 1, y0: 1, x1: w - 1, y1: h - 1}, 12, C.cyan, 2);
+  }
+  $('cEv').textContent = cur ? sgn(cur.roll.toFixed(0)) + '°' : '…';
+  $('cMv').textContent = cur ? cur.mm.toFixed(1) + ' px' : '…';
+}
+
+function gauge(id, v, lo, hi, ref, col) {
+  const [g, w, h] = ctx2($(id)); const cx = w / 2, cy = h * .62, R = Math.min(w * .42, h * .58);
+  const A = x => Math.PI * (.75 + 1.5 * Math.min(1, Math.max(0, (x - lo) / (hi - lo))));
+  for (let i = 0; i <= 40; i++) { const a = Math.PI * (.75 + 1.5 * i / 40), on = v != null && a <= A(v);
+    g.strokeStyle = on ? col : C.dim; g.lineWidth = 2; g.beginPath(); g.moveTo(cx + Math.cos(a) * R * .82, cy + Math.sin(a) * R * .82); g.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.stroke(); }
+  if (ref != null) { const a = A(ref); g.fillStyle = C.ink; g.beginPath(); g.arc(cx + Math.cos(a) * R * 1.08, cy + Math.sin(a) * R * 1.08, 3, 0, 7); g.fill(); }
+  if (v != null) { const a = A(v); g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * R * .7, cy + Math.sin(a) * R * .7); g.stroke(); }
+  g.fillStyle = C.mut; g.font = '500 13px ' + F; g.fillText(lo, cx - R * .9, cy + R * .95); const tw = g.measureText(hi).width; g.fillText(hi, cx + R * .9 - tw, cy + R * .95);
+}
+
+function renderMeas() {
+  const t = recs.length ? recs[recs.length - 1].t : 0, win = (a, s) => a.filter(x => x[0] > t - s).map(x => x[1]);
+  const hzv = median(win(meter.hz, 2)), lv = mean(win(meter.lv, 2));
+  const live = performance.now() - lastHz < 400;
+  const st12 = 12 * Math.log2((hzv || 1) / (base?.hz || 1)); // semitones from normal
+  $('gPv').textContent = !(live && hzv) ? '•••' : !base?.hz ? Math.round(hzv) + ' Hz' : st12 > 2 ? 'Higher' : st12 < -2 ? 'Lower' : 'Normal';
+  $('gPs').textContent = base?.hz ? (hzv && live ? `${Math.round(hzv)} Hz, ` : '') + `normal is ${Math.round(base.hz)} Hz` : 'learning normal';
+  gauge('gP', live ? hzv : null, 80, 300, base?.hz, C.green);
+  $('gIv').textContent = !(lvl > -119) ? '…' : lvl < -40 ? 'Quiet' : base?.lvl == null ? 'Talking' : lvl > base.lvl + 6 ? 'Louder' : lvl < base.lvl - 6 ? 'Softer' : 'Normal';
+  $('gIs').textContent = (lvl > -119 ? `${lvl.toFixed(0)} dBFS` : '') + (base?.lvl != null ? `, normal is ${base.lvl.toFixed(0)}` : lvl > -119 ? ', learning normal' : 'learning normal');
+  gauge('gI', lvl > -119 ? lvl : null, -70, -10, base?.lvl, C.blue);
+  const f3 = recs.filter(r => r.t > t - 3 && r.roll != null);
+  const av = k => f3.length ? mean(f3.map(r => r[k])) : null;
+  const blinkRate = meter.bl.filter(x => x > t - 15).length * 60 / Math.min(15, Math.max(1, t - (st.start ?? t)));
+  const c = chunkAt(t);
+  const rows = [
+    ['Blinks', f3.length ? blinkRate.toFixed(0) + '/min' : null, base && f3.length ? pct(blinkRate, base.blinks) : ''],
+    ['Looking away', f3.length ? (100 * f3.filter(r => r.look > .5).length / f3.length).toFixed(0) + '%' : null, base && f3.length ? sgn(((100 * f3.filter(r => r.look > .5).length / f3.length) - base.lookPct).toFixed(0)) + ' pp' : ''],
+    ['Head tilt', f3.length ? av('roll').toFixed(1) + '°' : null, base && f3.length ? sgn((av('roll') - base.roll).toFixed(1)) + '°' : ''],
+    ['Head turn', f3.length ? av('yaw').toFixed(1) + '°' : null, base && f3.length ? sgn((av('yaw') - base.yaw).toFixed(1)) + '°' : ''],
+    ['Eyebrows up', f3.length ? (av('brow') * 100).toFixed(0) : null, base && f3.length ? pct(av('brow'), base.brow) : ''],
+    ['Mouth moving', f3.length ? av('mm').toFixed(1) + ' px' : null, base && f3.length ? pct(av('mm'), base.mm) : ''],
+    ['Talking speed', c ? c.rate.toFixed(1) + ' words/s' : null, base?.rate && c ? pct(c.rate, base.rate) : ''],
+    ['Pauses and ums', String(events.filter(e => e.type === 'pause' || e.type === 'filler').length), ''],
+    ['Repeated words', String(events.filter(e => e.type === 'repeat').length), ''],
+  ];
+  $('meas').innerHTML = rows.map(([n, v, dv], i) => { if (!base && i < 7) { v = 'learning…'; dv = ''; } const hot = /\d/.test(dv) && Math.abs(parseFloat(dv.replace('−', '-'))) >= 30;
+    return `<li><span>${n}</span><span>${v ?? '…'}</span><span class="${hot ? 'hot' : ''}">${dv}</span></li>`; }).join('');
+  if (!base && running) { $('oTitle').textContent = 'Learning what normal looks like'; $('oTime').textContent = Math.min(BASE_S, Math.max(0, t - (st.start ?? t))).toFixed(0) + ' / ' + BASE_S + ' s'; }
+}
+
+function obs(ev) {
+  if (!ev) {
+    $('oCat').textContent = base ? 'Watching' : 'Learning'; $('oCat').style.color = C.green; $('oTime').textContent = '';
+    $('oTitle').textContent = base ? 'Nothing has changed yet' : 'Learning what normal looks like';
+    $('oDesc').textContent = base ? 'When something changes, it shows up here and as a number on the sound line.' : 'The first 12 seconds show how this person usually looks and sounds.';
+    return;
+  }
+  const d = T[ev.type];
+  $('oCat').textContent = d.cat; $('oCat').style.color = d.col; $('oTime').textContent = fmt(ev.t);
+  $('oTitle').textContent = d.title; $('oDesc').textContent = ev.desc || '';
+}
+
+function renderChips() {
+  $('chips').innerHTML = events.map((e, i) => `<button data-i="${i}" title="${esc(T[e.type].title)} · ${fmt(e.t)}">${i + 1}</button>`).join('');
+}
+$('chips').onclick = e => { const b = e.target.closest('button'); if (b && !RP) replay(events[b.dataset.i], false); };
+
+// ---------- waveform and synchronized graph
+function duration() { return mode === 'file' ? (vid.duration || wave.length * .05 || 1) : Math.max(60, tNow() + 5); }
+function drawWave() {
+  const [g, w, h] = ctx2($('wf')), dur = duration(), tn = tNow(), top = 22, bot = h - 22, mid = (top + bot) / 2, amp = (bot - top) / 2, X = t => t / dur * w;
+  let mx = 1e-4; for (const b of wave) if (b && b.pk > mx) mx = b.pk;
+  g.fillStyle = al(C.sal, .3); let q0 = null;
+  for (let i = 0; i <= wave.length; i++) { const b = wave[i], q = b && 20 * Math.log10(b.rms + 1e-9) < -40;
+    if (q && q0 == null) q0 = i; if (!q && q0 != null) { if ((i - q0) * .05 >= .25) g.fillRect(X(q0 * .05), top, Math.max(2, X(i * .05) - X(q0 * .05)), bot - top); q0 = null; } }
+  for (let x = 0; x < w; x += 4) {
+    const t1 = x / w * dur, t2 = (x + 4) / w * dur; let p = 0;
+    for (let i = Math.floor(t1 / .05); i < Math.ceil(t2 / .05); i++) { const b = wave[i]; if (b && b.pk > p) p = b.pk; }
+    if (!p) continue; const hh = Math.max(1, p / mx * amp);
+    g.fillStyle = t1 < tn ? C.blue : C.dim; g.fillRect(x, mid - hh, 2, hh * 2);
+  }
+  g.font = '500 13px ' + F; g.fillStyle = C.mut; g.strokeStyle = C.line; g.lineWidth = 1;
+  const step = [5, 10, 15, 30, 60, 120, 300].find(s => dur / s <= 12) || 600;
+  for (let t = 0; t <= dur; t += step) { const x = X(t); g.beginPath(); g.moveTo(x, bot + 2); g.lineTo(x, bot + 7); g.stroke(); if (x < w - 30) g.fillText(Math.round(t) + ' s', x + 2, h - 3); }
+  events.forEach((e, i) => { const x = X(e.t); g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(x, top); g.lineTo(x, bot); g.stroke();
+    g.fillStyle = C.ink; g.beginPath(); g.moveTo(x - 5, top - 2); g.lineTo(x + 5, top - 2); g.lineTo(x, top + 6); g.fill(); g.fillText(String(i + 1), x - 4, 12); });
+  const x = X(tn); g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(x, top - 4); g.lineTo(x, bot); g.stroke(); g.fillStyle = C.ink; g.beginPath(); g.arc(x, top - 4, 5, 0, 7); g.fill();
+  $('tc').textContent = fmt(tn); $('dur').textContent = mode === 'file' ? '/ ' + fmt(dur) : mode === 'cam' ? '/ live' : '';
+}
+$('wf').onclick = e => {
+  const dur = duration(), t = e.offsetX / $('wf').clientWidth * dur;
+  const hit = events.findIndex(ev => Math.abs(ev.t - t) / dur * $('wf').clientWidth < 8);
+  if (hit >= 0 && e.offsetY < 30) return replay(events[hit], false);
+  if (mode === 'file') vid.currentTime = t;
+};
+
+function drawChart() {
+  const [g, w, h] = ctx2($('ch')); if (!RP) return;
+  const ev = RP.ev, k = T[ev.type].sig, a = ev.t - 2, b = ev.t + 1, mt = RP.mt ?? ev.t;
+  const pts = recs.filter(r => r.t >= a && r.t <= b && r[k] != null && !(k === 'hz' && !r[k])).sort((x, y) => x.t - y.t)
+    .map(r => [r.t, k === 'level' ? Math.max(-80, r[k]) : ['brow', 'smile', 'press', 'look', 'blink'].includes(k) ? r[k] * 100 : r[k]]);
+  let lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
+  if (!pts.length) { lo = 0; hi = 1; } if (hi - lo < 1) { hi += .5; lo -= .5; } const pad = (hi - lo) * .15; lo -= pad; hi += pad;
+  const X = t => (t - a) / (b - a) * w, Y = v => h - 22 - (v - lo) / (hi - lo) * (h - 34);
+  g.strokeStyle = C.line; g.lineWidth = 1; g.font = '500 13px ' + F; g.fillStyle = C.mut;
+  for (let i = 0; i <= 6; i++) { const x = i / 6 * w; g.beginPath(); g.moveTo(x, 6); g.lineTo(x, h - 22); g.stroke(); if (i % 2 === 0 && i < 6) g.fillText((a + i / 6 * (b - a)).toFixed(2) + ' s', x + 3, h - 4); }
+  for (const v of [lo + pad, hi - pad]) { g.beginPath(); g.moveTo(0, Y(v)); g.lineTo(w, Y(v)); g.stroke(); }
+  $('chMax').textContent = (hi - pad).toFixed(1) + (k === 'level' ? ' dBFS' : k === 'hz' ? ' Hz' : ['roll', 'yaw'].includes(k) ? '°' : '');
+  for (const past of [true, false]) {
+    g.strokeStyle = past ? T[ev.type].col : C.dim; g.lineWidth = 2.5; g.beginPath(); let on = false;
+    for (const p of pts) { if ((p[0] <= mt) !== past && !(past === false && Math.abs(p[0] - mt) < .05)) continue; on ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])); on = true; }
+    g.stroke();
+  }
+  const x = X(mt); g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 4); g.lineTo(x, h - 22); g.stroke();
+  const near = pts.reduce((m, p) => Math.abs(p[0] - mt) < Math.abs(m[0] - mt) ? p : m, pts[0] || [mt, lo]);
+  g.fillStyle = C.ink; g.beginPath(); g.arc(x, Y(near[1]), 5, 0, 7); g.fill();
+}
+
+function subtitle() {
+  const c = mode === 'file' && !RP ? chunks.find(c => vid.currentTime >= c.a && vid.currentTime <= c.b) : null;
+  let txt = c?.text;
+  if (c && txt.length > 90) { // long chunk: show the sentence whose share of the words covers this moment
+    const ss = txt.match(/[^.!?]+[.!?]*/g).map(x => x.trim()).filter(Boolean), tot = ss.reduce((n, x) => n + x.length, 0);
+    let k = (vid.currentTime - c.a) / Math.max(.1, c.b - c.a) * tot; txt = ss.find(x => (k -= x.length) < 0) ?? ss.at(-1);
+  }
+  $('sub').hidden = !c; if (c && $('sub').textContent !== txt) $('sub').textContent = txt;
+}
+
+// portrait for the verdict: the most frontal, largest face seen
+function keepPortrait(f) {
+  const r = region(f.pts, 'face'), size = r.y1 - r.y0, score = size * (1 - Math.min(1, Math.abs(f.yaw) / 35)) * (1 - Math.min(1, Math.abs(f.roll) / 25)) * (1 - f.blink);
+  if (portrait && score <= portrait.score) return;
+  const c = portrait?.c ?? document.createElement('canvas'); c.width = c.height = 400;
+  blit(c.getContext('2d'), vid, {x0: r.x0, y0: r.y0 - .05, x1: r.x1, y1: r.y1}, 400, 400, mode === 'cam');
+  portrait = {c, score};
+}
+
+// ---------- loop
+let lastDraw = 0, lastMeas = 0;
+function loop() {
+  requestAnimationFrame(loop);
+  const now = performance.now();
+  if (running && !RP && vid.readyState >= 2 && !(mode === 'file' && vid.paused)) {
+    const t = tNow();
+    if (an) voice(t);
+    if (vid.currentTime !== lastVT) {
+      lastVT = vid.currentTime;
+      let f = null; if (lm) try { f = face(now); } catch (e) { console.warn(e); }
+      st.start ??= t;
+      if (f) { detect(t, f); if (st.ticked % 15 === 0) keepPortrait(f); }
+      if (!base && t - st.start >= BASE_S) setBase(t);
+      recs.push({t, roll: f?.roll ?? null, yaw: f?.yaw ?? null, brow: f?.brow ?? null, smile: f?.smile ?? null, press: f?.press ?? null, look: f?.look ?? null, blink: f?.blink ?? null, mm: f?.mm ?? null, level: lvl, hz: hz || null});
+      if (recs.length > 60000) recs.splice(0, 10000);
+      if (++st.ticked % 2 === 0) { // ring of recent frames for the slow-motion replay
+        const c = ring.length >= RING ? ring.shift().c : pool.find(p => !ring.some(r => r.c === p));
+        const W = vid.videoWidth, H = vid.videoHeight, s = Math.min(1, 1280 / W);
+        if (c.width !== Math.round(W * s)) { c.width = Math.round(W * s); c.height = Math.round(H * s); }
+        const g = c.getContext('2d'); g.save(); if (mode === 'cam') { g.translate(c.width, 0); g.scale(-1, 1); } g.drawImage(vid, 0, 0, c.width, c.height); g.restore();
+        ring.push({c, pts: f?.pts ?? null, t});
+      }
+      while (textEv.length && textEv[0].t <= t) { const e = textEv.shift(); if (base && e.t > t - 1.5) fire(e.type, t, e); }
+      drawCrops();
+    }
+  }
+  if (running || RP) drawStage();
+  if (RP) drawChart(); else subtitle();
+  if (now - lastDraw > 50) { lastDraw = now; if (!RP) drawWave(); }
+  if (now - lastMeas > 250 && running && !RP) { lastMeas = now; renderMeas(); }
+}
+reset(); // after every const above is defined
+requestAnimationFrame(loop);
+
+vid.onseeked = () => { if (RP) return; st.since = {}; st.gazeFrom = null; st.qFrom = null; cur = null; ring = []; buildTextEv(vid.currentTime); };
+
+vid.onended = () => { if (mode === 'file' && running) verdict(); };
+$('stop').onclick = () => { if (!running) return; verdict(); };
+$('vAgain').onclick = () => { $('verdict').hidden = true; if (mode === 'file') { vid.currentTime = offset; running = true; vid.play(); } };
+sc.onclick = () => { if (RP) return endReplay(); if (mode === 'file' && running) vid.paused ? vid.play() : vid.pause(); };
+addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body && mode === 'file') { e.preventDefault(); sc.onclick(); } });
+
+// ---------- final verdict
+function verdict() {
+  if (RP) endReplay();
+  running = false; vid.pause(); if (mode === 'cam') stopCam();
+  const span = (recs.at(-1)?.t ?? 0) - (st.start ?? 0);
+  const pg = $('portrait').getContext('2d'); $('portrait').width = $('portrait').height = 400; pg.fillStyle = C.paper3; pg.fillRect(0, 0, 400, 400);
+  if (portrait) pg.drawImage(portrait.c, 0, 0);
+  $('vMeta').textContent = `${$('q').value ? '“' + $('q').value + '”. ' : ''}${fmt(Math.max(0, span))} watched, ${events.length} change${events.length === 1 ? '' : 's'}` + (base ? `, normal learned from ${fmt(base.from).slice(0, 5)} to ${fmt(base.to).slice(0, 5)}` : ', not long enough to learn normal');
+  // key statements: sentences with the most events in them
+  const scored = chunks.map(c => ({c, n: events.filter(e => e.t >= c.a - .5 && e.t <= c.b + .5).length})).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 3).sort((a, b) => a.c.a - b.c.a);
+  $('vQuotes').innerHTML = scored.length ? scored.map(x => `<li>“${esc(clip(x.c.text))}”<small>at ${fmt(x.c.a)}, ${x.n} change${x.n > 1 ? 's' : ''}</small></li>`).join('')
+    : `<li class="muted">${chunks.length ? 'No change happened while someone was talking.' : 'No words were written down this time.'}</li>`;
+  // strongest observations, ranked by how far each measure moved from its threshold
+  const strength = e => ({tilt: Math.abs(e.val - (base?.roll ?? 0)) / 10, turn: Math.abs(e.val) / 22, brows: (e.val - (base?.brow ?? 0)) / .2, smile: e.val / .5, press: (e.val - (base?.press ?? 0)) / .2,
+    gaze: e.val / 1.5, blinks: e.val / 4, pause: e.val / 1, peak: base?.hz ? 12 * Math.log2(e.val / base.hz) / 4 : 1, loud: e.val / 8, repeat: e.val / 2, filler: e.val / 2, rate: base?.rate ? Math.abs(e.val / base.rate - 1) / .4 : 1})[e.type] || 1;
+  const top = events.slice().sort((a, b) => strength(b) - strength(a)).slice(0, 4);
+  $('vObs').innerHTML = top.length ? top.map(e => `<li><b>${esc(T[e.type].title)}</b>, <b class="num" style="color:${T[e.type].col}">${esc(e.stat)}</b><small>at ${fmt(e.t)}: ${esc(e.desc || '')}</small></li>`).join('')
+    : '<li class="muted">Nothing changed from normal.</li>';
+  $('vWhy').textContent = (events.length ? `${events.length} change${events.length === 1 ? ' was' : 's were'} measured from this person’s normal. ` : 'Nothing changed from this person’s normal. ') +
+    'None of them proves a lie: people show the same signs when they are nervous, thinking hard, excited or just being themselves. Even experts are right only about half the time (54%). ' +
+    'So there is no lie score here: any score would be made up.';
+  $('verdict').hidden = false; sfx.verdict();
+}
+// the settings menu closes when you click anywhere else
+addEventListener('click', e => { const m = document.querySelector('details.more'); if (m.open && !m.contains(e.target)) m.open = false; });
+function flash(t) { $('tagR').hidden = false; $('tagR').textContent = t; setTimeout(() => { if (!RP) $('tagR').hidden = true; }, 3500); }
+}
+</script>
+</body>
+</html>

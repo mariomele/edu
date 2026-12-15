@@ -104,6 +104,17 @@ def cover_parole(t):
             '<path d="M98 64q24-2 20 26-8-10-20-8z" fill="#f2b632"/><path d="M40 52q34-24 70-6l-4 8q-32-14-62 6z" fill="#2b59c3"/><path d="M54 40q36-18 72 0-14 10-24 6-22-10-44 0z" fill="#2b59c3"/>'
             '<g transform="rotate(-30 92 136)"><rect x="64" y="132" width="52" height="8" rx="2" fill="#d8342c"/></g></g></svg>')
 
+def cover_candor(t):
+    # a pear face being watched, a sound line under it and the answer that never changes
+    bars = ''.join(f'<rect x="{40+i*12}" y="{252-h/2:.0f}" width="6" height="{h}" rx="3" fill="#2b59c3"/>' for i, h in enumerate([10,22,34,18,40,28,12,8,26,44,30,16,10,20,36,24,14,30,42,22,12,8,18,28,16,10]))
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#f4eedf"/>'
+            '<rect x="118" y="34" width="164" height="164" rx="48" fill="#f7d21a" stroke="#c9a000" stroke-width="6"/>'
+            '<circle cx="172" cy="100" r="13" fill="#12161c"/><circle cx="228" cy="100" r="13" fill="#12161c"/>'
+            '<path d="M164 140c20 18 52 18 72 0" stroke="#12161c" stroke-width="11" fill="none" stroke-linecap="round"/>'
+            '<path d="M100 54v-20h20M300 54v-20h-20M100 178v20h20M300 178v20h-20" stroke="#12161c" stroke-width="5" fill="none"/>'
+            + bars +
+            "</svg>")
+
 def cover_scacchi(t):
     # a 1-bit desktop window with the board in perspective and a knight in front
     P = lambda u, v: (200 + (u - 4) * 225 / (6 + v), 1680 / (6 + v) - 20)
@@ -138,6 +149,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('ariely/', 'I Grandi Magazzini Prevedibili', 'Sei piani, sei trucchi di Dan Ariely: esca, gratis, dotazione e altri. Prima ti fregano, poi alla cassa ti mostrano come.', ['6 piani', 'Lo scontrino', 'Studi ritirati'], cover_ariely),
       ('bias/', 'Il Luna Park della Mente', 'Il Professor Scorciatoia ti frega in quattro bancarelle: ancoraggio, effetto cornice, costi irrecuperabili, esca e gratis. Poi ti svela il trucco.', ['4 bancarelle', 'Kahneman', 'Ariely'], cover_bias),
       ('linguaggio/', 'Parole Storte', 'Un pappagallo direttore di giornale ti frega con le parole: falsi ricordi, domande guida, verità illusoria, eufemismi ed effetto Stroop. Poi ti mostra come.', ['5 pagine', 'Falsi ricordi', 'Ricerche vere'], cover_parole),
+      ('candor/', 'Candor', 'Accendi la fotocamera o scegli un video: Candor impara com’è di solito un viso e mostra ogni cambiamento. Bugia o verità? Non si può dire, e ti spiega perché.', ['Fotocamera o video', 'Viso e voce', 'Niente bugie inventate'], cover_candor),
       ('mac/', 'Sala Giochi 1-bit', 'Tre giochi in bianco e nero come sui primi computer: scacchi che combattono, air hockey al bar e una fuga a colpi di spada.', ['Scacchi', 'Air hockey', 'Spade'], cover_scacchi)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
@@ -152,6 +164,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('ariely/en/', 'The Predictable Department Store', "Six floors, six of Dan Ariely's tricks: decoys, free, ownership and more. First they fool you, then the checkout shows you how.", ['6 floors', 'The receipt', 'Retracted studies'], cover_ariely),
       ('bias/en/', "The Mind's Funfair", 'Professor Shortcut fools you at four booths: anchoring, framing, sunk costs, decoys and free. Then he reveals the trick.', ['4 booths', 'Kahneman', 'Ariely'], cover_bias),
       ('linguaggio/en/', 'Twisted Words', 'A parrot newspaper editor fools you with words: false memories, leading questions, illusory truth, euphemisms and the Stroop effect. Then he shows you how.', ['5 pages', 'False memories', 'Real research'], cover_parole),
+      ('candor/en/', 'Candor', 'Turn on the camera or pick a video: Candor learns how a face usually looks and shows every change. Lie or truth? No one can tell, and it explains why.', ['Camera or video', 'Face and voice', 'No made-up lies'], cover_candor),
       ('mac/?lang=en', '1-bit Game Room', 'Three black-and-white games as on the first computers: fighting chess, air hockey at the bar and a sword-fighting escape.', ['Chess', 'Air hockey', 'Swords'], cover_scacchi)]),
 }
 
@@ -247,4 +260,4 @@ if __name__ == '__main__':
     if out:
         (out / 'og-it.html').write_text(og(T['it'])); (out / 'og-en.html').write_text(og(T['en']))
     for f in ['index.html', 'en/index.html']:
-        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 9 and 'Ludendo docere' in s, f
+        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 10 and 'Ludendo docere' in s, f
