@@ -108,7 +108,7 @@ button:disabled{opacity:.5;cursor:default}
 .wool{flex:none;display:flex;align-items:center;gap:8px;background:var(--white);border:4px solid var(--navy);border-radius:999px;padding:12px 16px 12px 12px;box-shadow:0 4px 0 var(--navy);font-size:clamp(20px,3.4vw,30px);line-height:1;font-variant-numeric:tabular-nums}
 .wool svg{width:36px;height:36px;flex:none}
 /* quanto veloce: calzini al secondo sotto il numero; il gomitolo gira e la barra si svuota */
-.cn{display:flex;flex-direction:column;gap:2px}.cn small{font-size:.42em;line-height:1;min-height:1em}
+.cn{display:flex;flex-direction:column;gap:2px}.cn small{font-size:.42em;line-height:1;min-height:1em}.cn small:empty{display:none}
 #wball{transform-box:fill-box;transform-origin:center;transition:transform .1s linear}
 .wool{position:relative}.wbar{position:absolute;left:16px;right:16px;bottom:4px;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
 #wfill{display:block;height:100%;background:var(--lilac);transform-origin:left;transition:transform .3s linear}.wool.low #wfill{background:var(--coral)}
@@ -229,7 +229,7 @@ dialog::backdrop{background:var(--shade)}
 @media (max-width:560px){main{padding:8px;gap:8px}.count{padding:4px 16px 4px 8px}.count svg{width:34px;height:42px}.ib{width:52px;height:52px}
  .panel{min-height:112px;padding:8px;gap:8px}.shop{gap:8px}.card{border-radius:16px;padding:4px}.card .it{width:44px;height:40px}.top{gap:8px}.count{font-size:26px;gap:4px;padding:4px 12px 4px 4px}.count svg{width:28px;height:34px}.wool{padding:4px;background:conic-gradient(var(--lilac) calc(var(--left,1) * 360deg),var(--soft) 0)}.wool.low{background:conic-gradient(var(--coral) calc(var(--left,1) * 360deg),var(--soft) 0)}.wool b{display:none}.wool svg{width:38px;height:38px;background:var(--white);border-radius:50%;padding:2px}.wbar{display:none}.count{padding-top:2px;padding-bottom:2px}.top .ib{width:48px;height:48px}.top .ib svg{width:24px;height:24px}.agrid{gap:8px}.card .pr{padding:4px 8px;font-size:15px}.card .pr svg{display:none}.gbtn{font-size:20px;min-height:64px}#dlg .gbtn{padding:0 8px;line-height:1.1}#dlg .gbtn svg{width:28px;height:32px}}
 @media (max-width:560px) and (orientation:portrait){main{padding:8px 0 max(8px,env(safe-area-inset-bottom));min-height:100dvh}.top,.panel{margin:0 8px}.board{border-left:0;border-right:0;border-radius:0}
- .bub{position:static;max-width:none;min-height:76px;margin:0;border-width:4px 0 0;border-radius:0;font-size:18px;transform:none!important}.js .bub{opacity:1}.js .bub:not(.on)>*{opacity:0}
+ .bub{position:static;max-width:none;min-height:76px;margin:0;border-width:4px 0 0;border-radius:0;font-size:18px;transform:none!important}.js .bub{opacity:1}.js .bub:not(.on)>*{opacity:0}.js .bub:not(.on){background:var(--soft)}
  .panel{flex:1;padding:8px}.shop{grid-auto-flow:row;flex:1;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(96px,1fr);gap:12px}
  .card{justify-content:center;gap:4px;padding:4px}.panel:has(.prz:not([hidden])) .kc{display:none}.panel:has(.evt:not([hidden])) :is(.slots,.kc){display:none}.evt{min-height:48px;font-size:18px}.card .it{width:64px;height:48px}.prz{padding:2px 8px}.pb{width:44px;height:44px}.card .pr{font-size:20px;padding:4px 12px}.card .pr svg{display:block;width:18px;height:22px}.card .bl svg{width:16px;height:22px}}
 /* telefono in orizzontale: scena a sinistra, contatore e negozio a destra */
