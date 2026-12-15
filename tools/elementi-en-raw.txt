@@ -1,0 +1,118 @@
+const RAW=`H|Hydrogen|1.008|n|14.01|20.28|1766|1|I'm the lightest element and the most common one in the universe: the Sun shines by fusing my atoms. Together with oxygen I make water.
+He|Helium|4.0026|g|0|4.22|1868|1|I was discovered in sunlight before anyone found me on Earth. I make party balloons float, and I never turn solid, not even close to absolute zero.
+Li|Lithium|6.94|a|453.65|1603|1817|1|I'm the lightest metal: I even float on oil. I power the batteries in phones and electric cars.
+Be|Beryllium|9.0122|t|1560|2742|1798|2|I'm light, super stiff, and X-rays pass right through me. The mirrors of the James Webb Space Telescope are made of me, coated in gold.
+B|Boron|10.81|s|2349|4200|1808|2|I make glass heat-resistant, like the glass in oven dishes. Mixed with glue, I turn slime nice and stretchy.
+C|Carbon|12.011|n|3915|3915|0|1|I'm the building block of every living thing. Depending on how I arrange myself, I become the soft graphite in your pencil or super-hard diamond.
+N|Nitrogen|14.007|n|63.15|77.36|1772|1|I fill almost four fifths of the air you breathe. As a liquid I'm so cold (−196 °C) that a rose dipped in me shatters like glass.
+O|Oxygen|15.999|n|54.36|90.2|1774|1|Without me you couldn't breathe and fire couldn't burn. I'm the most abundant element in the Earth's crust and in your body.
+F|Fluorine|18.998|h|53.53|85.03|1886|1|I'm the most reactive element of all: I attack almost anything. In toothpaste, my compounds protect your teeth from cavities.
+Ne|Neon|20.18|g|24.56|27.07|1898|1|My name means "new" in Greek. In a glass tube with electricity running through it, I glow red-orange: I'm the light in glowing shop signs.
+Na|Sodium|22.99|a|370.87|1156|1807|1|I'm a metal so soft you can cut me with a knife, and in water I fizz and pop. Joined with chlorine, I become table salt.
+Mg|Magnesium|24.305|t|923|1363|1755|1|I burn with a blinding white light: I was in the flashes of the first photographers and I'm in fireworks. I sit at the center of the chlorophyll in leaves.
+Al|Aluminum|26.982|p|933.47|2792|1825|1|I'm the most abundant metal in the Earth's crust, but in the 1800s I was worth more than gold. Today I make cans, kitchen foil and airplanes.
+Si|Silicon|28.085|s|1687|3538|1824|1|I'm the heart of sand and glass. I'm used to make computer and phone chips and solar panels: a valley in California is named after me.
+P|Phosphorus|30.974|n|317.3|553.7|1669|1|My name means "light-bringer": one of my forms glows in the dark. I'm in the strip you strike matches on, and in your bones.
+S|Sulfur|32.06|n|388.36|717.87|0|1|I'm yellow, and volcanoes spit me out. Some of my compounds smell like rotten eggs.
+Cl|Chlorine|35.45|h|171.6|239.11|1774|1|I'm a yellow-green gas: in swimming pools I kill germs. Joined with sodium, I become table salt.
+Ar|Argon|39.948|g|83.8|87.3|1894|1|My name means "lazy" in Greek, because I don't react with anybody. I'm almost 1% of the air, and I fill lots of light bulbs.
+K|Potassium|39.098|a|336.53|1032|1807|1|Bananas are full of me, and your muscles and nerves need me to work. In water I react with a little purple flame.
+Ca|Calcium|40.078|t|1115|1757|1808|1|I make bones and teeth strong, and I'm in milk, chalk and marble.
+Sc|Scandium|44.956|m|1814|3109|1879|2|Mendeleev predicted I existed before anyone found me. Mixed with aluminum, I make super-light racing bike frames.
+Ti|Titanium|47.867|m|1941|3560|1791|1|I'm as strong as steel but much lighter, and I never rust: I'm used for bone implants and airplane parts. My oxide makes paint and toothpaste white.
+V|Vanadium|50.942|m|2183|3680|1801|2|I make steel super tough: I'm used for wrenches and tools. My name comes from Vanadis, a Norse goddess, because my compounds come in so many colors.
+Cr|Chromium|51.996|m|2180|2944|1797|1|I give the shine to motorbike mirrors and faucets, and I make steel stainless. I make rubies red and emeralds green.
+Mn|Manganese|54.938|m|1519|2334|1774|2|I'm in the steel of railway tracks and safes, and in alkaline batteries. Plants use me to release oxygen during photosynthesis.
+Fe|Iron|55.845|m|1811|3134|0|1|The Earth's core is made mostly of me, and in your blood I carry oxygen. With a little carbon I become steel, but when it's damp I rust.
+Co|Cobalt|58.933|m|1768|3200|1735|1|I give a deep blue color to glass and pottery. I'm in vitamin B12 and in phone batteries.
+Ni|Nickel|58.693|m|1728|3186|1751|1|I'm in 1 and 2 euro coins, and I'm magnetic like iron. Lots of meteorites are made of iron and me.
+Cu|Copper|63.546|m|1357.77|2835|0|1|I'm the reddish metal in electric wires and cooking pots. Over time the air turns me green, like the Statue of Liberty.
+Zn|Zinc|65.38|m|692.68|1180|1746|1|I coat the iron in gutters and highway guardrails so it doesn't rust. My oxide makes white sunscreen.
+Ga|Gallium|69.723|p|302.91|2477|1875|2|I melt at 30 °C: if you hold me in your hand, I melt! Mendeleev predicted me. I make LEDs shine.
+Ge|Germanium|72.63|s|1211.4|3106|1886|2|Mendeleev predicted me, and the person who discovered me named me after his homeland. I was in the first transistors, and I'm in optical fibers.
+As|Arsenic|74.922|s|887|887|1250|2|I'm the most famous poison in mystery novels. Today, in tiny controlled doses, I'm used in semiconductors and to treat a type of leukemia.
+Se|Selenium|78.971|n|494|958|1817|2|My name comes from the Greek goddess of the Moon. Your body needs me in very tiny amounts: you can find me in Brazil nuts.
+Br|Bromine|79.904|h|265.8|332|1826|2|I'm one of only two elements that are liquid at room temperature: a reddish-brown liquid with smelly fumes. My name means "stench" in Greek.
+Kr|Krypton|83.798|g|115.79|119.93|1898|2|My name means "hidden" in Greek. I'm a noble gas that gives the white light of some camera flashes; I have nothing to do with Superman's green rock from the comics.
+Rb|Rubidium|85.468|a|312.46|961|1861|2|My name means "deep red", because of the lines in my light. Many atomic clocks, even on GPS satellites, run on me.
+Sr|Strontium|87.62|t|1050|1655|1790|2|I give the bright red to fireworks and flares. My name comes from a village in Scotland.
+Y|Yttrium|88.906|m|1799|3609|1794|2|Three other elements and I were all named after the same Swedish village, Ytterby. I help make the colors of white LEDs and lasers.
+Zr|Zirconium|91.224|m|2128|4682|1789|2|My crystals are the oldest bits of rock on Earth: over 4 billion years old. My oxide is used to make fake diamonds.
+Nb|Niobium|92.906|m|2750|5017|1801|3|My name comes from Niobe, daughter of Tantalus, because I look a lot like tantalum. I make the superconducting magnets in MRI scanners.
+Mo|Molybdenum|95.95|m|2896|4912|1778|2|I stand up to heat and make the steel in tools and engines super strong. Some bacteria use me to grab nitrogen from the air.
+Tc|Technetium|98|m|2430|4538|1937|2|I'm the first element ever made artificially: my name means "artificial". In hospitals I help take pictures of bones.
+Ru|Ruthenium|101.07|m|2607|4423|1844|3|My name comes from Russia. A super-thin layer of me helps computer hard drives store more data.
+Rh|Rhodium|102.91|m|2237|3968|1803|3|I'm one of the rarest and most expensive metals. In car exhausts I turn poisonous gases into harmless ones.
+Pd|Palladium|106.42|m|1828.05|3236|1803|2|Like a sponge, I soak up hydrogen, up to 900 times my own volume. I clean up car exhaust gases.
+Ag|Silver|107.87|m|1234.93|2435|0|1|I'm the best conductor of electricity and heat and the shiniest metal. I make jewelry, cutlery and the medals for second place.
+Cd|Cadmium|112.41|m|594.22|1040|1817|2|I was in old rechargeable batteries and in painters' yellow-orange colors. I'm poisonous, so today I'm hardly used.
+In|Indium|114.82|p|429.75|2345|1863|2|I'm so soft you can scratch me with your fingernail, and if you bend me I creak as if I were crying. I'm in touchscreens.
+Sn|Tin|118.71|p|505.08|2875|0|1|With copper I make bronze, which gave its name to a whole age of history. I coat food cans to keep them from rusting.
+Sb|Antimony|121.76|s|903.78|1860|0|2|In ancient Egypt my black powder was used as eye makeup. Today I help keep plastic from catching fire.
+Te|Tellurium|127.6|s|722.66|1261|1782|3|My name means "Earth". I'm rare, but I'm in thin solar panels and rewritable discs.
+I|Iodine|126.9|h|386.85|457.4|1811|1|I'm a black-violet solid that turns into a purple vapor. Salt with me added helps your thyroid, and my tincture disinfects cuts.
+Xe|Xenon|131.29|g|161.4|165.03|1898|2|My name means "stranger". I give the bluish light of some car headlights, and I push the ion engines of space probes.
+Cs|Cesium|132.91|a|301.59|944|1860|2|I melt at 28 °C, and in water I explode. The second, the unit of time, is defined by the vibrations of my atoms.
+Ba|Barium|137.33|t|1000|2170|1774|2|I make fireworks green. One of my compounds, drunk before an X-ray, lets doctors see the stomach and intestines clearly.
+La|Lanthanum|138.91|l|1193|3737|1839|3|I give my name to a whole family of fifteen elements. I'm in camera lenses and in hybrid car batteries.
+Ce|Cerium|140.12|l|1068|3716|1803|3|I'm the little flint in lighters: scratch me and I make sparks. My powder polishes glass and lenses.
+Pr|Praseodymium|140.91|l|1208|3793|1885|3|My name means "green twin". I color glass and enamel green-yellow, and I protect the eyes of glassblowers.
+Nd|Neodymium|144.24|l|1297|3347|1885|2|My name means "new twin". I make the most powerful magnets there are: in earbuds, electric motors and wind turbines.
+Pm|Promethium|145|l|1315|3273|1945|3|I'm the only lanthanide with no stable forms: in nature I hardly exist. My name comes from Prometheus, who stole fire from the gods.
+Sm|Samarium|150.36|l|1345|2067|1879|3|With cobalt I make magnets that don't mind the heat, used in electric guitars and motors. My name comes from a mineral named after a Russian engineer.
+Eu|Europium|151.96|l|1099|1802|1901|2|My name comes from a continent. I glow red under ultraviolet light: on euro banknotes I help catch fakes.
+Gd|Gadolinium|157.25|l|1585|3546|1880|3|Injected into the veins, I help doctors see organs better in MRI scans.
+Tb|Terbium|158.93|l|1629|3503|1843|3|I glow bright green, and I've colored screens and fluorescent lamps. I'm another element named after the Swedish village of Ytterby.
+Dy|Dysprosium|162.5|l|1680|2840|1886|3|My name means "hard to get" in Greek. I help the magnets in electric cars keep working even when they get really hot.
+Ho|Holmium|164.93|l|1734|2993|1878|3|I have the strongest magnetism of all the elements, and I concentrate the fields of the most powerful magnets. My name comes from the old name of Stockholm.
+Er|Erbium|167.26|l|1802|3141|1843|3|I give a pink color to glass and jewelry, and I boost the light traveling through the internet's optical fibers.
+Tm|Thulium|168.93|l|1818|2223|1879|3|I'm one of the rarest lanthanides. My name comes from Thule, the northernmost land in ancient myths. I work in surgeons' lasers.
+Yb|Ytterbium|173.05|l|1097|1469|1878|3|I'm the fourth element to be named after the village of Ytterby. I run some of the most precise atomic clocks in the world.
+Lu|Lutetium|174.97|l|1925|3675|1907|3|I close the lanthanide family, and I'm one of the most expensive. My name comes from Lutetia, the ancient name of Paris.
+Hf|Hafnium|178.49|m|2506|4876|1923|3|My name comes from Hafnia, the ancient name of Copenhagen. I absorb neutrons and make the control rods of nuclear reactors.
+Ta|Tantalum|180.95|m|3290|5731|1802|3|My name comes from Tantalus, the king in the myth who could never drink, because acids can't "drink" me. I'm in phone capacitors.
+W|Tungsten|183.84|m|3695|5828|1783|1|I have the highest melting point of all metals: 3422 °C. I used to make light bulb filaments. My symbol comes from my German name, Wolfram.
+Re|Rhenium|186.21|m|3459|5869|1925|3|I was the last stable element to be discovered, in 1925. I stand up to the heat of jet engine turbines.
+Os|Osmium|190.23|m|3306|5285|1803|2|I'm the densest element: a can full of me would weigh more than 7 kilos. My name means "smell" in Greek.
+Ir|Iridium|192.22|m|2719|4701|1803|3|My name comes from the rainbow, because of my colorful salts. A layer of rock rich in me tells the story of the asteroid that wiped out the dinosaurs.
+Pt|Platinum|195.08|m|2041.4|4098|1735|1|The Spanish called me "little silver". I never tarnish: I make jewelry, and in catalytic converters I clean car exhaust gases.
+Au|Gold|196.97|m|1337.33|3129|0|1|I never rust and I shine for thousands of years. Just one gram of me can be pulled into a wire more than 2 kilometers long.
+Hg|Mercury|200.59|m|234.32|629.88|0|1|I'm the only metal that's liquid at room temperature, silvery and slippery. I used to be in old thermometers, and I'm named after the messenger of the gods.
+Tl|Thallium|204.38|p|577|1746|1861|3|My name means "green shoot", because of the green line in my light. I'm very poisonous: I appear in an Agatha Christie mystery.
+Pb|Lead|207.2|p|600.61|2022|0|1|I'm heavy and soft: the Romans made water pipes out of me. In the dentist's apron I protect you from X-rays.
+Bi|Bismuth|208.98|p|544.7|1837|1753|2|My crystals look like rainbow-colored staircases. For a heavy metal I'm almost harmless: I'm in some stomachache medicines.
+Po|Polonium|209|p|527|1235|1898|2|Marie Curie discovered me and named me after her homeland. I'm super rare and strongly radioactive.
+At|Astatine|210|h|575|610|1940|3|I'm the rarest natural element: in the whole Earth's crust there's less than one gram of me. My name means "unstable".
+Rn|Radon|222|g|202|211.3|1899|1|I'm an invisible radioactive gas that seeps out of rocks and can build up in basements: that's why people measure me in homes.
+Fr|Francium|223|a|300|950|1939|2|I was the last element discovered in nature, by a scientist who named me after her country. Each of my atoms lasts just a few minutes.
+Ra|Radium|226|t|973|2010|1898|1|I glow in the dark with a blue light. People once painted watch hands with me, before they realized how dangerous I am.
+Ac|Actinium|227|c|1323|3471|1899|3|My name means "ray". I give my name to my family, and today I help treat some cancers.
+Th|Thorium|232.04|c|2023|5061|1829|2|My name comes from Thor, the Norse god of thunder. I could become the fuel for new nuclear power plants.
+Pa|Protactinium|231.04|c|1841|4300|1913|3|I'm super rare. My name means "the one that comes before actinium", because when I change, I turn into actinium.
+U|Uranium|238.03|c|1405.3|4404|1789|1|I'm the heaviest element found in large amounts in nature. Nuclear power plants use me, and my name comes from a planet.
+Np|Neptunium|237|c|917|4273|1940|2|I'm the first element after uranium, and that's why I carry the name of the planet that comes after Uranus.
+Pu|Plutonium|244|c|912.5|3501|1940|1|My name comes from Pluto. I power probes that travel far from the Sun, like the Voyagers, where solar panels aren't enough.
+Am|Americium|243|c|1449|2880|1944|2|I'm named after a continent. A tiny pinch of me is inside lots of home smoke detectors.
+Cm|Curium|247|c|1613|3383|1944|2|My name honors Marie and Pierre Curie. I power the instruments on Mars rovers that analyze rocks.
+Bk|Berkelium|247|c|1259|2900|1949|3|I'm named after the California city where I was born in a lab. In all of history only a few grams of me have been made.
+Cf|Californium|251|c|1173|1743|1950|2|I'm named after an American state. I shoot out neutrons: I'm used to start up nuclear reactors and to search for oil underground.
+Es|Einsteinium|252|c|1133|1269|1952|2|I was found in the remains of the first hydrogen bomb, in 1952, and I'm named after a genius of physics.
+Fm|Fermium|257|c|||1952|2|I was also born from the first hydrogen bomb. I'm named after the Italian physicist who built the first nuclear reactor.
+Md|Mendelevium|258|c|||1955|2|I'm named after the Russian scientist who invented the periodic table. I was made one atom at a time.
+No|Nobelium|259|c|||1958|2|I'm named after the inventor of dynamite, who left his money to the most famous science prizes in the world.
+Lr|Lawrencium|266|c|||1961|3|I'm named after the inventor of the cyclotron, the circular machine where heavy atoms like me are born.
+Rf|Rutherfordium|267|m|||1964|2|I'm named after the physicist who discovered the nucleus of the atom. I'm the first of the superheavy elements.
+Db|Dubnium|268|m|||1968|3|My name comes from Dubna, a Russian city with big labs where new elements are created.
+Sg|Seaborgium|269|m|||1974|3|I'm named after a scientist who was still alive when I got my name: that had never happened before me.
+Bh|Bohrium|270|m|||1981|3|I'm named after the Danish physicist who drew the atom with electrons circling in orbits, just like on the cards in this game.
+Hs|Hassium|269|m|||1984|3|My name comes from Hesse, the German region where I was created. Only a few atoms of me have ever existed.
+Mt|Meitnerium|278|x|||1982|3|I'm named after an Austrian physicist who figured out how the uranium nucleus splits. I'm the only element named after just one woman.
+Ds|Darmstadtium|281|x|||1994|3|My name comes from the German city where I was created in 1994. My atoms last a few seconds at most.
+Rg|Roentgenium|282|x|||1994|3|I'm named after the discoverer of X-rays. I'm in the same column as gold, but nobody has ever seen me shine.
+Cn|Copernicium|285|x|||1996|2|I'm named after the astronomer who put the Sun at the center of the solar system.
+Nh|Nihonium|286|x|||2004|3|I'm the first element discovered in Asia: my name comes from what the Japanese call their own country.
+Fl|Flerovium|289|x|||1999|3|My name comes from a Russian lab named after the physicist Georgy Flerov.
+Mc|Moscovium|290|x|||2003|3|My name comes from the region of the Russian capital, where the lab that created me is.
+Lv|Livermorium|293|x|||2000|3|My name comes from a California lab in the city of Livermore.
+Ts|Tennessine|294|x|||2010|2|I was the last element discovered, in 2010. My name comes from an American state famous for country music.
+Og|Oganesson|294|x|||2002|2|I close the table: I'm the heaviest element ever made. I'm named after a Russian-Armenian physicist who discovered many superheavy elements.`;

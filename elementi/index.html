@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il Gioco degli Elementi</title>
+<meta name="claude:search" content="Gioco educativo sulla tavola periodica con tutti i 118 elementi. Si esplora la tavola per famiglie, per stato a temperature diverse e per anno di scoperta; nella Caccia si indovina l'elemento da un indizio in prima persona e lo si colleziona, in Simboli lampo si abbinano nomi e simboli contro il tempo; in Nucleo si accende una stella fondendo nuclei dall'idrogeno al ferro fino alla supernova e si guida un reattore a fissione con le barre di controllo. Tessere colorate con gli occhi su fondo indaco notte e schede con l'atomo in 3D e i suoi orbitali s, p, d, f da ruotare, come una tavola periodica interattiva o un quiz di chimica.">
+<meta name="description" content="Esplora, trova e colleziona tutti i 118 elementi della tavola periodica: famiglie, stati della materia, storia delle scoperte e una caccia a indizi.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/elementi/">
+<link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/elementi/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Imparare giocando">
+<meta property="og:title" content="Il Gioco degli Elementi">
+<meta property="og:description" content="Esplora, trova e colleziona tutti i 118 elementi, guarda gli atomi in 3D, accendi una stella e guida un reattore nucleare.">
+<meta property="og:url" content="https://mariomele.github.io/edu/elementi/">
+<meta property="og:image" content="https://mariomele.github.io/edu/elementi/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La tavola periodica colorata, con gli elementi come personaggi con gli occhi, accanto alla scritta Il Gioco degli Elementi.">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* IDEA: la tavola periodica di notte, ogni elemento è un personaggio con gli occhi che parla in prima persona
+   PICTURE: la tavola stessa; nel vuoto in alto al centro vive il riquadro che parla (indizio, scheda rapida)
+   COLOUR: indaco notte fisso, una tinta per famiglia; Fredoka + Nunito come gli altri giochi edu */
+:root{color-scheme:dark;--bg:#15112f;--pan:#1f1a47;--pan2:#2a2459;--ink:#f5f3ff;--soft:#bcb6e2;--line:#3b3377;--dk:#16122e;--acc:#ff6b5a;--gold:#ffd84d;--ok:#3fe0a0;--ko:#ff5c74;
+--a:#ff6b5a;--t:#ffa94d;--m:#ffd84d;--p:#b5e35a;--s:#35d6a6;--n:#3cc7f5;--h:#5d86ff;--g:#a17dff;--l:#ff74c4;--c:#e9a6ff;--x:#8d88b5;
+--e0:#ffd84d;--e1:#ffa94d;--e2:#ff6b5a;--e3:#ff74c4;--e4:#a17dff;--eo:cubic-bezier(.2,.8,.2,1);--ep:cubic-bezier(.3,1.6,.5,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{overflow-x:clip}
+body{margin:0;min-height:100svh;background:var(--bg) radial-gradient(#ffffff10 1.2px,transparent 1.5px) 0 0/22px 22px;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px max(3vw,16px)}
+.logo{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none}
+.logo svg{width:44px;height:44px;flex:none}
+.logo h1{font-size:clamp(22px,2.6vw,30px)}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav a,.snd,.lang{color:var(--ink);text-decoration:none;font:800 16px Nunito,sans-serif;padding:8px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer}
+nav a.on{background:var(--ink);color:var(--dk)}nav a:not(.on):hover,.snd:hover,.lang:hover{background:#ffffff14}
+nav small{font:800 14px Nunito,sans-serif;opacity:.7}
+.snd{color:var(--soft);padding:8px 10px}.snd .sl,.snd.off .w{display:none}.snd.off .sl{display:block}
+@media(max-width:760px){nav{order:3;flex-basis:100%;margin:0}.snd{margin-left:auto}nav a{padding:8px 11px}}
+@media(max-width:420px){.logo svg{width:34px;height:34px}.logo h1{font-size:20px}}
+main{flex:1;padding:0 max(3vw,16px) 28px}
+.stage,.lp{max-width:1160px;margin:0 auto}
+.bar,.cbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 12px}
+.seg{display:flex;background:var(--pan);border-radius:999px;padding:4px;gap:2px}
+.seg button{font:800 16px Nunito,sans-serif;color:var(--soft);background:none;border:0;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--pan2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ctl{flex:1 1 320px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tip{color:var(--soft);font-size:15px}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:800 14px Nunito,sans-serif;border:1.5px solid var(--line);background:none;color:var(--soft);border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer}
+.chip.on,.chip:hover{border-color:var(--ink);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1 1 220px;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:9px;background:var(--trk)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ink);margin-top:-9px;box-shadow:0 2px 0 #0007,0 0 0 5px #ffffff1f}
+input[type=range]::-moz-range-track{height:10px;border-radius:9px;background:var(--trk)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--ink)}
+#rT{--trk:linear-gradient(90deg,#3cc7f5,#a17dff 30%,#ff74c4 55%,#ffa94d 78%,#ffd84d)}
+#rY{--trk:linear-gradient(90deg,var(--e0),var(--e1) 30%,var(--e2) 55%,var(--e3) 75%,var(--e4))}
+.btn{font:700 17px Fredoka,sans-serif;border:0;border-radius:14px;padding:10px 18px;min-height:46px;background:var(--ink);color:var(--dk);box-shadow:0 4px 0 #8f88c7;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s var(--eo)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8f88c7}
+.btn.alt{background:var(--pan2);color:var(--ink);box-shadow:0 4px 0 #0006}
+.btn.sm{font-size:16px;min-height:44px;padding:8px 14px}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pg{flex:1 1 260px}
+.pgb{height:12px;border-radius:9px;background:var(--pan2);overflow:hidden;margin-bottom:6px}
+.pgb i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--t),var(--m),var(--p),var(--s),var(--n),var(--h),var(--g),var(--l));transition:width .6s var(--eo)}
+.pg p{color:var(--soft);font-weight:800;font-size:15px}.pg b{color:var(--ink)}
+/* tavola */
+.sc{overflow-x:auto;container-type:inline-size;padding:4px 2px 8px}
+.pt{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) 14px auto auto;gap:4px;min-width:560px}
+.t{aspect-ratio:1;border:0;border-radius:9px;background:var(--pan2);color:var(--soft);font:700 clamp(13px,2cqi,24px)/1 Fredoka,sans-serif;display:grid;place-items:center;position:relative;cursor:pointer;padding:0;transition:transform .18s var(--eo),background-color .35s,color .35s,opacity .35s,box-shadow .3s}
+.t b{position:absolute;top:4px;left:6px;font:800 13px/1 Nunito,sans-serif;opacity:.75;display:none}
+@container (min-width:900px){.t b{display:block}.t span{margin-top:9px}}
+.t:hover{transform:translateY(-3px);z-index:2}
+.t.ph{cursor:default;font:800 13px/1.05 Nunito,sans-serif;text-align:center}.t.ph:hover{transform:none}
+.t.fam{background:color-mix(in srgb,var(--k) 22%,var(--pan));color:var(--k)}
+.t.fam:hover,.t.fam:focus-visible{background:var(--k);color:var(--dk)}
+.t.dim{opacity:.18}
+.t.sol{background:#d9d3ff;color:var(--dk)}
+.t.liq{background:#3cc7f5;color:var(--dk);box-shadow:inset 0 5px 0 #ffffff66}
+.t.gas{background:color-mix(in srgb,#ff74c4 22%,var(--pan)) radial-gradient(#ff74c477 1.6px,transparent 2px) 0 0/11px 11px;color:#ffc2e6;animation:rise 2.4s linear infinite}
+@keyframes rise{to{background-position:0 -22px}}
+.t.unk{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:#7d77ad}
+.t.era{background:var(--k);color:var(--dk);animation:pop .45s var(--ep)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.t.ghost{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:#4f4887}
+.t.hid{background:var(--pan2);color:#a39dd2}
+.t.hid:hover{background:#3a3277;color:var(--ink)}
+.t.got{background:var(--k);color:var(--dk);box-shadow:0 0 14px -3px var(--k)}
+.t.hl{background:#3a3277;color:var(--ink);box-shadow:0 0 0 2.5px var(--gold)}
+.t.rev{background:var(--k);color:var(--dk);z-index:3;box-shadow:0 0 0 3px var(--ink);animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.22)}}
+.t.no{animation:shake .4s;background:var(--ko);color:var(--dk)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* riquadro che parla */
+.hud{display:flex;gap:18px;align-items:center;background:var(--pan);border-radius:22px;padding:14px 18px;margin:0 0 12px;height:178px;overflow:hidden}
+.hud.cm{height:auto;min-height:178px}
+.hud.in{grid-column:3/13;grid-row:1/4;contain:size;height:auto;min-height:0;margin:0 6px 10px;overflow:auto;box-shadow:inset 0 0 0 1.5px var(--line)}
+.hi{flex:1}
+.hi h2{font-size:clamp(26px,3vw,38px);margin-bottom:4px}
+.kick{color:var(--soft);font-weight:800;font-size:14px;margin-bottom:2px}
+.say{font-size:16px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.clue{font:600 17px/1.36 Nunito,sans-serif}
+.kick.hint{color:var(--gold)}.kick.msg{color:#ffb0bd}
+.hud.in .row{margin-top:8px}
+.stars{color:var(--gold);font-size:22px;letter-spacing:2px}
+/* personaggio */
+.ch{--k:var(--g);flex:none;width:108px;aspect-ratio:.92;border-radius:24px;background:var(--k);color:var(--dk);display:grid;grid-template-rows:auto 1fr;justify-items:center;padding:16px 8px 6px;position:relative;box-shadow:0 6px 0 #0007;animation:bob 3.4s ease-in-out infinite}
+.ch b{position:absolute;top:8px;left:11px;font:800 14px/1 Nunito,sans-serif}
+.ch svg{width:58%;overflow:visible;animation:blink 4.6s infinite}
+.ch span{font:700 44px/1 Fredoka,sans-serif;align-self:center}
+.ch .ey ellipse{fill:#fff}.ch .pu circle{fill:var(--dk)}
+.ch .hp{fill:none;stroke:var(--dk);stroke-width:2.8;stroke-linecap:round;display:none}
+.ch.joy .ey,.ch.joy .pu{display:none}.ch.joy .hp{display:block}
+.ch.q{background:var(--pan2);color:var(--ink);box-shadow:0 6px 0 #0007,0 0 0 2px var(--line)}
+.ch.q .pu{animation:look 3.2s ease-in-out infinite}
+.ch.big{width:150px}.ch.big span{font-size:62px}
+.hud.in .ch{width:96px}.hud.in .ch span{font-size:40px}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes look{0%,100%{transform:translateX(0)}30%{transform:translateX(-2.5px)}65%{transform:translateX(2.5px)}}
+@media(max-width:520px){.ch{width:76px;padding-top:12px}.ch span{font-size:30px}.hud{gap:12px;padding:12px 14px}.ch b{font-size:13px;top:6px;left:8px}}
+/* legenda */
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lg{display:inline-flex;align-items:center;gap:8px;font:800 14px Nunito,sans-serif;color:var(--ink);background:var(--pan);border:0;border-radius:999px;padding:6px 13px;min-height:36px}
+button.lg{cursor:pointer;min-height:44px}button.lg:hover{background:var(--pan2)}
+.lg i{width:14px;height:14px;border-radius:5px;background:var(--k);flex:none}
+.lg b{color:var(--soft)}
+.lg.on{box-shadow:inset 0 0 0 2px var(--k)}
+.lg.done{background:color-mix(in srgb,var(--k) 28%,var(--pan))}
+.lg-sol i{background:#d9d3ff}.lg-liq i{background:#3cc7f5}.lg-gas i{background:#ff74c4}.lg-unk i{background:none;box-shadow:inset 0 0 0 1.5px var(--soft)}
+/* simboli lampo */
+.lpc{background:var(--pan);border-radius:28px;padding:clamp(18px,3vw,34px);margin-top:8px;box-shadow:0 8px 0 #0005}
+.lpi{display:flex;flex-wrap:wrap;gap:24px;align-items:center}.lpi>div:not(.ch){flex:1 1 280px}
+.lpi h2{font-size:clamp(30px,4vw,46px);margin-bottom:8px}.lpi p{margin-bottom:12px;max-width:60ch}
+.lph{display:flex;gap:18px;align-items:center;font-weight:800;color:var(--soft)}.lph b{color:var(--ink);font:700 24px Fredoka,sans-serif}.lph .tm{margin-left:auto;font:700 30px Fredoka,sans-serif;color:var(--ink)}
+.tbar{height:10px;border-radius:9px;background:var(--pan2);overflow:hidden;margin:10px 0 20px}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:9px}
+.lq{display:flex;gap:22px;align-items:center;margin-bottom:22px}.lq h2{font-size:clamp(32px,5vw,52px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.op{font:700 clamp(20px,2.6vw,28px) Fredoka,sans-serif;background:var(--pan2);border:0;border-radius:18px;min-height:72px;padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 #0006;transition:transform .12s var(--eo),background-color .2s}
+.op small{font:800 13px Nunito,sans-serif;color:var(--soft);background:var(--pan);border-radius:8px;padding:3px 8px}
+.op:hover{transform:translateY(-2px);background:#3a3277}
+.op.ok{background:var(--ok);color:var(--dk)}.op.ko{background:var(--ko);color:var(--dk);animation:shake .4s}
+.miss{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 16px}.miss span{background:var(--pan2);border-radius:12px;padding:6px 12px;font-weight:800}.miss b{font-family:Fredoka,sans-serif;margin-right:4px}
+/* scheda */
+dialog{border:0;padding:0;background:var(--pan);color:var(--ink);border-radius:28px;width:min(860px,calc(100% - 24px));max-height:calc(100svh - 24px);overflow:auto;box-shadow:0 30px 90px #000a}
+dialog::backdrop{background:#0b0920cc}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--pan2);font:700 26px/1 Fredoka,sans-serif;cursor:pointer;z-index:2}
+.sch{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:26px;padding:30px}
+.sv{display:flex;flex-direction:column;align-items:center;gap:14px}
+.atom{width:min(100%,230px);overflow:visible}
+.atom .orb{fill:none;stroke:#ffffff26;stroke-width:1.2}
+.atom g circle{fill:var(--k);opacity:.55}.atom g.val circle{fill:var(--gold);opacity:1;stroke:#fff;stroke-width:1.5}
+.atom g{animation:spin var(--d) linear infinite}.atom g:nth-of-type(2n){animation-direction:reverse}
+.atom .nuc{fill:var(--k)}.atom text{fill:var(--dk);font:800 14px Nunito,sans-serif;text-anchor:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.a3{position:relative;width:min(100%,320px);aspect-ratio:1}
+.a3 canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:grab}.a3 canvas:active{cursor:grabbing}
+.a3 .atom{width:100%;height:100%}
+.vw{display:flex;gap:4px;background:var(--pan2);border-radius:99px;padding:4px}
+.vw button{border:0;background:none;border-radius:99px;padding:6px 14px;font-weight:800;font-size:14px;color:var(--soft);cursor:pointer;min-height:34px}
+.vw button.on{background:var(--ink);color:var(--dk)}
+.sbs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:340px}
+.sb{border:0;border-radius:10px;padding:3px 9px;min-height:34px;font:700 16px Fredoka,sans-serif;background:var(--pan2);color:var(--o);cursor:pointer}
+.sb sup{font-size:11px}.sb.on{background:var(--o);color:var(--dk)}
+.sb.val{box-shadow:inset 0 0 0 2px var(--gold)}
+.a3h{font-size:14px;color:var(--soft);text-align:center;font-weight:800;max-width:330px;min-height:42px}.a3h b{color:var(--ink)}
+.shl{color:var(--soft);font-size:14px;font-weight:800;text-align:center}.shl b{color:var(--ink);font:700 18px Fredoka,sans-serif}
+.sd h2{font-size:clamp(34px,5vw,52px);margin:2px 0 12px;padding-right:44px}
+.say2{font-size:18px;line-height:1.45;border-left:4px solid var(--k);padding-left:14px}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
+.fx div{background:var(--pan2);border-radius:14px;padding:8px 12px}
+.fx dt{font-size:13px;color:var(--soft);font-weight:800}.fx dd{margin:0;font:700 18px/1.2 Fredoka,sans-serif}
+.nv{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+@media(max-width:640px){.sch{grid-template-columns:minmax(0,1fr);padding:22px 18px}.sv .ch{display:none}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:var(--ink);color:var(--dk);font:700 18px Fredoka,sans-serif;padding:12px 22px;border-radius:16px;box-shadow:0 10px 30px #0009;transition:transform .4s var(--ep);z-index:60;max-width:calc(100% - 32px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.cf{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:50;animation:cf .85s var(--eo) forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
+footer{padding:16px max(3vw,16px) 24px;color:var(--soft);font-size:14px;text-align:center}
+/* nucleo */
+.pr{color:#ff6b5a}.ne{color:#cfc9f2}
+.nug{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.ncard{background:var(--pan2);border-radius:22px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.ncard h3,.hw h3{font:700 26px Fredoka,sans-serif;margin:0}.ncard p{flex:1}
+.hw{margin-top:22px;background:var(--pan2);border-radius:22px;padding:20px}.hw p{max-width:70ch;margin-top:8px}
+.hill{width:100%;max-width:680px;display:block;margin-top:8px}.hill text{fill:var(--ink);font:800 15px Nunito,sans-serif}
+.hill .ar{fill:none;stroke-width:3;stroke-dasharray:7 6}.hill .ar.fu{stroke:#ff86b8}.hill .ar.fi{stroke:#3cc7f5}
+.hill .lb.fu{fill:#ff86b8}.hill .lb.fi{fill:#3cc7f5}.hill .ax{fill:var(--soft);font-size:13px}
+.fz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+.chm{position:relative;aspect-ratio:1.15;border-radius:26px;overflow:hidden;background:#110d29}
+.chm .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--st) 0,color-mix(in srgb,var(--st) 35%,transparent) 22%,transparent 58%);transition:background .8s}
+.nb{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;animation:drift 3.2s ease-in-out infinite alternate}
+.nb b,.pop b,.xu b,.xf b{font:700 15px Fredoka,sans-serif;color:var(--ink);background:#0009;border-radius:8px;padding:0 6px}
+.nb:hover .nk{transform:scale(1.12)}.nk{transition:transform .2s var(--ep);overflow:visible}
+.nb.no{animation:shake .4s}
+@keyframes drift{from{translate:0 -5px}to{translate:0 5px}}
+.core{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed #ffffff55;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;padding:6px}
+.core.made{border-color:transparent}.pop{display:flex;flex-direction:column;align-items:center;animation:pop .6s var(--ep)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.who{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:var(--dk);font-weight:800;font-size:14px;mix-blend-mode:normal}.chm .who{color:#fff;text-shadow:0 1px 4px #000}
+.chm.nova .glow{animation:nova 2.4s var(--eo) forwards}
+@keyframes nova{0%{transform:scale(1)}25%{transform:scale(.25);filter:brightness(2)}40%{transform:scale(.2)}100%{transform:scale(2.6);opacity:.9;background:radial-gradient(circle,#fff 0,#ffd84d 18%,#ff6b5a 34%,#a17dff 48%,transparent 62%)}}
+.fp h2{font-size:clamp(28px,3.6vw,40px);margin:4px 0 10px}.ft{max-width:60ch;margin-bottom:12px}
+.rcs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.rcs i{font-style:normal;font-weight:800}
+.rc{display:inline-flex;align-items:center;gap:6px;background:var(--pan2);border-radius:12px;padding:4px 10px;font:700 18px Fredoka,sans-serif}
+.fst{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.fst span{background:var(--pan2);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--soft);font-weight:800;display:flex;flex-direction:column}.fst b{color:var(--ink);font:700 18px Fredoka,sans-serif}
+.frg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px}.frg .ch{width:58px;padding:8px 4px 4px;border-radius:14px;animation:none}.frg .ch span{font-size:22px}.frg .ch b{font-size:11px}.frg .ch svg{width:30px}.frg span{font-weight:800;color:var(--soft);font-size:14px;margin:0 4px}
+.chm.fis{background:radial-gradient(circle,#1c2a5e,#0b1533 70%)}
+.xd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.xu,.xf{display:flex;flex-direction:column;align-items:center;gap:4px}.xf{position:absolute;animation:split 1s var(--eo) forwards}
+.xf.a{--dx:-26cqw;--dy:-14cqh}.xf.b{--dx:26cqw;--dy:16cqh}
+.xd{container-type:size}
+@keyframes split{from{transform:translate(0,0) scale(.6)}to{transform:translate(var(--dx),var(--dy))}}
+.nn{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;left:4%;top:50%;transition:left .65s ease-in}
+.nn.go{left:46%}.nn.out{left:50%;animation:fly 1.2s var(--eo) forwards}
+.nn.o0{--fx:180px;--fy:-150px}.nn.o1{--fx:-190px;--fy:120px}.nn.o2{--fx:150px;--fy:170px}
+@keyframes fly{to{transform:translate(var(--fx),var(--fy));opacity:0}}
+.rx{display:flex;flex-direction:column;gap:12px}.rx .pg{flex:none}.rxh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.rxh h2{font-size:clamp(24px,3vw,34px)}#rxs[data-z=ok]{color:var(--ok)}#rxs[data-z=hot]{color:var(--gold)}#rxs[data-z=bad]{color:var(--ko)}
+.gg{position:relative;width:min(100%,340px);padding-top:4px}.gz{height:16px;border-radius:99px;background:linear-gradient(90deg,#5d567f 0 16%,var(--ok) 16% 36%,var(--gold) 36% 60%,var(--ko) 60%)}
+.gg i{position:absolute;top:0;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:var(--ink);transition:left .15s linear}.gg span{display:block;font-size:13px;font-weight:800;color:var(--soft);margin-top:6px}.gg b{color:var(--ink)}
+#rxc{width:100%;border-radius:20px;display:block}
+.rxc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.rxc label{font:700 18px Fredoka,sans-serif;display:flex;flex-direction:column}.rxc small{font:800 13px Nunito,sans-serif;color:var(--soft)}
+.rxc input{flex:1 1 220px;height:44px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
+.rxc input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#8d88b5,#4a4470)}.rxc input::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#8d88b5,#4a4470)}
+.rxc input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:var(--ink);box-shadow:0 3px 0 #0007}.rxc input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--ink)}
+.rxc input:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:9px}
+.rxe{background:var(--pan2);border-radius:20px;padding:18px}.rxe h2{margin-bottom:6px}
+@media(max-width:760px){.fz{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#esplora"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="3"><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#3cc7f5"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#ff74c4" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#ffd84d" transform="rotate(-60 24 24)"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5a"/></svg><h1>Il Gioco degli Elementi</h1></a>
+  <nav>
+    <a href="#esplora" data-m="esplora">Esplora</a>
+    <a href="#caccia" data-m="caccia">Caccia <small id="cnt">0/118</small></a>
+    <a href="#lampo" data-m="lampo">Simboli lampo</a>
+    <a href="#nucleo" data-m="nucleo">Nucleo</a>
+  </nav>
+  <a class="lang" href="en/" lang="en" hreflang="en" aria-label="English">EN</a>
+  <button class="snd" id="snd" aria-pressed="true" aria-label="Suono"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="sl" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</header>
+<main>
+  <section class="stage" id="stage">
+    <div class="bar" id="bar">
+      <div class="seg" role="group" aria-label="Lente"><button data-l="fam">Famiglie</button><button data-l="stato">Stato</button><button data-l="anno">Scoperta</button></div>
+      <div class="ctl" id="ctl"></div>
+    </div>
+    <div class="cbar" id="cbar" hidden>
+      <div class="pg"><div class="pgb"><i id="pgi"></i></div><p><b id="pgn">0</b> su 118 elementi trovati · <b id="pgs">0</b> <span id="pgw">stelle</span></p></div>
+      <button class="btn sm alt" id="rs">Ricomincia</button>
+    </div>
+    <div class="hud" id="hud" aria-live="polite"></div>
+    <div class="sc" id="sc"><div class="pt" id="pt"></div></div>
+    <div class="legend" id="leg"></div>
+  </section>
+  <section class="lp" id="lp" hidden><div class="lpc" id="lpc"></div></section>
+  <section class="lp" id="nu" hidden><div class="lpc" id="nuc"></div></section>
+</main>
+<footer>Temperature a pressione normale. Per gli elementi più pesanti alcuni valori sono stime e molti non sono mai stati misurati.</footer>
+<dialog id="dlg" aria-label="Scheda dell'elemento"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// simbolo|nome|massa|famiglia|fusione K|ebollizione K|anno (0 = antichità)|fama 1-3|indizio in prima persona
+const RAW=`H|Idrogeno|1.008|n|14.01|20.28|1766|1|Sono il più leggero e il più diffuso dell'universo: il Sole brilla fondendo i miei atomi. Insieme all'ossigeno formo l'acqua.
+He|Elio|4.0026|g|0|4.22|1868|1|Mi hanno scoperto nella luce del Sole prima che sulla Terra. Faccio volare i palloncini delle feste e non divento mai solido, nemmeno vicino allo zero assoluto.
+Li|Litio|6.94|a|453.65|1603|1817|1|Sono il metallo più leggero: galleggio perfino sull'olio. Faccio funzionare le batterie di telefoni e auto elettriche.
+Be|Berillio|9.0122|t|1560|2742|1798|2|Sono leggero, rigidissimo e i raggi X mi attraversano. Gli specchi del telescopio spaziale James Webb sono fatti di me, ricoperti d'oro.
+B|Boro|10.81|s|2349|4200|1808|2|Rendo il vetro resistente al calore, come quello delle pirofile da forno. Con la colla faccio diventare gommoso lo slime.
+C|Carbonio|12.011|n|3915|3915|0|1|Sono la base di tutti gli esseri viventi. A seconda di come mi metto divento la grafite morbida della matita o il diamante, durissimo.
+N|Azoto|14.007|n|63.15|77.36|1772|1|Riempio quasi quattro quinti dell'aria che respiri. Da liquido sono così freddo (−196 °C) che una rosa immersa in me si rompe come vetro.
+O|Ossigeno|15.999|n|54.36|90.2|1774|1|Senza di me non respireresti e il fuoco non brucerebbe. Sono l'elemento più abbondante nella crosta terrestre e nel tuo corpo.
+F|Fluoro|18.998|h|53.53|85.03|1886|1|Sono l'elemento più reattivo di tutti: attacco quasi qualsiasi cosa. Nel dentifricio i miei composti proteggono i denti dalla carie.
+Ne|Neon|20.18|g|24.56|27.07|1898|1|Il mio nome in greco vuol dire «nuovo». In un tubo di vetro attraversato dall'elettricità brillo di rosso-arancio: sono le insegne luminose.
+Na|Sodio|22.99|a|370.87|1156|1807|1|Sono un metallo così morbido che mi tagli col coltello, e nell'acqua sfrigolo e scoppietto. Unito al cloro divento il sale da cucina.
+Mg|Magnesio|24.305|t|923|1363|1755|1|Brucio con una luce bianca accecante: ero nei flash dei primi fotografi e sono nei fuochi d'artificio. Sto al centro della clorofilla delle foglie.
+Al|Alluminio|26.982|p|933.47|2792|1825|1|Sono il metallo più abbondante della crosta terrestre, ma nell'Ottocento valevo più dell'oro. Oggi faccio lattine, carta stagnola e aerei.
+Si|Silicio|28.085|s|1687|3538|1824|1|Sono il cuore della sabbia e del vetro. Con me si fanno i chip di computer e telefoni e i pannelli solari: una valle californiana porta il mio nome.
+P|Fosforo|30.974|n|317.3|553.7|1669|1|Il mio nome vuol dire «portatore di luce»: una delle mie forme brilla al buio. Sto nella striscia per accendere i fiammiferi e nelle tue ossa.
+S|Zolfo|32.06|n|388.36|717.87|0|1|Sono giallo e i vulcani mi buttano fuori. Alcuni miei composti puzzano di uova marce.
+Cl|Cloro|35.45|h|171.6|239.11|1774|1|Sono un gas giallo-verde: in piscina uccido i germi. Unito al sodio divento il sale da cucina.
+Ar|Argon|39.948|g|83.8|87.3|1894|1|Il mio nome in greco vuol dire «pigro», perché non reagisco con nessuno. Sono quasi l'1% dell'aria e riempio molte lampadine.
+K|Potassio|39.098|a|336.53|1032|1807|1|Le banane sono ricche di me e i tuoi muscoli e nervi mi usano per funzionare. Nell'acqua reagisco con una fiammella viola.
+Ca|Calcio|40.078|t|1115|1757|1808|1|Rendo forti ossa e denti e sto nel latte, nel gesso e nel marmo.
+Sc|Scandio|44.956|m|1814|3109|1879|2|Mendeleev aveva previsto che esistevo prima che mi trovassero. Mescolato all'alluminio faccio telai di bici da corsa leggerissimi.
+Ti|Titanio|47.867|m|1941|3560|1791|1|Sono forte come l'acciaio ma molto più leggero e non arrugginisco: faccio protesi per le ossa e parti di aerei. Il mio ossido rende bianchi vernici e dentifricio.
+V|Vanadio|50.942|m|2183|3680|1801|2|Rendo l'acciaio durissimo: con me si fanno chiavi inglesi e attrezzi. Il mio nome viene da Vanadis, una dea nordica, per i miei composti di tanti colori.
+Cr|Cromo|51.996|m|2180|2944|1797|1|Do la lucentezza a specchietti di moto e rubinetti e rendo l'acciaio inossidabile. Faccio rosso il rubino e verde lo smeraldo.
+Mn|Manganese|54.938|m|1519|2334|1774|2|Sono nell'acciaio dei binari e delle casseforti e nelle pile alcaline. Le piante mi usano per liberare l'ossigeno durante la fotosintesi.
+Fe|Ferro|55.845|m|1811|3134|0|1|Il nucleo della Terra è fatto soprattutto di me e nel tuo sangue porto l'ossigeno. Con un po' di carbonio divento acciaio, ma all'umido arrugginisco.
+Co|Cobalto|58.933|m|1768|3200|1735|1|Do un blu intenso a vetri e ceramiche. Sto nella vitamina B12 e nelle batterie dei telefoni.
+Ni|Nichel|58.693|m|1728|3186|1751|1|Sono nelle monete da 1 e 2 euro e sono magnetico come il ferro. Molti meteoriti sono fatti di ferro e di me.
+Cu|Rame|63.546|m|1357.77|2835|0|1|Sono il metallo rossiccio dei fili elettrici e delle pentole. All'aria col tempo divento verde, come la Statua della Libertà.
+Zn|Zinco|65.38|m|692.68|1180|1746|1|Ricopro il ferro di grondaie e guardrail per non farlo arrugginire. Il mio ossido fa le creme solari bianche.
+Ga|Gallio|69.723|p|302.91|2477|1875|2|Fondo a 30 °C: se mi tieni in mano mi sciolgo! Mendeleev mi aveva previsto. Faccio brillare i LED.
+Ge|Germanio|72.63|s|1211.4|3106|1886|2|Mendeleev mi aveva previsto e chi mi ha scoperto mi ha dato il nome della sua patria. Ho fatto i primi transistor e sto nelle fibre ottiche.
+As|Arsenico|74.922|s|887|887|1250|2|Sono il veleno più famoso dei romanzi gialli. Oggi, in dosi minuscole e controllate, servo per i semiconduttori e per curare una forma di leucemia.
+Se|Selenio|78.971|n|494|958|1817|2|Il mio nome viene dalla dea greca della Luna. Il tuo corpo mi vuole in quantità piccolissime: ne trovi nelle noci brasiliane.
+Br|Bromo|79.904|h|265.8|332|1826|2|Sono uno dei soli due elementi liquidi a temperatura ambiente: un liquido rosso-bruno dai fumi puzzolenti. Il mio nome in greco vuol dire «fetore».
+Kr|Kripton|83.798|g|115.79|119.93|1898|2|Il mio nome in greco vuol dire «nascosto». Sono un gas nobile che dà la luce bianca di alcuni flash; con la kryptonite dei fumetti non c'entro.
+Rb|Rubidio|85.468|a|312.46|961|1861|2|Il mio nome vuol dire «rosso scuro», per le righe della mia luce. Molti orologi atomici, anche sui satelliti GPS, funzionano con me.
+Sr|Stronzio|87.62|t|1050|1655|1790|2|Do il rosso vivo ai fuochi d'artificio e ai bengala. Il mio nome viene da un villaggio scozzese.
+Y|Ittrio|88.906|m|1799|3609|1794|2|Io e altri tre elementi abbiamo preso il nome dallo stesso villaggio svedese, Ytterby. Faccio i colori dei LED bianchi e dei laser.
+Zr|Zirconio|91.224|m|2128|4682|1789|2|I miei cristalli sono i pezzetti di roccia più antichi della Terra: oltre 4 miliardi di anni. Il mio ossido fa i diamanti finti.
+Nb|Niobio|92.906|m|2750|5017|1801|3|Il mio nome viene da Niobe, figlia di Tantalo, perché somiglio molto al tantalio. Faccio i magneti superconduttori delle risonanze magnetiche.
+Mo|Molibdeno|95.95|m|2896|4912|1778|2|Resisto al calore e rendo fortissimo l'acciaio di attrezzi e motori. Alcuni batteri mi usano per catturare l'azoto dall'aria.
+Tc|Tecnezio|98|m|2430|4538|1937|2|Sono il primo elemento creato artificialmente: il mio nome vuol dire «artificiale». Negli ospedali aiuto a fotografare le ossa.
+Ru|Rutenio|101.07|m|2607|4423|1844|3|Il mio nome viene dalla Russia. Uno strato sottilissimo di me aiuta i dischi rigidi dei computer a conservare più dati.
+Rh|Rodio|102.91|m|2237|3968|1803|3|Sono uno dei metalli più rari e costosi. Nelle marmitte delle auto trasformo i gas velenosi in gas innocui.
+Pd|Palladio|106.42|m|1828.05|3236|1803|2|Come una spugna assorbo l'idrogeno, fino a 900 volte il mio volume. Pulisco i gas di scarico delle auto.
+Ag|Argento|107.87|m|1234.93|2435|0|1|Sono il miglior conduttore di elettricità e di calore e il metallo più lucente. Faccio gioielli, posate e le medaglie dei secondi classificati.
+Cd|Cadmio|112.41|m|594.22|1040|1817|2|Ho fatto le vecchie pile ricaricabili e i colori giallo-arancio dei pittori. Sono velenoso, perciò oggi mi usano poco.
+In|Indio|114.82|p|429.75|2345|1863|2|Sono così morbido che mi graffi con l'unghia, e se mi pieghi scricchiolo come se piangessi. Sto negli schermi touch.
+Sn|Stagno|118.71|p|505.08|2875|0|1|Con il rame formo il bronzo, che ha dato il nome a un'intera età della storia. Ricopro le latte delle conserve contro la ruggine.
+Sb|Antimonio|121.76|s|903.78|1860|0|2|Nell'antico Egitto la mia polvere nera serviva a truccare gli occhi. Oggi aiuto la plastica a non prendere fuoco.
+Te|Tellurio|127.6|s|722.66|1261|1782|3|Il mio nome vuol dire «Terra». Sono raro, ma sto nei pannelli solari sottili e nei dischi riscrivibili.
+I|Iodio|126.9|h|386.85|457.4|1811|1|Sono un solido nero-violaceo che diventa un vapore viola. Il sale arricchito di me aiuta la tiroide e la mia tintura disinfetta le ferite.
+Xe|Xeno|131.29|g|161.4|165.03|1898|2|Il mio nome vuol dire «straniero». Do la luce azzurrina di certi fari delle auto e spingo i motori ionici delle sonde spaziali.
+Cs|Cesio|132.91|a|301.59|944|1860|2|Fondo a 28 °C e nell'acqua esplodo. Il secondo, l'unità del tempo, è definito dalle vibrazioni dei miei atomi.
+Ba|Bario|137.33|t|1000|2170|1774|2|Do il verde ai fuochi d'artificio. Un mio composto, bevuto prima di una radiografia, fa vedere bene stomaco e intestino.
+La|Lantanio|138.91|l|1193|3737|1839|3|Do il nome a un'intera famiglia di quindici elementi. Sto nelle lenti delle fotocamere e nelle batterie delle auto ibride.
+Ce|Cerio|140.12|l|1068|3716|1803|3|Sono la pietrina degli accendini: se mi grattano faccio scintille. La mia polvere lucida vetri e lenti.
+Pr|Praseodimio|140.91|l|1208|3793|1885|3|Il mio nome vuol dire «gemello verde». Coloro di verde-giallo vetri e smalti e proteggo gli occhi di chi soffia il vetro.
+Nd|Neodimio|144.24|l|1297|3347|1885|2|Il mio nome vuol dire «nuovo gemello». Faccio i magneti più potenti che esistano: negli auricolari, nei motori elettrici e nelle pale eoliche.
+Pm|Promezio|145|l|1315|3273|1945|3|Sono l'unico lantanide senza forme stabili: in natura quasi non esisto. Il mio nome viene da Prometeo, che rubò il fuoco agli dèi.
+Sm|Samario|150.36|l|1345|2067|1879|3|Con il cobalto formo magneti che non temono il calore, usati nelle chitarre elettriche e nei motori. Il mio nome viene da un minerale dedicato a un ingegnere russo.
+Eu|Europio|151.96|l|1099|1802|1901|2|Il mio nome viene da un continente. Brillo di rosso sotto la luce ultravioletta: sulle banconote in euro aiuto a smascherare i falsi.
+Gd|Gadolinio|157.25|l|1585|3546|1880|3|Iniettato nelle vene, aiuto i medici a vedere meglio gli organi nelle risonanze magnetiche.
+Tb|Terbio|158.93|l|1629|3503|1843|3|Brillo di un verde acceso e ho colorato schermi e lampade fluorescenti. Anch'io devo il nome al villaggio svedese di Ytterby.
+Dy|Disprosio|162.5|l|1680|2840|1886|3|Il mio nome in greco vuol dire «difficile da prendere». Aiuto i magneti delle auto elettriche a funzionare anche quando scottano.
+Ho|Olmio|164.93|l|1734|2993|1878|3|Ho il magnetismo più forte di tutti gli elementi e concentro i campi dei magneti più potenti. Il mio nome viene dall'antico nome di Stoccolma.
+Er|Erbio|167.26|l|1802|3141|1843|3|Do un colore rosa a vetri e gioielli e rinforzo la luce che viaggia nelle fibre ottiche di internet.
+Tm|Tulio|168.93|l|1818|2223|1879|3|Sono uno dei lantanidi più rari. Il mio nome viene da Thule, la terra più a nord dei miti antichi. Lavoro nei laser dei chirurghi.
+Yb|Itterbio|173.05|l|1097|1469|1878|3|Sono il quarto elemento a dovere il nome al villaggio di Ytterby. Faccio funzionare alcuni degli orologi atomici più precisi del mondo.
+Lu|Lutezio|174.97|l|1925|3675|1907|3|Chiudo la famiglia dei lantanidi e sono uno dei più costosi. Il mio nome viene da Lutetia, l'antico nome di Parigi.
+Hf|Afnio|178.49|m|2506|4876|1923|3|Il mio nome viene da Hafnia, l'antico nome di Copenaghen. Assorbo i neutroni e faccio le barre di controllo dei reattori nucleari.
+Ta|Tantalio|180.95|m|3290|5731|1802|3|Il mio nome viene da Tantalo, il re del mito che non riusciva mai a bere, perché gli acidi non riescono a «bere» me. Sto nei condensatori dei telefoni.
+W|Tungsteno|183.84|m|3695|5828|1783|1|Ho il punto di fusione più alto di tutti i metalli: 3422 °C. Facevo i filamenti delle lampadine. Il mio simbolo viene dal nome tedesco Wolfram.
+Re|Renio|186.21|m|3459|5869|1925|3|Sono stato l'ultimo elemento stabile a essere scoperto, nel 1925. Resisto al calore delle turbine dei motori a reazione.
+Os|Osmio|190.23|m|3306|5285|1803|2|Sono l'elemento più denso: una lattina piena di me peserebbe più di 7 chili. Il mio nome in greco vuol dire «odore».
+Ir|Iridio|192.22|m|2719|4701|1803|3|Il mio nome viene dall'arcobaleno, per i miei sali colorati. Uno strato ricco di me nelle rocce racconta l'asteroide che estinse i dinosauri.
+Pt|Platino|195.08|m|2041.4|4098|1735|1|Gli spagnoli mi chiamavano «piccolo argento». Non mi ossido mai: faccio gioielli e nelle marmitte catalitiche pulisco i gas delle auto.
+Au|Oro|196.97|m|1337.33|3129|0|1|Non arrugginisco mai e brillo per millenni. Con un solo grammo di me si può tirare un filo lungo più di 2 chilometri.
+Hg|Mercurio|200.59|m|234.32|629.88|0|1|Sono l'unico metallo liquido a temperatura ambiente, argenteo e scivoloso. Stavo nei vecchi termometri e ho il nome del messaggero degli dèi.
+Tl|Tallio|204.38|p|577|1746|1861|3|Il mio nome vuol dire «germoglio verde», per la riga verde della mia luce. Sono molto velenoso: compaio in un giallo di Agatha Christie.
+Pb|Piombo|207.2|p|600.61|2022|0|1|Sono pesante e morbido: i Romani facevano con me i tubi dell'acqua. Nel grembiule del dentista ti proteggo dai raggi X.
+Bi|Bismuto|208.98|p|544.7|1837|1753|2|I miei cristalli sembrano scalinate color arcobaleno. Per essere un metallo pesante sono quasi innocuo: sto in alcuni farmaci per il mal di stomaco.
+Po|Polonio|209|p|527|1235|1898|2|Marie Curie mi ha scoperto e mi ha dedicato alla sua patria. Sono rarissimo e fortemente radioattivo.
+At|Astato|210|h|575|610|1940|3|Sono l'elemento naturale più raro: in tutta la crosta terrestre ce n'è meno di un grammo. Il mio nome vuol dire «instabile».
+Rn|Radon|222|g|202|211.3|1899|1|Sono un gas radioattivo invisibile che esce dalle rocce e si può accumulare nelle cantine: per questo si misura nelle case.
+Fr|Francio|223|a|300|950|1939|2|Sono stato l'ultimo elemento scoperto in natura, da una scienziata che mi ha dedicato al suo paese. Ogni mio atomo dura pochi minuti.
+Ra|Radio|226|t|973|2010|1898|1|Brillo al buio di luce azzurra. Un tempo dipingevano con me le lancette degli orologi, prima di capire quanto fossi pericoloso.
+Ac|Attinio|227|c|1323|3471|1899|3|Il mio nome vuol dire «raggio». Do il nome alla mia famiglia e oggi aiuto a curare alcuni tumori.
+Th|Torio|232.04|c|2023|5061|1829|2|Il mio nome viene da Thor, il dio nordico del tuono. Potrei diventare il combustibile di nuove centrali nucleari.
+Pa|Protoattinio|231.04|c|1841|4300|1913|3|Sono rarissimo. Il mio nome vuol dire «quello che viene prima dell'attinio», perché quando mi trasformo divento attinio.
+U|Uranio|238.03|c|1405.3|4404|1789|1|Sono l'elemento più pesante che si trova in abbondanza in natura. Le centrali nucleari usano me e il mio nome viene da un pianeta.
+Np|Nettunio|237|c|917|4273|1940|2|Sono il primo elemento dopo l'uranio e infatti porto il nome del pianeta che viene dopo Urano.
+Pu|Plutonio|244|c|912.5|3501|1940|1|Il mio nome viene da Plutone. Do energia alle sonde che viaggiano lontano dal Sole, come le Voyager, dove i pannelli solari non bastano.
+Am|Americio|243|c|1449|2880|1944|2|Porto il nome di un continente. Un pizzico di me sta dentro molti rilevatori di fumo di casa.
+Cm|Curio|247|c|1613|3383|1944|2|Il mio nome onora Marie e Pierre Curie. Do energia agli strumenti dei rover su Marte che analizzano le rocce.
+Bk|Berkelio|247|c|1259|2900|1949|3|Porto il nome della città californiana dove sono nato in laboratorio. In tutta la storia ne sono stati prodotti pochi grammi.
+Cf|Californio|251|c|1173|1743|1950|2|Porto il nome di uno stato americano. Sprizzo neutroni: servo ad avviare i reattori nucleari e a cercare petrolio sottoterra.
+Es|Einsteinio|252|c|1133|1269|1952|2|Mi hanno trovato nei resti della prima bomba all'idrogeno, nel 1952, e porto il nome di un genio della fisica.
+Fm|Fermio|257|c|||1952|2|Anch'io sono nato dalla prima bomba all'idrogeno. Porto il nome del fisico italiano che costruì il primo reattore nucleare.
+Md|Mendelevio|258|c|||1955|2|Porto il nome dello scienziato russo che ha inventato la tavola periodica. Mi hanno creato un atomo alla volta.
+No|Nobelio|259|c|||1958|2|Porto il nome dell'inventore della dinamite, che ha lasciato i suoi soldi ai premi scientifici più famosi del mondo.
+Lr|Laurenzio|266|c|||1961|3|Porto il nome dell'inventore del ciclotrone, la macchina circolare in cui nascono atomi pesanti come me.
+Rf|Rutherfordio|267|m|||1964|2|Porto il nome del fisico che scoprì il nucleo dell'atomo. Sono il primo degli elementi superpesanti.
+Db|Dubnio|268|m|||1968|3|Il mio nome viene da Dubna, una città russa con grandi laboratori dove si creano nuovi elementi.
+Sg|Seaborgio|269|m|||1974|3|Porto il nome di uno scienziato che era ancora vivo quando me lo hanno dato: prima di me non era mai successo.
+Bh|Bohrio|270|m|||1981|3|Porto il nome del fisico danese che disegnò l'atomo con gli elettroni che girano su orbite, come nelle schede di questo gioco.
+Hs|Hassio|269|m|||1984|3|Il mio nome viene dall'Assia, la regione tedesca dove sono stato creato. Ne sono mai esistiti solo pochi atomi.
+Mt|Meitnerio|278|x|||1982|3|Porto il nome di una fisica austriaca che capì come si spezza il nucleo dell'uranio. Sono l'unico elemento dedicato a una sola donna.
+Ds|Darmstadtio|281|x|||1994|3|Il mio nome viene dalla città tedesca dove sono stato creato nel 1994. I miei atomi durano al massimo pochi secondi.
+Rg|Roentgenio|282|x|||1994|3|Porto il nome dello scopritore dei raggi X. Sto nella colonna dell'oro, ma nessuno mi ha mai visto brillare.
+Cn|Copernicio|285|x|||1996|2|Porto il nome dell'astronomo che mise il Sole al centro del sistema solare.
+Nh|Nihonio|286|x|||2004|3|Sono il primo elemento scoperto in Asia: il mio nome viene da come i giapponesi chiamano il loro paese.
+Fl|Flerovio|289|x|||1999|3|Il mio nome viene da un laboratorio russo dedicato al fisico Georgij Flerov.
+Mc|Moscovio|290|x|||2003|3|Il mio nome viene dalla regione della capitale russa, dove c'è il laboratorio che mi ha creato.
+Lv|Livermorio|293|x|||2000|3|Il mio nome viene da un laboratorio californiano nella città di Livermore.
+Ts|Tennesso|294|x|||2010|2|Sono stato l'ultimo elemento scoperto, nel 2010. Il mio nome viene da uno stato americano famoso per la musica country.
+Og|Oganesson|294|x|||2002|2|Chiudo la tavola: sono l'elemento più pesante mai creato. Porto il nome di un fisico russo-armeno che ha scoperto molti elementi superpesanti.`;
+const FAM={a:['Metalli alcalini','un metallo alcalino','Metalli morbidi che reagiscono con l\'acqua, sempre più forte scendendo la colonna.'],
+t:['Metalli alcalino-terrosi','un metallo alcalino-terroso','Metalli reattivi, ma meno degli alcalini: costruiscono ossa, conchiglie e rocce.'],
+m:['Metalli di transizione','un metallo di transizione','Il grande blocco centrale: metalli duri, lucenti e ottimi conduttori.'],
+p:['Metalli post-transizione','un metallo post-transizione','Metalli più morbidi che fondono facilmente: alluminio, stagno, piombo.'],
+s:['Semimetalli','un semimetallo','A metà strada tra metalli e non metalli: perfetti per i chip.'],
+n:['Non metalli','un non metallo','Gli elementi della vita: formano l\'aria, l\'acqua e il tuo corpo.'],
+h:['Alogeni','un alogeno','«Generatori di sale»: reattivissimi, con i metalli formano sali.'],
+g:['Gas nobili','un gas nobile','Non reagiscono quasi con nessuno e brillano nei tubi a scarica.'],
+l:['Lantanidi','un lantanide','Le «terre rare»: magneti potenti, laser e colori degli schermi.'],
+c:['Attinidi','un attinide','Tutti radioattivi: dall\'uranio delle centrali agli atomi creati in laboratorio.'],
+x:['Superpesanti misteriosi','un superpesante misterioso','Pochi atomi che durano pochi secondi: le loro proprietà sono ancora da scoprire.']};
+// gusci elettronici che non seguono la regola di riempimento
+const EXC={24:'2,8,13,1',29:'2,8,18,1',41:'2,8,18,12,1',42:'2,8,18,13,1',44:'2,8,18,15,1',45:'2,8,18,16,1',46:'2,8,18,18',47:'2,8,18,18,1',57:'2,8,18,18,9,2',58:'2,8,18,19,9,2',64:'2,8,18,25,9,2',78:'2,8,18,32,17,1',79:'2,8,18,32,18,1',89:'2,8,18,32,18,9,2',90:'2,8,18,32,18,10,2',91:'2,8,18,32,20,9,2',92:'2,8,18,32,21,9,2',93:'2,8,18,32,22,9,2',96:'2,8,18,32,25,9,2',103:'2,8,18,32,32,8,3'};
+const ORD=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]];
+function shells(z){if(EXC[z])return EXC[z].split(',').map(Number);const sh=[];let r=z;for(const [n,l] of ORD){if(r<=0)break;const c=Math.min(r,4*l+2);sh[n-1]=(sh[n-1]||0)+c;r-=c}return sh}
+// [gruppo (0 = blocco f), periodo, colonna, riga]
+function pos(z){if(z===1)return[1,1,1,1];if(z===2)return[18,1,18,1];let p=2,s=3;for(const [a,b] of [[3,2],[11,3],[19,4],[37,5],[55,6],[87,7]])if(z>=a){s=a;p=b}const k=z-s;
+ if(p<=3){const g=k<2?k+1:k+11;return[g,p,g,p]}if(p<=5)return[k+1,p,k+1,p];if(k<2)return[k+1,p,k+1,p];if(k<17)return[0,p,k+1,p+3];return[k-13,p,k-13,p]}
+const E=RAW.trim().split('\n').map((l,i)=>{const [s,n,m,c,mp,bp,y,f,t]=l.split('|'),z=i+1,[g,p,col,row]=pos(z);return{z,s,n,m,c,mp:mp===''?null:+mp,bp:bp===''?null:+bp,y:+y,f:+f,t,g,p,col,row,sh:shells(z),rad:z===43||z===61||z>=84}});
+const ERA=['Antichità','Fino al 1799','1800–1899','1900–1939','Dal 1940'];
+const era=y=>y<1000?0:y<1800?1:y<1900?2:y<1940?3:4;
+const st=(e,T)=>e.mp==null?'unk':T<e.mp?'sol':T<e.bp?'liq':'gas';
+const STL={sol:'Solidi',liq:'Liquidi',gas:'Gas',unk:'Mai misurati'};
+const STN={sol:'è solido',liq:'è liquido',gas:'è un gas',unk:'nessuno l\'ha mai misurato'};
+const PRE=[[0,'Zero assoluto','Allo zero assoluto tutto è solido, tranne l\'elio, che resta liquido.'],
+[298,'Stanza','A temperatura ambiente solo due elementi sono liquidi: bromo e mercurio. Undici sono gas.'],
+[310,'Corpo umano','A 37 °C, la temperatura del corpo, fondono anche gallio, cesio e francio.'],
+[523,'Forno','A 250 °C fondono litio, sodio, potassio, zolfo e stagno, e lo iodio è già un gas.'],
+[1473,'Lava','A 1200 °C oro, argento, rame e alluminio sono fusi; zinco, sodio e magnesio sono già gas. Il ferro resiste.'],
+[5773,'Sole','Sulla superficie del Sole quasi tutto è gas: solo tungsteno e renio resistono, ancora liquidi.']];
+const MS=[[1600,'Gli antichi conoscevano metalli come oro, rame, ferro e piombo, e poi zolfo e carbonio.'],
+[1669,'L\'alchimista Hennig Brand scopre il fosforo: il primo elemento di cui conosciamo lo scopritore.'],
+[1789,'Lavoisier pubblica il primo elenco moderno degli elementi.'],
+[1807,'Humphry Davy usa la pila di Volta per separare sodio e potassio.'],
+[1860,'Bunsen e Kirchhoff trovano nuovi elementi dai colori della loro luce: cesio e rubidio.'],
+[1869,'Mendeleev ordina gli elementi in una tavola e lascia caselle vuote per quelli ancora da scoprire.'],
+[1898,'Marie e Pierre Curie scoprono polonio e radio; Ramsay trova neon, kripton e xeno.'],
+[1937,'Il tecnezio è il primo elemento creato in laboratorio.'],
+[1940,'Con nettunio e plutonio comincia la corsa agli elementi più pesanti dell\'uranio.'],
+[1952,'Einsteinio e fermio spuntano tra i resti della prima bomba all\'idrogeno.'],
+[2010,'Con il tennesso la settima riga è completa: 118 elementi.']];
+const C=K=>`${Math.round(K-273.15)} °C`.replace('-','−');
+const mass=e=>e.m.includes('.')?(+e.m).toLocaleString('it-IT',{maximumFractionDigits:4}):`[${e.m}]`;
+const tv=v=>Math.round(6000*(v/1000)**2.2),vt=T=>Math.round(1000*(T/6000)**(1/2.2));
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const KEY='elementi1';
+const S={mode:'esplora',lens:'fam',T:298,Y:2026,fam:'',found:{},tgt:0,ph:'ask',hint:0,wrong:0,msg:'',last:0,best:0,snd:true,hov:0,sel:1};
+let st0=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}};
+const saveSoon=()=>{clearTimeout(st0);st0=setTimeout(save,300)};
+
+let ac;
+function beep(f,d,t,v,at){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const n=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.07,n);g.gain.exponentialRampToValueAtTime(.0005,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.02)}catch(x){}}
+const sOk=()=>{beep(660,.14,'triangle');beep(990,.2,'triangle',.07,.08)};
+const sKo=()=>beep(170,.25,'square',.035);
+const sWin=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.24,'triangle',.07,i*.09));
+
+const pt=$('#pt'),sc=$('#sc'),hud=$('#hud'),leg=$('#leg'),bar=$('#bar'),cbar=$('#cbar'),ctl=$('#ctl'),stage=$('#stage'),lp=$('#lp'),lpc=$('#lpc'),dlg=$('#dlg'),toast=$('#toast');
+pt.innerHTML=E.map(e=>`<button class="t" data-z="${e.z}" style="grid-column:${e.col};grid-row:${e.row}" aria-label="${e.n}, ${e.s}, numero ${e.z}"><b>${e.z}</b><span>${e.s}</span></button>`).join('')+
+ '<div class="t ph" style="grid-column:3;grid-row:6"><span>57–<br>71</span></div><div class="t ph" style="grid-column:3;grid-row:7"><span>89–<br>103</span></div>';
+const tiles=[];pt.querySelectorAll('.t[data-z]').forEach(b=>tiles[+b.dataset.z]=b);
+const phs=[...pt.querySelectorAll('.ph')];
+
+const wide=matchMedia('(min-width:1100px)');
+function place(){if(wide.matches){if(hud.parentNode!==pt)pt.prepend(hud);hud.classList.add('in')}else{if(hud.parentNode!==stage)sc.before(hud);hud.classList.remove('in')}}
+wide.addEventListener('change',place);
+
+const ch=(e,o={})=>`<div class="ch${o.q?' q':''}${o.joy?' joy':''}${o.big?' big':''}" style="--k:var(--${e?e.c:'g'})">${o.q||!e?'':`<b>${e.z}</b>`}<svg viewBox="0 0 40 16" aria-hidden="true"><g class="ey"><ellipse cx="10" cy="8" rx="5.5" ry="6.5"/><ellipse cx="30" cy="8" rx="5.5" ry="6.5"/></g><g class="pu"><circle cx="11" cy="9" r="2.8"/><circle cx="31" cy="9" r="2.8"/></g><path class="hp" d="M5 10Q10 3 15 10M25 10Q30 3 35 10"/></svg><span>${o.q||!e?'?':e.s}</span></div>`;
+
+function paint(){
+ const cm=S.mode==='caccia',T=cm&&S.tgt?E[S.tgt-1]:null;
+ for(const e of E){let c='t',k=`var(--${e.c})`;
+  if(cm){c+=S.found[e.z]?' got':' hid';if(T&&S.ph==='ask'&&S.hint&&e.c===T.c&&(S.hint<2||e.p===T.p))c+=' hl';if(T&&S.ph!=='ask'&&e.z===T.z)c+=' rev'}
+  else if(S.lens==='fam'){c+=' fam';if(S.fam&&S.fam!==e.c)c+=' dim'}
+  else if(S.lens==='stato')c+=' '+st(e,S.T);
+  else if(e.y<=S.Y){c+=' era';k=`var(--e${era(e.y)})`}else c+=' ghost';
+  const el=tiles[e.z];if(el.className!==c)el.className=c;el.style.setProperty('--k',k)}
+ phs.forEach((p,i)=>{const f=i?'c':'l';p.className='t ph'+(cm?' hid':S.lens==='fam'?' fam'+(S.fam&&S.fam!==f?' dim':''):' ghost');p.style.setProperty('--k',`var(--${f})`)});
+}
+
+function hudE(){
+ const e=S.hov?E[S.hov-1]:null;
+ if(e){const x=S.lens==='stato'?`a ${C(S.T)} ${STN[st(e,S.T)]}`:S.lens==='anno'?(e.y?`scoperto nel ${e.y}`:'noto fin dall\'antichità'):FAM[e.c][0];
+  hud.innerHTML=ch(e)+`<div class="hi"><p class="kick">${mass(e)} u · ${x}</p><h2>${e.n}</h2><p class="say">${e.t}</p></div>`;return}
+ if(S.lens==='stato'){const p=PRE.find(p=>p[0]===S.T);hud.innerHTML=`<div class="hi"><p class="kick">Temperatura · ${S.T} kelvin</p><h2>${C(S.T)}</h2><p>${p?p[2]:'Sposta la temperatura e guarda cosa fonde e cosa bolle. Passa sopra un elemento per i dettagli.'}</p></div>`;return}
+ if(S.lens==='anno'){const n=E.filter(e=>e.y<=S.Y).length,m=[...MS].reverse().find(m=>m[0]<=S.Y);hud.innerHTML=`<div class="hi"><p class="kick">${n} elementi conosciuti</p><h2>${S.Y>=2026?'Oggi':'Nel '+S.Y}</h2><p>${m?m[1]:''}</p></div>`;return}
+ if(S.fam){const n=E.filter(e=>e.c===S.fam).length;hud.innerHTML=`<div class="ch" style="--k:var(--${S.fam})"><svg viewBox="0 0 40 16" aria-hidden="true"><g class="ey"><ellipse cx="10" cy="8" rx="5.5" ry="6.5"/><ellipse cx="30" cy="8" rx="5.5" ry="6.5"/></g><g class="pu"><circle cx="11" cy="9" r="2.8"/><circle cx="31" cy="9" r="2.8"/></g></svg><span>${n}</span></div><div class="hi"><p class="kick">Famiglia di ${n} elementi</p><h2>${FAM[S.fam][0]}</h2><p>${FAM[S.fam][2]}</p></div>`;return}
+ hud.innerHTML=ch(E[0],{joy:1})+`<div class="hi"><p class="kick">118 elementi, 11 famiglie</p><h2>Ciao, sono l'idrogeno!</h2><p>Ogni colore è una famiglia di elementi che si somigliano. Passa sopra un elemento per conoscerlo, toccalo per aprire la sua scheda.</p></div>`;
+}
+
+function pick(){const left=E.filter(e=>!S.found[e.z]);S.hint=0;S.wrong=0;S.msg='';S.ph='ask';if(!left.length){S.tgt=0;return}
+ const p0=left.filter(e=>e.z!==S.last),pool=p0.length?p0:left,f=Math.min(...pool.map(e=>e.f)),ps=pool.filter(e=>e.f===f);S.tgt=ps[Math.random()*ps.length|0].z}
+function hudC(){
+ const n=Object.keys(S.found).length;
+ if(n>=118){const s=Object.values(S.found).reduce((a,b)=>a+b,0);hud.innerHTML=ch(E[78],{joy:1})+`<div class="hi"><p class="kick">Collezione completa</p><h2>Hai trovato tutti i 118 elementi!</h2><p>Con ${s} stelle su 354. Puoi ricominciare per migliorare il punteggio.</p><div class="row"><button class="btn sm" data-a="again">Ricomincia la caccia</button></div></div>`;return}
+ if(!S.tgt)pick();
+ const e=E[S.tgt-1];
+ if(S.ph==='ask'){const h=[`Sono ${FAM[e.c][1]}.`,e.g?`Il mio numero atomico è ${e.z} e sto nella riga ${e.p}.`:`Il mio numero atomico è ${e.z}.`];
+  const top=S.msg?`<p class="kick msg">${S.msg}</p>`:S.hint?`<p class="kick hint">${h.slice(0,S.hint).join(' ')}</p>`:'<p class="kick">Chi sono? Trovami nella tavola</p>';
+  hud.innerHTML=ch(e,{q:1})+`<div class="hi">${top}<p class="clue">${e.t}</p><div class="row"><button class="btn sm" data-a="hint"${S.hint>=2?' disabled':''}>Aiutino (${2-S.hint})</button><button class="btn sm alt" data-a="skip">Salta</button></div></div>`;return}
+ const won=S.ph==='won',k=S.found[e.z]||0;
+ hud.innerHTML=ch(e,{joy:won})+`<div class="hi"><p class="kick">${won?`Trovato! <span class="stars" aria-label="${k} stelle su 3">${'★'.repeat(k)}${'☆'.repeat(3-k)}</span>`:'Tre errori: ecco chi era'}</p><h2>${e.n} <small>(${e.s})</small></h2><p>${won?FAM[e.c][0]+', numero '+e.z+'.':'Tornerà più avanti nella caccia.'}</p><div class="row"><button class="btn sm" data-a="next">Avanti</button><button class="btn sm alt" data-a="card">Scheda completa</button></div></div>`;
+}
+function drawHud(){hud.classList.toggle('cm',S.mode==='caccia');S.mode==='caccia'?hudC():hudE()}
+
+function guess(z){
+ if(S.ph!=='ask'||!S.tgt)return;const T=E[S.tgt-1];
+ if(z===T.z){S.found[z]=Math.max(1,3-S.hint-S.wrong);S.ph='won';S.msg='';sOk();burst(tiles[z]);
+  const n=Object.keys(S.found).length;
+  if(n>=118){say('Collezione completa: tutti i 118 elementi!');setTimeout(sWin,250)}
+  else if(E.filter(x=>x.c===T.c).every(x=>S.found[x.z])){say(`Famiglia completa: ${FAM[T.c][0]}!`);setTimeout(sWin,250)}}
+ else{S.wrong++;sKo();const w=E[z-1];
+  if(S.wrong>=3){S.ph='lost';S.msg=''}else S.msg=`No: hai toccato ${w.n} (${w.s}). Riprova!`}
+ paint();drawHud();legend();count();save();
+ if(z!==T.z&&S.ph==='ask'){const el=tiles[z];el.classList.add('no');setTimeout(()=>el.classList.remove('no'),450)}
+}
+function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect(),cs=['a','t','m','p','s','n','g','l'];for(let i=0;i<20;i++){const p=document.createElement('i'),a=Math.random()*6.283,d=40+Math.random()*80;p.className='cf';p.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;background:var(--${cs[i%8]})`;document.body.append(p);setTimeout(()=>p.remove(),900)}}
+let tt=0;function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3400)}
+
+function count(){const n=Object.keys(S.found).length,s=Object.values(S.found).reduce((a,b)=>a+b,0);$('#cnt').textContent=`${n}/118`;$('#pgn').textContent=n;$('#pgs').textContent=s;$('#pgw').textContent=s===1?'stella':'stelle';$('#pgi').style.width=(n/1.18).toFixed(2)+'%'}
+
+function legend(){let h='';
+ if(S.mode==='caccia')h=Object.keys(FAM).map(k=>{const all=E.filter(e=>e.c===k),f=all.filter(e=>S.found[e.z]).length;return`<span class="lg${f===all.length?' done':''}" style="--k:var(--${k})"><i></i>${FAM[k][0]} <b>${f}/${all.length}</b></span>`}).join('');
+ else if(S.lens==='fam')h=Object.keys(FAM).map(k=>`<button class="lg${S.fam===k?' on':''}" data-f="${k}" style="--k:var(--${k})" aria-pressed="${S.fam===k}"><i></i>${FAM[k][0]}</button>`).join('');
+ else if(S.lens==='stato'){const c={sol:0,liq:0,gas:0,unk:0};E.forEach(e=>c[st(e,S.T)]++);h=['sol','liq','gas','unk'].map(k=>`<span class="lg lg-${k}"><i></i>${STL[k]} <b>${c[k]}</b></span>`).join('')}
+ else{const c=[0,0,0,0,0];E.forEach(e=>{if(e.y<=S.Y)c[era(e.y)]++});h=ERA.map((t,i)=>`<span class="lg" style="--k:var(--e${i})"><i></i>${t} <b>${c[i]}</b></span>`).join('')}
+ leg.innerHTML=h}
+
+let play=0;
+function stopPlay(){clearInterval(play);play=0;const b=$('#play');if(b)b.textContent='Avvia'}
+function drawBar(){
+ bar.hidden=S.mode!=='esplora';cbar.hidden=S.mode!=='caccia';
+ bar.querySelectorAll('.seg button').forEach(b=>{const on=b.dataset.l===S.lens;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ ctl.innerHTML=S.lens==='stato'?`<input type="range" id="rT" min="0" max="1000" value="${vt(S.T)}" aria-label="Temperatura"><div class="pre">${PRE.map(p=>`<button class="chip${p[0]===S.T?' on':''}" data-t="${p[0]}">${p[1]}</button>`).join('')}</div>`
+  :S.lens==='anno'?`<button class="btn sm alt" id="play">${play?'Pausa':'Avvia'}</button><input type="range" id="rY" min="1600" max="2026" value="${S.Y}" aria-label="Anno">`
+  :`<p class="tip">Tocca una famiglia sotto la tavola per accenderla.</p>`}
+function upd(){paint();hudE();legend();ctl.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.dataset.t===S.T));saveSoon()}
+function tPlay(){if(play){stopPlay();return}if(S.Y>=2026)S.Y=1600;$('#play').textContent='Pausa';
+ play=setInterval(()=>{S.Y=Math.min(2026,S.Y+2);const r=$('#rY');if(r)r.value=S.Y;upd();if(S.Y>=2026)stopPlay()},70)}
+
+function atom(e){const n=e.sh.length,st=n>1?(92-26)/(n-1):0;let s=`<svg class="atom" viewBox="-100 -100 200 200" aria-hidden="true" style="--k:var(--${e.c})">`;
+ e.sh.forEach((c,i)=>{const r=n>1?26+i*st:44;s+=`<circle class="orb" r="${r.toFixed(1)}"/><g${i===n-1?' class="val"':''} style="--d:${7+i*4}s">`;for(let k=0;k<c;k++){const a=2*Math.PI*k/c+i*.5;s+=`<circle cx="${(r*Math.cos(a)).toFixed(1)}" cy="${(r*Math.sin(a)).toFixed(1)}" r="3.4"/>`}s+='</g>'});
+ return s+`<circle class="nuc" r="17"/><text y="5">${e.z}+</text></svg>`}
+
+// orbitali 3D: nuvole di punti campionate dalla forma angolare degli orbitali reali (s, p, d, f)
+const OC=['#7fdcff','#ff86b8','#ffd36e','#8ef0a0'],OC2=['#7fdcff','#a98bff','#ff9a5c','#3fd0c0'],OL='spdf',SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=k=>String(k).split('').map(d=>SUP[d]).join('');
+const ANG=[[u=>1],[u=>u[2],u=>u[0],u=>u[1]],[u=>3*u[2]*u[2]-1,u=>u[0]*u[2],u=>u[1]*u[2],u=>u[0]*u[0]-u[1]*u[1],u=>u[0]*u[1]],
+ [u=>u[2]*(5*u[2]*u[2]-3),u=>u[0]*(5*u[2]*u[2]-1),u=>u[1]*(5*u[2]*u[2]-1),u=>u[2]*(u[0]*u[0]-u[1]*u[1]),u=>u[0]*u[1]*u[2],u=>u[0]*(u[0]*u[0]-3*u[1]*u[1]),u=>u[1]*(3*u[0]*u[0]-u[1]*u[1])]];
+function rdir(){const z=Math.random()*2-1,a=Math.random()*6.2832,r=Math.sqrt(1-z*z);return[r*Math.cos(a),r*Math.sin(a),z]}
+const AMX=ANG.map(g=>g.map(f=>{let m=0;for(let i=0;i<5000;i++)m=Math.max(m,Math.abs(f(rdir())));return m}));
+// sottogusci: dentro ogni guscio si riempiono s, p, d, f nell'ordine (vale anche per le eccezioni di EXC)
+function subs(e){const o=[];e.sh.forEach((c,i)=>{const n=i+1;for(let l=0;l<Math.min(n,4)&&c>0;l++){const k=Math.min(c,4*l+2);o.push({n,l,k});c-=k}});return o}
+const ON=[['s'],['pz','px','py'],['dz²','dxz','dyz','dx²−y²','dxy'],['fz³','fxz²','fyz²','fz(x²−y²)','fxyz','fx(x²−3y²)','fy(3x²−y²)']];
+const SHAPE=['una sfera','due gocce opposte, come un manubrio','quattro petali, come un quadrifoglio','fino a otto lobi, la forma più complicata'];
+const A3={e:null,sb:[],orbs:[],el:[],f:-1,m:-1,ay:.6,ax:.35,vy:0,vx:0,zoom:0,raf:0,drag:null,view:'3d',an:null,gl:null};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),GN=44,GM=64;
+// ogni orbitale è una superficie: la forma classica dei libri, raggio = |parte angolare| (s = sfera)
+function a3Build(e){const sb=subs(e),nm=e.sh.length,R=n=>.18+.82*Math.pow(n/nm,1.35),V=[],EL=[];
+ const orbs=[];sb.forEach((s,i)=>{const no=Math.min(s.k,2*s.l+1);for(let m=0;m<no;m++)orbs.push({i,l:s.l,m,el:Math.floor(s.k/no)+(m<s.k%no?1:0),R:R(s.n)})});
+ for(const o of orbs){const f=ANG[o.l][o.m],mx=AMX[o.l][o.m],c1=hex(OC[o.l]),c2=hex(OC2[o.l]);o.v0=V.length/9;
+  const dir=(t,p)=>[Math.sin(t)*Math.cos(p),Math.sin(t)*Math.sin(p),Math.cos(t)],rad=u=>o.l?o.R*Math.pow(Math.abs(f(u))/mx,1.45):o.R*.8;// esponente > 1: lobi a goccia, più vicini alle superfici vere
+  const pt=(t,p)=>{const u=dir(t,p),r=rad(u);return[u[0]*r,u[1]*r,u[2]*r]},h=1e-3;
+  for(let a=0;a<=GN;a++){const t=Math.PI*a/GN;for(let b=0;b<=GM;b++){const p=2*Math.PI*b/GM,u=dir(t,p),q=pt(t,p);
+   const d1=pt(t+h,p).map((v,j)=>v-pt(t-h,p)[j]),d2=pt(t,p+h).map((v,j)=>v-pt(t,p-h)[j]);
+   let n=[d1[1]*d2[2]-d1[2]*d2[1],d1[2]*d2[0]-d1[0]*d2[2],d1[0]*d2[1]-d1[1]*d2[0]];if(Math.hypot(...n)<1e-9)n=u;
+   V.push(...q,...n,...(f(u)<0?c2:c1))}}
+  // posti dentro il volume dove gli elettroni saltano
+  o.tg=[];while(o.tg.length<40){const u=rdir(),v=f(u)/mx;if(Math.random()>v*v)continue;const r=rad(u)*(.35+.5*Math.random());o.tg.push([u[0]*r,u[1]*r,u[2]*r])}
+  for(let k=0;k<o.el;k++){const t=o.tg[Math.random()*40|0];EL.push({i:o.i,m:o.m,tg:o.tg,x:t[0],y:t[1],z:t[2],t:Math.random()*40|0})}}
+ A3.e=e;A3.sb=sb.map(s=>({...s,R:R(s.n),no:s.l?Math.min(s.k,2*s.l+1):1,val:s.n===nm}));A3.orbs=orbs;A3.el=EL;
+ const g=A3.gl;g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(V),g.STATIC_DRAW);
+ A3.f=-1;A3.m=-1;A3.an=null;A3.zoom=0}
+function a3Gl(cv){const g=cv.getContext('webgl',{antialias:true,premultipliedAlpha:false});if(!g)return null;
+ const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},pr=g.createProgram();
+ g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec3 p,n,c;uniform mat3 R;uniform float Z,W,S;varying vec3 vn,vc;void main(){vec3 r=R*(p*S);float k=3./(3.-r.z*Z/W*1.6);gl_Position=vec4(r.x*Z*k/(W*.5),-r.y*Z*k/(W*.5),-r.z*.2,1.);vn=R*n;vc=c;}'));
+ g.attachShader(pr,sh(g.FRAGMENT_SHADER,'precision mediump float;varying vec3 vn,vc;uniform float A,B;void main(){vec3 n=normalize(vn);if((n.z>0.)!=(B>.5))discard;if(B<.5)n=-n;vec3 L=normalize(vec3(-.5,-.7,.6));float d=max(dot(n,L),0.),f=max(dot(n,normalize(vec3(.6,.5,.35))),0.)*.3,sp=pow(max(dot(n,normalize(L+vec3(0,0,1))),0.),48.),fr=pow(1.-abs(n.z),2.2);vec3 c=vc*(.3+.8*d+f)+vec3(sp*.75)+vc*fr*.7+vec3(fr*.12);gl_FragColor=vec4(B>.5?c:c*.6,A*(B>.5?.72+.28*fr:.3));}'));
+ g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;g.useProgram(pr);
+ const ix=[];for(let a=0;a<GN;a++)for(let b=0;b<GM;b++){const i=a*(GM+1)+b;ix.push(i,i+1,i+GM+1,i+1,i+GM+2,i+GM+1)}
+ g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),g.STATIC_DRAW);
+ g.L={p:g.getAttribLocation(pr,'p'),n:g.getAttribLocation(pr,'n'),c:g.getAttribLocation(pr,'c'),R:g.getUniformLocation(pr,'R'),Z:g.getUniformLocation(pr,'Z'),W:g.getUniformLocation(pr,'W'),A:g.getUniformLocation(pr,'A'),B:g.getUniformLocation(pr,'B'),S:g.getUniformLocation(pr,'S'),ni:ix.length};
+ ['p','n','c'].forEach(k=>g.enableVertexAttribArray(g.L[k]));g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);g.enable(g.DEPTH_TEST);g.depthFunc(g.LEQUAL);return g}
+// livello di un orbitale: 2 acceso, 1 in secondo piano, .5 ombra, 0 nascosto
+function a3Lv(o,m){const a=A3.an;if(a)return o===a.k-1?2:o<a.k-1?1:0;
+ if(A3.f<0)return A3.sb[o].val?2:1;return o===A3.f&&(A3.m<0||A3.m===m)?2:.5}
+function a3Draw(now){const cv=$('#a3c'),g=A3.gl;if(!cv||!g||!dlg.open||A3.view!=='3d'){A3.raf=0;A3.an=null;return}
+ const d=devicePixelRatio||1,w=cv.clientWidth,W=Math.round(w*d);if(cv.width!==W){cv.width=cv.height=W;g.canvas.width=g.canvas.height=W}
+ const a=A3.an;if(a&&now-a.t>a.step){a.t=now;a.k++;if(a.k>A3.sb.length)A3.an=null;else{A3.el.forEach(q=>{if(q.i===a.k-1){q.x*=4;q.y*=4;q.z*=4}});beep(330+a.k*45,.12,'triangle',.05)}a3Mark()}
+ if(!A3.drag){if(!RM)A3.ay+=.004;A3.ay+=A3.vy;A3.ax+=A3.vx;A3.vy*=.94;A3.vx*=.94}A3.ax=Math.max(-1.4,Math.min(1.4,A3.ax));
+ let tR=1;if(A3.an){tR=.2;A3.sb.forEach((s,i)=>{if(i<A3.an.k)tR=Math.max(tR,s.R)})}else if(A3.f>=0)tR=A3.sb[A3.f].R;
+ const tz=w*.47/(tR*1.1);A3.zoom=A3.zoom?A3.zoom+(tz-A3.zoom)*.1:tz;
+ const cy=Math.cos(A3.ay),sy=Math.sin(A3.ay),cx=Math.cos(A3.ax),sx=Math.sin(A3.ax),c=w/2,Z=A3.zoom;
+ // stessa rotazione dello shader: (x,y,z) → (X,Y,profondità)
+ const pr=(x0,y0,z0)=>{const X=x0*cy+z0*sy,Zr=-x0*sy+z0*cy,Y=y0*cx-Zr*sx,D=y0*sx+Zr*cx,k=3/(3-D*Z/w*1.6);return[c+X*Z*k,c+Y*Z*k,k]};
+ g.viewport(0,0,W,W);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+ g.uniformMatrix3fv(g.L.R,false,[cy,sy*sx,-sy*cx, 0,cx,sx, sy,-cy*sx,cy*cx]);g.uniform1f(g.L.Z,Z);g.uniform1f(g.L.W,w);
+ const ord=A3.orbs.map(o=>[o,a3Lv(o.i,o.m)]).filter(x=>x[1]).sort((p,q)=>p[1]-q[1]||!p[0].l-!q[0].l);// le sfere s per ultime e trasparenti: si vede cosa c'è dentro
+ for(const [o,lv] of ord){if(lv===2&&o.lv!==2)o.s=.15;o.lv=lv;o.s=(o.s||1)+(1-(o.s||1))*.14;g.uniform1f(g.L.S,o.s);const b=o.v0*36;g.vertexAttribPointer(g.L.p,3,g.FLOAT,false,36,b);g.vertexAttribPointer(g.L.n,3,g.FLOAT,false,36,b+12);g.vertexAttribPointer(g.L.c,3,g.FLOAT,false,36,b+24);
+  // prima la metà lontana, poi quella vicina: niente strisce dove la superficie si sovrappone a se stessa
+  g.uniform1f(g.L.A,lv===2?(o.l?1:.45):lv===1?.22:.06);for(const B of [0,1]){g.depthMask(lv===2&&B===1&&o.l>0);g.uniform1f(g.L.B,B);g.drawElements(g.TRIANGLES,g.L.ni,g.UNSIGNED_SHORT,0)}}
+ const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,w);
+ for(const q of A3.el){const l=a3Lv(q.i,q.m),t=q.tg[q.t];q.x+=(t[0]-q.x)*.045;q.y+=(t[1]-q.y)*.045;q.z+=(t[2]-q.z)*.045;
+  if(Math.random()<.012)q.t=Math.random()*q.tg.length|0;if(l<1)continue;
+  const [X,Y,k]=pr(q.x,q.y,q.z),v=A3.sb[q.i].val&&!A3.an;
+  x.globalAlpha=l===2?(v?.45:.3):.12;x.fillStyle=v?'#ffd84d':'#fff';x.beginPath();x.arc(X,Y,(v?10:6)*k,0,6.2832);x.fill();
+  x.globalAlpha=l===2?1:.45;x.fillStyle=v?'#fff3c4':'#fff';x.beginPath();x.arc(X,Y,(v?3.4:2.4)*k,0,6.2832);x.fill()}
+ // nucleo: piccola sfera col colore della famiglia
+ x.globalAlpha=1;const nk=getComputedStyle(dlg).getPropertyValue('--'+A3.e.c).trim()||'#fff',nr=13,ng=x.createRadialGradient(c-4,c-5,1,c,c,nr);ng.addColorStop(0,'#fff');ng.addColorStop(.35,nk);ng.addColorStop(1,'#00000088');
+ x.fillStyle=ng;x.beginPath();x.arc(c,c,nr,0,6.2832);x.fill();x.fillStyle='#16122e';x.font=`800 ${A3.e.z>99?9:11}px Nunito,sans-serif`;x.textAlign='center';x.fillText(A3.e.z+'+',c,c+4);
+ A3.raf=requestAnimationFrame(a3Draw)}
+function a3Hint(){const h=$('#a3h');if(!h)return;const sb=A3.sb,V=sb.filter(s=>s.val).reduce((t,s)=>t+s.k,0),nm=A3.e.sh.length;
+ if(A3.an){const s=sb[Math.max(0,A3.an.k-1)];h.innerHTML=`Dal nucleo verso fuori: arrivano <b>${s.k} elettron${s.k>1?'i':'e'} in ${s.n}${OL[s.l]}</b>, guscio ${s.n}. Forma: ${SHAPE[s.l]}.`;return}
+ if(A3.f<0){h.innerHTML=`Le forme colorate sono gli <b>orbitali</b>, le zone dove un elettrone può trovarsi. I puntini luminosi sono gli <b>elettroni</b>: al massimo 2 per orbitale. In oro ${V>1?`i <b>${V} elettroni di valenza</b>`:`l'unico <b>elettrone di valenza</b>`} (guscio ${nm}): ${V>1?'sono loro':'è lui'} a fare i legami.`;return}
+ const s=sb[A3.f],no=s.no,vv=s.val?' Sono elettroni di valenza.':'';h.innerHTML=A3.m<0?`<b>${s.n}${OL[s.l]}</b>: ${s.k} elettron${s.k>1?'i':'e'} in ${no} orbital${no>1?'i':'e'}. Forma: ${SHAPE[s.l]}.${vv}${no>1?' Tocca ancora per vederli uno alla volta.':''}`:`<b>${s.n}${ON[s.l][A3.m]}</b>, orbitale ${A3.m+1} di ${no}: ${SHAPE[s.l]}, con ${A3.el.filter(q=>q.i===A3.f&&q.m===A3.m).length} elettron${A3.el.filter(q=>q.i===A3.f&&q.m===A3.m).length>1?'i':'e'} dentro. I due colori sono le due metà dell'onda dell'elettrone.`}
+function a3Html(e){const sb=subs(e),nm=e.sh.length;return `<div class="vw" role="group" aria-label="Vista dell'atomo"><button data-v="3d" class="${A3.view==='3d'?'on':''}">Orbitali 3D</button><button data-v="bohr" class="${A3.view==='bohr'?'on':''}">Gusci</button></div>
+ <div class="a3">${A3.view==='3d'?`<canvas id="a3g" aria-hidden="true"></canvas><canvas id="a3c" role="img" aria-label="Atomo di ${e.n} in 3D con i suoi orbitali"></canvas>`:atom(e)}</div>
+ ${A3.view==='3d'?`<button class="btn sm alt" data-a3="play">▶ Dal nucleo verso fuori</button><div class="sbs">${sb.map((s,i)=>`<button class="sb${s.n===nm?' val':''}" data-o="${i}" style="--o:${OC[s.l]}" aria-pressed="false">${s.n}${OL[s.l]}<sup>${sup(s.k)}</sup></button>`).join('')}</div><p class="a3h" id="a3h"></p>`:`<p class="shl">Elettroni per guscio<br><b>${e.sh.join(' · ')}</b><br>In oro ${e.sh[nm-1]>1?`i ${e.sh[nm-1]} elettroni di valenza`:`l'unico elettrone di valenza`}: ${e.sh[nm-1]>1?'sono loro':'è lui'} a fare i legami</p>`}`}
+function a3Start(e){if(A3.view!=='3d')return;A3.gl?.getExtension('WEBGL_lose_context')?.loseContext();A3.gl=a3Gl($('#a3g'));
+ if(!A3.gl){A3.view='bohr';open(S.sel);return}// senza WebGL resta la vista a gusci
+ a3Build(e);a3Mark();const cv=$('#a3c');
+ cv.addEventListener('pointerdown',ev=>{A3.drag={x:ev.clientX,y:ev.clientY};A3.vx=A3.vy=0;cv.setPointerCapture(ev.pointerId)});
+ cv.addEventListener('pointermove',ev=>{if(!A3.drag)return;const dx=(ev.clientX-A3.drag.x)*.01,dy=(ev.clientY-A3.drag.y)*.01;A3.ay+=dx;A3.ax+=dy;A3.vy=dx*.5;A3.vx=dy*.5;A3.drag={x:ev.clientX,y:ev.clientY}});
+ const up=()=>{A3.drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ if(!A3.raf)A3.raf=requestAnimationFrame(a3Draw)}
+function a3Mark(){const on=A3.an?A3.an.k-1:A3.f;dlg.querySelectorAll('.sb').forEach((b,j)=>{b.classList.toggle('on',j===on);b.setAttribute('aria-pressed',j===on)});a3Hint()}
+// tocchi sullo stesso sottoguscio: tutto il sottoguscio → un orbitale alla volta → atomo intero
+function a3Focus(i){A3.an=null;if(A3.f!==i){A3.f=i;A3.m=-1}else if(A3.m<A3.sb[i].no-1&&A3.sb[i].no>1)A3.m++;else{A3.f=-1;A3.m=-1}a3Mark()}
+// animazione: i sottogusci compaiono uno dopo l'altro, dal più interno al più esterno
+function a3Play(){if(!A3.sb.length)return;A3.f=-1;A3.m=-1;A3.an={k:0,t:-1e9,step:Math.max(500,Math.min(1200,12000/A3.sb.length))};A3.zoom=0}
+function open(z){const e=E[z-1],p=E[(z+116)%118],nx=E[z%118];S.sel=z;
+ const melt=e.mp==null?'mai misurato':e.z===2?'mai (a pressione normale)':e.mp===e.bp?'non fonde: sublima':C(e.mp);
+ const boil=e.bp==null?'mai misurato':e.mp===e.bp?'sublima a '+C(e.bp):C(e.bp);
+ const fx=[['Numero atomico',e.z],['Massa atomica',mass(e)+' u'],['A 25 °C',{sol:'solido',liq:'liquido',gas:'gas',unk:'mai misurato'}[st(e,298)]],['Radioattivo',e.rad?'sì':'no'],['Fonde',melt],['Bolle',boil],['Scoperta',e.y||'antichità'],['Posizione',e.g?`gruppo ${e.g}, periodo ${e.p}`:`blocco f, periodo ${e.p}`]];
+ dlg.style.setProperty('--k',`var(--${e.c})`);
+ dlg.innerHTML=`<button class="x" data-d="x" aria-label="Chiudi">×</button><div class="sch"><div class="sv">${ch(e)}${a3Html(e)}</div><div class="sd"><p class="kick">${FAM[e.c][0]}</p><h2>${e.n}</h2><p class="say2">${e.t}</p><dl class="fx">${fx.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl><div class="nv"><button class="btn sm alt" data-d="p">← ${p.n}</button><button class="btn sm alt" data-d="n">${nx.n} →</button></div></div></div>`;
+ if(!dlg.open)dlg.showModal();a3Start(e)}
+
+const L={on:0,sc:0,sr:0,end:0,q:null,miss:[],lock:0,iv:0};
+function lIntro(){L.on=0;clearInterval(L.iv);lpc.innerHTML=`<div class="lpi">${ch(null,{q:1,big:1})}<div><h2>Simboli lampo</h2><p>Hai 60 secondi per abbinare più nomi e simboli che puoi. Occhio ai tranelli: il simbolo dell'oro non è «Or» e quello del ferro non è «F».</p><p class="kick">Record: ${S.best} punti · tasti 1–4 per rispondere</p><div class="row"><button class="btn" data-a="go">Via!</button></div></div></div>`}
+function lGo(){Object.assign(L,{on:1,sc:0,sr:0,miss:[],lock:0,end:performance.now()+60000});lNext();clearInterval(L.iv);L.iv=setInterval(lTick,100)}
+function lTick(){const r=Math.max(0,L.end-performance.now()),b=$('#tb'),t=$('#lpt');if(b)b.style.width=(r/600).toFixed(1)+'%';if(t)t.textContent=Math.ceil(r/1000);if(r<=0)lEnd()}
+function lNext(){const lv=L.sc<8?1:L.sc<18?2:3,pool=E.filter(e=>e.f<=lv),e=pool[Math.random()*pool.length|0],dir=Math.random()<.5;
+ const o=[e,...shuf(E.filter(x=>x!==e&&(x.s[0]===e.s[0]||x.n[0]===e.n[0]))).slice(0,3)];while(o.length<4){const r=E[Math.random()*118|0];if(!o.includes(r))o.push(r)}
+ L.q={e,dir,o:shuf(o)};L.lock=0;
+ lpc.innerHTML=`<div class="lph"><span>Punti <b id="lps">${L.sc}</b></span><span>Serie <b>${L.sr}</b></span><span class="tm" id="lpt">60</span></div><div class="tbar"><i id="tb"></i></div><div class="lq">${dir?ch(e,{q:1}):ch(e)}<div><p class="kick">${dir?'Qual è il simbolo di':'Come si chiama'}</p><h2>${dir?e.n:e.s+'?'}</h2></div></div><div class="opts">${L.q.o.map((x,i)=>`<button class="op" data-i="${i}"><small>${i+1}</small>${dir?x.s:x.n}</button>`).join('')}</div>`;lTick()}
+function lAns(i){if(!L.on||L.lock||!L.q)return;L.lock=1;const {e,o}=L.q,ok=o[i]===e,bs=lpc.querySelectorAll('.op');bs[i].classList.add(ok?'ok':'ko');
+ if(ok){L.sc++;L.sr++;sOk()}else{bs[o.indexOf(e)].classList.add('ok');if(!L.miss.includes(e))L.miss.push(e);L.sr=0;sKo()}
+ const s=$('#lps');if(s)s.textContent=L.sc;setTimeout(()=>{if(L.on)lNext()},ok?380:1100)}
+function lEnd(){if(!L.on)return;L.on=0;clearInterval(L.iv);const rec=L.sc>S.best;if(rec){S.best=L.sc;save();sWin()}
+ lpc.innerHTML=`<div class="lpi">${ch(E[78],{joy:1,big:1})}<div><h2>Tempo! ${L.sc} punti</h2><p>${rec?'Nuovo record!':`Il tuo record è ${S.best} punti.`}</p>${L.miss.length?`<p class="kick">Da ripassare</p><div class="miss">${L.miss.map(e=>`<span><b>${e.s}</b>${e.n}</span>`).join('')}</div>`:''}<div class="row"><button class="btn" data-a="go">Gioca ancora</button></div></div></div>`}
+
+
+// ===== Nucleo: fusione e fissione =====
+const ISO={H:[1,1],He:[4,2],C:[12,6],O:[16,8],Ne:[20,10],Mg:[24,12],Si:[28,14],Fe:[56,26],U:[235,92],Ba:[141,56],Kr:[92,36]};
+const ART={He:"l'elio",C:'il carbonio',O:"l'ossigeno",Ne:'il neon',Mg:'il magnesio',Si:'il silicio',Fe:'il ferro'};
+const bySym=s=>E.find(e=>e.s===s),iso=s=>`<sup>${ISO[s][0]}</sup>${s}`;
+// nucleo disegnato: A palline a girasole, Z protoni (rossi) sparsi tra i neutroni
+function nuk(s,px){const [A,Z]=ISO[s],R=Math.sqrt(A)+1.2;let g='';
+ for(let i=A-1;i>=0;i--){const r=Math.sqrt(i+.5),t=i*2.39996,p=Math.floor((i+1)*Z/A)>Math.floor(i*Z/A);g+=`<circle cx="${(r*Math.cos(t)).toFixed(2)}" cy="${(r*Math.sin(t)).toFixed(2)}" r=".98" fill="${p?'#ff6b5a':'#cfc9f2'}"/>`}
+ return `<svg class="nk" viewBox="${-R} ${-R} ${2*R} ${2*R}" width="${px}" height="${px}" aria-hidden="true">${g}</svg>`}
+// energia di legame per nucleone (MeV), valori indicativi
+const BE=[[1,0],[2,1.11],[3,2.57],[4,7.07],[6,5.33],[7,5.61],[9,6.46],[12,7.68],[16,7.98],[20,8.03],[24,8.26],[28,8.45],[40,8.55],[56,8.79],[80,8.71],[100,8.6],[120,8.51],[141,8.37],[160,8.25],[180,8.1],[200,7.92],[220,7.71],[235,7.59],[240,7.56]];
+function hill(){const X=a=>20+Math.sqrt(a/240)*570,Y=b=>250-b*25,// asse in radice: i nuclei leggeri non si ammucchiano
+ pts=BE.map(([a,b])=>`${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' ');
+ const mk=[['H',1,0],['He',4,7.07],['C',12,7.68],['O',16,7.98],['Fe',56,8.79],['Kr',92,8.69],['Ba',141,8.37],['U',235,7.59]];
+ return `<svg class="hill" viewBox="0 0 620 290" role="img" aria-label="Curva dell'energia di legame: sale dall'idrogeno fino al ferro e poi scende lentamente fino all'uranio">
+ <polyline points="${pts}" fill="none" stroke="#ffd84d" stroke-width="4" stroke-linejoin="round"/>
+ ${mk.map(([s,a,b])=>`<circle cx="${X(a)}" cy="${Y(b)}" r="6" fill="${s==='Fe'?'#ffd84d':'#f5f3ff'}"/><text x="${X(a)+(s==='H'?10:0)}" y="${Y(b)-12}" text-anchor="${s==='H'?'start':'middle'}">${s}</text>`).join('')}
+ <path d="M${X(4)} ${Y(5.3)} Q${X(14)} ${Y(6.7)} ${X(46)} ${Y(7.9)}" class="ar fu"/><text x="${X(10)}" y="${Y(5.1)}" class="lb fu">fusione →</text>
+ <path d="M${X(228)} ${Y(7.0)} Q${X(140)} ${Y(7.7)} ${X(66)} ${Y(8.3)}" class="ar fi"/><text x="${X(150)}" y="${Y(7.15)}" class="lb fi" text-anchor="middle">← fissione</text>
+ <text x="20" y="282" class="ax">nuclei leggeri</text><text x="600" y="282" class="ax" text-anchor="end">nuclei pesanti</text></svg>`}
+
+const FU=[
+ {need:{H:4},make:'He',mev:26.7,T:'15 milioni di °C',st:'#ffd84d',who:'Una stella come il Sole',txt:'Quattro nuclei di idrogeno sono diventati un nucleo di elio. Il Sole lo fa di continuo: ogni secondo trasforma circa 600 milioni di tonnellate di idrogeno, e la massa che sparisce diventa la luce che ci scalda.'},
+ {need:{He:3},make:'C',mev:7.3,T:'100 milioni di °C',st:'#ff8a4d',who:'Una gigante rossa',txt:'Tre nuclei di elio si sono uniti in un carbonio: succede nelle stelle giganti rosse. Il carbonio del tuo corpo è nato proprio così, dentro una stella.'},
+ {need:{C:1,He:1},make:'O',mev:7.2,T:'200 milioni di °C',st:'#ff6b5a',who:'Una gigante rossa',txt:'Carbonio più elio fa ossigeno. L\'ossigeno che respiri è stato forgiato in stelle esplose prima che nascesse il Sole.'},
+ {need:{O:1,He:1},make:'Ne',mev:4.7,T:'1 miliardo di °C',st:'#ff74c4',who:'Una supergigante',txt:'Ecco il neon, il gas delle insegne. Solo le stelle molto più grandi del Sole arrivano fin qui, e bruciano sempre più in fretta: l\'idrogeno dura milioni di anni, il neon circa un anno.'},
+ {need:{Ne:1,He:1},make:'Mg',mev:9.3,T:'1,5 miliardi di °C',st:'#a17dff',who:'Una supergigante',txt:'Magnesio: lo trovi nella clorofilla delle foglie verdi e nei fuochi d\'artificio bianchi.'},
+ {need:{Mg:1,He:1},make:'Si',mev:10,T:'2 miliardi di °C',st:'#5d86ff',who:'Una supergigante',txt:'Silicio, quello della sabbia e dei chip. Ormai ogni tappa dura pochi mesi.'},
+ {need:{Si:2},make:'Fe',mev:10.9,T:'3 miliardi di °C',st:'#9fe0ff',who:'Il cuore di una supergigante',txt:'Due silicio formano un nucleo di massa 56: nasce come nichel e poco dopo diventa ferro. Questa tappa dura circa un giorno. Il ferro sta in cima alla collina dell\'energia: oltre non si guadagna più niente.'},
+ {need:{Fe:1,He:1},end:1,T:'oltre 3 miliardi di °C',st:'#ffffff',who:'Il cuore di una supergigante'}];
+const N={g:'',F:null,R:null,raf:0};
+const nuc=()=>$('#nuc');
+function nIntro(){N.g='';cancelAnimationFrame(N.raf);
+ nuc().innerHTML=`<div class="lpi">${ch(bySym('Fe'),{big:1,joy:1})}<div><h2>Nucleo</h2><p>Al centro di ogni atomo c'è un nucleo fatto di <b class="pr">protoni</b> e <b class="ne">neutroni</b>. I protoni decidono che elemento è. Per trasformare un elemento in un altro bisogna cambiare il nucleo, in due modi.</p></div></div>
+ <div class="nug"><div class="ncard">${nuk('He',76)}<h3>Fusione</h3><p>Unisci nuclei leggeri come fanno le stelle, dall'idrogeno fino al ferro. Poi scopri cosa succede quando la stella non ce la fa più.</p><button class="btn" data-n="fu">Accendi una stella</button></div>
+ <div class="ncard">${nuk('U',76)}<h3>Fissione</h3><p>Spezza nuclei pesanti di uranio con un neutrone e guida una reazione a catena senza farla scappare.</p><button class="btn" data-n="fi">Guida il reattore</button></div></div>
+ <div class="hw"><h3>Perché tutte e due liberano energia?</h3>${hill()}<p>Più un nucleo sta in alto, più è solido: i suoi pezzi sono legati forte. In cima c'è il ferro. Unire nuclei leggeri (fusione) o spezzare quelli pesanti (fissione) porta verso il ferro, e la differenza si libera come energia.</p></div>`}
+
+// --- fusione ---
+function fStart(){N.g='fu';N.F={lv:0,mev:0,ph:'ask'};fLevel()}
+function fLevel(){const F=N.F,L=FU[F.lv],need=Object.entries(L.need).flatMap(([s,k])=>Array(k).fill(s));
+ const extra=[...new Set(['H','He',F.lv>0?FU[F.lv-1].make:'H'])].filter(s=>!L.need[s]||Object.keys(L.need).length>1).slice(0,2);
+ const all=shuf([...need,...extra]);F.pool=all.map((s,i)=>{const a=i/all.length*6.283+Math.random()*.4,r=36+Math.random()*6;return{s,id:i,x:50+r*Math.cos(a),y:50+r*Math.sin(a)*.86}});
+ F.got=[];F.ph='ask';fRender()}
+function fRender(){const F=N.F,L=FU[F.lv],el=s=>bySym(s).n,nova=F.ph==='nova';
+ const rec=Object.entries(L.need).map(([s,k])=>`<span class="rc">${k} × ${nuk(s,26)} ${iso(s)}</span>`).join('<i>+</i>');
+ let head,body,btn;
+ if(nova){head='Supernova!';body='Fondere il ferro non libera energia, la consuma. Senza più energia il cuore della stella crolla in meno di un secondo e la stella esplode: una supernova, che per qualche settimana brilla come miliardi di soli. Nell\'esplosione, e negli scontri tra stelle di neutroni, nascono gli elementi più pesanti del ferro, come l\'oro e l\'uranio.';
+  btn=`<button class="btn" data-n="fu">Accendi un'altra stella</button><button class="btn alt" data-n="fi">Prova la fissione</button>`}
+ else if(F.ph==='made'){head=`Ecco ${ART[L.make]}! +${String(L.mev).replace('.',',')} MeV`;body=L.txt;btn=`<button class="btn" data-n="next">${F.lv<FU.length-2?'Avanti':'Ultima tappa'}</button>`}
+ else{head=L.end?'Prova a fondere il ferro':`Crea ${ART[L.make]} ${iso(L.make)}`;body=`<span class="rcs">${rec}</span>${L.end?'Il ferro è in cima alla collina dell\'energia. Cosa succede se la stella prova ad andare oltre?':'Tocca i nuclei giusti per portarli nel cuore della stella.'}`;btn=''}
+ const core=nova?'':F.ph==='made'?`<div class="pop">${nuk(L.make,110)}<b>${iso(L.make)}</b></div>`:F.got.map(s=>nuk(s,ISO[s][0]>20?52:38)).join('');
+ nuc().innerHTML=`<div class="fz"><div class="chm${nova?' nova':''}" style="--st:${L.st}"><div class="glow"></div>
+ ${F.ph==='ask'?F.pool.filter(p=>!p.used).map(p=>`<button class="nb" data-id="${p.id}" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;animation-delay:-${(p.id*.7).toFixed(1)}s" aria-label="${el(p.s)} ${ISO[p.s][0]}">${nuk(p.s,ISO[p.s][0]>20?56:ISO[p.s][0]>3?44:26)}<b>${iso(p.s)}</b></button>`).join(''):''}
+ <div class="core${F.ph==='made'?' made':''}" id="core">${core}</div><p class="who">${L.who}</p></div>
+ <div class="fp"><p class="kick">Accendi una stella · tappa ${Math.min(F.lv+1,FU.length)} di ${FU.length}</p><h2>${head}</h2><p class="ft">${body}</p>
+ <div class="fst"><span>Temperatura<b>${L.T}</b></span><span>Energia liberata<b>${F.mev.toFixed(1).replace('.',',')} MeV</b></span></div>
+ ${nova?`<p class="kick">Elementi forgiati dalla tua stella</p><div class="frg">${['H','He','C','O','Ne','Mg','Si','Fe'].map(s=>ch(bySym(s))).join('')}<span>e nell'esplosione</span>${['Au','U'].map(s=>ch(bySym(s),{joy:1})).join('')}</div>`:''}
+ <div class="row">${btn}<button class="btn sm alt" data-n="home">Torna al Nucleo</button></div></div></div>`}
+function fTap(id){const F=N.F,L=FU[F.lv],p=F.pool[id];if(!p||p.used||F.ph!=='ask')return;
+ const left=k=>(L.need[k]||0)-F.got.filter(s=>s===k).length;
+ if(left(p.s)<=0){sKo();const b=nuc().querySelector(`[data-id="${id}"]`);b?.classList.add('no');setTimeout(()=>b?.classList.remove('no'),450);
+  say(L.need[p.s]?`Basta così: di ${bySym(p.s).n.toLowerCase()} ne servono ${L.need[p.s]}.`:`Qui ${bySym(p.s).n.toLowerCase()} non serve: guarda la ricetta.`);return}
+ p.used=1;F.got.push(p.s);beep(420+F.got.length*90,.1,'triangle',.05);
+ if(Object.keys(L.need).every(k=>left(k)===0)){
+  if(L.end){F.ph='nova';fRender();beep(90,1.2,'sawtooth',.06);setTimeout(()=>{sWin();burst($('.chm'))},700);return}
+  F.mev+=L.mev;F.ph='made';fRender();sOk();burst($('#core'))}else fRender()}
+
+// --- fissione ---
+function xDemo(){N.g='fi';cancelAnimationFrame(N.raf);
+ nuc().innerHTML=`<div class="fz"><div class="chm fis"><div class="xd" id="xd"><i class="nn" id="xn"></i><div class="xu" id="xu">${nuk('U',150)}<b>${iso('U')}</b></div></div></div>
+ <div class="fp"><p class="kick">Fissione · primo colpo</p><h2>Spezza l'uranio</h2><p class="ft" id="xt">Questo è un nucleo di uranio-235: 92 protoni e 143 neutroni, quasi troppi per stare insieme. Lancia un neutrone e guarda cosa succede.</p>
+ <div class="row" id="xb"><button class="btn" data-n="shot">Lancia un neutrone</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div></div></div>`}
+function xShot(){const n=$('#xn'),u=$('#xu');if(!n||n.classList.contains('go'))return;n.classList.add('go');beep(600,.15,'sine',.04);
+ setTimeout(()=>{beep(120,.5,'sawtooth',.06);u.outerHTML=`<div class="xf a">${nuk('Ba',112)}<b>${iso('Ba')}</b></div><div class="xf b">${nuk('Kr',94)}<b>${iso('Kr')}</b></div>${[0,1,2].map(i=>`<i class="nn out o${i}"></i>`).join('')}`;n.remove();burst($('#xd'));
+  $('#xt').innerHTML='Il neutrone ha reso l\'uranio instabile: si è spezzato in <b>bario</b> e <b>kripton</b> e ha lanciato <b>3 neutroni</b> nuovi. Ogni fissione libera circa 200 MeV, decine di milioni di volte più di una reazione chimica: un grammo di uranio dà l\'energia di circa 3 tonnellate di carbone. E quei 3 neutroni possono spezzare altri nuclei…';
+  $('#xb').innerHTML='<button class="btn" data-n="run">Accendi il reattore</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button>'},650)}
+// reattore: i neutroni spezzano l'uranio, ogni fissione ne libera 2-3, le barre li assorbono
+const RG={ok:[8,18],hot:30,max:50,win:25};// tarato con una simulazione: barre al 65-75% = zona verde, tutte fuori = circa 48
+function rStart(){N.g='fi';
+ nuc().innerHTML=`<div class="rx"><div class="rxh"><div><p class="kick">Guida il reattore</p><h2 id="rxs">Alza le barre per avviare la reazione</h2></div>
+ <div class="gg" role="meter" aria-label="Potenza" aria-valuemin="0" aria-valuemax="${RG.max}" id="gg"><div class="gz"></div><i id="ggn"></i><span>Potenza <b id="ggv">0</b> fissioni al secondo</span></div></div>
+ <canvas id="rxc"></canvas>
+ <div class="rxc"><label for="rxr">Barre di controllo<small>a destra le barre scendono e assorbono più neutroni</small></label><input type="range" id="rxr" min="0" max="100" value="90" aria-label="Quanto sono abbassate le barre di controllo, in percentuale"></div>
+ <div class="pg"><div class="pgb"><i id="rxp"></i></div><p>Tieni la potenza nella zona verde: <b id="rxk">0</b> su ${RG.win} secondi</p></div>
+ <p class="ft">Ogni fissione libera neutroni che ne provocano altre: è la <b>reazione a catena</b>. Le barre di controllo assorbono neutroni: abbassale se la potenza sale troppo, alzale se cala. Le barre si muovono piano, quindi gioca d'anticipo.</p>
+ <div class="row"><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div></div>`;
+ // il nocciolo vive in uno spazio fisso 800×400, poi si scala sullo schermo: stessa fisica su telefono e computer
+ const cv=$('#rxc'),w=800,h=400,cw=cv.clientWidth,d=(devicePixelRatio||1)*cw/w;cv.width=cw*(devicePixelRatio||1);cv.height=cv.width/2;cv.style.height=cw/2+'px';
+ const cols=8,rows=5,sites=[];for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)sites.push({x:(c+.5)/cols*w,y:(r+.5)/rows*h,cd:0});
+ const rods=[];for(let b=1;b<cols;b++)rods.push(b/cols*w);
+ N.R={w,h,d,sites,rods,ne:[],nb:[],fr:[],fl:[],fis:[],dep:.9,ok:0,hot:0,src:0,ph:'run',t:0,pw:0};N.raf=requestAnimationFrame(rLoop)}
+function rFis(R,s,now){s.cd=.7;R.fis.push(now);const k=Math.random()<.5?2:3;
+ for(let i=0;i<k;i++){const a=Math.random()*6.283;R.nb.push({x:s.x,y:s.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:2.6})}
+ const a=Math.random()*6.283;R.fr.push({x:s.x,y:s.y,vx:Math.cos(a)*60,vy:Math.sin(a)*60,t:0,c:'#ff9a5c'},{x:s.x,y:s.y,vx:-Math.cos(a)*70,vy:-Math.sin(a)*70,t:0,c:'#a98bff'});R.fl.push({x:s.x,y:s.y,t:0})}
+function rLoop(now){const R=N.R,cv=$('#rxc');if(!R||!cv||S.mode!=='nucleo'||R.ph!=='run'){N.raf=0;return}
+ const dt=Math.min(.05,(now-(R.t||now))/1000);R.t=now;R.gt=(R.gt||0)+dt;// tempo di gioco: la potenza non dipende dagli fps
+ const tgt=+$('#rxr').value/100;R.dep+=Math.max(-.35*dt,Math.min(.35*dt,tgt-R.dep));
+ R.src-=dt;if(R.src<=0){R.src=1.4;const a=Math.random()*6.283;R.ne.push({x:Math.random()*R.w,y:Math.random()*R.h,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:2.6})}// sorgente debole: il reattore non si spegne mai del tutto
+ R.sites.forEach(s=>s.cd=Math.max(0,s.cd-dt));const rh=R.dep*R.h;
+ // pareti riflettenti (il moderatore), ogni neutrone vive 2,6 s
+ R.ne=R.ne.filter(n=>{n.x+=n.vx*dt;n.y+=n.vy*dt;n.l-=dt;if(n.l<=0)return false;if(n.x<0||n.x>R.w)n.vx*=-1;if(n.y<0||n.y>R.h)n.vy*=-1;
+  if(n.y<rh&&R.rods.some(x=>Math.abs(n.x-x)<9))return false;
+  for(const s of R.sites)if(!s.cd&&(n.x-s.x)**2+(n.y-s.y)**2<256){rFis(R,s,R.gt);return false}return true});
+ R.ne=R.ne.concat(R.nb);R.nb=[];if(R.ne.length>500)R.ne.length=500;
+ R.fis=R.fis.filter(t=>R.gt-t<1);R.pw+=(R.fis.length-R.pw)*Math.min(1,dt*4);const p=R.pw;
+ const zone=p<RG.ok[0]?'low':p<=RG.ok[1]?'ok':p<RG.hot?'hot':'bad';
+ if(zone==='ok')R.ok+=dt;R.hot=zone==='bad'?R.hot+dt:0;
+ $('#ggn').style.left=Math.min(100,p/RG.max*100).toFixed(1)+'%';$('#ggv').textContent=Math.round(p);$('#gg').setAttribute('aria-valuenow',Math.round(p));
+ $('#rxp').style.width=Math.min(100,R.ok/RG.win*100).toFixed(1)+'%';$('#rxk').textContent=Math.floor(R.ok);
+ const msg={low:'Troppo debole: alza un po\' le barre',ok:'Perfetto: reazione a catena stabile',hot:'Si scalda! Abbassa le barre',bad:'Pericolo! Abbassa subito le barre'}[zone];const hs=$('#rxs');if(hs.textContent!==msg)hs.textContent=msg;hs.dataset.z=zone;
+ // disegno
+ const x=cv.getContext('2d');x.setTransform(R.d,0,0,R.d,0,0);x.fillStyle='#0b1533';x.fillRect(0,0,R.w,R.h);
+ x.fillStyle=`rgba(60,160,255,${Math.min(.45,p/60).toFixed(3)})`;x.fillRect(0,0,R.w,R.h);// il bagliore blu dell'acqua (effetto Čerenkov)
+ for(const s of R.sites){x.fillStyle=s.cd?`rgba(255,154,92,${(.25+s.cd).toFixed(2)})`:'#3fe0a0';x.beginPath();x.arc(s.x,s.y,s.cd?6:8,0,6.283);x.fill()}
+ R.fl=R.fl.filter(f=>(f.t+=dt)<.4);for(const f of R.fl){x.strokeStyle=`rgba(255,255,255,${(1-f.t/.4).toFixed(2)})`;x.lineWidth=2;x.beginPath();x.arc(f.x,f.y,8+f.t*60,0,6.283);x.stroke()}
+ R.fr=R.fr.filter(f=>(f.t+=dt)<.7);for(const f of R.fr){f.x+=f.vx*dt;f.y+=f.vy*dt;x.globalAlpha=1-f.t/.7;x.fillStyle=f.c;x.beginPath();x.arc(f.x,f.y,4,0,6.283);x.fill()}x.globalAlpha=1;
+ x.strokeStyle='#ffffffaa';x.lineWidth=1.5;x.fillStyle='#fff';for(const n of R.ne){x.beginPath();x.moveTo(n.x-n.vx*.04,n.y-n.vy*.04);x.lineTo(n.x,n.y);x.stroke();x.fillRect(n.x-1.5,n.y-1.5,3,3)}
+ for(const r of R.rods){x.fillStyle='#4a4470';x.fillRect(r-7,0,14,rh);x.fillStyle='#8d88b5';x.fillRect(r-7,Math.max(0,rh-6),14,6)}
+ if(R.hot>1.5){R.ph='scram';rEnd(false);return}if(R.ok>=RG.win){R.ph='won';rEnd(true);return}
+ N.raf=requestAnimationFrame(rLoop)}
+function rEnd(won){const b=nuc().querySelector('.rx');(won?sWin:sKo)();
+ const box=document.createElement('div');box.className='rxe';box.innerHTML=won?`<h2>Reattore stabile!</h2><p>Hai tenuto la reazione a catena sotto controllo per ${RG.win} secondi. In una centrale vera il calore delle fissioni scalda l'acqua intorno al combustibile, il vapore fa girare le turbine e le turbine producono elettricità.</p>`:`<h2>SCRAM!</h2><p>La potenza è salita troppo: le barre sono cadute tutte di colpo per sicurezza e il reattore si è spento. Si chiama SCRAM. Riprova abbassando le barre un attimo prima che la potenza salga.</p>`;
+ box.innerHTML+=`<div class="row"><button class="btn" data-n="run">${won?'Gioca ancora':'Riprova'}</button><button class="btn alt" data-n="fu">Prova la fusione</button></div>`;b.prepend(box);if(won)burst(box);box.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+function nClick(ev){const id=ev.target.closest('[data-id]');if(id&&N.g==='fu'){fTap(+id.dataset.id);return}
+ const a=ev.target.closest('[data-n]')?.dataset.n;if(!a)return;
+ if(a==='home')nIntro();if(a==='fu')fStart();if(a==='fi')xDemo();if(a==='shot')xShot();if(a==='run')rStart();
+ if(a==='next'){N.F.lv++;fLevel()}}
+
+const MODES=['esplora','caccia','lampo','nucleo'];
+function setMode(m){S.mode=m;document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.m===m;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ stage.hidden=m==='lampo'||m==='nucleo';lp.hidden=m!=='lampo';$('#nu').hidden=m!=='nucleo';
+ if(m==='nucleo'){if(!N.g)nIntro()}else{cancelAnimationFrame(N.raf);N.raf=0;if(N.g==='fi'&&N.R)nIntro()}
+ if(m!=='lampo'){L.on=0;clearInterval(L.iv)}else if(!L.on)lIntro();
+ if(m!=='esplora')stopPlay();
+ if(m==='caccia'&&!S.tgt)pick();
+ S.hov=0;drawBar();paint();drawHud();legend();count();save()}
+const route=()=>{const h=location.hash.slice(1);setMode(MODES.includes(h)?h:'esplora')};
+
+function bind(){
+ addEventListener('hashchange',route);
+ pt.addEventListener('click',ev=>{const b=ev.target.closest('.t[data-z]');if(!b)return;const z=+b.dataset.z;S.mode==='caccia'?guess(z):open(z)});
+ const hov=ev=>{const b=ev.target.closest('.t[data-z]');if(!b||S.mode!=='esplora')return;const z=+b.dataset.z;if(S.hov!==z){S.hov=z;hudE()}};
+ pt.addEventListener('pointerover',hov);pt.addEventListener('focusin',hov);
+ sc.addEventListener('pointerleave',()=>{if(S.hov&&S.mode==='esplora'){S.hov=0;hudE()}});
+ hud.addEventListener('click',ev=>{const a=ev.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  if(a==='card'){open(S.tgt);return}
+  if(a==='hint'&&S.hint<2){S.hint++;S.msg=''}
+  if(a==='skip'||a==='next'){S.last=S.tgt;S.tgt=0;pick()}
+  if(a==='again'){S.found={};S.tgt=0;S.last=0;pick()}
+  paint();drawHud();legend();count();save()});
+ bar.querySelector('.seg').addEventListener('click',ev=>{const l=ev.target.closest('[data-l]')?.dataset.l;if(!l||l===S.lens)return;stopPlay();S.lens=l;S.hov=0;drawBar();paint();drawHud();legend();save()});
+ ctl.addEventListener('input',ev=>{const t=ev.target;if(t.id==='rT'){S.T=tv(+t.value);upd()}if(t.id==='rY'){stopPlay();S.Y=+t.value;upd()}});
+ ctl.addEventListener('click',ev=>{const c=ev.target.closest('[data-t]');if(c){S.T=+c.dataset.t;$('#rT').value=vt(S.T);upd()}if(ev.target.closest('#play'))tPlay()});
+ leg.addEventListener('click',ev=>{const f=ev.target.closest('[data-f]')?.dataset.f;if(!f)return;S.fam=S.fam===f?'':f;S.hov=0;paint();legend();hudE();save()});
+ let armed=0;$('#rs').addEventListener('click',ev=>{const b=ev.currentTarget;if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='Ricomincia'},3000);b.textContent='Sicuro? Tocca ancora';return}clearTimeout(armed);armed=0;b.textContent='Ricomincia';S.found={};S.tgt=0;S.last=0;pick();paint();drawHud();legend();count();save()});
+ $('#nuc').addEventListener('click',nClick);
+ lpc.addEventListener('click',ev=>{if(ev.target.closest('[data-a="go"]'))lGo();const o=ev.target.closest('.op');if(o)lAns(+o.dataset.i)});
+ dlg.addEventListener('click',ev=>{if(ev.target===dlg){dlg.close();return}const d=ev.target.closest('[data-d]')?.dataset.d;if(d==='x')dlg.close();if(d==='p')open(S.sel>1?S.sel-1:118);if(d==='n')open(S.sel<118?S.sel+1:1);const v=ev.target.closest('[data-v]')?.dataset.v;if(v&&v!==A3.view){A3.view=v;open(S.sel)}const o=ev.target.closest('[data-o]');if(o)a3Focus(+o.dataset.o);if(ev.target.closest('[data-a3]'))a3Play()});
+ const snd=$('#snd');const sl=()=>{snd.classList.toggle('off',!S.snd);snd.setAttribute('aria-pressed',S.snd)};sl();
+ snd.addEventListener('click',()=>{S.snd=!S.snd;sl();save();if(S.snd)sOk()});
+ addEventListener('keydown',ev=>{
+  if(dlg.open){if(ev.key==='ArrowLeft')open(S.sel>1?S.sel-1:118);if(ev.key==='ArrowRight')open(S.sel<118?S.sel+1:1);return}
+  if(S.mode==='lampo'&&L.on&&/^[1-4]$/.test(ev.key))lAns(+ev.key-1);
+  if(S.mode==='caccia'&&ev.key==='Enter'&&S.ph!=='ask'&&!ev.target.closest('button')){S.last=S.tgt;S.tgt=0;pick();paint();drawHud();save()}});
+}
+
+function start(d){let sv={};try{sv=JSON.parse(localStorage.getItem(KEY))||{}}catch(x){}
+ Object.assign(S,sv,d&&typeof d==='object'?d:{});S.hov=0;
+ place();bind();route()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

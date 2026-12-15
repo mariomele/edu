@@ -115,6 +115,19 @@ def cover_candor(t):
             + bars +
             "</svg>")
 
+def cover_elementi(t):
+    # a corner of the periodic table at night: coloured tiles with eyes, hydrogen smiling
+    tiles = [(0,0,'#3cc7f5','H'),(1,1,'#ff6b5a','Li'),(2,1,'#ffa94d','Be'),(3,2,'#ffd84d','Fe'),(4,2,'#ffd84d','Cu'),(5,1,'#3cc7f5','O'),(6,1,'#5d86ff','F'),(7,0,'#a17dff','He'),(7,1,'#a17dff','Ne'),(5,2,'#b5e35a','Al'),(6,2,'#35d6a6','Si'),(1,2,'#ff6b5a','Na'),(2,2,'#ffa94d','Mg'),(0,3,'#ff74c4','La'),(1,3,'#e9a6ff','U')]
+    g = ''
+    for c, r, col, sym in tiles:
+        x, y = 28 + c*44, 40 + r*58
+        g += (f'<g transform="translate({x} {y})"><rect width="40" height="52" rx="9" fill="{col}"/>'
+              '<ellipse cx="13" cy="16" rx="4" ry="5" fill="#fff"/><ellipse cx="27" cy="16" rx="4" ry="5" fill="#fff"/><circle cx="14" cy="17" r="2.2" fill="#16122e"/><circle cx="28" cy="17" r="2.2" fill="#16122e"/>'
+              f'<text x="20" y="44" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="16" fill="#16122e">{sym}</text></g>')
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#15112f"/>' + g +
+            '<g transform="translate(306 248)" fill="none" stroke-width="5"><ellipse rx="44" ry="15" stroke="#3cc7f5"/><ellipse rx="44" ry="15" stroke="#ff74c4" transform="rotate(60)"/><ellipse rx="44" ry="15" stroke="#ffd84d" transform="rotate(-60)"/></g>'
+            '<circle cx="306" cy="248" r="10" fill="#ff6b5a"/></svg>')
+
 def cover_scacchi(t):
     # a 1-bit desktop window with the board in perspective and a knight in front
     P = lambda u, v: (200 + (u - 4) * 225 / (6 + v), 1680 / (6 + v) - 20)
@@ -150,6 +163,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('bias/', 'Il Luna Park della Mente', 'Il Professor Scorciatoia ti frega in quattro bancarelle: ancoraggio, effetto cornice, costi irrecuperabili, esca e gratis. Poi ti svela il trucco.', ['4 bancarelle', 'Kahneman', 'Ariely'], cover_bias),
       ('linguaggio/', 'Parole Storte', 'Un pappagallo direttore di giornale ti frega con le parole: falsi ricordi, domande guida, verità illusoria, eufemismi ed effetto Stroop. Poi ti mostra come.', ['5 pagine', 'Falsi ricordi', 'Ricerche vere'], cover_parole),
       ('candor/', 'Candor', 'Accendi la fotocamera o scegli un video: Candor impara com’è di solito un viso e mostra ogni cambiamento. Bugia o verità? Non si può dire, e ti spiega perché.', ['Fotocamera o video', 'Viso e voce', 'Niente bugie inventate'], cover_candor),
+      ('elementi/', 'Il Gioco degli Elementi', 'Tutti i 118 elementi come personaggi: esplora la tavola, trova chi parla negli indizi, guarda gli atomi in 3D, accendi una stella e guida un reattore.', ['118 elementi', 'Orbitali 3D', 'Fusione e fissione'], cover_elementi),
       ('mac/', 'Sala Giochi 1-bit', 'Tre giochi in bianco e nero come sui primi computer: scacchi che combattono, air hockey al bar e una fuga a colpi di spada.', ['Scacchi', 'Air hockey', 'Spade'], cover_scacchi)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
@@ -165,6 +179,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('bias/en/', "The Mind's Funfair", 'Professor Shortcut fools you at four booths: anchoring, framing, sunk costs, decoys and free. Then he reveals the trick.', ['4 booths', 'Kahneman', 'Ariely'], cover_bias),
       ('linguaggio/en/', 'Twisted Words', 'A parrot newspaper editor fools you with words: false memories, leading questions, illusory truth, euphemisms and the Stroop effect. Then he shows you how.', ['5 pages', 'False memories', 'Real research'], cover_parole),
       ('candor/en/', 'Candor', 'Turn on the camera or pick a video: Candor learns how a face usually looks and shows every change. Lie or truth? No one can tell, and it explains why.', ['Camera or video', 'Face and voice', 'No made-up lies'], cover_candor),
+      ('elementi/en/', 'The Elements Game', 'All 118 elements as characters: explore the table, find who is speaking in the clues, see atoms in 3D, light up a star and run a reactor.', ['118 elements', '3D orbitals', 'Fusion and fission'], cover_elementi),
       ('mac/?lang=en', '1-bit Game Room', 'Three black-and-white games as on the first computers: fighting chess, air hockey at the bar and a sword-fighting escape.', ['Chess', 'Air hockey', 'Swords'], cover_scacchi)]),
 }
 
@@ -260,4 +275,4 @@ if __name__ == '__main__':
     if out:
         (out / 'og-it.html').write_text(og(T['it'])); (out / 'og-en.html').write_text(og(T['en']))
     for f in ['index.html', 'en/index.html']:
-        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 10 and 'Ludendo docere' in s, f
+        s = (ROOT / f).read_text(); assert s.count('class="proj"') == len(T['it']['P']) and 'Ludendo docere' in s, f
