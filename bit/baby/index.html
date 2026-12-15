@@ -148,7 +148,7 @@ button:disabled{opacity:.5;cursor:default}
 .evts{display:flex;gap:8px}.evts:not(:has(.evt:not([hidden]))){display:none}
 .evt{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;border:4px solid var(--navy);border-radius:16px;background:var(--mint);font-size:20px;box-shadow:0 4px 0 var(--navy);animation:hop 1s var(--ease) infinite}
 .evt.alt{background:var(--lilac)}.evt svg{width:36px;height:40px;flex:none}.evt:hover,.evt:focus-visible{animation-play-state:paused}.evt:active{transform:translateY(4px);box-shadow:none}
-#mkin.gup{color:var(--grass-3)}#mkin.gdn{color:var(--coral)}
+#mkin.gup{color:var(--grass-3)}#mkin.gdn{color:var(--coral)}#mkin.pop{animation:pop .4s var(--spring)}
 .gbtn.alt.good,.gbtn.good{background:var(--mustard);animation:hop .8s var(--ease) infinite}.gbtn.good:hover{animation-play-state:paused}
 .pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.phd{grid-column:1/-1;margin:0;font-size:16px}.pay em{font-style:normal;font-size:14px;text-align:center;line-height:1.2}.pay small{font-size:13px}.pay b{font-size:17px}.pay b.gr{font-size:14px;font-weight:400}
 .pay span{display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:var(--white);font-size:18px}
@@ -178,6 +178,8 @@ button:disabled{opacity:.5;cursor:default}
 .shake{animation:shakeb .45s linear}
 @keyframes shakeb{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-2px)}}
 .zzz{font:700 34px var(--font);fill:var(--navy)}
+.plus.neg{fill:var(--coral)}.wremt{font:700 22px var(--font);fill:var(--white);paint-order:stroke;stroke:var(--navy);stroke-width:5px}#wremf{transition:transform .4s var(--ease)}
+#snd .vc{display:none}#snd[data-s="1"] .off,#snd[data-s="0"] .on,#snd[data-s="2"] .on,#snd[data-s="2"] .off{display:none}#snd[data-s="2"] .vc{display:inline}
 .flyer{position:fixed;left:0;top:0;z-index:12;pointer-events:none;width:64px;height:64px}
 .endrow{display:flex;align-items:center;gap:16px}
 .again{flex:none;width:clamp(84px,13vw,112px);aspect-ratio:1;border-radius:50%;border:4px solid var(--navy);display:grid;place-items:center;padding:0;box-shadow:0 6px 0 var(--navy);background:var(--mustard);animation:nudge 1.2s var(--ease) infinite}
@@ -275,7 +277,7 @@ dialog::backdrop{background:var(--shade)}
   <div class="count" id="count" aria-label="Monete"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><span class="cn"><b id="num">0</b><small id="rps"></small></span></div>
   <div class="wool" id="wool" aria-label="Lana"><svg viewBox="0 0 40 40" aria-hidden="true"><use id="wball" href="#ball" style="color:var(--lilac)"/></svg><b id="wnum">60</b><i class="wbar"><i id="wfill"></i></i></div>
   <button class="ib" id="alb" type="button" aria-label="Album dei calzini"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h5"/></svg></button>
-  <button class="ib" id="snd" type="button" aria-pressed="true" aria-label="Musica e suoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--navy)"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button>
+  <button class="ib" id="snd" type="button" data-s="1" aria-label="Musica, suoni e voce"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--navy)"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g><g class="vc"><path d="M15 7h7v6h-3l-2 2v-2h-2z" fill="var(--white)"/></g></svg></button>
  </div>
 
  <div class="board" id="board">
@@ -290,6 +292,7 @@ dialog::backdrop{background:var(--shade)}
     <g id="mkbox" role="button" tabindex="0" aria-label="Apri la borsa dei calzini" display="none"><rect x="520" y="36" width="140" height="108" fill="var(--clear)"/><g class="gb"><rect x="530" y="46" width="120" height="78" rx="10" fill="var(--white)" stroke="var(--navy)" stroke-width="4"/><path d="M544 108L566 90 584 100 606 72 636 62" fill="none" stroke="var(--grass-3)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M590 124V140M574 140H606" stroke="var(--navy)" stroke-width="5" stroke-linecap="round"/></g></g>
     <g id="grbox" role="button" tabindex="0" aria-label="Gioca con Grigio" display="none"><rect x="520" y="160" width="90" height="110" fill="var(--clear)"/><use class="gb" href="#grigio" x="528" y="170" width="74" height="88"/></g>
     <g id="gold"></g>
+    <g id="wrem" role="img" aria-label="Mondo rimasto" display="none"><use href="#globe" x="16" y="14" width="40" height="40"/><rect x="62" y="24" width="168" height="20" rx="10" fill="var(--white)" stroke="var(--navy)" stroke-width="3"/><rect id="wremf" x="64" y="26" width="164" height="16" rx="8" fill="var(--grass)" style="transform-origin:64px 34px"/><text id="wremt" x="240" y="41" class="wremt">100%</text></g>
     <!-- Bit: si tocca e lui lavora a maglia. Il bersaglio è più grande del disegno -->
     <g id="bitwrap"><g id="tap" role="button" tabindex="0" aria-label="Bit lavora">
      <rect x="150" y="190" width="270" height="270" fill="var(--clear)"/>
@@ -372,6 +375,8 @@ const SHOP=[
  {id:'basta',ico:'heart',vb:'0 0 40 36',cost:0,free:1}
 ];
 const GOAL=6000000,MILES=[50,500,5000,50000],TUTTO_AT=1500000;
+/* ai traguardi grandi Bit fa una domanda, per far pensare */
+const QUES={5000:'A chi servono tutti questi calzini?',50000:'Quanti calzini servono davvero a una persona?'};
 /* l'album: calzini con disegni diversi, si trovano nei regali; quello d'oro si prende al volo */
 const BASE='M12 2H28V28Q28 31 31 32L35 34Q40 37 37 43Q34 48 28 46L14 41Q9 39 11 33Z';
 const star=(x,y)=>'<path transform="translate('+x+' '+y+')" d="M0-4L1.2-1.2 4-1.2 1.8.6 2.6 4 0 2-2.6 4-1.8.6-4-1.2-1.2-1.2Z"/>';
@@ -390,7 +395,8 @@ document.getElementById('sprite').insertAdjacentHTML('beforeend',PAT.map(p=>'<sy
 /* nel conto finale: le cose del mondo che si possono comprare */
 const THINGS=[['lana','sheep','0 0 80 60'],['fab','flower','0 0 30 40'],['alberi','tree','0 0 60 90'],['giochi','swing','0 0 120 100'],['droni','kid','0 0 40 70'],['orsetto','teddy','0 0 60 66'],['tutto','globe','0 0 40 40']];
 const S0={sound:1};
-const fresh=()=>({socks:0,made:0,tap:1,x:1,auto:0,rob:0,own:{},seen:{},end:'',sound:S0.sound,taps:0,met:0,told:0,mile:0,
+const VER=1;
+const fresh=()=>({v:VER,socks:0,made:0,tap:1,x:1,auto:0,rob:0,own:{},seen:{},end:'',sound:S0.sound,taps:0,met:0,told:0,mile:0,
  wool:60,nw:0,wm:1,stock:0,pr:1,earn:0,wa:1,it:'',ph:0,out:0,gFrom:0,gNeed:10,gift:0,boost:0,album:['righe'],phase:1,rm:1,mkT:3,mkOn:0,gm:0,grT:2,grOn:0,no:{},mkB:0});
 let S=fresh();
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&typeof d.made==='number')S=Object.assign(fresh(),d)}catch(e){}
@@ -400,28 +406,28 @@ if(S.mkB){S.socks+=S.mkB;S.mkB=0}
 const PRODS={"calzini": {"n": "Calzini", "p": "calzini", "s": "calzino", "m": "lana", "g": "gomitolo", "gs": "gomitoli", "sym": null, "mat": null}, "mattoncini": {"n": "Mattoncini", "p": "mattoncini", "s": "mattoncino", "m": "plastica", "g": "blocco", "gs": "blocchi", "sym": "<rect x=\"5\" y=\"9\" width=\"10\" height=\"9\" rx=\"2\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"25\" y=\"9\" width=\"10\" height=\"9\" rx=\"2\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"2\" y=\"16\" width=\"36\" height=\"30\" rx=\"4\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><rect x=\"7\" y=\"21\" width=\"26\" height=\"4\" rx=\"2\" fill=\"var(--white)\" opacity=\".5\"/>", "mat": "<path d=\"M8 12L20 5L32 12V28L20 35L8 28Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M8 12L20 19L32 12M20 19V35\" fill=\"none\" stroke=\"var(--navy)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>"}, "biscotti": {"n": "Biscotti", "p": "biscotti", "s": "biscotto", "m": "farina", "g": "sacco", "gs": "sacchi", "sym": "<circle cx=\"20\" cy=\"27\" r=\"17\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\"/><circle cx=\"14\" cy=\"21\" r=\"2.6\" fill=\"var(--navy)\"/><circle cx=\"25\" cy=\"19\" r=\"2.2\" fill=\"var(--navy)\"/><circle cx=\"23\" cy=\"31\" r=\"2.6\" fill=\"var(--navy)\"/><circle cx=\"12\" cy=\"33\" r=\"2\" fill=\"var(--navy)\"/><circle cx=\"29\" cy=\"26\" r=\"1.8\" fill=\"var(--navy)\"/>", "mat": "<path d=\"M10 11Q6 24 8 34Q20 38 32 34Q34 24 30 11Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M10 11L14 4H26L30 11\" fill=\"none\" stroke=\"var(--navy)\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M15 22h10M15 27h10\" stroke=\"var(--white)\" stroke-width=\"3\"/>"}, "vestiti": {"n": "Vestiti", "p": "vestiti", "s": "vestito", "m": "stoffa", "g": "rotolo", "gs": "rotoli", "sym": "<path d=\"M13 12L2 18L6 27L10 25V41H30V25L34 27L38 18L27 12Q20 18 13 12Z\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"29\" width=\"14\" height=\"4\" rx=\"2\" fill=\"var(--white)\" opacity=\".6\"/>", "mat": "<rect x=\"4\" y=\"10\" width=\"26\" height=\"22\" rx=\"4\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\"/><ellipse cx=\"30\" cy=\"21\" rx=\"6\" ry=\"11\" fill=\"currentColor\" stroke=\"var(--navy)\" stroke-width=\"3\"/><ellipse cx=\"30\" cy=\"21\" rx=\"2\" ry=\"4\" fill=\"var(--navy)\"/><path d=\"M11 10v22M18 10v22\" stroke=\"var(--white)\" stroke-width=\"2\" opacity=\".7\"/>"}};
 const PR=()=>PRODS[S.it]||PRODS.calzini;
 const cap=w=>w[0].toUpperCase()+w.slice(1);
-function T(t){const p=PR();if(p===PRODS.calzini||typeof t!=='string')return t;
- return t.replace(/\b([Cc])alzin([oi])\b/g,(m,c,e)=>{const w=e==='o'?p.s:p.p;return c==='C'?cap(w):w}).replace(/\b([Gg])omitol([oi])\b/g,(m,c,e)=>{const w=e==='o'?p.g:p.gs;return c==='G'?cap(w):w}).replace(/\b([Ll])ana\b/g,(m,c)=>c==='L'?cap(p.m):p.m)}
+function T(t){const p=PR();if(typeof t!=='string')return t;if(p===PRODS.calzini)return t.replace('{in}','');
+ return t.replace('{in}',' e trasformarla in '+p.m).replace(/\b([Cc])alzin([oi])\b/g,(m,c,e)=>{const w=e==='o'?p.s:p.p;return c==='C'?cap(w):w}).replace(/\b([Gg])omitol([oi])\b/g,(m,c,e)=>{const w=e==='o'?p.g:p.gs;return c==='G'?cap(w):w}).replace(/\b([Ll])ana\b(?! delle pecore)/g,(m,c)=>c==='L'?cap(p.m):p.m)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const yes=id=>!!S.own[id];
 /* nel conto finale «tutto» prende anche quello che si era salvato */
 const gone=id=>yes(id)||yes('tutto');
 const pack=()=>Math.round(40*2**(S.nw/2))*S.wm;
 const turbo=()=>S.boost>0?2:1;
-/* calzini al secondo di un bambino che tocca svelto: serve a tarare regali e premi */
-const rate=()=>S.x*turbo()*(S.tap*2.5+S.auto);
+/* calzini al secondo di un bambino che tocca svelto (ogni tocco vale anche un decimo di secondo delle macchine): serve a tarare regali e premi */
+const rate=()=>S.x*turbo()*(S.tap*2.5+S.auto*1.25);
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>Math.floor(n).toLocaleString('it-IT');
 const col=()=>COLORS[Math.random()*COLORS.length|0];
 
 /* ===== suoni, voce, faccia ===== */
 let AC;
-function beep(f,d=.12,type='triangle',v=.15){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function beep(f,d=.12,type='triangle',v=.15){if(S.sound!==1)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const tune=n=>n.forEach((f,i)=>setTimeout(()=>beep(f,.18),i*120));
 /* musica: una ninna nanna pentatonica che cambia tono e passo a ogni livello; segue lo stesso tasto dei suoni */
 const SONG=[[0,2,4,7,4,2,0,-1],[4,7,9,7,4,2,4,-1],[0,4,7,9,7,4,2,0],[2,4,2,0,-3,0,2,-1]],MK={1:[60,92],2:[62,100],3:[65,108],4:[57,84]};
 let mg2,mt2=0,ms2=0;
-function music(){if(!S.sound){if(mg2)mg2.gain.setTargetAtTime(0,AC.currentTime,.3);return}
+function music(){if(S.sound!==1){if(mg2)mg2.gain.setTargetAtTime(0,AC.currentTime,.3);return}
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}if(AC.state!=='running'){AC.resume().catch(()=>{});return}
  if(!mg2){mg2=AC.createGain();mg2.gain.value=0;mg2.connect(AC.destination);mt2=AC.currentTime}
  mg2.gain.setTargetAtTime(.05,AC.currentTime,.4);const[key,bpm]=MK[S.phase]||MK[1],e=60/bpm/2,PT=[0,2,4,7,9];
@@ -451,13 +457,13 @@ const power=()=>S.auto*S.x;
 const crowdN=()=>Math.min(60,Math.round(Math.sqrt(power())*1.7));
 const factN=()=>S.phase<2?0:Math.max(1,Math.min(12,Math.round(Math.log2(Math.max(1,power()/10))*1.6)));
 let qLit=3;
-const wkey=()=>qLit+'|'+S.phase+'|'+crowdN()+'|'+factN()+'|'+S.end+'|'+Math.floor(Math.log2(1+S.made/20)*3);
+const wkey=()=>S.phase+'|'+crowdN()+'|'+factN()+'|'+S.end+'|'+Math.floor(Math.log2(1+S.made/20)*3);
 let worldKey='';
 function drawWorld(grow){
  const all=S.end==='tutto',P=S.phase,F=factN(),gr=id=>grow===id?' grow':'';let h='';worldKey=wkey();
  // il cielo: nel mondo diventa spazio con le stelle
  h+='<rect width="800" height="460" fill="'+(all?'var(--ash)':P>=3?'url(#space)':'url(#sky)')+'"/>';
- if(P>=3&&!all)for(let i=0;i<26;i++)h+='<circle class="twinkle" cx="'+(i*137%800)+'" cy="'+(8+i*61%190)+'" r="'+(i%3?1.6:2.6)+'" fill="var(--white)" style="animation-delay:-'+(i%7)*.3+'s"/>';
+ if(P>=3&&!all)for(let i=0;i<26;i++)h+='<circle class="'+(i%2?'':'twinkle')+'" cx="'+(i*137%800)+'" cy="'+(8+i*61%190)+'" r="'+(i%3?1.6:2.6)+'" fill="var(--white)" style="animation-delay:-'+(i%7)*.3+'s"/>';
  if(!all)h+='<circle cx="720" cy="'+(P>=3?56:72)+'" r="'+(P>=3?26:38)+'" fill="var(--sun)" stroke="var(--navy)" stroke-width="4"/>';
  if(P<3)h+='<g class="drift" fill="var(--white)" opacity="'+(all?.5:1)+'"><ellipse cx="160" cy="70" rx="50" ry="16"/><ellipse cx="196" cy="58" rx="30" ry="18"/><ellipse cx="440" cy="48" rx="56" ry="17"/><ellipse cx="476" cy="38" rx="32" ry="18"/></g>';
  if(all){h+='<path d="M0 300Q120 236 260 282T540 270T800 258V340H0z" fill="var(--dust)"/><rect y="312" width="800" height="148" fill="var(--dust)"/>';
@@ -483,7 +489,7 @@ function drawWorld(grow){
    const n=Math.min(3,Math.ceil(F/4));for(let k=0;k<n;k++)h+=use(k%2?'house':'factory',352+k*32,k%2?270:262,k%2?22:34,k%2?22:30,COLORS[(j+k)%6]);h+='</g>'}
   h+='</g>';
   // droni raccoglitori: smontano la Terra, i pezzetti volano su fino al rocchetto e diventano filo
-  if(P>=4){h+=use('spool',350,6,100,88);for(let k=0;k<26;k++){const x=40+k*29%720,y=250+k*17%50;h+='<rect class="suck" x="'+x+'" y="'+y+'" width="7" height="7" rx="2" fill="'+COLORS[k%6]+'" stroke="var(--navy)" stroke-width="1.5" style="--dx:'+(400-x-3)+'px;--dy:'+(60-y)+'px;animation-delay:-'+(k*.23).toFixed(2)+'s"/>'}
+  if(P>=4){h+=use('spool',350,6,100,88);for(let k=0;k<14;k++){const x=40+k*53%720,y=250+k*17%50;h+='<rect class="suck" x="'+x+'" y="'+y+'" width="7" height="7" rx="2" fill="'+COLORS[k%6]+'" stroke="var(--navy)" stroke-width="1.5" style="--dx:'+(400-x-3)+'px;--dy:'+(60-y)+'px;animation-delay:-'+(k*.23).toFixed(2)+'s"/>'}
    for(let k=0;k<12;k++)h+='<g class="hover" style="animation-delay:-'+k*.4+'s">'+use('harv',(20+k*64)%760,150+k*29%70,44,52)+'</g>'}
   h+='<ellipse cx="430" cy="490" rx="400" ry="130" fill="'+(P>=4?'var(--dust)':'var(--grass)')+'" stroke="var(--navy)" stroke-width="4"/>'}
  // calzini dappertutto: più ne fai, più coprono il mondo (sui tetti in città, ovunque nel mondo)
@@ -507,7 +513,7 @@ function drawWorld(grow){
  [[8,338],[90,362],[28,394]].forEach(([x,y],i)=>{h+='<g class="'+(yes('lana')?'shiver':'graze')+'" style="animation-delay:-'+i*.7+'s">'+use(yes('lana')?'sheepn':'sheep',x,y,80,60)+'</g>'});
  // la folla dei robottini: dietro gli amici di Bit, file sempre più lontane e piccole
  const extra=Math.max(0,crowdN()-S.rob);
- for(let k=0;k<extra;k++){const r=k/15|0,c=k%15,s=[34,28,24,20][r];h+='<g class="bob" style="animation-delay:-'+(k%5)*.2+'s">'+use(robSym(),356+c*29+(r%2)*14,352-r*22,s,s*1.18)+'</g>'}
+ for(let k=0;k<extra;k++){const r=k/15|0,c=k%15,s=[34,28,24,20][r];if(!c)h+=(k?'</g>':'')+'<g class="bob" style="animation-delay:-'+r*.3+'s">';h+=use(robSym(),356+c*29+(r%2)*14,352-r*22,s,s*1.18)}if(extra)h+='</g>';
  for(let i=0;i<S.rob;i++)h+='<g class="bob'+(grow==='robot'&&i===S.rob-1?' grow':'')+'" style="animation-delay:-'+i*.3+'s">'+use(robSym(),372+i*28,i%2?396:380,44,52)+'</g>';
  h+='</g>';
  // i droni: nel mondo ce ne sono sempre di più
@@ -515,7 +521,7 @@ function drawWorld(grow){
  // la gente esce dal banco con un calzino in mano, sempre di più; dopo gli ipnodroni ha gli occhi a spirale
  if(yes('pubblicita')){
   // la fila davanti al banco: più è lunga, più il prezzo piace (2 persone per ogni omino acceso nel pannello)
-  for(let k=qLit*2-1;k>=0;k--)h+='<g class="bob" style="animation-delay:-'+(k%4)*.3+'s">'+use(yes('droni')?'kidz':'kid',70+k*24,276,28,50,COLORS[(k+1)%6])+'</g>';
+  for(let k=9;k>=0;k--)h+='<g class="bob qk" data-k="'+k+'" display="'+(k<qLit*2?'inline':'none')+'" style="animation-delay:-'+(k%4)*.3+'s">'+use(yes('droni')?'kidz':'kid',70+k*24,276,28,50,COLORS[(k+1)%6])+'</g>';
   h+=use('stall',0,230,72,86);const nb=Math.min(16,2+Math.floor(Math.log2(Math.max(1,S.made/300))*2));
   for(let k=0;k<nb;k++)h+='<g class="march" style="animation-delay:-'+(k*16/nb).toFixed(1)+'s"><g class="bob" style="animation-delay:-'+(k%4)*.25+'s">'+use(yes('droni')?'kidz':'kid',0,286,24,42,COLORS[k%6])+use('sock',16,300,14,17,COLORS[(k+2)%6])+'</g></g>'}
  if(yes('razzo'))for(let k=0;k<3;k++)h+='<g class="launch" style="animation-delay:-'+(k*1.7).toFixed(1)+'s">'+use('rocket',120+k*250,300,40,60)+'</g>';
@@ -545,7 +551,7 @@ const pat=()=>'#p-'+S.album[Math.random()*S.album.length|0];
 function toPile(x,y){if(still()||flying>24)return;flying++;const [tx,ty]=pileTop,bx=tx+Math.random()*40-20,by=ty+Math.random()*20;
  const u=el('use',{href:pat(),x,y,width:30,height:38});$('fly').appendChild(u);
  const dx=bx-x,dy=by-y;u.animate([{transform:'translate(0,0)'},{transform:'translate('+dx/2+'px,'+(dy/2-110)+'px)'},{transform:'translate('+dx+'px,'+dy+'px)'}],{duration:600,easing:'ease-in'}).onfinish=()=>{u.remove();flying--}}
-function plus(n,x,y){if(still())return;const t=el('text',{x:x||330,y:y||250,class:'plus'});t.textContent='+'+fmt(n);
+function plus(n,x,y){if(still())return;const t=el('text',{x:x||330,y:y||250,class:'plus'+(n<0?' neg':'')});t.textContent=(n<0?'−':'+')+fmt(Math.abs(n));
  // più tocchi di fila, più il numero è grande e colorato
  if(!x){t.style.fontSize=(34+combo*3)+'px';if(combo>2)t.style.fill=COLORS[combo%6]}$('fly').appendChild(t);
  t.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate(20px,-70px)',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=()=>t.remove()}
@@ -554,7 +560,8 @@ const flash=()=>{const f=$('flash');f.classList.remove('on');void f.offsetWidth;
 const busy=()=>$('bub').classList.contains('on')||!!(window.speechSynthesis&&speechSynthesis.speaking)||!!document.querySelector('dialog[open]');
 function add(n,direct){if(yes('pubblicita')&&!direct)S.stock+=n;else{S.socks+=n;S.earn+=n}S.made+=n;drawPile();
  // traguardi: una festa piccola a 50, 500, 5000, 50000 calzini
- if(S.mile<MILES.length&&S.made>=MILES[S.mile]){const m=MILES[S.mile++];tune([784,988,1175]);confetti(24);if(!busy())say('sock',fmt(m)+' calzini!',1800)}}
+ if(S.mile<MILES.length&&S.made>=MILES[S.mile]){const m=MILES[S.mile++];tune([784,988,1175]);confetti(24);
+  if(QUES[m]){const go=()=>{if(S.end)return;if(busy())return setTimeout(go,500);say('sock',fmt(m)+' calzini! '+QUES[m],4600)};go()}else if(!busy())say('sock',fmt(m)+' calzini!',1800)}}
 /* ogni calzino usa un filo di lana: senza lana Bit si ferma */
 function produce(n){const got=Math.min(n,Math.floor(S.wool));S.wool-=got;if(got)add(got);
  if(S.wool<1&&!S.out){S.out=1;face('s');beep(220,.3,'square',.06);say('ball','La lana è finita! Compra un gomitolo qui sotto.',3000,'0 0 40 40');
@@ -589,7 +596,7 @@ function sleep(){sleeping=true;face('z');$('hint').removeAttribute('display');
 function wake(){lastAct=performance.now();if(!sleeping)return;sleeping=false;clearInterval(zzzT);face(S.out?'s':'n');if(S.taps>=3)$('hint').setAttribute('display','none')}
 function work(e){if(S.end)return;wake();const k=$('tap');k.classList.remove('do');void k.getBoundingClientRect();k.classList.add('do');
  const now=performance.now();combo=now-lastTap<450?Math.min(combo+1,12):0;lastTap=now;buzz(8);
- const got=produce(Math.max(1,Math.round(S.tap*S.x*turbo()*(1+combo*.08))));
+ const got=produce(Math.max(1,Math.round((S.tap+S.auto*.1)*S.x*turbo()*(1+combo*.08))));
  if(got){beep(440+combo*45,.08);plus(got);toPile(286,330);const [px,py]=e&&e.clientX!=null?svgPt(e):[300,330];burst(px,py,4+(combo>>1));
   if(combo===8){face('h');tune([880,1175]);burst(300,300,14)}}else{beep(200,.08,'square',.05);const w=$('wool');w.classList.remove('low');void w.offsetWidth;w.classList.add('low')}
  S.taps++;const c=$('count');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');drawCount();
@@ -630,9 +637,9 @@ function levelUp(ph){const L=LVN[ph],o=document.createElement('div');o.className
  o.querySelector('.rays').animate([{transform:'translate(-50%,-50%) rotate(0) scale(.3)'},{transform:'translate(-50%,-50%) rotate(120deg) scale(1)'}],{duration:2800,easing:'cubic-bezier(.2,.8,.2,1)'});
  o.querySelector('.lvc').animate([{transform:'scale(.1) rotate(-20deg)'},{transform:'scale(1.25) rotate(6deg)',offset:.25},{transform:'scale(.95) rotate(-2deg)',offset:.4},{transform:'scale(1)',offset:.55},{transform:'scale(1)',offset:.85},{transform:'translateY(-160px) scale(.4)'}],{duration:2800,easing:'ease-in-out'});
 }
-function checkPhase(){const ph=yes('atomi')?4:yes('droni')?3:yes('fab')?2:1;if(ph<=S.phase)return;S.phase=ph;levelUp(ph);drawWorld();shake();
+function checkPhase(){const ph=yes('atomi')?4:yes('droni')?3:yes('fab')?2:1;if(ph<=S.phase)return;S.phase=ph;if(ph===4)S.m4=S.made;levelUp(ph);drawWorld();shake();
  if(!still())$('world').animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:1400,easing:'cubic-bezier(.2,.8,.2,1)'});
- const go=()=>{if(busy())return setTimeout(go,400);tune([523,659,784,1046,1318]);say(ph===2?'house':ph===3?'globe':'harv',ph===2?'Siamo cresciuti! Ora facciamo calzini per tutta la città.':ph===3?'Ora i calzini arrivano in tutto il mondo!':'I droni smontano il mondo pezzetto per pezzetto. Anche gli atomi diventano filo!',3600,ph===2?'0 0 30 30':ph===3?'0 0 40 40':'0 0 60 70')};setTimeout(go,3400)}
+ const go=()=>{if(busy())return setTimeout(go,400);tune([523,659,784,1046,1318]);say(ph===2?'house':ph===3?'globe':'harv',(ph===2?'Siamo cresciuti! Ora facciamo calzini per tutta la città.':ph===3?'Ora i calzini arrivano in tutto il mondo!':'I droni smontano il mondo pezzetto per pezzetto. Anche gli atomi diventano filo!')+(yes('pubblicita')?' Ora c’è più gente: prova ad alzare il prezzo!':''),4600,ph===2?'0 0 30 30':ph===3?'0 0 40 40':'0 0 60 70')};setTimeout(go,3400)}
 
 /* ===== il negozio ===== */
 /* il negozio ha tre gruppi: materiali (da dove viene la stoffa), macchine (chi lavora), avventure (borsa, tornei, ipnodroni, la fine) */
@@ -659,7 +666,7 @@ function drawPanel(){const p=$('panel');
  $('evMk').hidden=!S.mkOn;$('evGr').hidden=!S.grOn;$('prz').hidden=!yes('pubblicita');if(yes('pubblicita')){const a=String(S.pr),b=fmt(S.stock);if($('pval').textContent!==a){$('pval').textContent=a;$('pvl').setAttribute('aria-label','Prezzo: '+a+' monete');$('pdn').disabled=S.pr<=1}const ra=demand()/Math.max(.5,realRate,S.auto*S.x*turbo()),k=ra>1.4?'lo':ra<.6?'hi':'ok',lit=Math.max(1,Math.min(5,Math.round(ra*2.5))),
   m=T(k==='lo'?'Troppo basso: comprano tutti, ma guadagni poco. Premi +':k==='hi'?'Troppo caro: pochi in fila, '+b+' calzini fermi. Premi −':'Prezzo giusto! Bella fila al banco.');
   if($('pmsg').textContent!==m){$('pmsg').textContent=m;$('pmsg').className='pmsg '+k}
-  if($('ppl').dataset.n!=lit){$('ppl').dataset.n=lit;qLit=lit;$('ppl').querySelectorAll('svg').forEach((e,i)=>e.classList.toggle('on',i<lit));$('ppl').setAttribute('aria-label',lit+' persone su 5 vogliono comprare')}}
+  if($('ppl').dataset.n!=lit){$('ppl').dataset.n=lit;qLit=lit;document.querySelectorAll('#world .qk').forEach(g=>g.setAttribute('display',g.dataset.k<lit*2?'inline':'none'));$('ppl').querySelectorAll('svg').forEach((e,i)=>e.classList.toggle('on',i<lit));$('ppl').setAttribute('aria-label',lit+' persone su 5 vogliono comprare')}}
  // la fila dei regali
  const n=S.gift?10:Math.min(10,Math.floor((S.made-S.gFrom)/S.gNeed*10));
  if(n!==lastSlot){const sl=p.querySelectorAll('.slots svg');sl.forEach((e,i)=>e.classList.toggle('on',i<n||(i===10&&S.gift)));
@@ -686,7 +693,7 @@ function flyIn(id){if(still())return;const src=document.querySelector('.card[dat
  const x0=a.left+a.width/2-32,y0=a.top+a.height/2-32,x1=b.left+b.width*.62-32,y1=b.top+b.height*.45-32;
  f.animate([{transform:'translate('+x0+'px,'+y0+'px) scale(1)'},{transform:'translate('+(x0+x1)/2+'px,'+(Math.min(y0,y1)-120)+'px) scale(2)'},{transform:'translate('+x1+'px,'+y1+'px) scale(.4)',opacity:.2}],{duration:650,easing:'ease-in-out'}).onfinish=()=>f.remove()}
 /* le cose del mondo: prima di prenderle Bit chiede «posso?», e il no si può dire davvero */
-const ASK={lana:['sheep','0 0 80 60','Posso prendere tutta la lana delle pecore? Avranno freddo.','Le pecore tengono la loro lana.'],
+const ASK={lana:['sheep','0 0 80 60','Posso prendere tutta la lana delle pecore{in}? Avranno freddo.','Le pecore restano calde e morbide.'],
  fab:['flower','0 0 30 40','Posso costruire una fabbrica sul prato? I fiori spariranno.','Il prato resta pieno di fiori.'],
  alberi:['tree','0 0 60 90','Posso tagliare tutti gli alberi per fare più calzini?','Gli alberi restano dove sono.'],
  giochi:['swing','0 0 120 100','Posso mettere una fabbrica al posto dell’altalena?','L’altalena resta ai bambini.'],
@@ -720,9 +727,14 @@ function buy(id,ok){const it=SHOP.find(i=>i.id===id);if(S.end||!it||myst(it))ret
  const w=!!ASK[id];tune(w?[392,349,330]:[523,659,784,1046]);buzz(40);if(!w)flash();
  drawWorld(id);drawLights();drawCount();drawPanel();face(w?'s':'h');say('sock',it.ok,3200);checkPhase();save()}
 
+/* livello 4, come l'atto finale di Paperclips: il mondo rimasto scende mentre i droni smontano tutto */
+function drawRem(){const on=S.phase>=4;$('wrem').setAttribute('display',on?'inline':'none');if(!on)return;
+ const r=S.end==='tutto'?0:Math.round(100-90*Math.min(1,(S.made-(S.m4||0))/Math.max(1,GOAL-(S.m4||0)))),t=r+'%';
+ if($('wremt').textContent!==t){$('wremt').textContent=t;$('wremf').style.transform='scaleX('+r/100+')';$('wrem').setAttribute('aria-label','Mondo rimasto: '+t)}}
+
 /* ===== i finali ===== */
 function doom(){S.end='tutto';wake();shake();$('giftbox').setAttribute('display','none');hideGames();$('gold').innerHTML='';const w=$('world');w.style.opacity=0;
- setTimeout(()=>{drawWorld();drawLights();w.style.opacity=1;face('s');tune([392,349,330,262]);
+ setTimeout(()=>{drawWorld();drawLights();drawRem();w.style.opacity=1;face('s');tune([392,349,330,262]);
   say('sock','Ecco: tutto è diventato calzini. Tantissimi calzini... ma niente più prato, alberi, altalena e Orsetto.',4800);setTimeout(showEnd,4800)},400);save()}
 function enough(){S.end='basta';$('giftbox').setAttribute('display','none');hideGames();$('gold').innerHTML='';drawWorld();drawLights();face('h');tune([523,659,784,1046,784,1046]);say('heart','Va bene! Basta così.',2600,'0 0 40 36');confetti(60);
  setTimeout(showEnd,2600);save()}
@@ -740,31 +752,32 @@ function drawEnd(){const p=$('panel');if(p.dataset.q==='e'||!S.shown)return;p.da
  $('again').onclick=restart}
 const HELLO='Ciao! Sono Bit. Toccami e facciamo calzini! Ogni calzino usa un po’ di lana.';
 function restart(){S=Object.assign(fresh(),{sound:S.sound,it:S.it,album:S.album});wake();acc=sellAcc=0;goldT=hintT=20;madeLog.length=earnLog.length=0;qLit=3;$('panel').dataset.q='';shelfKey='';$('hint').removeAttribute('display');$('giftbox').setAttribute('display','none');hideGames();face('n');$('bub').classList.remove('on');
- drawWorld();drawLights();drawPanel();drawCount();say('sock',HELLO,4000);save()}
+ drawWorld();drawLights();drawPanel();drawCount();drawRem();say('sock',HELLO,4000);save()}
 
 /* ===== la borsa: metti dentro i calzini, riprendili quando la linea è in alto ===== */
 const hideGames=()=>['mkbox','grbox'].forEach(i=>$(i).setAttribute('display','none'));
 let mk=null;
 function showMk(){S.mkOn=1;$('mkbox').removeAttribute('display');tune([523,784]);if(!busy())say('chart','La borsa è aperta! Toccala.',2400,'0 0 40 40')}
 function openMk(){if(!S.mkOn||S.end||mk)return;wake();S.mkOn=0;$('mkbox').setAttribute('display','none');
- mk={p:1,h:[1],inv:0,basis:0,gain:0,t:0,at:0,ph:Math.random()*6.3};drawMk();try{$('mkt').showModal()}catch(e){mk=null;return}speak('Metti le monete quando la linea è in basso. Riprendile quando è in alto. Se sbagli, puoi perderne un po’.');
+ mk={p:1,h:[1],inv:0,basis:0,gain:0,last:null,t:0,at:0,ph:Math.random()*6.3};drawMk();try{$('mkt').showModal()}catch(e){mk=null;return}speak('Metti le monete quando la linea è in basso. Riprendile quando è in alto. Se sbagli, puoi perderne un po’.');
  // il prezzo fa onde: aspettare non basta, conviene mettere in basso e prendere in alto
  mk.iv=setInterval(()=>{mk.t++;mk.p=Math.max(.3,1+.4*Math.sin(mk.t/8+mk.ph)+(Math.random()-.5)*.1);mk.h.push(mk.p);if(mk.h.length>50)mk.h.shift();drawMk();if(mk.t>=96)$('mkt').close()},250)}
 const mkVal=()=>Math.floor(mk.inv*mk.p);
 // quanto vale in tempo di lavoro: si capisce se conviene
 const secs=n=>{const r=Math.max(1,earnRate||rate());const t=Math.round(n/r);return t<2?'un attimo':t<90?t+' secondi':Math.round(t/60)+' minuti'};
 function mkPut(){if(!mk||S.socks<2)return;const n=Math.ceil(S.socks/2);S.socks-=n;mk.basis+=n;S.mkB=mk.basis;mk.inv+=n/mk.p;mk.at=mk.p;beep(520,.08);drawCount();drawMk()}
-function mkTake(){if(!mk||!mk.inv)return;const v=mkVal(),g=v-mk.basis;S.socks+=v;mk.gain+=g;mk.inv=0;mk.basis=0;S.mkB=0;beep(g>=0?880:240,.12);drawCount();drawMk()}
+function mkTake(){if(!mk||!mk.inv)return;const v=mkVal(),g=v-mk.basis;S.socks+=v;mk.gain+=g;mk.last=g;mk.inv=0;mk.basis=0;S.mkB=0;beep(g>=0?880:240,.12);drawCount();drawMk();
+ const b=$('mkin');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');speak(g>0?'Hai guadagnato '+fmt(g)+' monete!':g<0?'Hai perso '+fmt(-g)+' monete.':'Pari: né guadagnato, né perso.')}
 function drawMk(){const h=mk.h,lo=Math.min(...h,mk.at||h[0])*.95,hi=Math.max(...h,mk.at||h[0])*1.05,Y=v=>(132-(v-lo)/(hi-lo||1)*124).toFixed(1),X=i=>(4+i*292/49).toFixed(1);
  const up=h.length<2||h[h.length-1]>=h[h.length-2],x=X(h.length-1),y=Y(h[h.length-1]);
  $('mkchart').innerHTML=(mk.inv?'<path d="M0 '+Y(mk.at)+'H300" stroke="var(--navy)" stroke-width="2" stroke-dasharray="8 6"/>':'')
   +'<polyline points="'+h.map((v,i)=>X(i)+','+Y(v)).join(' ')+'" fill="none" stroke="'+(up?'var(--grass-3)':'var(--coral)')+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'
   +'<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+(up?'var(--grass-3)':'var(--coral)')+'" stroke="var(--navy)" stroke-width="3"/>';
- const gn=mk.inv?mkVal()-mk.basis:0;$('mkin').textContent=mk.inv?(gn>=0?'+':'−')+fmt(Math.abs(gn)):'';$('mkin').className=gn>0?'gup':gn<0?'gdn':'';
+ const gn=mk.inv?mkVal()-mk.basis:0,sh=mk.inv?gn:mk.last;$('mkin').textContent=sh==null?'':(sh>=0?'+':'−')+fmt(Math.abs(sh));$('mkin').classList.toggle('gup',sh>0);$('mkin').classList.toggle('gdn',sh<0);
  $('mktake').classList.toggle('good',gn>0);
- const tx=!mk.inv?(mk.gain?'Hai già '+(mk.gain>0?'guadagnato ':'perso ')+fmt(Math.abs(mk.gain))+'. Rimetti dentro quando la linea scende!':'Metti dentro le monete quando la linea è in basso.'):gn>0?'Sale! Se prendi ora guadagni '+fmt(gn)+' monete.':gn<0?'Scende. Può risalire, o scendere ancora: nessuno lo sa.':'Ora aspetta che la linea salga sopra la riga.';if($('mktxt').textContent!==tx)$('mktxt').textContent=tx;$('mkbar').style.transform='scaleX('+(1-mk.t/96).toFixed(3)+')';
+ const tx=!mk.inv?(mk.last==null?'Metti dentro le monete quando la linea è in basso.':mk.last>0?'Hai guadagnato '+fmt(mk.last)+' monete! Rimetti dentro quando la linea scende.':mk.last<0?'Hai perso '+fmt(-mk.last)+' monete. Rimetti dentro quando la linea è in basso.':'Pari: né guadagnato, né perso.'):gn>0?'Sale! Se prendi ora guadagni '+fmt(gn)+' monete.':gn<0?'Scende. Può risalire, o scendere ancora: nessuno lo sa.':'Ora aspetta che la linea salga sopra la riga.';if($('mktxt').textContent!==tx)$('mktxt').textContent=tx;$('mkbar').style.transform='scaleX('+(1-mk.t/96).toFixed(3)+')';
  $('mkput').disabled=S.socks<2;$('mktake').disabled=!mk.inv}
-function closeMk(){if(!mk)return;clearInterval(mk.iv);if(mk.inv)mkTake();const g=mk.gain,touched=mk.h.length&&(g||mk.basis||mk.at);mk=null;S.mkT=20+Math.random()*15;
+function closeMk(){if(!mk)return;clearInterval(mk.iv);if(mk.inv)mkTake();const g=mk.gain,touched=mk.h.length&&(g||mk.basis||mk.at);mk=null;S.mkT=20+Math.random()*15;if(g){plus(g,120,90);const c=$('count');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
  if(g>0){face('h');tune([523,659,784,1046]);say('chart','Hai guadagnato '+fmt(g)+' monete: come '+secs(g)+' di lavoro!',3600,'0 0 40 40')}
  else if(g<0){face('s');say('chart','Hai perso '+fmt(-g)+' monete... La borsa a volte scende.',3600,'0 0 40 40');setTimeout(()=>face('n'),3600)}
  else say('chart',touched?'Pari! Né guadagnato, né perso.':'La prossima volta metti dentro qualche moneta!',3000,'0 0 40 40');save()}
@@ -801,8 +814,9 @@ function openAlbum(){$('acount').textContent=S.album.length+' su '+PAT.length;
 
 /* ===== il tempo: robot e fabbriche lavorano da soli, il turbo scade, il calzino d'oro passa ===== */
 let earnRate=0,acc=0,vis=0,sellAcc=0,hintT=20;
-// più alto il prezzo, molta meno gente compra: il prezzo migliore è a metà (2-3 monete), troppo alto rende meno
-const demand=()=>(yes('droni')?3:2)*rate()/S.pr**1.5;
+// più alto il prezzo, molta meno gente compra. A ogni livello c'è più gente: il prezzo giusto passa da 2 a 3, 4, 5 monete
+const DK=[0,2.8,5.2,8,11];
+const demand=()=>DK[S.phase]*rate()/S.pr**1.5;
 function sell(){if(!yes('pubblicita'))return;sellAcc+=demand()*.1;const n=Math.min(Math.floor(sellAcc),Math.floor(S.stock));if(n>0){sellAcc-=n;S.stock-=n;S.socks+=n*S.pr;S.earn+=n*S.pr}if(sellAcc>S.stock+1)sellAcc=0;
  // due consigli di Bit, pochi in tutto: troppa roba ferma o tutto venduto subito
  if((hintT-=.1)<=0&&S.ph<6&&!busy()){hintT=30;if(S.stock>demand()*15){S.ph++;say('stall',T('Tanti calzini fermi al banco! Abbassa il prezzo.'),3000,'0 0 80 96')}else if(S.stock<2&&S.pr<9&&S.made>400){S.ph++;say('stall','Li comprano tutti subito! Prova ad alzare il prezzo.',3000,'0 0 80 96')}}}
@@ -822,7 +836,7 @@ setInterval(()=>{if(S.end)return;
  if((goldT-=.1)<=0&&S.made>20){goldT=18+Math.random()*22;spawnGold()}
  // la prima volta che puoi comprare, Bit te lo fa notare
  if(!S.told&&S.socks>=8){S.told=1;say('hand','Guarda sotto! Con le monete puoi comprare.',2800,'0 0 40 48')}
- speedTick();drawCount();drawPanel()},100);
+ speedTick();drawCount();drawPanel();drawRem()},100);
 setInterval(save,1000);
 
 $('tap').addEventListener('pointerdown',e=>{e.preventDefault();work(e)});
@@ -838,8 +852,11 @@ $('aclose').addEventListener('click',()=>$('album').close());
 $('askyes').onclick=()=>answer(1);$('askno').onclick=()=>answer(0);$('ask').addEventListener('close',()=>{asking=''});
 // iOS e Chrome accendono l'audio solo dopo un tocco: lo si sblocca al primo
 const unlock=()=>{if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}};['pointerdown','keydown'].forEach(t=>addEventListener(t,unlock,true));
-$('snd').addEventListener('click',()=>{S.sound=S.sound?0:1;music();$('snd').setAttribute('aria-pressed',!!S.sound);if(!S.sound&&window.speechSynthesis)speechSynthesis.cancel();else beep(660);save()});
-$('snd').setAttribute('aria-pressed',!!S.sound);
+// per chi non sa leggere la voce è tutto: il tasto spegne prima musica ed effetti, poi anche la voce
+const SNDL=['Tutto spento','Musica, suoni e voce','Solo la voce'];
+const sndShow=()=>{$('snd').dataset.s=S.sound;$('snd').setAttribute('aria-label',SNDL[S.sound])};
+$('snd').addEventListener('click',()=>{S.sound=S.sound===1?2:S.sound===2?0:1;music();sndShow();if(!S.sound&&window.speechSynthesis)speechSynthesis.cancel();else if(S.sound===2)speak('Solo la voce.');else beep(660);save()});
+sndShow();
 
 // testi fissi della pagina: si tengono gli originali per poter cambiare prodotto quante volte si vuole
 const STAT=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/alzin|omitol|[Ll]ana/.test(n.nodeValue))STAT.push([n,'t',n.nodeValue]);
@@ -851,17 +868,17 @@ const TOOLS={mattoncini:'<path d="M22 32L44 3" stroke="var(--navy)" stroke-width
  vestiti:'<path d="M22 32L48 -2" stroke="var(--navy)" stroke-width="4" stroke-linecap="round"/><path d="M22 32L48 -2" stroke="var(--white)" stroke-width="1.5" stroke-linecap="round"/><path d="M46 1Q58 12 49 22T56 40" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round"/>'};
 function applyProd(){const p=PR();document.querySelectorAll('.tool').forEach(t=>t.innerHTML=TOOLS[S.it]||TOOL0);$('sock').innerHTML=p.sym||SYM0[0];$('ball').innerHTML=p.mat||SYM0[1];STAT.forEach(([e,k,v])=>k==='t'?e.nodeValue=T(v):e.setAttribute('aria-label',T(v)));document.title=T(TITLE0);shelfKey='';lastW='';}
 function openProd(){$('pgrid').innerHTML=Object.entries(PRODS).map(([k,v])=>'<button class="gbtn" type="button" data-p="'+k+'" aria-pressed="'+(PR()===v)+'"><svg viewBox="0 0 40 50" aria-hidden="true">'+(v.sym||SYM0[0]).replace(/currentColor/g,'var(--coral)')+'</svg>'+v.n+'</button>').join('');
- $('pgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.it=b.dataset.p;applyProd();$('prod').close();tune([523,659,784]);say('sock','Ora facciamo calzini!',2400);save()});
+ $('pgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.it=b.dataset.p;applyProd();$('prod').close();tune([523,659,784]);say('sock',S.made?'Ora facciamo calzini!':HELLO,S.made?2400:4000);save()});
  if($('album').open)$('album').close();$('prod').showModal()}
 $('chg').addEventListener('click',openProd);$('pclose').addEventListener('click',()=>$('prod').close());
 applyProd();
-drawWorld();drawLights();drawCount();
+drawWorld();drawLights();drawCount();drawRem();
 if(!S.it&&!S.made)setTimeout(openProd,600);
 if(S.taps>=3)$('hint').setAttribute('display','none');
 if(S.gift)$('giftbox').removeAttribute('display');
 if(S.mkOn&&!S.end)$('mkbox').removeAttribute('display');if(S.grOn&&!S.end)$('grbox').removeAttribute('display');
 if(S.end){face(S.end==='tutto'?'s':'h');S.shown=1;drawPanel()}
-else{drawPanel();if(!S.made)say('sock',HELLO,4000)}
+else{drawPanel();if(!S.made&&S.it)say('sock',HELLO,4000)}
 window.__bit={showMk,showGr,mkPut,mkTake,play,sleep,wake,S:()=>S,work,add,buy,restart,openGift,spawnGold};
 </script>
 </body>
