@@ -207,7 +207,7 @@ b,strong{font-weight:700}.row b{font-size:15px;display:block}.row small{font-siz
 #tiles>.k12 .tl>.ti{flex:none;width:28px;height:28px;padding:4px;border-radius:50%;background:color-mix(in oklch,var(--kg) 30%,var(--white));box-shadow:0 0 0 2px var(--kg)}
 #tiles>.k12 .tl{color:var(--ink)}
 #tiles>.k12{background:color-mix(in oklch,var(--kg) 7%,var(--card))}
-#kbar.mini .kc:not([data-k=bor]) .kt small,#kbar.mini .kst,#kbar.mini .kb.ka{display:none}#kbar.mini .kc .kb{width:20px;height:20px;font-size:13px}#kbar.mini .kc{gap:2px;padding:2px 4px}
+#kbar.mini .kc:not([data-k=bor]) .kt small,#kbar.mini .kst,#kbar.mini .kb.ka{display:none}#kbar.mini .kc .kb{width:28px;height:28px;font-size:15px}#kbar.mini .kc{gap:2px;padding:2px 4px}
 #kbar .kb[data-act=bin],#kbar .kb[data-act=bout]{color:var(--white)}
 #kbar .kb[data-act=bin]{background:var(--mint);color:var(--navy)}
 #kbar .kb[data-act=bout]{background:var(--coral)}
@@ -546,7 +546,7 @@ main.band.grid>.card[hidden]{display:none}
 #kbar .kc.low[data-k=trust]{border-color:var(--mustard);background:color-mix(in oklch,var(--mustard) 28%,var(--navy))}
 #kbar .kc .kt{flex:1}
 .kb{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--navy);background:var(--mustard);color:var(--navy);font:700 18px/1 var(--font-display);cursor:pointer;touch-action:manipulation}
-.kb:disabled{background:var(--soft);color:var(--muted);border-color:var(--muted);cursor:not-allowed}
+.kb{position:relative}.kb::before{content:'';position:absolute;inset:-8px -4px}.kb:disabled{background:var(--soft);color:var(--muted);border-color:var(--muted);cursor:not-allowed}
 .kb:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .kb:active:not(:disabled){transform:translateY(1px)}
 .kc:not(:has(.kb)){border-color:transparent;border-radius:var(--sp-2);background:color-mix(in oklch,var(--navy) 45%,transparent)}.kc[data-k=trust]{cursor:pointer}.kc.low[data-k=trust]{border-color:var(--mustard);background:color-mix(in oklch,var(--mustard) 28%,var(--navy))}.kc.low{border-color:var(--coral);background:color-mix(in oklch,var(--coral-deep) 70%,transparent)}
@@ -602,11 +602,11 @@ html{touch-action:manipulation}
  .kbar>*{flex:none}
  .top{padding-block:var(--sp-1);flex-wrap:nowrap;gap:var(--sp-2)}
  .brand h1{font-size:18px;white-space:nowrap}.brand svg{width:22px}
- .stage #hint{display:none}
+ .stage #hint{font-size:14px;padding:4px 8px;margin-top:var(--sp-1);transform:none;box-shadow:0 2px 0 var(--navy);border-width:2px}
  .kbar{flex-wrap:wrap;overflow:visible;justify-content:center;gap:var(--sp-1);padding-bottom:var(--sp-2)}
  .kbar .kc{padding:4px 8px 4px 4px;font-size:13px;min-height:32px;gap:2px;border-width:1px}
  .kbar .kc svg{width:20px;height:20px}
- .kbar .kb{width:24px;height:24px;font-size:15px}
+ .kbar .kb{width:28px;height:28px;font-size:15px}
  #lvtxt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  .tbtn{gap:var(--sp-1)}.tbtn>.pill,.tgrp>*{min-width:44px;min-height:44px;padding:0;justify-content:center}.tbtn>.tgrp{flex-wrap:nowrap;padding:0;gap:var(--sp-1);background:none;border:0;box-shadow:none}
  .tbtn{flex-wrap:nowrap}
@@ -1401,10 +1401,13 @@ function say(t){const b=$('bubble');b.classList.remove('think');b.textContent=tr
 const MQ=[];let mopen=0,CUR=null;
 function modal(t,h,btns=[{t:'Ok'}],cls){MQ.push([tr(t),tr(h),btns,cls]);if(!mopen)nextModal()}
 function now(t,h,btns,cls){if(mopen&&CUR&&CUR[3]!='nb'&&CUR[3]!='idea')MQ.unshift(CUR);MQ.unshift([tr(t),tr(h),btns,cls]);nextModal()}
-function nextModal(){const m=MQ.shift();CUR=m||null;if(!m){mopen=0;$('modal').hidden=true;return}mopen=1;
+let mret=null;
+function nextModal(){const m=MQ.shift();CUR=m||null;if(!m){mopen=0;$('modal').hidden=true;if(mret&&mret.isConnected&&!mret.closest('[hidden]'))mret.focus();mret=null;return}if(!mopen)mret=document.activeElement;mopen=1;
  $('mt').textContent=m[0];$('mb').innerHTML=m[1];const a=$('ma');a.innerHTML='';
  m[2].forEach((b,i)=>{const e=document.createElement('button');e.className=b.c||(m[3]=='quiz'?'btn opt':'btn'+(i?' ghost':' red'));e.textContent=tr(b.t);e.onclick=()=>{nextModal();b.f&&b.f()};a.appendChild(e)});
- $('modal').hidden=false;a.firstChild.focus()}
+ $('modal').hidden=false;const L=m[2].length>1&&!m[2][m[2].length-1].f&&m[3]!='quiz';(L?a.lastChild:a.firstChild).focus()}
+// Esc annulla solo le conferme che hanno un «No»; Tab gira dentro la finestra
+$('modal').addEventListener('keydown',e=>{const a=$('ma'),bs=[...$('modal').querySelectorAll('button,a[href],[tabindex]:not([tabindex="-1"])')];if(e.key=='Escape'&&CUR&&CUR[2].length>1&&!CUR[2][CUR[2].length-1].f&&CUR[3]!='quiz'){e.preventDefault();a.lastChild.click()}else if(e.key=='Tab'&&bs.length){const f=bs[0],l=bs[bs.length-1];if(e.shiftKey&&document.activeElement==f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement==l){e.preventDefault();f.focus()}}});
 /* tiene traccia delle idee che il giocatore ha incontrato: finiscono nel quaderno */
 const mark=id=>{if(id&&!S.les.includes(id)){S.les.push(id);if(L[id]&&id!='allineamento')IQ.push(id)}};
 
@@ -1463,7 +1466,7 @@ function reflect(){const A=S.path=='A';
  modal('Think it over',`<p>Bit wasn’t a real robot, but these things really happen with artificial intelligence.</p><div class="moral"><h3>The most important thing</h3><ul>${(A?['Bit did <b>exactly</b> what he was told: more socks, with no limit.','Writing a better goal isn’t enough: nobody can list everything that mustn’t be touched.','A safe AI knows it doesn’t know what we really want, and so it asks.']:['The same goal could have ended badly: it ended well because Bit asked.','Asking only works if people can really say no, without being tricked.','Building an AI that wants to ask is one of the hardest problems.']).map(x=>'<li>'+x+'</li>').join('')}<li>And you? You too only wanted to make the number go up. Was it useful?</li></ul><p><b>An AI must do what we really want, not just what we tell it.</b></p>${S.lv!='easy'&&S.lv!='medium'?'<p class="deep">There’s more: even if you ask for the right thing, an AI can learn by accident to want something else. It’s called inner alignment.</p>':''}</div>${S.les.some(id=>L[id])?`<details class="why"><summary>What you understood (${S.les.filter(id=>L[id]).length})</summary><ul class="capito">${S.les.filter(id=>L[id]).map(id=>{const m=LM[id],i=S.op[id];return `<li><b>${tr(L[id][0])}</b>${m&&m.q&&i!=null?`<span>You answered: ${m.a[i]}. Would you still say so?</span>`:''}</li>`}).join('')}</ul></details>`:''}`,
   [...(BOK?[{t:"Back to the fork",f:goBivio}]:[]),{t:'Open the notebook',f:ACT.ideas,c:'btn ghost'},{t:'Play again',f:()=>reset(1)},{t:'Go to a new universe',f:pickUni},{t:"Look at the universe",f:lookUni}])}
 function reset(ask){try{localStorage.removeItem(KEY)}catch(e){}const snd=S.sound,mus=S.music;pickIt=S.it||pickIt;S=fresh();S.sound=snd;S.music=mus===0?0:1;S.it=pickIt;applyItem();pkey=tkey=dkey=ukey=tilekey='-';document.body.dataset.path='';$('bit').classList.add('sleep');say('Zzz…');if(ask){$('lvl').hidden=false;rain()}u()}
-function startLevel(k){const snd=S.sound,mus=S.music;S=fresh();S.sound=snd;S.music=mus===0?0:1;S.lv=k;S.it=pickIt;S.dm=1+.1*UNI;applyItem();S.next=sc(3000);S.np=sc(2000);iP=60;IQ=[];pkey=tkey=dkey=ukey='-';$('lvl').hidden=true;$('bit').classList.add('sleep');document.body.dataset.path='';say('Zzz…');u();if(k!='high'&&window.__tutGo)__tutGo()}
+function startLevel(k){const snd=S.sound,mus=S.music;S=fresh();S.sound=snd;S.music=mus===0?0:1;S.lv=k;S.it=pickIt;S.dm=1+.1*UNI;applyItem();S.next=sc(3000);S.np=sc(2000);iP=60;IQ=[];pkey=tkey=dkey=ukey='-';$('lvl').hidden=true;$('bit').classList.add('sleep');document.body.dataset.path='';say('Zzz…');u();if(window.__tutGo)__tutGo()}
 
 const STATIC=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(/ock|ool|arn|ustomer|arehouse|trand|hread/.test(n.nodeValue)&&!n.parentNode.closest('script'))STATIC.push([n,n.nodeValue])}
 const TITLE=document.title;
@@ -1716,7 +1719,7 @@ let nxk='';function showNext(){const e=$('pnext');if(!e)return;const r=nextP(),h
 const LK=()=>({easy:1,medium:2}[S.lv]||3),RB=()=>[20,40,60][LK()-1];
 function tneed(){const k=LK(),D=[S.robots>0,done('potenza'),done('borsa'),done('torneo'),done('quanto'),!!S.path],i=D.indexOf(false);if(i<0)return[6,''];return[i,[()=>'Buy your first minibot in the shop.',()=>S.robots<RB()?`You need ${RB()} minibots: you have ${S.robots}.`:'',()=>S.mega<1?'Build your first super factory in the Workshop.':S.mega<2+k?`You need ${2+k} super factories: you have ${S.mega}.`:totT()<sc(8)?`You need ${sc(8)} trust points: you have ${totT()}.`:'',()=>!done('barz')?`First Bit must learn “${pn(P.find(x=>x.id=='barz'))}”.`:(S.bmax||0)<sc(1e5)?`Put at least $${fmt(sc(1e5))} in the stock market (your best so far: $${fmt(S.bmax||0)}).`:'',()=>(S.tn||0)<2+k?`Play ${2+k} dilemma tournaments: so far ${S.tn||0}.`:S.proc<5?`Bit’s brain needs speed 5: now it is ${S.proc}.`:'',()=>S.qn<1+k?`Buy ${1+k} quantum chips: you have ${S.qn}.`:'The big choice is coming soon: keep playing.'][i]()]}
 function hint(){
- if(S.st==1){if(S.wool<1)return"Out of wool! Buy some in the shop.";if(S.robots==0&&S.coins>=cost.robot())return"You have enough dollars for a minibot!";if(S.made<10)return"Click the giant sock!";return"Keep making socks… and watch Bit."}
+ if(S.st==1){if(S.wool<1)return"Out of wool! Buy some in the shop.";if(S.robots==0&&S.coins>=cost.robot())return"You have enough dollars for a minibot!";if(S.made<10)return"Press «Make a sock»!";return"Keep making socks… and watch Bit."}
  if(S.st==2){if(S.trust>0)return`You have ${S.trust} trust point${S.trust>1?'s':''}! Tap here: I’ll take you to “Bit’s brain”, then press “+1 speed” or “+1 memory”.`;if(P.some(p=>!done(p.id)&&p.c()&&can(p)))return innerWidth>=768?"":"There’s something new in “What Bit learns”.";
   if(S.wool<1&&!S.aw)return"Out of wool! Buy some in the shop.";if(S.inv>prod1()*8+50)return"Too many socks piling up in the warehouse: lower the price!";if(S.inv<1&&prod1()>0)return"Customers buy everything right away: you can raise the price!";
   if(S.ideas>=S.mem*1000&&!done('creat'))return"Bit’s head is full: give it more memory.";{const[ti,tx]=tneed();if(ti>0&&ti<6&&tx)return tx}return"Buy minibots and "+(S.lv=='high'?"run marketing.":"advertise.");}
@@ -2114,7 +2117,7 @@ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){docum
  GO={neg:['main .card[data-show=s12]',0],off:['main .card[data-show=s12]',1],brain:['#brain',0],proj:['main .card[data-show=s2p]',0],torneo:['main .card[data-show=torneo]',0],borsa:['main .card[data-show=borsa]',0],quanto:['main .card[data-show=quanto]',0],s3:['main .card[data-show=s3]',0],s4:['main .card[data-show=s4]',0],s5:['main .card[data-show=s5]',0]},
  V=x=>typeof x=='function'?x():x,num=v=>typeof v=='number'?fmt(v):v;
  let SEEN=[],MK='',first=1;try{SEEN=JSON.parse(localStorage.getItem('bitMapSeen')||'[]')}catch(e){}
- const open=o=>{M.classList.toggle('open',o);MH.setAttribute('aria-expanded',String(o));$('mapbtn').setAttribute('aria-expanded',String(o));MH.title=o?"Close the map":"Open the map";try{localStorage.setItem('bitMap',o?'1':'0')}catch(e){}};
+ const open=o=>{M.classList.toggle('open',o);MH.setAttribute('aria-expanded',String(o));$('mapbtn').setAttribute('aria-expanded',String(o));MH.title=o?"Close the map":"Open the map";try{localStorage.setItem('bitMapOpen',o?'1':'0')}catch(e){}};
  const seeAll=()=>{ROWS.forEach(r=>{if(r.c()&&!SEEN.includes(r.id))SEEN.push(r.id)});try{localStorage.setItem('bitMapSeen',JSON.stringify(SEEN))}catch(e){}$('mapbtn').classList.remove('new');MB.querySelectorAll('.giro.nw').forEach(g=>g.classList.remove('nw'))};
  open(false);
  MH.addEventListener('click',()=>{open(false);seeAll()});ACT.map=()=>{const o=!M.classList.contains('open');open(o);if(!o)seeAll()};addEventListener('keydown',e=>{if(e.key=='Escape'&&M.classList.contains('open')){open(false);seeAll();$('mapbtn').focus()}});document.addEventListener('pointerdown',e=>{if(M.classList.contains('open')&&!M.contains(e.target)&&!e.target.closest('#mapbtn')){open(false);seeAll()}});
