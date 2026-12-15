@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Giochi da quaderno · giochi matematici con carta e penna</title>
-<meta name="description" content="Giochi matematici per due persone, da fare con carta e penna o su questo schermo. Ispirati a Math Games with Bad Drawings di Ben Orlin.">
+<title>Giochi da quaderno · giochi matematici in due e da soli</title>
+<meta name="description" content="Giochi matematici per due persone, con carta e penna o su questo schermo, e giochi da soli in cui la matematica batte l'intuito.">
 <meta name="theme-color" content="#fbfaf4">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mariomele.github.io/edu/mathgames/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mariomele.github.io/edu/mathgames/">
-<meta property="og:title" content="Giochi da quaderno"><meta property="og:description" content="Giochi matematici per due persone, con carta e penna o su schermo. Ispirati a Math Games with Bad Drawings di Ben Orlin.">
+<meta property="og:title" content="Giochi da quaderno"><meta property="og:description" content="Giochi matematici per due persone, con carta e penna o su schermo, e giochi da soli in cui la matematica batte l'intuito.">
 <meta property="og:image" content="https://mariomele.github.io/edu/mathgames/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -151,6 +151,31 @@ button{font:inherit;color:inherit;cursor:pointer}
 .matita{stroke:var(--line);fill:none}
 .scritta{font-family:var(--font-display);stroke:none;text-anchor:middle;dominant-baseline:central}
 
+/* solo games: no scoreboard, their controls live inside the sheet */
+.solo .gioc,.solo #t-azzera{display:none}
+.solo .tabellone{grid-template-columns:minmax(0,1fr)}
+.solo .timbro{top:auto;bottom:14px}
+.pannello{display:grid;gap:var(--space-md);margin-top:var(--space-md)}
+.pannello p{margin:0}
+.scelte{display:flex;flex-wrap:wrap;gap:var(--space-sm)}
+.scelte .btn{white-space:normal;text-align:left}
+.btn.giusto{background:var(--p1-bg);border-color:var(--p1);color:var(--p1)}
+.btn.sbagliato{background:var(--p2-bg);border-color:var(--p2);color:var(--p2)}
+.btn:disabled{cursor:default;opacity:.6;transform:none}
+.schede{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--space-md)}
+.schede button{border:2px solid var(--line);background:var(--sheet);border-radius:99px;padding:6px 14px;font-weight:800;min-height:40px}
+.schede button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+.grande{font:400 clamp(24px,3.4vw,32px)/1.15 var(--font-display);margin:0}
+.spiega{border-left:4px solid var(--p2);padding-left:var(--space-md)}
+.barra{--c:var(--p1);display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:var(--space-sm);align-items:center;font-size:15px}
+.barra>span:first-child{font-weight:800}
+.barra i{display:block;height:20px;border:2px solid var(--ink);border-radius:99px;background:var(--sheet);overflow:hidden}
+.barra i b{display:block;height:100%;width:0;background:var(--c);transition:width .9s var(--ease-out)}
+.barra>span:last-child{font:400 22px var(--font-display);text-align:right}
+.cursore{display:grid;gap:var(--space-xs)}
+.cursore input{width:100%;accent-color:var(--p2);min-height:32px}
+.campo-num{font:inherit;width:8em;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--sheet);min-height:44px}
+
 footer{border-top:2px solid var(--line);padding:var(--space-lg) 0 var(--space-xl);color:var(--soft);font-size:15px}
 footer p{margin:0 0 var(--space-xs)}
 
@@ -188,13 +213,18 @@ footer p{margin:0 0 var(--space-xs)}
     <header class="hero">
       <h1>Giochi da quaderno</h1>
       <svg class="sotto mano" viewBox="0 0 420 18" aria-hidden="true"><path d="M4 12 C 90 4, 180 16, 270 8 S 380 6, 416 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-      <p>Giochi matematici per due persone. Basta un foglio a quadretti e una penna, oppure questo schermo passato di mano in mano. Regole che si spiegano in un minuto, idee che durano molto di più.</p>
-      <p class="nota">Ispirati al libro <cite>Math Games with Bad Drawings</cite> di Ben Orlin. I disegni sono storti apposta.</p>
+      <p>Giochi matematici in due, con un foglio a quadretti e una penna oppure con questo schermo passato di mano in mano. E giochi da fare da soli, in cui la matematica batte l'intuito. Regole che si spiegano in un minuto, idee che durano molto di più.</p>
+      <p class="nota">I giochi in due sono ispirati al libro <cite>Math Games with Bad Drawings</cite> di Ben Orlin. I disegni sono storti apposta.</p>
     </header>
 
     <section class="sezione" aria-labelledby="h-giochi">
-      <h2 id="h-giochi">Scegli un gioco</h2>
+      <h2 id="h-giochi">In due</h2>
       <ul class="giochi" id="lista"></ul>
+    </section>
+
+    <section class="sezione" aria-labelledby="h-solo">
+      <h2 id="h-solo">Da solo, contro l'intuito</h2>
+      <ul class="giochi" id="lista-solo"></ul>
     </section>
 
   </div>
@@ -231,7 +261,9 @@ footer p{margin:0 0 var(--space-xs)}
 /* Registry: every file in games/ calls GIOCHI.push({...}). To add a game: write games/nome.js and add its <script> below.
  * A game is { id, nome, frase, chips:[], disegno:'<svg…>', regole:[], perche, avvio(svgRoot, ui) }.
  * Optional opzioni:[{id,testo}] become checkboxes; avvio gets them as opz[id] = true/false.
- * ui: turno(0|1), dici(testo), punti([a,b]), fine(testo: 'Vince Blu!' | 'Vince Rosso!' | 'Pareggio!'). Players: 0 = Blu, 1 = Rosso. */
+ * ui: turno(0|1), dici(testo), punti([a,b]), fine(testo: 'Vince Blu!' | 'Vince Rosso!' | 'Pareggio!'). Players: 0 = Blu, 1 = Rosso.
+ * Solo games set solo:true (no scoreboard) and invito:'first headline'; they use ui.titolo(testo), ui.dici, ui.fine(stamp text)
+ * and put their HTML controls in svg.parentNode (the sheet), built with H(). */
 window.GIOCHI = [];
 const NS = 'http://www.w3.org/2000/svg';
 /* S('line',{x1:..},parent) → creates an SVG element */
@@ -248,6 +280,15 @@ window.mossa = (g, label, fn) => {
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } });
 };
 window.NOMI = ['Blu', 'Rosso'];
+/* H('button',{className:'btn',textContent:'Ok',onclick},parent) → creates an HTML element */
+window.H = (tag, props = {}, parent) => {
+  const n = Object.assign(document.createElement(tag), props);
+  if (parent) parent.appendChild(n);
+  return n;
+};
+/* random integer in [a, b] and a shuffled copy, shared by the solo games */
+window.caso = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+window.mescola = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = caso(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 </script>
 <script src="games/polpo-quadrato.js"></script>
 <script src="games/neutrone.js"></script>
@@ -262,9 +303,17 @@ window.NOMI = ['Blu', 'Rosso'];
 <script src="games/buco-nero.js"></script>
 <script src="games/ordine-e-caos.js"></script>
 <script src="games/maiale.js"></script>
+<script src="games/banco-di-bayes.js"></script>
+<script src="games/ninfea.js"></script>
+<script src="games/fermi.js"></script>
+<script src="games/hotel-infinito.js"></script>
+<script src="games/grafico-bugiardo.js"></script>
+<script src="games/cifrario.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-$('lista').innerHTML = GIOCHI.map(g => `<li class="gioco"><a href="#${g.id}">${g.disegno}<div><h3>${g.nome}</h3><p>${g.frase}</p><ul class="chips">${g.chips.map(c => `<li>${c}</li>`).join('')}</ul></div><span class="vai" aria-hidden="true">Gioca →</span></a></li>`).join('');
+const voce = g => `<li class="gioco"><a href="#${g.id}">${g.disegno}<div><h3>${g.nome}</h3><p>${g.frase}</p><ul class="chips">${g.chips.map(c => `<li>${c}</li>`).join('')}</ul></div><span class="vai" aria-hidden="true">Gioca →</span></a></li>`;
+$('lista').innerHTML = GIOCHI.filter(g => !g.solo).map(voce).join('');
+$('lista-solo').innerHTML = GIOCHI.filter(g => g.solo).map(voce).join('');
 
 let attuale = null;
 // wins per game, kept on this device
@@ -296,16 +345,17 @@ const ui = {
     $('foglio').firstChild?.setAttribute('data-turno', p);
   },
   dici(s) { $('t-msg').textContent = s; },
+  titolo(s) { stato('p0', s); },
   punti(pt) { [0, 1].forEach(i => { const el = $('g' + i).querySelector('.pt'); el.hidden = false; el.textContent = pt[i]; }); },
   fine(s) {
     // shortcut: the winner is read from the text ("Vince Blu!"); a text naming nobody is a draw
-    const w = [0, 1].find(i => s === `Vince ${NOMI[i]}!`) ?? -1;
+    const w = attuale.solo ? -1 : [0, 1].find(i => s === `Vince ${NOMI[i]}!`) ?? -1;
     stato('fine', s);
     [0, 1].forEach(i => { $('g' + i).classList.remove('attivo'); $('g' + i).classList.toggle('vince', i === w); });
     $('foglio').firstChild?.removeAttribute('data-turno');
-    if (w >= 0) {
-      (vittorie[attuale.id] ??= [0, 0])[w]++; salva(); mostraVittorie();
-      const t = document.createElement('div'); t.className = 'timbro'; t.style.setProperty('--c', `var(--p${w + 1})`); t.textContent = s;
+    if (w >= 0 || attuale.solo) {
+      if (w >= 0) { (vittorie[attuale.id] ??= [0, 0])[w]++; salva(); mostraVittorie(); }
+      const t = document.createElement('div'); t.className = 'timbro'; t.style.setProperty('--c', `var(--p${w >= 0 ? w + 1 : 2})`); t.textContent = s;
       $('foglio').appendChild(t);
     }
     $('t-ricomincia').classList.add('forte'); $('t-ricomincia').textContent = 'Un\'altra partita';
@@ -318,13 +368,14 @@ function avvia(g) {
   mostraVittorie();
   $('t-ricomincia').classList.remove('forte'); $('t-ricomincia').textContent = 'Ricomincia';
   const svg = S('svg', { viewBox: g.viewBox, role: 'group', 'aria-label': 'Tavolo di gioco: ' + g.nome }, $('foglio'));
-  ui.turno(0);
+  $('tavolo').classList.toggle('solo', !!g.solo);
+  if (g.solo) { [0, 1].forEach(i => $('g' + i).classList.remove('attivo')); ui.titolo(g.invito || ''); } else ui.turno(0);
   g.avvio(svg, ui, Object.fromEntries([...$('t-opz').querySelectorAll('input')].map(i => [i.name, i.checked])));
 }
 function rotta() {
   const g = GIOCHI.find(x => x.id === location.hash.slice(1));
   $('indice').hidden = !!g; $('tavolo').hidden = !g;
-  if (!g) { attuale = null; document.title = 'Giochi da quaderno · giochi matematici con carta e penna'; return; }
+  if (!g) { attuale = null; document.title = 'Giochi da quaderno · giochi matematici in due e da soli'; return; }
   attuale = g;
   document.title = g.nome + ' · Giochi da quaderno';
   $('t-nome').textContent = g.nome;
