@@ -199,7 +199,7 @@ select:focus-visible, .chk input:focus-visible { outline: 3px solid var(--color-
 .sparks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--space-xs); }
 .spark .bh { display: flex; justify-content: space-between; gap: var(--space-xs); }
 .spark canvas { display: block; width: 100%; height: 72px; }
-.vend { display: flex; justify-content: center; }
+.vend { display: flex; }
 .note.tip { max-width: 46ch; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule); color: var(--color-ink); }
 @media (max-width: 40rem) { .vend { display: none; } }
 .assess, .assess > div { display: grid; gap: var(--space-sm); align-content: start; }
@@ -217,6 +217,19 @@ select:focus-visible, .chk input:focus-visible { outline: 3px solid var(--color-
 #sAsk li { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 2.5rem; }
 .lie { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-top: var(--space-sm); font-weight: 600; }
 .assess .pill { font-size: var(--text-sm); }
+.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); max-width: 60rem; text-align: left; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-sm); align-content: start; padding: var(--space-md); border-radius: var(--radius-stock); background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.steps li::before { content: counter(s); grid-row: 1 / 3; font-size: var(--text-3xl); font-weight: 600; line-height: 1; }
+.steps b { font-size: var(--text-md); line-height: 1.25; } .steps span { font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 48rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); } .steps li { padding: var(--space-sm) var(--space-md); } }
+#setup { position: absolute; z-index: 1; top: var(--space-md); left: var(--space-md); display: grid; gap: var(--space-xs); justify-items: start; }
+#setup[hidden] { display: none; }
+#setup ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2xs); }
+#setup li { display: flex; align-items: center; gap: var(--space-xs); color: var(--color-muted); }
+#setup li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: var(--radius-pill); box-shadow: inset 0 0 0 2px var(--color-muted); }
+#setup li.ok { color: var(--color-ink); font-weight: 600; }
+#setup li.ok::before { content: "✓"; display: grid; place-content: center; background: var(--color-mint-deep); color: var(--color-card); box-shadow: none; font-size: var(--text-sm); }
+@media (max-width: 40rem) { #setup { position: static; } }
 #ask { position: absolute; z-index: 1; top: var(--space-md); left: 50%; translate: -50% 0; width: max-content; max-width: 88%; padding: var(--space-xs) var(--space-lg) var(--space-sm); border-radius: var(--radius-card); background: var(--color-accent); text-align: center; pointer-events: none; }
 @media (max-width: 40rem) { #ask { position: static; translate: none; width: auto; max-width: none; } }
 #ask[hidden] { display: none; }
@@ -248,6 +261,9 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
 
   <div class="desk" id="con">
     <div class="col">
+    <div id="setup" class="card" hidden><h3>Preparati</h3>
+      <ul><li id="k1">Una sola persona inquadrata</li><li id="k2">Viso abbastanza vicino</li><li id="k3">Abbastanza luce sul viso</li><li id="k4">Di’ «ciao»: ti sento</li></ul>
+      <button class="btn btn--small" id="skip">Comincia lo stesso</button></div>
     <div id="ask" hidden><p class="label" id="askL"></p><p id="askQ" aria-live="polite"></p></div>
     <div class="stage" id="stage">
       <video id="vid" playsinline></video>
@@ -258,8 +274,11 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
       <div class="cap" id="cap" hidden><span id="capL"></span><span id="capR"></span></div>
       <div class="sheet" id="start">
         <h1>Guarda un viso cambiare</h1>
-        <p class="lead">Impara come qualcuno appare e parla, poi mostra ogni cambiamento.</p>
-        <p class="note tip"><b>Con la fotocamera:</b> sullo schermo arrivano domande facili, poi quelle difficili. Rispondi a voce alta. <b>Con un video:</b> viene guardato dal primo secondo.</p>
+        <ol class="steps">
+          <li><b>Inquadra una sola persona</b><span>Viso al centro, buona luce, stanza silenziosa.</span></li>
+          <li><b>Tre domande facili</b><span>Di’ la verità: Candor capisce come sei di solito.</span></li>
+          <li><b>Poi quelle difficili</b><span>Candor mostra tutto quello che cambia.</span></li>
+        </ol>
         <div class="row"><button class="btn btn--primary btn--big" data-cam>Accendi la mia fotocamera</button><label class="btn btn--big" for="file">Scegli un video</label></div>
         <details class="more">
           <summary class="btn btn--small">Impostazioni</summary>
@@ -269,6 +288,7 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
             <label class="chk"><input type="checkbox" id="snd" checked> Suonini</label>
           </div>
         </details>
+        <p class="note"><b>Per un video:</b> riprendi una sola persona, inizia con due o tre risposte facili e vere, e vai avanti per almeno 30 secondi.</p>
         <p class="note">Non può scoprire una bugia: nessun viso lo dimostra. Tutto resta su questo computer.</p>
         <p class="note" id="state">Carico il modello del viso…</p>
       </div>
@@ -345,7 +365,7 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
     </aside>
 
     <section class="verdict" id="verdict" hidden>
-      <div class="vtop"><h2>Il verdetto</h2><div class="row"><button class="btn btn--primary btn--big" data-restart>Ricomincia</button><button class="btn" id="vAgain">Guarda di nuovo</button></div></div>
+      <div class="vtop"><h2>Il verdetto</h2><div class="row"><button class="btn btn--primary btn--big" data-restart>Ricomincia</button><button class="btn" data-save="png">Salva come foto</button><button class="btn" data-save="pdf">Salva in PDF</button><button class="btn" id="vAgain">Guarda di nuovo</button></div></div>
       <div class="assess">
         <div><h3>Quanto è cambiata questa persona?</h3>
         <p class="score"><b class="num" id="sN"></b><span id="sL"></span></p>
@@ -368,7 +388,7 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
         <ul class="tiles" id="vWords"></ul>
         <h3>Tutti i numeri</h3>
         <ul class="tiles" id="vTiles"></ul>
-        <h3>Quando è cambiato qualcosa</h3>
+        <h3 id="tT">Quando è cambiato qualcosa</h3>
         <p class="small muted">Ogni pallino è un cambiamento, con il suo numero. Con la fotocamera, la parte verde sono le domande facili.</p>
         <canvas id="vTime" aria-label="Tutti i cambiamenti su una linea del tempo, una riga per tipo"></canvas>
         <h3>Cambiamenti per tipo</h3>
@@ -377,12 +397,12 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
         <p class="small muted">La fascia verde è come questa persona è di solito. I pallini sono i cambiamenti.</p>
         <div class="sparks" id="vSparks"></div>
       </div>
-      <div class="vend"><button class="btn btn--primary btn--big" data-restart>Ricomincia</button></div>
+      <div class="vend row"><button class="btn" data-save="png">Salva come foto</button><button class="btn" data-save="pdf">Salva in PDF</button><button class="btn btn--primary btn--big" data-restart>Ricomincia</button></div>
     </section>
   </div>
 
   <section class="facts">
-    <div class="card"><h2>Che cosa guarda</h2><p>Occhi, sopracciglia, fronte, testa che gira e annuisce, bocca, naso, quanto è acuta e forte la voce, pause, velocità, e le parole: prudenti, forti, dettagli, correzioni, ripetizioni. Ogni persona è confrontata solo con se stessa: con tutto il video, o con le domande facili all’inizio se usi la fotocamera.</p></div>
+    <div class="card"><h2>Che cosa guarda</h2><p>Occhi, sopracciglia, fronte, testa che gira e annuisce, bocca, naso, mani sul viso, battito del cuore dai piccolissimi cambi di colore della pelle (una stima, solo quando è chiaro), quanto è acuta e forte la voce, se trema, pause, velocità, e le parole: prudenti, forti, dettagli, correzioni, ripetizioni. Ogni persona è confrontata solo con se stessa: con tutto il video, o con le domande facili all’inizio se usi la fotocamera.</p></div>
     <div class="card"><h2>Che cosa non può sapere</h2><p>Nessun segno vuol dire «sta mentendo». In 206 studi le persone hanno scoperto le bugie il 54% delle volte, più o meno come tirare una moneta (Bond e DePaulo, 2006), e la maggior parte dei 158 segnali studiati è debole o non esiste (DePaulo e altri, 2003). Per questo la scala dice quanto qualcuno cambia, mai se mente.</p></div>
     <div class="card"><h2>La tua privacy</h2><p>Viso, voce e parole sono elaborati su questo dispositivo e non vengono mai inviati. Il modello del viso (MediaPipe) e quello della voce (Whisper) si scaricano una volta sola. Usalo per capire i visi, mai per giudicare una persona.</p></div>
   </section>
@@ -400,6 +420,7 @@ const C = {lime: tok('color-accent'), cyan: tok('color-sugar'), sal: tok('color-
 const F = tok('font-body');
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const HANDS = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 const MIN_S = 10, RING = 14, REPLAY_MS = 4000;
 const EASY = ['Come ti chiami?', 'Quanti anni hai?', 'Che cosa hai mangiato oggi?', 'Di che colore sono i tuoi vestiti?', 'Dove sei adesso?', 'Che giorno è oggi?', 'Qual è il tuo animale preferito?', 'Che cosa vedi davanti a te?'];
 const HARD = ['Qual è la bugia più grande che hai detto?', 'A chi hai dato la colpa di una cosa fatta da te?', 'Quale regalo hai fatto finta di gradire?', 'Quando hai mangiato qualcosa di nascosto?', 'Che cosa hai rotto senza dirlo a nessuno?', 'Che cosa dici quando arrivi in ritardo?', 'Quale segreto non hai mantenuto?', 'Che cosa hai fatto ieri sera?'];
@@ -471,13 +492,20 @@ const T = {
           mean:'Chi dice la verità spesso si corregge mentre ricorda.'},
   delay: {cat:'Pause', col:C.blue, title:'Risponde piano', reg:'face', lab:'Chi parla', sig:'level', sl:'Volume del suono', sub:'quanto è forte, in dBFS', statL:'Prima di iniziare a rispondere',
           mean:'Iniziare tardi può voler dire una domanda difficile, lunga da leggere, o qualcuno che pensa prima di parlare.'},
+  shaky: {cat:'Voce', col:C.blue, title:'La voce trema', reg:'mouth', lab:'Chi parla', sig:'wob', sl:'Voce che trema', sub:'quanto salta l’altezza, in centesimi di semitono', statL:'Trema più del solito',
+          mean:'La voce trema per freddo, stanchezza, età, emozione o nervosismo.'},
+  hand:  {cat:'Mani', col:C.blue, title:'Una mano sul viso', reg:'face', lab:'Mano', sig:'hand', sl:'Mano sul viso', sub:'0 è no, 100 è sì', statL:'Mano sul viso',
+          mean:'Ci tocchiamo il viso di continuo: un prurito, un’abitudine, un pensiero. Da solo non dice niente su una bugia.'},
+  pulse: {cat:'Cuore', col:C.blue, title:'Il cuore batte più veloce', reg:'face', lab:'Colore della pelle', sig:'bpm', sl:'Battito del cuore (stima)', sub:'battiti al minuto', statL:'Battiti al minuto in più del solito',
+          mean:'Il cuore accelera per un’emozione, uno sforzo, il caffè o una domanda a sorpresa.'},
   rate:  {cat:'Velocità', col:C.blue, title:'Cambia la velocità', reg:'face', lab:'Chi parla', sig:'level', sl:'Volume del suono', sub:'quanto è forte, in dBFS', statL:'Velocità rispetto al normale',
           mean:'La velocità cambia con la sicurezza, le emozioni, quanto una risposta è preparata, o solo con l’argomento.'},
 };
 
 let lm = null, ac, an, abuf, elSrc, micSrc, stream, vurl, worker, outGain;
 let mode = '', running = false, t0 = 0, lastVT = -1, frame = 0, offset = 0, token = 0;
-let Q, rec = null, recBlob = null, vPcm = null;
+let Q, Fr = null, hands = null, pb = [], tiny = document.createElement('canvas').getContext('2d', {willReadFrequently: true}), last = null;
+let rec = null, recBlob = null, vPcm = null;
 let recs, wave, events, chunks, textEv, cur, base, acc, st, ring, pool, rpool, RP, cam, portrait, meter, lvl, hz, lastHz;
 
 const say = t => { $('state').textContent = t; };
@@ -492,8 +520,9 @@ const tNow = () => mode === 'cam' ? (performance.now() - t0) / 1000 : vid.curren
 const faceLoad = (async () => {
   const {FaceLandmarker, FilesetResolver} = await import(MP + '/vision_bundle.mjs');
   const fs = await FilesetResolver.forVisionTasks(MP + '/wasm');
-  const opt = d => ({baseOptions:{modelAssetPath:MODEL, delegate:d}, runningMode:'VIDEO', numFaces:1, outputFaceBlendshapes:true, outputFacialTransformationMatrixes:true});
+  const opt = d => ({baseOptions:{modelAssetPath:MODEL, delegate:d}, runningMode:'VIDEO', numFaces:2, outputFaceBlendshapes:true, outputFacialTransformationMatrixes:true});
   try { lm = await FaceLandmarker.createFromOptions(fs, opt('GPU')); } catch { lm = await FaceLandmarker.createFromOptions(fs, opt('CPU')); }
+  import(MP + '/vision_bundle.mjs').then(async m => { hands = await m.HandLandmarker.createFromOptions(fs, {baseOptions:{modelAssetPath: HANDS, delegate:'GPU'}, runningMode:'VIDEO', numHands:2}); }).catch(e => console.warn('hands', e)); // without it only the hands are not watched
 })(); faceLoad.then(() => say('Pronto.'), e => say('La parte del viso ha bisogno di internet. Funzionerà solo la voce. ' + e.message));
 
 // ---------- pitch by normalised autocorrelation, 70–400 Hz
@@ -512,6 +541,29 @@ function pitch(b, sr) {
 }
 { const t = new Float32Array(4096); for (let i = 0; i < t.length; i++) t[i] = Math.sin(2 * Math.PI * 200 * i / 48000);
   console.assert(Math.abs(pitch(t, 48000) - 200) < 3, 'pitch self-check failed'); }
+
+// ---------- heartbeat from the colour of the cheeks: 12 s of samples, the strongest rhythm between 45 and 170 a minute,
+// and only if that rhythm stands clearly above everything else; otherwise nothing is shown
+function pulse(buf) {
+  const t1 = buf.at(-1)?.[0], b = buf.filter(x => x[0] > t1 - 12); if (b.length < 120 || t1 - b[0][0] < 11) return null;
+  const N = 220, x = new Float64Array(N); let j = 0;
+  for (let i = 0; i < N; i++) { const t = t1 - 11 + i * .05; while (j < b.length - 2 && b[j + 1][0] < t) j++; const [p, q] = [b[j], b[j + 1]]; if (q[0] - p[0] > 1) return null; x[i] = p[1] + (q[1] - p[1]) * Math.min(1, Math.max(0, (t - p[0]) / (q[0] - p[0] || 1))); }
+  const y = x.map((v, i) => { let m = 0, n = 0; for (let k = Math.max(0, i - 12); k <= Math.min(N - 1, i + 12); k++) { m += x[k]; n++; } return (v - m / n) * (.5 - .5 * Math.cos(2 * Math.PI * i / (N - 1))); });
+  const pw = []; let top = 0, sum = 0;
+  for (let f = .75; f <= 2.85; f += .02) { let c = 0, s = 0; for (let i = 0; i < N; i++) { const a = 2 * Math.PI * f * i * .05; c += y[i] * Math.cos(a); s += y[i] * Math.sin(a); } const e = c * c + s * s; pw.push([f, e]); sum += e; if (e > (pw[top]?.[1] ?? 0)) top = pw.length - 1; }
+  const f0 = pw[top][0], near = pw.reduce((n, [f, e]) => n + (Math.abs(f - f0) <= .13 ? e : 0), 0);
+  return sum > 0 && top > 0 && top < pw.length - 1 && near / sum > .55 ? f0 * 60 : null;
+}
+{ const mk = (amp, noise) => { let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647 - .5; return Array.from({length: 400}, (_, i) => [i / 30, .33 + amp * Math.sin(2 * Math.PI * 1.2 * i / 30) + noise * rnd()]); };
+  console.assert(Math.abs(pulse(mk(.001, .002)) - 72) < 3 && pulse(mk(0, .002)) === null, 'pulse self-check failed'); }
+// average colour of the two cheeks
+function skin(pts) {
+  const W = vid.videoWidth, H = vid.videoHeight, d = Math.abs(pts[454].x - pts[234].x) * W * .16; if (d < 3) return null;
+  tiny.canvas.width = 32; tiny.canvas.height = 16; tiny.imageSmoothingQuality = 'high';
+  [50, 280].forEach((i, k) => tiny.drawImage(vid, (mode === 'cam' ? 1 - pts[i].x : pts[i].x) * W - d / 2, pts[i].y * H - d / 2, d, d, k * 16, 0, 16, 16));
+  const a = tiny.getImageData(0, 0, 32, 16).data; let R = 0, G = 0, B = 0; for (let i = 0; i < a.length; i += 4) { R += a[i]; G += a[i + 1]; B += a[i + 2]; }
+  return {g: G / (R + G + B + 1), luma: (.3 * R + .59 * G + .11 * B) / 512};
+}
 
 // transcript cues: repeated word runs and fillers
 const FILL = new Set(['uh','um','umm','er','erm','ah','hmm','uhm','mm','ehm','eh']);
@@ -548,15 +600,16 @@ const sfx = {open: () => { whoosh(); tone(90, .35, .08); }, freeze: () => tone(1
 // ---------- state
 function reset() {
   recs = []; wave = []; events = []; chunks = []; textEv = []; cur = null; base = null; RP = null; portrait = null; lvl = -120; hz = 0; lastHz = 0;
-  acc = {t:[], blinks:0, hz:[], lvl:[]}; for (const k of FK) acc[k] = [];
-  st = {since:{}, last:{}, bl:[], shut:false, gazeFrom:null, qFrom:null, spoke:false, start:null, lt:null, lastReplay:-1e9, med:null, ticked:0};
+  newAcc(); Fr = null; pb = []; last = null; $('setup').hidden = true;
+  st = {since:{}, last:{}, bl:[], shut:false, gazeFrom:null, qFrom:null, spoke:false, start:null, lt:null, lastReplay:-1e9, many:0, nose:null, hand:false, bpm:null, wob:null, ticked:0};
   cam = {cx:.5, cy:.5, z:1};
-  meter = {hz:[], lv:[], look:[], mm:[], brow:[], bl:[]};
+  meter = {hz:[], lv:[], look:[], mm:[], brow:[], bl:[], wob:[]};
   ring = []; pool ??= Array.from({length:RING + 2}, () => document.createElement('canvas')); rpool ??= Array.from({length:RING + 2}, () => document.createElement('canvas'));
   Q = null; vPcm = null; $('ask').hidden = $('nextQ').hidden = true; $('liveS').textContent = '…';
   $('verdict').hidden = true; showAnal(false); renderChips(); obs(null); renderMeas();
 }
 
+function newAcc() { acc = {t:[], blinks:0, hz:[], lvl:[], wob:[], bpm:[]}; for (const k of FK) acc[k] = []; }
 function audio() {
   if (!ac) { ac = new AudioContext(); an = ac.createAnalyser(); an.fftSize = 4096; abuf = new Float32Array(an.fftSize); outGain = ac.createGain(); outGain.connect(ac.destination); }
   ac.resume();
@@ -573,7 +626,7 @@ async function startCam() {
   vid.removeAttribute('src'); vid.srcObject = s; vid.muted = true;
   await vid.play(); go(); recBlob = null;
   try { const parts = [], mr = rec = new MediaRecorder(new MediaStream(s.getAudioTracks())); mr.ondataavailable = e => parts.push(e.data); recBlob = new Promise(ok => mr.onstop = () => ok(new Blob(parts, {type: mr.mimeType}))); mr.start(); } catch (e) { rec = null; console.warn(e); } // the words are read at the end
-  startAsk();
+  Fr = {since: null, heard: 0, at: 0}; $('setup').hidden = false; checks([false, false, false, false]);
 }
 for (const b of document.querySelectorAll('[data-cam]')) b.onclick = startCam;
 
@@ -617,26 +670,37 @@ async function usual(my) {
   await Promise.race([faceLoad.catch(() => {}), new Promise(ok => setTimeout(ok, 15000))]);
   if (vid.readyState < 1) await new Promise(ok => { vid.onloadedmetadata = vid.onerror = ok; setTimeout(ok, 8000); });
   const end = isFinite(vid.duration) && vid.duration ? vid.duration : wave.length * .05, len = Math.max(0, end - offset - .1), at = i => offset + (i * .618034 % 1) * len; // golden steps: well spread wherever we stop
-  const t1 = performance.now();
+  let seen = 0, two = 0; const t1 = performance.now();
   for (let i = 1; lm && vid.videoWidth !== 0 && i <= 60 && performance.now() - t1 < 8000; i++) {
     await new Promise(ok => { const k = setTimeout(ok, 1500); vid.addEventListener('seeked', () => { clearTimeout(k); ok(); }, {once:true}); vid.currentTime = at(i); });
     if (my !== token) return;
     let f = null; try { f = face(performance.now()); } catch (e) { console.warn(e); }
-    if (f) { acc.t.push(vid.currentTime); for (const k of FK) if (k !== 'mm') acc[k].push(f[k]); }
+    if (f) { seen++; if (f.faces > 1) two++; acc.t.push(vid.currentTime); for (const k of FK) if (k !== 'mm') acc[k].push(f[k]); }
     bar(8 + i / 6, 'Imparo a conoscere il viso…');
   }
   if (vPcm) { const ch = Array.from({length: vPcm.numberOfChannels}, (_, c) => vPcm.getChannelData(c)), b = new Float32Array(4096);
     for (let i = 1; i <= 500; i++) { const o = Math.floor(at(i) * vPcm.sampleRate); if (o + 4096 > ch[0].length) continue;
       let e = 0; for (let j = 0; j < 4096; j++) { let x = 0; for (const c of ch) x += c[o + j]; b[j] = x / ch.length; if (j < 2048) e += b[j] * b[j]; }
-      const l = 10 * Math.log10(e / 2048 + 1e-12); if (l <= -40) continue; acc.lvl.push(l); const p = pitch(b, vPcm.sampleRate); if (p) acc.hz.push(p); }
+      const l = 10 * Math.log10(e / 2048 + 1e-12); if (l <= -40) continue; acc.lvl.push(l); const p = pitch(b, vPcm.sampleRate); if (!p) continue; acc.hz.push(p);
+      const o2 = o + Math.round(vPcm.sampleRate / 30); if (o2 + 4096 > ch[0].length) continue; for (let j = 0; j < 4096; j++) { let x = 0; for (const c of ch) x += c[o2 + j]; b[j] = x / ch.length; }
+      const q = pitch(b, vPcm.sampleRate), d = q && Math.abs(12 * Math.log2(q / p)); if (q && d < 3) acc.wob.push(d); }
     vPcm = null; }
-  cur = null; setBase(offset, offset);
+  cur = null; setBase(offset, offset); if (seen > 5 && two / seen > .2) $('prepS').dataset.two = '1';
   await new Promise(ok => { const k = setTimeout(ok, 1500); vid.addEventListener('seeked', () => { clearTimeout(k); ok(); }, {once:true}); vid.currentTime = offset; });
 }
 
 // ---------- questions on the screen (camera only): three easy ones teach what is usual, then the real ones
+// before the questions: is there one face, close, lit, and can it be heard? Starts by itself when all four are true
+function checks(ok) { ok.forEach((v, i) => $('k' + (i + 1)).classList.toggle('ok', v)); }
+function frameCheck(t, f) {
+  if (lvl > -40) Fr.heard += t - Fr.at < .2 ? t - Fr.at : 0; Fr.at = t;
+  const b = f && box(f.pts.map(p => [p.x, p.y])), ok = [!!f && f.faces === 1, !!b && b.y1 - b.y0 > .2, !!f?.skin && f.skin.luma > 55 && f.skin.luma < 235, Fr.heard > .3]; checks(ok);
+  if (ok.every(Boolean)) { Fr.since ??= t; if (t - Fr.since > 1.2) startAsk(); } else Fr.since = null;
+}
+$('skip').onclick = () => { if (Fr && running) startAsk(); };
 const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 function startAsk() {
+  Fr = null; $('setup').hidden = true; recs = []; newAcc(); meter = {hz:[], lv:[], look:[], mm:[], brow:[], bl:[], wob:[]}; st.start = tNow(); st.many = 0; // the analysis starts here
   const own = $('q').value.trim();
   Q = {easy: shuffle(EASY).slice(0, 3), hard: [...(own ? [own] : []), ...shuffle(HARD)], log: []}; $('nextQ').hidden = false; ask();
 }
@@ -668,6 +732,7 @@ function begin(my) {
   if (my !== token || running) return;
   $('prep').hidden = true;
   if (offset > 0.5) { vid.currentTime = offset; flash('Saltati ' + fmt(offset) + ' di silenzio all’inizio'); }
+  if ($('prepS').dataset.two) { delete $('prepS').dataset.two; flash('C’è più di una persona: Candor segue un solo viso'); }
   vid.play().catch(() => {}); go();
 }
 function go() { document.body.classList.add('on'); $('stop').parentNode.append(document.querySelector('details.more')); $('start').hidden = true; running = true; t0 = performance.now(); sfx.resume(); }
@@ -714,7 +779,8 @@ self.onmessage = async ({data}) => {
 // Whisper loops on unclear audio: cut runs of the same word after 4, drop chunks that are mostly a loop
 const clean = t => { const w = t.trim().split(/\s+/), o = []; for (const x of w) { const n = o.length; if (n >= 4 && o.slice(n - 4).every(y => y.toLowerCase() === x.toLowerCase())) continue; o.push(x); } return o.length < w.length * .5 ? '' : o.join(' '); };
 function setTranscript(cs) {
-  chunks = cs.map(c => ({a: c.timestamp[0] ?? 0, b: c.timestamp[1] ?? (c.timestamp[0] ?? 0) + 3, text: clean(c.text)})).filter(c => c.text && !/^\[.*\]$|^\(.*\)$/.test(c.text));
+  const from = mode === 'cam' ? st.start ?? 0 : -1; // what was said while getting ready is left out
+  chunks = cs.map(c => ({a: c.timestamp[0] ?? 0, b: c.timestamp[1] ?? (c.timestamp[0] ?? 0) + 3, text: clean(c.text)})).filter(c => c.text && c.b > from + .5 && !/^\[.*\]$|^\(.*\)$/.test(c.text));
   for (const c of chunks) { c.w = words(c.text); const v = c.w.length / Math.max(.01, c.b - c.a); c.rate = c.b - c.a >= 1 && v <= 7 ? v : null; } // a squeezed timestamp says nothing about speed
   if (base) { const ok = chunks.filter(c => c.rate && c.w.length >= 3), bc = mode === 'cam' ? ok.filter(c => c.a < base.to) : ok; base.rate = median((bc.length ? bc : ok).map(c => c.rate)); }
   buildTextEv(mode === 'cam' ? 0 : vid.currentTime);
@@ -741,19 +807,22 @@ const chunkAt = t => chunks.find(c => t >= c.a - .3 && t <= c.b + .3);
 // ---------- per frame
 function face(now) {
   const r = lm.detectForVideo(vid, now);
-  let pts = r.faceLandmarks?.[0]; const cats = r.faceBlendshapes?.[0]?.categories;
+  // two faces: stay with the one already followed, else take the biggest
+  const all = r.faceLandmarks ?? [], size = p => Math.abs(p[454].x - p[234].x), far = p => Math.hypot(p[1].x - st.nose.x, p[1].y - st.nose.y);
+  let n = all.length > 1 && size(all[1]) > size(all[0]) ? 1 : 0; if (all.length > 1 && st.nose && !Fr) { const k = far(all[1]) < far(all[0]) ? 1 : 0; if (far(all[k]) < .12) n = k; }
+  let pts = all[n]; const cats = r.faceBlendshapes?.[n]?.categories; if (pts) st.nose = {x: pts[1].x, y: pts[1].y};
   if (!pts || !cats) { cur = null; return null; }
   if (mode === 'cam') pts = pts.map(p => ({x: 1 - p.x, y: p.y})); // display coordinates: mirrored like a mirror
   const s = {}; for (const c of cats) s[c.categoryName] = c.score;
   const W = vid.videoWidth, H = vid.videoHeight;
   let [a, b] = eyes(pts);
   const roll = Math.atan2((b.y - a.y) * H, (b.x - a.x) * W) * 180 / Math.PI;
-  const m = r.facialTransformationMatrixes?.[0]?.data;
+  const m = r.facialTransformationMatrixes?.[n]?.data;
   const yaw = m ? Math.atan2(m[8], m[10]) * 180 / Math.PI : 0, nod = m ? Math.atan2(-m[9], m[10]) * 180 / Math.PI : 0;
   let mm = 0; if (cur) { for (const i of LIPS) mm += Math.hypot((pts[i].x - cur.pts[i].x) * W, (pts[i].y - cur.pts[i].y) * H); mm /= LIPS.length; }
   const blink = (s.eyeBlinkLeft + s.eyeBlinkRight) / 2;
   const look = blink < .35 ? Math.max(s.eyeLookOutLeft, s.eyeLookInLeft, s.eyeLookUpLeft, s.eyeLookDownLeft, s.eyeLookOutRight, s.eyeLookInRight, s.eyeLookUpRight, s.eyeLookDownRight) : 0;
-  return cur = {pts, roll, yaw, nod, mm, blink, look,
+  return cur = {pts, faces: all.length, skin: skin(pts), roll, yaw, nod, mm, blink, look,
     frown: (s.browDownLeft + s.browDownRight) / 2, squint: (s.eyeSquintLeft + s.eyeSquintRight) / 2, sneer: (s.noseSneerLeft + s.noseSneerRight) / 2,
     mdown: (s.mouthFrownLeft + s.mouthFrownRight) / 2, lop: Math.abs(s.mouthSmileLeft - s.mouthSmileRight),
     brow: (s.browInnerUp + s.browOuterUpLeft + s.browOuterUpRight) / 3,
@@ -770,12 +839,16 @@ function voice(t) {
   if (mode === 'cam') { const i = Math.floor(t / .05), w = wave[i]; if (!w) wave[i] = {rms, pk}; else { w.rms = Math.max(w.rms, rms); w.pk = Math.max(w.pk, pk); } }
   hz = 0;
   if (lvl > -40 && ++frame % 2 === 0) { hz = pitch(abuf, ac.sampleRate); if (hz) lastHz = performance.now(); }
+  if (hz) { const n = performance.now(), o = st.hzOld; st.hzOld = {v: hz, at: n}; // how much the pitch jumps from one thirtieth of a second to the next
+    if (o && n - o.at > 12 && n - o.at < 70) { const d = Math.abs(12 * Math.log2(hz / o.v)); if (d < 3) { meter.wob.push([t, d]); if (!base) acc.wob.push(d); } } }
+  { const w = meter.wob.slice(-60).filter(x => x[0] > t - 1.5 && x[0] <= t); st.wob = w.length >= 12 ? mean(w.map(x => x[1])) : null; }
   if (lvl > -40) { meter.lv.push([t, lvl]); if (hz) meter.hz.push([t, hz]); }
   if (Q) hear(t);
   if (!base) { if (lvl > -40) acc.lvl.push(lvl); if (hz) acc.hz.push(hz); return; }
   // hesitation: silence ≥1 s between speech
   if (lvl < -40) st.qFrom ??= t;
   else { if (st.qFrom != null && st.spoke && t - st.qFrom >= 1) fire('pause', t, {val: t - st.qFrom, stat: (t - st.qFrom).toFixed(1) + ' s', desc: `Silenzio per ${(t - st.qFrom).toFixed(1)} secondi prima di riparlare.`}); st.qFrom = null; st.spoke = true; }
+  if (base.wob != null && hold('shaky', st.wob != null && st.wob > base.band.wob[1], .4, t)) fire('shaky', t, {val: st.wob / base.wob, stat: (st.wob / base.wob).toFixed(1) + '×', desc: `La voce salta ${(st.wob / base.wob).toFixed(1)} volte più del solito.`});
   if (hz && base.hz) { const d = 12 * Math.log2(hz / base.hz);
     if (hold('peak', d > 4, .15, t)) fire('peak', t, {val: hz, stat: Math.round(hz) + ' Hz', desc: `La voce arriva a ${Math.round(hz)} Hz, il ${Math.round((hz / base.hz - 1) * 100)}% più acuta del normale (${Math.round(base.hz)} Hz).`}); }
   if (base.lvl != null && hold('loud', lvl > base.lvl + 8, .3, t)) fire('loud', t, {val: lvl - base.lvl, stat: sgn((lvl - base.lvl).toFixed(1)) + ' dB', desc: `${(lvl - base.lvl).toFixed(1)} dB più forte del normale.`});
@@ -788,6 +861,9 @@ function detect(t, f) {
   let blinkOn = false;
   if (!st.shut && f.blink > .5) { st.shut = blinkOn = true; st.bl.push(t); meter.bl.push(t); } else if (st.shut && f.blink < .3) st.shut = false;
   st.bl = st.bl.filter(x => t - x < 3);
+  if (f.skin) { pb.push([t, f.skin.g]); if (pb.length > 900) pb.splice(0, 300); }
+  if (t - (st.pAt ?? -9) >= 1) { st.pAt = t; const p = pulse(pb), ok = p != null && st.pOld != null && Math.abs(p - st.pOld) < 8; st.pOld = p; st.bpm = ok ? p : null; if (ok && !base) acc.bpm.push(p); } // two readings in a row must agree
+  if (f.faces > 1) { st.many++; if (!Fr && hold('many', t - (st.warned ?? -99) > 15, 1, t)) { st.warned = t; flash('Una sola persona inquadrata, per favore'); } } else st.since.many = null;
   if (!base) {
     acc.t.push(t); for (const k of FK) acc[k].push(f[k]); if (blinkOn) acc.blinks++;
     return;
@@ -806,6 +882,9 @@ function detect(t, f) {
   if (hold('smile', f.smile > .5 && f.smile > base.smile + .3, .4, t)) fire('smile', t, {val: f.smile, stat: Math.round(f.smile * 100) + '%', desc: 'Gli angoli della bocca salgono.'});
   if (hold('press', f.press > base.press + .2, .5, t)) fire('press', t, {val: f.press, stat: pct(f.press, base.press), desc: 'Le labbra si stringono.'});
   if (f.look > away()) { st.gazeFrom ??= t; if (t - st.gazeFrom >= 1.5 && !st.gazed) st.gazed = !fire('gaze', t, {val: t - st.gazeFrom, stat: (t - st.gazeFrom).toFixed(1) + ' s', desc: `Gli occhi guardano altrove per ${(t - st.gazeFrom).toFixed(1)} secondi.`}); } else { st.gazeFrom = null; st.gazed = false; }
+  if (!st.hand) st.handed = false; else if (!st.handed && hold('hand', true, .4, t)) { st.handed = true; fire('hand', t, {val: 1, stat: '✓', desc: 'Una mano tocca il viso.'}); }
+  if (!st.hand) st.since.hand = null;
+  if (base.bpm != null && hold('pulse', st.bpm != null && st.bpm > base.bpm + 12, 1.5, t)) fire('pulse', t, {val: st.bpm - base.bpm, stat: '+' + Math.round(st.bpm - base.bpm), desc: `Circa ${Math.round(st.bpm)} battiti al minuto; di solito ${Math.round(base.bpm)}. È una stima.`});
   if (st.bl.length >= 4) fire('blinks', t, {val: st.bl.length, stat: String(st.bl.length), desc: `${st.bl.length} battiti in 3 secondi.`});
 }
 // looking away is judged against where these eyes usually point: a camera off to one side is not a change
@@ -824,6 +903,8 @@ function setBase(from, t) {
   b.lvl = acc.lvl.length > 20 ? median(acc.lvl) : null; if (b.lvl != null) b.band.level = range(acc.lvl, 5);
   b.lookPct = acc.look.length ? 100 * acc.look.filter(x => x > Math.max(.5, b.look + .2)).length / acc.look.length : null;
   b.blinks = t > from ? acc.blinks * 60 / Math.max(1, t - from) : null; // a video is only sampled beforehand: no blink rate
+  b.wob = acc.wob.length > 20 ? mean(acc.wob) : null; if (b.wob != null) b.band.wob = [0, Math.max(2 * b.wob, b.wob + .25)];
+  b.bpm = acc.bpm.length >= 3 ? median(acc.bpm) : null; if (b.bpm != null) b.band.bpm = [b.bpm - 8, b.bpm + 8];
   b.rate = null; base = b;
   obs(null);
 }
@@ -1068,6 +1149,8 @@ function renderMeas() {
     ['Sopracciglia su', f3.length ? (av('brow') * 100).toFixed(0) : null, base && f3.length ? pct(av('brow'), base.brow) : ''],
     ['Fronte aggrottata', f3.length ? (av('frown') * 100).toFixed(0) : null, base && f3.length ? pct(av('frown'), base.frown) : ''],
     ['Bocca in movimento', f3.length ? av('mm').toFixed(1) + ' px' : null, base?.mm != null && f3.length ? pct(av('mm'), base.mm) : ''],
+    ['Mano sul viso', f3.length ? (st.hand ? 'Sì' : 'No') : null, ''],
+    ['Battito (stima)', st.bpm ? Math.round(st.bpm) + '/min' : 'non si legge', base?.bpm && st.bpm ? sgn(Math.round(st.bpm - base.bpm)) : ''],
     ['Velocità nel parlare', c?.rate ? c.rate.toFixed(1) + ' parole/s' : null, base?.rate && c?.rate ? pct(c.rate, base.rate) : ''],
     ['Pause ed ehm', String(events.filter(e => e.type === 'pause' || e.type === 'filler').length), ''],
     ['Parole ripetute', String(events.filter(e => e.type === 'repeat').length), ''],
@@ -1127,7 +1210,7 @@ function drawChart() {
   const [g, w, h] = ctx2($('ch')); if (!RP) return;
   const ev = RP.ev, k = T[ev.type].sig, a = ev.t - 2, b = ev.t + 1, mt = RP.mt ?? ev.t;
   const pts = recs.filter(r => r.t >= a && r.t <= b && r[k] != null && !(k === 'hz' && !r[k])).sort((x, y) => x.t - y.t)
-    .map(r => [r.t, k === 'level' ? Math.max(-80, r[k]) : ['brow', 'smile', 'press', 'look', 'blink', 'frown', 'squint', 'sneer', 'mdown', 'lop'].includes(k) ? r[k] * 100 : r[k]]);
+    .map(r => [r.t, k === 'level' ? Math.max(-80, r[k]) : ['brow', 'smile', 'press', 'look', 'blink', 'frown', 'squint', 'sneer', 'mdown', 'lop', 'hand', 'wob'].includes(k) ? r[k] * 100 : r[k]]);
   let lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
   if (!pts.length) { lo = 0; hi = 1; } if (hi - lo < 1) { hi += .5; lo -= .5; } const pad = (hi - lo) * .15; lo -= pad; hi += pad;
   const X = t => (t - a) / (b - a) * w, Y = v => h - 22 - (v - lo) / (hi - lo) * (h - 34);
@@ -1176,8 +1259,12 @@ function loop() {
       lastVT = vid.currentTime;
       let f = null; if (lm) try { f = face(now); } catch (e) { console.warn(e); }
       st.start ??= t;
+      if (hands && f && st.ticked % 6 === 0) try { // hands, five times a second: how many points of a hand are inside the face
+        const fb = box(f.pts.map(p => [p.x, p.y]), -.04); st.hand = hands.detectForVideo(vid, now).landmarks.some(h => h.filter(p => { const x = mode === 'cam' ? 1 - p.x : p.x; return x > fb.x0 && x < fb.x1 && p.y > fb.y0 && p.y < fb.y1; }).length >= 3);
+      } catch (e) { console.warn(e); hands = null; }
+      if (Fr) frameCheck(t, f);
       if (f) { detect(t, f); if (st.ticked % 15 === 0) keepPortrait(f); }
-      const rec = {t, level: lvl, hz: hz || null}; for (const k of FK) rec[k] = f?.[k] ?? null; recs.push(rec);
+      const rec = {t, level: lvl, hz: hz || null, bpm: st.bpm, wob: st.wob, hand: f ? +st.hand : null}; for (const k of FK) rec[k] = f?.[k] ?? null; recs.push(rec);
       if (recs.length > 60000) recs.splice(0, 10000);
       if (++st.ticked % 2 === 0) { // ring of recent frames for the slow-motion replay
         const c = ring.length >= RING ? ring.shift().c : pool.find(p => !ring.some(r => r.c === p));
@@ -1198,7 +1285,7 @@ function loop() {
 reset(); // after every const above is defined
 requestAnimationFrame(loop);
 
-vid.onseeked = () => { if (RP) return; st.since = {}; st.gazeFrom = null; st.qFrom = null; cur = null; ring = []; buildTextEv(vid.currentTime); };
+vid.onseeked = () => { if (RP) return; pb = []; st.pOld = st.bpm = null; st.hand = false; st.since = {}; st.gazeFrom = null; st.qFrom = null; cur = null; ring = []; buildTextEv(vid.currentTime); };
 
 vid.onended = () => { if (mode === 'file' && running) verdict(); };
 $('stop').onclick = () => { if (!running) return; verdict(); };
@@ -1212,10 +1299,10 @@ function strength(e) {
   const up = (k, d) => (e.val - (base?.[k] ?? 0)) / d;
   const v = {tilt: Math.abs(up('roll', 10)), turn: Math.abs(e.val) / 22, nod: Math.abs(e.val) / 15, brows: up('brow', .2), smile: e.val / .5, press: up('press', .2), gaze: e.val / 1.5, frown: up('frown', .25), squint: up('squint', .25),
     sneer: up('sneer', .2), mdown: up('mdown', .2), lop: e.val / .25, blinks: e.val / 4, pause: e.val, delay: e.val / 1.5, peak: base?.hz ? 3 * Math.log2(e.val / base.hz) : 1, loud: e.val / 8,
-    repeat: e.val / 2, filler: e.val / 2, rate: base?.rate ? Math.abs(e.val / base.rate - 1) / .4 : 1}[e.type] ?? e.val;
+    repeat: e.val / 2, filler: e.val / 2, shaky: e.val / 2, pulse: e.val / 12, rate: base?.rate ? Math.abs(e.val / base.rate - 1) / .4 : 1}[e.type] ?? e.val;
   return Math.max(1, Math.min(3, v || 1));
 }
-const WORDY = new Set(['repeat', 'filler', 'hedge', 'swear', 'fix']), VOCAL = new Set(['pause', 'delay', 'peak', 'loud', 'rate']), part = e => WORDY.has(e.type) ? 'words' : VOCAL.has(e.type) ? 'voice' : 'face';
+const WORDY = new Set(['repeat', 'filler', 'hedge', 'swear', 'fix']), VOCAL = new Set(['pause', 'delay', 'peak', 'loud', 'rate', 'shaky']), part = e => WORDY.has(e.type) ? 'words' : VOCAL.has(e.type) ? 'voice' : 'face';
 const HALF = {face: 8, voice: 5, words: 5}; // strength a minute that fills half of the scale; chosen by hand, not from a study
 function score(a, b) {
   if (!base) return null;
@@ -1268,7 +1355,9 @@ function results() {
   const top = events.slice().sort((a, b) => strength(b) - strength(a)).slice(0, 4);
   $('vObs').innerHTML = top.length ? top.map(e => `<li><b>${esc(T[e.type].title)}</b>, <b class="num" style="color:${T[e.type].col}">${esc(e.stat)}</b><small>a ${fmt(e.t)}: ${esc(e.desc || '')}</small></li>`).join('')
     : '<li class="muted">Niente è cambiato rispetto al solito.</li>';
+  if (st.many / Math.max(1, recs.length) > .2) $('vMeta').textContent += '. C’era più di una persona: ho seguito un solo viso';
   wordTiles();
+  last = {sc, a, z: Math.max(a + 1, z)};
   $('vAgain').hidden = mode !== 'file';
   $('verdict').hidden = false;
   charts(a, Math.max(a + 1, z));
@@ -1286,15 +1375,15 @@ function wordTiles() {
 
 // ---------- verdict charts: every number comes from recs, events and the transcript
 const SIG = [['roll', 'Testa inclinata', '°', 1], ['yaw', 'Testa girata', '°', 1], ['nod', 'Testa su o giù', '°', 1], ['brow', 'Sopracciglia su', '', 100], ['frown', 'Fronte aggrottata', '', 100], ['smile', 'Sorriso', '', 100],
-  ['press', 'Labbra strette', '', 100], ['mdown', 'Angoli della bocca in giù', '', 100], ['look', 'Guarda altrove', '', 100], ['blink', 'Occhi chiusi', '', 100], ['hz', 'Altezza della voce', ' Hz', 1], ['level', 'Volume', ' dBFS', 1]];
+  ['press', 'Labbra strette', '', 100], ['mdown', 'Angoli della bocca in giù', '', 100], ['look', 'Guarda altrove', '', 100], ['blink', 'Occhi chiusi', '', 100], ['hz', 'Altezza della voce', ' Hz', 1], ['level', 'Volume', ' dBFS', 1], ['wob', 'Voce che trema', '', 100], ['bpm', 'Battito del cuore (stima)', '/min', 1]];
 function series(k, a, b, n) {
   const sum = new Float64Array(n), cnt = new Uint32Array(n);
   for (const r of recs) { const v = r[k]; if (v == null || r.t < a || r.t > b || (k === 'hz' && !v) || (k === 'level' && v < -60)) continue;
     const i = Math.min(n - 1, Math.floor((r.t - a) / (b - a) * n)); sum[i] += v; cnt[i]++; }
   return Array.from(sum, (x, i) => cnt[i] ? x / cnt[i] : null);
 }
-function spark(c, k, sc, a, b) {
-  const [g, w, h] = ctx2(c), n = Math.max(40, Math.floor(w / 3)), s = series(k, a, b, n).map(v => v == null ? null : v * sc), ok = s.filter(v => v != null);
+function spark([g, w, h], k, sc, a, b) {
+  const n = Math.max(40, Math.floor(w / 3)), s = series(k, a, b, n).map(v => v == null ? null : v * sc), ok = s.filter(v => v != null);
   if (!ok.length) return null;
   const band = base?.band?.[k]?.map(v => v * sc);
   let lo = Math.min(...ok, ...(band || [])), hi = Math.max(...ok, ...(band || [])); if (hi - lo < 1e-6) { hi += 1; lo -= 1; } const pad = (hi - lo) * .12; lo -= pad; hi += pad;
@@ -1314,6 +1403,7 @@ function charts(a, b) {
   const hzs = all.filter(r => r.hz).map(r => r.hz).sort((x, y) => x - y);
   const range = hzs.length > 20 ? 12 * Math.log2(hzs[Math.floor(hzs.length * .9)] / hzs[Math.floor(hzs.length * .1)]) : null;
   let mv = 0, mt = 0; for (let i = 1; i < fr.length; i++) { const p = fr[i - 1], r = fr[i], dt = r.t - p.t; if (dt > 0 && dt < .25) { mv += Math.abs(r.yaw - p.yaw) + Math.abs(r.nod - p.nod) + Math.abs(r.roll - p.roll); mt += dt; } }
+  const bp = all.filter(r => r.bpm).map(r => r.bpm);
   const cnt = ty => events.filter(e => ty.includes(e.type)).length;
   const tiles = [
     [fmt(dur).slice(0, 5), 'Guardati', 'minuti:secondi'],
@@ -1327,15 +1417,26 @@ function charts(a, b) {
     [share('smile', .5), 'Sorride', 'del tempo'],
     [range != null ? range.toFixed(1) : '—', 'Estensione della voce', 'note musicali dalla più bassa alla più alta'],
     [mt ? (mv / mt).toFixed(0) + '°' : '—', 'Movimento della testa', 'gradi al secondo'],
+    [fr.length ? Math.round(100 * fr.filter(r => r.hand).length / fr.length) + '%' : '—', 'Mano sul viso', 'del tempo'],
+    [bp.length >= 5 ? Math.round(median(bp)) : '—', 'Battito del cuore (stima)', bp.length >= 5 ? 'battiti al minuto' : 'non abbastanza chiaro'],
     [String(cnt(['filler', 'repeat', 'hedge'])), 'Ehm, ripetizioni, forse', 'nelle parole'],
   ];
   $('vTiles').innerHTML = tiles.map(([v, l, x]) => `<li><b class="num">${esc(v)}</b><span>${esc(l)}</span>${x ? `<small>${esc(x)}</small>` : ''}</li>`).join('');
   const cats = [...new Set(Object.values(T).map(d => d.cat))];
   const per = Object.fromEntries(cats.map(c => [c, events.filter(e => T[e.type].cat === c).length])), top = Math.max(1, ...Object.values(per));
   $('vBars').innerHTML = cats.map(c => `<li><span>${esc(c)}</span><i style="--w:${per[c] / top}"></i><b class="num">${per[c]}</b></li>`).join('');
+  $('vTime').style.height = (72 + cats.length * 30) + 'px'; timeline(ctx2($('vTime')), a, b);
+  // one small chart for each measure
+  const nf = v => Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1);
+  $('vSparks').innerHTML = SIG.map(([k, l]) => `<div class="spark"><div class="bh"><b>${esc(l)}</b><span class="num small" id="sr_${k}"></span></div><canvas id="sp_${k}" aria-label="${esc(l)} nel tempo"></canvas><small id="so_${k}"></small></div>`).join('');
+  for (const [k, , u, sc] of SIG) { const r = spark(ctx2($('sp_' + k)), k, sc, a, b);
+    if (!r) { $('sp_' + k).closest('.spark').remove(); continue; }
+    $('sr_' + k).textContent = `da ${nf(r.min)} a ${nf(r.max)}${u}`;
+    $('so_' + k).textContent = (r.band ? `Di solito da ${nf(r.band[0])} a ${nf(r.band[1])}${u}. ` : 'Niente con cui confrontare. ') + (r.out != null ? `Fuori da lì il ${r.out.toFixed(0)}% del tempo.` : ''); }
+}
+function timeline([g, w, h], a, b) {
   // timeline: the sound on top, one line for each kind of change
-  const el = $('vTime'), rowH = 30, top0 = 44; el.style.height = (top0 + cats.length * rowH + 28) + 'px';
-  const [g, w, h] = ctx2(el), L = Math.min(130, w * .3), R = w - 12, X = t => L + (t - a) / dur * (R - L);
+  const cats = [...new Set(Object.values(T).map(d => d.cat))], dur = b - a, rowH = 30, top0 = 44, L = Math.min(130, w * .3), R = w - 12, X = t => L + (t - a) / dur * (R - L);
   g.font = '500 13px ' + F; let mx = 1e-4; for (const q of wave) if (q && q.pk > mx) mx = q.pk;
   g.fillStyle = C.dim; for (let x = L; x < R; x += 3) { const t1 = a + (x - L) / (R - L) * dur, t2 = t1 + 3 / (R - L) * dur; let pk = 0;
     for (let i = Math.floor(t1 / .05); i < Math.ceil(t2 / .05); i++) { const q = wave[i]; if (q && q.pk > pk) pk = q.pk; } if (pk) { const hh = Math.max(1, pk / mx * 14); g.fillRect(x, 18 - hh, 2, hh * 2); } }
@@ -1346,16 +1447,59 @@ function charts(a, b) {
   events.forEach((e, i) => { const row = cats.indexOf(T[e.type].cat), y = top0 + row * rowH + rowH / 2, lab = String(i + 1); let x = X(e.t); if (lastX[row] != null && x - lastX[row] < 22) x = lastX[row] + 22; lastX[row] = x;
     g.fillStyle = C.blue; g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill(); g.fillStyle = C.card; g.font = '600 11px ' + F; g.fillText(lab, x - g.measureText(lab).width / 2, y + 4); g.font = '500 13px ' + F; });
   const step = [5, 10, 15, 30, 60, 120, 300].find(x => dur / x <= 10) || 600; g.fillStyle = C.mut;
-  for (let t = Math.ceil(a / step) * step; t <= b; t += step) { const x = X(t); g.fillRect(x, h - 24, 1, 5); g.fillText(Math.round(t) + ' s', x + 3, h - 6); }
-  // one small chart for each measure
-  const nf = v => Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1);
-  $('vSparks').innerHTML = SIG.map(([k, l]) => `<div class="spark"><div class="bh"><b>${esc(l)}</b><span class="num small" id="sr_${k}"></span></div><canvas id="sp_${k}" aria-label="${esc(l)} nel tempo"></canvas><small id="so_${k}"></small></div>`).join('');
-  for (const [k, , u, sc] of SIG) { const r = spark($('sp_' + k), k, sc, a, b);
-    if (!r) { $('sp_' + k).closest('.spark').remove(); continue; }
-    $('sr_' + k).textContent = `da ${nf(r.min)} a ${nf(r.max)}${u}`;
-    $('so_' + k).textContent = (r.band ? `Di solito da ${nf(r.band[0])} a ${nf(r.band[1])}${u}. ` : 'Niente con cui confrontare. ') + (r.out != null ? `Fuori da lì il ${r.out.toFixed(0)}% del tempo.` : ''); }
+  for (let t = Math.ceil(a / step) * step; t <= b; t += step) { const x = X(t); g.fillRect(x, h - 24, 1, 5); if (x < w - 36) g.fillText(Math.round(t) + ' s', x + 3, h - 6); }
 }
 const L_SOUND = 'Suono';
+
+// ---------- save the result: one A4 page drawn on a canvas, as a picture or inside a PDF. Nothing is sent anywhere
+function page() {
+  const c = document.createElement('canvas'), W = c.width = 1240, H = c.height = 1754, g = c.getContext('2d'), M = 60, I = W - 2 * M, {sc, a, z} = last;
+  const font = (n, b = 500) => { g.font = `${b} ${n}px ${F}`; };
+  const text = (s, x, y, n, b, col = C.ink) => { font(n, b); g.fillStyle = col; g.fillText(s, x, y); return g.measureText(s).width; };
+  const wrap = (s, x, y, w, n, max, b, col = C.ink) => { font(n, b); g.fillStyle = col; let l = '', k = 1; const put = v => { g.fillText(v, x, y); y += n * 1.3; };
+    for (const q of s.split(/\s+/)) { if (l && g.measureText(l + ' ' + q).width > w) { if (k === max) { put(l + '…'); return y; } put(l); k++; l = q; } else l = l ? l + ' ' + q : q; } if (l) put(l); return y; };
+  const card = (x, y, w, h, col) => { g.fillStyle = col; g.beginPath(); g.roundRect(x, y, w, h, 16); g.fill(); };
+  const meterBar = (x, y, w, h, v) => { g.save(); g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.clip(); g.fillStyle = al(C.ink, .16); g.fillRect(x, y, w, h); g.fillStyle = C.ink; g.fillRect(x, y, w * v / 10, h); g.restore(); };
+  const at = (x, y, w, h, f) => { g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); f([g, w, h]); g.restore(); };
+  g.fillStyle = tok('color-paper'); g.fillRect(0, 0, W, H);
+  text('Candor', M, 84, 44, 600); const when = new Date().toLocaleString(document.documentElement.lang, {dateStyle: 'long', timeStyle: 'short'}); font(20); text(when, W - M - g.measureText(when).width, 80, 20, 500, C.mut);
+  // the score, with the face
+  card(M, 110, I, 350, C.lime); g.save(); g.beginPath(); g.roundRect(M + 24, 134, 240, 240, 16); g.clip(); g.drawImage($('portrait'), M + 24, 134, 240, 240); g.restore();
+  wrap($('vMeta').textContent, M + 24, 400, 250, 16, 3);
+  const x = M + 296; text($('verdict').querySelector('.assess h3').textContent, x, 162, 24, 600);
+  const nw = text($('sN').textContent, x, 248, 92, 600); wrap($('sL').textContent, x + nw + 18, 246, 440 - nw, 28, 2, 600);
+  meterBar(x, 284, 440, 26, sc?.total ?? 0); [...$('sParts').children].forEach((li, i) => { const y = 342 + i * 30; text(li.children[0].textContent, x, y, 19, 600); meterBar(x + 120, y - 13, 270, 13, parseFloat(li.children[2].textContent) || 0); text(li.children[2].textContent, x + 408, y, 19, 600); });
+  wrap($('sPeak').textContent, x, 436, 440, 15, 1);
+  const x2 = M + 776, qs = $('sAskW').hidden ? [] : [...$('sAsk').children].slice(0, 5); let y2 = 162;
+  if (qs.length) { text($('sAskW').querySelector('h3').textContent, x2, y2, 20, 600); y2 += 28; for (const li of qs) { text(li.children[2].textContent, x2, y2, 20, 600); y2 = wrap(li.children[0].textContent, x2 + 36, y2, 280, 15, 2) + 6; } }
+  y2 = Math.max(y2 + 4, 200); wrap($('verdict').querySelector('.lie').textContent.trim(), x2, Math.min(y2, 404), 320, 18, 2, 600);
+  // when things changed
+  let y = 500; text($('tT').textContent, M, y, 22, 600); at(M, y + 12, I, 388, d => timeline(d, a, z)); y += 432;
+  // biggest changes, words said
+  const half = (I - 30) / 2; [['vObs', M], ['vQuotes', M + half + 30]].forEach(([id, x]) => { text($(id).previousElementSibling.textContent, x, y, 22, 600); let yy = y + 30; for (const li of [...$(id).children].slice(0, id === 'vObs' ? 4 : 3)) yy = wrap(li.innerText.replace(/\s+/g, ' '), x, yy, half, 15, 2) + 8; }); y += 236;
+  // all the numbers
+  const ts = [...$('vTiles').children, ...$('vWords').children].slice(0, 24), cw = (I - 7 * 8) / 8; ts.forEach((li, i) => { const x = M + i % 8 * (cw + 8), yy = y + Math.floor(i / 8) * 84; card(x, yy, cw, 76, C.card); text(li.children[0].textContent, x + 10, yy + 28, 22, 600, C.blue); wrap(li.children[1].textContent, x + 10, yy + 46, cw - 16, 13, 2); }); y += Math.ceil(ts.length / 8) * 84 + 12;
+  // how each signal moved
+  const sg = SIG.filter(([k]) => recs.some(r => r.t >= a && r[k] != null)).slice(0, 14), sw = (I - 6 * 8) / 7; sg.forEach(([k, l, , m], i) => { const x = M + i % 7 * (sw + 8), yy = y + Math.floor(i / 7) * 112; card(x, yy, sw, 104, C.card); wrap(l, x + 8, yy + 18, sw - 12, 12, 2, 600); at(x + 6, yy + 40, sw - 12, 58, d => spark(d, k, m, a, z)); });
+  wrap($('vWhy').textContent, M, H - 62, I, 15, 3, 500, C.mut);
+  return c;
+}
+// the smallest PDF there is: one A4 page holding one JPEG
+function pdf(jpg, w, h) {
+  const out = [], at = []; let n = 0; const enc = new TextEncoder(), add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; out.push(b); n += b.length; }, obj = (i, head, body) => { at[i] = n; add(`${i} 0 obj\n${head}\n`); if (body) { add('stream\n'); add(body); add('\nendstream\n'); } add('endobj\n'); };
+  const draw = enc.encode('595 0 0 842 0 0 cm /I Do');
+  add('%PDF-1.4\n'); obj(1, '<</Type/Catalog/Pages 2 0 R>>'); obj(2, '<</Type/Pages/Kids[3 0 R]/Count 1>>');
+  obj(3, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
+  obj(4, `<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>`, jpg); obj(5, `<</Length ${draw.length}>>`, draw);
+  const x = n; add('xref\n0 6\n0000000000 65535 f \n' + at.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('') + `trailer<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(out, {type: 'application/pdf'});
+}
+for (const b of document.querySelectorAll('[data-save]')) b.onclick = async () => {
+  if (!last) return; await document.fonts.ready;
+  const kind = b.dataset.save, c = page(), img = await new Promise(ok => c.toBlob(ok, kind === 'pdf' ? 'image/jpeg' : 'image/png', .92));
+  const file = kind === 'pdf' ? pdf(new Uint8Array(await img.arrayBuffer()), c.width, c.height) : img, l = document.createElement('a'), d = new Date();
+  l.href = URL.createObjectURL(file); l.download = `candor-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.${kind}`; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 10000);
+};
 
 // ---------- start over: back to the first screen, nothing kept
 const moreHome = [document.querySelector('details.more').parentNode, document.querySelector('details.more').nextSibling];
