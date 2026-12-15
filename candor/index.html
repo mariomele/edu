@@ -185,6 +185,23 @@ select:focus-visible, .chk input:focus-visible { outline: 3px solid var(--color-
 .vgrid ol { margin: var(--space-xs) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); }
 .vgrid li { padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule); }
 .vgrid li small { display: block; margin-top: var(--space-3xs); font-size: var(--text-sm); color: var(--color-muted); }
+.vmore { display: grid; gap: var(--space-sm); }
+.vmore h3 { font-size: var(--text-lg); margin-top: var(--space-sm); }
+.tiles, .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
+.tiles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr)); }
+.tiles li, .spark { display: grid; gap: var(--space-3xs); align-content: start; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule); }
+.tiles b { font-size: var(--text-2xl); line-height: 1.1; color: var(--color-accent-2); }
+.tiles small, .spark small { font-size: var(--text-sm); color: var(--color-muted); }
+#vTime { display: block; width: 100%; height: 300px; }
+.bars li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 2.5rem; gap: var(--space-sm); align-items: center; }
+.bars i { height: 14px; border-radius: var(--radius-pill); background: var(--color-paper-3); overflow: hidden; }
+.bars i::before { content: ""; display: block; height: 100%; width: calc(var(--w) * 100%); background: var(--color-accent-2); border-radius: inherit; }
+.sparks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--space-xs); }
+.spark .bh { display: flex; justify-content: space-between; gap: var(--space-xs); }
+.spark canvas { display: block; width: 100%; height: 72px; }
+.vend { display: flex; justify-content: center; }
+.note.tip { max-width: 46ch; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-stock); background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule); color: var(--color-ink); }
+@media (max-width: 40rem) { .vend { display: none; } }
 .assess { display: grid; gap: var(--space-sm); justify-items: start; padding: var(--space-lg); border-radius: var(--radius-card); background: var(--grain), var(--color-accent); }
 .assess h3 { font-size: var(--text-xl); }
 .assess .pill { min-height: 56px; font-size: var(--text-2xl); }
@@ -224,6 +241,7 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
       <div class="sheet" id="start">
         <h1>Guarda un viso cambiare</h1>
         <p class="lead">Impara come qualcuno appare e parla, poi mostra ogni cambiamento.</p>
+        <p class="note tip"><b>Come si gioca:</b> prima di’ per 12 secondi cose vere e facili (come ti chiami, quanti anni hai, cosa hai mangiato oggi). Quello è il normale. Poi rispondi alla domanda. Servono almeno 30 secondi.</p>
         <div class="row"><button class="btn btn--primary btn--big" data-cam>Accendi la mia fotocamera</button><label class="btn btn--big" for="file">Scegli un video</label></div>
         <details class="more">
           <summary class="btn btn--small">Impostazioni</summary>
@@ -263,9 +281,8 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
 
   <div class="tools">
     <button class="btn btn--primary" id="stop">Ho finito: mostra il verdetto</button>
-    <button class="btn" data-cam>Fotocamera</button>
+    <button class="btn" data-restart>Ricomincia</button>
     <input type="file" id="file" accept="video/*,audio/*" hidden>
-    <label class="btn" for="file">Scegli un video</label>
     <span class="sp"></span>
   </div>
 
@@ -275,7 +292,7 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
       <div class="card now">
         <div class="hd"><p class="label" id="oCat">Watching</p><span class="label num" id="oTime"></span></div>
         <h3 id="oTitle">Imparo com’è di solito</h3>
-        <p id="oDesc">I primi 12 secondi mostrano come questa persona appare e parla di solito.</p>
+        <p id="oDesc">Adesso di’ qualcosa di vero e facile: come ti chiami, quanti anni hai, cosa hai mangiato oggi.</p>
       </div>
       <div class="gauges">
         <div class="card gauge"><p class="label">Quanto è acuta la voce</p><canvas id="gP" aria-hidden="true"></canvas><b id="gPv">•••</b><small id="gPs">imparo il normale</small></div>
@@ -309,7 +326,7 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
     </aside>
 
     <section class="verdict" id="verdict" hidden>
-      <div class="vtop"><h2>Il verdetto</h2><div class="row"><button class="btn" id="vAgain">Guarda di nuovo</button><label class="btn" for="file">Scegli un altro video</label><button class="btn" data-cam>Usa la fotocamera</button></div></div>
+      <div class="vtop"><h2>Il verdetto</h2><div class="row"><button class="btn btn--primary btn--big" data-restart>Ricomincia</button><button class="btn" id="vAgain">Guarda di nuovo</button></div></div>
       <div class="vgrid">
         <div><canvas id="portrait" aria-label="L’immagine più chiara del viso"></canvas><p class="small muted" id="vMeta" style="margin-top:var(--space-xs)"></p></div>
         <div><h3>Che cosa ha detto</h3><ol id="vQuotes"></ol></div>
@@ -320,11 +337,24 @@ body:not(.on) #live, body:not(.on) .track, body:not(.on) .tools { display: none;
         <span class="pill">Inconclusive</span>
         <p id="vWhy"></p>
       </div>
+      <div class="vmore">
+        <h3>Tutti i numeri</h3>
+        <ul class="tiles" id="vTiles"></ul>
+        <h3>Quando è cambiato qualcosa</h3>
+        <p class="small muted">Ogni pallino è un cambiamento, con il suo numero. La parte verde all’inizio è quando Candor imparava il normale.</p>
+        <canvas id="vTime" aria-label="Tutti i cambiamenti su una linea del tempo, una riga per tipo"></canvas>
+        <h3>Cambiamenti per tipo</h3>
+        <ul class="bars" id="vBars"></ul>
+        <h3>Come si è mosso ogni segnale</h3>
+        <p class="small muted">La fascia verde è il normale di questa persona, preso dai primi 12 secondi. I pallini sono i cambiamenti.</p>
+        <div class="sparks" id="vSparks"></div>
+      </div>
+      <div class="vend"><button class="btn btn--primary btn--big" data-restart>Ricomincia</button></div>
     </section>
   </div>
 
   <section class="facts">
-    <div class="card"><h2>Che cosa guarda</h2><p>Occhi, sopracciglia, testa, bocca, quanto è acuta e quanto è forte la voce, pause, velocità e parole ripetute. Ognuno è confrontato con i primi 12 secondi della stessa persona. Ogni numero è misurato, mai inventato.</p></div>
+    <div class="card"><h2>Che cosa guarda</h2><p>Occhi, sopracciglia, fronte aggrottata, testa che gira e annuisce, bocca, naso, quanto è acuta e quanto è forte la voce, pause, velocità, parole ripetute e parole prudenti come «forse». Ognuno è confrontato con i primi 12 secondi della stessa persona. Ogni numero è misurato, mai inventato.</p></div>
     <div class="card"><h2>Che cosa non può sapere</h2><p>Nessun segno vuol dire «sta mentendo». In 206 studi le persone hanno scoperto le bugie il 54% delle volte, più o meno come tirare una moneta (Bond e DePaulo, 2006), e la maggior parte di 158 indizi è risultata debole o assente (DePaulo e altri, 2003). Per questo la risposta resta «Inconclusive», cioè non si può dire.</p></div>
     <div class="card"><h2>La tua privacy</h2><p>Viso, voce e parole sono elaborati su questo dispositivo e non vengono mai inviati. Il modello del viso (MediaPipe) e quello della voce (Whisper) si scaricano una volta sola. Usalo per capire i visi, mai per giudicare una persona.</p></div>
   </section>
@@ -342,7 +372,10 @@ const C = {lime: tok('color-accent'), cyan: tok('color-sugar'), sal: tok('color-
 const F = tok('font-body');
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
-const BASE_S = 12, RING = 14, REPLAY_MS = 4000;
+const BASE_S = 12, MIN_S = 25, RING = 14, REPLAY_MS = 4000;
+const FK = ['roll', 'yaw', 'nod', 'brow', 'smile', 'press', 'look', 'mm', 'blink', 'frown', 'squint', 'sneer', 'mdown', 'lop']; // per-frame face measures
+const TXT = new Set(['repeat', 'filler', 'rate', 'hedge', 'pause']); // cues from words and silence, not from a face measure
+const HEDGE = /(^|[^\p{L}])(maybe|perhaps|probably|i think|i guess|i believe|honestly|to be honest|actually|basically|i don't remember|i can't remember|i don't know|forse|probabilmente|penso|credo|onestamente|sinceramente|a dire il vero|in realtà|non ricordo|non mi ricordo|non so)(?=$|[^\p{L}])/giu;
 
 // landmark groups (MediaPipe face mesh)
 const LIPS = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
@@ -372,6 +405,20 @@ const T = {
           mean:'La voce sale quando si sottolinea qualcosa, ci si emoziona o si fa una domanda.'},
   loud:  {cat:'Volume', col:C.blue, title:'La voce si alza', reg:'mouth', lab:'Chi parla', sig:'level', sl:'Volume del suono', sub:'quanto è forte, in dBFS', statL:'Più forte del normale',
           mean:'Una voce più forte può voler dire convinzione, fastidio, voglia di sottolineare, o solo il microfono più lontano.'},
+  nod:   {cat:'Testa', col:C.blue, title:'La testa annuisce o si abbassa', reg:'face', lab:'Direzione del viso', sig:'nod', sl:'Testa su o giù', sub:'su o giù, in gradi', statL:'Movimento in meno di un secondo',
+          mean:'Annuire spesso vuol dire essere d’accordo o seguire il ritmo delle parole; guardare in basso può voler dire pensare o leggere.'},
+  frown: {cat:'Viso', col:C.blue, title:'Fronte aggrottata', reg:'brow', lab:'Contorno delle sopracciglia', sig:'frown', sl:'Fronte aggrottata', sub:'quanto forte, da 0 a 100', statL:'Più del normale',
+          mean:'Si aggrotta la fronte per concentrazione, confusione, luce forte o perché la domanda non piace.'},
+  squint:{cat:'Occhi', col:C.blue, title:'Occhi socchiusi', reg:'eyes', lab:'Palpebre', sig:'squint', sl:'Occhi socchiusi', sub:'quanto socchiusi, da 0 a 100', statL:'Più del normale',
+          mean:'Si socchiudono gli occhi per vedere meglio, per pensare, contro la luce forte o quando si dubita di qualcosa.'},
+  sneer: {cat:'Viso', col:C.blue, title:'Naso arricciato', reg:'face', lab:'Naso', sig:'sneer', sl:'Naso arricciato', sub:'quanto forte, da 0 a 100', statL:'Più del normale',
+          mean:'Il naso arricciato spesso mostra fastidio, un cattivo odore o solo una bella risata.'},
+  mdown: {cat:'Viso', col:C.blue, title:'Angoli della bocca in giù', reg:'mouth', lab:'Contorno delle labbra', sig:'mdown', sl:'Angoli della bocca in giù', sub:'quanto, da 0 a 100', statL:'Più del normale',
+          mean:'Gli angoli della bocca in giù possono mostrare tristezza, dubbio o solo una faccia pensierosa.'},
+  lop:   {cat:'Viso', col:C.blue, title:'Sorriso storto', reg:'mouth', lab:'Contorno delle labbra', sig:'lop', sl:'Differenza nel sorriso', sub:'sinistra contro destra, da 0 a 100', statL:'Differenza tra i due lati',
+          mean:'Un sorriso storto può essere ironia, gentilezza o semplicemente il modo di sorridere di questa persona.'},
+  hedge: {cat:'Parole', col:C.blue, title:'Parole prudenti', reg:'mouth', lab:'Parole prudenti', sig:'level', sl:'Volume del suono', sub:'quanto è forte, in dBFS', statL:'',
+          mean:'Parole come «forse» e «penso» mostrano prudenza o dubbio. Le persone attente e sincere le usano molto.'},
   repeat:{cat:'Parole', col:C.blue, title:'Parole ripetute', reg:'mouth', lab:'Frase ripetuta', sig:'level', sl:'Volume del suono', sub:'quanto è forte, in dBFS', statL:'',
           mean:'Ripetere può dare tempo per trovare le parole del pensiero dopo.'},
   filler:{cat:'Pause', col:C.blue, title:'Parole riempitivo', reg:'mouth', lab:'Esitazione', sig:'level', sl:'Volume del suono', sub:'quanto è forte, in dBFS', statL:'«Ehm» in questa frase',
@@ -452,7 +499,7 @@ const sfx = {open: () => { whoosh(); tone(90, .35, .08); }, freeze: () => tone(1
 // ---------- state
 function reset() {
   recs = []; wave = []; events = []; chunks = []; textEv = []; cur = null; base = null; RP = null; portrait = null; lvl = -120; hz = 0; lastHz = 0;
-  acc = {t:[], roll:[], yaw:[], brow:[], smile:[], press:[], look:[], mm:[], blinks:0, hz:[], lvl:[]};
+  acc = {t:[], blinks:0, hz:[], lvl:[]}; for (const k of FK) acc[k] = [];
   st = {since:{}, last:{}, bl:[], shut:false, gazeFrom:null, qFrom:null, spoke:false, start:null, lt:null, lastReplay:-1e9, med:null, ticked:0};
   cam = {cx:.5, cy:.5, z:1};
   meter = {hz:[], lv:[], look:[], mm:[], brow:[], bl:[]};
@@ -494,6 +541,7 @@ $('file').onchange = async () => {
     if (my !== token) return;
     wave = bins(ab);
     offset = firstSpeech(); // trim silent opening footage
+    if (ab.duration - offset < MIN_S) $('prepS').dataset.short = Math.round(ab.duration - offset);
     const oc = new OfflineAudioContext(1, Math.ceil(ab.duration * 16000), 16000), src = oc.createBufferSource();
     src.buffer = ab; src.connect(oc.destination); src.start(); pcm = (await oc.startRendering()).getChannelData(0);
   } catch (e) { bar(100, 'Questo video non ha un suono leggibile: guardo solo il viso.'); }
@@ -510,6 +558,8 @@ function begin(my) {
   if (my !== token || running) return;
   $('prep').hidden = true;
   if (offset > 0.5) { vid.currentTime = offset; flash('Saltati ' + fmt(offset) + ' di silenzio all’inizio'); }
+  const sh = $('prepS').dataset.short; delete $('prepS').dataset.short;
+  if (sh) flash(`Video corto (${sh} s): servono almeno ${MIN_S} s, così dopo i primi ${BASE_S} s resta tempo per confrontare`);
   vid.play().catch(() => {}); go();
 }
 function go() { document.body.classList.add('on'); $('stop').parentNode.append(document.querySelector('details.more')); $('start').hidden = true; running = true; t0 = performance.now(); sfx.resume(); }
@@ -569,6 +619,8 @@ function buildTextEv(from) {
     const r = repeats(c.w);
     if (r) textEv.push({type:'repeat', t: c.a + (c.b - c.a) * r.i / c.w.length, val: r.k, stat: r.k + '×', statL: '“' + r.g + '”', quote: c.text, desc: `“${r.g}” è detto ${r.k} volte di fila.`});
     const fl = c.w.filter(w => FILL.has(w)).length;
+    const hg = [...new Set([...c.text.toLowerCase().replace(/’/g, "'").matchAll(HEDGE)].map(m => m[2]))];
+    if (hg.length) textEv.push({type:'hedge', t: c.a, val: hg.length, stat: String(hg.length), statL: '“' + hg.slice(0, 3).join('”, “') + '”', quote: c.text, desc: `Parole prudenti: “${hg.slice(0, 3).join('”, “')}”.`});
     if (fl >= 2) textEv.push({type:'filler', t: c.a, val: fl, stat: String(fl), quote: c.text, desc: `${fl} «ehm» in una frase.`});
   }
   textEv = textEv.filter(e => e.t >= from - .2).sort((a, b) => a.t - b.t);
@@ -586,11 +638,13 @@ function face(now) {
   let [a, b] = eyes(pts);
   const roll = Math.atan2((b.y - a.y) * H, (b.x - a.x) * W) * 180 / Math.PI;
   const m = r.facialTransformationMatrixes?.[0]?.data;
-  const yaw = m ? Math.atan2(m[8], m[10]) * 180 / Math.PI : 0;
+  const yaw = m ? Math.atan2(m[8], m[10]) * 180 / Math.PI : 0, nod = m ? Math.atan2(-m[9], m[10]) * 180 / Math.PI : 0;
   let mm = 0; if (cur) { for (const i of LIPS) mm += Math.hypot((pts[i].x - cur.pts[i].x) * W, (pts[i].y - cur.pts[i].y) * H); mm /= LIPS.length; }
   const blink = (s.eyeBlinkLeft + s.eyeBlinkRight) / 2;
   const look = blink < .35 ? Math.max(s.eyeLookOutLeft, s.eyeLookInLeft, s.eyeLookUpLeft, s.eyeLookDownLeft, s.eyeLookOutRight, s.eyeLookInRight, s.eyeLookUpRight, s.eyeLookDownRight) : 0;
-  return cur = {pts, roll, yaw, mm, blink, look,
+  return cur = {pts, roll, yaw, nod, mm, blink, look,
+    frown: (s.browDownLeft + s.browDownRight) / 2, squint: (s.eyeSquintLeft + s.eyeSquintRight) / 2, sneer: (s.noseSneerLeft + s.noseSneerRight) / 2,
+    mdown: (s.mouthFrownLeft + s.mouthFrownRight) / 2, lop: Math.abs(s.mouthSmileLeft - s.mouthSmileRight),
     brow: (s.browInnerUp + s.browOuterUpLeft + s.browOuterUpRight) / 3,
     smile: (s.mouthSmileLeft + s.mouthSmileRight) / 2,
     press: (s.mouthPressLeft + s.mouthPressRight + s.mouthRollLower + s.mouthRollUpper) / 4};
@@ -623,13 +677,19 @@ function detect(t, f) {
   if (!st.shut && f.blink > .5) { st.shut = blinkOn = true; st.bl.push(t); meter.bl.push(t); } else if (st.shut && f.blink < .3) st.shut = false;
   st.bl = st.bl.filter(x => t - x < 3);
   if (!base) {
-    acc.t.push(t); for (const k of ['roll', 'yaw', 'brow', 'smile', 'press', 'look', 'mm']) acc[k].push(f[k]); if (blinkOn) acc.blinks++;
+    acc.t.push(t); for (const k of FK) acc[k].push(f[k]); if (blinkOn) acc.blinks++;
     return;
   }
   const d = f.roll - base.roll;
   if (hold('tilt', Math.abs(d) > 10, .3, t)) fire('tilt', t, {val: f.roll, stat: sgn(f.roll.toFixed(1)) + '°', desc: `La testa si inclina di ${Math.abs(d).toFixed(1)}° più del normale.`});
   const old = recAt(t - .8);
   if (old?.yaw != null && Math.abs(f.yaw - old.yaw) > 22) fire('turn', t, {val: f.yaw - old.yaw, stat: Math.abs(f.yaw - old.yaw).toFixed(0) + '°', desc: `Il viso gira di ${Math.abs(f.yaw - old.yaw).toFixed(0)}° in meno di un secondo.`});
+  if (old?.nod != null && Math.abs(f.nod - old.nod) > 15) fire('nod', t, {val: f.nod - old.nod, stat: Math.abs(f.nod - old.nod).toFixed(0) + '°', desc: `La testa si muove su o giù di ${Math.abs(f.nod - old.nod).toFixed(0)}° in meno di un secondo.`});
+  if (hold('frown', f.frown > base.frown + .25, .4, t)) fire('frown', t, {val: f.frown, stat: pct(f.frown, base.frown), desc: 'Le sopracciglia si abbassano e si avvicinano.'});
+  if (hold('squint', f.squint > base.squint + .25 && f.smile < .4, .4, t)) fire('squint', t, {val: f.squint, stat: pct(f.squint, base.squint), desc: 'Gli occhi si stringono senza sorridere.'});
+  if (hold('sneer', f.sneer > base.sneer + .2, .3, t)) fire('sneer', t, {val: f.sneer, stat: pct(f.sneer, base.sneer), desc: 'Il naso si arriccia.'});
+  if (hold('mdown', f.mdown > base.mdown + .2, .4, t)) fire('mdown', t, {val: f.mdown, stat: pct(f.mdown, base.mdown), desc: 'Gli angoli della bocca scendono.'});
+  if (hold('lop', f.lop > .25 && f.lop > base.lop + .15 && f.smile > .2, .4, t)) fire('lop', t, {val: f.lop, stat: Math.round(f.lop * 100) + '%', desc: 'Un lato della bocca sorride più dell’altro.'});
   if (hold('brows', f.brow > base.brow + .2, .25, t)) fire('brows', t, {val: f.brow, stat: pct(f.brow, base.brow), desc: 'Le sopracciglia salgono molto più del normale.'});
   if (hold('smile', f.smile > .5 && f.smile > base.smile + .3, .4, t)) fire('smile', t, {val: f.smile, stat: Math.round(f.smile * 100) + '%', desc: 'Gli angoli della bocca salgono.'});
   if (hold('press', f.press > base.press + .2, .5, t)) fire('press', t, {val: f.press, stat: pct(f.press, base.press), desc: 'Le labbra si stringono.'});
@@ -642,7 +702,13 @@ function recAt(t) { for (let i = recs.length - 1, n = 0; i >= 0 && n < 200; i--,
 
 function setBase(t) {
   const b = {from: st.start, to: t};
-  for (const k of ['roll', 'yaw', 'brow', 'smile', 'press', 'look', 'mm']) b[k] = acc[k].length ? median(acc[k]) : 0;
+  const q = (a, p) => { const x = a.slice().sort((u, v) => u - v); return x[Math.min(x.length - 1, Math.floor(p * x.length))]; };
+  b.band = {}; // the middle 80% of the learning seconds: the normal band in the verdict charts
+  // a band never narrower than the measuring noise, or a still face would make every wobble look 'outside'
+  const widen = ([lo, hi], m, w) => [Math.min(lo, m - w), Math.max(hi, m + w)];
+  for (const k of FK) { b[k] = acc[k].length ? median(acc[k]) : 0; if (acc[k].length > 10) { const ang = ['roll', 'yaw', 'nod'].includes(k), bd = widen([q(acc[k], .1), q(acc[k], .9)], b[k], ang ? 3 : k === 'mm' ? 1 : .08); b.band[k] = ang ? bd : [Math.max(0, bd[0]), bd[1]]; } }
+  if (acc.hz.length > 20) { const m = median(acc.hz); b.band.hz = widen([q(acc.hz, .1), q(acc.hz, .9)], m, m * .06); }
+  if (acc.lvl.length > 20) b.band.level = widen([q(acc.lvl, .1), q(acc.lvl, .9)], median(acc.lvl), 3);
   b.lookPct = acc.look.length ? 100 * acc.look.filter(x => x > .5).length / acc.look.length : 0;
   b.blinks = acc.blinks * 60 / Math.max(1, t - st.start);
   b.hz = acc.hz.length > 20 ? median(acc.hz) : null;
@@ -890,13 +956,15 @@ function renderMeas() {
     ['Guarda altrove', f3.length ? (100 * f3.filter(r => r.look > .5).length / f3.length).toFixed(0) + '%' : null, base && f3.length ? sgn(((100 * f3.filter(r => r.look > .5).length / f3.length) - base.lookPct).toFixed(0)) + ' pp' : ''],
     ['Testa inclinata', f3.length ? av('roll').toFixed(1) + '°' : null, base && f3.length ? sgn((av('roll') - base.roll).toFixed(1)) + '°' : ''],
     ['Testa girata', f3.length ? av('yaw').toFixed(1) + '°' : null, base && f3.length ? sgn((av('yaw') - base.yaw).toFixed(1)) + '°' : ''],
+    ['Testa su o giù', f3.length ? av('nod').toFixed(1) + '°' : null, base && f3.length ? sgn((av('nod') - base.nod).toFixed(1)) + '°' : ''],
     ['Sopracciglia su', f3.length ? (av('brow') * 100).toFixed(0) : null, base && f3.length ? pct(av('brow'), base.brow) : ''],
+    ['Fronte aggrottata', f3.length ? (av('frown') * 100).toFixed(0) : null, base && f3.length ? pct(av('frown'), base.frown) : ''],
     ['Bocca in movimento', f3.length ? av('mm').toFixed(1) + ' px' : null, base && f3.length ? pct(av('mm'), base.mm) : ''],
     ['Velocità nel parlare', c ? c.rate.toFixed(1) + ' parole/s' : null, base?.rate && c ? pct(c.rate, base.rate) : ''],
     ['Pause ed ehm', String(events.filter(e => e.type === 'pause' || e.type === 'filler').length), ''],
     ['Parole ripetute', String(events.filter(e => e.type === 'repeat').length), ''],
   ];
-  $('meas').innerHTML = rows.map(([n, v, dv], i) => { if (!base && i < 7) { v = 'imparo…'; dv = ''; } const hot = /\d/.test(dv) && Math.abs(parseFloat(dv.replace('−', '-'))) >= 30;
+  $('meas').innerHTML = rows.map(([n, v, dv], i) => { if (!base && i < rows.length - 2) { v = 'imparo…'; dv = ''; } const hot = /\d/.test(dv) && Math.abs(parseFloat(dv.replace('−', '-'))) >= 30;
     return `<li><span>${n}</span><span>${v ?? '…'}</span><span class="${hot ? 'hot' : ''}">${dv}</span></li>`; }).join('');
   if (!base && running) { $('oTitle').textContent = 'Imparo com’è di solito'; $('oTime').textContent = Math.min(BASE_S, Math.max(0, t - (st.start ?? t))).toFixed(0) + ' / ' + BASE_S + ' s'; }
 }
@@ -905,7 +973,7 @@ function obs(ev) {
   if (!ev) {
     $('oCat').textContent = base ? 'Guardo' : 'Imparo'; $('oCat').style.color = C.green; $('oTime').textContent = '';
     $('oTitle').textContent = base ? 'Ancora nessun cambiamento' : 'Imparo com’è di solito';
-    $('oDesc').textContent = base ? 'Quando qualcosa cambia, compare qui e come numero sulla linea del suono.' : 'I primi 12 secondi mostrano come questa persona appare e parla di solito.';
+    $('oDesc').textContent = base ? 'Quando qualcosa cambia, compare qui e come numero sulla linea del suono.' : 'Adesso di’ qualcosa di vero e facile: come ti chiami, quanti anni hai, cosa hai mangiato oggi.';
     return;
   }
   const d = T[ev.type];
@@ -951,14 +1019,14 @@ function drawChart() {
   const [g, w, h] = ctx2($('ch')); if (!RP) return;
   const ev = RP.ev, k = T[ev.type].sig, a = ev.t - 2, b = ev.t + 1, mt = RP.mt ?? ev.t;
   const pts = recs.filter(r => r.t >= a && r.t <= b && r[k] != null && !(k === 'hz' && !r[k])).sort((x, y) => x.t - y.t)
-    .map(r => [r.t, k === 'level' ? Math.max(-80, r[k]) : ['brow', 'smile', 'press', 'look', 'blink'].includes(k) ? r[k] * 100 : r[k]]);
+    .map(r => [r.t, k === 'level' ? Math.max(-80, r[k]) : ['brow', 'smile', 'press', 'look', 'blink', 'frown', 'squint', 'sneer', 'mdown', 'lop'].includes(k) ? r[k] * 100 : r[k]]);
   let lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
   if (!pts.length) { lo = 0; hi = 1; } if (hi - lo < 1) { hi += .5; lo -= .5; } const pad = (hi - lo) * .15; lo -= pad; hi += pad;
   const X = t => (t - a) / (b - a) * w, Y = v => h - 22 - (v - lo) / (hi - lo) * (h - 34);
   g.strokeStyle = C.line; g.lineWidth = 1; g.font = '500 13px ' + F; g.fillStyle = C.mut;
   for (let i = 0; i <= 6; i++) { const x = i / 6 * w; g.beginPath(); g.moveTo(x, 6); g.lineTo(x, h - 22); g.stroke(); if (i % 2 === 0 && i < 6) g.fillText((a + i / 6 * (b - a)).toFixed(2) + ' s', x + 3, h - 4); }
   for (const v of [lo + pad, hi - pad]) { g.beginPath(); g.moveTo(0, Y(v)); g.lineTo(w, Y(v)); g.stroke(); }
-  $('chMax').textContent = (hi - pad).toFixed(1) + (k === 'level' ? ' dBFS' : k === 'hz' ? ' Hz' : ['roll', 'yaw'].includes(k) ? '°' : '');
+  $('chMax').textContent = (hi - pad).toFixed(1) + (k === 'level' ? ' dBFS' : k === 'hz' ? ' Hz' : ['roll', 'yaw', 'nod'].includes(k) ? '°' : '');
   for (const past of [true, false]) {
     g.strokeStyle = past ? T[ev.type].col : C.dim; g.lineWidth = 2.5; g.beginPath(); let on = false;
     for (const p of pts) { if ((p[0] <= mt) !== past && !(past === false && Math.abs(p[0] - mt) < .05)) continue; on ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])); on = true; }
@@ -1002,7 +1070,7 @@ function loop() {
       st.start ??= t;
       if (f) { detect(t, f); if (st.ticked % 15 === 0) keepPortrait(f); }
       if (!base && t - st.start >= BASE_S) setBase(t);
-      recs.push({t, roll: f?.roll ?? null, yaw: f?.yaw ?? null, brow: f?.brow ?? null, smile: f?.smile ?? null, press: f?.press ?? null, look: f?.look ?? null, blink: f?.blink ?? null, mm: f?.mm ?? null, level: lvl, hz: hz || null});
+      const rec = {t, level: lvl, hz: hz || null}; for (const k of FK) rec[k] = f?.[k] ?? null; recs.push(rec);
       if (recs.length > 60000) recs.splice(0, 10000);
       if (++st.ticked % 2 === 0) { // ring of recent frames for the slow-motion replay
         const c = ring.length >= RING ? ring.shift().c : pool.find(p => !ring.some(r => r.c === p));
@@ -1045,15 +1113,105 @@ function verdict() {
     : `<li class="muted">${chunks.length ? 'Nessun cambiamento mentre qualcuno parlava.' : 'Questa volta non sono state scritte parole.'}</li>`;
   // strongest observations, ranked by how far each measure moved from its threshold
   const strength = e => ({tilt: Math.abs(e.val - (base?.roll ?? 0)) / 10, turn: Math.abs(e.val) / 22, brows: (e.val - (base?.brow ?? 0)) / .2, smile: e.val / .5, press: (e.val - (base?.press ?? 0)) / .2,
-    gaze: e.val / 1.5, blinks: e.val / 4, pause: e.val / 1, peak: base?.hz ? 12 * Math.log2(e.val / base.hz) / 4 : 1, loud: e.val / 8, repeat: e.val / 2, filler: e.val / 2, rate: base?.rate ? Math.abs(e.val / base.rate - 1) / .4 : 1})[e.type] || 1;
+    gaze: e.val / 1.5, nod: Math.abs(e.val) / 15, frown: (e.val - (base?.frown ?? 0)) / .25, squint: (e.val - (base?.squint ?? 0)) / .25, sneer: (e.val - (base?.sneer ?? 0)) / .2, mdown: (e.val - (base?.mdown ?? 0)) / .2, lop: e.val / .25, hedge: e.val, blinks: e.val / 4, pause: e.val / 1, peak: base?.hz ? 12 * Math.log2(e.val / base.hz) / 4 : 1, loud: e.val / 8, repeat: e.val / 2, filler: e.val / 2, rate: base?.rate ? Math.abs(e.val / base.rate - 1) / .4 : 1})[e.type] || 1;
   const top = events.slice().sort((a, b) => strength(b) - strength(a)).slice(0, 4);
   $('vObs').innerHTML = top.length ? top.map(e => `<li><b>${esc(T[e.type].title)}</b>, <b class="num" style="color:${T[e.type].col}">${esc(e.stat)}</b><small>a ${fmt(e.t)}: ${esc(e.desc || '')}</small></li>`).join('')
     : '<li class="muted">Niente è cambiato rispetto al normale.</li>';
   $('vWhy').textContent = (events.length ? `${events.length === 1 ? 'È stato misurato 1 cambiamento' : 'Sono stati misurati ' + events.length + ' cambiamenti'} rispetto al normale di questa persona. ` : 'Niente è cambiato rispetto al normale di questa persona. ') +
     'Nessuno prova una bugia: gli stessi segni compaiono quando si è nervosi, si pensa tanto, si è emozionati o si è solo se stessi. Anche gli esperti indovinano più o meno una volta su due (54%). ' +
     'Per questo qui non c’è un punteggio della bugia: sarebbe inventato.';
+  if (span < MIN_S) $('vWhy').textContent += ` Questa volta sono stati guardati solo ${Math.round(span)} secondi, quindi c’era pochissimo da confrontare con il normale. Prova con almeno ${MIN_S} secondi.`;
+  $('vAgain').hidden = mode !== 'file';
   $('verdict').hidden = false; sfx.verdict();
+  charts(st.start ?? 0, Math.max((st.start ?? 0) + 1, recs.at(-1)?.t ?? 1));
 }
+
+// ---------- verdict charts: every number comes from recs, events and the transcript
+const SIG = [['roll', 'Testa inclinata', '°', 1], ['yaw', 'Testa girata', '°', 1], ['nod', 'Testa su o giù', '°', 1], ['brow', 'Sopracciglia su', '', 100], ['frown', 'Fronte aggrottata', '', 100], ['smile', 'Sorriso', '', 100],
+  ['press', 'Labbra strette', '', 100], ['mdown', 'Angoli della bocca in giù', '', 100], ['look', 'Guarda altrove', '', 100], ['blink', 'Occhi chiusi', '', 100], ['hz', 'Altezza della voce', ' Hz', 1], ['level', 'Volume', ' dBFS', 1]];
+function series(k, a, b, n) {
+  const sum = new Float64Array(n), cnt = new Uint32Array(n);
+  for (const r of recs) { const v = r[k]; if (v == null || r.t < a || r.t > b || (k === 'hz' && !v) || (k === 'level' && v < -60)) continue;
+    const i = Math.min(n - 1, Math.floor((r.t - a) / (b - a) * n)); sum[i] += v; cnt[i]++; }
+  return Array.from(sum, (x, i) => cnt[i] ? x / cnt[i] : null);
+}
+function spark(c, k, sc, a, b) {
+  const [g, w, h] = ctx2(c), n = Math.max(40, Math.floor(w / 3)), s = series(k, a, b, n).map(v => v == null ? null : v * sc), ok = s.filter(v => v != null);
+  if (!ok.length) return null;
+  const band = base?.band?.[k]?.map(v => v * sc);
+  let lo = Math.min(...ok, ...(band || [])), hi = Math.max(...ok, ...(band || [])); if (hi - lo < 1e-6) { hi += 1; lo -= 1; } const pad = (hi - lo) * .12; lo -= pad; hi += pad;
+  const X = i => (i + .5) / n * w, Y = v => h - 4 - (v - lo) / (hi - lo) * (h - 8), XT = t => (t - a) / (b - a) * w;
+  if (base) { g.fillStyle = al(C.green, .12); g.fillRect(XT(base.from), 0, XT(base.to) - XT(base.from), h); }
+  if (band) { g.fillStyle = al(C.green, .28); g.fillRect(0, Y(band[1]), w, Math.max(2, Y(band[0]) - Y(band[1]))); }
+  g.strokeStyle = C.blue; g.lineWidth = 2; g.lineJoin = 'round'; g.beginPath(); let on = false;
+  s.forEach((v, i) => { if (v == null) { on = false; return; } on ? g.lineTo(X(i), Y(v)) : g.moveTo(X(i), Y(v)); on = true; }); g.stroke();
+  for (const e of events) if (T[e.type].sig === k && !TXT.has(e.type)) { const i = Math.min(n - 1, Math.max(0, Math.floor((e.t - a) / (b - a) * n))); g.fillStyle = C.ink; g.beginPath(); g.arc(X(i), Y(s[i] ?? (lo + hi) / 2), 4.5, 0, 7); g.fill(); }
+  const after = s.filter((v, i) => v != null && (!base || a + (i + .5) / n * (b - a) > base.to));
+  return {min: Math.min(...ok), max: Math.max(...ok), band, out: band && after.length ? 100 * after.filter(v => v < band[0] || v > band[1]).length / after.length : null};
+}
+function charts(a, b) {
+  const dur = b - a, fr = recs.filter(r => r.t >= a && r.roll != null), all = recs.filter(r => r.t >= a);
+  const share = (k, th) => fr.length ? Math.round(100 * fr.filter(r => r[k] > th).length / fr.length) + '%' : '—';
+  const nW = chunks.reduce((x, c) => x + c.w.length, 0), talk = chunks.reduce((x, c) => x + Math.max(0, c.b - c.a), 0);
+  const hzs = all.filter(r => r.hz).map(r => r.hz).sort((x, y) => x - y);
+  const range = hzs.length > 20 ? 12 * Math.log2(hzs[Math.floor(hzs.length * .9)] / hzs[Math.floor(hzs.length * .1)]) : null;
+  let mv = 0, mt = 0; for (let i = 1; i < fr.length; i++) { const p = fr[i - 1], r = fr[i], dt = r.t - p.t; if (dt > 0 && dt < .25) { mv += Math.abs(r.yaw - p.yaw) + Math.abs(r.nod - p.nod) + Math.abs(r.roll - p.roll); mt += dt; } }
+  const cnt = ty => events.filter(e => ty.includes(e.type)).length;
+  const tiles = [
+    [fmt(dur).slice(0, 5), 'Guardati', 'minuti:secondi'],
+    [String(events.length), 'Cambiamenti', 'rispetto al normale'],
+    [nW ? String(nW) : '—', 'Parole dette', chunks.length ? `in ${chunks.length} frasi` : 'nessuna parola scritta'],
+    [talk ? (nW / talk).toFixed(1) : '—', 'Parole al secondo', base?.rate ? `di solito ${base.rate.toFixed(1)}` : ''],
+    [all.length ? Math.round(100 * all.filter(r => r.level > -40).length / all.length) + '%' : '—', 'Tempo con la voce', 'il resto è silenzio'],
+    [String(cnt(['pause'])), 'Pause lunghe', 'silenzio di almeno 1 secondo'],
+    [(meter.bl.filter(x => x >= a).length * 60 / Math.max(1, dur)).toFixed(0), 'Battiti di ciglia al minuto', base ? `di solito ${base.blinks.toFixed(0)}` : ''],
+    [share('look', .5), 'Guarda altrove', base ? `di solito ${base.lookPct.toFixed(0)}%` : 'del tempo'],
+    [share('smile', .5), 'Sorride', 'del tempo'],
+    [range != null ? range.toFixed(1) : '—', 'Estensione della voce', 'note musicali dalla più bassa alla più alta'],
+    [mt ? (mv / mt).toFixed(0) + '°' : '—', 'Movimento della testa', 'gradi al secondo'],
+    [String(cnt(['filler', 'repeat', 'hedge'])), 'Ehm, ripetizioni, forse', 'nelle parole'],
+  ];
+  $('vTiles').innerHTML = tiles.map(([v, l, x]) => `<li><b class="num">${esc(v)}</b><span>${esc(l)}</span>${x ? `<small>${esc(x)}</small>` : ''}</li>`).join('');
+  const cats = [...new Set(Object.values(T).map(d => d.cat))];
+  const per = Object.fromEntries(cats.map(c => [c, events.filter(e => T[e.type].cat === c).length])), top = Math.max(1, ...Object.values(per));
+  $('vBars').innerHTML = cats.map(c => `<li><span>${esc(c)}</span><i style="--w:${per[c] / top}"></i><b class="num">${per[c]}</b></li>`).join('');
+  // timeline: the sound on top, one line for each kind of change
+  const el = $('vTime'), rowH = 30, top0 = 44; el.style.height = (top0 + cats.length * rowH + 28) + 'px';
+  const [g, w, h] = ctx2(el), L = Math.min(130, w * .3), R = w - 12, X = t => L + (t - a) / dur * (R - L);
+  g.font = '500 13px ' + F; let mx = 1e-4; for (const q of wave) if (q && q.pk > mx) mx = q.pk;
+  g.fillStyle = C.dim; for (let x = L; x < R; x += 3) { const t1 = a + (x - L) / (R - L) * dur, t2 = t1 + 3 / (R - L) * dur; let pk = 0;
+    for (let i = Math.floor(t1 / .05); i < Math.ceil(t2 / .05); i++) { const q = wave[i]; if (q && q.pk > pk) pk = q.pk; } if (pk) { const hh = Math.max(1, pk / mx * 14); g.fillRect(x, 18 - hh, 2, hh * 2); } }
+  g.fillStyle = C.mut; g.fillText(L_SOUND, 0, 22);
+  if (base) { g.fillStyle = al(C.green, .18); g.fillRect(X(base.from), top0 - 6, X(base.to) - X(base.from), cats.length * rowH); }
+  cats.forEach((c, r) => { const y = top0 + r * rowH + rowH / 2; g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.moveTo(L, y); g.lineTo(R, y); g.stroke(); g.fillStyle = C.ink; g.fillText(c, 0, y + 4); });
+  const lastX = {}; // dots too close on one line step aside instead of hiding each other
+  events.forEach((e, i) => { const row = cats.indexOf(T[e.type].cat), y = top0 + row * rowH + rowH / 2, lab = String(i + 1); let x = X(e.t); if (lastX[row] != null && x - lastX[row] < 22) x = lastX[row] + 22; lastX[row] = x;
+    g.fillStyle = C.blue; g.beginPath(); g.arc(x, y, 10, 0, 7); g.fill(); g.fillStyle = C.card; g.font = '600 11px ' + F; g.fillText(lab, x - g.measureText(lab).width / 2, y + 4); g.font = '500 13px ' + F; });
+  const step = [5, 10, 15, 30, 60, 120, 300].find(x => dur / x <= 10) || 600; g.fillStyle = C.mut;
+  for (let t = Math.ceil(a / step) * step; t <= b; t += step) { const x = X(t); g.fillRect(x, h - 24, 1, 5); g.fillText(Math.round(t) + ' s', x + 3, h - 6); }
+  // one small chart for each measure
+  const nf = v => Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1);
+  $('vSparks').innerHTML = SIG.map(([k, l]) => `<div class="spark"><div class="bh"><b>${esc(l)}</b><span class="num small" id="sr_${k}"></span></div><canvas id="sp_${k}" aria-label="${esc(l)} nel tempo"></canvas><small id="so_${k}"></small></div>`).join('');
+  for (const [k, , u, sc] of SIG) { const r = spark($('sp_' + k), k, sc, a, b);
+    if (!r) { $('sp_' + k).closest('.spark').remove(); continue; }
+    $('sr_' + k).textContent = `da ${nf(r.min)} a ${nf(r.max)}${u}`;
+    $('so_' + k).textContent = (r.band ? `Normale da ${nf(r.band[0])} a ${nf(r.band[1])}${u}. ` : 'Normale non imparato. ') + (r.out != null ? `Fuori dal normale il ${r.out.toFixed(0)}% del tempo dopo l’apprendimento.` : ''); }
+}
+const L_SOUND = 'Suono';
+
+// ---------- start over: back to the first screen, nothing kept
+const moreHome = [document.querySelector('details.more').parentNode, document.querySelector('details.more').nextSibling];
+function startOver() {
+  if (RP) endReplay();
+  token++; worker?.terminate(); worker = null; running = false;
+  vid.pause(); stopCam(); vid.srcObject = null; vid.removeAttribute('src'); vid.load(); mode = '';
+  if (vurl) { URL.revokeObjectURL(vurl); vurl = null; }
+  sc.getContext('2d').clearRect(0, 0, sc.width, sc.height);
+  reset(); document.body.classList.remove('on'); moreHome[0].insertBefore(document.querySelector('details.more'), moreHome[1]);
+  $('prep').hidden = true; $('start').hidden = false; if (lm) say('Pronto.');
+  scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}
+for (const b of document.querySelectorAll('[data-restart]')) b.onclick = startOver;
 // the settings menu closes when you click anywhere else
 addEventListener('click', e => { const m = document.querySelector('details.more'); if (m.open && !m.contains(e.target)) m.open = false; });
 function flash(t) { $('tagR').hidden = false; $('tagR').textContent = t; setTimeout(() => { if (!RP) $('tagR').hidden = true; }, 3500); }
