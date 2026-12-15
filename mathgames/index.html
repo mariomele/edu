@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Giochi da quaderno · giochi matematici in due e da soli</title>
+<title>Giochi matematici · in due e da soli</title>
 <meta name="description" content="Giochi matematici per due persone, con carta e penna o su questo schermo, e giochi da soli in cui la matematica batte l'intuito.">
 <meta name="theme-color" content="#fbfaf4">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://mariomele.github.io/edu/mathgames/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mariomele.github.io/edu/mathgames/">
-<meta property="og:title" content="Giochi da quaderno"><meta property="og:description" content="Giochi matematici per due persone, con carta e penna o su schermo, e giochi da soli in cui la matematica batte l'intuito.">
+<meta property="og:title" content="Giochi matematici"><meta property="og:description" content="Giochi matematici per due persone, con carta e penna o su schermo, e giochi da soli in cui la matematica batte l'intuito.">
 <meta property="og:image" content="https://mariomele.github.io/edu/mathgames/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -206,12 +206,12 @@ footer p{margin:0 0 var(--space-xs)}
   <filter id="mano"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
 </svg>
 
-<nav class="bar" aria-label="Percorso"><div class="wrap"><a href="../">edu</a><span>/</span><a href="#" id="home-link">Giochi da quaderno</a></div></nav>
+<nav class="bar" aria-label="Percorso"><div class="wrap"><a href="../">edu</a><span>/</span><a href="#" id="home-link">Giochi matematici</a></div></nav>
 
 <main>
   <div id="indice" class="wrap">
     <header class="hero">
-      <h1>Giochi da quaderno</h1>
+      <h1>Giochi matematici</h1>
       <svg class="sotto mano" viewBox="0 0 420 18" aria-hidden="true"><path d="M4 12 C 90 4, 180 16, 270 8 S 380 6, 416 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
       <p>Giochi matematici in due, con un foglio a quadretti e una penna oppure con questo schermo passato di mano in mano. E giochi da fare da soli, in cui la matematica batte l'intuito. Regole che si spiegano in un minuto, idee che durano molto di più.</p>
       <p class="nota">I giochi in due sono ispirati al libro <cite>Math Games with Bad Drawings</cite> di Ben Orlin. I disegni sono storti apposta.</p>
@@ -375,9 +375,9 @@ function avvia(g) {
 function rotta() {
   const g = GIOCHI.find(x => x.id === location.hash.slice(1));
   $('indice').hidden = !!g; $('tavolo').hidden = !g;
-  if (!g) { attuale = null; document.title = 'Giochi da quaderno · giochi matematici in due e da soli'; return; }
+  if (!g) { attuale = null; document.title = 'Giochi matematici · in due e da soli'; return; }
   attuale = g;
-  document.title = g.nome + ' · Giochi da quaderno';
+  document.title = g.nome + ' · Giochi matematici';
   $('t-nome').textContent = g.nome;
   $('t-regole').innerHTML = g.regole.map(r => `<li>${r}</li>`).join('');
   $('t-perche').textContent = g.perche;

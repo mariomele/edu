@@ -2,7 +2,7 @@
 
 Small interactive projects to learn by playing. · Piccoli progetti interattivi per imparare giocando.
 
-## mathgames — Giochi da quaderno · Notebook games
+## mathgames — Giochi matematici · Math games
 
 **English** (the games are in Italian). Nineteen math games on one page. Thirteen are for two players, on paper or on this screen: Square octopus, Neutron, Ultimate tic-tac-toe, Dots and boxes, Sim, Hex, Nim, Race to 100, Sprouts, Dandelions and wind, Black hole, Order and chaos, Pig. Six are played alone, against your intuition: Bayes's Bank (the three doors, the birthday paradox and the gambler's fallacy, each bet checked by thousands of computer runs), Water lily (exponential growth: call the gardener before the pond is half covered), Fermi (estimate impossible quantities to the right order of magnitude on a log scale), Infinite Hotel (Hilbert's hotel and Cantor's diagonal), The lying chart (five misleading charts and their honest versions) and Cipher (Caesar's wheel, frequency analysis on a substitution cipher, a lock made of two primes).
 
