@@ -150,9 +150,9 @@ button:disabled{opacity:.5;cursor:default}
 .evt.alt{background:var(--lilac)}.evt svg{width:36px;height:40px;flex:none}.evt:hover,.evt:focus-visible{animation-play-state:paused}.evt:active{transform:translateY(4px);box-shadow:none}
 #mkin.gup{color:var(--grass-3)}#mkin.gdn{color:var(--coral)}
 .gbtn.alt.good,.gbtn.good{background:var(--mustard);animation:hop .8s var(--ease) infinite}.gbtn.good:hover{animation-play-state:paused}
-.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.phd{grid-column:1/-1;margin:0;font-size:16px}.pay em{font-style:normal;font-size:14px;text-align:center;line-height:1.2}.pay small{font-size:13px}.pay b{font-size:17px}.pay b.gr{font-size:14px;font-weight:400}
 .pay span{display:flex;flex-direction:column;align-items:center;gap:4px;border:3px solid var(--navy);border-radius:12px;padding:4px;background:var(--white);font-size:18px}
-.pay span.on{background:var(--sun)}.pay i{display:flex;gap:2px}.pay svg{width:20px;height:24px}
+.pay span.on{background:var(--sun);transform:scale(1.05)}.pay:has(.on) span:not(.on){opacity:.55}.pay i{display:flex;gap:4px;align-items:center}.pay svg{width:20px;height:24px}
 /* cambio di livello */
 .lvup{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;pointer-events:none;z-index:3}
 .lvup .rays{position:absolute;left:50%;top:50%;width:180%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(var(--sun) 0 12deg,var(--clear) 12deg 24deg);opacity:.75;transform:translate(-50%,-50%)}
@@ -747,8 +747,8 @@ function showGr(){S.grOn=1;$('grbox').removeAttribute('display');tune([392,523,6
 function openGr(){if(!S.grOn||S.end||dl)return;wake();S.grOn=0;$('grbox').setAttribute('display','none');
  dl={k:GRIGI[S.gm%3][0],r:0,last:'s',tot:0,b:Math.max(20,Math.round(rate()*8))};
  drawDl('Facciamo calzini insieme. Poi: li dividiamo, o prendi tutto tu?');$('dlg').showModal()}
-const PAYS=[['s','s',3],['s','t',0],['t','s',5],['t','t',1]];
-function drawDl(t,me,him){$('pay').innerHTML=PAYS.map(([a,b,g])=>'<span class="'+(a===me&&b===him?'on':'')+'"><i>'+CHO[a]+CHO[b]+'</i><b>'+fmt(g*dl.b)+'</b></span>').join('');$('dltxt').textContent=t;speak(t);$('dldots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<dl.r));
+const PAYS=[['s','s',3,3],['s','t',0,5],['t','s',5,0],['t','t',1,1]],PWHY={ss:'Dividete: bene tutti e due',st:'Lui ti frega',ts:'Tu freghi lui',tt:'Litigate: poco a tutti'};
+function drawDl(t,me,him){$('pay').innerHTML='<p class="phd">Cosa succede se…</p>'+PAYS.map(([a,b,g,h])=>'<span class="'+(a===me&&b===him?'on':'')+'"><i><small>Tu</small>'+CHO[a]+'<small>Grigio</small>'+CHO[b]+'</i><em>'+PWHY[a+b]+'</em><b>Tu '+fmt(g*dl.b)+'</b><b class="gr">Grigio '+fmt(h*dl.b)+'</b></span>').join('');$('dltxt').textContent=t;speak(t);$('dldots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<dl.r));
  $('dlsum').textContent=dl.tot?'+'+fmt(dl.tot):'';$('chB').innerHTML=me?CHO[me]:'';$('chG').innerHTML=him?CHO[him]:'';
  $('dlshare').disabled=$('dltake').disabled=dl.r>=3}
 function play(me){if(!dl||dl.r>=3)return;
