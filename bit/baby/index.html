@@ -688,8 +688,10 @@ function drawPanel(){const p=$('panel');
  $('shop').querySelectorAll('.card').forEach(b=>{const it=SHOP.find(i=>i.id===b.dataset.id),c=price(it),m=b.classList.contains('myst'),f=c?Math.min(1,S.socks/c):1;
   if(!it.free){const t=m?'?':fmt(c),pb=b.querySelector('.pr b');if(pb.textContent!==t)pb.textContent=t}
   if(it.max){const nn=b.querySelector('.nn'),t=S.rob?String(S.rob):'';if(nn.textContent!==t)nn.textContent=t}
-  let lab=(it.pin||it.free?'':KLAB[KIND[it.id]]+': ')+(m?'ancora un segreto':it.free?'Basta così':(it.pin?'Gomitolo di lana: ':'')+'compra per '+fmt(c)+' monete');lab=T(lab);if(b.getAttribute('aria-label')!==lab)b.setAttribute('aria-label',lab);
-  b.classList.toggle('can',!m&&S.socks>=c);b.classList.toggle('need',!!it.pin&&S.wool<rate()*4);b.querySelector('.fill').style.transform='scaleY('+f.toFixed(3)+')'})}
+  let lab=(it.pin||it.free?'':KLAB[KIND[it.id]]+': ')+(m?'ancora un segreto':it.free?'Basta così':(it.pin?'Gomitolo di lana: ':'')+'compra per '+fmt(c)+' monete')+(it.b&&!m?', '+it.b+(it.b>1?' saette':' saetta'):'');lab=T(lab);if(b.getAttribute('aria-label')!==lab)b.setAttribute('aria-label',lab);
+  b.classList.toggle('can',!m&&S.socks>=c);b.classList.toggle('need',!!it.pin&&S.wool<rate()*4);b.querySelector('.fill').style.transform='scaleY('+f.toFixed(3)+')';
+  // una volta sola: Bit spiega le saette sulla prima carta forte che puoi comprare
+  if(!S.seen.saette&&it.b&&!m&&S.socks>=c&&!S.end&&!busy()){S.seen.saette=1;say('bolt','Vedi le saette sulle carte? Più saette, più forte è la cosa che compri!',4600,'0 0 24 32');if(!still())b.querySelector('.bl').animate([{transform:'scale(1)'},{transform:'scale(2)'},{transform:'scale(1)'}],{duration:600,iterations:3,easing:'ease-in-out'})}})}
 
 /* l'icona della carta comprata vola nella scena: si vede dove va a finire */
 function flyIn(id){if(still())return;const src=document.querySelector('.card[data-id="'+id+'"] .it');if(!src)return;
