@@ -62,6 +62,20 @@ def cover_nash(t):
             + body + '<text x="282" y="243" text-anchor="middle" font-size="30" fill="#ffd23f" stroke="#c99a00" stroke-width="1.5">★</text>'
             '</svg>')
 
+def cover_ariely(t):
+    # the art deco store in section, a magpie at the door with a price tag
+    floors = ''.join(f'<rect x="64" y="{78+i*30}" width="196" height="24" rx="4" fill="{"#f6ead0" if i % 2 else "#efe0c0"}"/><circle cx="80" cy="{90+i*30}" r="8" fill="#d9a441"/><text x="80" y="{95+i*30}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12" fill="#1d2725">{6-i}</text>' for i in range(6))
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#1f6b5b"/>'
+            '<path d="M44 74V58h40V46h40V32h96v14h40v12h40v16z" fill="#114237"/><rect x="88" y="38" width="168" height="22" rx="5" fill="#d9a441"/>'
+            f'<text x="172" y="54" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="11" fill="#1d2725">{html.escape(t["ar"])}</text>'
+            '<rect x="56" y="72" width="232" height="208" fill="#fbf4e4"/><rect x="264" y="74" width="20" height="206" fill="#1d2725"/><rect x="266" y="150" width="16" height="22" rx="3" fill="#d9a441"/>'
+            + floors + '<path d="M56 260h232v20H56z" fill="#e5d9bf"/><rect x="146" y="262" width="40" height="18" fill="#1d2725"/>'
+            '<g transform="translate(300 150)"><path d="M10 88 L-14 118 L-4 121 L18 96Z" fill="#2d63b0"/><ellipse cx="24" cy="68" rx="24" ry="32" fill="#1d2725"/><ellipse cx="30" cy="74" rx="13" ry="22" fill="#fff"/>'
+            '<path d="M6 50Q-6 80 14 102Q24 80 18 54Z" fill="#2d63b0"/><circle cx="26" cy="28" r="18" fill="#1d2725"/><path d="M42 24l18 6-18 5z" fill="#3a3a3a"/><circle cx="32" cy="25" r="5" fill="#fff"/><circle cx="33" cy="25" r="2.6" fill="#1d2725"/>'
+            '<g transform="rotate(-12 26 8)"><rect x="12" y="2" width="28" height="11" rx="3" fill="#d9a441"/><rect x="12" y="9" width="28" height="3" fill="#c8436a"/></g>'
+            '<path d="M58 32l6 14" stroke="#d9a441" stroke-width="2"/><g transform="rotate(14 70 58)"><path d="M58 48h22v22H58l-5-11z" fill="#fffaf0" stroke="#d9a441" stroke-width="2"/><text x="69" y="65" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1d2725">€</text></g></g>'
+            '</svg>')
+
 def cover_scacchi(t):
     # a 1-bit desktop window with the board in perspective and a knight in front
     P = lambda u, v: (200 + (u - 4) * 225 / (6 + v), 1680 / (6 + v) - 20)
@@ -86,24 +100,26 @@ def cover_scacchi(t):
 T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc='Piccoli progetti per bambini e curiosi, da esplorare con le mani. Di Mario Mele.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
    cap='«Insegnare giocando», motto latino', h1='Imparare giocando', lead='Piccoli progetti per bambini e curiosi, da esplorare con le mani.',
-   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], nash=['Condividi', 'Arraffa'], chess='Sala Giochi 1-bit',
+   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', nash=['Condividi', 'Arraffa'], chess='Sala Giochi 1-bit',
    foot='Un progetto di <b>Mario Mele</b>', play='Gioca', it_only='',
    P=[('alphabet/', 'Il viaggio delle lettere', 'Da una testa di bue egizia alla nostra A: cinquemila anni di scrittura in 3D, con mappe e giochi.', ['66 scritture', 'Mappa del mondo', 'Parole sorelle'], cover_lettere),
       ('mathgames/', 'Giochi matematici', 'Diciannove giochi matematici: tredici per due persone, con carta e penna o su questo schermo, e sei da soli contro l\'intuito.', ['Hex', 'Nim', 'Banco di Bayes', 'Hotel Infinito'], cover_quaderno),
       ('bit/', 'Bit Do Things', 'Un robot deve fare più calzini possibile. Un gioco incrementale che alla fine fa pensare all\'intelligenza artificiale.', ['3 livelli', 'Borsa', 'Dilemma'], cover_bit),
       ('cipolla/', 'Il Gioco di Cipolla', 'Intelligente, sprovveduto, bandito o stupido? Le leggi della stupidità di Carlo M. Cipolla, per giudicare le azioni.', ['12 storie', 'Lo specchio', '5 leggi'], cover_cipolla),
       ('nash/', 'Il Tavolo di Nash', 'Rigori, dilemma del prigioniero ed equilibri: la teoria dei giochi di von Neumann, Morgenstern e Nash, giocando.', ['4 livelli', 'Equilibri di Nash', 'Torneo'], cover_nash),
+      ('ariely/', 'I Grandi Magazzini Prevedibili', 'Sei piani, sei trucchi di Dan Ariely: esca, gratis, dotazione e altri. Prima ti fregano, poi alla cassa ti mostrano come.', ['6 piani', 'Lo scontrino', 'Studi ritirati'], cover_ariely),
       ('mac/', 'Sala Giochi 1-bit', 'Tre giochi in bianco e nero come sui primi computer: scacchi che combattono, air hockey al bar e una fuga a colpi di spada.', ['Scacchi', 'Air hockey', 'Spade'], cover_scacchi)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='“Teaching by playing”, a Latin motto', h1='Learning by playing', lead='Small projects for kids and curious minds, to explore hands-on.',
-   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], nash=['Share', 'Grab'], chess='1-bit Game Room',
+   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', nash=['Share', 'Grab'], chess='1-bit Game Room',
    foot='A project by <b>Mario Mele</b>', play='Play', it_only=' <span class="it-only">(in Italian)</span>',
    P=[('alphabet/en/', 'The Journey of the Letters', 'From an Egyptian ox head to our A: five thousand years of writing in 3D, with maps and games.', ['66 scripts', 'World map', 'Sister words'], cover_lettere),
       ('mathgames/', 'Math games', 'Nineteen math games: thirteen for two players, on paper or on this screen, and six to play alone against your intuition.', ['Hex', 'Nim', 'Bayes\'s Bank', 'Infinite Hotel'], cover_quaderno),
       ('bit/en/', 'Bit Do Things', 'A robot must make as many socks as it can: an idle game that ends up making you think about AI.', ['3 levels', 'Stock market', 'Dilemma'], cover_bit),
       ('cipolla/en/', "Cipolla's Game", "Clever, helpless, bandit or stupid? Carlo M. Cipolla's laws of stupidity, to judge actions.", ['12 stories', 'The mirror', '5 laws'], cover_cipolla),
       ('nash/en/', "Nash's Table", "Penalties, the prisoner's dilemma and equilibria: the game theory of von Neumann, Morgenstern and Nash, by playing.", ['4 levels', 'Nash equilibria', 'Tournament'], cover_nash),
+      ('ariely/en/', 'The Predictable Department Store', "Six floors, six of Dan Ariely's tricks: decoys, free, ownership and more. First they fool you, then the checkout shows you how.", ['6 floors', 'The receipt', 'Retracted studies'], cover_ariely),
       ('mac/?lang=en', '1-bit Game Room', 'Three black-and-white games as on the first computers: fighting chess, air hockey at the bar and a sword-fighting escape.', ['Chess', 'Air hockey', 'Swords'], cover_scacchi)]),
 }
 
@@ -199,4 +215,4 @@ if __name__ == '__main__':
     if out:
         (out / 'og-it.html').write_text(og(T['it'])); (out / 'og-en.html').write_text(og(T['en']))
     for f in ['index.html', 'en/index.html']:
-        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 6 and 'Ludendo docere' in s, f
+        s = (ROOT / f).read_text(); assert s.count('class="proj"') == 7 and 'Ludendo docere' in s, f
