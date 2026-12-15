@@ -148,6 +148,10 @@ button:disabled{opacity:.5;cursor:default}
 .evts{display:flex;gap:8px}.evts:not(:has(.evt:not([hidden]))){display:none}
 .evt{flex:1;min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;border:4px solid var(--navy);border-radius:16px;background:var(--mint);font-size:20px;box-shadow:0 4px 0 var(--navy);animation:hop 1s var(--ease) infinite}
 .evt.alt{background:var(--lilac)}.evt svg{width:36px;height:40px;flex:none}.evt:hover,.evt:focus-visible{animation-play-state:paused}.evt:active{transform:translateY(4px);box-shadow:none}
+.mkwrap{position:relative}
+.mkres{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:4px solid var(--navy);border-radius:18px;background:var(--mint);animation:pop .45s var(--spring)}
+.mkres[hidden]{display:none}.mkres.dn{background:var(--peach)}.mkres.eq{background:var(--soft)}
+.mkres b{display:flex;align-items:center;gap:8px;font-size:64px;line-height:1}.mkres b svg{width:52px;height:52px}.mkres span{font-size:24px}
 #mkin.gup{color:var(--grass-3)}#mkin.gdn{color:var(--coral)}#mkin.pop{animation:pop .4s var(--spring)}
 .gbtn.alt.good,.gbtn.good{background:var(--mustard);animation:hop .8s var(--ease) infinite}.gbtn.good:hover{animation-play-state:paused}
 .pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.phd{grid-column:1/-1;margin:0;font-size:16px}.pay em{font-style:normal;font-size:14px;text-align:center;line-height:1.2}.pay small{font-size:13px}.pay b{font-size:17px}.pay b.gr{font-size:14px;font-weight:400}
@@ -330,7 +334,7 @@ dialog::backdrop{background:var(--shade)}
  <dialog id="prod" aria-label="Cosa fa Bit?"><div class="ahead"><b>Cosa fa Bit?</b><button class="ib" id="pclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="pgrid" id="pgrid"></div></dialog>
  <dialog id="album" aria-label="Album dei calzini"><div class="ahead"><button class="gbtn alt chg" id="chg" type="button"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg>Cambia</button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h5"/></svg><b id="acount"></b><button class="ib" id="aclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="agrid" id="agrid"></div></dialog>
  <dialog id="mkt" aria-label="La borsa dei calzini"><div class="ahead"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#chart"/></svg><b id="mkin" aria-live="polite"></b><button class="ib" id="mkclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <svg class="chart" id="mkchart" viewBox="0 0 300 140" aria-hidden="true"></svg><i class="tbar" id="mkbar"></i><p class="dtxt" id="mktxt" aria-live="polite"></p>
+  <div class="mkwrap"><svg class="chart" id="mkchart" viewBox="0 0 300 140" aria-hidden="true"></svg><div class="mkres" id="mkres" hidden><b><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg><i id="mkrn"></i></b><span id="mkrt"></span></div></div><i class="tbar" id="mkbar"></i><p class="dtxt" id="mktxt" aria-live="polite"></p>
   <div class="brow"><button class="gbtn" id="mkput" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>Metti</button><button class="gbtn alt" id="mktake" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#coin"/></svg>Prendi</button></div></dialog>
  <dialog id="dlg" aria-label="Il gioco di Grigio"><div class="ahead"><span class="dots rnd" id="dldots"><i>1</i><i>2</i><i>3</i></span><b id="dlsum" aria-live="polite"></b><button class="ib" id="dlclose" type="button" aria-label="Chiudi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="duel"><div class="pl"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#bitico"/></svg><span class="ch" id="chB"></span><b class="nm">Tu</b></div><div class="pl"><svg id="grfig" viewBox="0 0 60 70" aria-hidden="true"><use href="#grigio"/></svg><span class="ch" id="chG"></span><b class="nm">Grigio</b></div></div>
@@ -765,9 +769,10 @@ function openMk(){if(!S.mkOn||S.end||mk)return;wake();S.mkOn=0;$('mkbox').setAtt
 const mkVal=()=>Math.floor(mk.inv*mk.p);
 // quanto vale in tempo di lavoro: si capisce se conviene
 const secs=n=>{const r=Math.max(1,earnRate||rate());const t=Math.round(n/r);return t<2?'un attimo':t<90?t+' secondi':Math.round(t/60)+' minuti'};
-function mkPut(){if(!mk||S.socks<2)return;const n=Math.ceil(S.socks/2);S.socks-=n;mk.basis+=n;S.mkB=mk.basis;mk.inv+=n/mk.p;mk.at=mk.p;beep(520,.08);drawCount();drawMk()}
+function mkPut(){if(!mk||S.socks<2)return;$('mkres').hidden=true;const n=Math.ceil(S.socks/2);S.socks-=n;mk.basis+=n;S.mkB=mk.basis;mk.inv+=n/mk.p;mk.at=mk.p;beep(520,.08);drawCount();drawMk()}
 function mkTake(){if(!mk||!mk.inv)return;const v=mkVal(),g=v-mk.basis;S.socks+=v;mk.gain+=g;mk.last=g;mk.inv=0;mk.basis=0;S.mkB=0;beep(g>=0?880:240,.12);drawCount();drawMk();
- const b=$('mkin');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');speak(g>0?'Hai guadagnato '+fmt(g)+' monete!':g<0?'Hai perso '+fmt(-g)+' monete.':'Pari: né guadagnato, né perso.')}
+ const b=$('mkin');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ const r=$('mkres');$('mkrn').textContent=(g>0?'+':g<0?'−':'')+fmt(Math.abs(g));$('mkrt').textContent=g>0?'Hai guadagnato!':g<0?'Hai perso':'Pari';r.className='mkres'+(g>0?'':g<0?' dn':' eq');r.hidden=false;clearTimeout(mk.rt);mk.rt=setTimeout(()=>{r.hidden=true},2600);if(g>0){tune([659,784,1046]);confetti(24)}else if(g<0)tune([392,330]);speak(g>0?'Hai guadagnato '+fmt(g)+' monete!':g<0?'Hai perso '+fmt(-g)+' monete.':'Pari: né guadagnato, né perso.')}
 function drawMk(){const h=mk.h,lo=Math.min(...h,mk.at||h[0])*.95,hi=Math.max(...h,mk.at||h[0])*1.05,Y=v=>(132-(v-lo)/(hi-lo||1)*124).toFixed(1),X=i=>(4+i*292/49).toFixed(1);
  const up=h.length<2||h[h.length-1]>=h[h.length-2],x=X(h.length-1),y=Y(h[h.length-1]);
  $('mkchart').innerHTML=(mk.inv?'<path d="M0 '+Y(mk.at)+'H300" stroke="var(--navy)" stroke-width="2" stroke-dasharray="8 6"/>':'')
@@ -777,7 +782,7 @@ function drawMk(){const h=mk.h,lo=Math.min(...h,mk.at||h[0])*.95,hi=Math.max(...
  $('mktake').classList.toggle('good',gn>0);
  const tx=!mk.inv?(mk.last==null?'Metti dentro le monete quando la linea è in basso.':mk.last>0?'Hai guadagnato '+fmt(mk.last)+' monete! Rimetti dentro quando la linea scende.':mk.last<0?'Hai perso '+fmt(-mk.last)+' monete. Rimetti dentro quando la linea è in basso.':'Pari: né guadagnato, né perso.'):gn>0?'Sale! Se prendi ora guadagni '+fmt(gn)+' monete.':gn<0?'Scende. Può risalire, o scendere ancora: nessuno lo sa.':'Ora aspetta che la linea salga sopra la riga.';if($('mktxt').textContent!==tx)$('mktxt').textContent=tx;$('mkbar').style.transform='scaleX('+(1-mk.t/96).toFixed(3)+')';
  $('mkput').disabled=S.socks<2;$('mktake').disabled=!mk.inv}
-function closeMk(){if(!mk)return;clearInterval(mk.iv);if(mk.inv)mkTake();const g=mk.gain,touched=mk.h.length&&(g||mk.basis||mk.at);mk=null;S.mkT=20+Math.random()*15;if(g){plus(g,120,90);const c=$('count');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+function closeMk(){if(!mk)return;clearInterval(mk.iv);clearTimeout(mk.rt);$('mkres').hidden=true;if(mk.inv)mkTake();const g=mk.gain,touched=mk.h.length&&(g||mk.basis||mk.at);mk=null;S.mkT=20+Math.random()*15;if(g){plus(g,120,90);const c=$('count');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
  if(g>0){face('h');tune([523,659,784,1046]);say('chart','Hai guadagnato '+fmt(g)+' monete: come '+secs(g)+' di lavoro!',3600,'0 0 40 40')}
  else if(g<0){face('s');say('chart','Hai perso '+fmt(-g)+' monete... La borsa a volte scende.',3600,'0 0 40 40');setTimeout(()=>face('n'),3600)}
  else say('chart',touched?'Pari! Né guadagnato, né perso.':'La prossima volta metti dentro qualche moneta!',3000,'0 0 40 40');save()}
