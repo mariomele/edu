@@ -13,7 +13,7 @@ for(const l of L.LIBERI)for(let i=0;i<200;i++)pari(L.daSigla(l[1]));
 // tre getti: uno ha chiaramente meno energia degli altri, e la somma fa zero
 for(let i=0;i<400;i++){const ev=L.treGetti(),p=ev.map(o=>o.p).sort((a,b)=>a-b);pari(ev);assert(ev.length===3&&p[1]-p[0]>12)}
 // la V: il vertice sta dentro la foto e nessun raggio di passaggio ci va sopra
-for(const n of[2,4,6])for(let i=0;i<60;i++){const f=L.nebbia(n);assert(f.v.every(x=>x>60&&x<540));for(const t of f.altre)for(const[x,y]of t)assert(Math.hypot(x-f.v[0],y-f.v[1])>34);for(const t of f.due)assert.deepEqual(t[0],f.v)}
+for(const n of[1,2,4])for(let i=0;i<60;i++){const f=L.nebbia(n);assert(f.v.every(x=>x>60&&x<540));for(const t of f.altre)for(const[x,y]of t)assert(Math.hypot(x-f.v[0],y-f.v[1])>34);for(const t of f.due)assert.deepEqual(t[0],f.v)}
 // massa invariante: due fotoni opposti da 45,6 GeV fanno 91,2; una sola terna di getti fa un top
 assert(Math.abs(L.massa([{a:0,p:45.6},{a:Math.PI,p:45.6}])-91.2)<1e-9);
 for(let i=0;i<300;i++){const{js,buona}=L.coppiaTop(),b=L.TERNE.filter(t=>Math.abs(L.massa(t.map(i=>js[i]))-L.MTOP)<14);assert.deepEqual(b,[buona])}
