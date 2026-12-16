@@ -171,7 +171,7 @@ def cover_sala(t):
 
 T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', desc='Giochi gratuiti da aprire nel browser, per bambini e adulti curiosi: scienza, trucchi della mente, numeri e robot.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
-   cap='Si gioca gratis nel browser, senza registrarsi.', h1='I giochi di Mario Mele', lead='Un robot che fa calzini, uno zoo di particelle, un luna park che ti frega. Scegli e gioca.',
+   cap='Si gioca gratis nel browser, senza registrarsi.', h1='I giochi di Mario Mele', scopo='Giochi gratuiti per capire idee di scienza, logica e pensiero critico. Prima si gioca, poi si scopre che cosa c’è dietro.', lead='Un robot che fa calzini, uno zoo di particelle, un luna park che ti frega. Scegli e gioca.',
    lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', bi='Luna Park', nash=['Condividi', 'Arraffa'], tr='«Quindi vuoi vietare tutto!»', pw=['Il Gazzettino', 'Due auto si sono'],
    nav='Scaffali', by='Un progetto di',
    S=[('scienza', 'Scienza e storia', ['elementi', 'particelle', 'alphabet']), ('mente', 'Trucchi della mente', ['bias', 'ariely', 'linguaggio', 'troll']),
@@ -191,7 +191,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
       ('mac/', 'Sala Giochi 1-bit', cover_sala)]),
  'en': dict(lang='en', title='Mario Mele Edu · Games by Mario Mele', desc='Free games that open in your browser, for kids and curious adults: science, tricks of the mind, numbers and robots.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
-   cap='Free to play in your browser, no sign-up.', h1='Games by Mario Mele', lead='A robot that makes socks, a zoo of particles, a funfair that fools you. Pick one and play.',
+   cap='Free to play in your browser, no sign-up.', h1='Games by Mario Mele', scopo='Free games to understand ideas in science, logic and critical thinking. First you play, then you find out what is behind it.', lead='A robot that makes socks, a zoo of particles, a funfair that fools you. Pick one and play.',
    lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', bi='Funfair', nash=['Share', 'Grab'], tr='“So you want to ban it all!”', pw=['The Gazette', 'Two cars'],
    nav='Shelves', by='A project by',
    S=[('science', 'Science and history', ['elementi', 'particelle', 'alphabet']), ('mind', 'Tricks of the mind', ['bias', 'ariely', 'linguaggio', 'troll']),
@@ -213,7 +213,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
 
 # the hero introduces one game at a time, in this order: the first one shows without scripts
 INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
-   ('bit', 'Un robot ha un solo compito: fare calzini. Quanto sei disposto a lasciargli fare?'),
+   ('bit', 'Un robot ha un solo compito: calzini, biscotti o post. Quanto sei disposto a lasciargli fare?'),
    ('bias', 'Il Professor Scorciatoia ha quattro bancarelle e un trucco per ognuna. Scommetti che ci caschi?'),
    ('particelle', 'Quark, gluoni e il bosone di Higgs vivono in uno zoo. Riesci a trovarli tutti e 17?'),
    ('nash', 'Tira dodici rigori a un portiere che studia le tue abitudini. Quanti ne segni?'),
@@ -221,13 +221,13 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('troll', 'Nei commenti si nascondono dei troll. Impara i loro trucchi e catturali, una figurina alla volta.'),
    ('mathgames', 'Sfida un amico o il computer a Hex, Nim e Buco nero. Le regole si spiegano in un minuto.'),
    ('ariely', 'Gilda la Gazza ti venderà di tutto. Riesci a uscire dal negozio senza farti fregare?'),
-   ('elementi', 'Conosci uno per uno i 118 elementi, guarda dentro i loro atomi e costruisci le molecole.'),
+   ('elementi', 'I 118 elementi hanno gli occhi e ti parlano. Costruisci molecole e fai esplodere una stella.'),
    ('mac', 'Tre giochi in bianco e nero, come sui computer di una volta: scacchi, air hockey e una fuga.'),
    ('linguaggio', 'Il Direttor Cocorito ti ha assunto al giornale. Scopri come una parola cambia una notizia.'),
-   ('cipolla', 'Aiuti gli altri, li freghi o ti fai male da solo? Quattro caselle per capire chi ci guadagna.'),
+   ('cipolla', 'Un villaggio, dieci giorni e un mulino da costruire. Ma chi combina pasticci, e chi ti frega?'),
    ('candor', 'Accendi la fotocamera e rispondi alle domande. Candor guarda che cosa cambia nel tuo viso.')]),
  'en': dict(gioca='Play', altro='Another game', G=[
-   ('bit', 'A robot has one job: making socks. How much are you willing to let it do?'),
+   ('bit', 'A robot has one job: socks, cookies or posts. How much are you willing to let it do?'),
    ('bias', 'Professor Shortcut has four booths and a trick for each. Bet you will fall for it?'),
    ('particelle', 'Quarks, gluons and the Higgs boson live in a zoo. Can you find all 17?'),
    ('nash', 'Take twelve penalties against a goalkeeper who studies your habits. How many will you score?'),
@@ -235,96 +235,70 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('troll', 'Trolls are hiding in the comments. Learn their tricks and catch them, one sticker at a time.'),
    ('mathgames', 'Challenge a friend or the computer to Hex, Nim and Black hole. The rules take a minute.'),
    ('ariely', 'Gilda the Magpie will sell you anything. Can you leave the store without being fooled?'),
-   ('elementi', 'Meet the 118 elements one by one, look inside their atoms and build molecules.'),
+   ('elementi', 'The 118 elements have eyes and talk to you. Build molecules and make a star explode.'),
    ('mac', 'Three black-and-white games, like on old computers: chess, air hockey and an escape.'),
    ('linguaggio', 'A parrot has hired you at his newspaper. Find out how one word changes a story.'),
-   ('cipolla', 'Do you help others, cheat them or hurt yourself? Four squares to see who gains.'),
+   ('cipolla', 'A village, ten days and a windmill to build. But who makes a mess, and who is cheating you?'),
    ('candor', 'Turn on your camera and answer the questions. Candor watches what changes in your face.')])}
 
 # two descriptions for each game: the hook everyone sees and, behind the button, the one for the parent (subject, then what is learned and why)
 TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', su='Ogni gioco parte da un’idea vera: un esperimento, una scoperta, un libro. Le proporzioni fra gioco e teoria sono una stima indicativa.', G={
-   'elementi': ('L’elio fa volare i palloncini, il ferro nasce nelle stelle. E gli altri 116 elementi?',
-      'Chimica e fisica', 'La tavola periodica si esplora per famiglie, temperatura e anno di scoperta, poi si costruiscono molecole e si guarda dentro gli atomi. Chi ci ha giocato ritrova a scuola simboli che conosce già.'),
-   'particelle': ('Se tagli una mela in pezzi sempre più piccoli, alla fine che cosa trovi? Vai a scoprirlo allo zoo.',
-      'Fisica delle particelle', 'Le 17 particelle del Modello Standard, le forze della natura e il lavoro del CERN, una missione alla volta. Si capisce di che cosa è fatta la materia e come si studia ciò che nessuno può vedere.'),
-   'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?',
-      'Storia della scrittura', 'Il bambino ridisegna i segni e li mette in fila, dagli Egizi a oggi. Scopre che l’alfabeto è un’invenzione passata da un popolo all’altro.'),
-   'bias': ('Quattro bancarelle truccate e un Professore molto furbo. Scommetti che ci caschi?',
-      'Come sbaglia il pensiero', 'Prima si cade nel trucco, poi si scopre perché: un numero sentito per caso che sposta le stime, i soldi già spesi che spingono a continuare. Dagli studi di Daniel Kahneman. Chi conosce questi errori impara a fermarsi prima di decidere.'),
-   'ariely': ('Gilda la Gazza ha un trucco a ogni piano. Riesci a uscire senza farti fregare?',
-      'Comprare con la testa', 'Offerte esca, «gratis», prezzi alti che sembrano qualità: ogni piano fa provare un trucco di vendita, poi lo spiega con gli studi da cui viene. Utile quando arrivano la paghetta e i primi acquisti online.'),
-   'linguaggio': ('Un pappagallo dirige un giornale. Cambia una parola sola e la notizia diventa un’altra!',
-      'Leggere con spirito critico', 'Una parola può cambiare il ricordo di un incidente, una frase ripetuta sembra più vera. Si provano esperimenti famosi, come quello di Loftus e Palmer, per imparare a leggere titoli e notizie senza farsi guidare.'),
-   'troll': ('I troll si nascondono nei commenti. Scopri il loro trucco e attaccali nell’album!',
-      'Discutere bene', 'Ogni troll è una fallacia, cioè un ragionamento che sembra giusto e non lo è, come attaccare la persona invece dell’idea. Si impara a riconoscerla, a darle un nome e a rispondere con calma.'),
-   'mathgames': ('Punti, dadi e quadretti: sfida un amico o il computer. C’è un modo per vincere sempre?',
-      'Logica e probabilità', 'Tredici giochi di strategia abituano a pensare alla mossa dopo e a cercare la regola nascosta. Altri sei, da soli, mostrano dove l’intuito sbaglia: grafici che ingannano, coincidenze, numeri che raddoppiano.'),
-   'nash': ('Condividi o arraffi? Attento: anche l’altro sta pensando a che cosa farai tu.',
-      'Teoria dei giochi', 'Tra rigori, dilemma del prigioniero e un torneo si capisce che la scelta migliore dipende anche da quella degli altri. Nel torneo si vede che, con chi si incontra di nuovo, collaborare conviene. Le idee sono di John Nash e Robert Axelrod.'),
-   'cipolla': ('C’è chi aiuta, chi frega e chi combina pasticci. Sai riconoscerli? E tu, oggi?',
-      'Pensare alle conseguenze', 'Per ogni storia due domande: chi la fa ci guadagna o ci perde? E gli altri? Vengono dal saggio di Carlo M. Cipolla sulla stupidità umana. Servono a riflettere prima di agire. Si giudicano le azioni, mai le persone.'),
-   'bit': ('Bit deve fare calzini. Tanti. Sempre di più. E se nessuno gli dicesse basta?',
-      'Intelligenza artificiale', 'Nasce da un esperimento mentale del filosofo Nick Bostrom: una macchina bravissima con un solo obiettivo, a cui nessuno ha detto quando fermarsi. Si gestiscono prezzi e scorte, e intanto si arriva alla domanda vera: che cosa chiedere a una macchina?'),
-   'candor': ('Una macchina della verità che non sa se dici la verità. Allora che cosa vede?',
-      'Non fidarsi troppo delle macchine', 'La fotocamera misura quanto cambiano viso e voce, ma su «bugia o verità» il verdetto è sempre «non si può dire». Si capisce che misurare non è sapere. Le riprese restano sul dispositivo. Meglio usarlo insieme.'),
-   'mac': ('Scacchi che si picchiano, dodici strani sfidanti al bar e una fuga a colpi di spada.',
-      'Strategia e vecchi computer', 'Gli scacchi hanno le regole vere e allenano a prevedere le mosse. Gli altri due chiedono riflessi e tempismo. È lo svago della collana, e mostra com’erano i giochi di fine anni ’80, fatti solo di punti neri e bianchi.')}),
+   'elementi': ('Costruisci una molecola, accendi una stella e falla esplodere. I 118 elementi ti aspettano, tutti con gli occhi.', 'Chimica e fisica', 'La tavola periodica si esplora per famiglia, temperatura e anno di scoperta. Poi si montano molecole, si guardano atomi in 3D, si fondono nuclei e si dirige una centrale per un giorno. A scuola i simboli saranno già volti conosciuti.'),
+   'particelle': ('Diciassette creature invisibili e quattro giganti che reggono il mondo. Riesci a trovarli tutti?', 'Fisica delle particelle', 'Ventidue tappe, ognuna con un gioco diverso, sulle 17 particelle del Modello Standard e le quattro forze. Nelle pagine da leggere ci sono il CERN e il Big Bang. Si capisce di che cosa è fatta la materia e come si studia ciò che nessuno può vedere.'),
+   'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?', 'Storia della scrittura', 'Ogni lettera si trasforma in 3D, dagli Egizi a oggi. Otto giochi fanno ricalcare i segni antichi, metterli in fila e decifrare un messaggio segreto. Si scopre che l’alfabeto è un’invenzione passata da un popolo all’altro.'),
+   'bias': ('Quattro bancarelle truccate e un Professore molto furbo. Scommetti che ci caschi?', 'Come sbaglia il pensiero', 'Prima si cade nel trucco, poi si rivedono le proprie risposte e si scopre perché: un numero a caso che sposta le stime, i gettoni già spesi che spingono a continuare. Dagli studi di Kahneman, Tversky e Ariely. Aiuta a fermarsi prima di decidere.'),
+   'ariely': ('Sei piani, sei trucchi e una gazza che vende di tutto. Riesci a uscire senza farti fregare?', 'Comprare con la testa', 'Offerte esca, «gratis», prezzi alti che sembrano qualità: ogni piano fa provare un trucco, poi mostra le scelte fatte e gli studi da cui viene, dicendo anche quali sono stati ritirati. Utile quando arrivano la paghetta e i primi acquisti online.'),
+   'linguaggio': ('Un pappagallo dirige un giornale e ti ha assunto. Cambia una parola sola e la notizia diventa un’altra!', 'Leggere con spirito critico', 'Cinque pagine di giornale, ognuna con un trucco: una parola che cambia il ricordo di un incidente, una frase ripetuta che sembra più vera. Sono esperimenti famosi, come quello di Loftus e Palmer. Si impara a leggere titoli e notizie senza farsi guidare.'),
+   'troll': ('I troll si nascondono nei commenti. Scopri i loro trucchi, riempi l’album e sfida il Trollone!', 'Discutere bene', 'Diciannove fallacie, cioè ragionamenti che sembrano giusti e non lo sono, come attaccare la persona invece dell’idea. Si impara a trovarle, a dare loro un nome e a rispondere con calma. Ci sono anche commenti onesti, per non vedere trucchi ovunque.'),
+   'mathgames': ('L’hotel infinito è pieno. C’è posto anche per te? Scoprilo, poi sfida un amico o il computer.', 'Logica e probabilità', 'Tredici giochi di strategia, in due o contro il computer, abituano a pensare alla mossa dopo. Altri sei, da soli, mostrano dove l’intuito sbaglia: grafici bugiardi, coincidenze, numeri che raddoppiano, messaggi cifrati. Ogni gioco spiega dov’è la matematica.'),
+   'nash': ('Condividi o arraffi? Attento: anche l’altro sta pensando a che cosa farai tu.', 'Teoria dei giochi', 'Quattro livelli: i rigori, il dilemma del prigioniero, la caccia agli equilibri e un torneo contro cinque caratteri segreti. Si capisce che la scelta migliore dipende anche dagli altri e che, con chi si incontra di nuovo, collaborare conviene.'),
+   'cipolla': ('C’è chi aiuta, chi frega e chi combina pasticci. Sai riconoscerli prima che rovinino il villaggio?', 'Pensare alle conseguenze', 'Per ogni storia due domande: chi la fa ci guadagna o ci perde? E gli altri? Poi lo specchio le rivolge a chi gioca, e nel villaggio si vede l’effetto delle azioni su tutti. Dal saggio di Carlo M. Cipolla. Si giudicano le azioni, mai le persone.'),
+   'bit': ('Dai a un robot un solo compito: calzini, biscotti, quello che vuoi. E se poi non si ferma più?', 'Intelligenza artificiale', 'Nasce da un esperimento mentale del filosofo Nick Bostrom: una macchina bravissima, un solo obiettivo e nessuno che dica basta. Si gestiscono prezzi e scorte, e un quaderno raccoglie le idee incontrate. Alla fine resta la domanda: che cosa chiedere a una macchina?'),
+   'candor': ('Candor vede quanto cambiano il tuo viso e la tua voce. Ma sa se dici la verità? E tu?', 'Non fidarsi troppo delle macchine', 'Domande facili, poi difficili: la fotocamera misura quanto cambiano viso, voce e parole. Su «bugia o verità», però, la risposta è sempre «non si può dire». Si capisce che misurare non è sapere. Le riprese restano sul dispositivo. Meglio usarlo insieme.'),
+   'mac': ('Scacchi che si picchiano, dodici strani sfidanti al bar e una fuga a colpi di spada.', 'Strategia e vecchi computer', 'Gli scacchi hanno le regole vere e tre livelli, e allenano a prevedere le mosse. L’air hockey e la fuga chiedono riflessi e tempismo. È lo svago della collana, e mostra com’erano i giochi di fine anni ’80, fatti solo di punti neri e bianchi.')}),
  'en': dict(grandi='For parents: what they learn', su='Every game starts from a real idea: an experiment, a discovery, a book. The balance of play and theory is a rough estimate.', G={
-   'elementi': ('Helium lifts balloons, iron is born in stars. What about the other 116 elements?',
-      'Chemistry and physics', 'Kids explore the periodic table by family, temperature and year of discovery, then build molecules and look inside atoms. Later, at school, the symbols are already familiar.'),
-   'particelle': ('If you cut an apple into smaller and smaller pieces, what do you find in the end? Ask at the zoo.',
-      'Particle physics', 'The 17 particles of the Standard Model, the forces of nature and the work of CERN, one mission at a time. Kids learn what matter is made of and how we study what nobody can see.'),
-   'alphabet': ('The A was once an ox head. What about the first letter of your name?',
-      'The history of writing', 'Children redraw the signs and put them in order, from Egypt to today. They find out that the alphabet is an invention handed from one people to another.'),
-   'bias': ('Four rigged booths and a very sly Professor. Bet you will fall for it?',
-      'How thinking goes wrong', 'First you fall for the trick, then you see why: a number heard by chance that shifts your guess, money already spent that pushes you on. From the work of Daniel Kahneman. Knowing these mistakes helps you stop before you decide.'),
-   'ariely': ('Gilda the Magpie has a trick on every floor. Can you get out without being fooled?',
-      'Shopping with a clear head', 'Decoy offers, “free”, high prices that look like quality: each floor lets you try a sales trick, then explains it with the studies behind it. Useful when pocket money and the first online purchases arrive.'),
-   'linguaggio': ('A parrot runs a newspaper. He changes just one word and the story becomes another!',
-      'Critical reading', 'One word can change the memory of a crash, and a repeated sentence feels more true. Kids try famous experiments, like Loftus and Palmer’s, and learn to read headlines and news without being steered.'),
-   'troll': ('Trolls are hiding in the comments. Spot their trick and stick them in the album!',
-      'Arguing well', 'Each troll is a fallacy: reasoning that looks right and is not, like attacking the person instead of the idea. Kids learn to spot it, to name it and to answer calmly.'),
-   'mathgames': ('Dots, dice and squares: challenge a friend or the computer. Is there a way to always win?',
-      'Logic and probability', 'Thirteen strategy games train kids to think one move ahead and look for the hidden rule. Six more, to play alone, show where intuition fails: misleading charts, coincidences, numbers that double.'),
-   'nash': ('Share or grab? Careful: the other player is wondering what you will do.',
-      'Game theory', 'Penalties, the prisoner’s dilemma and a tournament show that the best choice also depends on what others choose. In the tournament, with people you meet again, cooperating pays. The ideas are John Nash’s and Robert Axelrod’s.'),
-   'cipolla': ('Some people help, some cheat, some just make a mess. Can you tell them apart? And you, today?',
-      'Thinking about consequences', 'Two questions for every story: does the person who acts gain or lose? And the others? They come from Carlo M. Cipolla’s essay on human stupidity. They help you think before you act. We judge actions, never people.'),
-   'bit': ('Bit has to make socks. Lots of them. More and more. What if nobody told him to stop?',
-      'Artificial intelligence', 'It comes from a thought experiment by the philosopher Nick Bostrom: a brilliant machine with a single goal, and nobody told it when to stop. Kids manage prices and stock, and arrive at the real question: what should we ask of a machine?'),
-   'candor': ('A lie detector that cannot tell if you are lying. So what does it see?',
-      'Not trusting machines too much', 'The camera measures how much face and voice change, but on “lie or truth” the verdict is always “inconclusive”. Kids learn that measuring is not knowing. The recording stays on the device. Best used together.'),
-   'mac': ('Chess pieces that punch, twelve odd challengers at the bar and a sword-fighting escape.',
-      'Strategy and old computers', 'The chess follows the real rules and trains kids to plan ahead. The other two need reflexes and timing. This is the light-hearted one, and it shows what games looked like in the late ’80s, made only of black and white dots.')})}
+   'elementi': ('Build a molecule, light a star and make it explode. All 118 elements are waiting, and they all have eyes.', 'Chemistry and physics', 'Kids explore the periodic table by family, temperature and year of discovery. Then they build molecules, look at atoms in 3D, fuse nuclei and run a power plant for a day. Later, at school, the symbols are already familiar faces.'),
+   'particelle': ('Seventeen invisible creatures and four giants that hold up the world. Can you find them all?', 'Particle physics', 'Twenty-two stops, each with a different game, about the 17 particles of the Standard Model and the four forces. The reading pages cover CERN and the Big Bang. Kids learn what matter is made of and how we study what nobody can see.'),
+   'alphabet': ('The A was once an ox head. What about the first letter of your name?', 'The history of writing', 'Each letter changes shape in 3D, from Egypt to today. In eight games kids trace ancient signs, put them in order and decipher a secret message. They find out that the alphabet is an invention handed from one people to another.'),
+   'bias': ('Four rigged booths and a very sly Professor. Bet you will fall for it?', 'How thinking goes wrong', 'First you fall for the trick, then you look back at your answers and see why: a random number that shifts your guess, tokens already spent that push you on. From the work of Kahneman, Tversky and Ariely. It helps you stop before you decide.'),
+   'ariely': ('Six floors, six tricks and a magpie who sells everything. Can you get out without being fooled?', 'Shopping with a clear head', 'Decoy offers, “free”, high prices that look like quality: each floor lets you try a trick, then shows your choices and the studies behind it, and says which ones were retracted. Useful when pocket money and the first online purchases arrive.'),
+   'linguaggio': ('A parrot runs a newspaper and has hired you. Change just one word and the story becomes another!', 'Critical reading', 'Five newspaper pages, each with a trick: a word that changes the memory of a crash, a repeated sentence that feels more true. They are famous experiments, like Loftus and Palmer’s. Kids learn to read headlines and news without being steered.'),
+   'troll': ('Trolls are hiding in the comments. Spot their tricks, fill the album and face the Megatroll!', 'Arguing well', 'Nineteen fallacies: reasoning that looks right and is not, like attacking the person instead of the idea. Kids learn to spot them, name them and answer calmly. Some comments are honest, so they don’t see tricks everywhere.'),
+   'mathgames': ('The infinite hotel is full. Is there room for you too? Find out, then challenge a friend or the computer.', 'Logic and probability', 'Thirteen strategy games, for two or against the computer, train kids to think one move ahead. Six more, to play alone, show where intuition fails: lying charts, coincidences, numbers that double, secret codes. Each game explains where the maths is.'),
+   'nash': ('Share or grab? Careful: the other player is wondering what you will do.', 'Game theory', 'Four levels: penalties, the prisoner’s dilemma, a hunt for equilibria and a tournament against five secret characters. Kids see that the best choice also depends on others and that, with people you meet again, cooperating pays.'),
+   'cipolla': ('Some people help, some cheat, some just make a mess. Can you spot them before they ruin the village?', 'Thinking about consequences', 'Two questions for every story: does the person who acts gain or lose? And the others? Then the mirror asks the player, and the village shows how each action affects everyone. From Carlo M. Cipolla’s essay. We judge actions, never people.'),
+   'bit': ('Give a robot a single job: socks, cookies, whatever you like. What if it never stops?', 'Artificial intelligence', 'It comes from a thought experiment by the philosopher Nick Bostrom: a brilliant machine, a single goal and nobody to say stop. Kids manage prices and stock, and a notebook collects the ideas they meet. The question stays: what should we ask of a machine?'),
+   'candor': ('Candor sees how much your face and voice change. But does it know if you are telling the truth? Do you?', 'Not trusting machines too much', 'Easy questions, then hard ones: the camera measures how much face, voice and words change. On “lie or truth”, though, the answer is always “inconclusive”. Kids learn that measuring is not knowing. The recording stays on the device. Best used together.'),
+   'mac': ('Chess pieces that punch, twelve odd challengers at the bar and a sword-fighting escape.', 'Strategy and old computers', 'The chess follows the real rules, has three levels and trains kids to plan ahead. The air hockey and the escape need reflexes and timing. This is the light-hearted one, and it shows what games looked like in the late ’80s, made only of black and white dots.')})}
 
 # the parent's card: play out of 10 (the rest is theory, our estimate), reading 1-3, then for whom, how long, what it trains.
 # ages and minutes only where the game itself states them
 SCHEDE = {'it': dict(v=('Gioco', 'Teoria', 'Da leggere', 'Per chi', 'Si gioca', 'Allena'), l=('poco', 'il giusto', 'parecchio'), voce='con voce che legge', G={
-   'elementi': (5, 2, 'ragazzi e adulti curiosi', 'da soli, quando si vuole', 'memoria, curiosità, causa ed effetto'),
-   'particelle': (6, 2, 'bambini e adulti curiosi', 'da soli, a missioni', 'osservazione, tempismo, pazienza'),
-   'alphabet': (5, 1, 'bambini dai 6 ai 10 anni', 'da soli, 10–15 minuti', 'scrittura, memoria, confronto'),
-   'bias': (5, 3, 'ragazzi e adulti curiosi', 'da soli, una bancarella alla volta', 'dubbio, autocontrollo'),
-   'ariely': (5, 3, 'ragazzi e adulti curiosi', 'da soli, un piano alla volta', 'confronto dei prezzi, scelta'),
-   'linguaggio': (4, 3, 'ragazzi e adulti curiosi', 'da soli, una pagina alla volta', 'lettura attenta, memoria'),
-   'troll': (6, 3, 'ragazzi dagli 8 ai 13 anni, più un percorso fino alle superiori', 'da soli o in classe', 'ragionamento, calma, parole giuste'),
+   'elementi': (6, 2, 'ragazzi e adulti curiosi', 'da soli, quando si vuole', 'memoria, curiosità, causa ed effetto'),
+   'particelle': (6, 2, 'bambini e adulti curiosi', 'da soli, 22 tappe', 'osservazione, tempismo, pazienza'),
+   'alphabet': (5, 1, 'bambini dai 6 ai 10 anni', 'da soli, 10–15 minuti il viaggio guidato', 'scrittura, memoria, confronto'),
+   'bias': (5, 3, 'ragazzi e adulti curiosi', 'da soli, quattro bancarelle', 'dubbio, autocontrollo'),
+   'ariely': (5, 3, 'ragazzi e adulti curiosi', 'da soli, sei piani', 'confronto dei prezzi, scelta'),
+   'linguaggio': (4, 3, 'ragazzi e adulti curiosi', 'da soli, cinque pagine', 'lettura attenta, memoria'),
+   'troll': (6, 3, 'dagli 8 ai 13 anni, con un percorso per medie e superiori', 'da soli o in classe, tre livelli', 'ragionamento, calma, parole giuste'),
    'mathgames': (7, 2, 'chi ama le sfide', 'da soli o in due, 3–20 minuti', 'strategia, calcolo, stima'),
-   'nash': (5, 2, 'bambini e ragazzi', 'da soli, a livelli', 'previsione, collaborazione'),
-   'cipolla': (6, 2, 'bambini', 'da soli, a storie', 'empatia, scelta, responsabilità'),
-   'bit': (8, 2, 'tre livelli: fino a 8, fino a 16 e dai 16 anni', 'da soli, da 30 minuti a 3 ore', 'pianificazione, grandi numeri'),
+   'nash': (5, 2, 'bambini e ragazzi', 'da soli, quattro livelli', 'previsione, collaborazione'),
+   'cipolla': (6, 2, 'bambini', 'da soli: storie, specchio e villaggio', 'empatia, scelta, responsabilità'),
+   'bit': (7, 2, 'quattro livelli: Baby per i più piccoli, fino a 8, fino a 16 e dai 16 anni', 'da soli, da 30 minuti a 3 ore', 'pianificazione, grandi numeri'),
    'candor': (5, 1, 'ragazzi e adulti curiosi', 'da soli o in due: uno risponde, l’altro osserva', 'osservazione, dubbio'),
    'mac': (9, 1, 'tutti', 'da soli; gli scacchi anche in due', 'strategia, riflessi')}),
  'en': dict(v=('Play', 'Theory', 'Reading', 'For', 'Played', 'Trains'), l=('a little', 'some', 'quite a lot'), voce='with a voice that reads', G={
-   'elementi': (5, 2, 'kids and curious adults', 'alone, at any pace', 'memory, curiosity, cause and effect'),
-   'particelle': (6, 2, 'children and curious adults', 'alone, in missions', 'observation, timing, patience'),
-   'alphabet': (5, 1, 'children aged 6 to 10', 'alone, 10–15 minutes', 'writing, memory, comparison'),
-   'bias': (5, 3, 'kids and curious adults', 'alone, one booth at a time', 'doubt, self-control'),
-   'ariely': (5, 3, 'kids and curious adults', 'alone, one floor at a time', 'comparing prices, choosing'),
-   'linguaggio': (4, 3, 'kids and curious adults', 'alone, one page at a time', 'careful reading, memory'),
-   'troll': (6, 3, 'kids aged 8 to 13', 'alone or together', 'reasoning, calm, the right words'),
+   'elementi': (6, 2, 'kids and curious adults', 'alone, at any pace', 'memory, curiosity, cause and effect'),
+   'particelle': (6, 2, 'children and curious adults', 'alone, 22 stops', 'observation, timing, patience'),
+   'alphabet': (5, 1, 'children aged 6 to 10', 'alone, 10–15 minutes for the guided journey', 'writing, memory, comparison'),
+   'bias': (5, 3, 'kids and curious adults', 'alone, four booths', 'doubt, self-control'),
+   'ariely': (5, 3, 'kids and curious adults', 'alone, six floors', 'comparing prices, choosing'),
+   'linguaggio': (4, 3, 'kids and curious adults', 'alone, five pages', 'careful reading, memory'),
+   'troll': (6, 3, 'kids aged 8 to 13', 'alone or together, three levels', 'reasoning, calm, the right words'),
    'mathgames': (7, 2, 'anyone who loves a challenge', 'alone or in two, 3–20 minutes', 'strategy, arithmetic, estimation'),
-   'nash': (5, 2, 'children and teens', 'alone, in levels', 'prediction, cooperation'),
-   'cipolla': (6, 2, 'children', 'alone, story by story', 'empathy, choice, responsibility'),
-   'bit': (8, 2, 'three levels: up to 8, up to 16 and over 16', 'alone, from 30 minutes to 3 hours', 'planning, big numbers'),
+   'nash': (5, 2, 'children and teens', 'alone, four levels', 'prediction, cooperation'),
+   'cipolla': (6, 2, 'children', 'alone: stories, mirror and village', 'empathy, choice, responsibility'),
+   'bit': (7, 2, 'three levels: up to 8, up to 16 and over 16, plus Baby in Italian', 'alone, from 30 minutes to 3 hours', 'planning, big numbers'),
    'candor': (5, 1, 'kids and curious adults', 'alone or in two: one answers, one watches', 'observation, doubt'),
    'mac': (9, 1, 'everyone', 'alone; chess also in two', 'strategy, reflexes')})}
 VOCE = ('alphabet', 'particelle', 'cipolla')  # these read the text aloud
@@ -390,14 +364,15 @@ body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--text
 .pill:hover{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}.pill:active{background:var(--saffron-lt)}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding:16px 0 56px}
 h1{font:600 clamp(48px,7.6vw,100px)/.96 var(--display);margin:0;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.scopo{margin:20px 0 0;max-width:32em;font-size:20px;font-weight:500;line-height:1.4;text-wrap:pretty}
 /* the invitations share one cell, so the page never jumps */
-.inviti{display:grid;margin:20px 0 12px}.invito{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;visibility:hidden;opacity:0;transition:opacity .3s}.invito.on{visibility:visible;opacity:1}
+.inviti{display:grid;margin:28px 0 12px}.invito{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;visibility:hidden;opacity:0;transition:opacity .3s}.invito.on{visibility:visible;opacity:1}
 .chi{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:20px}.chi img{display:block;width:72px;height:72px}
 .invito p{margin:0;max-width:30em;color:var(--dim);font-size:20px;text-wrap:pretty}.invito b{display:block;font-weight:600;font-size:24px;letter-spacing:-.02em;color:var(--saffron)}
 .gioca{margin-top:auto;width:108px;min-height:48px;display:inline-flex;justify-content:center;align-items:center;border-radius:99px;background:var(--saffron);color:var(--ink);font-weight:600;font-size:18px;text-decoration:none;transition:background-color .15s}
 .gioca:hover{background:var(--saffron-lt)}.gioca:active{background:var(--paper)}
 .giro{position:relative}.altro{position:absolute;right:auto;bottom:0;left:calc(108px + 12px);min-height:48px;font:600 16px var(--text);background:none;cursor:pointer}.altro[hidden]{display:none}
-.jump{display:flex;flex-wrap:wrap;gap:8px;max-width:440px;margin-top:28px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;max-width:600px;margin-top:28px}
 .emme{display:block;width:100%;height:auto;overflow:visible}.pup{transition:transform .12s ease-out}
 main{padding-top:56px}
 .shelf{scroll-margin-top:24px;padding-bottom:72px}
@@ -449,7 +424,7 @@ footer img{display:block;width:100%;height:auto;margin-top:40px;order:-1}
 .shelf{padding-bottom:48px}h2{margin-bottom:16px}main{padding-top:40px}
 .row,.row.four{--n:2;padding:0 8px;gap:32px 24px}.game::before{left:-16px;right:-16px}}
 @media(max-width:600px){.in{width:min(100% - 32px,1160px)}
-.hero{grid-template-columns:minmax(0,1fr)}.emme{width:64%;order:-1}.inviti{margin-top:12px}.invito p{font-size:18px}.invito b{font-size:21px}.jump{margin-top:20px}.pill{font-size:15px;padding:8px 12px}
+.hero{grid-template-columns:minmax(0,1fr)}.emme{width:64%;order:-1}.scopo{margin-top:16px;font-size:18px}.inviti{margin-top:20px}.invito p{font-size:18px}.invito b{font-size:21px}.jump{margin-top:20px}.pill{font-size:15px;padding:8px 12px}
 .row,.row.four{--n:1;gap:0;padding:0}
 .game{grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto;gap:16px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}.game::before{display:none}
 .box{border-radius:12px}.txt{padding:0}h3{font-size:19px}.txt p{font-size:16px;line-height:1.35}
@@ -497,7 +472,7 @@ def page(t):
 </head>
 <body>
 <div class="top"><header class="bar in"><span class="logo"><img src="{b}favicon.svg" alt="" width="44" height="44"><span>Mario Mele <b>Edu</b></span></span><a class="pill" href="{t['other']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_lab']}</a></header>
-<div class="hero in"><div><h1>{t['h1']}</h1>
+<div class="hero in"><div><h1>{t['h1']}</h1><p class="scopo">{t['scopo']}</p>
 <div class="giro"><div class="inviti">{inviti}</div><button class="pill altro" type="button" hidden>{v['altro']}</button></div>
 <nav class="jump" aria-label="{t['nav']}">{jump}</nav></div>
 <svg class="emme" viewBox="0 0 1322 794" aria-hidden="true">{emme()}</svg></div></div>
