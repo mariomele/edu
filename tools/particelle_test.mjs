@@ -2,7 +2,7 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';
 const html=fs.readFileSync(new URL('../particelle/index.html',import.meta.url),'utf8');
 const src=html.split('/*LOGICA')[1].split('/*FINE LOGICA*/')[0];
-const L=new Function('/*LOGICA'+src+';return{somma,scontro,CACCE,daSigla,MUONI,HIGGS,MAXN,caricaTre,posto,LIBERI,gap}')();
+const L=new Function('/*LOGICA'+src+';return{somma,scontro,CACCE,daSigla,MUONI,HIGGS,MAXN,caricaTre,posto,LIBERI,gap,treGetti,nebbia,coppiaTop,massa,TERNE,MTOP}')();
 // le spinte di lato fanno sempre pari, neutrini compresi
 const pari=ev=>{const[x,y]=L.somma(ev);assert(Math.hypot(x,y)<1e-6)};
 for(const[id,c]of Object.entries(L.CACCE))for(let i=0;i<400;i++){
@@ -10,6 +10,13 @@ for(const[id,c]of Object.entries(L.CACCE))for(let i=0;i<400;i++){
  for(const s of c.no){const ev=L.daSigla(s);pari(ev);assert(!c.ok(ev),`${id}: ${s} non doveva andare bene`)}
 }
 for(const l of L.LIBERI)for(let i=0;i<200;i++)pari(L.daSigla(l[1]));
+// tre getti: uno ha chiaramente meno energia degli altri, e la somma fa zero
+for(let i=0;i<400;i++){const ev=L.treGetti(),p=ev.map(o=>o.p).sort((a,b)=>a-b);pari(ev);assert(ev.length===3&&p[1]-p[0]>12)}
+// la V: il vertice sta dentro la foto e nessun raggio di passaggio ci va sopra
+for(const n of[2,4,6])for(let i=0;i<60;i++){const f=L.nebbia(n);assert(f.v.every(x=>x>60&&x<540));for(const t of f.altre)for(const[x,y]of t)assert(Math.hypot(x-f.v[0],y-f.v[1])>34);for(const t of f.due)assert.deepEqual(t[0],f.v)}
+// massa invariante: due fotoni opposti da 45,6 GeV fanno 91,2; una sola terna di getti fa un top
+assert(Math.abs(L.massa([{a:0,p:45.6},{a:Math.PI,p:45.6}])-91.2)<1e-9);
+for(let i=0;i<300;i++){const{js,buona}=L.coppiaTop(),b=L.TERNE.filter(t=>Math.abs(L.massa(t.map(i=>js[i]))-L.MTOP)<14);assert.deepEqual(b,[buona])}
 // il neutrino esce dalla parte opposta alla somma delle altre spinte
 for(const t of['e','mj','xj'])for(let i=0;i<400;i++){const ev=L.scontro([...t],1),n=ev.find(o=>o.k==='n'),[x,y]=L.somma(ev.filter(o=>o!==n));assert(L.gap(n.a,Math.atan2(-y,-x))<1e-6)}
 // con abbastanza scontri le montagne superano 5 sigma, la pianura quasi mai
