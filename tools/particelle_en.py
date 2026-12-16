@@ -638,24 +638,6 @@ hidden>Help</button>
 Come si costruisce il mondo
 How the world is built
 
-Ogni creatura ha un lavoro. Insieme fanno tutto quello che vedi, e anche te.
-Every creature has a job. Together they make everything you see, and you too.
-
-I gluoni incollano i quark: ecco un protone
-Gluons glue quarks together: here is a proton
-
-Protoni e neutroni si stringono: ecco un nucleo
-Protons and neutrons huddle up: here is a nucleus
-
-Arrivano gli elettroni: ecco un atomo
-The electrons arrive: here is an atom
-
-Gli atomi si uniscono: acqua, sassi, gatti, tu
-Atoms join up: water, stones, cats, you
-
-Costruiscilo tu
-Build it yourself
-
 R('Nella materia',
 R('In matter',
 
@@ -782,53 +764,8 @@ It is the <b>Higgs boson</b>! Physicists waited 48 years for it.
 Scegli l’energia e premi «Scontra». Con più energia possono nascere creature <b>più pesanti</b>: lo dice la formula di Einstein, E = mc².
 Choose the energy and press “Collide”. With more energy, <b>heavier</b> creatures can be born: Einstein’s formula says so, E = mc².
 
-Due up e un down vogliono fare un protone, ma ognuno va per conto suo. <b>Chi li tiene insieme?</b>
-Two ups and a down want to make a proton, but each goes its own way. <b>Who holds them together?</b>
-
-Il <b>gluone</b> è la colla! Lega i tre quark e nasce un <b>protone</b>. E tiene vicini anche protoni e neutroni: così si fa il nucleo.
-The <b>gluon</b> is the glue! It ties the three quarks and a <b>proton</b> is born. It also keeps protons and neutrons close: that makes the nucleus.
-
-Ecco un nucleo: due protoni e due neutroni. Per fare un atomo, <b>chi deve girargli attorno?</b>
-Here is a nucleus: two protons and two neutrons. To make an atom, <b>who has to go round it?</b>
-
-Gli <b>elettroni</b>! Ora è un atomo di <b>elio</b>, il gas dei palloncini che volano.
-The <b>electrons</b>! Now it is an atom of <b>helium</b>, the gas in floating balloons.
-
-Gli elettroni sono veloci. <b>Chi li tiene vicini al nucleo?</b> È la stessa creatura che fa la luce.
-Electrons are fast. <b>Who keeps them close to the nucleus?</b> It is the same creature that makes light.
-
-Il <b>fotone</b> porta la forza elettrica: i protoni e gli elettroni si attirano, e l’atomo resta insieme.
-The <b>photon</b> carries the electric force: protons and electrons attract each other, and the atom stays together.
-
-Se gli elettroni non avessero massa, scapperebbero alla velocità della luce: niente atomi! <b>Da chi viene la loro massa?</b>
-If electrons had no mass, they would fly off at the speed of light: no atoms! <b>Who does their mass come from?</b>
-
-Dal [[cam|campo di Higgs]]: riempie lo spazio come neve. Gli elettroni ci affondano un po’, prendono massa e restano nell’atomo.
-From the [[cam|Higgs field]]: it fills space like snow. Electrons sink in a little, get mass and stay in the atom.
-
-Nel Sole i protoni si uniscono e fanno luce e calore. Prima però un protone deve diventare un neutrone. <b>Chi lo trasforma?</b>
-In the Sun, protons join up and make light and heat. But first a proton has to become a neutron. <b>Who transforms it?</b>
-
-Il <b>bosone W</b>! Cambia un up in un down. Così il Sole resta acceso, e scappa via anche un <b>neutrino</b>.
-The <b>W boson</b>! It changes an up into a down. That keeps the Sun shining, and a <b>neutrino</b> slips away too.
-
-`Non è questa creatura. Lei dice: «${PZ[r].mat}» <b>Chi altro può essere?</b>`
-`Not this creature. It says: “${PZ[r].mat}” <b>Who else could it be?</b>`
-
-Gli atomi si uniscono tra loro: due di <b>idrogeno</b> e uno di <b>ossigeno</b> fanno l’<b>acqua</b>. Con altri atomi si fanno sassi, gatti, gelati e anche te!
-Atoms join up with each other: two <b>hydrogens</b> and one <b>oxygen</b> make <b>water</b>. Other atoms make stones, cats, ice cream and even you!
-
-E gli altri dello zoo?
-And the rest of the zoo?
-
-Queste creature sono <b>cugine più pesanti</b>: durano un attimo e poi si trasformano in quelle leggere. Subito dopo il Big Bang erano dappertutto. Oggi nascono negli scontri.
-These creatures are <b>heavier cousins</b>: they last a moment and then turn into the light ones. Right after the Big Bang they were everywhere. Today they are born in collisions.
-
 Torna allo zoo
 Back to the zoo
-
-['La squadra della materia','Chi fa che cosa?'
-['The matter team','Who does what?'
 
 aria-label="Musica"
 aria-label="Music"
@@ -1363,9 +1300,6 @@ aria-label="Switch off a force"
 
 <h1 tabindex="-1">Come è nato il mondo</h1>
 <h1 tabindex="-1">How the world was born</h1>
-
-<h1 tabindex="-1">Come si costruisce il mondo</h1><p>Ogni creatura ha un lavoro. Insieme fanno tutto quello che vedi, e anche te.</p>
-<h1 tabindex="-1">How the world is built</h1><p>Every creature has a job. Together they make everything you see, and you too.</p>
 
 fo:'Forza forte'
 fo:'Strong force'
@@ -2659,6 +2593,384 @@ m:['Muon','m'
 
 'Un anello di 27 chilometri'
 'A ring 27 kilometres long'
+
+1fc017a7f104d34841175a71e5d175b24b5d17567945d105e46f411fd55557f001017e0017c2cb77c11b0db26d18f1f9496158c9c19c04e553fb80193a4947034ef1cde1225e0eec06c2a87b91a36c7a6f094cb59f6063593f3f0e6a449bb1b8af174515e80ecc21416d78bf13f64e5f9001bdf3151fc7b87541059af31e175213dfa17532cb9d175bb9d64104764cdc1fd968322
+1fcf9f27f1043f8441175abda5d17527135d17562c25d105875c411fd55557f001d24c0017c1e957c1f8f5326d06d235496130750d9c055406bb8152af1a470cf082cde139e93eec1ed44a7b90d884f26f0ced795f6023c9f33f1dc151dbb108ba4345174dbdcc21221648bd17ff2c5fb001917b151fc6f4b54105ca3f1e175d069fa1754f9f9d17500ad641049d7cdc1fd04a322
+
+const NOC={u:'Up',d:'Down',p:'Protone',nn:'Neutrone',e:'Elettrone',he:'Elio',nC:'Carbonio',nO:'Ossigeno',aH:'Idrogeno',aHe:'Elio',aC:'Carbonio',aO:'Ossigeno',aNa:'Sodio',aCl:'Cloro',aSi:'Silicio',acq:'Acqua',sal:'Sale',sab:'Sabbia',bol:'Bollicine',oss:'Aria',ozo:'Ozono',met:'Metano',y:'Luce',mar:'Mare',cas:'Castello',bib:'Bibita',fio:'Fiore',gat:'Gatto',bi:'Tu'};
+const NOC={u:'Up',d:'Down',p:'Proton',nn:'Neutron',e:'Electron',he:'Helium',nC:'Carbon',nO:'Oxygen',aH:'Hydrogen',aHe:'Helium',aC:'Carbon',aO:'Oxygen',aNa:'Sodium',aCl:'Chlorine',aSi:'Silicon',acq:'Water',sal:'Salt',sab:'Sand',bol:'Bubbles',oss:'Air',ozo:'Ozone',met:'Methane',y:'Light',mar:'Sea',cas:'Castle',bib:'Fizzy drink',fio:'Flower',gat:'Cat',bi:'You'};
+
+Da stampare, per la classe
+To print, for the classroom
+
+Schede da ritagliare e un poster da appendere in aula o in cameretta. Sono gratis, per insegnanti e genitori.
+Cards to cut out and a poster to hang in the classroom or a bedroom. They are free, for teachers and parents.
+
+Versione da colorare, con poco inchiostro
+Colouring version, using little ink
+
+Per tenere il file, nella finestra di stampa scegli «Salva come PDF». Se i colori non escono, attiva «Grafica in background».
+To keep the file, choose “Save as PDF” in the print window. If the colours are missing, turn on “Background graphics”.
+
+Tre giochi da fare in classe
+Three games for the classroom
+
+Cerca i compagni
+Find your partners
+
+Ognuno pesca una carta di up o down. Chi trova per primo due compagni giusti per fare un protone?
+Everyone draws an up or down card. Who is first to find the two right partners to make a proton?
+
+In fila per massa
+Line up by mass
+
+Ogni bambino tiene una scheda. Mettetevi in fila, dalla più leggera alla più pesante.
+Each child holds a card. Line up, from the lightest to the heaviest.
+
+<h3>Chi sono?</h3>
+<h3>Who am I?</h3>
+
+Uno guarda la sua scheda in segreto. Gli altri fanno domande: «Hai carica? Stai negli atomi?»
+One child looks at a card in secret. The others ask questions: “Do you have a charge? Do you live in atoms?”
+
+'Stampa','Schede e poster per la classe o la cameretta.'
+'Print','Cards and posters for the classroom or a bedroom.'
+
+Comincia a costruire
+Start building
+
+Costruisci ancora
+Build again
+
+Continua a costruire
+Keep building
+
+Un <b>protone</b>! I <b>gluoni</b> tengono incollati i tre quark.
+A <b>proton</b>! The <b>gluons</b> keep the three quarks glued together.
+
+Un <b>neutrone</b>! Con i protoni farà il cuore degli atomi.
+A <b>neutron</b>! With protons it will make the heart of atoms.
+
+Un atomo di <b>idrogeno</b>, il più semplice! La forza elettrica tiene l’elettrone vicino al protone.
+A <b>hydrogen</b> atom, the simplest! The electric force keeps the electron close to the proton.
+
+Un atomo di <b>elio</b>, il gas dei palloncini che volano!
+A <b>helium</b> atom, the gas in floating balloons!
+
+Tre nuclei di elio fanno il <b>carbonio</b>! Succede dentro le stelle vecchie.
+Three helium nuclei make <b>carbon</b>! It happens inside old stars.
+
+Ecco l’<b>ossigeno</b>, quello che respiri. Anche lui nasce nelle stelle!
+Here is <b>oxygen</b>, the one you breathe. It is born in stars too!
+
+<b>Acqua!</b> Una goccia è fatta di miliardi di miliardi di questi terzetti.
+<b>Water!</b> A drop is made of billions of billions of these little trios.
+
+<b>Sale!</b> Il sodio da solo scoppia nell’acqua, il cloro è velenoso. Insieme condiscono la pasta!
+<b>Salt!</b> On its own sodium explodes in water, and chlorine is poisonous. Together they season your chips!
+
+<b>Sabbia!</b> Un silicio e due ossigeni fanno il quarzo, il granello più comune.
+<b>Sand!</b> One silicon and two oxygens make quartz, the most common grain.
+
+<b>Bollicine!</b> È l’anidride carbonica: sta nelle bibite, e la soffi fuori quando respiri.
+<b>Bubbles!</b> It is carbon dioxide: it is in fizzy drinks, and you blow it out when you breathe.
+
+<b>Ossigeno da respirare!</b> Nell’aria gli ossigeni vanno in giro a coppie.
+<b>Oxygen to breathe!</b> In the air, oxygens go around in pairs.
+
+Sorpresa, <b>ozono</b>! Lassù in cielo ci ripara dai raggi del Sole più forti.
+Surprise, <b>ozone</b>! High in the sky it shields us from the Sun’s strongest rays.
+
+Sorpresa, <b>metano</b>! È il gas che brucia in tanti fornelli.
+Surprise, <b>methane</b>! It is the gas that burns in many cookers.
+
+Il <b>mare</b>! In un litro ci sono circa sei cucchiaini di sale.
+The <b>sea</b>! One litre holds about six teaspoons of salt.
+
+Un <b>castello di sabbia</b>! Con la sabbia asciutta crollerebbe: è l’acqua che tiene vicini i granelli.
+A <b>sandcastle</b>! Dry sand would collapse: it is water that holds the grains together.
+
+Una <b>bibita frizzante</b>! Le bollicine si sciolgono nell’acqua e poi scappano fuori.
+A <b>fizzy drink</b>! The bubbles dissolve in the water and then escape.
+
+Un <b>fiore</b>! Le piante crescono con acqua, anidride carbonica e luce.
+A <b>flower</b>! Plants grow with water, carbon dioxide and light.
+
+{n:'Quark',bg
+{n:'Quarks',bg
+
+{n:'Atomi',bg
+{n:'Atoms',bg
+
+{n:'Stella',bg
+{n:'Star',bg
+
+B.n==='Stella'
+B.n==='Star'
+
+{n:'Molecole',bg
+{n:'Molecules',bg
+
+{n:'Mondo',bg
+{n:'World',bg
+
+Si comincia dai pezzi più piccoli: i <b>quark</b>. Mettili sul banco come nella ricetta, poi premi <b>Unisci!</b>
+We start with the smallest pieces: the <b>quarks</b>. Put them on the bench as in the recipe, then press <b>Join!</b>
+
+Cambia la ricetta: questa volta ci vogliono <b>due down</b>.
+The recipe changes: this time you need <b>two downs</b>.
+
+Ora un <b>atomo</b>: il più piccolo ha solo due pezzi.
+Now an <b>atom</b>: the smallest one has only two pieces.
+
+Uno più grande! <b>Due protoni, due neutroni e due elettroni.</b>
+A bigger one! <b>Two protons, two neutrons and two electrons.</b>
+
+Sei dentro una <b>stella</b>, caldissima. Qui i nuclei di elio si schiacciano insieme: <b>provaci!</b>
+You are inside a <b>star</b>, super hot. Here helium nuclei get squashed together: <b>try it!</b>
+
+Adesso al carbonio aggiungi <b>un altro elio</b>.
+Now add <b>one more helium</b> to the carbon.
+
+Ultimo banco: con queste cose si fa un pezzo di <b>mondo</b>. Che cosa nasce?
+Last bench: with these you can make a piece of <b>world</b>. What will appear?
+
+Hai già costruito tutto! <b>Da quale banco vuoi ripartire?</b>
+You have already built everything! <b>Which bench do you want to start from?</b>
+
+Quando una stella grande <b>esplode</b>, sparge i suoi atomi nello spazio. Anche altri, come il sodio e il silicio.
+When a big star <b>explodes</b>, it scatters its atoms into space. Others too, like sodium and silicon.
+
+Raccogli gli atomi
+Collect the atoms
+
+E un <b>gatto</b>? È fatto soprattutto di ossigeno, carbonio e idrogeno: gli stessi atomi dell’acqua e dei fiori!
+What about a <b>cat</b>? It is mostly oxygen, carbon and hydrogen: the same atoms as water and flowers!
+
+'Miao!'
+'Meow!'
+
+E anche <b>tu</b>! Più di metà del tuo corpo è acqua. Sei fatto di quark, elettroni e polvere di stelle.
+And <b>you</b> too! More than half of your body is water. You are made of quarks, electrons and stardust.
+
+Guarda il tuo mondo
+See your world
+
+Il banco è pieno! Premi <b>Unisci!</b> oppure tocca un pezzo per toglierlo.
+The bench is full! Press <b>Join!</b> or tap a piece to take it away.
+
+Metti almeno <b>due pezzi</b> sul banco. Toccali, oppure trascinali.
+Put at least <b>two pieces</b> on the bench. Tap them, or drag them.
+
+<b>Boing!</b> Guarda la ricetta in alto e riprova.
+<b>Boing!</b> Look at the recipe at the top and try again.
+
+<b>Boing!</b> Ti do un indizio: guarda la ricetta in alto.
+<b>Boing!</b> Here is a clue: look at the recipe at the top.
+
+<b>Boing!</b> Questi non vogliono stare insieme. Prova un’altra mescolanza!
+<b>Boing!</b> These don’t want to stick together. Try another mix!
+
+<b>Puf!</b> Niente di fatto. Cambia un pezzo e riprova.
+<b>Poof!</b> Nothing happened. Change a piece and try again.
+
+`Ne ${B.r.length-tr.size===1?'manca <b>una</b>':`mancano <b>${B.r.length-tr.size}</b>`}. Che cos’altro puoi fare?`
+`${B.r.length-tr.size===1?'<b>One</b>':`<b>${B.r.length-tr.size}</b>`} more to find. What else can you make?`
+
+tasto('Unisci!'
+tasto('Join!'
+
+'Metti: '
+'Add: '
+
+Ancora <b>${NOC[n].toLowerCase()}</b>! Questa l’hai già. Prova a cambiare un pezzo.
+<b>${NOC[n]}</b> again! You already have this one. Try changing a piece.
+
+manca()?'Ancora!':'Avanti'
+manca()?'One more!':'Next'
+
+'Un gatto','È caldo, fa le fusa ed è fatto in gran parte di acqua.'
+'A cat','It is warm, it purrs and it is mostly made of water.'
+
+'Tu','Più di metà del tuo corpo è acqua.'
+'You','More than half of your body is water.'
+
+'Un fiore','Petali, foglie e radici sono pieni di acqua.'
+'A flower','Petals, leaves and roots are full of water.'
+
+'Il mare','Tantissima acqua, con un po’ di sale.'
+'The sea','Lots and lots of water, with a little salt.'
+
+'Una bibita frizzante','Acqua e bollicine di anidride carbonica.'
+'A fizzy drink','Water and bubbles of carbon dioxide.'
+
+'Un castello di sabbia','Granelli di sabbia tenuti vicini da un po’ d’acqua.'
+'A sandcastle','Grains of sand held together by a little water.'
+
+'Acqua','Due atomi di idrogeno e uno di ossigeno.'
+'Water','Two hydrogen atoms and one oxygen atom.'
+
+'Un granello di sabbia','Un atomo di silicio ogni due di ossigeno.'
+'A grain of sand','One silicon atom for every two oxygen atoms.'
+
+'Ozono','Tre atomi di ossigeno.'
+'Ozone','Three oxygen atoms.'
+
+'Sale','Un atomo di sodio per ogni atomo di cloro.'
+'Salt','One sodium atom for every chlorine atom.'
+
+'Metano','Un atomo di carbonio e quattro di idrogeno.'
+'Methane','One carbon atom and four hydrogen atoms.'
+
+'Un atomo di ossigeno','Fuori ci sono gli elettroni, in mezzo c’è il nucleo.'
+'An oxygen atom','The electrons are on the outside, the nucleus is in the middle.'
+
+'Un atomo di carbonio','Fuori ci sono gli elettroni, in mezzo c’è il nucleo.'
+'A carbon atom','The electrons are on the outside, the nucleus is in the middle.'
+
+'Un atomo di sodio','Fuori ci sono gli elettroni, in mezzo c’è il nucleo.'
+'A sodium atom','The electrons are on the outside, the nucleus is in the middle.'
+
+'Il nucleo','Otto protoni e otto neutroni, stretti stretti.'
+'The nucleus','Eight protons and eight neutrons, packed tight.'
+
+'Il nucleo','Sei protoni e sei neutroni, stretti stretti.'
+'The nucleus','Six protons and six neutrons, packed tight.'
+
+'Il nucleo','Undici protoni e dodici neutroni, stretti stretti.'
+'The nucleus','Eleven protons and twelve neutrons, packed tight.'
+
+'Un protone','Due quark up e un down, incollati dai gluoni.'
+'A proton','Two up quarks and a down, glued by gluons.'
+
+'Un quark up','Il viaggio finisce qui: per quanto ne sappiamo, dentro non c’è altro.'
+'An up quark','The journey ends here: as far as we know, there is nothing else inside.'
+
+Nel tuo mondo ci sono ${n} cose su ${COSE.length}. Toccale e guarda dentro!
+Your world has ${n} things out of ${COSE.length}. Tap them and look inside!
+
+Il tuo mondo è ancora vuoto. Comincia dai quark e riempilo!
+Your world is still empty. Start with the quarks and fill it up!
+
+`${NOC[k]}: guarda dentro`
+`${NOC[k]}: look inside`
+
+`${NOC[k]}, da costruire`
+`${NOC[k]}, still to build`
+
+'Guarda dentro'
+'Look inside'
+
+tasto('Chiudi','btn alt'
+tasto('Close','btn alt'
+
+aria-label="QR del gioco"
+aria-label="QR code of the game"
+
+['p','Due quark up e un down, incollati dai gluoni.']
+['p','Two up quarks and a down, glued by gluons.']
+
+'Due quark down e un up, incollati dai gluoni.'
+'Two down quarks and an up, glued by gluons.'
+
+'Un protone e un elettrone: l’atomo più semplice.'
+'A proton and an electron: the simplest atom.'
+
+['aHe','Due protoni, due neutroni e due elettroni.']
+['aHe','Two protons, two neutrons and two electrons.']
+
+['acq','Due atomi di idrogeno e uno di ossigeno.']
+['acq','Two hydrogen atoms and one oxygen atom.']
+
+Lo zoo delle particelle, di Mario Mele. mariomele.github.io/edu/particelle
+The Particle Zoo, by Mario Mele. mariomele.github.io/edu/particelle/en
+
+voceS('Che cosa fa',F.fa)+voceS('Messaggero',F.mn)+voceS('Chi la sente',F.chi)+voceS('Fin dove arriva',F.lon)+voceS('Scoperta',F.sto)
+voceS('What it does',F.fa)+voceS('Messenger',F.mn)+voceS('Who feels it',F.chi)+voceS('How far it goes',F.lon)+voceS('Discovery',F.sto)
+
+voceS('Nella materia',p.mat)+voceS('Famiglia',FAM[p.g])+voceS('Generazione',p.ge)+voceS('Forza',p.fo)+voceS('Carica elettrica',p.ca)+voceS('Massa',p.ma)+voceS('Vita media',p.vi)+voceS('Scoperta',p.st)
+voceS('In matter',p.mat)+voceS('Family',FAM[p.g])+voceS('Generation',p.ge)+voceS('Force',p.fo)+voceS('Electric charge',p.ca)+voceS('Mass',p.ma)+voceS('Lifetime',p.vi)+voceS('Discovery',p.st)
+
+<span>Disegnala qui</span>
+<span>Draw it here</span>
+
+<h3>La particella 18</h3><p class="d">Nessuno l’ha ancora trovata. Inventala tu!</p>
+<h3>Particle 18</h3><p class="d">Nobody has found it yet. Invent it yourself!</p>
+
+['Nome','Carica elettrica','Massa','Superpotere','Scoperta da']
+['Name','Electric charge','Mass','Superpower','Discovered by']
+
+p.ma.replace('Meno di 1 eV, ma non zero','Meno di 1 eV')
+p.ma.replace('Less than 1 eV, but not zero','Less than 1 eV')
+
+<dt>Carica</dt>
+<dt>Charge</dt>
+
+<dt>Massa</dt>
+<dt>Mass</dt>
+
+<h3>Inventala tu</h3>
+<h3>Invent it</h3>
+
+p.n.replace('Bosone di Higgs','Higgs')
+p.n.replace('Higgs boson','Higgs')
+
+<h2>Lo zoo delle particelle</h2><p>Tutto quello che tocchi è fatto di queste creature</p>
+<h2>The Particle Zoo</h2><p>Everything you touch is made of these creatures</p>
+
+['Prima','Seconda','Terza'].map(t=>`<i>${t} generazione</i>`)
+['First','Second','Third'].map(t=>`<i>${t} generation</i>`)
+
+<i>Portano le forze</i><i>Dà la massa</i>
+<i>Carry the forces</i><i>Gives mass</i>
+
+<h3>Come si legge</h3>
+<h3>How to read it</h3>
+
+'Bosoni':g==='l'?'Leptoni':'Quark'
+'Bosons':g==='l'?'Leptons':'Quarks'
+
+Sotto ogni nome c’è la <b>massa</b>.
+Under each name is the <b>mass</b>.
+
+<h3>Con tre si fa tutto</h3>
+<h3>Three make it all</h3>
+
+Up, down ed elettrone costruiscono <b>ogni atomo</b>: i tuoi, quelli del mare e quelli dei gatti.
+Up, down and electron build <b>every atom</b>: yours, the sea’s and the cats’ too.
+
+I quattro giganti che reggono il mondo: le forze
+The four giants holding up the world: the forces
+
+ge:'Calamite, corrente e luce',gf:'Incolla i quark e i nuclei',gd:'Trasforma le particelle',gg:'Ti tiene per terra'
+ge:'Magnets, electricity and light',gf:'Glues quarks and nuclei',gd:'Transforms particles',gg:'Keeps you on the ground'
+
+<b>Vai a trovarle!</b> Inquadra il codice e gioca gratis.<br>Un progetto di Mario Mele, mariomele.github.io/edu/particelle
+<b>Come and meet them!</b> Scan the code and play for free.<br>A project by Mario Mele, mariomele.github.io/edu/particelle/en
+
+'Schede grandi','Due per foglio A4, con tutti i dati. Sono 22: le 17 particelle, le 4 forze e una da inventare.'
+'Big cards','Two per A4 sheet, with all the facts. There are 22: the 17 particles, the 4 forces and one to invent.'
+
+'Carte da gioco','Nove per foglio A4, della misura delle carte vere. Con protone, neutrone, due atomi e l’acqua sono 27.'
+'Playing cards','Nine per A4 sheet, the size of real cards. With proton, neutron, two atoms and water there are 27.'
+
+Tutte le creature in un colpo d’occhio, con le quattro forze in basso e il codice per giocare.
+All the creatures at a glance, with the four forces at the bottom and the code to play.
+
+<span>Formato</span>
+<span>Size</span>
+
+['A4','A4, un foglio'],['A3','A3, un foglio'],['4','Grande: 4 fogli A4 da unire']
+['A4','A4, one sheet'],['A3','A3, one sheet'],['4','Large: 4 A4 sheets to join']
+
+tasto('Stampa: '
+tasto('Print: '
+
+'Il cantiere del mondo','Dai quark al gatto'
+'The world workshop','From quarks to a cat'
+
+Niente ricetta: <b>mescola e scopri!</b> In alto ci sono quattro sorprese da trovare.
+No recipe: <b>mix and discover!</b> There are four surprises to find at the top.
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]

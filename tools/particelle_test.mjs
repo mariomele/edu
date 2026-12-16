@@ -50,4 +50,10 @@ for(let p=0;p<=1;p+=.01){const q=V(p);if(p<.375)assert.equal(q,'cade',p);else if
 // chi aveva giocato alle 12 missioni ritrova le stelle sulle tappe giuste
 const sal=js.slice(js.indexOf('if(!sv.v){')).split('\n')[0],pas=new Function('sv',sal+';return sv');
 assert.deepEqual(pas({st:{m1:3,m9:2,m12:1,f1:3}}),{st:{m1:3,m2:3,m12:2,m9:2,m11:2,m17:1,f1:3},v:2});assert.deepEqual(pas({v:2,st:{m1:3}}),{v:2,st:{m1:3}});
+// cantiere: ogni ricetta è unica sul suo banco e si fa con i pezzi che ci sono; dentro ogni cosa si arriva al quark up
+const C=new Function(blocco('const RIC=','const ricetta2=')+blocco('const BAN=','const COSE=')+blocco('const DEN=','};')+'};return{RIC,BAN,DEN}')();
+for(const b of C.BAN){const R=[...b.r,...(b.b||[])].map(k=>C.RIC[k][0].split(' '));assert.equal(new Set(R.map(r=>[...r].sort().join())).size,R.length,b.n);for(const r of R)assert(r.length<=6&&r.every(q=>b.i.includes(q)),b.n+': '+r)}
+for(let k in C.DEN){let n=0;while(C.DEN[k][0]&&n++<9)k=C.DEN[k][0];assert.equal(k,'u')}
+// stampe: 22 schede e 27 carte riempiono fogli interi
+const nS=[...js.match(/const ORD=\[([^\]]+)/)[1].matchAll(/'(\w+)'/g)].length;assert.equal(nS,17);assert.equal((nS+5)%2,0);assert.equal((nS+5+[...blocco('const EXT=',']];').matchAll(/\['/g)].length)%9,0);
 console.log('fisica a posto');
