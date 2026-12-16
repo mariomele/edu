@@ -6,20 +6,24 @@ Con --check dice che cosa manca e non cambia niente. Un'app nuova va aggiunta a 
 Si può rilanciare: toglie il proprio pezzo, segnato fra <!--edu--> e <!--/edu-->, e lo rimette.
 """
 import pathlib, re, sys
+from home import emme
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OGV = 3  # alzarlo quando cambiano le immagini social (tools/og.py): i social tengono in memoria la vecchia
+OGV = 4  # alzarlo quando cambiano le immagini social (tools/og.py): i social tengono in memoria la vecchia
 HOME = 'https://mariomele.github.io/edu/'
-CASA = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# la M con gli occhiali, la stessa della home
+EMME = f'<svg viewBox="0 0 1322 794" width="36" height="22" aria-hidden="true">{emme()}</svg>'
+EMME_P = EMME.replace('width="36" height="22"', 'width="30" height="18"')  # nelle barre basse della sala giochi
 
 CSS = '''.casa-edu{display:flex;align-items:center;gap:10px;min-width:0}
-a.edu.edu.edu{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 12px;border:2px solid currentColor;border-radius:99px;color:var(--edu,inherit);font:700 16px/1 Fredoka,Nunito,sans-serif;text-decoration:none}
-a.edu.edu.edu svg{width:20px;height:20px;transform:none}
-a.edu.edu.edu:hover{background:color-mix(in srgb,currentColor 18%,transparent)}
+a.edu.edu.edu{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 14px 0 10px;border:0;border-radius:99px;background:#f2a900;color:#17113f;font:700 16px/1 Geist,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 0 2px #17113f}
+a.edu.edu.edu svg{width:36px;height:22px;transform:none;overflow:visible}
+a.edu.edu.edu span{color:inherit}
+a.edu.edu.edu:hover{background:#ffc93c}
 a.edu:focus-visible,.firma a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 p.firma.firma{display:block;margin:0;padding:12px 16px;text-align:center;font-weight:700;font-size:16px;line-height:1.5;max-width:none}
 p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:720px){a.edu.edu.edu{padding:0}a.edu.edu.edu span{display:none}.casa-edu{flex:1 1 calc(100% - 160px)}.casa-edu~nav{order:3}}'''
+@media(max-width:720px){a.edu.edu.edu{padding:0 4px}a.edu.edu.edu span{display:none}.casa-edu{flex:1 1 calc(100% - 160px)}.casa-edu~nav{order:3}}'''
 
 # ritocchi per fare posto al tasto sul telefono
 EXTRA = {'troll': '@media(max-width:480px){.top nav a[href="#album"]{display:none}}',  # il nome porta già all'album
@@ -31,11 +35,11 @@ STRISCIA = '''body{padding-bottom:36px;box-sizing:border-box}
 .striscia a{display:flex;align-items:center;gap:6px;padding:0 14px;color:#000;text-decoration:none;touch-action:manipulation}
 .striscia a:hover,.striscia a:focus-visible{background:#000;color:#fff;outline:none}'''
 
-# app: (davanti a cosa va il tasto, colore del tasto se l'intestazione non ne ha uno)
-LOGO = {'alphabet': ('<a class="brand"', ''), 'ariely': ('<a class="logo"', '#fff'), 'bias': ('<a class="logo"', '#fff'),
-        'cipolla': ('<a class="logo"', '#fff'), 'elementi': ('<a class="logo"', ''), 'linguaggio': ('<a class="logo"', '#fff'),
-        'nash': ('<a class="logo"', '#fff'), 'particelle': ('<a class="logo"', ''), 'troll': ('<a class="logo"', ''),
-        'candor': ('<div class="brand"', '')}
+# app: davanti a cosa va il tasto
+LOGO = {'alphabet': '<a class="brand"', 'ariely': '<a class="logo"', 'bias': '<a class="logo"',
+        'cipolla': '<a class="logo"', 'elementi': '<a class="logo"', 'linguaggio': '<a class="logo"',
+        'nash': '<a class="logo"', 'particelle': '<a class="logo"', 'troll': '<a class="logo"',
+        'candor': '<div class="brand"'}
 CANVAS = ('scacchi', 'mac/disco', 'mac/rocca')
 
 
@@ -52,9 +56,8 @@ def testa(s, f):
     s = re.sub(r'(mariomele\.github\.io/edu/[\w/-]+\.png)(?:\?v=\d+)?(?=")', lambda m: m[1] + (f'?v={OGV}' if '/og' in m[1] else ''), s)
     h = ''
     if app == 'bit/baby':
-        ico = re.search(r'<link rel="icon"[^>]*>', (ROOT / 'bit/index.html').read_text())[0]
         tit, des = re.search('<title>(.*?)</title>', s)[1], re.search('name="description" content="(.*?)"', s)[1]
-        h = (f'{ico}<link rel="apple-touch-icon" href="{HOME}bit/apple-touch-icon.png"><meta property="og:type" content="website">'
+        h = (f'<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{HOME}bit/apple-touch-icon.png"><meta property="og:type" content="website">'
              f'<meta property="og:title" content="{tit}"><meta property="og:description" content="{des}"><meta property="og:url" content="{HOME}{app}/">'
              f'<meta property="og:image" content="{HOME}bit/og.png?v={OGV}"><meta name="twitter:card" content="summary_large_image">')
     elif 'rel="apple-touch-icon"' not in s:
@@ -76,36 +79,39 @@ def firma(f):
     assert app in LOGO or app in CANVAS or app in ALTRE, f'{f}: app nuova, aggiungerla a LOGO o CANVAS in tools/firma.py'
     s = re.sub(r'<!--edu-->.*?<!--/edu-->', '', (ROOT / f).read_text(), flags=re.S)
     home = HOME + ('en/' if en else '')
-    lab = 'Back to edu, all the games' if en else 'Torna a edu, tutti i giochi'
+    lab = 'Back to Mario Mele Edu, all the games' if en else 'Torna a Mario Mele Edu, tutti i giochi'
     by = f'<p class="firma">{"A project by" if en else "Un progetto di"} <a href="https://mariomele.com/" rel="author">Mario Mele</a></p>'
 
-    def tasto(c=''):
-        col = f' style="--edu:{c}"' if c else ''
-        return f'<a class="edu" href="{home}" aria-label="{lab}" title="{lab}"{col}>{CASA}<span>edu</span></a>'
+    tasto = f'<a class="edu" href="{home}" aria-label="{lab}" title="{lab}">{EMME}<span>Edu</span></a>'
+    s = re.sub(r'<link rel="icon"[^>]*>', f'<link rel="icon" href="{"../" if "/" in f[len(app) + 1:] or app == "bit/baby" else ""}favicon.svg" type="image/svg+xml">', s)
 
-    if app == 'mac':  # la sala giochi ha già la sua barra e la sua firma
+    if app == 'mac':  # ha già il tasto nella sua barra: qui si cambia solo il segno
+        s = re.sub(r'(<nav class="bar".*?<a href="\.\./"[^>]*>)<svg.*?</svg>', lambda m: m[1] + EMME_P, s, count=1, flags=re.S)
+    if app == 'mathgames':
+        s = once(s, '<nav class="bar" aria-label="Percorso"><div class="wrap">', '<nav class="bar" aria-label="Percorso"><div class="wrap">' + E(tasto), f)
+    if app == 'mac':  # ha già la sua firma
         return testa(s, f)
     css = CSS
     if app in CANVAS:
         css = STRISCIA
         # la lingua si sceglie dentro il gioco, quindi il link la legge al tocco
         s = once(s, '</body>', E(
-            f'<footer class="striscia"><a href="{HOME}" aria-label="edu, tutti i giochi / all games" '
-            f'onclick="this.href=\'{HOME}\'+(lang===\'en\'?\'en/\':\'\')">{CASA}edu</a>'
+            f'<footer class="striscia"><a href="{HOME}" aria-label="Mario Mele Edu, tutti i giochi / all games" '
+            f'onclick="this.href=\'{HOME}\'+(lang===\'en\'?\'en/\':\'\')">{EMME_P}Edu</a>'
             '<a href="https://mariomele.com/" rel="author">Mario Mele</a></footer>') + '</body>', f)
     elif app in LOGO:
-        mark, col = LOGO[app]
+        mark = LOGO[app]
         i = s.index(mark, s.index('<body'))
         tag = '</div>' if mark.startswith('<div') else '</a>'
         j = s.index(tag, i) + len(tag)
-        s = s[:i] + E('<span class="casa-edu">' + tasto(col)) + s[i:j] + E('</span>') + s[j:]
+        s = s[:i] + E('<span class="casa-edu">' + tasto) + s[i:j] + E('</span>') + s[j:]
     elif app == 'bit':
-        s = once(s, '<div class="brand">', '<div class="brand">' + E(tasto('#fff')), f)
+        s = once(s, '<div class="brand">', '<div class="brand">' + E(tasto), f)
         # la schermata iniziale copre la pagina: tasto e firma anche lì
-        s = once(s, '<div class="sset">', '<div class="sset">' + E(tasto()), f)
+        s = once(s, '<div class="sset">', '<div class="sset">' + E(tasto), f)
         s = once(s, '  </div></div></div></div>\n<div class="modal"', '  </div></div>' + E(by) + '</div></div>\n<div class="modal"', f)
     elif app == 'bit/baby':
-        s = once(s, '<div class="top">', '<div class="top">' + E(f'<a class="ib" style="color:inherit" href="{home}" aria-label="{lab}">{CASA}</a>'), f)
+        s = once(s, '<div class="top">', '<div class="top">' + E(f'<a class="ib" href="{home}" aria-label="{lab}">{EMME}</a>'), f)
 
     if app in ('bit', 'bit/baby'):
         s = once(s, '</main>', '</main>' + E(f'<footer>{by}</footer>'), f)

@@ -47,9 +47,10 @@ if __name__ == '__main__':
         scatta(home.og(home.T['it']), ROOT / 'og.png')
         scatta(home.og(home.T['en']), ROOT / 'og-en.png')
         # Chrome non apre finestre da 180: si scatta a 720 e si riduce
-        ico = ROOT / 'apple-touch-icon.png'
-        scatta('<style>body{margin:0}svg{display:block;width:720px}</style>' + home.icona(0), ico, 720, 720)
-        subprocess.run(['sips', '-z', '180', '180', str(ico)], check=True, capture_output=True)
+        for nome, lato, m in ('apple-touch-icon', 180, 0), ('icon-192', 192, 0), ('icon-512', 512, 0), ('icon-maskable', 512, 280):
+            ico = ROOT / f'{nome}.png'
+            scatta('<style>body{margin:0}svg{display:block;width:720px}</style>' + home.icona(0, m), ico, 720, 720)
+            subprocess.run(['sips', '-z', str(lato), str(lato), str(ico)], check=True, capture_output=True)
     for p in sorted(ROOT.glob('**/og*.png')):
         f = str(p.relative_to(ROOT))
         if not f.startswith('.') and (not scelte or (f.split('/')[0] if '/' in f else 'home') in scelte):

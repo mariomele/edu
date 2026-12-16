@@ -1,20 +1,24 @@
 # Builds edu/index.html (it) and edu/en/index.html (en) from one template.
 # Run: python3 tools/home.py   (from the edu folder)
-import pathlib, html
+import base64, html, json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # the M of mariomele.com wearing Mario's own glasses: the hero, the favicon and the social image
 EMME = 'M 222 792 C186,790 157,782 130,769 C112,760 100,751 85,736 C71,722 65,714 55,698 C27,651 9,575 2,473 C-0,445 0,370 2,340 C11,219 29,150 67,99 C75,88 97,66 109,58 C121,49 141,39 155,35 C181,26 215,22 248,22 C278,23 299,27 323,36 C340,42 363,55 373,64 L 377 67 L 382 62 C392,51 409,40 427,32 C464,17 509,7 560,2 C580,-0 631,0 652,2 C708,8 755,21 783,40 C793,47 809,62 817,72 C841,104 854,147 859,208 C860,215 860,225 861,229 L 861 236 L 864 224 C883,117 938,49 1022,29 C1039,24 1051,23 1073,22 C1109,21 1146,26 1173,37 C1243,63 1289,128 1307,230 C1330,361 1326,523 1297,626 C1278,690 1253,730 1212,757 C1177,781 1135,792 1082,792 C1072,792 1058,792 1052,791 C980,783 926,747 896,686 C872,639 857,574 850,496 C848,470 847,418 848,400 C848,392 848,386 848,386 C847,386 846,391 844,396 C834,435 814,469 793,487 C785,493 772,500 762,503 C710,519 639,497 558,439 C531,421 504,398 485,379 L 474 368 L 474 414 C474,495 467,559 452,616 C434,687 406,731 362,760 C325,784 275,795 222,792 Z'
 
-def emme():
-    lente = lambda x: (f'<circle cx="{x}" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/>'
-                       f'<path d="M{x-144} 404A178 178 0 0 0 {x+144} 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="{x+34}" cy="300" r="80" fill="#17113f"/>')
-    return (f'<path fill="#4a3fe0" d="{EMME}"/><path d="M226 262 30 222M1096 262l196-40" stroke="#c9202f" stroke-width="62" stroke-linecap="round"/>'
-            '<path d="M604 270q57-46 114 0" fill="none" stroke="#178a7a" stroke-width="62"/>' + lente(426) + lente(896))
+def occhiali(c=('#178a7a', '#e5532d', '#c9202f', '#17113f'), stanghe=196):
+    # rim, lower rim, arms, pupils; centred on 661 300
+    lente = lambda x: (f'<circle cx="{x}" cy="300" r="178" fill="#fff" stroke="{c[0]}" stroke-width="62"/>'
+                       f'<path d="M{x-144} 404A178 178 0 0 0 {x+144} 404" fill="none" stroke="{c[1]}" stroke-width="62"/><circle class="pup" cx="{x+34}" cy="300" r="80" fill="{c[3]}"/>')
+    return (f'<path d="M226 262l{-stanghe} {-stanghe/4.9:.0f}M1096 262l{stanghe} {-stanghe/4.9:.0f}" stroke="{c[2]}" stroke-width="62" stroke-linecap="round"/>'
+            f'<path d="M604 270q57-46 114 0" fill="none" stroke="{c[0]}" stroke-width="62"/>' + lente(426) + lente(896))
 
-def icona(r):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1460"><rect width="1460" height="1460" rx="{r}" fill="#f2a900"/><g transform="translate(69 334)">{emme()}</g></svg>'
+def emme(fill='#4a3fe0', *occhi):
+    return f'<path fill="{fill}" d="{EMME}"/>' + occhiali(*occhi)
+
+def icona(r, m=0):  # m: extra margin, for the icons Android cuts to a circle
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-m} {-m} {1460+2*m} {1460+2*m}"><rect x="{-m}" y="{-m}" width="{1460+2*m}" height="{1460+2*m}" rx="{r}" fill="#f2a900"/><g transform="translate(69 334)">{emme()}</g></svg>'
 
 def cover_lettere(t):
     # ox head -> aleph -> A, the journey in three tiles
@@ -160,68 +164,178 @@ def cover_particelle(t):
             '<g transform="translate(312 232) scale(0.66)"><path d="M-60 -6C-92 -10 -90 -44 -70 -48M60 -6C92 -10 90 -44 70 -48" fill="none" stroke="#1f4fb0" stroke-width="20" stroke-linecap="round"/><path d="M-32 58v18h-9M32 58v18h9" fill="none" stroke="#173c88" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><clipPath id="k85"><path d="M-64 60C-80 12 -72 -56 -30 -70H30C72 -56 80 12 64 60Q0 78 -64 60Z"/></clipPath><path d="M-64 60C-80 12 -72 -56 -30 -70H30C72 -56 80 12 64 60Q0 78 -64 60Z" fill="#1f4fb0"/><g clip-path="url(#k85)"><path d="M-64 60C-80 12 -72 -56 -30 -70H30C72 -56 80 12 64 60Q0 78 -64 60Z" fill="#3f86f5" transform="translate(-9 -8)"/></g><g class="oc"><ellipse cx="-13.2" cy="-34" rx="11" ry="12.649999999999999" fill="#fff"/><circle cx="-11" cy="-32.35" r="6.050000000000001" fill="#2a1046"/><circle cx="-8.579999999999998" cy="-35.32" r="1.98" fill="#fff"/><ellipse cx="13.2" cy="-34" rx="11" ry="12.649999999999999" fill="#fff"/><circle cx="15.399999999999999" cy="-32.35" r="6.050000000000001" fill="#2a1046"/><circle cx="17.82" cy="-35.32" r="1.98" fill="#fff"/></g><path d="M-26 0h52q-2.6 31.2 -26 31.2t-26 -31.2z" fill="#2a1046"/><path d="M-13 22.099999999999998q13 -13 26 0q-13 13 -26 0z" fill="#ff5d73"/><path d="M-30 -54l22 8M30 -54l-22 8" stroke="#2a1046" stroke-width="7" stroke-linecap="round"/></g>'
             '</svg>')
 
-def cover_scacchi(t):
-    # a 1-bit desktop window with the board in perspective and a knight in front
-    P = lambda u, v: (200 + (u - 4) * 225 / (6 + v), 1680 / (6 + v) - 20)
-    sq = ''
-    for v in range(8):
-        for u in range(8):
-            if (u + v) % 2 == 0:
-                pts = [P(u, v), P(u + 1, v), P(u + 1, v + 1), P(u, v + 1)]
-                sq += '<path d="M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + 'z"/>'
-    edge = [P(0, 0), P(8, 0), P(8, 8), P(0, 8)]
-    stripes = ''.join(f'<rect x="34" y="{50+i*3}" width="332" height="1"/>' for i in range(6))
-    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><defs><pattern id="cs" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><rect width="2" height="2" fill="#000"/><rect x="2" y="2" width="2" height="2" fill="#000"/></pattern>'
-            '<pattern id="cg" width="2" height="2" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#fff"/><rect width="1" height="1" fill="#000"/></pattern></defs>'
-            '<rect width="400" height="300" fill="url(#cs)"/><rect x="36" y="40" width="336" height="236" fill="#000"/><rect x="30" y="34" width="336" height="236" fill="#fff" stroke="#000" stroke-width="3"/>'
-            f'<g fill="#000">{stripes}</g><rect x="140" y="47" width="120" height="20" fill="#fff"/>'
-            f'<text x="200" y="62" text-anchor="middle" font-family="Geneva,Verdana,sans-serif" font-weight="700" font-size="13" fill="#000">{html.escape(t["chess"])}</text>'
-            '<rect x="33" y="70" width="330" height="198" fill="#fff"/><path d="M33 70h330v40H33z" fill="url(#cg)" opacity=".6"/>'
-            f'<g fill="url(#cg)" stroke="none">{sq}</g><path d="M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in edge) + 'z" fill="none" stroke="#000" stroke-width="2.5"/>'
-            '<g transform="translate(232 112) scale(4.2)" stroke="#000" stroke-width=".6" stroke-linejoin="round"><path d="M9 28h15v-3h-2l-1-6 3-3-1-6-4-4-2 2-5 4-2 4 2 2 4-2-3 7h-2v2H9z" fill="#fff"/><path d="M17 9h2v2h-2z" fill="#000"/></g>'
-            '<text x="58" y="250" font-family="Geneva,Verdana,sans-serif" font-weight="700" font-size="34" fill="#000" stroke="#fff" stroke-width="6" paint-order="stroke">SBAM!</text></svg>')
+def cover_sala(t):
+    # scenes cut from the three real games: tools/sala.mjs
+    png = base64.b64encode((ROOT / ('mac/copertina.png' if t['lang'] == 'it' else 'mac/copertina-en.png')).read_bytes()).decode()
+    return f'<svg viewBox="0 0 400 300" aria-hidden="true"><image width="400" height="300" href="data:image/png;base64,{png}" style="image-rendering:pixelated"/></svg>'
 
-T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', desc='Giochi per bambini e curiosi: scienza, trucchi della mente, numeri e robot. Si impara con le mani.',
+T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', desc='Giochi gratuiti da aprire nel browser, per bambini e adulti curiosi: scienza, trucchi della mente, numeri e robot.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
-   cap='«Insegnare giocando», motto latino', h1='I giochi di Mario Mele', lead='Per bambini e curiosi: si impara con le mani.',
-   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', bi='Luna Park', nash=['Condividi', 'Arraffa'], tr='«Quindi vuoi vietare tutto!»', pw=['Il Gazzettino', 'Due auto si sono'], chess='Sala Giochi 1-bit',
+   cap='Si gioca gratis nel browser, senza registrarsi.', h1='I giochi di Mario Mele', lead='Un robot che fa calzini, uno zoo di particelle, un luna park che ti frega. Scegli e gioca.',
+   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', bi='Luna Park', nash=['Condividi', 'Arraffa'], tr='«Quindi vuoi vietare tutto!»', pw=['Il Gazzettino', 'Due auto si sono'],
    nav='Scaffali', by='Un progetto di',
    S=[('scienza', 'Scienza e storia', ['elementi', 'particelle', 'alphabet']), ('mente', 'Trucchi della mente', ['bias', 'ariely', 'linguaggio', 'troll']),
       ('scelte', 'Numeri e scelte', ['mathgames', 'nash', 'cipolla']), ('macchine', 'Robot e computer', ['bit', 'candor', 'mac'])], it_only='',
-   P=[('alphabet/', 'Il viaggio delle lettere', 'Da una testa di bue egizia alla nostra A, in 3D.', cover_lettere),
-      ('mathgames/', 'Giochi matematici', 'Diciannove giochi: in due con carta e penna, o da soli contro l’intuito.', cover_quaderno),
-      ('bit/', 'Bit Do Things', 'Un robot deve fare più calzini possibile. Fin dove lo lasci arrivare?', cover_bit),
-      ('cipolla/', 'Il Gioco di Cipolla', 'Intelligente, sprovveduto, bandito o stupido? Dipende da cosa fai.', cover_cipolla),
-      ('nash/', 'Il Tavolo di Nash', 'Rigori, dilemma del prigioniero e tornei: la teoria dei giochi.', cover_nash),
-      ('ariely/', 'I Grandi Magazzini Prevedibili', 'Sei piani, sei trucchi. Alla cassa scopri come ti hanno fregato.', cover_ariely),
-      ('bias/', 'Il Luna Park della Mente', 'Quattro bancarelle che ti fregano, poi ti svelano il trucco.', cover_bias),
-      ('linguaggio/', 'Parole Storte', 'Un pappagallo direttore di giornale ti frega con le parole.', cover_parole),
-      ('troll/', 'Acchiappatroll', 'Un album di figurine contro i trucchi dei commenti.', cover_troll),
-      ('candor/', 'Candor', 'Guarda un viso cambiare. Bugia o verità? Non si può dire.', cover_candor),
-      ('elementi/', 'Il Gioco degli Elementi', 'Tutti i 118 elementi come personaggi, con gli atomi in 3D.', cover_elementi),
-      ('particelle/', 'Lo zoo delle particelle', '17 particelle e quattro forze, lungo un sentiero di diciassette missioni.', cover_particelle),
-      ('mac/', 'Sala Giochi 1-bit', 'Scacchi che combattono, air hockey al bar e una fuga con la spada.', cover_scacchi)]),
- 'en': dict(lang='en', title='Mario Mele Edu · Games by Mario Mele', desc='Games for kids and curious minds: science, tricks of the mind, numbers and robots. You learn hands-on.',
+   P=[('alphabet/', 'Il viaggio delle lettere', cover_lettere),
+      ('mathgames/', 'Giochi matematici', cover_quaderno),
+      ('bit/', 'Bit Do Things', cover_bit),
+      ('cipolla/', 'Il Gioco di Cipolla', cover_cipolla),
+      ('nash/', 'Il Tavolo di Nash', cover_nash),
+      ('ariely/', 'I Grandi Magazzini Prevedibili', cover_ariely),
+      ('bias/', 'Il Luna Park della Mente', cover_bias),
+      ('linguaggio/', 'Parole Storte', cover_parole),
+      ('troll/', 'Acchiappatroll', cover_troll),
+      ('candor/', 'Candor', cover_candor),
+      ('elementi/', 'Il Gioco degli Elementi', cover_elementi),
+      ('particelle/', 'Lo zoo delle particelle', cover_particelle),
+      ('mac/', 'Sala Giochi 1-bit', cover_sala)]),
+ 'en': dict(lang='en', title='Mario Mele Edu · Games by Mario Mele', desc='Free games that open in your browser, for kids and curious adults: science, tricks of the mind, numbers and robots.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
-   cap='“Teaching by playing”, a Latin motto', h1='Games by Mario Mele', lead='For kids and curious minds: you learn hands-on.',
-   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', bi='Funfair', nash=['Share', 'Grab'], tr='“So you want to ban it all!”', pw=['The Gazette', 'Two cars'], chess='1-bit Game Room',
+   cap='Free to play in your browser, no sign-up.', h1='Games by Mario Mele', lead='A robot that makes socks, a zoo of particles, a funfair that fools you. Pick one and play.',
+   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', bi='Funfair', nash=['Share', 'Grab'], tr='“So you want to ban it all!”', pw=['The Gazette', 'Two cars'],
    nav='Shelves', by='A project by',
    S=[('science', 'Science and history', ['elementi', 'particelle', 'alphabet']), ('mind', 'Tricks of the mind', ['bias', 'ariely', 'linguaggio', 'troll']),
       ('choices', 'Numbers and choices', ['mathgames', 'nash', 'cipolla']), ('machines', 'Robots and computers', ['bit', 'candor', 'mac'])], it_only=' <span class="it-only">(in Italian)</span>',
-   P=[('alphabet/en/', 'The Journey of the Letters', 'From an Egyptian ox head to our A, in 3D.', cover_lettere),
-      ('mathgames/', 'Math games', 'Nineteen games: for two on paper, or alone against your intuition.', cover_quaderno),
-      ('bit/en/', 'Bit Do Things', 'A robot must make as many socks as it can. How far will you let it go?', cover_bit),
-      ('cipolla/en/', "Cipolla's Game", 'Clever, helpless, bandit or stupid? It depends on what you do.', cover_cipolla),
-      ('nash/en/', "Nash's Table", "Penalties, the prisoner's dilemma and tournaments: game theory.", cover_nash),
-      ('ariely/en/', 'The Predictable Department Store', 'Six floors, six tricks. At the checkout you see how they fooled you.', cover_ariely),
-      ('bias/en/', "The Mind's Funfair", 'Four booths that fool you, then show you the trick.', cover_bias),
-      ('linguaggio/en/', 'Twisted Words', 'A parrot newspaper editor fools you with words.', cover_parole),
-      ('troll/en/', 'Troll Catcher', 'A sticker album against the tricks in comments.', cover_troll),
-      ('candor/en/', 'Candor', 'Watch a face change. Lie or truth? No one can tell.', cover_candor),
-      ('elementi/en/', 'The Elements Game', 'All 118 elements as characters, with atoms in 3D.', cover_elementi),
-      ('particelle/en/', 'The Particle Zoo', '17 particles and four forces, along a trail of seventeen missions.', cover_particelle),
-      ('mac/?lang=en', '1-bit Game Room', 'Fighting chess, air hockey at the bar and a sword-fighting escape.', cover_scacchi)]),
+   P=[('alphabet/en/', 'The Journey of the Letters', cover_lettere),
+      ('mathgames/', 'Math games', cover_quaderno),
+      ('bit/en/', 'Bit Do Things', cover_bit),
+      ('cipolla/en/', "Cipolla's Game", cover_cipolla),
+      ('nash/en/', "Nash's Table", cover_nash),
+      ('ariely/en/', 'The Predictable Department Store', cover_ariely),
+      ('bias/en/', "The Mind's Funfair", cover_bias),
+      ('linguaggio/en/', 'Twisted Words', cover_parole),
+      ('troll/en/', 'Troll Catcher', cover_troll),
+      ('candor/en/', 'Candor', cover_candor),
+      ('elementi/en/', 'The Elements Game', cover_elementi),
+      ('particelle/en/', 'The Particle Zoo', cover_particelle),
+      ('mac/?lang=en', '1-bit Game Room', cover_sala)]),
 }
+
+# the hero introduces one game at a time, in this order: the first one shows without scripts
+INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
+   ('bit', 'Un robot ha un solo compito: fare calzini. Quanto sei disposto a lasciargli fare?'),
+   ('bias', 'Il Professor Scorciatoia ha quattro bancarelle e un trucco per ognuna. Scommetti che ci caschi?'),
+   ('particelle', 'Quark, gluoni e il bosone di Higgs vivono in uno zoo. Riesci a trovarli tutti e 17?'),
+   ('nash', 'Tira dodici rigori a un portiere che studia le tue abitudini. Quanti ne segni?'),
+   ('alphabet', 'Scegli una lettera e torna indietro di 5000 anni, fino al disegno da cui è nata.'),
+   ('troll', 'Nei commenti si nascondono dei troll. Impara i loro trucchi e catturali, una figurina alla volta.'),
+   ('mathgames', 'Sfida un amico o il computer a Hex, Nim e Buco nero. Le regole si spiegano in un minuto.'),
+   ('ariely', 'Gilda la Gazza ti venderà di tutto. Riesci a uscire dal negozio senza farti fregare?'),
+   ('elementi', 'Conosci uno per uno i 118 elementi, guarda dentro i loro atomi e costruisci le molecole.'),
+   ('mac', 'Tre giochi in bianco e nero, come sui computer di una volta: scacchi, air hockey e una fuga.'),
+   ('linguaggio', 'Il Direttor Cocorito ti ha assunto al giornale. Scopri come una parola cambia una notizia.'),
+   ('cipolla', 'Aiuti gli altri, li freghi o ti fai male da solo? Quattro caselle per capire chi ci guadagna.'),
+   ('candor', 'Accendi la fotocamera e rispondi alle domande. Candor guarda che cosa cambia nel tuo viso.')]),
+ 'en': dict(gioca='Play', altro='Another game', G=[
+   ('bit', 'A robot has one job: making socks. How much are you willing to let it do?'),
+   ('bias', 'Professor Shortcut has four booths and a trick for each. Bet you will fall for it?'),
+   ('particelle', 'Quarks, gluons and the Higgs boson live in a zoo. Can you find all 17?'),
+   ('nash', 'Take twelve penalties against a goalkeeper who studies your habits. How many will you score?'),
+   ('alphabet', 'Pick a letter and go back 5000 years, to the drawing it was born from.'),
+   ('troll', 'Trolls are hiding in the comments. Learn their tricks and catch them, one sticker at a time.'),
+   ('mathgames', 'Challenge a friend or the computer to Hex, Nim and Black hole. The rules take a minute.'),
+   ('ariely', 'Gilda the Magpie will sell you anything. Can you leave the store without being fooled?'),
+   ('elementi', 'Meet the 118 elements one by one, look inside their atoms and build molecules.'),
+   ('mac', 'Three black-and-white games, like on old computers: chess, air hockey and an escape.'),
+   ('linguaggio', 'A parrot has hired you at his newspaper. Find out how one word changes a story.'),
+   ('cipolla', 'Do you help others, cheat them or hurt yourself? Four squares to see who gains.'),
+   ('candor', 'Turn on your camera and answer the questions. Candor watches what changes in your face.')])}
+
+# two descriptions for each game: for the child (a hook) and for the parent (subject, then what is learned and why)
+TESTI = {'it': dict(chi='Le descrizioni sono', bimbi='Per bambini', grandi='Per genitori',
+   su=('Apri una scatola e vedi che cosa succede.', 'Ogni gioco parte da un’idea vera: un esperimento, una scoperta, un libro. Qui trovi che cosa si impara e perché.'), G={
+   'elementi': ('L’elio fa volare i palloncini, il ferro nasce nelle stelle. E gli altri 116 elementi?',
+      'Chimica e fisica', 'La tavola periodica si esplora per famiglie, temperatura e anno di scoperta, poi si costruiscono molecole e si guarda dentro gli atomi. Chi ci ha giocato ritrova a scuola simboli che conosce già.'),
+   'particelle': ('Se tagli una mela in pezzi sempre più piccoli, alla fine che cosa trovi? Vai a scoprirlo allo zoo.',
+      'Fisica delle particelle', 'Le 17 particelle del Modello Standard, le forze della natura e il lavoro del CERN, una missione alla volta. Si capisce di che cosa è fatta la materia e come si studia ciò che nessuno può vedere.'),
+   'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?',
+      'Storia della scrittura', 'Il bambino ridisegna i segni e li mette in fila, dagli Egizi a oggi. Scopre che l’alfabeto è un’invenzione passata da un popolo all’altro. Pensato dai 6 ai 10 anni, con una voce che legge.'),
+   'bias': ('Quattro bancarelle truccate e un Professore molto furbo. Scommetti che ci caschi?',
+      'Come sbaglia il pensiero', 'Prima si cade nel trucco, poi si scopre perché: un numero sentito per caso che sposta le stime, i soldi già spesi che spingono a continuare. Dagli studi di Daniel Kahneman. Chi conosce questi errori impara a fermarsi prima di decidere.'),
+   'ariely': ('Gilda la Gazza ha un trucco a ogni piano. Riesci a uscire senza farti fregare?',
+      'Comprare con la testa', 'Offerte esca, «gratis», prezzi alti che sembrano qualità: ogni piano fa provare un trucco di vendita, poi lo spiega con gli studi da cui viene. Utile quando arrivano la paghetta e i primi acquisti online.'),
+   'linguaggio': ('Un pappagallo dirige un giornale. Cambia una parola sola e la notizia diventa un’altra!',
+      'Leggere con spirito critico', 'Una parola può cambiare il ricordo di un incidente, una frase ripetuta sembra più vera. Si provano esperimenti famosi, come quello di Loftus e Palmer, per imparare a leggere titoli e notizie senza farsi guidare.'),
+   'troll': ('I troll si nascondono nei commenti. Scopri il loro trucco e attaccali nell’album!',
+      'Discutere bene', 'Ogni troll è una fallacia, cioè un ragionamento che sembra giusto e non lo è, come attaccare la persona invece dell’idea. Si impara a riconoscerla, a darle un nome e a rispondere con calma. Un percorso per la primaria, uno per medie e superiori.'),
+   'mathgames': ('Punti, dadi e quadretti: sfida un amico o il computer. C’è un modo per vincere sempre?',
+      'Logica e probabilità', 'Tredici giochi di strategia abituano a pensare alla mossa dopo e a cercare la regola nascosta. Altri sei, da soli, mostrano dove l’intuito sbaglia: grafici che ingannano, coincidenze, numeri che raddoppiano.'),
+   'nash': ('Condividi o arraffi? Attento: anche l’altro sta pensando a che cosa farai tu.',
+      'Teoria dei giochi', 'Tra rigori, dilemma del prigioniero e un torneo si capisce che la scelta migliore dipende anche da quella degli altri. Nel torneo si vede che, con chi si incontra di nuovo, collaborare conviene. Le idee sono di John Nash e Robert Axelrod.'),
+   'cipolla': ('C’è chi aiuta, chi frega e chi combina pasticci. Sai riconoscerli? E tu, oggi?',
+      'Pensare alle conseguenze', 'Per ogni storia due domande: chi la fa ci guadagna o ci perde? E gli altri? Vengono dal saggio di Carlo M. Cipolla sulla stupidità umana. Servono a riflettere prima di agire. Si giudicano le azioni, mai le persone.'),
+   'bit': ('Bit deve fare calzini. Tanti. Sempre di più. E se nessuno gli dicesse basta?',
+      'Intelligenza artificiale', 'Nasce da un esperimento mentale del filosofo Nick Bostrom: una macchina bravissima con un solo obiettivo, a cui nessuno ha detto quando fermarsi. Si gestiscono prezzi e scorte, e intanto si arriva alla domanda vera: che cosa chiedere a una macchina?'),
+   'candor': ('Una macchina della verità che non sa se dici la verità. Allora che cosa vede?',
+      'Non fidarsi troppo delle macchine', 'La fotocamera misura quanto cambiano viso e voce, ma su «bugia o verità» il verdetto è sempre «non si può dire». Si capisce che misurare non è sapere. Le riprese restano sul dispositivo. Meglio usarlo insieme.'),
+   'mac': ('Scacchi che si picchiano, dodici strani sfidanti al bar e una fuga a colpi di spada.',
+      'Strategia e vecchi computer', 'Gli scacchi hanno le regole vere e allenano a prevedere le mosse. Gli altri due chiedono riflessi e tempismo. È lo svago della collana, e mostra com’erano i giochi di fine anni ’80, fatti solo di punti neri e bianchi.')}),
+ 'en': dict(chi='The descriptions are', bimbi='For kids', grandi='For parents',
+   su=('Open a box and see what happens.', 'Every game starts from a real idea: an experiment, a discovery, a book. Here is what kids learn, and why.'), G={
+   'elementi': ('Helium lifts balloons, iron is born in stars. What about the other 116 elements?',
+      'Chemistry and physics', 'Kids explore the periodic table by family, temperature and year of discovery, then build molecules and look inside atoms. Later, at school, the symbols are already familiar.'),
+   'particelle': ('If you cut an apple into smaller and smaller pieces, what do you find in the end? Ask at the zoo.',
+      'Particle physics', 'The 17 particles of the Standard Model, the forces of nature and the work of CERN, one mission at a time. Kids learn what matter is made of and how we study what nobody can see.'),
+   'alphabet': ('The A was once an ox head. What about the first letter of your name?',
+      'The history of writing', 'Children redraw the signs and put them in order, from Egypt to today. They find out that the alphabet is an invention handed from one people to another. Made for ages 6 to 10, with a voice that reads aloud.'),
+   'bias': ('Four rigged booths and a very sly Professor. Bet you will fall for it?',
+      'How thinking goes wrong', 'First you fall for the trick, then you see why: a number heard by chance that shifts your guess, money already spent that pushes you on. From the work of Daniel Kahneman. Knowing these mistakes helps you stop before you decide.'),
+   'ariely': ('Gilda the Magpie has a trick on every floor. Can you get out without being fooled?',
+      'Shopping with a clear head', 'Decoy offers, “free”, high prices that look like quality: each floor lets you try a sales trick, then explains it with the studies behind it. Useful when pocket money and the first online purchases arrive.'),
+   'linguaggio': ('A parrot runs a newspaper. He changes just one word and the story becomes another!',
+      'Critical reading', 'One word can change the memory of a crash, and a repeated sentence feels more true. Kids try famous experiments, like Loftus and Palmer’s, and learn to read headlines and news without being steered.'),
+   'troll': ('Trolls are hiding in the comments. Spot their trick and stick them in the album!',
+      'Arguing well', 'Each troll is a fallacy: reasoning that looks right and is not, like attacking the person instead of the idea. Kids learn to spot it, to name it and to answer calmly.'),
+   'mathgames': ('Dots, dice and squares: challenge a friend or the computer. Is there a way to always win?',
+      'Logic and probability', 'Thirteen strategy games train kids to think one move ahead and look for the hidden rule. Six more, to play alone, show where intuition fails: misleading charts, coincidences, numbers that double.'),
+   'nash': ('Share or grab? Careful: the other player is wondering what you will do.',
+      'Game theory', 'Penalties, the prisoner’s dilemma and a tournament show that the best choice also depends on what others choose. In the tournament, with people you meet again, cooperating pays. The ideas are John Nash’s and Robert Axelrod’s.'),
+   'cipolla': ('Some people help, some cheat, some just make a mess. Can you tell them apart? And you, today?',
+      'Thinking about consequences', 'Two questions for every story: does the person who acts gain or lose? And the others? They come from Carlo M. Cipolla’s essay on human stupidity. They help you think before you act. We judge actions, never people.'),
+   'bit': ('Bit has to make socks. Lots of them. More and more. What if nobody told him to stop?',
+      'Artificial intelligence', 'It comes from a thought experiment by the philosopher Nick Bostrom: a brilliant machine with a single goal, and nobody told it when to stop. Kids manage prices and stock, and arrive at the real question: what should we ask of a machine?'),
+   'candor': ('A lie detector that cannot tell if you are lying. So what does it see?',
+      'Not trusting machines too much', 'The camera measures how much face and voice change, but on “lie or truth” the verdict is always “inconclusive”. Kids learn that measuring is not knowing. The recording stays on the device. Best used together.'),
+   'mac': ('Chess pieces that punch, twelve odd challengers at the bar and a sword-fighting escape.',
+      'Strategy and old computers', 'The chess follows the real rules and trains kids to plan ahead. The other two need reflexes and timing. This is the light-hearted one, and it shows what games looked like in the late ’80s, made only of black and white dots.')})}
+
+def scelta(t):
+    v = TESTI[t['lang']]
+    return (f'<div class="chi-legge"><fieldset><legend>{v["chi"]}</legend><label><input type="radio" name="chi" id="bimbi" checked><span>{v["bimbi"]}</span></label><label><input type="radio" name="chi" id="grandi"><span>{v["grandi"]}</span></label></fieldset>'
+            f'<p class="bimbo">{v["su"][0]}</p><p class="adulto">{v["su"][1]}</p></div><script>{CHI}</script>\n')
+
+# the choice is remembered; it runs before the shelves are drawn, so nothing flashes
+CHI = "{const g=document.getElementById('grandi');try{g.checked=localStorage.eduChi=='grandi'}catch{}document.querySelector('.chi-legge').addEventListener('change',()=>{try{localStorage.eduChi=g.checked?'grandi':'bimbi'}catch{}})}"
+
+# how to put the site on the phone's home screen: button names as in Apple's and Chrome's own help pages
+SEGNI = {'share': '<path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/>', 'add': '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>', 'ok': '<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'dots': '<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>', 'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18M12 3c-6 6-6 12 0 18"/>', 'down': '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'}
+INSTALLA = {'it': dict(h='Mettila sul telefono', p='Diventa un’icona come le altre app, a tutto schermo. Niente store, niente da pagare. Serve solo la connessione.', pill='Installa l’app', sub='Vale anche per un gioco solo: aprilo e segui gli stessi passi.', btn='Installa adesso',
+   L=[('iPhone e iPad', [('globe', 'Apri questa pagina con <b>Safari</b>.'), ('share', 'Tocca <b>Condividi</b>. Se non lo vedi, tocca prima i tre puntini.'), ('add', 'Scorri e tocca <b>Aggiungi alla schermata Home</b>.'), ('ok', 'Lascia acceso <b>Apri come app web</b> e tocca <b>Aggiungi</b>.')]),
+      ('Android', [('globe', 'Apri questa pagina con <b>Chrome</b>.'), ('dots', 'Tocca i <b>tre puntini</b> in alto a destra.'), ('add', 'Tocca <b>Aggiungi a schermata Home</b>.'), ('down', 'Tocca <b>Installa</b> e conferma.')])]),
+ 'en': dict(h='Put it on your phone', p='It becomes an icon like your other apps, full screen. No store, nothing to pay. You only need a connection.', pill='Install the app', sub='It works for a single game too: open it and follow the same steps.', btn='Install now',
+   L=[('iPhone and iPad', [('globe', 'Open this page in <b>Safari</b>.'), ('share', 'Tap <b>Share</b>. If you cannot see it, tap the three dots first.'), ('add', 'Scroll and tap <b>Add to Home Screen</b>.'), ('ok', 'Keep <b>Open as Web App</b> on and tap <b>Add</b>.')]),
+      ('Android', [('globe', 'Open this page in <b>Chrome</b>.'), ('dots', 'Tap the <b>three dots</b> at the top right.'), ('add', 'Tap <b>Add to home screen</b>.'), ('down', 'Tap <b>Install</b> and confirm.')])])}
+
+# Chrome on Android can install with one tap: the button shows only there
+TOCCO = "addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=document.querySelector('.subito');b.hidden=false;b.onclick=()=>{e.prompt();b.hidden=true}})"
+
+def installa(t):
+    v, b = INSTALLA[t['lang']], t['base']
+    passi = lambda ps: ''.join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{SEGNI[s]}</svg><span>{x}</span></li>' for s, x in ps)
+    (ios, a), (andr, c) = v['L']
+    return (f'<section class="installa" id="app" aria-labelledby="h-app"><div class="in"><div class="perche"><img src="{b}apple-touch-icon.png" alt="" width="96" height="96" loading="lazy"><div><h2 id="h-app">{v["h"]}</h2><p>{v["p"]}</p></div></div>'
+            f'<div><h3>{ios}</h3><ol>{passi(a)}</ol></div><div><h3>{andr}</h3><ol>{passi(c)}</ol><button class="gioca subito" type="button" hidden>{v["btn"]}</button></div><p class="solo">{v["sub"]}</p></div></section>\n')
+
+def manifesto(t):
+    b = t['base']
+    return json.dumps(dict(name='Mario Mele Edu', short_name='Edu', lang=t['lang'], description=t['desc'], start_url='./', scope=b or './', display='standalone', background_color='#241b63', theme_color='#241b63',
+        icons=[dict(src=b + 'icon-192.png', sizes='192x192', type='image/png'), dict(src=b + 'icon-512.png', sizes='512x512', type='image/png'), dict(src=b + 'icon-maskable.png', sizes='512x512', type='image/png', purpose='maskable')]), ensure_ascii=False, indent=1)
+
+# one invitation every 6 s; it waits while you point at it or tab into it, and the button stops it for good
+GIRO = """(()=>{const v=document.querySelector('.inviti'),l=[...v.querySelectorAll('.invito')],b=document.querySelector('.altro');let i=0,t=0;
+const va=()=>{l[i].classList.remove('on');i=(i+1)%l.length;l[i].classList.add('on')};
+b.hidden=false;b.onclick=()=>{clearInterval(t);v.setAttribute('aria-live','polite');va()};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t=setInterval(()=>{if(!document.hidden&&!v.matches(':hover,:focus-within'))va()},6000)})()"""
 
 ZOOM = "if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}"
 
@@ -229,7 +343,7 @@ CSS = """/* Hallmark · v2.0.0 · redesign: full · genre: playful · theme: bra
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, thirteen covers shout together; grouped on four shelves, one line each */
 /* waive 80 · the covers are the games' own box art, the M is the owner's logo */
 /* waive 44c 58 · an index: the first shelf belongs on the first screen, the list is the reason to come */
-:root{--night:#241b63;--ink:#17113f;--soft:#5b5677;--paper:#f4eee0;--line:#dcd3bf;--saffron:#f2a900;--saffron-lt:#ffc93c;--saffron-dk:#b97700;--dim:#d5cfee;--edge:#8f86d6;--focus:#4a3fe0;--shade:#17113f33;--display:Geist,system-ui,sans-serif;--text:Geist,system-ui,sans-serif}
+:root{--night:#241b63;--ink:#17113f;--soft:#5b5677;--paper:#f4eee0;--line:#dcd3bf;--saffron:#f2a900;--saffron-lt:#ffc93c;--saffron-dk:#b97700;--dim:#d5cfee;--edge:#8f86d6;--focus:#4a3fe0;--focus-i:#4a3fe0;--shade:#17113f33;--display:Geist,system-ui,sans-serif;--text:Geist,system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--text);min-height:100svh;-webkit-font-smoothing:antialiased}
 .in{width:min(100% - 40px,1160px);margin-inline:auto}
@@ -241,8 +355,14 @@ body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--text
 .pill:hover{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}.pill:active{background:var(--saffron-lt)}
 .hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding:16px 0 56px}
 h1{font:600 clamp(48px,7.6vw,100px)/.96 var(--display);margin:0;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-.lead{margin:20px 0 28px;color:var(--dim);font-size:21px;text-wrap:balance}
-.jump{display:flex;flex-wrap:wrap;gap:8px;max-width:400px}
+/* the invitations share one cell, so the page never jumps */
+.inviti{display:grid;margin:20px 0 12px}.invito{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;visibility:hidden;opacity:0;transition:opacity .3s}.invito.on{visibility:visible;opacity:1}
+.chi{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:20px}.chi img{display:block;width:72px;height:72px}
+.invito p{margin:0;max-width:30em;color:var(--dim);font-size:20px;text-wrap:pretty}.invito b{display:block;font-weight:600;font-size:24px;letter-spacing:-.02em;color:var(--saffron)}
+.gioca{margin-top:auto;width:108px;min-height:48px;display:inline-flex;justify-content:center;align-items:center;border-radius:99px;background:var(--saffron);color:var(--ink);font-weight:600;font-size:18px;text-decoration:none;transition:background-color .15s}
+.gioca:hover{background:var(--saffron-lt)}.gioca:active{background:var(--paper)}
+.giro{position:relative}.altro{position:absolute;right:auto;bottom:0;left:calc(108px + 12px);min-height:48px;font:600 16px var(--text);background:none;cursor:pointer}.altro[hidden]{display:none}
+.jump{display:flex;flex-wrap:wrap;gap:8px;max-width:440px;margin-top:28px}
 .emme{display:block;width:100%;height:auto;overflow:visible}.pup{transition:transform .12s ease-out}
 main{padding-top:56px}
 .shelf{scroll-margin-top:24px;padding-bottom:72px}
@@ -259,25 +379,45 @@ h3{font:600 21px/1.15 var(--display);letter-spacing:-.02em;margin:0 0 4px;text-w
 h3 a{color:inherit;text-decoration:none}h3 a::after{content:"";position:absolute;inset:0;z-index:2;border-radius:12px}
 h3 a:focus-visible{outline:none}h3 a:focus-visible::after{outline:3px solid var(--focus);outline-offset:6px}
 .txt p{margin:0;color:var(--soft);font-size:17px;max-width:34ch;text-wrap:pretty}
+.txt .adulto{font-size:16px;max-width:38ch}.adulto b{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}
+/* who is reading: one radio pair swaps every description, with no script needed */
+.adulto,body:has(#grandi:checked) .bimbo{display:none}body:has(#grandi:checked) .adulto{display:block}
+.chi-legge{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:48px}.chi-legge p{margin:0;flex:1 1 320px;max-width:56ch;color:var(--soft);text-wrap:pretty}
+fieldset{display:flex;margin:0;padding:4px;border:0;border-radius:99px;background:var(--night);color:var(--paper)}legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;font-weight:600;color:var(--paper);white-space:nowrap;transition:background-color .15s,color .15s}
+fieldset input:checked+span{background:var(--saffron);color:var(--ink)}fieldset input:focus-visible+span{outline:3px solid var(--focus);outline-offset:6px}
 .it-only{font:500 16px var(--text);color:var(--soft)}
 @media(hover:hover){.game:hover .box{transform:translateY(-8px) rotate(-1.2deg)}.game:hover h3 a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}}
 .game:active .box{transform:none}
-footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px 48px;align-items:center}
+.installa{background:var(--saffron);color:var(--ink);padding:64px 0;--focus:var(--ink)}.installa .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 56px}
+.perche{display:grid;gap:20px;align-content:start}.perche img{display:block;width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 3px var(--ink)}.installa h2{margin:0 0 12px}.installa p{margin:0;font-size:18px;text-wrap:pretty}
+.installa h3{font-size:24px;margin:0 0 16px}.installa ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;gap:8px}
+.installa li{counter-increment:p;display:grid;grid-template-columns:1.2em 28px minmax(0,1fr);gap:12px;align-items:center;min-height:64px;padding:12px 16px;border-radius:16px;background:var(--paper)}
+.installa li::before{content:counter(p);font:600 24px/1 var(--display)}.installa li svg{width:28px;height:28px;fill:none;stroke:var(--focus-i);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.installa li b{font-weight:600}
+.subito{margin-top:16px;width:auto;padding:0 24px;border:0;background:var(--ink);color:var(--paper);font:600 18px var(--text);cursor:pointer}.subito[hidden]{display:none}.subito:hover{background:var(--night)}.solo{grid-column:2/-1}
+@media(display-mode:standalone){.installa,.jump .app{display:none}}
+footer .in{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px 72px;align-items:center}
 footer p{margin:0;color:var(--dim)}footer .by{font:600 clamp(36px,5vw,64px)/1 var(--display);letter-spacing:-.045em;color:var(--paper);margin-bottom:24px}
 footer a{color:inherit;text-underline-offset:.14em;text-decoration-thickness:3px}footer .by a{color:var(--saffron)}footer a:hover{text-decoration-thickness:5px}
-footer img{display:block;width:100%;height:auto;margin-top:40px}
+footer img{display:block;width:100%;height:auto;margin-top:40px;order:-1}
 @media(max-width:860px){
+.installa .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.perche,.solo{grid-column:1/-1}.perche{grid-template-columns:96px minmax(0,1fr)}
 .hero{gap:24px;padding:8px 0 40px}
 .shelf{padding-bottom:48px}h2{margin-bottom:16px}main{padding-top:40px}
 .row,.row.four{--n:2;padding:0 8px;gap:32px 24px}.game::before{left:-16px;right:-16px}}
 @media(max-width:600px){.in{width:min(100% - 32px,1160px)}
-.hero{grid-template-columns:minmax(0,1fr)}.emme{width:74%;order:-1}.lead{margin:12px 0 20px}.pill{font-size:15px;padding:8px 12px}
+.hero{grid-template-columns:minmax(0,1fr)}.emme{width:64%;order:-1}.inviti{margin-top:12px}.invito p{font-size:18px}.invito b{font-size:21px}.jump{margin-top:20px}.pill{font-size:15px;padding:8px 12px}
 .row,.row.four{--n:1;gap:0;padding:0}
 .game{grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto;gap:16px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}.game::before{display:none}
 .box{border-radius:12px}.txt{padding:0}h3{font-size:19px}.txt p{font-size:16px;line-height:1.35}
-footer .in{grid-template-columns:minmax(0,1fr);padding-top:48px}footer img{margin-top:0}}
+.chi-legge{margin-bottom:32px}.chi-legge p{flex-basis:100%}
+/* the long text gets the full width, under cover and title */
+body:has(#grandi:checked) .txt{display:contents}body:has(#grandi:checked) .game{gap:12px 16px;padding:20px 0}.txt .adulto{grid-column:1/-1;max-width:none;line-height:1.45}
+.installa{padding:48px 0}.installa .in{grid-template-columns:minmax(0,1fr)}.perche{grid-template-columns:72px minmax(0,1fr);gap:16px}.perche img{width:72px;height:72px;border-radius:16px}
+footer .in{grid-template-columns:minmax(0,1fr);padding-top:48px}footer img{margin-top:0;order:0}}
 @media(max-width:360px){.logo{gap:8px;font-size:18px}.logo img{width:36px;height:36px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,.pill,.pup{transition:none}.game:hover .box{transform:none}}"""
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,.pill,.pup,.invito,.gioca,fieldset span{transition:none}.game:hover .box{transform:none}}"""
 
 # the pupils look at the pointer (or at the last touch)
 OCCHI = "if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const m=document.querySelector('.emme'),p=[...m.querySelectorAll('.pup')];addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),k=1322/r.width;p.forEach(c=>{const x=(e.clientX-r.x)*k-(+c.getAttribute('cx')-34),y=(e.clientY-r.y)*k-300,d=Math.hypot(x,y)||1,q=Math.min(60,d/6);c.style.transform=`translate(${x/d*q-34}px,${y/d*q}px)`})},{passive:true})}"
@@ -286,12 +426,15 @@ def page(t):
     b = t['base']
     games = {g[0].split('/')[0]: g for g in t['P']}
     def card(k):
-        href, name, txt, cov = games[k]
+        href, name, cov = games[k]
+        bimbo, tema, adulto = TESTI[t['lang']]['G'][k]
         return (f'<li class="game"><div class="box">{cov(t)}</div><div class="txt"><h3><a href="{b}{href}">{html.escape(name)}</a>{t["it_only"] if k == "mathgames" else ""}</h3>'
-                f'<p>{html.escape(txt)}</p></div></li>\n')
+                f'<p class="bimbo">{html.escape(bimbo)}</p><p class="adulto"><b>{html.escape(tema)}</b> {html.escape(adulto)}</p></div></li>\n')
     shelves = ''.join(f'<section class="shelf" id="{i}" aria-labelledby="h-{i}"><h2 id="h-{i}">{name}</h2>\n<ul class="row{" four" if len(ks) == 4 else ""}">\n{"".join(map(card, ks))}</ul></section>\n'
                       for i, name, ks in t['S'])
-    jump = ''.join(f'<a class="pill" href="#{i}">{name}</a>' for i, name, _ in t['S'])
+    jump = ''.join(f'<a class="pill" href="#{i}">{name}</a>' for i, name, _ in t['S']) + f'<a class="pill app" href="#app">{INSTALLA[t["lang"]]["pill"]}</a>'
+    v = INVITI[t['lang']]
+    inviti = ''.join(f'<div class="invito{" on" if n == 0 else ""}"><div class="chi"><img src="{b}{k}/favicon.svg" alt="" width="72" height="72"><p><b>{html.escape(games[k][1])}</b> {html.escape(x)}</p></div><a class="gioca" href="{b}{games[k][0]}" aria-label="{v["gioca"]}: {html.escape(games[k][1])}">{v["gioca"]}</a></div>' for n, (k, x) in enumerate(v['G']))
     return f'''<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -301,9 +444,10 @@ def page(t):
 <title>{t['title']}</title>
 <meta name="description" content="{t['desc']}"><meta name="author" content="Mario Mele">
 <link rel="icon" href="{b}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{b}apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#241b63"><meta name="apple-mobile-web-app-title" content="Edu">
 <link rel="canonical" href="{t['url']}">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/"><link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/en/">
-<meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:type" content="website"><meta property="og:url" content="{t['url']}"><meta property="og:image" content="https://mariomele.github.io/edu/{t['og']}?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:type" content="website"><meta property="og:url" content="{t['url']}"><meta property="og:image" content="https://mariomele.github.io/edu/{t['og']}?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Geist:wght@400..700&family=Nunito:wght@800&display=swap" rel="stylesheet">
 <style>
 {CSS}
@@ -312,16 +456,18 @@ def page(t):
 <body>
 <div class="top"><header class="bar in"><span class="logo"><img src="{b}favicon.svg" alt="" width="44" height="44"><span>Mario Mele <b>Edu</b></span></span><a class="pill" href="{t['other']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_lab']}</a></header>
 <div class="hero in"><div><h1>{t['h1']}</h1>
-<p class="lead">{t['lead']}</p>
+<div class="giro"><div class="inviti">{inviti}</div><button class="pill altro" type="button" hidden>{v['altro']}</button></div>
 <nav class="jump" aria-label="{t['nav']}">{jump}</nav></div>
 <svg class="emme" viewBox="0 0 1322 794" aria-hidden="true">{emme()}</svg></div></div>
 <main class="in">
-{shelves}</main>
-<footer><div class="in"><div><p class="by">{t['by']} <a href="https://mariomele.com/" rel="author">Mario&nbsp;Mele</a></p><p><span lang="la">Ludendo docere</span><br>{t['cap']}</p></div><img src="{b}mario.webp" alt="Mario Mele" width="1000" height="777" loading="lazy"></div></footer>
+{scelta(t)}{shelves}</main>
+{installa(t)}<footer><div class="in"><div><p class="by">{t['by']} <a href="https://mariomele.com/" rel="author">Mario&nbsp;Mele</a></p><p>{t['cap']}</p></div><img src="{b}mario.webp" alt="Mario Mele" width="1000" height="777" loading="lazy"></div></footer>
 <script>
 // installed as an app: no pinch or double-tap zoom
 {ZOOM}
 {OCCHI}
+{GIRO}
+{TOCCO}
 </script>
 </body>
 </html>
@@ -329,11 +475,11 @@ def page(t):
 
 def og(t):
     # Mario's name and his M, then one box from each shelf in turn, on a plank that runs off the edge
-    cov = {g[0].split('/')[0]: g[3] for g in t['P']}
+    cov = {g[0].split('/')[0]: g[2] for g in t['P']}
     covers = ''.join(f'<div class="c">{cov[k](t)}</div>' for r in zip(*(ks for *_, ks in t['S'])) for k in r)
     return f'''<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Geist:wght@400..700&family=Nunito:wght@800&display=block" rel="stylesheet"><style>
 *{{box-sizing:border-box}}html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}body{{background:#241b63;color:#f4eee0;position:relative}}
-.t{{position:absolute;left:48px;top:44px;width:680px;font:600 112px/.94 Geist;letter-spacing:-.05em}}.s{{position:absolute;left:54px;top:286px;font:500 29px/1.3 Geist;color:#d5cfee}}
+.t{{position:absolute;left:48px;top:44px;width:680px;font:600 112px/.94 Geist;letter-spacing:-.05em}}.s{{position:absolute;left:54px;top:280px;width:640px;text-wrap:balance;font:500 29px/1.3 Geist;color:#d5cfee}}
 .m{{position:absolute;right:56px;top:52px;width:410px;overflow:visible}}
 .r{{position:absolute;left:48px;top:402px;display:flex;gap:18px}}.p{{position:absolute;left:0;right:0;top:552px;height:30px;background:linear-gradient(#ffc93c 0 6px,#f2a900 6px 24px,#b97700 24px)}}
 .c{{flex:none;width:200px;border-radius:10px 10px 3px 3px;overflow:hidden}}.c svg{{display:block;width:100%;height:auto}}
@@ -342,8 +488,10 @@ def og(t):
 if __name__ == '__main__':
     # every game is on one shelf, in both languages
     for t in T.values():
-        assert sorted(k for *_, ks in t['S'] for k in ks) == sorted(g[0].split('/')[0] for g in t['P'])
+        assert sorted(k for *_, ks in t['S'] for k in ks) == sorted(g[0].split('/')[0] for g in t['P']) == sorted(k for k, _ in INVITI[t['lang']]['G']) == sorted(TESTI[t['lang']]['G'])
     (ROOT / 'en').mkdir(exist_ok=True)
     (ROOT / 'favicon.svg').write_text(icona(340))
+    (ROOT / 'manifest.webmanifest').write_text(manifesto(T['it']))
+    (ROOT / 'en/manifest.webmanifest').write_text(manifesto(T['en']))
     (ROOT / 'index.html').write_text(page(T['it']))
     (ROOT / 'en/index.html').write_text(page(T['en']))

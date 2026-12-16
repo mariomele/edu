@@ -1,0 +1,29 @@
+{
+ "name": "Mario Mele Edu",
+ "short_name": "Edu",
+ "lang": "it",
+ "description": "Giochi gratuiti da aprire nel browser, per bambini e adulti curiosi: scienza, trucchi della mente, numeri e robot.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#241b63",
+ "theme_color": "#241b63",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
