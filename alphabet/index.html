@@ -172,7 +172,7 @@ body.vg .entry{min-height:0;padding-block:24px 8px}body.vg .entry .intro,body.vg
 .band{padding-block:clamp(36px,5vw,64px)}
 .band h2{font-size:clamp(30px,4vw,44px)}
 .lead{color:var(--soft);margin:10px 0 22px;max-width:68ch}
-body:not([data-view=gioco]) #gioco,body:not([data-view=famiglia]) #famiglia,body:not([data-view=tavola]) #tavola,body:not([data-view=lingue]) #lingue,body:not([data-view=adulti]) #adulti,body:not([data-view=perche]) #perche,body[data-view=perche] .entry,body[data-view=adulti] .entry,body[data-view=lingue] .entry,body.vg #viaggio,body.vg #percorsi,body.vg #porte,body.vg #minuscole,body.vg #segreto,body[data-view=famiglia] .entry,body[data-view=tavola] .entry{display:none}
+body:not([data-view=gioco]) #gioco,body:not([data-view=famiglia]) #famiglia,body:not([data-view=tavola]) #tavola,body:not([data-view=lingue]) #lingue,body:not([data-view=adulti]) #adulti,body:not([data-view=perche]) #perche,body:not([data-view=confronta]) #confronta,body[data-view=confronta] .entry,body[data-view=perche] .entry,body[data-view=adulti] .entry,body[data-view=lingue] .entry,body.vg #viaggio,body.vg #percorsi,body.vg #porte,body.vg #minuscole,body.vg #segreto,body[data-view=famiglia] .entry,body[data-view=tavola] .entry{display:none}
 .doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
 .door{display:grid;gap:6px;padding:22px;border-radius:26px;background:var(--card);box-shadow:0 4px 0 var(--line);color:var(--ink);text-decoration:none;transition:transform .15s var(--ease-out)}
 .door:hover{transform:translateY(-3px)}.door:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
@@ -290,6 +290,22 @@ body:not([data-view=gioco]) #gioco,body:not([data-view=famiglia]) #famiglia,body
 .arc{position:relative;overflow:hidden;background:var(--card);border-radius:30px;padding:clamp(18px,2.4vw,30px);box-shadow:0 3px 0 var(--line);display:grid;gap:16px}
 .arc h3{font-size:clamp(22px,2.6vw,30px)}.arc p{margin:0}
 [hidden]{display:none!important}
+.cmp{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:20px;align-items:start}
+.cbox{background:var(--card);border-radius:30px;padding:clamp(12px,2vw,20px);box-shadow:0 3px 0 var(--line);display:grid;gap:10px;position:sticky;top:76px}
+.cnav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;text-align:center}.cnav h3{font-size:clamp(20px,2.4vw,26px);line-height:1.15}.cnav .btn{min-width:48px;padding-inline:0}
+.ctiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.ctile{position:relative;font:800 13px Nunito,sans-serif;color:var(--ink);background:var(--hl);border:3px solid transparent;border-radius:18px;padding:6px 2px;display:grid;justify-items:center;gap:2px;cursor:pointer}
+.ctile svg{width:min(72%,56px);aspect-ratio:1}.ctile .no,.cmpt .no{display:grid;place-items:center;height:56px;color:var(--soft);font-size:24px}.ctile:disabled{cursor:default}
+.ctile[aria-pressed=true]{border-color:currentColor;background:var(--card)}.ctile.done::after{content:'✓';position:absolute;top:-6px;right:-4px;width:24px;height:24px;border-radius:50%;background:var(--good);color:var(--on-accent);display:grid;place-items:center}
+.cbox .pad{padding:0;box-shadow:none;border-radius:20px;background:none}.cbox .pad canvas{background:var(--paper);width:min(100%,480px,calc(100svh - 440px));min-width:210px;margin-inline:auto}
+.cbox p{margin:0;min-height:3em}.cbox .row{justify-content:center}
+.cmpt{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:26px;overflow:hidden;box-shadow:0 3px 0 var(--line)}
+.cmpt thead th{padding:12px 4px;font:600 clamp(15px,2vw,20px) Fredoka,sans-serif;background:var(--hl)}.cmpt thead small{display:block;font:700 12px Nunito,sans-serif;color:var(--soft)}
+.cmpt td{padding:3px;border-bottom:1px solid var(--line);text-align:center}.cmpt tr.on td{background:var(--hl)}
+.cmpt button{font:800 14px Nunito,sans-serif;color:var(--ink);width:100%;background:none;border:0;border-radius:14px;padding:6px 2px;cursor:pointer;display:grid;justify-items:center;gap:2px}.cmpt button:hover{background:var(--paper-2)}
+.cmpt svg{width:56px;height:56px}.ctile:focus-visible,.cmpt button:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+@media(max-width:860px){.cmp{grid-template-columns:minmax(0,1fr)}.cbox{position:static}.cmpt svg,.cmpt .no{width:46px;height:46px}}
+@media(max-width:480px){.ctiles{gap:5px}.ctile{font-size:11px}.cmpt thead th{font-size:13px;padding-inline:0}.cmpt thead small{font-size:11px}.cmpt button{font-size:13px}}
 .whys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 .why{background:var(--card);border-radius:26px;padding:clamp(18px,2.4vw,28px);box-shadow:0 4px 0 var(--line);display:grid;gap:14px;align-content:start;min-width:0}
 .why h3{font-size:clamp(22px,2.6vw,28px)}.why p{margin:0}.why .spk{justify-self:start}
@@ -419,7 +435,7 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
 <nav class="menu" aria-label="Sezioni del sito">
   <div class="wrap mrow">
     <!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/" aria-label="Torna a edu, tutti i giochi" title="Torna a edu, tutti i giochi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>edu</span></a><!--/edu--><a class="brand" href="#top">Il viaggio delle lettere</a><!--edu--></span><!--/edu-->
-    <div class="links"><a href="#viaggio">Il viaggio</a><a href="#gioco">Gioca</a><a href="#famiglia">Il mondo</a><a href="#tavola">La tavola</a><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></div><details class="more"><summary>Altro ▾</summary><div class="pop"><a class="mob" href="#famiglia">Il mondo</a><a class="mob" href="#tavola">La tavola</a><a href="#percorsi">Le strade</a><a href="#lingue">Le lingue</a><a href="#perche">I perché</a><a href="#segreto">Perché «alfabeto»</a><a href="#adulti">Genitori e insegnanti</a></div></details>
+    <div class="links"><a href="#viaggio">Il viaggio</a><a href="#gioco">Gioca</a><a href="#famiglia">Il mondo</a><a href="#tavola">La tavola</a><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></div><details class="more"><summary>Altro ▾</summary><div class="pop"><a class="mob" href="#famiglia">Il mondo</a><a class="mob" href="#tavola">La tavola</a><a href="#percorsi">Le strade</a><a href="#lingue">Le lingue</a><a href="#confronta">Confronta</a><a href="#perche">I perché</a><a href="#segreto">Perché «alfabeto»</a><a href="#adulti">Genitori e insegnanti</a></div></details>
     <button class="vtog" id="vTog" type="button" aria-pressed="false">🔊 Leggi per me</button>
   </div>
 </nav>
@@ -484,10 +500,11 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
 <section class="band" id="porte" aria-label="Altre pagine">
   <div class="wrap">
     <h2>Continua a esplorare</h2>
-    <p class="lead">Cinque stanze tutte da scoprire, ognuna nella sua pagina.</p>
+    <p class="lead">Sei stanze tutte da scoprire, ognuna nella sua pagina.</p>
     <div class="doors">
       <a class="door" href="#gioco"><span class="ds" aria-hidden="true">✍️</span><b>Il laboratorio dello scriba</b><span>Ridisegna i segni antichi e indovina che lettera sono diventati.</span></a>
       <a class="door" href="#famiglia"><span class="ds" aria-hidden="true">🌍</span><b>La grande famiglia delle scritture</b><span>66 scritture di tutto il mondo, nate da un solo alfabeto, e dove si scrivevano.</span></a>
+      <a class="door" href="#confronta"><span class="ds" aria-hidden="true">🔎</span><b>Cinque alfabeti a confronto</b><span>Fenicio, ebraico, arabo, greco e latino fianco a fianco: ricalca le lettere e scopri a cosa corrispondono.</span></a>
       <a class="door" href="#tavola"><span class="ds" aria-hidden="true">🔠</span><b>La grande tavola delle lettere</b><span>Le 22 lettere dei Fenici e cosa sono diventate in ogni alfabeto.</span></a>
       <a class="door" href="#lingue"><span class="ds" aria-hidden="true">🗣️</span><b>Le parole sorelle</b><span>Madre, mother, mādar: lingue lontane che sono parenti.</span></a>
       <a class="door" href="#perche"><span class="ds" aria-hidden="true">❓</span><b>I perché delle lettere</b><span>La ñ con l'onda, il cappellino francese, la tastiera in disordine: cinque misteri.</span></a>
@@ -652,6 +669,24 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
       <article class="why"><div class="wfig enne" role="img" aria-label="anno, poi una n con una piccola n sopra, poi año"><span>a<b>nn</b>o</span><span>→</span><span>a<span class="sn">n<b>n</b></span>o</span><span>→</span><span>a<b>ñ</b>o</span></div><h3>Perché la ñ spagnola ha un'onda in testa?</h3><p>Quell'onda era una seconda N! Nel Medioevo la pergamena costava cara, e i copisti risparmiavano spazio: invece di due N ne scrivevano una sola, con un'altra piccolina sopra. A forza di scriverla in fretta, la piccola N diventò un'onda.</p><p>Così il latino <i>annus</i>, «anno», in spagnolo è <i>año</i>. La ñ si legge come il nostro «gn» di gnomo.</p><button class="btn spk" type="button" data-say="why">🔊 Ascolta</button></article>
       <article class="why"><div class="wfig te"><figure><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M15 20H85M50 20V88"/></svg><figcaption>all'inizio</figcaption></figure><figure><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M15 20H85M50 20V88"/><path class="nw" d="M15 20V48M85 20V48"/></svg><figcaption>circa 450 anni fa</figcaption></figure><figure><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M15 20H85M50 20V88"/><path class="nw" d="M15 20V88M85 20V88"/></svg><figcaption>circa 300 anni fa</figcaption></figure><figure><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M16 36V88M16 54C20 32 48 30 50 54V88M50 54C54 32 82 30 84 54V78Q84 88 94 86"/></svg><figcaption>oggi, scritta a mano</figcaption></figure></div><h3>Perché in Russia la T scritta a mano sembra una m?</h3><p>La T del cirillico viene dalla tau dei Greci, e all'inizio era quasi uguale alla nostra. Ma ai lati aveva due punte che scendevano. Scrivendo in fretta, secolo dopo secolo, le punte si allungarono fino a terra: la T aveva tre gambe!</p><p>Poi i tre tratti si arrotondarono. Nei libri è tornata la T con una gamba sola, ma nel corsivo russo si scrive ancora con tre.</p><button class="btn spk" type="button" data-say="why">🔊 Ascolta</button></article>
       <article class="why"><div class="wfig" aria-hidden="true"><div class="keys"><div><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span></div><div><span>A</span><span>S</span><span class=on>D</span><span class=on>F</span><span class=on>G</span><span class=on>H</span><span class=on>J</span><span class=on>K</span><span class=on>L</span></div><div><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span></div></div></div><h3>Chi ha messo in disordine la tastiera?</h3><p>L'americano Christopher Sholes, circa 150 anni fa. Nella sua macchina per scrivere le lettere all'inizio erano quasi in ordine alfabetico; poi le spostò tante volte, fino a questo ordine.</p><p>Perché proprio così? Nessuno lo sa di sicuro. Alcuni dicono per non far incastrare i martelletti, altri per aiutare chi trascriveva i messaggi del telegrafo. Ma guarda la riga di mezzo: D, F, G, H, J, K, L sono ancora in ordine alfabetico!</p><button class="btn spk" type="button" data-say="why">🔊 Ascolta</button></article>
+    </div>
+  </div>
+</section>
+
+<section class="band room" id="confronta">
+  <div class="wrap">
+    <a class="btn back" href="#viaggio">◀ Torna al viaggio</a>
+    <h2>Cinque alfabeti a confronto</h2>
+    <p class="lead">Fenicio, ebraico, arabo, greco e latino sono parenti: le loro lettere discendono tutte da quelle dei Fenici. Scegli una lettera, ricalcala nei cinque alfabeti e scopri a cosa corrisponde.</p>
+    <div class="cmp">
+      <div class="cbox" id="cBox">
+        <div class="cnav"><button class="btn" id="cPrev" type="button" aria-label="Lettera precedente">◀</button><h3 id="cTitle"></h3><button class="btn" id="cNext" type="button" aria-label="Lettera successiva">▶</button></div>
+        <div class="ctiles" id="cTiles" role="group" aria-label="Scegli un alfabeto"></div>
+        <div class="pad" id="cPad"><canvas id="cc" width="600" height="600" aria-label="Foglio da disegno: ricalca la lettera seguendo l'ombra"></canvas></div>
+        <p id="cMsg" aria-live="polite"></p>
+        <div class="row"><button class="btn spk" type="button" data-say="cmp" aria-label="Ascolta">🔊</button><button class="btn" id="cClear" type="button">Cancella</button><button class="btn go" id="cOk" type="button"></button></div>
+      </div>
+      <table class="cmpt"><thead><tr><th scope="col">Fenicio<small>si legge ←</small></th><th scope="col">Ebraico<small>si legge ←</small></th><th scope="col">Arabo<small>si legge ←</small></th><th scope="col">Greco<small>si legge →</small></th><th scope="col">Latino<small>si legge →</small></th></tr></thead><tbody id="cRows"></tbody></table>
     </div>
   </div>
 </section>
@@ -1104,7 +1139,7 @@ function gDraw(){gx.clearRect(0,0,GS,GS);if(!T)return;const key=gKey(),p=new Pat
   if(gm==='indovina'){gx.fillStyle=gx.strokeStyle='#2a1c10';shape()}
   else{if(guideOn){gx.globalAlpha=.38;gx.fillStyle=gx.strokeStyle=ST[T.k].c;shape();gx.globalAlpha=1}gx.strokeStyle='#2a1c10';ink.forEach(s=>brush(gx,s))}
   gx.restore()}
-function gScore(){const key=gKey(),g=mask(key,0),wide=mask(key,90),c=document.createElement('canvas');c.width=c.height=MS;const x=c.getContext('2d');x.scale(MS/1000,MS/1000);x.lineWidth=70;x.lineCap=x.lineJoin='round';ink.forEach(s=>line(x,s));
+function gScore(key=gKey(),sk=ink){const g=mask(key,0),wide=mask(key,90),c=document.createElement('canvas');c.width=c.height=MS;const x=c.getContext('2d');x.scale(MS/1000,MS/1000);x.lineWidth=70;x.lineCap=x.lineJoin='round';sk.forEach(s=>line(x,s));
   const u=x.getImageData(0,0,MS,MS).data;let gn=0,gh=0,un=0,uh=0;
   // coverage: how much of the letter the child's (fattened) line touched; precision: how much of the line stays near the letter
   for(let i=3;i<u.length;i+=4){if(g[i]>127){gn++;if(u[i]>127)gh++}if(u[i]>127){un++;if(wide[i]>127)uh++}}
@@ -1180,7 +1215,7 @@ const ARC={
   $('#nmIn').oninput=draw;$('#arc .chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;sc=ARC.sc=b.dataset.s;document.querySelectorAll('#arc .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));draw()};draw()}};
 const arc=()=>ARC[gm]();
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;setMode(b.dataset.m);if(matchMedia('(max-width:860px)').matches)$('#board').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
-const gpt=e=>{const b=gc.getBoundingClientRect();return[(e.clientX-b.left)/b.width*1000,(e.clientY-b.top)/b.height*1000]};
+const gpt=(e,c=gc)=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)/b.width*1000,(e.clientY-b.top)/b.height*1000]};
 gc.addEventListener('pointerdown',e=>{if(gDone||gm==='indovina')return;drawing=true;gc.setPointerCapture(e.pointerId);ink.push([gpt(e)]);gDraw()});
 gc.addEventListener('pointermove',e=>{if(!drawing)return;ink[ink.length-1].push(gpt(e));gDraw()});
 ['pointerup','pointercancel'].forEach(t=>gc.addEventListener(t,()=>{drawing=false}));
@@ -1310,6 +1345,41 @@ $('#chart').addEventListener('click',e=>{const c=e.target.closest('[data-c]'),r=
 $('#detail').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){setView(null);location.hash=b.dataset.open;goTo(0)}});
 chart();
 
+/* ---------- five alphabets side by side: compare and trace ---------- */
+const CK=['ph','he','ar','gr','mo'],CN=['Fenicio', 'Ebraico', 'Arabo', 'Greco', 'Latino'],CL=LETTERS.slice(0,22),cc=$('#cc'),cx=cc.getContext('2d');
+let cI=1,cK='ph',cInk=[],cDone=new Set,cOver=false,cDraw=false,cT=null;
+// letters that classical Greek had already dropped (digamma, san, qoppa) use their archaic shape
+const cKey=(k,l)=>k==='gr'&&!GL['gr_'+l.id]?'ag_'+l.id:k+'_'+l.id,cHas=(k,l)=>!!GL[cKey(k,l)],cLat=i=>ROWS.find(r=>r[0]==='la')[3][i],cNm=(k,i)=>k==='mo'?cLat(i):CL[i][k];
+const cSign=(k,i)=>cHas(k,CL[i])?`<span style="display:contents;color:${ST[k].c}">${svgK(cKey(k,CL[i]))}</span>`:'<span class="no">—</span>';
+function cPaint(){const key=cKey(cK,CL[cI]),p=new Path2D(GL[key]);cx.clearRect(0,0,GS,GS);cx.save();cx.scale(GS/1000,GS/1000);cx.lineCap=cx.lineJoin='round';
+  cx.globalAlpha=.38;cx.fillStyle=cx.strokeStyle=ST[cK].c;if(STROKE[key]){cx.lineWidth=46;cx.stroke(p)}else cx.fill(p);cx.globalAlpha=1;cx.strokeStyle='#2a1c10';cInk.forEach(s=>brush(cx,s));cx.restore()}
+function cShow(say=1){clearTimeout(cT);cInk=[];cOver=false;cDraw=false;const L=CL[cI];
+  $('#cTitle').textContent=`${L.ph}: ${L.pic}`;
+  $('#cTiles').innerHTML=CK.map((k,j)=>`<button class="ctile${cDone.has(k)?' done':''}" type="button" data-k="${k}" aria-pressed="${k===cK}" style="color:${ST[k].c}"${cHas(k,L)?'':' disabled'}>${cSign(k,cI)}<span style="color:var(--ink)">${CN[j]}</span></button>`).join('');
+  document.querySelectorAll('#cRows tr').forEach((r,i)=>r.classList.toggle('on',i===cI));
+  if(say)$('#cMsg').textContent=`Ricalca la lettera seguendo l'ombra: ${CN[CK.indexOf(cK)].toLowerCase()}, ${cNm(cK,cI)}.`;
+  $('#cOk').textContent='Ho finito!';cPaint()}
+function cGo(i,k='ph'){cI=(i+22)%22;cK=k;cDone=new Set;cShow()}
+// after a traced sign: the next alphabet still to do, or the next letter once the row is complete
+const cLeft=()=>CK.filter(k=>cHas(k,CL[cI])&&!cDone.has(k));
+function cOn(){const n=cLeft()[0];if(n){cK=n;cShow()}else cGo(cI+1)}
+$('#cRows').innerHTML=CL.map((L,i)=>`<tr>${CK.map((k,j)=>`<td>${cHas(k,L)?`<button type="button" data-i="${i}" data-k="${k}" aria-label="${CN[j]}: ${esc(cNm(k,i))}">${cSign(k,i)}<span>${esc(cNm(k,i))}</span></button>`:`<span class="no" aria-label="${CN[j]}: questa lettera non c&#39;è">—</span>`}</td>`).join('')}</tr>`).join('');
+$('#cRows').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;cGo(+b.dataset.i,b.dataset.k);if(matchMedia('(max-width:860px)').matches)$('#cBox').scrollIntoView({behavior:RM?'auto':'smooth'})});
+$('#cTiles').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){cK=b.dataset.k;cShow()}});
+$('#cPrev').addEventListener('click',()=>cGo(cI-1));$('#cNext').addEventListener('click',()=>cGo(cI+1));
+$('#cClear').addEventListener('click',()=>cShow());
+cc.addEventListener('pointerdown',e=>{if(cOver)return;cDraw=true;cc.setPointerCapture(e.pointerId);cInk.push([gpt(e,cc)]);cPaint()});
+cc.addEventListener('pointermove',e=>{if(cDraw){cInk[cInk.length-1].push(gpt(e,cc));cPaint()}});
+['pointerup','pointercancel'].forEach(t=>cc.addEventListener(t,()=>{cDraw=false}));
+$('#cOk').addEventListener('click',()=>{if(cOver){cOn();return}
+  if(!cInk.length){$('#cMsg').textContent='Prima ricalca la lettera sul foglio!';return}
+  const L=CL[cI];if(gScore(cKey(cK,L),cInk)<.3){$('#cMsg').textContent='Quasi! Segui meglio l\'ombra: aggiungi quello che manca, oppure tocca Cancella.';return}
+  cOver=true;cDone.add(cK);$(`#cTiles [data-k=${cK}]`).classList.add('done');const end=!cLeft().length,lat=cLat(cI).split(' ');
+  $('#cMsg').textContent={ph:`È la ${L.ph} dei Fenici: all'inizio era il disegno di ${L.pic}.`,he:`In ebraico si chiama ${L.he}.`,ar:`In arabo si chiama ${L.ar}.${L.ax||''}`,gr:`In greco si chiama ${L.gr}. ${L.gx||''}`,mo:lat.length>1?`Da qui vengono le nostre lettere ${lat.join(', ')}!`:`Per noi è diventata la ${lat[0]}!`}[cK]+(end?(cHas('mo',L)||cK==='gr'?'':' Il nostro alfabeto questa lettera non l\'ha presa.')+' Hai finito la riga: ora guardale insieme, si somigliano?':'');
+  if(end)cheer($('#cPad'));else cT=setTimeout(()=>{if(cOver&&document.body.dataset.view==='confronta')cOn()},Math.max(RM?4500:3000,$('#cMsg').textContent.length*65));
+  $('#cOk').textContent=end?'Altra lettera ▶':'Prossimo alfabeto ▶'});
+cShow();
+
 // only letter ids drive the page; other hashes are plain section links
 const fromHash=first=>{const L=location.hash.slice(1).toLowerCase();if(!LI[L]&&!first)return;LET=LI[L]?L:'a';if(!hasRoute(RT,LET)||LI[LET].late)RT='latino';stop();V=0;build();if(!first&&!document.body.classList.contains('vg'))goTo(0)};
 
@@ -1324,7 +1394,7 @@ rs.addEventListener('pointermove',e=>{if(rDrag){V=railV(e);place()}});
 rs.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'||e.key==='ArrowUp'?.25:e.key==='ArrowLeft'||e.key==='ArrowDown'?-.25:0;if(!d)return;e.preventDefault();e.stopPropagation();stop();V=Math.max(0,Math.min(keys().length-1,V+d));place()});
 // the game is its own view: same page, the other sections hide while it is open
 // game, family and chart are pages of their own: same document, everything else hides while one is open
-const VIEWS=['gioco','famiglia','tavola','lingue','perche','adulti'];
+const VIEWS=['gioco','famiglia','tavola','lingue','perche','confronta','adulti'];
 const setView=v=>{v=VIEWS.includes(v)?v:null;const b=document.body;if((b.dataset.view||null)===v)return;b.classList.toggle('vg',!!v);if(v)b.dataset.view=v;else delete b.dataset.view;document.querySelectorAll('.menu .links a,.menu .pop a').forEach(a=>a.toggleAttribute('aria-current',!!v&&a.getAttribute('href')==='#'+v));if(!v)dispatchEvent(new Event('resize'));if(v==='famiglia')requestAnimationFrame(famCenter)};
 document.addEventListener('click',e=>{const a=e.target.closest('.menu a[href^="#"],a.back,a.enter,a.door,a.toview');document.querySelectorAll('.more[open]').forEach(d=>{if(!d.contains(e.target)||a)d.open=false});if(!a)return;e.preventDefault();const h=a.getAttribute('href'),v=h.slice(1);setView(v);history.replaceState(null,'',h);if(VIEWS.includes(v)){scrollTo({top:0,behavior:'auto'});return}const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:RM?'auto':'smooth'})});
 setView(location.hash.slice(1));
@@ -1358,11 +1428,12 @@ const watch=(el,ok,f)=>new MutationObserver(ms=>{if(ok()&&ms.some(m=>m.type==='c
 watch($('#text'),()=>!document.body.classList.contains('vg'),cardT);
 watch($('#gMsg'),()=>document.body.dataset.view==='gioco'&&$('#arc').hidden,gameT);
 watch($('#arc'),()=>document.body.dataset.view==='gioco'&&!$('#arc').hidden,gameT);
+watch($('#cMsg'),()=>document.body.dataset.view==='confronta',()=>txtOf('#cMsg'));
 const vtog=$('#vTog'),vset=on=>{VON=on;store('voice',on?1:0);vtog.setAttribute('aria-pressed',on);if(!on&&SY)SY.cancel()};
 vtog.setAttribute('aria-pressed',VON);
 vtog.addEventListener('click',()=>{vset(!VON);if(VON)say(VT.on+' '+(document.body.dataset.view==='gioco'?gameT():''))});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;const w=b.dataset.say;if(SY&&SY.speaking&&!SY.paused){SY.pause();b.setAttribute('aria-pressed','true');return}if(SY&&SY.paused){SY.resume();b.setAttribute('aria-pressed','false');return}if(spkB)spkB.setAttribute('aria-pressed','false');if(SY&&SY.paused)SY.cancel();spkB=b;
-  say(w==='card'?cardT():w==='game'?gameT():w==='intro'?txtOf('.intro'):w==='guide'?txtOf('#gdTxt'):w==='why'?[...b.parentElement.querySelectorAll('h3,p')].map(e=>e.textContent).join(' '):'')});
+  say(w==='card'?cardT():w==='game'?gameT():w==='intro'?txtOf('.intro'):w==='guide'?txtOf('#gdTxt'):w==='cmp'?[txtOf('#cTitle'),txtOf('#cMsg')].join('. '):w==='why'?[...b.parentElement.querySelectorAll('h3,p')].map(e=>e.textContent).join(' '):'')});
 
 document.querySelectorAll('.hat').forEach(b=>{const a=b.innerHTML;b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.innerHTML=on?b.dataset.b:a})});
 
