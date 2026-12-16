@@ -130,3 +130,5 @@ Small interactive projects to learn by playing. · Piccoli progetti interattivi 
 Letter shapes come from the Noto fonts and Cinzel; the Sinai signs and the archaic Greek forms are redrawn from inscriptions and are indicative. Dates are approximate. · Le forme vengono dai caratteri Noto e da Cinzel; i segni del Sinai e il greco arcaico sono ridisegnati dalle iscrizioni e sono indicativi. Le date sono approssimate.
 
 Single-file pages, no build step needed to view them. 3D with three.js r128.
+
+After changing a page run `python3 tools/firma.py` (edu button, credit), after changing a social image `python3 tools/og.py` (credit band). The home is built by `tools/home.py`. · Dopo aver cambiato una pagina: `tools/firma.py`; dopo aver cambiato una immagine social: `tools/og.py`.

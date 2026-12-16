@@ -8,7 +8,7 @@
 <meta property="og:title" content="Sala Giochi 1-bit · 1-bit Game Room">
 <meta property="og:description" content="Tre giochi in bianco e nero, come sulle scrivanie dei computer di fine anni '80: Scacchi d'Arme, Disco Volante e Fuga dalla Rocca. In italiano e in inglese.">
 <meta property="og:url" content="https://mariomele.github.io/edu/mac/">
-<meta property="og:image" content="https://mariomele.github.io/edu/mac/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mariomele.github.io/edu/mac/og.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
@@ -42,8 +42,9 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 
 .note p{margin:0 0 6px}.note p:last-child{margin:0}
 .note a{color:#000}
 @media (max-width:560px){.bar span,.bar a,.bar button{padding:2px 6px}#clock{display:none}.icons{grid-template-columns:1fr;gap:22px}.ic{flex-direction:row;gap:14px;justify-content:flex-start}.ic svg{width:72px;height:72px;flex:none}.ic div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}.ic small{text-align:left}.desk{display:none}}
-</style></head><body>
-<nav class="bar"><span aria-hidden="true">◉</span><a href="../" data-it="Imparare giocando" data-en="Learn by playing">Imparare giocando</a><span class="sp"></span>
+footer{margin-top:auto;background:#fff;border-top:1px solid #000;text-align:center;padding:4px}footer a{display:inline-block;padding:6px;color:#000}footer a:hover,footer a:focus-visible{background:#000;color:#fff;outline:none}
+</style><!--edu--><link rel="apple-touch-icon" href="https://mariomele.github.io/edu/mac/apple-touch-icon.png"><!--/edu--></head><body>
+<nav class="bar"><a href="../" title="edu" style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b data-it="edu, tutti i giochi" data-en="edu, all the games">edu, tutti i giochi</b></a><span class="sp"></span>
 <button id="it" type="button">Italiano</button><button id="en" type="button">English</button><span id="clock"></span></nav>
 <main>
 <div style="display:flex;flex-direction:column;gap:18px;align-items:center;width:min(600px,100%)">
@@ -74,6 +75,7 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 
 <div><svg viewBox="0 0 24 24"><path d="M5 6h14l-1.5 16h-11z" fill="#fff" stroke="#000"/><path d="M4 4h16v2H4zM10 2h4v2h-4z" fill="#fff" stroke="#000"/><path d="M9 9v10M12 9v10M15 9v10" stroke="#000"/></svg><span data-it="Cestino" data-en="Trash">Cestino</span></div>
 </aside>
 </main>
+<footer><span data-it="Un progetto di" data-en="A project by">Un progetto di</span> <a href="https://mariomele.com/" rel="author">Mario Mele</a></footer>
 <script>
 const qs=new URLSearchParams(location.search).get('lang');
 let lang=qs==='en'||qs==='it'?qs:(localStorage.getItem('salaLang')||(/^it/i.test(navigator.language)?'it':'en'));

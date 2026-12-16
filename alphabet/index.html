@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://mariomele.github.io/edu/alphabet/">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/alphabet/"><link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/alphabet/en/"><link rel="alternate" hreflang="x-default" href="https://mariomele.github.io/edu/alphabet/en/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://mariomele.github.io/edu/alphabet/"><meta property="og:title" content="Il viaggio delle lettere"><meta property="og:description" content="Un sito per bambini dai 6 anni: 8 giochi per disegnare, indovinare, ascoltare e decifrare le lettere antiche, una voce che legge, un album di timbri e un viaggio guidato, e storie per scoprire come una testa di bue egizia è diventata la nostra A. Con le lettere in 3D, la mappa delle scritture del mondo e le parole sorelle.">
-<meta property="og:image" content="https://mariomele.github.io/edu/alphabet/og-it.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://mariomele.github.io/edu/alphabet/og-it.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#f7efe0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,11 +407,18 @@ body.guided{padding-bottom:150px}
 html{touch-action:manipulation}
 @media(max-width:860px){#gioco .lead{display:none}}
 </style>
-</head>
+<!--edu--><meta name="author" content="Mario Mele"><style>.casa-edu{display:flex;align-items:center;gap:10px;min-width:0}
+a.edu.edu.edu{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 12px;border:2px solid currentColor;border-radius:99px;color:var(--edu,inherit);font:700 16px/1 Fredoka,Nunito,sans-serif;text-decoration:none}
+a.edu.edu.edu svg{width:20px;height:20px;transform:none}
+a.edu.edu.edu:hover{background:color-mix(in srgb,currentColor 18%,transparent)}
+a.edu:focus-visible,.firma a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+p.firma.firma{display:block;margin:0;padding:12px 16px;text-align:center;font-weight:700;font-size:16px;line-height:1.5;max-width:none}
+p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){a.edu.edu.edu{padding:0}a.edu.edu.edu span{display:none}.casa-edu{flex:1 1 calc(100% - 160px)}.casa-edu~nav{order:3}}@media(max-width:480px){.casa-edu{flex:none}.mrow{gap:8px}}</style><!--/edu--></head>
 <body>
 <nav class="menu" aria-label="Sezioni del sito">
   <div class="wrap mrow">
-    <a class="brand" href="#top">Il viaggio delle lettere</a>
+    <!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/" aria-label="Torna a edu, tutti i giochi" title="Torna a edu, tutti i giochi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>edu</span></a><!--/edu--><a class="brand" href="#top">Il viaggio delle lettere</a><!--edu--></span><!--/edu-->
     <div class="links"><a href="#viaggio">Il viaggio</a><a href="#gioco">Gioca</a><a href="#famiglia">Il mondo</a><a href="#tavola">La tavola</a><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></div><details class="more"><summary>Altro ▾</summary><div class="pop"><a class="mob" href="#famiglia">Il mondo</a><a class="mob" href="#tavola">La tavola</a><a href="#percorsi">Le strade</a><a href="#lingue">Le lingue</a><a href="#perche">I perché</a><a href="#segreto">Perché «alfabeto»</a><a href="#adulti">Genitori e insegnanti</a></div></details>
     <button class="vtog" id="vTog" type="button" aria-pressed="false">🔊 Leggi per me</button>
   </div>
@@ -685,7 +692,7 @@ html{touch-action:manipulation}
 </section>
 
 <div class="guide" id="guide" role="region" aria-label="Viaggio guidato" hidden><span class="gstep" id="gdStep"></span><p id="gdTxt" aria-live="polite"></p><div class="row"><button class="btn spk" type="button" data-say="guide" aria-label="Ascolta">🔊</button><button class="btn go" id="gdGo" type="button"></button><button class="btn" id="gdX" type="button" aria-label="Esci dal viaggio guidato">✕</button></div></div><div class="toast" id="toast" role="status"></div>
-<footer class="wrap foot"><details><summary>Note e fonti</summary><p>Tutte le 22 lettere dei Fenici con i loro discendenti, più le lettere nate dopo (G, J, U, V, W, X, Y). Le forme sono prese da caratteri tipografici fatti dagli studiosi (famiglia Noto) e dalla capitale romana Cinzel; il segno del Sinai e il greco arcaico (nella variante dell'Eubea, quella arrivata in Italia) sono ridisegnati dalle iscrizioni e sono indicativi, e per alcune lettere (come zayin, ṭet, samek, ṣade e qop) il disegno egizio di partenza è incerto. Le date sono approssimate. La tavola si ispira a «Evolution of the Alphabet» e «Writing Systems of the World» di Matt Baker (UsefulCharts); la famiglia delle scritture all'«ABCD Family Tree» di Starkey Comics; alcuni «perché» ai temi raccontati da Maison Augustine (Augustine Éditions). La storia della T russa segue «The three-legged te» di Maxim Zhukov (Type Journal), quella della tastiera «On the Prehistory of QWERTY» di K. e M. Yasuoka. Le parentele tra scritture sono ipotesi degli studiosi: alcune sono sicure, altre discusse.</p></details><p class="cred">Un progetto di <b>Mario Mele</b></p></footer>
+<footer class="wrap foot"><details><summary>Note e fonti</summary><p>Tutte le 22 lettere dei Fenici con i loro discendenti, più le lettere nate dopo (G, J, U, V, W, X, Y). Le forme sono prese da caratteri tipografici fatti dagli studiosi (famiglia Noto) e dalla capitale romana Cinzel; il segno del Sinai e il greco arcaico (nella variante dell'Eubea, quella arrivata in Italia) sono ridisegnati dalle iscrizioni e sono indicativi, e per alcune lettere (come zayin, ṭet, samek, ṣade e qop) il disegno egizio di partenza è incerto. Le date sono approssimate. La tavola si ispira a «Evolution of the Alphabet» e «Writing Systems of the World» di Matt Baker (UsefulCharts); la famiglia delle scritture all'«ABCD Family Tree» di Starkey Comics; alcuni «perché» ai temi raccontati da Maison Augustine (Augustine Éditions). La storia della T russa segue «The three-legged te» di Maxim Zhukov (Type Journal), quella della tastiera «On the Prehistory of QWERTY» di K. e M. Yasuoka. Le parentele tra scritture sono ipotesi degli studiosi: alcune sono sicure, altre discusse.</p></details><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>

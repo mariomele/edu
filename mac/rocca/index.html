@@ -8,13 +8,13 @@
 <meta property="og:title" content="Fuga dalla Rocca · Escape from the Keep">
 <meta property="og:description" content="Lia, l'apprendista orologiaia, deve scappare dalla Rocca: corse, salti, cornicioni, pavimenti che crollano, punte, cancelli e duelli di spada con le guardie. In bianco e nero, in italiano o in inglese.">
 <meta property="og:url" content="https://mariomele.github.io/edu/mac/rocca/">
-<meta property="og:image" content="https://mariomele.github.io/edu/mac/rocca/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mariomele.github.io/edu/mac/rocca/og.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center;background:#fff repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/2px 2px;font:bold 15px Geneva,Verdana,sans-serif;user-select:none;-webkit-user-select:none}
-canvas{display:block;width:min(calc(100vw - 8px),calc((100dvh - 8px)*1.497));aspect-ratio:1.497;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #000;box-shadow:4px 4px 0 #000}
-#pad{display:none;position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));padding:0 10px;justify-content:space-between;pointer-events:none}
+canvas{display:block;width:min(calc(100vw - 8px),calc((100dvh - 44px)*1.497));aspect-ratio:1.497;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #000;box-shadow:4px 4px 0 #000}
+#pad{display:none;position:fixed;left:0;right:0;bottom:44px;padding:0 10px;justify-content:space-between;pointer-events:none}
 #pad div{display:grid;gap:6px;pointer-events:auto}
 #pad .l{grid-template:'. u .' 'a d b'/52px 52px 52px}
 #pad .r{grid-template:'s x'/64px 64px;align-self:end}
@@ -22,7 +22,10 @@ canvas{display:block;width:min(calc(100vw - 8px),calc((100dvh - 8px)*1.497));asp
 #pad .r button{width:64px;height:64px;font-size:13px}
 #pad button.on{background:#000;color:#fff}
 @media (pointer:coarse){#pad{display:flex}}
-</style></head><body>
+</style><!--edu--><link rel="apple-touch-icon" href="https://mariomele.github.io/edu/mac/rocca/apple-touch-icon.png"><!--/edu--><!--edu--><meta name="author" content="Mario Mele"><style>body{padding-bottom:36px;box-sizing:border-box}
+.striscia{position:fixed;z-index:5;left:0;right:0;bottom:0;height:36px;box-sizing:border-box;display:flex;justify-content:space-between;background:#fff;border-top:2px solid #000;font:bold 14px/1 Geneva,Verdana,sans-serif}
+.striscia a{display:flex;align-items:center;gap:6px;padding:0 14px;color:#000;text-decoration:none;touch-action:manipulation}
+.striscia a:hover,.striscia a:focus-visible{background:#000;color:#fff;outline:none}</style><!--/edu--></head><body>
 <canvas id="c" width="512" height="342"></canvas>
 <div id="pad"><div class="l"><button data-k="up" style="grid-area:u">▲</button><button data-k="left" style="grid-area:a">◀</button><button data-k="down" style="grid-area:d">▼</button><button data-k="right" style="grid-area:b">▶</button></div>
 <div class="r"><button data-k="step" style="grid-area:s" id="bs">PASSO</button><button data-k="hit" style="grid-area:x" id="bx">SPADA</button></div></div>
@@ -417,4 +420,4 @@ if(location.hash==='#og'){alertBox=null;room=1;lia.sword=true;lia.x=748;lia.r=2;
   document.body.appendChild(d);document.getElementById('pad')?.remove();
 }
 </script>
-</body></html>
+<!--edu--><footer class="striscia"><a href="https://mariomele.github.io/edu/" aria-label="edu, tutti i giochi / all games" onclick="this.href='https://mariomele.github.io/edu/'+(lang==='en'?'en/':'')"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>edu</a><a href="https://mariomele.com/" rel="author">Mario Mele</a></footer><!--/edu--></body></html>

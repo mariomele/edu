@@ -8,7 +8,8 @@ The 118 element names and clues live in tools/elementi-en-raw.txt (same format a
 import pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-src = (ROOT / 'elementi/index.html').read_text()
+# tasto edu e firma li rimette tools/firma.py: lanciarlo dopo questo
+src = re.sub(r'<!--edu-->.*?<!--/edu-->', '', (ROOT / 'elementi/index.html').read_text(), flags=re.S)
 raw_en = (ROOT / 'tools/elementi-en-raw.txt').read_text().rstrip('\n')
 
 P = [
@@ -188,7 +189,7 @@ P = [
 ('content="Esplora, trova e colleziona tutti i 118 elementi, guarda gli atomi in 3D, accendi una stella e guida un reattore nucleare."',
  'content="Explore, find and collect all 118 elements, see atoms in 3D, light up a star and run a nuclear reactor."'),
 ('<meta property="og:url" content="https://mariomele.github.io/edu/elementi/">', '<meta property="og:url" content="https://mariomele.github.io/edu/elementi/en/">'),
-('content="https://mariomele.github.io/edu/elementi/og.png"', 'content="https://mariomele.github.io/edu/elementi/en/og.png"'),
+('content="https://mariomele.github.io/edu/elementi/og.png', 'content="https://mariomele.github.io/edu/elementi/en/og.png'),
 ('content="La tavola periodica colorata, con gli elementi come personaggi con gli occhi, accanto alla scritta Il Gioco degli Elementi."',
  'content="The colourful periodic table, with the elements as characters with eyes, next to the words The Elements Game."'),
 ('<meta property="og:locale" content="it_IT">\n<meta property="og:locale:alternate" content="en_US">',

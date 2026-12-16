@@ -15,7 +15,7 @@
 <meta property="og:title" content="The Elements Game">
 <meta property="og:description" content="Explore, find and collect all 118 elements, see atoms in 3D, light up a star and run a nuclear reactor.">
 <meta property="og:url" content="https://mariomele.github.io/edu/elementi/en/">
-<meta property="og:image" content="https://mariomele.github.io/edu/elementi/en/og.png">
+<meta property="og:image" content="https://mariomele.github.io/edu/elementi/en/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The colourful periodic table, with the elements as characters with eyes, next to the words The Elements Game.">
@@ -259,10 +259,17 @@ footer{padding:16px max(3vw,16px) 24px;color:var(--soft);font-size:14px;text-ali
 @media(max-width:760px){.fz,.rcr{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
-</head>
+<!--edu--><meta name="author" content="Mario Mele"><style>.casa-edu{display:flex;align-items:center;gap:10px;min-width:0}
+a.edu.edu.edu{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 12px;border:2px solid currentColor;border-radius:99px;color:var(--edu,inherit);font:700 16px/1 Fredoka,Nunito,sans-serif;text-decoration:none}
+a.edu.edu.edu svg{width:20px;height:20px;transform:none}
+a.edu.edu.edu:hover{background:color-mix(in srgb,currentColor 18%,transparent)}
+a.edu:focus-visible,.firma a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+p.firma.firma{display:block;margin:0;padding:12px 16px;text-align:center;font-weight:700;font-size:16px;line-height:1.5;max-width:none}
+p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){a.edu.edu.edu{padding:0}a.edu.edu.edu span{display:none}.casa-edu{flex:1 1 calc(100% - 160px)}.casa-edu~nav{order:3}}</style><!--/edu--></head>
 <body>
 <header class="top">
-  <a class="logo" href="#esplora"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="3"><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#3cc7f5"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#ff74c4" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#ffd84d" transform="rotate(-60 24 24)"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5a"/></svg><h1>The Elements Game</h1></a>
+  <!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/en/" aria-label="Back to edu, all the games" title="Back to edu, all the games"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>edu</span></a><!--/edu--><a class="logo" href="#esplora"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="3"><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#3cc7f5"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#ff74c4" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#ffd84d" transform="rotate(-60 24 24)"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5a"/></svg><h1>The Elements Game</h1></a><!--edu--></span><!--/edu-->
   <nav>
     <a href="#esplora" data-m="esplora">Explore</a>
     <a href="#caccia" data-m="caccia">Hunt <small id="cnt">0/118</small></a>
@@ -295,7 +302,7 @@ footer{padding:16px max(3vw,16px) 24px;color:var(--soft);font-size:14px;text-ali
   <section class="lp" id="gm0" hidden><div class="lpc" id="gop"></div></section>
   <section class="lp" id="in0" hidden><div class="lpc" id="iop"></div></section>
 </main>
-<footer>Temperatures at normal pressure. For the heaviest elements some values are estimates and many have never been measured.</footer>
+<footer>Temperatures at normal pressure. For the heaviest elements some values are estimates and many have never been measured.<!--edu--><p class="firma">A project by <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
 <dialog id="dlg" aria-label="Element card"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>

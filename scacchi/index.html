@@ -8,14 +8,17 @@
 <meta property="og:title" content="Scacchi d'Arme · Chess at Arms">
 <meta property="og:description" content="Scacchi animati in bianco e nero: fanti, torri, cavalieri a cavallo, maghi e re che combattono a ogni cattura. Gioca col Bianco o col Nero, in italiano o in inglese.">
 <meta property="og:url" content="https://mariomele.github.io/edu/scacchi/">
-<meta property="og:image" content="https://mariomele.github.io/edu/scacchi/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mariomele.github.io/edu/scacchi/og.png?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A chess game against the computer drawn in black-and-white pixels inside an old desktop window with a menu bar, in Italian and English. The pieces are a medieval army: foot soldiers, stone towers, knights on horseback, bishops, a sorceress queen and a bearded king, who walk to their squares and fight when they capture. You can play White or Black, with optional medieval background music. Also called animated chess, combat chess, retro 1-bit chess.">
 <style>
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center;background:#fff repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/2px 2px}
-canvas{display:block;width:min(calc(100vw - 8px),calc((100dvh - 8px)*var(--ar,1.497)));aspect-ratio:var(--ar,1.497);touch-action:manipulation;-webkit-tap-highlight-color:transparent;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer}
-</style></head><body>
+canvas{display:block;width:min(calc(100vw - 8px),calc((100dvh - 44px)*var(--ar,1.497)));aspect-ratio:var(--ar,1.497);touch-action:manipulation;-webkit-tap-highlight-color:transparent;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer}
+</style><!--edu--><link rel="apple-touch-icon" href="https://mariomele.github.io/edu/scacchi/apple-touch-icon.png"><!--/edu--><!--edu--><meta name="author" content="Mario Mele"><style>body{padding-bottom:36px;box-sizing:border-box}
+.striscia{position:fixed;z-index:5;left:0;right:0;bottom:0;height:36px;box-sizing:border-box;display:flex;justify-content:space-between;background:#fff;border-top:2px solid #000;font:bold 14px/1 Geneva,Verdana,sans-serif}
+.striscia a{display:flex;align-items:center;gap:6px;padding:0 14px;color:#000;text-decoration:none;touch-action:manipulation}
+.striscia a:hover,.striscia a:focus-visible{background:#000;color:#fff;outline:none}</style><!--/edu--></head><body>
 <canvas id="c" width="512" height="342"></canvas>
 <script>
 // ===== Motore scacchi =====  case: sq = rank*8+file, rank 0 = prima traversa del Bianco
@@ -159,7 +162,7 @@ const P=(u,v)=>{if(view==='2d')return[CX3+(u-4)*Q2,CY2+(4-v)*Q2,Q2];[u,v]=R(u,v)
 // finestra: orizzontale 512×342 come il Mac; sul telefono in verticale diventa stretta e alta
 function layout(){
   const port=innerWidth<innerHeight&&location.hash!=='#og';
-  W=port?400:512;H=port?Math.max(342,Math.min(620,Math.round(W*(innerHeight-8)/(innerWidth-8)))):342;
+  W=port?400:512;H=port?Math.max(342,Math.min(620,Math.round(W*(innerHeight-44)/(innerWidth-8)))):342;
   for(const c of[cv,g.canvas,ux.canvas]){c.width=W;c.height=H;}
   document.documentElement.style.setProperty('--ar',W/H);
   const top=39,bot=H-22;CX3=W/2;Z3=Math.min(1,W/512);CY3=(top+bot)/2+(192-179.5)*Z3; // 179.5: centro area nella finestra classica
@@ -756,4 +759,4 @@ if(location.hash==='#test'){
   console.log('perft',res,res.start3===8902&&res.kiwi1===48&&res.kiwi2===2039&&res.kiwi3===97862?'OK':'ERRORE');
 }
 </script>
-</body></html>
+<!--edu--><footer class="striscia"><a href="https://mariomele.github.io/edu/" aria-label="edu, tutti i giochi / all games" onclick="this.href='https://mariomele.github.io/edu/'+(lang==='en'?'en/':'')"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>edu</a><a href="https://mariomele.com/" rel="author">Mario Mele</a></footer><!--/edu--></body></html>

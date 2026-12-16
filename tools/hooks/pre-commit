@@ -1,0 +1,8 @@
+#!/bin/sh
+# Ferma il commit se a una pagina mancano tasto edu o firma, o a un'immagine social la fascia.
+# Controlla ciò che si sta per salvare, non i file ancora in lavorazione. Si attiva con: git config core.hooksPath tools/hooks
+d=$(mktemp -d) || exit 1
+trap 'rm -rf "$d"' EXIT
+git checkout-index -a --prefix="$d/" || exit 1
+[ -f "$d/tools/firma.py" ] || exit 0
+python3 -B "$d/tools/firma.py" --check

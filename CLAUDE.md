@@ -1,0 +1,30 @@
+# edu: regole per ogni modifica
+
+Sito pubblico: https://mariomele.github.io/edu/. Pagine singole, italiano + `en/`.
+
+In ogni app ci sono sempre, e non si tolgono:
+- il tasto con la casetta che torna alla home edu, nella stessa lingua;
+- in fondo, «Un progetto di Mario Mele» / «A project by Mario Mele», con link a https://mariomele.com/;
+- favicon, icona per il telefono, immagine social (OG) 1200x630 con la fascia della firma in basso.
+
+Li mettono gli script, non si scrivono a mano. Il pezzo fra `<!--edu-->` e `<!--/edu-->` si riscrive da solo.
+
+## Dopo aver cambiato o rigenerato un'app
+`python3 tools/firma.py`. Vale anche se la pagina arriva da una cartella fuori da edu (Bit, Candor, Cipolla, Scacchi): copiarla cancella tasto e firma, lo script li rimette.
+`elementi/en` e `particelle/en` si generano con `tools/elementi_en.py` e `tools/particelle_en.py`: prima quelli, poi `firma.py`.
+
+## App nuova
+1. Cartella con `index.html` (e `en/index.html`), un `<footer>`, `favicon.svg`, `apple-touch-icon.png` 180x180, `og.png` con gli ultimi 48 pixel in basso liberi.
+2. `tools/firma.py`: aggiungerla a `LOGO` (davanti a cosa va il tasto) o a `CANVAS` se è a tutto schermo.
+3. `tools/og.py`: colori della fascia in `FASCIA`.
+4. `tools/home.py`: copertina e scheda in `P`, e un posto su uno scaffale in `S`, in italiano e in inglese.
+5. Lanciare `python3 tools/home.py`, `python3 tools/og.py`, `python3 tools/firma.py`.
+
+La home non si modifica a mano: la scrive `tools/home.py`.
+
+## Immagine social cambiata
+`python3 tools/og.py <app>`, poi alzare `OGV` in `tools/firma.py` e rilanciarlo (per la home, il `?v=` in `tools/home.py`).
+
+## Prima di salvare
+`python3 tools/firma.py --check` dice che cosa manca. Lo fa anche il pre-commit, che blocca il commit: correggere, mai saltarlo con `--no-verify`. In una copia nuova della repo: `git config core.hooksPath tools/hooks`.
+Più chat possono lavorare qui insieme: nel commit solo i propri file. Pubblicare (push) solo con l'ok dell'utente.
