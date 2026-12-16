@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Giochi matematici · in due e da soli</title>
-<meta name="description" content="Giochi matematici per due persone, con carta e penna o su questo schermo, e giochi da soli in cui la matematica batte l'intuito.">
+<meta name="description" content="Giochi matematici per due persone o contro il computer, con carta e penna o su questo schermo, e giochi da soli in cui la matematica batte l'intuito.">
 <meta name="theme-color" content="#fbfaf4">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -125,6 +125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* shared board pieces (each game draws inside .foglio svg) */
 .mano{filter:url(#mano)}
+.mano.righe{filter:url(#mano-righe)}
 .hit{stroke:transparent;fill:transparent;cursor:pointer}
 .mossa{cursor:pointer;outline:none}
 .mossa:focus-visible .ghost{opacity:.6;stroke-width:4}
@@ -152,7 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scritta{font-family:var(--font-display);stroke:none;text-anchor:middle;dominant-baseline:central}
 
 /* solo games: no scoreboard, their controls live inside the sheet */
-.solo .gioc,.solo #t-azzera{display:none}
+.solo .gioc,.solo #t-azzera,.solo .avversario{display:none}
 .solo .tabellone{grid-template-columns:minmax(0,1fr)}
 .solo .timbro{top:auto;bottom:14px}
 .pannello{display:grid;gap:var(--space-md);margin-top:var(--space-md)}
@@ -165,6 +166,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .schede{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:var(--space-md)}
 .schede button{border:2px solid var(--line);background:var(--sheet);border-radius:99px;padding:6px 14px;font-weight:800;min-height:40px}
 .schede button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+.avversario{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-lg)}
+.avversario .schede{margin-bottom:var(--space-sm)}
+.gioc.attivo.pc .nome::after{content:"pensa"}
+.chiama:read-only{border-bottom-color:transparent;cursor:default}
 .grande{font:400 clamp(24px,3.4vw,32px)/1.15 var(--font-display);margin:0}
 .spiega{border-left:4px solid var(--p2);padding-left:var(--space-md)}
 .barra{--c:var(--p1);display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.2em;gap:var(--space-sm);align-items:center;font-size:15px}
@@ -204,6 +209,8 @@ footer p{margin:0 0 var(--space-xs)}
 <!-- the "bad drawing" pen: a tiny wobble applied to every drawn line -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="mano"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
+  <!-- same pen for groups that may hold one straight line: its box has no height, and a filter sized on the box would draw nothing -->
+  <filter id="mano-righe" filterUnits="userSpaceOnUse" x="-20" y="-20" width="460" height="540"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter>
 </svg>
 
 <nav class="bar" aria-label="Percorso"><div class="wrap"><a href="../">edu</a><span>/</span><a href="#" id="home-link">Giochi matematici</a></div></nav>
@@ -213,12 +220,12 @@ footer p{margin:0 0 var(--space-xs)}
     <header class="hero">
       <h1>Giochi matematici</h1>
       <svg class="sotto mano" viewBox="0 0 420 18" aria-hidden="true"><path d="M4 12 C 90 4, 180 16, 270 8 S 380 6, 416 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
-      <p>Giochi matematici in due, con un foglio a quadretti e una penna oppure con questo schermo passato di mano in mano. E giochi da fare da soli, in cui la matematica batte l'intuito. Regole che si spiegano in un minuto, idee che durano molto di più.</p>
+      <p>Giochi matematici in due, con un foglio a quadretti e una penna oppure con questo schermo passato di mano in mano. Se sei da solo, l'avversario lo fa il computer. E giochi da fare da soli, in cui la matematica batte l'intuito. Regole che si spiegano in un minuto, idee che durano molto di più.</p>
       <p class="nota">I giochi in due sono ispirati al libro <cite>Math Games with Bad Drawings</cite> di Ben Orlin. I disegni sono storti apposta.</p>
     </header>
 
     <section class="sezione" aria-labelledby="h-giochi">
-      <h2 id="h-giochi">In due</h2>
+      <h2 id="h-giochi">In due, o contro il computer</h2>
       <ul class="giochi" id="lista"></ul>
     </section>
 
@@ -233,6 +240,20 @@ footer p{margin:0 0 var(--space-xs)}
     <div class="testa">
       <h1 id="t-nome" tabindex="-1"></h1>
       <a href="#">← Tutti i giochi</a>
+    </div>
+    <div class="avversario" id="t-avv">
+      <div class="schede" role="group" aria-label="Avversario">
+        <button type="button" data-k="cpu" data-v="">In due</button>
+        <button type="button" data-k="cpu" data-v="1">Contro il computer</button>
+      </div>
+      <div class="schede" role="group" aria-label="Chi sei" data-solo-cpu>
+        <button type="button" data-k="io" data-v="0">Sono Blu, comincio io</button>
+        <button type="button" data-k="io" data-v="1">Sono Rosso, comincia lui</button>
+      </div>
+      <div class="schede" role="group" aria-label="Livello del computer" data-solo-cpu>
+        <button type="button" data-k="facile" data-v="1">Facile</button>
+        <button type="button" data-k="facile" data-v="">Difficile</button>
+      </div>
     </div>
     <div class="tabellone" aria-label="Tabellone">
       <div class="gioc" id="g0"><span class="nome"><i></i><input class="chiama" id="n0" value="Blu" maxlength="14" spellcheck="false" autocomplete="off" aria-label="Nome del giocatore blu"></span><span class="pt" hidden></span><span class="vit">vittorie <b>0</b></span></div>
@@ -262,6 +283,8 @@ footer p{margin:0 0 var(--space-xs)}
  * A game is { id, nome, frase, chips:[], disegno:'<svg…>', regole:[], perche, avvio(svgRoot, ui) }.
  * Optional opzioni:[{id,testo}] become checkboxes; avvio gets them as opz[id] = true/false.
  * ui: turno(0|1), dici(testo), punti([a,b]), fine(testo: 'Vince Blu!' | 'Vince Rosso!' | 'Pareggio!'). Players: 0 = Blu, 1 = Rosso.
+ * avvio returns pensa(facile): plays one step (a move, a die roll, half a turn) for the player whose turn it is. The page calls it
+ * when the computer is that player, again and again until the turn passes.
  * Solo games set solo:true (no scoreboard) and invito:'first headline'; they use ui.titolo(testo), ui.dici, ui.fine(stamp text)
  * and put their HTML controls in svg.parentNode (the sheet), built with H(). */
 window.GIOCHI = [];
@@ -285,6 +308,13 @@ window.H = (tag, props = {}, parent) => {
   const n = Object.assign(document.createElement(tag), props);
   if (parent) parent.appendChild(n);
   return n;
+};
+/* the computer's choice: the move with the best voto(move), at random among equals. On the easy level 2 moves in 5 are random */
+window.migliore = (mosse, voto, facile) => {
+  if (facile && Math.random() < .4) return mosse[caso(0, mosse.length - 1)];
+  let top = -Infinity, buone = [];
+  for (const m of mosse) { const v = voto(m); if (v > top) { top = v; buone = []; } if (v === top) buone.push(m); }
+  return buone[caso(0, buone.length - 1)];
 };
 /* random integer in [a, b] and a shuffled copy, shared by the solo games */
 window.caso = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -320,62 +350,82 @@ let attuale = null;
 const CHIAVE = 'giochi-da-quaderno-vittorie';
 const vittorie = (() => { try { return JSON.parse(localStorage.getItem(CHIAVE)) || {}; } catch { return {}; } })();
 const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(vittorie)); } catch {} };
-const mostraVittorie = () => [0, 1].forEach(i => $('g' + i).querySelector('.vit b').textContent = (vittorie[attuale?.id] || [0, 0])[i]);
+// the opponent: modo.cpu '' = two people; modo.io = the human's colour. Games against the computer keep their own wins
+const modo = { cpu: '', io: '0', facile: '1' };
+const pc = () => modo.cpu && attuale && !attuale.solo ? 1 - modo.io : -1;
+const chiaveVit = () => attuale.id + (pc() < 0 ? '' : ':cpu' + pc());
+let pensa = null, finita = false, orologio = 0;
+// if it is the computer's turn, lock the sheet and play one step after a short pause
+function computer() {
+  clearTimeout(orologio);
+  const suo = !finita && pc() === turnoOra;
+  $('foglio').inert = suo;
+  if (suo) orologio = setTimeout(() => { pensa(!!modo.facile); computer(); }, 800);
+}
+const mostraVittorie = () => [0, 1].forEach(i => $('g' + i).querySelector('.vit b').textContent = (attuale && vittorie[chiaveVit()] || [0, 0])[i]);
 const stato = (cls, testo) => { $('t-stato').className = 'stato ' + cls; $('t-stato').querySelector('strong').textContent = testo; };
 // player names: typed in the scoreboard, kept on this device, used by every game through NOMI
 const DEF = ['Blu', 'Rosso'], CHIAVE_NOMI = 'giochi-da-quaderno-nomi';
 let turnoOra = 0;
 try { const n = JSON.parse(localStorage.getItem(CHIAVE_NOMI)); if (Array.isArray(n)) n.forEach((v, i) => { if (i < 2 && typeof v === 'string' && v.trim()) NOMI[i] = v.trim().slice(0, 14); }); } catch {}
+const scritti = [...NOMI];  // the names people typed; NOMI also holds "Computer" while it plays
+const misura = el => el.size = Math.max(el.value.length, 3);
+const mettiNomi = () => [0, 1].forEach(i => { const el = $('n' + i), lui = i === pc(); el.value = NOMI[i] = lui ? 'Computer' : scritti[i]; el.readOnly = lui; misura(el); $('g' + i).classList.toggle('pc', lui); });
+const diChi = p => p === pc() ? 'Il computer pensa…' : 'Tocca a ' + NOMI[p];
 [0, 1].forEach(i => {
-  const el = $('n' + i), misura = () => el.size = Math.max(el.value.length, 3);
-  el.value = NOMI[i]; misura();
+  const el = $('n' + i);
   el.addEventListener('input', () => {
-    NOMI[i] = el.value.trim() || DEF[i]; misura();
-    try { localStorage.setItem(CHIAVE_NOMI, JSON.stringify(NOMI)); } catch {}
-    if (!$('t-stato').classList.contains('fine')) stato('p' + turnoOra, 'Tocca a ' + NOMI[turnoOra]);
+    NOMI[i] = scritti[i] = el.value.trim() || DEF[i]; misura(el);
+    try { localStorage.setItem(CHIAVE_NOMI, JSON.stringify(scritti)); } catch {}
+    if (!$('t-stato').classList.contains('fine')) stato('p' + turnoOra, diChi(turnoOra));
   });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === 'Escape') el.blur(); });
-  el.addEventListener('blur', () => { if (!el.value.trim()) { el.value = DEF[i]; misura(); } });
+  el.addEventListener('blur', () => { if (!el.value.trim()) { el.value = DEF[i]; misura(el); } });
 });
 const ui = {
   turno(p) {
     turnoOra = p;
-    stato('p' + p, 'Tocca a ' + NOMI[p]);
+    stato('p' + p, diChi(p));
     [0, 1].forEach(i => $('g' + i).classList.toggle('attivo', i === p));
     $('foglio').firstChild?.setAttribute('data-turno', p);
+    computer();
   },
   dici(s) { $('t-msg').textContent = s; },
   titolo(s) { stato('p0', s); },
   punti(pt) { [0, 1].forEach(i => { const el = $('g' + i).querySelector('.pt'); el.hidden = false; el.textContent = pt[i]; }); },
   fine(s) {
+    finita = true; computer();
     // shortcut: the winner is read from the text ("Vince Blu!"); a text naming nobody is a draw
     const w = attuale.solo ? -1 : [0, 1].find(i => s === `Vince ${NOMI[i]}!`) ?? -1;
     stato('fine', s);
     [0, 1].forEach(i => { $('g' + i).classList.remove('attivo'); $('g' + i).classList.toggle('vince', i === w); });
     $('foglio').firstChild?.removeAttribute('data-turno');
     if (w >= 0 || attuale.solo) {
-      if (w >= 0) { (vittorie[attuale.id] ??= [0, 0])[w]++; salva(); mostraVittorie(); }
+      if (w >= 0) { (vittorie[chiaveVit()] ??= [0, 0])[w]++; salva(); mostraVittorie(); }
       const t = document.createElement('div'); t.className = 'timbro'; t.style.setProperty('--c', `var(--p${w >= 0 ? w + 1 : 2})`); t.textContent = s;
       $('foglio').appendChild(t);
     }
     $('t-ricomincia').classList.add('forte'); $('t-ricomincia').textContent = 'Un\'altra partita';
   }
 };
-$('t-azzera').addEventListener('click', () => { if (attuale) { delete vittorie[attuale.id]; salva(); mostraVittorie(); } });
+$('t-azzera').addEventListener('click', () => { if (attuale) { delete vittorie[chiaveVit()]; salva(); mostraVittorie(); } });
 function avvia(g) {
   $('foglio').innerHTML = ''; $('t-msg').textContent = '';
+  finita = false; mettiNomi();
+  document.querySelectorAll('#t-avv button').forEach(x => x.setAttribute('aria-pressed', modo[x.dataset.k] === x.dataset.v));
+  document.querySelectorAll('[data-solo-cpu]').forEach(x => x.hidden = !modo.cpu);
   [0, 1].forEach(i => { $('g' + i).classList.remove('vince'); $('g' + i).querySelector('.pt').hidden = true; });
   mostraVittorie();
   $('t-ricomincia').classList.remove('forte'); $('t-ricomincia').textContent = 'Ricomincia';
   const svg = S('svg', { viewBox: g.viewBox, role: 'group', 'aria-label': 'Tavolo di gioco: ' + g.nome }, $('foglio'));
   $('tavolo').classList.toggle('solo', !!g.solo);
   if (g.solo) { [0, 1].forEach(i => $('g' + i).classList.remove('attivo')); ui.titolo(g.invito || ''); } else ui.turno(0);
-  g.avvio(svg, ui, Object.fromEntries([...$('t-opz').querySelectorAll('input')].map(i => [i.name, i.checked])));
+  pensa = g.avvio(svg, ui, Object.fromEntries([...$('t-opz').querySelectorAll('input')].map(i => [i.name, i.checked])));
 }
 function rotta() {
   const g = GIOCHI.find(x => x.id === location.hash.slice(1));
   $('indice').hidden = !!g; $('tavolo').hidden = !g;
-  if (!g) { attuale = null; document.title = 'Giochi matematici · in due e da soli'; return; }
+  if (!g) { attuale = null; clearTimeout(orologio); document.title = 'Giochi matematici · in due e da soli'; return; }
   attuale = g;
   document.title = g.nome + ' · Giochi matematici';
   $('t-nome').textContent = g.nome;
@@ -388,6 +438,7 @@ function rotta() {
   avvia(g);
   scrollTo(0, 0); $('t-nome').focus({ preventScroll: true });
 }
+$('t-avv').addEventListener('click', e => { const { k, v } = e.target.dataset; if (k && modo[k] !== v) { modo[k] = v; avvia(attuale); } });
 $('t-ricomincia').addEventListener('click', () => attuale && avvia(attuale));
 addEventListener('hashchange', rotta);
 rotta();

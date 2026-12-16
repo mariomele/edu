@@ -9,12 +9,34 @@
   }).filter(Boolean);
   const t = [[null,null,null],[null,'n',0],[null,null,null]];
   console.assert(JSON.stringify(arrivi(t, 1, 1).sort()) === JSON.stringify([[0,0],[0,1],[0,2],[1,0],[2,0],[2,1],[2,2]].sort()), 'neutrone: scivola fino in fondo');
+  const tutti = (b, v) => b.flatMap((row, r) => row.flatMap((x, c) => x === v ? [[r, c]] : []));
+  const sposta = (b, [r, c], [rr, cc]) => { b[rr][cc] = b[r][c]; b[r][c] = null; };
+  const casa = p => p ? 0 : N - 1;
+  // every move of one of p's pieces: [from, to]
+  const spinte = (b, p) => tutti(b, p).flatMap(da => arrivi(b, ...da).map(a => [da, a]));
+  // p to move, neutron first: 1 wins, -1 loses, 0 unknown, looking prof whole turns ahead
+  function esito(b, p, prof) {
+    const n = tutti(b, 'n')[0], vie = arrivi(b, ...n);
+    if (!vie.length) return -1;
+    if (vie.some(([r]) => r === casa(p))) return 1;
+    const buone = vie.filter(([r]) => r !== casa(1 - p));
+    if (!buone.length) return -1;
+    if (!prof) return 0;
+    let top = -1;
+    for (const v of buone) {
+      sposta(b, n, v);
+      for (const [da, a] of spinte(b, p)) { sposta(b, da, a); top = Math.max(top, -esito(b, 1 - p, prof - 1)); sposta(b, a, da); if (top === 1) break; }
+      sposta(b, v, n);
+      if (top === 1) break;
+    }
+    return top;
+  }
 
   GIOCHI.push({
     id: 'neutrone',
     nome: 'Neutrone',
     frase: 'Spingi la pallina grigia verso casa tua. Ogni pezzo corre fino a sbattere.',
-    chips: ['2 giocatori', '10 minuti', 'strategia', 'blocchi'],
+    chips: ['1 o 2 giocatori', '10 minuti', 'strategia', 'blocchi'],
     disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><g class="matita" stroke-width="2"><rect x="20" y="5" width="80" height="80"/><path d="M36 5V85M52 5V85M68 5V85M84 5V85M20 21H100M20 37H100M20 53H100M20 69H100"/></g><g stroke-width="4" style="fill:none">${[28,44,60,76,92].map(x=>`<circle class="c1" cx="${x}" cy="13" r="5"/><circle class="c0" cx="${x}" cy="77" r="5"/>`).join('')}</g><circle cx="60" cy="45" r="6" style="fill:var(--soft)"/></svg>`,
     regole: [
       'Blu ha cinque pezzi in basso, Rosso cinque in alto, il neutrone (grigio) sta al centro.',
@@ -109,6 +131,25 @@
       function chiudi(w, perche) { finito = true; ui.fine(`Vince ${NOMI[w]}!`); ui.dici(perche); disegna(); }
       ui.dici(`Prima mossa: ${NOMI[0]} muove solo un pezzo. Tocca un tuo pezzo, poi dove arriva.`);
       disegna();
+      let piano = null;                            // the piece move chosen together with the neutron's
+      return facile => {
+        if (fase === 'neutrone') {
+          const n = trova('n'), turni = arrivi(b, ...n).flatMap(v => {
+            if (v[0] === 0 || v[0] === N - 1) return [[v, null]];
+            sposta(b, n, v); const l = spinte(b, p).map(m => [v, m]); sposta(b, v, n); return l;
+          });
+          const [v, m] = migliore(turni, ([v, m]) => {
+            if (!m) return v[0] === casa(p) ? 2 : -2;
+            sposta(b, n, v); sposta(b, ...m);
+            const e = -esito(b, 1 - p, 1);
+            sposta(b, m[1], m[0]); sposta(b, v, n);
+            return e;
+          }, facile);
+          piano = m; scelto = n; return muovi(...v);
+        }
+        const [da, a] = piano || migliore(spinte(b, p), () => 0);
+        piano = null; scelto = da; muovi(...a);
+      };
     }
   });
 })();

@@ -45,12 +45,35 @@
     for (let c = 0; c < 4; c++) b[2][c] = 0;
     console.assert(manca(b, 0) === N - 4, 'hex: quattro già messi');
   }
+  // how good each empty hex is for p, who moves: share of 1200 randomly filled boards won by p when that hex is p's
+  function valori(b, p) {
+    const vuoti = b.flatMap((row, r) => row.flatMap((v, c) => v === null ? [r * N + c] : [])), vinte = {}, volte = {};
+    for (const i of vuoti) vinte[i] = volte[i] = 0;
+    const meta = Math.ceil(vuoti.length / 2), t = b.map(row => [...row]);
+    for (let g = 0; g < 1200; g++) {
+      const ordine = mescola(vuoti);
+      ordine.forEach((i, k) => t[Math.floor(i / N)][i % N] = k < meta ? p : 1 - p);
+      const w = collega(t, p) ? 1 : 0;
+      for (const i of ordine.slice(0, meta)) { volte[i]++; vinte[i] += w; }
+    }
+    return i => vinte[i] / (volte[i] || 1);
+  }
+  // the other half of a "bridge" of p that the opponent's hex [r, c] has just broken into, or null
+  function ponte(b, p, r, c) {
+    const mia = ([rr, cc]) => b[rr]?.[cc] === p || (p === 0 ? rr >= 0 && rr < N && (cc < 0 || cc >= N) : cc >= 0 && cc < N && (rr < 0 || rr >= N));
+    const intorno = VICINI.map(([dr, dc]) => [r + dr, c + dc]);
+    return intorno.find(([rr, cc]) => b[rr]?.[cc] === null && intorno.filter(([a, d]) => VICINI.some(([dr, dc]) => a + dr === rr && d + dc === cc)).every(mia)) || null;
+  }
+  {
+    const b = Array.from({ length: N }, () => Array(N).fill(null)); b[3][4] = 1; b[5][3] = 1; b[4][3] = 0;
+    console.assert(ponte(b, 1, 4, 3)?.join() === '4,4' && ponte(b, 0, 4, 3) === null, 'hex: ponte da chiudere');
+  }
 
   GIOCHI.push({
     id: 'hex',
     nome: 'Hex',
     frase: 'Esagoni a rombo: Blu unisce i lati sinistro e destro, Rosso quelli sopra e sotto.',
-    chips: ['2 giocatori', '10 minuti', 'topologia', 'niente pareggi'],
+    chips: ['1 o 2 giocatori', '10 minuti', 'topologia', 'niente pareggi'],
     disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><g stroke-width="2.5" stroke-linejoin="round">${[[0,0,0],[0,1,null],[0,2,1],[1,0,null],[1,1,0],[1,2,1],[2,0,1],[2,1,0],[2,2,null]].map(([r,c,p])=>{const x=30+c*24+r*12,y=22+r*21;return `<path class="inchiostro" style="fill:var(--${p===0?'p1':p===1?'p2':'sheet'})" d="M${x} ${y-14}l12 7v14l-12 7l-12-7v-14z"/>`}).join('')}</g></svg>`,
     regole: [
       'Il tavolo è un rombo di 9 × 9 esagoni. A turno, ognuno colora un esagono libero.',
@@ -122,6 +145,15 @@
       }
       ui.dici(`${NOMI[0]}: da sinistra a destra.`);
       disegna();
+      return facile => {
+        const vuoti = b.flatMap((row, r) => row.flatMap((v, c) => v === null ? [[r, c]] : []));
+        if (opz.scambio && !mosse) return gioca(caso(2, 6), 1);        // a first hex not worth swapping
+        if (opz.scambio && mosse === 1 && p === 1 && ultima[1] > 1 && ultima[1] < N - 2) return scambia();
+        const chiude = q => vuoti.find(([r, c]) => { b[r][c] = q; const si = collega(b, q); b[r][c] = null; return si; });
+        const urgente = chiude(p) || chiude(1 - p) || (ultima && ponte(b, p, ...ultima));
+        const v = valori(b, p);
+        gioca(...migliore(vuoti, q => q === urgente || urgente && q.join() === urgente.join() ? 9 : v(q[0] * N + q[1]), facile));
+      };
     }
   });
 })();

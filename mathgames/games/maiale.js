@@ -3,7 +3,7 @@ GIOCHI.push({
   id: 'maiale',
   nome: 'Maiale',
   frase: 'Tira il dado quanto vuoi, ma se esce 1 perdi tutto il turno. Primo a 100.',
-  chips: ['2 giocatori', '10 minuti', 'probabilità', 'rischio'],
+  chips: ['1 o 2 giocatori', '10 minuti', 'probabilità', 'rischio'],
   disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><rect x="32" y="18" width="54" height="54" rx="10" class="inchiostro" stroke-width="3" style="fill:var(--sheet)"/><g style="fill:var(--p2)"><circle cx="46" cy="32" r="5"/><circle cx="59" cy="45" r="5"/><circle cx="72" cy="58" r="5"/></g></svg>`,
   regole: [
     'Al tuo turno tira il dado quante volte vuoi: i numeri usciti si sommano nel punteggio del turno.',
@@ -49,5 +49,10 @@ GIOCHI.push({
       p = 1 - p; ui.turno(p); ultimo = null; disegna();
     }
     ui.punti(tot); disegna();
+    // Todd Neller's rule of thumb: near the end roll to win, otherwise hold at about 21, a bit more when behind. Easy: holds too early
+    return facile => {
+      const soglia = facile ? 10 : Math.max(...tot) >= 71 ? OBI : 21 + Math.round((tot[1 - p] - tot[p]) / 8);
+      turno && turno >= soglia ? tieni() : tira();
+    };
   }
 });

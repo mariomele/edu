@@ -4,12 +4,42 @@
   const riga = a => LINEE.find(([x, y, z]) => a[x] !== null && a[x] !== 'pari' && a[x] === a[y] && a[y] === a[z]) || null;
   const tris = a => { const l = riga(a); return l ? a[l[0]] : null; };
   console.assert(tris([1,1,1,null,0,0,null,null,null]) === 1 && tris(Array(9).fill(null)) === null && tris(['pari','pari','pari',0,0,1,1,1,0]) === null, 'tris: righe');
+  // how promising a 3x3 board is for p: lines still open, worth more with two marks
+  const conta = (a, p) => {
+    let s = 0;
+    for (const l of LINEE) {
+      let io = 0, lui = 0;
+      for (const i of l) { if (a[i] === p) io++; else if (a[i] !== null) { if (a[i] === 'pari') io = lui = 9; else lui++; } }
+      if (!lui) s += io * io; else if (!io) s -= lui * lui;
+    }
+    return s;
+  };
+  const libere = (cell, big, dove) => (dove >= 0 ? [dove] : [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(b => big[b] === null)).flatMap(b => cell[b].flatMap((v, k) => v === null ? [[b, k]] : []));
+  // value of the position after p plays [b, k], looking prof half-moves further (negamax with alpha-beta)
+  function prova(cell, big, b, k, p, prof, a, z) {
+    cell[b][k] = p;
+    const w = tris(cell[b]); big[b] = w !== null ? w : cell[b].every(v => v !== null) ? 'pari' : null;
+    let v;
+    if (riga(big)) v = 1000 + prof;
+    else if (big.every(x => x !== null)) v = 0;
+    else if (!prof) { v = conta(big, p) * 12; for (let i = 0; i < 9; i++) if (big[i] === null) v += conta(cell[i], p); }
+    else {
+      let top = -Infinity, al = -z;
+      for (const [bb, kk] of libere(cell, big, big[k] === null ? k : -1)) {
+        top = Math.max(top, prova(cell, big, bb, kk, 1 - p, prof - 1, al, -a)); al = Math.max(al, top);
+        if (al >= -a) break;
+      }
+      v = -top;
+    }
+    cell[b][k] = null; big[b] = null;
+    return v;
+  }
 
   GIOCHI.push({
     id: 'tris-definitivo',
     nome: 'Tris definitivo',
     frase: 'Un tris fatto di nove tris. Dove giochi tu decide dove gioca l\'altro.',
-    chips: ['2 giocatori', '15 minuti', 'frattali', 'strategia'],
+    chips: ['1 o 2 giocatori', '15 minuti', 'frattali', 'strategia'],
     disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><g class="inchiostro" stroke-width="3" stroke-linecap="round"><path d="M47 5V85M73 5V85M20 32H100M20 58H100"/></g><g class="matita" stroke-width="1.5" style="stroke:var(--soft)"><path d="M29 8V29M38 8V29M23 15H44M23 22H44M82 34V55M91 34V55M76 41H97M76 48H97"/></g><g stroke-width="3" stroke-linecap="round" style="fill:none"><path class="c0" d="M52 37L68 53M68 37L52 53"/><circle class="c1" cx="34" cy="72" r="8"/></g></svg>`,
     regole: [
       'Il tavolo è un grande tris, e in ognuna delle sue nove caselle c\'è un piccolo tris. Blu gioca le X, Rosso le O.',
@@ -91,6 +121,7 @@
       }
       ui.dici('Prima mossa: libera, dove vuoi. Passando su una casellina vedi dove manderai l\'avversario.');
       disegna();
+      return facile => gioca(...migliore(libere(cell, big, dove), ([b, k]) => prova(cell, big, b, k, p, 3, -Infinity, Infinity), facile));
     }
   });
 })();

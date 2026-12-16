@@ -66,7 +66,7 @@
     id: 'polpo-quadrato',
     nome: 'Polpo quadrato',
     frase: 'Ogni mossa è un quadratino con due tentacoli. Chiudi più territorio dell\'altro.',
-    chips: ['2 giocatori', '15 minuti', 'territorio', 'aree'],
+    chips: ['1 o 2 giocatori', '15 minuti', 'territorio', 'aree'],
     disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><g class="inchiostro">${[15,45,75,105].flatMap(x=>[15,45,75].map(y=>`<circle cx="${x}" cy="${y}" r="3"/>`)).join('')}</g><g stroke-width="4" stroke-linecap="round" style="fill:none"><path class="c0" d="M15 45H45V75H15ZM15 45V15M45 75H75"/><path class="c1" d="M75 15H105V45H75ZM75 15V45M105 45V75M75 15H45"/></g></svg>`,
     regole: [
       'La griglia ha 9 × 9 puntini. A turno, ognuno disegna un polpo quadrato del suo colore.',
@@ -125,9 +125,9 @@
       let p = 0, cella = null, presi = [], finito = false;
 
       const libera = e => lin[e] === undefined;
-      const usabile = e => libera(e) || (opz.mie && lin[e] === p);
+      const usabile = (e, q = p) => libera(e) || (opz.mie && lin[e] === q);
       // a move must add at least one new line, or the variant would never end
-      const valida = (r, c) => quadrato(r, c).every(usabile) && tentacoli(r, c).filter(usabile).length >= 2 &&
+      const valida = (r, c, q = p) => quadrato(r, c).every(e => usabile(e, q)) && tentacoli(r, c).filter(e => usabile(e, q)).length >= 2 &&
         (quadrato(r, c).some(libera) || tentacoli(r, c).some(libera));
       const nuovo = () => quadrato(...cella).some(libera) || presi.some(libera);
 
@@ -194,18 +194,63 @@
 
         cella = null; presi = [];
         const pt = aggiorna();
-        let ancora = false;
-        for (let r = 0; r < C && !ancora; r++) for (let c = 0; c < C && !ancora; c++) ancora = valida(r, c);
-        if (!ancora) {
+        // with the variant one player can be stuck while the other still has moves: then the turn comes back
+        const puo = q => Array.from({ length: C * C }, (_, i) => i).some(i => valida(Math.floor(i / C), i % C, q)), salta = !puo(1 - p);
+        if (salta && !puo(p)) {
           finito = true; disegnaScelta();
           ui.fine(pt[0] === pt[1] ? 'Pareggio!' : `Vince ${NOMI[pt[0] > pt[1] ? 0 : 1]}!`);
           return ui.dici(`Non ci sono più mosse. Territorio: ${pt[0]} a ${pt[1]}.`);
         }
-        p = 1 - p; ui.turno(p); ui.dici(detto + ' Ora tocca un quadratino libero.');
+        if (!salta) p = 1 - p;
+        ui.turno(p); ui.dici(detto + (salta ? ` ${NOMI[1 - p]} non ha mosse: gioca ancora ${NOMI[p]}.` : ' Ora tocca un quadratino libero.'));
         disegnaScelta();
       }
       ui.dici('Tocca un quadratino libero.');
       aggiorna(); disegnaScelta(); disegnaBestiario();
+
+      // every octopus q can draw: { r, c, due: the two tentacles }
+      const polpi = q => {
+        const out = [];
+        for (let r = 0; r < C; r++) for (let c = 0; c < C; c++) {
+          const corpo = quadrato(r, c); if (!corpo.every(e => usabile(e, q))) continue;
+          const t = tentacoli(r, c).filter(e => usabile(e, q));
+          t.forEach((e, i) => t.slice(i + 1).forEach(f => { if ([...corpo, e, f].some(libera)) out.push({ r, c, due: [e, f] }); }));
+        }
+        return out;
+      };
+      const righe = m => [...quadrato(m.r, m.c), ...m.due];
+      // runs fn with octopus m of player q on the board, then takes it off
+      const con = (m, q, fn) => { const nuove = righe(m).filter(libera); for (const e of nuove) lin[e] = q; const v = fn(); for (const e of nuove) delete lin[e]; return v; };
+      const saldo = q => { let s = 0; for (const row of territori(lin)) for (const v of row) if (v !== null) s += v === q ? 1 : -1; return s; };
+      // q's balance after drawing m. An octopus that meets q's lines in fewer than two dots cannot close a new fence: it only wins its own square
+      const voti = q => {
+        const own = territori(lin), ora = saldo(q), miei = new Set();
+        for (const e in lin) if (lin[e] === q) capi(e).forEach(k => miei.add(k));
+        return m => new Set(righe(m).flatMap(capi).filter(k => miei.has(k))).size < 2 ? ora + (own[m.r][m.c] === q ? 0 : own[m.r][m.c] === null ? 1 : 2) : con(m, q, () => saldo(q));
+      };
+      const capi = e => { const [t, r, c] = e.split(' ').map((v, i) => i ? +v : v); return [r + ',' + c, t === 'h' ? r + ',' + (c + 1) : r + 1 + ',' + c]; };
+      return facile => {
+        const mie = polpi(p), voto = voti(p), tocca = new Set();
+        for (const e in lin) if (lin[e] === p) capi(e).forEach(k => tocca.add(k));
+        // first glance: territory won at once, then tentacles that reach its own lines and may close a fence later
+        const primo = m => voto(m) + .1 * m.due.filter(e => capi(e).every(k => tocca.has(k) || [[m.r, m.c], [m.r, m.c + 1], [m.r + 1, m.c], [m.r + 1, m.c + 1]].some(q => q.join() === k))).length;
+        let scelta;
+        if (facile) scelta = migliore(mie, primo, true);
+        else {
+          // the few best, plus those that spoil the opponent's best octopus, judged after the opponent's best answer
+          const ordina = (l, voto) => l.map(m => [voto(m), m]).sort((a, b) => b[0] - a[0]);
+          const buone = ordina(mescola(mie), primo), ora = saldo(1 - p);
+          const [g, sua] = ordina(polpi(1 - p), voti(1 - p))[0] || [ora];
+          const rovina = sua && g - ora > 1 ? buone.filter(([, m]) => righe(m).some(e => righe(sua).includes(e))).slice(0, 4) : [];
+          const finaliste = new Map([...buone.slice(0, 4), ...rovina].map(([v, m]) => [m, v]));
+          scelta = migliore([...finaliste.keys()], m => con(m, p, () => {
+            const sue = polpi(1 - p);
+            return (sue.length ? -Math.max(...sue.map(voti(1 - p))) : saldo(p)) + .1 * (finaliste.get(m) % 1);
+          }));
+        }
+        cella = [scelta.r, scelta.c]; presi = [scelta.due[0]];
+        scegli(scelta.due[1]);
+      };
     }
   });
 })();

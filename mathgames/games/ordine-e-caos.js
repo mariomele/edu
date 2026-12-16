@@ -16,12 +16,23 @@
     const b = Array.from({ length: N }, () => Array(N).fill(null)); for (let c = 0; c < 5; c++) b[2][c] = 'X';
     console.assert(cinque(b, 2, 4)?.length === 5 && !(b[3][0] = 'O', cinque(b, 3, 0)), 'ordine e caos: cinque in fila');
   }
+  // the 32 runs of five cells, and how much Order likes a board: runs with one kind of symbol only, the fuller the better
+  const FILE = [[0, 1], [1, 0], [1, 1], [1, -1]].flatMap(([dr, dc]) => Array.from({ length: N * N }, (_, i) => [0, 1, 2, 3, 4].map(k => [Math.floor(i / N) + k * dr, i % N + k * dc])))
+    .filter(l => l.every(([r, c]) => r >= 0 && c >= 0 && r < N && c < N));
+  console.assert(FILE.length === 32, 'ordine e caos: 32 file da cinque');
+  const PESO = [0, 1, 5, 25, 200, 1e6];
+  const ordine = b => {
+    let s = 0;
+    for (const l of FILE) { let x = 0, o = 0; for (const [r, c] of l) { const v = b[r][c]; if (v === 'X') x++; else if (v) o++; } if (!x || !o) s += PESO[x + o]; }
+    return s;
+  };
+  const mosse = b => b.flatMap((row, r) => row.flatMap((v, c) => v ? [] : [[r, c, 'X'], [r, c, 'O']]));
 
   GIOCHI.push({
     id: 'ordine-e-caos',
     nome: 'Ordine e caos',
     frase: 'Tutti e due mettono X e O. Ordine vuole cinque uguali in fila, Caos vuole impedirlo.',
-    chips: ['2 giocatori', '10 minuti', 'ruoli diversi', 'combinatoria'],
+    chips: ['1 o 2 giocatori', '10 minuti', 'ruoli diversi', 'combinatoria'],
     disegno: `<svg class="mano" viewBox="0 0 120 90" aria-hidden="true"><g class="matita" stroke-width="1.5"><path d="M25 10V80M48 10V80M71 10V80M94 10V80M10 25H110M10 48H110M10 71H110"/></g><g stroke-width="3" stroke-linecap="round" style="fill:none"><path class="c0" d="M30 30l13 13m0-13l-13 13M53 30l13 13m0-13l-13 13M76 30l13 13m0-13l-13 13"/><circle class="c1" cx="59" cy="60" r="7"/><circle class="c1" cx="36" cy="60" r="7"/></g></svg>`,
     regole: [
       'Il tavolo è 6 × 6. Blu è Ordine, Rosso è Caos.',
@@ -108,6 +119,17 @@
       }
       ui.dici(`Ordine (${NOMI[0]}) comincia. Un tocco su una casella mette X, due tocchi mettono O.`);
       disegna();
+      // its move, then the best answer of the other side
+      return facile => metti(...migliore(mosse(b), ([r, c, s]) => {
+        b[r][c] = s;
+        let v = ordine(b);
+        if (v < 1e6) {
+          const poi = mosse(b).map(([rr, cc, t]) => { b[rr][cc] = t; const w = ordine(b); b[rr][cc] = null; return w; });
+          if (poi.length) v = p ? Math.max(...poi) : Math.min(...poi);
+        } else v *= 2;                                    // five now beats five later
+        b[r][c] = null;
+        return p ? -v : v;
+      }, facile));
     }
   });
 })();
