@@ -2,7 +2,7 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';
 const html=fs.readFileSync(new URL('../particelle/index.html',import.meta.url),'utf8');
 const src=html.split('/*LOGICA')[1].split('/*FINE LOGICA*/')[0];
-const L=new Function('/*LOGICA'+src+';return{somma,scontro,CACCE,daSigla,MUONI,HIGGS,MAXN,caricaTre,posto,LIBERI,gap,treGetti,nebbia,coppiaTop,massa,TERNE,MTOP}')();
+const L=new Function('/*LOGICA'+src+';return{somma,scontro,CACCE,daSigla,BOTTOM,gomito,HIGGS,MAXN,caricaTre,posto,LIBERI,gap,treGetti,nebbia,coppiaTop,massa,TERNE,MTOP}')();
 // le spinte di lato fanno sempre pari, neutrini compresi
 const pari=ev=>{const[x,y]=L.somma(ev);assert(Math.hypot(x,y)<1e-6)};
 for(const[id,c]of Object.entries(L.CACCE))for(let i=0;i<400;i++){
@@ -14,13 +14,15 @@ for(const l of L.LIBERI)for(let i=0;i<200;i++)pari(L.daSigla(l[1]));
 for(let i=0;i<400;i++){const ev=L.treGetti(),p=ev.map(o=>o.p).sort((a,b)=>a-b);pari(ev);assert(ev.length===3&&p[1]-p[0]>12)}
 // la V: il vertice sta dentro la foto e nessun raggio di passaggio ci va sopra
 for(const n of[1,2,4])for(let i=0;i<60;i++){const f=L.nebbia(n);assert(f.v.every(x=>x>60&&x<540));for(const t of f.altre)for(const[x,y]of t)assert(Math.hypot(x-f.v[0],y-f.v[1])>34);for(const t of f.due)assert.deepEqual(t[0],f.v)}
+// il gomito della terza caccia ai fantasmi: una riga sola si piega, e il punto sta dentro la lastra
+for(const n of[2,3,5])for(let i=0;i<200;i++){const{g,T}=L.gomito(n),p=T.filter(t=>t.length===3);assert(T.length===n&&p.length===1);assert.deepEqual(p[0][1],g);assert(g.every(x=>x>.15&&x<.85))}
 // massa invariante: due fotoni opposti da 45,6 GeV fanno 91,2; una sola terna di getti fa un top
 assert(Math.abs(L.massa([{a:0,p:45.6},{a:Math.PI,p:45.6}])-91.2)<1e-9);
 for(let i=0;i<300;i++){const{js,buona}=L.coppiaTop(),b=L.TERNE.filter(t=>Math.abs(L.massa(t.map(i=>js[i]))-L.MTOP)<14);assert.deepEqual(b,[buona])}
 // il neutrino esce dalla parte opposta alla somma delle altre spinte
 for(const t of['e','mj','xj'])for(let i=0;i<400;i++){const ev=L.scontro([...t],1),n=ev.find(o=>o.k==='n'),[x,y]=L.somma(ev.filter(o=>o!==n));assert(L.gap(n.a,Math.atan2(-y,-x))<1e-6)}
 // con abbastanza scontri le montagne superano 5 sigma, la pianura quasi mai
-const N=L.MAXN;for(const f of[L.MUONI,L.HIGGS]){let pia=0,prove=0;
+const N=L.MAXN;for(const f of[L.BOTTOM,L.HIGGS]){let pia=0,prove=0;
  for(let t=0;t<150;t++){const g=f();g.aggiungi(N);
   for(const p of g.picchi)assert(Math.max(...[-1,0,1].map(d=>g.sigma(g.u(p.m)+d/g.n)))>5,`${p.id} sotto 5 sigma`);
   for(let i=0;i<g.n;i++){const x=(i+.5)/g.n;if(g.picchi.every(p=>Math.abs(x-g.u(p.m))*g.n>6)){prove++;if(g.sigma(x)>5)pia++}}}
@@ -31,16 +33,21 @@ for(const z in P)assert.deepEqual(L.posto(+z),P[z],'elemento '+z);
 assert.equal(new Set(Array.from({length:118},(_,i)=>L.posto(i+1).join())).size,118);
 // ogni missione ha almeno una creatura, ogni parola ha la sua figura, ogni battuta ha otto ottavi
 const js=html.slice(html.indexOf('/*FINE LOGICA*/')),blocco=(a,b)=>js.slice(js.indexOf(a),js.indexOf(b,js.indexOf(a)));
-const PZt=blocco('PZ={','MIS=');for(let m=1;m<=12;m++)assert(new RegExp(`\\bm:${m},`).test(PZt),'missione senza creatura: '+m);
+const PZt=blocco('PZ={','MIS=');const mis=[...blocco('const MIS=[','];').matchAll(/\['[^']+','[^']+','([^']+)','#/g)].map(x=>x[1]);assert.equal(mis.length,17);
+// ogni missione svela una creatura sola, e la scheda della creatura porta a quella missione
+mis.forEach((k,i)=>assert(new RegExp(`(^|\\n)${k}:\\{s:.*?,m:${i+1},`).test(PZt),`missione ${i+1}: ${k}`));assert.equal(new Set(mis).size,17);
 const par=[...blocco('const CAPI=',';').matchAll(/'(\w{2,4})'/g)].map(x=>x[1]),fig=blocco('const FIG={','const TELE')+blocco('Object.assign(FIG,','const VISITA');
 assert.equal(new Set(par).size,36);for(const k of par)assert(new RegExp(`\\b${k}(\\(c,t\\)|:\\(c,t\\))`).test(fig),'parola senza figura: '+k);
 const mel=[...blocco('MEL=[',']').matchAll(/'([^']+)'/g)].map(x=>x[1]);assert(mel.length===16&&mel.every(x=>x.length===8));
 // quanto resta indietro il protone dell'LHC rispetto alla luce, e quanti giri fa
 const gam=6800/.938272,be=Math.sqrt(1-1/gam**2);assert(Math.abs(299792458*(1-be)-3)<.3);assert(be>.99999999);assert(Math.abs(299792.458*be/26.659-11245)<2);
-// il sentiero tocca una volta sola le 12 missioni, le 4 forze e la sfida finale; il cannone di Newton va in orbita solo nel verde
-const perc=[...js.match(/const PERC=\[([^\]]+)/)[1].matchAll(/'(\w+)'/g)].map(x=>x[1]);assert.equal(new Set(perc).size,17);assert.equal(perc.length,17);
-for(let i=1;i<=12;i++)assert(perc.includes('m'+i));for(let i=1;i<=5;i++)assert(perc.includes('f'+i));
+// il sentiero tocca una volta sola le 17 missioni, le 4 forze e la sfida finale; il cannone di Newton va in orbita solo nel verde
+const perc=[...js.match(/const PERC=\[([^\]]+)/)[1].matchAll(/'(\w+)'/g)].map(x=>x[1]);assert.equal(new Set(perc).size,22);assert.equal(perc.length,22);
+for(let i=1;i<=17;i++)assert(perc.includes('m'+i));for(let i=1;i<=5;i++)assert(perc.includes('f'+i));
 const guai=[...blocco('const GUAI=[','const CIMA').matchAll(/^ \['(g[efdg])'/gm)].map(x=>x[1]);for(const k of['ge','gf','gd','gg'])assert.equal(guai.filter(x=>x===k).length,3,'guai sbilanciati: '+k);
 const V=new Function('const TAU=Math.PI*2;'+blocco('const TERRA=[',';')+';'+js.match(/const forza2v=.*/)[0]+'\n'+js.match(/function volo\(v\).*/)[0]+';return p=>volo(forza2v(p)).es')();
 for(let p=0;p<=1;p+=.01){const q=V(p);if(p<.375)assert.equal(q,'cade',p);else if(p>.385&&p<.655)assert.equal(q,'orbita',p);else if(p>.665)assert.equal(q,'via',p)}
+// chi aveva giocato alle 12 missioni ritrova le stelle sulle tappe giuste
+const sal=js.slice(js.indexOf('if(!sv.v){')).split('\n')[0],pas=new Function('sv',sal+';return sv');
+assert.deepEqual(pas({st:{m1:3,m9:2,m12:1,f1:3}}),{st:{m1:3,m2:3,m12:2,m9:2,m11:2,m17:1,f1:3},v:2});assert.deepEqual(pas({v:2,st:{m1:3}}),{v:2,st:{m1:3}});
 console.log('fisica a posto');

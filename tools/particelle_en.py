@@ -359,29 +359,8 @@ CERN, January 1983, with Carlo Rubbia’s team. A Nobel Prize the next year, wit
 ['Materia e antimateria','Frascati, 1961'
 ['Matter and antimatter','Frascati, 1961'
 
-['Chi è passato?'
-['Who went by?'
-
 ['La V dal nulla'
 ['The V from nowhere'
-
-['Il trigger','Stanford, 1975'
-['The trigger','Stanford, 1975'
-
-['Tre getti','Amburgo, 1979'
-['Three jets','Hamburg, 1979'
-
-['L’invisibile'
-['The invisible one'
-
-['Picchi di massa'
-['Mass peaks'
-
-['Il più pesante'
-['The heaviest'
-
-['Il bosone di Higgs'
-['The Higgs boson'
 
 ['Particella elementare','Una particella che, per quanto ne sappiamo, non è fatta di pezzi più piccoli.']
 ['Elementary particle','A particle that, as far as we know, is not made of smaller pieces.']
@@ -473,9 +452,6 @@ e:['electron','electrons'],f:['photon','photons'],m:['muon','muons'],j:['jet','j
 ?'positrone':
 ?'positron':
 
-`Evento cercato<b>
-`Wanted event<b>
-
 avanti=(t='Avanti')
 avanti=(t='Next')
 
@@ -512,12 +488,6 @@ R('Discovery',
 pulsante('Tieni premuto')});motore
 pulsante('Press and hold')});motore
 
-Prova a staccarne uno
-Try to pull one out
-
-Costruisci un protone
-Build a proton
-
 'Energia della molla'
 'Energy in the spring'
 
@@ -529,18 +499,6 @@ scritta(c,'Meson'
 
 pulsante('Tira')
 pulsante('Pull')
-
-'Carica '+(v>0
-'Charge '+(v>0
-
-'Riprova'
-'Try again'
-
-Aggiungi un elettrone
-Add an electron
-
-E gli altri 117?
-And the other 117?
 
 toLocaleString('it-IT'
 toLocaleString('en-GB'
@@ -569,15 +527,6 @@ tasto('Collide'
 scritta(c,'Elettrone'
 scritta(c,'Electron'
 
-scritta(c,'Positrone'
-scritta(c,'Positron'
-
-scritta(c,'Carica −1'
-scritta(c,'Charge −1'
-
-scritta(c,'Carica +1'
-scritta(c,'Charge +1'
-
 'MeV per fascio'
 'MeV per beam'
 
@@ -590,23 +539,8 @@ Meet the photon
 'Tracciatore'],[
 'Tracker'],[
 
-'Calorimetro|elettromagnetico'
-'Electromagnetic|calorimeter'
-
-'Calorimetro|adronico'
-'Hadronic|calorimeter'
-
-'Camere|per muoni'
-'Muon|chambers'
-
 'Via!'
 'Go!'
-
-'Ora indovina':'Avanti'
-'Now guess':'Next'
-
-'La prossima':'Fatto'
-'Next one':'Done'
 
 Conosci il muone
 Meet the muon
@@ -617,41 +551,8 @@ Look for the V
 Controlla il punto
 Check the point
 
-Muovi il mirino con le frecce della tastiera, oppure tocca la foto.
-Move the crosshair with the arrow keys, or tap the photo.
-
-'La prossima foto':'Che cos’era?'
-'Next photo':'What was it?'
-
 Conosci lo strange
 Meet the strange quark
-
-['Scarta',0,
-['Discard',0,
-
-['Salva',1]
-['Save',1]
-
-`Tempo scaduto! ${ok?'Era quello cercato: ':'Per fortuna era da scartare: '}${conta(ev)}.`
-`Time is up! ${ok?'It was the wanted one: ':'Luckily it was one to discard: '}${conta(ev)}.`
-
-avanti('Il prossimo')
-avanti('Next one')
-
-<b>Salvato!</b>
-<b>Saved!</b>
-
-avanti('Scontra i fasci')
-avanti('Collide the beams')
-
-Con il muone nasce il neutrino muonico.
-With the muon comes the muon neutrino.
-
-Con il tau nasce il neutrino tauonico.
-With the tau comes the tau neutrino.
-
-Conoscili tutti
-Meet them all
 
 const b=pulsante('Tieni premuto')
 const b=pulsante('Hold')
@@ -661,9 +562,6 @@ uni:'kilometres'
 
 Accendi l’LHC
 Switch on the LHC
-
-'Due fotoni e nient’altro'
-'Two photons and nothing else'
 
 Due <b>fotoni</b>: energia diventata luce.
 Two <b>photons</b>: energy turned into light.
@@ -700,9 +598,6 @@ A pair of <b>top</b> quarks: four jets, a muon and a neutrino.
 
 'Energia: '+(E<1
 'Energy: '+(E<1
-
-'Un elettrone e un muone'
-'An electron and a muon'
 
 Conosci il tau
 Meet the tau
@@ -815,66 +710,6 @@ I am not in atoms: I am a heavy cousin of down and I last a very short time.
 Non sto negli atomi: sono il cugino più pesante di down e duro pochissimo.
 I am not in atoms: I am down’s heaviest cousin and I last a very short time.
 
-Di che cosa è fatto un anello d’oro? <b>Tieni premuto il pulsante</b> per entrarci dentro.
-What is a gold ring made of? <b>Press and hold the button</b> to go inside.
-
-Sembra ancora oro liscio. Continua a premere.
-It still looks like smooth gold. Keep holding.
-
-Ecco gli <b>atomi</b>: palline tutte uguali. L’oro è fatto solo di queste.
-Here are the <b>atoms</b>: little balls, all the same. Gold is made only of these.
-
-Siamo dentro un atomo. I puntini che girano sono <b>elettroni</b>. In mezzo c’è tanto vuoto, e un <b>nucleo</b> piccolissimo. Continua!
-We are inside an atom. The whirling dots are <b>electrons</b>. In between there is lots of empty space, and a tiny <b>nucleus</b>. Keep going!
-
-Ecco il <b>nucleo</b>: protoni arancioni e neutroni lilla, tutti stretti.
-Here is the <b>nucleus</b>: orange protons and lilac neutrons, all squeezed together.
-
-Dentro un protone ci sono tre creature: due <b>up</b> e un <b>down</b>. Si chiamano [[qua|quark]].
-Inside a proton there are three creatures: two <b>ups</b> and one <b>down</b>. They are called [[qua|quarks]].
-
-Crac! L’energia della molla è diventata <b>due quark nuovi</b>. Ora il protone è di nuovo intero e il quark che tiravi ha già un compagno: un quark non resta mai solo.
-Snap! The energy in the spring became <b>two new quarks</b>. Now the proton is whole again and the quark you were pulling already has a friend: a quark is never left alone.
-
-I quark sono legati da molle: sono i [[glu|gluoni]]. <b>Tieni premuto «Tira»</b> e prova a portarne via uno.
-Quarks are tied by springs: they are [[glu|gluons]]. <b>Press and hold “Pull”</b> and try to take one away.
-
-Costruisci un <b>protone</b>. La ricetta: <b>due up e un down</b>. Toccali qui sotto.
-Build a <b>proton</b>. The recipe: <b>two ups and one down</b>. Tap them below.
-
-Ora un <b>neutrone</b>. La ricetta cambia: <b>un up e due down</b>.
-Now a <b>neutron</b>. The recipe changes: <b>one up and two downs</b>.
-
-Un protone! La sua carica elettrica è +1.
-A proton! Its electric charge is +1.
-
-Un neutrone! La sua carica è zero. Per fare un atomo manca chi gira attorno: l’<b>elettrone</b>.
-A neutron! Its charge is zero. To make an atom we still need someone to go round it: the <b>electron</b>.
-
-Un protone al centro, un elettrone che gira: hai fatto un <b>atomo di idrogeno</b>, il più semplice di tutti.
-A proton in the middle, an electron going round: you made a <b>hydrogen atom</b>, the simplest of all.
-
-Oro, ferro, ossigeno: cambia solo quanti pezzi metti. <b>Tutti i 118 elementi</b> si fanno con up, down ed elettroni, tenuti insieme dai gluoni e dalla forza elettrica.
-Gold, iron, oxygen: only the number of pieces changes. <b>All 118 elements</b> are made of ups, downs and electrons, held together by gluons and the electric force.
-
-Tre up fanno una particella che si rompe subito. Ci serve '
-Three ups make a particle that breaks at once. We need '
-
-Tre down fanno una particella che si rompe subito. Ci serve '
-Three downs make a particle that breaks at once. We need '
-
-Bello, ma questo è un altro protone. Ci serve '
-Nice, but this is another proton. We need '
-
-Bello, ma questo è un neutrone. Ci serve '
-Nice, but this is a neutron. We need '
-
-'un protone: due up e un down'
-'a proton: two ups and one down'
-
-'un neutrone: un up e due down'
-'a neutron: one up and two downs'
-
 'Ora!'
 'Now!'
 
@@ -884,95 +719,11 @@ fuori?'Press!':preme?'Good!':'Escaping…'
 'Accendi i magneti'
 'Magnets on'
 
-L’elettrone ha un gemello al contrario: il <b>positrone</b>. Sono uguali, ma la carica è opposta. Il gemello è fatto di [[ant|antimateria]]. Che succede se si toccano?
-The electron has an opposite twin: the <b>positron</b>. They are the same, but the charge is opposite. The twin is made of [[ant|antimatter]]. What happens if they touch?
-
 Corrono fortissimo. Guarda al rallentatore…
 They are running super fast. Watch in slow motion…
 
-Spariti! La loro energia è diventata luce: <b>due fotoni</b>. I fisici dicono che si sono [[ann|annichilati]]. Il primo anello così si chiamava AdA e nacque a Frascati, vicino a Roma.
-Gone! Their energy became light: <b>two photons</b>. Physicists say they [[ann|annihilated]]. The first ring like this was called AdA and was born in Frascati, near Rome.
-
-Lascia i puntini rossi e si ferma nello <b>strato giallo</b>.
-It leaves red dots and stops in the <b>yellow layer</b>.
-
-<b>Niente puntini</b>, poi si ferma nello <b>strato giallo</b>.
-<b>No dots</b>, then it stops in the <b>yellow layer</b>.
-
-Lascia i puntini rossi e si ferma nello <b>strato arancione</b>.
-It leaves red dots and stops in the <b>orange layer</b>.
-
-Attraversa tutto e arriva <b>fino al viola</b>.
-It goes through everything and reaches <b>the purple</b>.
-
-Chi è passato? Guarda <b>se ci sono i puntini</b> e <b>in che colore si ferma</b>.
-Who went by? Look <b>for dots</b> and <b>at the colour where it stops</b>.
-
-`Non è lui. <b>
-`Not this one. <b>
-
- Guarda di nuovo.`
- Look again.`
-
-Che occhio! Il <b>muone</b> è quello che arriva più lontano. Ne piovono dal cielo: uno attraversa la tua mano circa ogni secondo, e non senti niente.
-Sharp eyes! The <b>muon</b> is the one that goes furthest. They rain from the sky: one passes through your hand about every second, and you feel nothing.
-
-Questa è una foto famosa, pubblicata nel 1947 e rifatta da noi. Nella [[neb|camera a nebbia]] le particelle lasciano una scia, come gli aerei nel cielo. <b>Una scia è strana: ha la forma di una V sdraiata.</b>
-This is a famous photo, published in 1947 and redrawn by us. In a [[neb|cloud chamber]] particles leave a trail, like planes in the sky. <b>One trail is odd: it looks like a V lying down.</b>
-
-Trovata! Da sinistra arrivava una particella invisibile. Lì si è rotta in due, e i due pezzi hanno lasciato la V. Si dice che è [[dec|decaduta]].
-Found it! An invisible particle was coming from the left. There it broke in two, and the two pieces left the V. We say it [[dec|decayed]].
-
-Esatto! Un pezzo curva in su e l’altro in giù: hanno cariche opposte, e un magnete li piega da parti diverse.
-Exactly! One piece bends up and the other down: they have opposite charges, and a magnet bends them different ways.
-
-Ancora lei! Vive meno di un battito di ciglia, ma per una particella così è tantissimo.
-That one again! It lives less than the blink of an eye, but for a particle like this that is ages.
-
-Un’altra foto, con più scie. <b>Tocca la punta della V.</b>
-Another photo, with more trails. <b>Tap the tip of the V.</b>
-
-La V sdraiata sembra un becco aperto: &lt;. <b>Tocca la sua punta</b>, dove le due scie si uniscono.
-The lying V looks like an open beak: &lt;. <b>Tap its tip</b>, where the two trails meet.
-
-Guarda la manina: la punta della V è lì. <b>Toccala.</b>
-Look at the little hand: the tip of the V is there. <b>Tap it.</b>
-
-Qui no. Le righe lunghe che attraversano tutta la foto non contano: cerca la punta della V.
-Not here. The long lines that cross the whole photo do not count: look for the tip of the V.
-
-I fisici non capivano perché durasse tanto e dissero: «che strana!». Dentro c’era un quark nuovo, lo <b>strange</b>.
-Physicists could not see why it lasted so long and said: “how strange!”. Inside there was a new quark, the <b>strange</b> quark.
-
-avanti('Via!')
-avanti('Go!')
-
-'Ora i nomi non ci sono più: guarda le forme. '
-'Now the names are gone: look at the shapes. '
-
-Giusto: questo non ci serve, via.
-Right: we do not need this one, off it goes.
-
-`Questo era da scartare: ci sono ${conta(ev)}. Noi cerchiamo ${cerca[0].toLowerCase()+cerca.slice(1)}.`:`Questo era da salvare! Ci sono proprio ${conta(ev)}.`
-`This one was to discard: it has ${conta(ev)}. We are looking for ${cerca[0].toLowerCase()+cerca.slice(1)}.`:`This one was to save! It has exactly ${conta(ev)}.`
-
-Ci sono troppi scontri per tenerli tutti: bisogna scegliere. Chi sceglie si chiama [[tri|trigger]], e oggi sei tu! Cerchiamo questa foto: <b>un elettrone</b> (riga corta) e <b>un muone</b> (riga lunga, arriva al viola).
-There are too many collisions to keep them all: someone has to choose. The chooser is called the [[tri|trigger]], and today it is you! We want this picture: <b>one electron</b> (short line) and <b>one muon</b> (long line, reaches the purple).
-
-Ci sono <b>solo un elettrone e un muone</b>? Salva. C’è altro? Scarta.
-Is there <b>only one electron and one muon</b>? Save. Anything else? Discard.
-
-Sai chi c’era dietro? Due <b>tau</b>! Si sono rotti subito: uno è diventato un elettrone, l’altro un muone. Il resto se lo sono portato via i neutrini, invisibili.
-Guess who was behind it? Two <b>taus</b>! They broke at once: one became an electron, the other a muon. The invisible neutrinos carried off the rest.
-
 Getti trovati: <b>${sel.length}</b>. Ce ne sono altri?
 Jets found: <b>${sel.length}</b>. Are there any more?
-
-Qui è vuoto. Tocca dove le righe vanno tutte insieme, come uno spruzzo.
-It is empty here. Tap where the lines all go together, like a spray.
-
-Quando un quark scappa veloce diventa uno <b>spruzzo</b> di particelle, come l’acqua dal tubo. Si chiama [[jet|getto]]. La colonna arancione dice quanto è forte.
-When a quark shoots away it becomes a <b>spray</b> of particles, like water from a hose. It is called a [[jet|jet]]. The orange column shows how strong it is.
 
 Cerca i getti
 Find the jets
@@ -980,56 +731,14 @@ Find the jets
 Tocca con le frecce
 Tap with the arrows
 
-<b>Tocca ogni spruzzo.</b> Quanti ne trovi?
-<b>Tap every spray.</b> How many can you find?
-
-Due getti, uno di qua e uno di là: erano un <b>quark</b> e un <b>antiquark</b>. Succede quasi sempre così.
-Two jets, one each way: they were a <b>quark</b> and an <b>antiquark</b>. That is how it almost always goes.
-
 avanti('Il prossimo scontro')
 avanti('Next collision')
-
-Tre getti! Il terzo è nato da un <b>gluone</b>, di solito il più debole. <b>Tocca la colonna più corta.</b>
-Three jets! The third came from a <b>gluon</b>, usually the weakest. <b>Tap the shortest column.</b>
-
-Di nuovo tre. Dov’è il gluone? <b>Tocca la colonna più corta.</b>
-Three again. Where is the gluon? <b>Tap the shortest column.</b>
 
 Non questo: cerca la colonna arancione <b>più corta</b>.
 Not this one: look for the <b>shortest</b> orange column.
 
-Eccolo: il <b>gluone</b>! È la colla che tiene insieme i quark. I tre getti sono stati la prima prova diretta che esiste.
-There it is: the <b>gluon</b>! It is the glue that holds quarks together. The three jets were the first direct proof that it exists.
-
 'Il prossimo scontro':'Conosci il gluone'
 'Next collision':'Meet the gluon'
-
-Più i protoni corrono, più <b>scappano verso fuori</b>, come te su una giostra. I magneti, detti [[dip|dipoli]], li tirano dentro. <b>Tieni premuto quando scappano.</b>
-The faster protons run, the more they <b>escape outwards</b>, like you on a merry-go-round. The magnets, called [[dip|dipoles]], pull them in. <b>Press and hold when they escape.</b>
-
-Non ancora: la pallina è rossa. Porta il fantasma <b>dalla parte opposta</b> alle frecce colorate.
-Not yet: the ball is red. Take the ghost to <b>the opposite side</b> from the coloured arrows.
-
-Dopo uno scontro c’è una regola: <b>le frecce devono pareggiare</b>, come in un tiro alla fune finito pari. Se da una parte manca qualcosa, è scappato un <b>neutrino</b>: è invisibile, come un fantasma! [[pt|Perché pareggiano?]]
-After a collision there is a rule: <b>the arrows must balance</b>, like a tug of war that ends in a draw. If something is missing on one side, a <b>neutrino</b> slipped away: it is invisible, like a ghost! [[pt|Why do they balance?]]
-
-Da una parte c’è un elettrone, dall’altra niente: manca un fantasma! <b>Trascinalo dalla parte opposta</b>, finché la pallina diventa verde.
-On one side there is an electron, on the other nothing: a ghost is missing! <b>Drag it to the opposite side</b> until the ball turns green.
-
-Qui le frecce sono due. Dove è scappato il fantasma? <b>Trascinalo finché la pallina diventa verde.</b>
-Here there are two arrows. Where did the ghost go? <b>Drag it until the ball turns green.</b>
-
-L’ultimo. I fisici la chiamano [[mis|energia mancante]]. <b>Trascina il fantasma</b> finché la pallina diventa verde.
-The last one. Physicists call it [[mis|missing energy]]. <b>Drag the ghost</b> until the ball turns green.
-
-È scappato di qui
-It escaped this way
-
-`<b>Trovato!</b> Ora è tutto pari. ${dopo}`
-`<b>Got it!</b> Now it all balances. ${dopo}`
-
-Tre fantasmi diversi, uno per ogni compagno. E tutti nati dalla stessa creatura, che si era appena rotta: il <b>bosone W</b>.
-Three different ghosts, one for each partner. And all born from the same creature, which had just broken: the <b>W boson</b>.
 
 Guarda, è cresciuta una <b>montagnola</b>! <b>Toccala.</b>
 Look, a <b>little hill</b> has grown! <b>Tap it.</b>
@@ -1064,77 +773,8 @@ scritta(c,'collisions'
 'Massa, in GeV'
 'Mass, in GeV'
 
-Due muoni sono i pezzi di una creatura che si è rotta. Mettendo insieme i pezzi si calcola <b>quanto era pesante</b>: è la [[inv|massa invariante]].
-Two muons are the pieces of a creature that broke. Put the pieces together and you can work out <b>how heavy it was</b>: that is the [[inv|invariant mass]].
-
-Ogni scontro aggiunge un mattoncino al suo peso. Dove c’è una creatura, i mattoncini si ammucchiano. <b>Tieni premuto</b> e cerca tre montagnole!
-Every collision adds a little brick at its weight. Where there is a creature, the bricks pile up. <b>Press and hold</b> and look for three little hills!
-
-Qui c’è il quark <b>charm</b>, in coppia con il suo gemello di antimateria.
-Here is the <b>charm</b> quark, paired with its antimatter twin.
-
-Qui c’è il quark <b>bottom</b>, in coppia con il suo gemello di antimateria.
-Here is the <b>bottom</b> quark, paired with its antimatter twin.
-
-Questo è il <b>bosone Z</b>.
-This is the <b>Z boson</b>.
-
-'Peso: '
-'Weight: '
-
-`No, così ${val()>MTOP?'pesa troppo':'pesa troppo poco'}. Non era lui l’intruso: <b>provane un altro</b>.`
-`No, now ${val()>MTOP?'it weighs too much':'it weighs too little'}. That was not the intruder: <b>try another one</b>.`
-
 tasto('Togli '
 tasto('Remove '
-
-Il quark <b>top</b> si rompe subito in <b>tre getti</b>. Ma qui i getti sono quattro: c’è un <b>intruso</b>!
-The <b>top</b> quark breaks at once into <b>three jets</b>. But here there are four: there is an <b>intruder</b>!
-
-Trova l’intruso
-Find the intruder
-
-<b>Tocca il getto da togliere.</b> Se è quello giusto, la pallina viola va nella zona verde: 173, il peso del top.
-<b>Tap the jet to remove.</b> If you are right, the purple ball goes into the green zone: 173, the weight of the top.
-
-Preso! Con i tre getti giusti si ricostruisce il <b>top</b>, come un vaso rotto.
-Got it! With the right three jets you can rebuild the <b>top</b>, like a broken vase.
-
-Un altro top! Pesa quasi come un intero atomo d’oro, ma è più piccolo di un protone.
-Another top! It weighs almost as much as a whole gold atom, but it is smaller than a proton.
-
-Tre su tre! Nel 1995 ne bastarono poche decine per annunciare la scoperta.
-Three out of three! In 1995 a few dozen were enough to announce the discovery.
-
-'Il prossimo scontro':'Conosci il top'
-'Next collision':'Meet the top quark'
-
-Questo è l’<b>LHC</b>, un anello lungo 27 chilometri sotto terra. Il piano: far correre i protoni, farli scontrare e cercare l’<b>Higgs</b> fra i pezzi. Sono cinque passi.
-This is the <b>LHC</b>, a 27 kilometre ring underground. The plan: make protons run, make them collide and look for the <b>Higgs</b> among the pieces. Five steps.
-
-<b>Passo 1: falli correre.</b> Premi «Spingi» quando vedi «Ora!»
-<b>Step 1: make them run.</b> Press “Push” when you see “Now!”
-
-<b>Passo 2: tienili nell’anello.</b> Più energia hanno, più scappano verso fuori. <b>Tieni premuto</b> per accendere i magneti, i [[dip|dipoli]], finché il cerchio si riempie.
-<b>Step 2: keep them in the ring.</b> The more energy they have, the more they escape outwards. <b>Press and hold</b> to switch on the magnets, the [[dip|dipoles]], until the circle fills up.
-
-<b>Passo 3: falli scontrare.</b> Premi quando sono uno sopra l’altro e vedi «Ora!»
-<b>Step 3: make them collide.</b> Press when they are on top of each other and you see “Now!”
-
-<b>Passo 4: cerca gli indizi.</b> L’Higgs si rompe subito. A volte diventa <b>due fotoni</b>: due macchie arancioni nel giallo, senza nessuna riga.
-<b>Step 4: look for clues.</b> The Higgs breaks at once. Sometimes it becomes <b>two photons</b>: two orange spots in the yellow, with no lines at all.
-
-Ci sono <b>solo due fotoni</b>, senza righe? Salva. C’è altro? Scarta.
-Are there <b>only two photons</b>, with no lines? Save. Anything else? Discard.
-
-Due fotoni possono nascere anche per caso. Per essere sicuri servono tanti scontri: se c’è l’Higgs, i mattoncini si ammucchiano.
-Two photons can also appear by chance. To be sure you need lots of collisions: if the Higgs is there, the bricks pile up.
-
-fine:'Ultimo passo'
-fine:'Last step'
-
-<b>Passo 5: trova l’Higgs!</b> Tieni premuto per fare tantissimi scontri. Quando cresce una montagnola, <b>toccala</b>.
-<b>Step 5: find the Higgs!</b> Press and hold to make loads of collisions. When a little hill grows, <b>tap it</b>.
 
 È il <b>bosone di Higgs</b>! I fisici lo aspettavano da 48 anni.
 It is the <b>Higgs boson</b>! Physicists waited 48 years for it.
@@ -1289,71 +929,14 @@ Surprise me
 'Superpotere',['Tiene insieme le galassie','Attraversa i muri','Rimbalza sulla luce','Diventa invisibile','Balla quando è felice','Fa ridere gli elettroni']
 'Superpower',['Holds galaxies together','Walks through walls','Bounces off light','Turns invisible','Dances when happy','Makes electrons laugh']
 
-Nel 1897 il fisico Thomson studia un raggio misterioso dentro un tubo di vetro quasi senza aria. Di che cosa è fatto? Proviamo a <b>piegarlo</b>!
-In 1897 the physicist Thomson studies a mystery ray inside a glass tube with almost no air. What is it made of? Let’s try to <b>bend</b> it!
-
-Accendi il raggio
-Switch on the ray
-
-Un altro bersaglio. <b>Porta il raggio sulla stella.</b>
-Another target. <b>Bring the ray to the star.</b>
-
-<b>Trascina il dito su e giù</b> sul disegno: il raggio si piega. Portalo sulla stella.
-<b>Drag your finger up and down</b> on the picture: the ray bends. Bring it to the star.
-
-Guarda bene: il raggio si piega sempre verso la piastra con il segno <b>+</b>. Il + attira chi ha la carica opposta. <b>Che carica ha il raggio?</b>
-Look closely: the ray always bends towards the plate with the <b>+</b> sign. The + attracts whatever has the opposite charge. <b>What charge does the ray have?</b>
-
-'Positiva, +'
-'Positive, +'
-
-'Negativa, −'
-'Negative, −'
-
-'Nessuna'
-'None'
-
-Due cariche uguali si respingono: il raggio scapperebbe dal +. <b>E allora?</b>
-Two equal charges push each other away: the ray would run from the +. <b>So what is it?</b>
-
-Senza carica andrebbe dritto, e invece si piega. <b>E allora?</b>
-With no charge it would go straight, but it bends. <b>So what is it?</b>
-
-Giusto, negativa! Il raggio è fatto di <b>elettroni</b>. Sono leggerissimi: ne servono circa <b>1.836</b> per pesare come un protone. Thomson capì che gli atomi hanno dei pezzi dentro.
-Right, negative! The ray is made of <b>electrons</b>. They are super light: it takes about <b>1,836</b> of them to weigh as much as a proton. Thomson realised that atoms have pieces inside.
-
 Conosci l’elettrone
 Meet the electron
-
-Qui il lampo è <b>uno solo</b>: non era un neutrino. Cerca dove ne vedi due, giallo e poi azzurro.
-There is <b>only one</b> flash here: that was no neutrino. Look for a spot with two, yellow and then blue.
-
-Un reattore nucleare sforna tantissimi <b>neutrini</b>. Sono come fantasmi: attraversano i muri, la Terra e anche te. Come si fa a prenderne uno?
-A nuclear reactor churns out loads of <b>neutrinos</b>. They are like ghosts: they go through walls, the Earth and even you. How do you catch one?
-
-Reines e Cowan misero delle vasche d’acqua vicino al reattore. Quasi tutti i fantasmi passano dritti. Ogni tanto però uno <b>urta un protone</b>, e si vedono <b>due lampi</b>.
-Reines and Cowan put water tanks near the reactor. Almost all the ghosts go straight through. But every now and then one <b>hits a proton</b>, and you see <b>two flashes</b>.
 
 Guarda la vasca
 Watch the tank
 
-Adesso i lampi sono di più. <b>Tocca dove ne vedi due</b>, giallo e poi azzurro.
-Now there are more flashes. <b>Tap where you see two</b>, yellow and then blue.
-
-Un lampo solo non conta. <b>Tocca il punto dove ne vedi due</b>: prima giallo, poi azzurro.
-A single flash doesn’t count. <b>Tap the spot where you see two</b>: first yellow, then blue.
-
 tastiera('Punto '
 tastiera('Spot '
-
-<b>Preso!</b> Il neutrino ha urtato un protone, e sono nati un <b>neutrone</b> e un <b>positrone</b>.
-<b>Got it!</b> The neutrino hit a proton, and a <b>neutron</b> and a <b>positron</b> were born.
-
-Un altro! Il lampo giallo lo fa il positrone. Quello azzurro il neutrone, un attimo dopo.
-Another one! The positron makes the yellow flash. The neutron makes the blue one, a moment later.
-
-Tre su tre! Nel loro esperimento ne vedevano solo <b>circa tre all’ora</b>.
-Three out of three! In their experiment they saw only <b>about three an hour</b>.
 
 'Il prossimo':'Conosci il neutrino'
 'Next one':'Meet the neutrino'
@@ -1437,7 +1020,7 @@ Alla fine il <b>ferro</b>. Qui la fabbrica si ferma: unire il ferro non dà più
 Last comes <b>iron</b>. Here the factory stops: joining iron gives no more energy.
 
 'E adesso?'
-'What now?'
+'Now what?'
 
 Senza più energia, la stella grande crolla su se stessa. <b>Tieni premuto</b>…
 With no more energy, the big star collapses in on itself. <b>Press and hold</b>…
@@ -1504,15 +1087,6 @@ Yes! Your hydrogen is almost <b>13.8 billion years</b> old. The carbon, oxygen a
 
 'Scoperta!'
 'Discovery!'
-
-L’elettrone lo conoscerai nella prossima missione.
-You’ll meet the electron in the next mission.
-
-'Conosci up e down'
-'Meet up and down'
-
-È il neutrino elettronico, che conosci già. Nasce in coppia con l’elettrone.
-It’s the electron neutrino, which you already know. It is born together with the electron.
 
 'Il film dell’universo','Dal Big Bang a te'
 'The story of the universe','From the Big Bang to you'
@@ -1682,9 +1256,6 @@ To bend protons this fast you need super strong magnets, and they only work in t
 Ops! Senza magneti il protone va dritto e sbatte contro il tubo. <b>Accendi i magneti</b> e guarda.
 Oops! Without magnets the proton goes straight and hits the pipe. <b>Switch on the magnets</b> and watch.
 
-Ecco, ora curva! Lungo l’anello ci sono <b>1.232 magneti</b> così, i [[dip|dipoli]]. Ognuno è lungo 15 metri, più di un autobus. Nel gioco li accendi tu, nelle missioni 9 e 12.
-There, now it turns! Along the ring there are <b>1,232 magnets</b> like these, the [[dip|dipoles]]. Each one is 15 metres long, longer than a bus. In the game you switch them on, in missions 9 and 12.
-
 Nel tubo non ci deve essere <b>aria</b>, se no i protoni ci sbattono contro. <b>Tocca le palline azzurre</b> per toglierla tutta.
 There must be no <b>air</b> in the pipe, or the protons bump into it. <b>Tap the blue balls</b> to take it all out.
 
@@ -1742,14 +1313,8 @@ Now you can read the game: the <b>ring</b> is the tunnel, the <b>trails</b> are 
 'Quasi come la luce','I protoni arrivano al 99,999999% della velocità della luce.'
 'Almost like light','Protons reach 99.999999% of the speed of light.'
 
-'Più freddo dello spazio','I magneti lavorano a 271 gradi sotto zero, e così diventano fortissimi.','9 e 12'
-'Colder than space','The magnets work at 271 degrees below zero, and that makes them super strong.','9 and 12'
-
 'Un tubo senz’aria','Dentro c’è il vuoto: i protoni non devono sbattere contro niente.'
 'A pipe with no air','There is a vacuum inside: the protons must not bump into anything.'
-
-'I rivelatori','Macchine fotografiche alte come palazzi, fatte a strati come una cipolla.','4, 7, 8 e 9'
-'The detectors','Cameras as tall as buildings, made in layers like an onion.','4, 7, 8 and 9'
 
 'Quattro esperimenti','ATLAS, CMS, ALICE e LHCb: ognuno cerca risposte diverse.'
 'Four experiments','ATLAS, CMS, ALICE and LHCb: each one looks for different answers.'
@@ -1757,17 +1322,8 @@ Now you can read the game: the <b>ring</b> is the tunnel, the <b>trails</b> are 
 Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.
 Don’t know what an accelerator is? <a href="#cern">Visit CERN first</a>.
 
-Facciamoli correre in un [[acc|acceleratore]]! Quando passano nella [[rad|cavità]] in alto prendono una spinta, come su un’altalena. <b>Premi «Spingi» quando vedi «Ora!»</b>
-Let’s make them race in an [[acc|accelerator]]! When they pass through the [[rad|cavity]] at the top they get a push, like on a swing. <b>Press “Push” when you see “Now!”</b>
-
-Le particelle sono troppo piccole per vederle. Ma lasciano impronte, come un gatto sulla neve! Il [[riv|rivelatore]] ha quattro strati colorati: <b>guarda dove si ferma ognuna</b>.
-Particles are too small to see. But they leave footprints, like a cat in the snow! The [[riv|detector]] has four coloured layers: <b>watch where each one stops</b>.
-
 'Scontra','Bum! Quasi tutti si mancano, ma qualcuno si scontra. L’energia diventa <b>creature nuove</b>, che schizzano via. Quando tutto va a pieno ritmo succede più di <b>un miliardo di volte al secondo</b>.
 'Collide','Boom! Almost all of them miss, but a few collide. The energy turns into <b>new creatures</b> that shoot away. At full speed this happens more than <b>a billion times a second</b>.
-
-'Un anello di 27 chilometri','Si chiama LHC ed è il più grande del mondo. Nel gioco trovi anche anelli più piccoli.','3, 9 e 12'
-'A 27-kilometre ring','It’s called the LHC and it’s the biggest in the world. In the game you’ll also find smaller rings.','3, 9 and 12'
 
 'Clic!'
 'Click!'
@@ -1810,9 +1366,6 @@ aria-label="Switch off a force"
 
 <h1 tabindex="-1">Come si costruisce il mondo</h1><p>Ogni creatura ha un lavoro. Insieme fanno tutto quello che vedi, e anche te.</p>
 <h1 tabindex="-1">How the world is built</h1><p>Every creature has a job. Together they make everything you see, and you too.</p>
-
-<h1 tabindex="-1">Il Modello Standard</h1><p>È la tabella dei fisici. A sinistra la materia, in tre generazioni: la seconda e la terza sono copie più pesanti della prima. A destra i bosoni.</p>
-<h1 tabindex="-1">The Standard Model</h1><p>This is the physicists’ table. On the left, matter, in three generations: the second and the third are heavier copies of the first. On the right, the bosons.</p>
 
 fo:'Forza forte'
 fo:'Strong force'
@@ -1892,56 +1445,8 @@ Everyone, even light
 1687. Isaac Newton capì che la mela e la Luna cadono per la stessa ragione.
 1687. Isaac Newton showed that the apple and the Moon fall for the same reason.
 
-Sotto lo zoo vive un gigante che sta dappertutto: nelle prese, nelle calamite, nella luce. Scopriamo la sua <b>prima regola</b>.
-Under the zoo lives a giant who is everywhere: in sockets, in magnets, in light. Let’s discover its <b>first rule</b>.
-
-Cariche <b>opposte si attirano</b>. Per questo l’elettrone, che è −, resta vicino al nucleo, che è +.
-<b>Opposite charges attract</b>. That’s why the electron, which is −, stays near the nucleus, which is +.
-
-Cariche <b>uguali si respingono</b>. Due elettroni non vogliono mai stare vicini.
-<b>Equal charges repel</b>. Two electrons never want to be close.
-
-Anche le calamite hanno due lati, Nord e Sud. <b>Lati opposti si attirano</b>.
-Magnets have two sides too, North and South. <b>Opposite sides attract</b>.
-
-<b>Lati uguali si respingono</b>: prova con due calamite vere, sembra che ci sia una molla.
-<b>Equal sides repel</b>: try it with two real magnets, it feels like there’s a spring.
-
-Ecco due cariche elettriche. <b>Che cosa fanno?</b>
-Here are two electric charges. <b>What do they do?</b>
-
-Ecco due calamite. <b>Che cosa fanno?</b>
-Here are two magnets. <b>What do they do?</b>
-
-'Si attirano'
-'They attract'
-
-'Si respingono'
-'They repel'
-
-Guarda bene: è il contrario. 
-Look closely: it’s the opposite. 
-
-Elettricità e calamite sembrano due cose diverse. Ma nel 1820 Ørsted mette una bussola vicino a un filo… <b>Tieni premuto</b> per accendere la corrente.
-Electricity and magnets look like two different things. But in 1820 Ørsted puts a compass near a wire… <b>Press and hold</b> to switch on the current.
-
 'Accendi la corrente'
 'Switch on the current'
-
-L’ago si è girato! La corrente nel filo si comporta come una calamita. <b>Elettricità e magnetismo sono la stessa forza</b>: la forza elettromagnetica.
-The needle turned! The current in the wire behaves like a magnet. <b>Electricity and magnetism are the same force</b>: the electromagnetic force.
-
-Ultima prova. Una graffetta è attirata in su da una <b>calamita piccola</b>, e in giù dalla gravità di <b>tutta la Terra</b>. Chi vince?
-Last test. A paper clip is pulled up by a <b>small magnet</b>, and down by the gravity of <b>the whole Earth</b>. Who wins?
-
-'La calamita','c'
-'The magnet','c'
-
-'La Terra','t'
-'The Earth','t'
-
-(r==='c'?'Sì! ':'Sembra strano, ma vince la calamita! ')+'La forza elettromagnetica è <b>enormemente più forte</b> della gravità.'
-(r==='c'?'Yes! ':'It seems strange, but the magnet wins! ')+'The electromagnetic force is <b>enormously stronger</b> than gravity.'
 
 'Conosci il gigante'
 'Meet the giant'
@@ -1949,35 +1454,14 @@ Last test. A paper clip is pulled up by a <b>small magnet</b>, and down by the g
 'Nucleo di elio',m,S*.88
 'Helium nucleus',m,S*.88
 
-Ti ricordi? Le cariche uguali si respingono. Nel nucleo però ci sono tanti <b>protoni</b>, tutti con il +, e stanno <b>vicinissimi</b>. Come fanno?
-Remember? Equal charges repel. But in the nucleus there are lots of <b>protons</b>, all with a +, and they sit <b>very close together</b>. How do they do it?
-
-'Proviamo'
-'Let’s try'
-
-<b>Tieni premuto</b> per avvicinare due protoni. Più sono vicini, più si spingono via: non mollare!
-<b>Press and hold</b> to bring two protons closer. The closer they are, the harder they push away: don’t let go!
-
 'Tieni e spingi'
 'Hold and push'
-
-Due protoni da soli però tremano e si staccano subito. Serve altra colla. <b>Chi aggiungi</b> per tenerli fermi?
-But two protons on their own shake and come apart at once. They need more glue. <b>Who do you add</b> to keep them still?
 
 +'Protone','p','chi'
 +'Proton','p','chi'
 
 +'Neutrone','n','chi'
 +'Neutron','n','chi'
-
-Meglio! Il <b>neutrone</b> non ha carica: porta colla e non spinge via nessuno. <b>Aggiungine ancora uno.</b>
-Better! The <b>neutron</b> has no charge: it brings glue and pushes nobody away. <b>Add one more.</b>
-
-Fermissimo! Due protoni e due neutroni: è il nucleo dell’<b>elio</b>, quello dei palloncini.
-Rock solid! Two protons and two neutrons: it’s the nucleus of <b>helium</b>, the gas in balloons.
-
-Un altro protone spinge ancora di più, e rimbalza via. Ci vuole qualcuno <b>senza carica</b>.
-Another proton pushes even harder, and bounces off. You need someone <b>with no charge</b>.
 
 'Fino alla Luna'
 'As far as the Moon'
@@ -1988,15 +1472,6 @@ Another proton pushes even harder, and bounces off. You need someone <b>with no 
 'Solo dentro il nucleo','n'
 'Only inside the nucleus','n'
 
-Se è così forte, perché non la senti mai? <b>Fin dove arriva</b>, secondo te?
-If it’s so strong, why do you never feel it? <b>How far does it reach</b>, do you think?
-
-Se arrivasse così lontano, si incollerebbe tutto! <b>Pensa più piccolo.</b>
-If it reached that far, everything would stick together! <b>Think smaller.</b>
-
-Giusto! È fortissima, ma ha le <b>braccia cortissime</b>. Due protoni la sentono solo quando quasi si toccano.
-Right! It’s super strong, but it has <b>very short arms</b>. Two protons feel it only when they almost touch.
-
 'Antineutrino',S*.8
 'Antineutrino',S*.8
 
@@ -2006,29 +1481,8 @@ scritta(c,'Electron',S*.84
 'Protone':'Neutrone',m*.8
 'Proton':'Neutron',m*.8
 
-'Questo è un <b>up</b>, ed è tranquillo. Tocca uno dei due <b>down</b>, quelli che tremano.'
-'This is an <b>up</b>, and it’s calm. Tap one of the two <b>downs</b>, the shaking ones.'
-
-Questo è un <b>neutrone</b>: un up e due down. Da solo, fuori da un nucleo, dura in media <b>un quarto d’ora</b>. Poi arriva il gigante trasformista.
-This is a <b>neutron</b>: one up and two downs. Alone, outside a nucleus, it lasts on average <b>a quarter of an hour</b>. Then the shape-shifting giant arrives.
-
-'Fammi vedere'
-'Show me'
-
-Uno dei due <b>down</b> sta per cambiare. <b>Toccalo!</b>
-One of the two <b>downs</b> is about to change. <b>Tap it!</b>
-
-Il down è diventato un <b>up</b>! Per un attimo è uscito un [[bos|bosone]] <b>W</b>, che si è trasformato in un elettrone e un antineutrino.
-The down has become an <b>up</b>! For an instant out came a <b>W</b> [[bos|boson]], which turned into an electron and an antineutrino.
-
-Adesso conta: <b>due up e un down</b>. Che cosa è diventato il neutrone?
-Now count: <b>two ups and one down</b>. What has the neutron become?
-
 [['p','Protone'],['nn','Neutrone'],['e','Elettrone']]
 [['p','Proton'],['nn','Neutron'],['e','Electron']]
-
-Il neutrone ha <b>un</b> up e due down. Qui gli up sono due: <b>chi è?</b>
-The neutron has <b>one</b> up and two downs. Here there are two ups: <b>who is it?</b>
 
 L’elettrone non è fatto di quark. <b>Chi ha due up e un down?</b>
 The electron is not made of quarks. <b>Who has two ups and one down?</b>
@@ -2036,35 +1490,17 @@ The electron is not made of quarks. <b>Who has two ups and one down?</b>
 'Entra nel Sole'
 'Enter the Sun'
 
-Nel cuore del Sole i protoni si scontrano di continuo, e quasi sempre <b>rimbalzano</b>. <b>Tieni premuto</b> e aspetta il trasformista.
-In the heart of the Sun protons keep bumping into each other, and almost always <b>bounce off</b>. <b>Press and hold</b>, and wait for the shape-shifter.
-
 'Tieni e fai scontrare'
 'Hold and bump them'
 
-Eccolo! Un protone è diventato un <b>neutrone</b>, e i due sono rimasti attaccati. Sono usciti anche un positrone e un neutrino.
-There it is! One proton became a <b>neutron</b>, and the two stayed together. A positron and a neutrino came out too.
-
 'E poi?'
 'And then?'
-
-Così comincia la catena che fa <b>brillare il Sole</b>. Succede di rado: in media un protone aspetta <b>miliardi di anni</b>. Per questo il Sole non si consuma in fretta.
-This starts the chain that makes <b>the Sun shine</b>. It happens rarely: on average a proton waits <b>billions of years</b>. That’s why the Sun doesn’t burn out quickly.
-
-<b>Troppo piano:</b> la palla ricade sulla Terra. Aspetta che la freccia arrivi nel <b>verde</b>.
-<b>Too slow:</b> the ball falls back to Earth. Wait until the arrow is in the <b>green</b>.
-
-<b>Troppo forte:</b> la palla scappa lontanissimo. Aspetta che la freccia sia nel <b>verde</b>.
-<b>Too fast:</b> the ball flies far, far away. Wait until the arrow is in the <b>green</b>.
 
 scritta(c,'Martello'
 scritta(c,'Hammer'
 
 scritta(c,'Piuma'
 scritta(c,'Feather'
-
-L’ultimo gigante lo conosci bene: ti tiene per terra. Nel 1971 l’astronauta David Scott, sulla Luna, lasciò cadere insieme <b>un martello e una piuma</b>. Lassù non c’è aria. <b>Chi arriva prima?</b>
-You know the last giant well: it keeps you on the ground. In 1971, on the Moon, the astronaut David Scott dropped <b>a hammer and a feather</b> together. There’s no air up there. <b>Which lands first?</b>
 
 'Il martello','m'
 'The hammer','m'
@@ -2075,23 +1511,11 @@ You know the last giant well: it keeps you on the ground. In 1971, on the Moon, 
 'Insieme','i'
 'Together','i'
 
-(r==='i'?'Proprio così, <b>insieme</b>! ':'Sorpresa: arrivano <b>insieme</b>! ')+'La gravità fa cadere tutto allo stesso modo. Sulla Terra la piuma è lenta solo perché la frena l’aria.'
-(r==='i'?'That’s it, <b>together</b>! ':'Surprise: they land <b>together</b>! ')+'Gravity makes everything fall in the same way. On Earth the feather is slow only because air holds it back.'
-
 'E la Luna perché non cade?'
 'Why doesn’t the Moon fall?'
 
-Se lo chiese anche Newton, e immaginò un cannone su una montagna altissima. <b>Premi «Spara» quando la freccia è nel verde.</b>
-Newton wondered too, and imagined a cannon on a very high mountain. <b>Press “Fire” when the arrow is in the green.</b>
-
 pulsante('Spara'
 pulsante('Fire'
-
-<b>In orbita!</b> La palla continua a cadere, ma la Terra è rotonda e le curva via da sotto: la manca sempre.
-<b>In orbit!</b> The ball keeps falling, but the Earth is round and curves away beneath it: it always misses.
-
-La <b>Luna</b> fa così: cade sempre attorno alla Terra. La mela, la Luna e tu: <b>è la stessa forza</b>. Ogni gigante ha un messaggero. <b>Chi porta la gravità?</b>
-That’s what the <b>Moon</b> does: it’s always falling around the Earth. The apple, the Moon and you: <b>it’s the same force</b>. Every giant has a messenger. <b>Who carries gravity?</b>
 
 'Il fotone','y'
 'The photon','y'
@@ -2101,15 +1525,6 @@ That’s what the <b>Moon</b> does: it’s always falling around the Earth. The 
 
 'Nessuno lo sa'
 'Nobody knows'
-
-Il fotone lavora già per la forza elettromagnetica. <b>E allora?</b>
-The photon already works for the electromagnetic force. <b>So who is it?</b>
-
-Il gluone lavora già per la forza forte. <b>E allora?</b>
-The gluon already works for the strong force. <b>So who is it?</b>
-
-Esatto: <b>non lo sa ancora nessuno</b>! Gli hanno già dato un nome, gravitone, ma non l’ha mai visto nessuno. La gravità non sta nemmeno nel Modello Standard.
-Exactly: <b>nobody knows yet</b>! It already has a name, the graviton, but nobody has ever seen it. Gravity isn’t even in the Standard Model.
 
 ['Tutte accese','Con le quattro forze al lavoro il Sole brilla, tu stai per terra e gli atomi restano interi.']
 ['All switched on','With the four forces at work the Sun shines, you stay on the ground and atoms stay whole.']
@@ -2204,9 +1619,6 @@ n+' of 3 stars':'to do'
 'Costruisci','Dai quark agli atomi, fino all’acqua e ai gatti.'
 'Build','From quarks to atoms, all the way to water and cats.'
 
-'Tabella','Il Modello Standard: tutte le particelle in ordine.'
-'Table','The Standard Model: all the particles in order.'
-
 'Parole','Il dizionario dei fisici, con le figure che si muovono.'
 'Words','The physicists’ dictionary, with pictures that move.'
 
@@ -2248,12 +1660,6 @@ ${IGI}Play</span>
 
 ${ISC}Scopri</span>
 ${ISC}Discover</span>
-
-con diciassette missioni diverse: si entra
-with seventeen different missions: zoom
-
-Diciassette missioni per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.
-Seventeen missions to find the 17 elementary particles and the four giants, the forces: every particle is a creature, every mission is a real discovery.
 
 Le missioni sono ispirate a scoperte vere: il luogo e l’anno sono quelli giusti. Solo la sfida finale è inventata. Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.
 The missions are inspired by real discoveries: the place and the year are the true ones. Only the final challenge is made up. Don’t know what an accelerator is? <a href="#cern">Visit CERN first</a>.
@@ -2327,17 +1733,11 @@ The <b>helium nucleus</b> is coming apart!
 Nel Sole un protone deve <b>diventare un neutrone!</b>
 In the Sun a proton has to <b>become a neutron!</b>
 
-Ora servono <b>tutti e quattro i giganti</b>. Dal cielo cadono i guai: tu chiama <b>il gigante giusto</b>. A ogni risposta esatta lo zoo sale di un gradino. Portalo in cima!
-Now you need <b>all four giants</b>. Trouble is falling from the sky: call <b>the right giant</b>. With every right answer the zoo goes up one step. Take it to the top!
-
 'Comincia'
 'Start'
 
 ' <b>Chi chiami?</b>'
 ' <b>Who do you call?</b>'
-
-`Non è lavoro suo. ${MANO[r]}<br>${g[1]} <b>Chi chiami?</b>`
-`That’s not this giant’s job. ${MANO[r]}<br>${g[1]} <b>Who do you call?</b>`
 
 ' di fila!'
 ' in a row!'
@@ -2345,38 +1745,920 @@ Now you need <b>all four giants</b>. Trouble is falling from the sky: call <b>th
 '<b>Preso!</b> '
 '<b>Got it!</b> '
 
-Lo zoo è <b>in cima</b>! Nel mondo vero i quattro giganti lavorano così, <b>tutti insieme e senza fermarsi mai</b>. Anche adesso, dentro di te.
-The zoo is <b>at the top</b>! In the real world the four giants work just like this, <b>all together and without ever stopping</b>. Even now, inside you.
-
 'Evviva!'
 'Hooray!'
 
-<b>Clac!</b> Da vicinissimo si è svegliato un altro gigante. È <b>la forza più forte dell’universo!</b> Secondo te, come si chiama?
-<b>Clack!</b> Up close another giant woke up. It’s <b>the strongest force in the universe!</b> What do you think it’s called?
-
-[['Megaforza Galattica'],['Supercolla Cosmica'],['Forza forte',1]]
-[['Galactic Megaforce'],['Cosmic Superglue'],['Strong force',1]]
-
-Si chiama… <b>forza forte</b>! Forza + forte, tutto qui. È la stessa che lega i quark con i [[glu|gluoni]].
-It’s called… the <b>strong force</b>! Strong + force, that’s all. It’s the same one that binds quarks with [[glu|gluons]].
-
-Un <b>protone</b>! A trasformarlo è stato un gigante molto più debole di quello forte. Secondo te, <b>come si chiama?</b>
-A <b>proton</b>! The giant that changed it is much weaker than the strong one. <b>What do you think it’s called?</b>
-
-[['Forza Pigrona'],['Forza debole',1],['Forza Budino']]
-[['Lazybones Force'],['Weak force',1],['Pudding Force']]
-
 Si chiama… <b>forza debole</b>! Forza + debole: ormai conosci il trucco.
 It’s called… the <b>weak force</b>! Weak + force: you know the trick by now.
-
-La forza debole è l’unica che cambia un tipo di quark in un altro. E senza di lei non avremmo il Sole.
-The weak force is the only one that changes one type of quark into another. And without it we wouldn’t have the Sun.
 
 'Indovinato! ':'Bel nome, ma è molto più facile! '
 'You got it! ':'Great name, but it’s much simpler! '
 
 'Ah ah, avanti!'
 'Ha ha, next!'
+
+<h2>Il Modello Standard</h2><p>È la tabella dei fisici. A sinistra la materia, in tre generazioni: la seconda e la terza sono copie più pesanti della prima. A destra i bosoni.</p>
+<h2>The Standard Model</h2><p>This is the physicists’ table. On the left, matter, in three generations: the second and the third are heavier copies of the first. On the right, the bosons.</p>
+
+'Forza forte',BUFFI.forte
+'Strong force',BUFFI.forte
+
+'Forza debole',BUFFI.debole
+'Weak force',BUFFI.debole
+
+['Megaforza Galattica','Supercolla Cosmica','Forza Dinosauro','Muscolone Spaziale','Turbo Gorilla','Abbraccio Atomico','Nonna Quantica','Forza Spaccatutto','Capitan Calamaro','Forza Non Mi Stacco','Ultra Mega Super','Forza Spinaci']
+['Galactic Megaforce','Cosmic Superglue','Dinosaur Force','Space Muscles','Turbo Gorilla','Atomic Hug','Quantum Grandma','Smash-it-all Force','Captain Squid','Never-let-go Force','Ultra Mega Super','Spinach Force']
+
+['Forza Pigrona','Forza Budino','Forza Uffa','Forza Pisolino','Spaghetto Scotto','Calzino Bucato','Forza Medusa','Cinque Minuti Ancora','Gelato Sciolto','Forza Lumaca','Forza Oggi No','Soffio di Moscerino']
+['Lazybones Force','Pudding Force','Meh Force','Nap Force','Soggy Noodle','Holey Sock','Jellyfish Force','Five More Minutes','Melted Ice Cream','Snail Force','Not-Today Force','Gnat’s Sneeze']
+
+'Dentro l’oro','Un anello, oggi','u'
+'Inside the gold','A ring, today','u'
+
+'La ricetta dell’atomo','La cucina dell’universo'
+'The atom recipe','The kitchen of the universe'
+
+'Tira la molla','Amburgo, 1979'
+'Pull the spring','Hamburg, 1979'
+
+'La gara dei muri'
+'The wall race'
+
+'Il muro di ferro'
+'The iron wall'
+
+'Trova la foto'
+'Find the photo'
+
+'Il gomito'
+'The elbow'
+
+'Tiro alla fune','CERN, gennaio 1983'
+'Tug of war','CERN, January 1983'
+
+'Il memory dei gemelli','CERN, aprile 1983'
+'The twins memory game','CERN, April 1983'
+
+'Acqua, fuochino, fuoco'
+'Cold, warm, hot!'
+
+'Un mattone alla volta'
+'One brick at a time'
+
+'La bilancia'
+'The scales'
+
+'Il fiocco di Higgs'
+'The Higgs snowflake'
+
+aria-label="Leggi ad alta voce" hidden>Leggi</button>
+aria-label="Read aloud" hidden>Read</button>
+
+Ventidue tappe per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.
+Twenty-two stops to find the 17 elementary particles and the four giants, the forces: every particle is a creature, every mission is a real discovery.
+
+<summary>Carta d’identità</summary>
+<summary>Identity card</summary>
+
+(/e/.test(m)?'Nel gioco: missioni ':'Nel gioco: missione ')+m
+(/a/.test(m)?'In the game: missions ':'In the game: mission ')+m
+
+'4 e 17'
+'4 and 17'
+
+'5, 6, 10 e 17'
+'5, 6, 10 and 17'
+
+Ognuno è lungo 15 metri, più di un autobus. Nel gioco li accendi tu, nella missione 17.'
+Each one is 15 metres long, longer than a bus. In the game you switch them on, in mission 17.'
+
+'Ecco, ora curva! Lungo l’anello ci sono <b>1.232 magneti</b> così, i [[dip|dipoli]].
+'There, now it bends! Around the ring there are <b>1,232 magnets</b> like this one, the [[dip|dipoles]].
+
+'Si chiama LHC ed è il più grande del mondo. Nel gioco trovi anche anelli più piccoli.'
+'It is called the LHC and it is the biggest in the world. In the game you will find smaller rings too.'
+
+'Più freddo dello spazio'
+'Colder than space'
+
+'I magneti lavorano a 271 gradi sotto zero, e così diventano fortissimi.'
+'The magnets work at 271 degrees below zero, and that makes them super strong.'
+
+'Macchine fotografiche alte come palazzi, fatte a strati come una cipolla.'
+'Cameras as tall as buildings, made in layers like an onion.'
+
+'Sotto lo zoo dorme un <b>gigante</b>. È nelle calamite, nella corrente e nella luce. Svegliamolo!'
+'A <b>giant</b> sleeps under the zoo. It lives in magnets, electricity and light. Let’s wake it up!'
+
+'Ha una regola sola. <b>Opposti si attirano</b>, uguali si spingono via.'
+'It has just one rule. <b>Opposites attract</b>, and twins push each other away.'
+
+'Voglio provare'
+'Let me try'
+
+'L’elettrone è <b>−</b>. Tu hai un <b>+</b> sotto il dito: tocca il prato e portalo sulle stelle!'
+'The electron is <b>−</b>. You have a <b>+</b> under your finger: touch the field and lead it to the stars!'
+
+'Ti segue come un cagnolino! Ora però prendi un <b>−</b>. Che cosa succede?'
+'It follows you like a puppy! Now take a <b>−</b> instead. What happens?'
+
+'Dammi il meno'
+'Give me the minus'
+
+'Scappa! <b>Spingilo da dietro</b> e fallo arrivare sulle stelle.'
+'It runs away! <b>Push it from behind</b> and get it to the stars.'
+
+'Opposti si attirano, uguali si respingono. Così ogni elettrone resta <b>vicino al suo nucleo</b>.'
+'Opposites attract, twins repel. That is how every electron stays <b>close to its nucleus</b>.'
+
+'E le calamite?'
+'What about magnets?'
+
+'Una <b>bussola</b> sente le calamite. E un filo con la corrente? <b>Tieni premuto</b> e guarda l’ago!'
+'A <b>compass</b> feels magnets. What about a wire with a current? <b>Hold down</b> and watch the needle!'
+
+'L’ago si gira! La corrente fa da <b>calamita</b>. È lo stesso gigante: la forza <b>elettromagnetica</b>.'
+'The needle turns! The current acts like a <b>magnet</b>. It is the same giant: the <b>electromagnetic</b> force.'
+
+'È forte?'
+'Is it strong?'
+
+'In giù tira <b>tutta la Terra</b>. In su, una calamita piccola. Chi vince? <b>Abbassa la calamita!</b>'
+'The <b>whole Earth</b> pulls down. A small magnet pulls up. Who wins? <b>Lower the magnet!</b>'
+
+'Vince la <b>calamita</b>, contro un pianeta intero! Questo gigante è molto più forte della gravità.'
+'The <b>magnet</b> wins, against a whole planet! This giant is much stronger than gravity.'
+
+'Al centro di ogni atomo c’è il <b>nucleo</b>: protoni e neutroni stretti in un abbraccio. Ma chi li abbraccia?'
+'At the centre of every atom is the <b>nucleus</b>: protons and neutrons in a tight hug. But who is hugging them?'
+
+'Scopriamolo'
+'Let’s find out'
+
+'Due <b>protoni</b>, tutti e due +. Si spingono via! Ma nel nucleo stanno vicinissimi. Come fanno? <b>Tieni premuto</b> e non mollare!'
+'Two <b>protons</b>, both +. They push apart! Yet in the nucleus they sit very close. How? <b>Hold down</b> and don’t let go!'
+
+'<b>Clac!</b> Un altro gigante li ha afferrati. È <b>la forza più forte dell’universo!</b> Secondo te, come si chiama?'
+'<b>Clack!</b> Another giant has grabbed them. It is <b>the strongest force in the universe!</b> What do you think it is called?'
+
+'Si chiama… <b>forza forte</b>! Forza + forte, tutto qui.'
+'It is called… the <b>strong force</b>! Strong + force, that’s all.'
+
+'Da soli però tremano: serve altra colla. <b>Chi aggiungi</b> per tenerli fermi?'
+'On their own they still shake: more glue is needed. <b>Who do you add</b> to keep them still?'
+
+'Meglio! Il <b>neutrone</b> porta colla e non spinge nessuno. <b>Ancora uno!</b>'
+'Better! The <b>neutron</b> brings glue and pushes nobody. <b>One more!</b>'
+
+'Fermissimo! È il nucleo dell’<b>elio</b>, quello dei palloncini che volano.'
+'Rock steady! It is the nucleus of <b>helium</b>, the gas in floating balloons.'
+
+'<b>Boing!</b> Un altro + spinge via tutti. Ci vuole qualcuno <b>senza carica</b>.'
+'<b>Boing!</b> Another + pushes everyone away. You need someone with <b>no charge</b>.'
+
+'È la più forte di tutte, eppure non la senti mai. <b>Fin dove arriva</b>, secondo te?'
+'It is the strongest of all, yet you never feel it. <b>How far does it reach</b>, do you think?'
+
+'Allora si incollerebbe tutto! <b>Pensa più piccolo.</b>'
+'Then everything would stick together! <b>Think smaller.</b>'
+
+'Giusto! È fortissima, ma ha le <b>braccia cortissime</b>.'
+'Right! It is super strong, but it has <b>very short arms</b>.'
+
+'Questo è un <b>up</b>, ed è tranquillo. Tocca <b>uno che trema</b>.'
+'This is an <b>up</b>, and it is calm. Tap <b>one that is shaking</b>.'
+
+'Questo è un <b>neutrone</b>: un up e due down. Lasciato solo, dopo <b>un quarto d’ora</b> circa gli succede una magia.'
+'This is a <b>neutron</b>: one up and two downs. Left alone, after about <b>a quarter of an hour</b>, something magic happens.'
+
+'Che magia?'
+'What magic?'
+
+'Uno dei due <b>down</b> trema: sta per cambiare! <b>Toccalo!</b>'
+'One of the two <b>downs</b> is shaking: it is about to change! <b>Tap it!</b>'
+
+'Puf! Il down è diventato un <b>up</b>. È uscito un <b>W</b>, e poi un elettrone e un antineutrino.'
+'Poof! The down has become an <b>up</b>. Out came a <b>W</b>, then an electron and an antineutrino.'
+
+'Ora ci sono <b>due up e un down</b>. Ti ricordi la ricetta? <b>Chi è diventato?</b>'
+'Now there are <b>two ups and one down</b>. Remember the recipe? <b>Who has it become?</b>'
+
+'Il neutrone ha <b>due down</b>. Qui ce n’è uno solo: <b>chi è?</b>'
+'The neutron has <b>two downs</b>. Here there is only one: <b>who is it?</b>'
+
+'Un <b>protone</b>! Lo ha trasformato un gigante molto più debole di quello forte. Secondo te, <b>come si chiama?</b>'
+'A <b>proton</b>! It was changed by a giant much weaker than the strong one. What do you think <b>it is called?</b>'
+
+'È l’unica che trasforma un quark in un altro. E senza di lei <b>niente Sole</b>!'
+'It is the only one that turns one quark into another. And without it, <b>no Sun</b>!'
+
+'Qui i protoni si scontrano e <b>rimbalzano</b>. <b>Tieni premuto</b> e aspetta il trasformista!'
+'Here protons crash and <b>bounce off</b>. <b>Hold down</b> and wait for the shape-shifter!'
+
+'Eccolo! Un protone è diventato <b>neutrone</b>, e ora stanno attaccati.'
+'There it is! One proton has become a <b>neutron</b>, and now they stick together.'
+
+'Così si accende il <b>Sole</b>! Succede di rado: un protone aspetta in media <b>miliardi di anni</b>.'
+'That is how the <b>Sun</b> lights up! It is rare: on average a proton waits <b>billions of years</b>.'
+
+'<b>Troppo piano:</b> la palla ricade. Aspetta il <b>verde</b>.'
+'<b>Too slow:</b> the ball falls back. Wait for the <b>green</b>.'
+
+'<b>Troppo forte:</b> la palla scappa via. Aspetta il <b>verde</b>.'
+'<b>Too fast:</b> the ball flies away. Wait for the <b>green</b>.'
+
+'Siamo sulla <b>Luna</b>, senz’aria. Un astronauta lascia cadere un martello e una piuma. <b>Chi arriva prima?</b>'
+'We are on the <b>Moon</b>, with no air. An astronaut drops a hammer and a feather. <b>Which lands first?</b>'
+
+'Lo provò davvero David Scott, nel 1971. Da noi la piuma è lenta solo perché la frena l’aria.'
+'David Scott really tried it, in 1971. Down here the feather is slow only because air holds it back.'
+
+'Proprio così, <b>insieme</b>! '
+'That’s right, <b>together</b>! '
+
+'Newton immaginò un cannone su una montagna altissima. <b>Premi «Spara» quando la freccia è nel verde!</b>'
+'Newton imagined a cannon on a very tall mountain. <b>Press “Fire” when the arrow is in the green!</b>'
+
+'<b>In orbita!</b> La palla cade, ma la Terra è rotonda e le scappa da sotto: <b>la manca sempre</b>.'
+'<b>In orbit!</b> The ball falls, but the Earth is round and curves away below it: <b>it always misses</b>.'
+
+'La <b>Luna</b> fa proprio così! Il gigante è la <b>gravità</b>. Ma chi è il suo messaggero?'
+'That is just what the <b>Moon</b> does! The giant is <b>gravity</b>. But who is its messenger?'
+
+'Il fotone lavora già per la forza elettromagnetica. <b>Allora chi?</b>'
+'The photon already works for the electromagnetic force. <b>Who, then?</b>'
+
+'Il gluone lavora già per la forza forte. <b>Allora chi?</b>'
+'The gluon already works for the strong force. <b>Who, then?</b>'
+
+'Esatto: <b>è ancora un mistero</b>! Ha già un nome, gravitone, ma nessuno l’ha mai trovato.'
+'Exactly: <b>it is still a mystery</b>! It already has a name, graviton, but nobody has ever found it.'
+
+'Dal cielo cadono i <b>guai</b>! Chiama <b>il gigante giusto</b> e lo zoo sale. Portalo in cima!'
+'<b>Trouble</b> is falling from the sky! Call <b>the right giant</b> and the zoo goes up. Take it to the top!'
+
+'Lo zoo è <b>in cima</b>! I quattro giganti lavorano così, <b>sempre insieme</b>. Anche adesso, dentro di te.'
+'The zoo is <b>at the top</b>! The four giants work like this, <b>always together</b>. Even now, inside you.'
+
+'Di che cosa è fatto un anello d’oro? <b>Tieni premuto</b> ed entra!'
+'What is a gold ring made of? <b>Hold down</b> and go inside!'
+
+'Ancora oro liscio. Continua!'
+'Still smooth gold. Keep going!'
+
+'Ecco gli <b>atomi</b>: palline tutte uguali.'
+'Here are the <b>atoms</b>: little balls, all the same.'
+
+'Dentro un atomo c’è tanto vuoto. I puntini che girano sono <b>elettroni</b>.'
+'Inside an atom there is lots of empty space. The whirling dots are <b>electrons</b>.'
+
+'In mezzo c’è il <b>nucleo</b>: protoni arancioni e neutroni lilla.'
+'In the middle is the <b>nucleus</b>: orange protons and lilac neutrons.'
+
+'Dentro un protone ci sono tre creature: i [[qua|quark]]!'
+'Inside a proton there are three creatures: the [[qua|quarks]]!'
+
+'Guardali da vicino'
+'Take a closer look'
+
+'Questo ha la punta in giù: è un <b>down</b>. Cerca le punte in su!'
+'This one points down: it is a <b>down</b>. Look for the ones pointing up!'
+
+'Ogni protone ha dentro tre quark. Gli <b>up</b> hanno la punta in su: <b>toccali tutti!</b>'
+'Every proton has three quarks inside. The <b>ups</b> point up: <b>tap them all!</b>'
+
+'Prendi un up'
+'Catch an up'
+
+'Sei up in tre protoni: <b>due per ciascuno</b>. Ce ne sono in tutto quello che tocchi.'
+'Six ups in three protons: <b>two each</b>. They are in everything you touch.'
+
+'Conosci up'
+'Meet up'
+
+'Con due soli quark si cucina il cuore di ogni atomo. <b>Up</b> ha la punta in su, <b>down</b> in giù.'
+'With just two quarks you can cook the heart of every atom. <b>Up</b> points up, <b>down</b> points down.'
+
+'La ricetta del <b>protone</b>: due up e un down. Muovi la <b>pentola</b> e prendili al volo!'
+'The <b>proton</b> recipe: two ups and one down. Move the <b>pot</b> and catch them as they fall!'
+
+'Cucina!'
+'Cook!'
+
+'Di up ne hai abbastanza. Ti serve un <b>down</b>, punta in giù!'
+'You have enough ups. You need a <b>down</b>, pointing down!'
+
+'Di down ne hai abbastanza. Ti serve un <b>up</b>, punta in su!'
+'You have enough downs. You need an <b>up</b>, pointing up!'
+
+'Un <b>protone</b>! I fisici dicono che ha carica +1.'
+'A <b>proton</b>! Physicists say it has charge +1.'
+
+'Un <b>neutrone</b>! Lui ha carica zero.'
+'A <b>neutron</b>! This one has zero charge.'
+
+'Serve la ricetta in alto: <b>due up e un down</b>.'
+'Follow the recipe at the top: <b>two ups and one down</b>.'
+
+'Ora il <b>neutrone</b>. La ricetta cambia: <b>due down e un up</b>.'
+'Now the <b>neutron</b>. The recipe changes: <b>two downs and one up</b>.'
+
+'E poi?':'Il prossimo piatto'
+'And then?':'The next dish'
+
+'Protoni, neutroni ed elettroni: con questi si fanno <b>tutti i 118 elementi</b>, dall’oro all’ossigeno.'
+'Protons, neutrons and electrons: they make <b>all 118 elements</b>, from gold to oxygen.'
+
+'Conosci down'
+'Meet down'
+
+'Dentro un tubo di vetro quasi vuoto corre un <b>raggio misterioso</b>. Di che cosa è fatto?'
+'A <b>mystery ray</b> runs inside an almost empty glass tube. What is it made of?'
+
+'Thomson mette due piastre, una <b>+</b> e una <b>−</b>. Magia: il raggio <b>si piega</b>!'
+'Thomson adds two plates, one <b>+</b> and one <b>−</b>. Magic: the ray <b>bends</b>!'
+
+'Fammi provare'
+'Let me have a go'
+
+'Un’altra stella!'
+'Another star!'
+
+'<b>Trascina il dito su e giù:</b> porta il raggio sulla stella.'
+'<b>Drag your finger up and down:</b> bring the ray to the star.'
+
+'Il raggio corre sempre verso il <b>+</b>. Gli opposti si attirano: allora il raggio che segno ha?'
+'The ray always runs towards the <b>+</b>. Opposites attract: so what sign does the ray have?'
+
+'Due + si respingono: scapperebbe via. <b>Allora che segno ha?</b>'
+'Two + signs repel: it would run away. <b>So what sign does it have?</b>'
+
+'Giusto, <b>meno</b>! Guarda chi c’è nel raggio: tantissimi <b>elettroni</b>.'
+'Right, <b>minus</b>! Look who is in the ray: lots and lots of <b>electrons</b>.'
+
+'Quanto sono piccoli?'
+'How small are they?'
+
+'Ci vogliono circa <b>1.836 elettroni</b> per pesare come un solo protone!'
+'It takes about <b>1,836 electrons</b> to weigh as much as a single proton!'
+
+'L’elettrone ha un gemello al contrario: il <b>positrone</b>. Uno è −, l’altro è +. È [[ant|antimateria]]!'
+'The electron has an opposite twin: the <b>positron</b>. One is −, the other is +. It is [[ant|antimatter]]!'
+
+'Elettrone −'
+'Electron −'
+
+'Positrone +'
+'Positron +'
+
+'Vogliamo farli scontrare fortissimo. Come sull’altalena: <b>una spinta al momento giusto</b>, e vai più veloce.'
+'We want them to crash super hard. Like on a swing: <b>one push at the right moment</b>, and you go faster.'
+
+'Al volante'
+'Take the wheel'
+
+'Girano in un [[acc|anello]] e in alto c’è la spinta. <b>Premi quando vedi «Ora!»</b>'
+'They race round a [[acc|ring]] and the push is at the top. <b>Press when you see “Now!”</b>'
+
+'Corrono fortissimo. Guarda al rallentatore…'
+'They are super fast. Watch in slow motion…'
+
+'Spariti! Sono diventati luce: <b>due fotoni</b>. I fisici dicono che si sono [[ann|annichilati]].'
+'Gone! They have turned into light: <b>two photons</b>. Physicists say they have [[ann|annihilated]].'
+
+'<b>Crac!</b> L’energia della molla è diventata due quark nuovi. Un quark <b>non resta mai solo</b>!'
+'<b>Crack!</b> The spring’s energy has become two new quarks. A quark is <b>never left alone</b>!'
+
+'E se tiri fortissimo?'
+'What if you pull super hard?'
+
+'Tre quark, legati da molle. <b>Tieni premuto «Tira»</b> e prova a portarne via uno!'
+'Three quarks, tied with springs. <b>Hold down “Pull”</b> and try to take one away!'
+
+'Se un quark scappa velocissimo, la molla si rompe <b>tante volte</b>. Nasce uno spruzzo di particelle!'
+'If a quark shoots off super fast, the spring breaks <b>many times</b>. Out comes a spray of particles!'
+
+'Visto dal rivelatore lo spruzzo si chiama [[jet|getto]]. Due quark che scappano fanno <b>due getti</b>.'
+'In the detector the spray is called a [[jet|jet]]. Two quarks shooting off make <b>two jets</b>.'
+
+'Qui è vuoto. Tocca <b>uno spruzzo</b> di righe.'
+'It’s empty here. Tap <b>a spray</b> of lines.'
+
+'Quanti spruzzi ci sono adesso? <b>Toccali tutti!</b>'
+'How many sprays are there now? <b>Tap them all!</b>'
+
+'<b>Tocca ogni spruzzo</b> di righe. Quanti ne trovi?'
+'<b>Tap every spray</b> of lines. How many can you find?'
+
+'<b>Due getti:</b> un quark e un antiquark. Succede quasi sempre così.'
+'<b>Two jets:</b> a quark and an antiquark. That is what happens almost every time.'
+
+'<b>Tre getti?!</b> C’è un intruso, e di solito è il più debole. <b>Tocca la colonna più corta.</b>'
+'<b>Three jets?!</b> There is an intruder, and it is usually the weakest. <b>Tap the shortest column.</b>'
+
+'Di nuovo tre! <b>Tocca la colonna più corta.</b>'
+'Three again! <b>Tap the shortest column.</b>'
+
+'Eccolo: il <b>gluone</b>! È la molla di prima, la colla dei quark.'
+'There it is: the <b>gluon</b>! It is the spring from before, the quarks’ glue.'
+
+'Preso! I tre getti furono la <b>prima prova diretta</b> che il gluone esiste.'
+'Got it! The three jets were the <b>first direct proof</b> that the gluon exists.'
+
+'Le particelle sono troppo piccole per vederle. Ma lasciano <b>impronte</b>, come un gatto sulla neve!'
+'Particles are too small to see. But they leave <b>footprints</b>, like a cat in the snow!'
+
+'Il [[riv|rivelatore]] è fatto di <b>muri colorati</b>. Ognuno ferma creature diverse.'
+'The [[riv|detector]] is made of <b>coloured walls</b>. Each one stops different creatures.'
+
+'Facciamo una gara!'
+'Let’s have a race!'
+
+'Chi arriverà <b>più lontano</b>? Scommetti su uno!'
+'Who will get <b>the furthest</b>? Pick your champion!'
+
+'Hai vinto! '
+'You win! '
+
+'Il <b>muone</b> attraversa tutto. Elettrone e fotone si fermano nel <b>giallo</b>, il protone nell’<b>arancione</b>.'
+'The <b>muon</b> goes through everything. Electron and photon stop in the <b>yellow</b>, the proton in the <b>orange</b>.'
+
+'Primo!'
+'First!'
+
+'Ora indovina'
+'Now guess'
+
+'Chi c’è sotto il lenzuolo? Guarda <b>dove si ferma</b>.'
+'Who is under the sheet? Watch <b>where it stops</b>.'
+
+'Lascia le impronte e si ferma nel <b>giallo</b>.'
+'It leaves footprints and stops in the <b>yellow</b>.'
+
+'<b>Niente impronte</b>, e si ferma nel <b>giallo</b>.'
+'<b>No footprints</b>, and it stops in the <b>yellow</b>.'
+
+'Lascia le impronte e si ferma nell’<b>arancione</b>.'
+'It leaves footprints and stops in the <b>orange</b>.'
+
+'Attraversa tutto, <b>fino al viola</b>.'
+'It goes through everything, <b>all the way to the purple</b>.'
+
+'Niente impronte, e si è fermato nel giallo. <b>Chi è?</b>'
+'No footprints, and it stopped in the yellow. <b>Who is it?</b>'
+
+'È arrivato fino al viola! <b>Chi è?</b>'
+'It made it to the purple! <b>Who is it?</b>'
+
+'Ha lasciato le impronte e si è fermato nel giallo. <b>Chi è?</b>'
+'It left footprints and stopped in the yellow. <b>Who is it?</b>'
+
+'Si è fermato nell’arancione. <b>Chi è?</b>'
+'It stopped in the orange. <b>Who is it?</b>'
+
+'Rivediamolo'
+'Watch it again'
+
+'Il prossimo':'Fatto'
+'Next one':'Done'
+
+'Il prossimo'
+'Next one'
+
+'I muoni piovono dal cielo: uno attraversa la tua mano <b>circa ogni secondo</b>. E non senti niente!'
+'Muons rain from the sky: one goes through your hand <b>about every second</b>. And you feel nothing!'
+
+'Conosci il muone'
+'Meet the muon'
+
+'Un aereo lontano non si vede, ma <b>la scia sì</b>! Anche le particelle fanno la scia, in una [[neb|scatola di vapore]].'
+'You can’t see a faraway plane, but <b>you can see its trail</b>! Particles leave trails too, in a [[neb|box of vapour]].'
+
+'Chi non ha carica però <b>non lascia scia</b>. Se si rompe in due, spuntano due scie dal nulla: una <b>V</b>!'
+'Particles with no charge <b>leave no trail</b>. If one breaks in two, two trails pop up from nowhere: a <b>V</b>!'
+
+'Cerca la V'
+'Find the V'
+
+'Qui no. Le righe lunghe non contano: cerca dove <b>due scie nascono insieme</b>.'
+'Not here. The long lines don’t count: look where <b>two trails start together</b>.'
+
+'Ora ci sono anche scie normali. <b>Dov’è la punta della V?</b>'
+'Now there are ordinary trails too. <b>Where is the tip of the V?</b>'
+
+'<b>Tocca la punta della V</b>, dove nascono le due scie.'
+'<b>Tap the tip of the V</b>, where the two trails start.'
+
+'<b>Trovata!</b> Arrivava un invisibile, e lì si è rotto in due.'
+'<b>Found it!</b> Something invisible was coming, and there it broke in two.'
+
+'Ancora! Una scia curva in su e l’altra in giù: hanno <b>cariche opposte</b>.'
+'Again! One trail bends up and the other down: they have <b>opposite charges</b>.'
+
+'Tre su tre! Vive un attimo, ma <b>molto più del previsto</b>.'
+'Three out of three! It lives for an instant, but <b>much longer than expected</b>.'
+
+'Un’altra foto':'Ma chi era?'
+'Another photo':'But who was it?'
+
+'«Che <b>strana</b>!» dissero i fisici. Dentro si nascondeva un quark nuovo. Indovina il nome: <b>strange</b>!'
+'“How <b>strange</b>!” said the physicists. A new quark was hiding inside. Guess its name: <b>strange</b>!'
+
+'Strano!'
+'Weird!'
+
+'Ecco un <b>fantasma</b> vero: il neutrino. Attraversa i muri, la Terra e anche te. Non lo ferma quasi niente!'
+'Here is a real <b>ghost</b>: the neutrino. It goes through walls, the Earth and even you. Almost nothing stops it!'
+
+'Ogni tanto, per caso, <b>urta un protone</b>. Allora si vedono <b>due lampi</b>: prima giallo, poi azzurro.'
+'Now and then, by chance, it <b>hits a proton</b>. Then you see <b>two flashes</b>: first yellow, then blue.'
+
+'Guarda la vasca'
+'Watch the tank'
+
+'Qui il lampo è <b>uno solo</b>. Cerca dove fa giallo e poi azzurro.'
+'There is <b>only one</b> flash here. Look for yellow and then blue.'
+
+'Più lampi! <b>Dove sono doppi?</b>'
+'More flashes! <b>Where are the double ones?</b>'
+
+'<b>Tocca il punto con due lampi:</b> prima giallo, poi azzurro.'
+'<b>Tap the spot with two flashes:</b> first yellow, then blue.'
+
+'<b>Preso un fantasma!</b> Nell’urto sono nati un <b>neutrone</b> e un <b>positrone</b>.'
+'<b>You caught a ghost!</b> The crash made a <b>neutron</b> and a <b>positron</b>.'
+
+'Un altro! Il lampo giallo è del positrone, quello azzurro del neutrone.'
+'Another one! The yellow flash comes from the positron, the blue one from the neutron.'
+
+'Tre su tre! Nell’esperimento vero ne vedevano solo <b>circa tre all’ora</b>.'
+'Three out of three! In the real experiment they saw only <b>about three an hour</b>.'
+
+'Dall’acceleratore esce una folla: elettroni, protoni, muoni… e in mezzo i <b>fantasmi</b>.'
+'A crowd pours out of the accelerator: electrons, protons, muons… and <b>ghosts</b> among them.'
+
+'Vogliamo studiare <b>solo i fantasmi</b>. Loro attraversano tutto, gli altri no. Idea: un muro!'
+'We want to study <b>only the ghosts</b>. They go through everything, the others don’t. Idea: a wall!'
+
+'Costruisci il muro'
+'Build the wall'
+
+'Se a destra arriva qualcuno che non è un fantasma, suona l’allarme rosso. <b>Aggiungi ferro!</b>'
+'If anyone who isn’t a ghost reaches the right side, the red alarm goes off. <b>Add iron!</b>'
+
+'Aggiungi ferro'
+'Add iron'
+
+'Gli <b>elettroni</b> sono fermi! Protoni e muoni passano ancora.'
+'The <b>electrons</b> are stopped! Protons and muons still get through.'
+
+'Fermi anche i <b>protoni</b>! Restano i muoni, che sono tosti.'
+'The <b>protons</b> are stopped too! Only the muons are left, and they are tough.'
+
+'Fermi tutti! Passano <b>solo i fantasmi</b>.'
+'All stopped! <b>Only the ghosts</b> get through.'
+
+'Ancora ferro!'
+'More iron!'
+
+'Quello vero era spesso <b>13 metri</b>, fatto con le corazze di vecchie navi da guerra. Dietro si aspettano le <b>scintille</b>.'
+'The real one was <b>13 metres</b> thick, made from the armour of old warships. Behind it, you wait for <b>sparks</b>.'
+
+'Spegni la luce'
+'Lights off'
+
+'Ogni tanto un fantasma urta e nasce una fila di scintille. <b>Toccala prima che sparisca!</b>'
+'Now and then a ghost hits something and makes a row of sparks. <b>Tap it before it fades!</b>'
+
+'Prendi la scintilla'
+'Catch the spark'
+
+'Sempre <b>muoni</b>, mai elettroni! Allora questo fantasma non è quello di prima: i fantasmi sono di <b>tipi diversi</b>.'
+'Always <b>muons</b>, never electrons! So this is not the same ghost as before: there are <b>different kinds</b> of ghost.'
+
+'Conosci il secondo'
+'Meet the second one'
+
+`Qui ci sono <b>${conta(F[j][0])}</b>.
+`Here you have <b>${conta(F[j][0])}</b>.
+
+'Foto '+
+'Photo '+
+
+'Altre foto':'Avanti'
+'More photos':'Next'
+
+'Il tau si rompe subito in pezzi più piccoli. Per trovarlo si cercano <b>i pezzi</b> nelle foto.'
+'The tau breaks into smaller pieces at once. To find it, you look for <b>the pieces</b> in the photos.'
+
+'Questa è una foto vista di fronte. Una <b>riga corta</b> con la macchia arancione è un <b>elettrone</b>.'
+'This is a photo seen from the front. A <b>short line</b> with an orange spot is an <b>electron</b>.'
+
+'Una <b>riga lunga</b>, che arriva fino al viola, è un <b>muone</b>.'
+'A <b>long line</b>, reaching all the way to the purple, is a <b>muon</b>.'
+
+'Ho capito'
+'Got it'
+
+'Trova la foto con <b>una riga corta e una lunga</b>.'
+'Find the photo with <b>one short line and one long line</b>.'
+
+'Eccola! Un elettrone e un muone, e nient’altro.'
+'There it is! An electron and a muon, and nothing else.'
+
+'Presa! Al CERN un computer sceglie così le foto da salvare: è il [[tri|trigger]].'
+'Got it! At CERN a computer picks the photos to save just like this: it is the [[tri|trigger]].'
+
+'Tre su tre! Che occhio.'
+'Three out of three! Sharp eyes.'
+
+'Sai chi c’era dietro? <b>Due tau!</b> Uno è diventato un elettrone, l’altro un muone.'
+'Guess who was behind it? <b>Two taus!</b> One became an electron, the other a muon.'
+
+'Il terzo fantasma è il più difficile. Se urta qualcosa, si trasforma in un <b>tau</b>.'
+'The third ghost is the hardest. If it hits something, it turns into a <b>tau</b>.'
+
+'Il tau corre <b>circa un millimetro</b>, poi si rompe. Così la sua riga fa un <b>gomito</b>!'
+'The tau runs for <b>about a millimetre</b>, then breaks. So its line has an <b>elbow</b>!'
+
+'Dammi la lente'
+'Give me the lens'
+
+'Qui le righe vanno dritte. Cerca quella che <b>si piega</b>.'
+'The lines are straight here. Look for the one that <b>bends</b>.'
+
+'Più righe, un solo gomito. <b>Portaci sopra la lente.</b>'
+'More lines, only one elbow. <b>Put the lens over it.</b>'
+
+'È buio: serve la lente. <b>Trascinala</b> e cerca la riga che si piega di colpo.'
+'It’s dark: you need the lens. <b>Drag it</b> and look for the line that bends sharply.'
+
+'Guarda qui'
+'Look here'
+
+'<b>Trovato!</b> In quel punto il tau si è rotto.'
+'<b>Found it!</b> That is where the tau broke.'
+
+'Un altro! La riga cambia strada all’improvviso.'
+'Another one! The line suddenly changes direction.'
+
+'Tre su tre! Nei primi dati veri, nel 2000, ne trovarono <b>solo quattro</b>.'
+'Three out of three! In the first real data, in 2000, they found <b>only four</b>.'
+
+'La prossima lastra':'Conosci il terzo'
+'The next plate':'Meet the third one'
+
+'Il <b>W</b> è pesante e dura un attimo. Poi si rompe: un <b>elettrone</b> da una parte, un <b>fantasma</b> dall’altra.'
+'The <b>W</b> is heavy and lasts an instant. Then it breaks: an <b>electron</b> on one side, a <b>ghost</b> on the other.'
+
+'È come un <b>tiro alla fune</b> finito pari. Se l’anello resta fermo ma di là non vedi nessuno… c’è qualcuno di invisibile!'
+'It is like a <b>tug of war</b> that ends in a draw. The ring is still, but one side looks empty… someone invisible is there!'
+
+'Trova chi manca'
+'Find who’s missing'
+
+'L’anello va storto. Metti il fantasma <b>dalla parte opposta</b>.'
+'The ring is off centre. Put the ghost <b>on the opposite side</b>.'
+
+'L’elettrone tira e l’anello scappa verso di lui. <b>Metti il fantasma</b> dall’altra parte!'
+'The electron pulls and the ring slides towards it. <b>Put the ghost</b> on the other side!'
+
+'Ora tira un muone. <b>Dov’è il suo fantasma?</b>'
+'Now a muon is pulling. <b>Where is its ghost?</b>'
+
+'Tirano in due! <b>Dove si mette</b> il fantasma per tenere l’anello al centro?'
+'Two of them are pulling! <b>Where does the ghost go</b> to keep the ring in the centre?'
+
+'Mettilo qui'
+'Put it here'
+
+'<b>Pari!</b> Non lo vedi, ma sai che c’è.'
+'<b>It’s a draw!</b> You can’t see it, but you know it’s there.'
+
+'<b>Pari!</b> Ogni creatura ha il suo fantasma.'
+'<b>It’s a draw!</b> Every creature has its own ghost.'
+
+'<b>Pari!</b> I fisici la chiamano [[mis|energia mancante]]. Così nel 1983 trovarono il W.'
+'<b>It’s a draw!</b> Physicists call it [[mis|missing energy]]. That is how they found the W in 1983.'
+
+'Un altro W':'Conosci il W'
+'Another W':'Meet the W'
+
+'Lo <b>Z</b> ha carica zero. Quando si rompe, i pezzi devono ancora fare <b>zero</b>: un + e un −.'
+'The <b>Z</b> has zero charge. When it breaks, the pieces must still make <b>zero</b>: one + and one −.'
+
+'Perciò nascono sempre <b>gemelli</b>: una particella e la sua [[ant|antiparticella]]. Stessa forma, colore diverso.'
+'So the pieces are always <b>twins</b>: a particle and its [[ant|antiparticle]]. Same shape, different colour.'
+
+'Gioca a memory'
+'Play memory'
+
+'<b>Gemelli!</b> Uno più, uno meno: fa zero.'
+'<b>Twins!</b> One plus, one minus: that makes zero.'
+
+'Un’altra coppia! Stessa forma, colore opposto.'
+'Another pair! Same shape, opposite colour.'
+
+'Tutti accoppiati!'
+'All paired up!'
+
+'Guarda bene dove sono…'
+'Look carefully where they are…'
+
+'<b>Gira due carte</b> e trova i gemelli.'
+'<b>Flip two cards</b> and find the twins.'
+
+'Gira la carta'
+'Flip the card'
+
+'Nel 1983, al CERN, il primo Z visto da UA1 si era rotto proprio in un <b>elettrone e un positrone</b>.'
+'In 1983, at CERN, the first Z seen by UA1 had broken into exactly that: an <b>electron and a positron</b>.'
+
+'Conosci lo Z'
+'Meet the Z'
+
+'Stanford, 1974. Elettroni e positroni girano in un anello, e una <b>manopola</b> cambia la loro energia.'
+'Stanford, 1974. Electrons and positrons race round a ring, and a <b>dial</b> changes their energy.'
+
+'Con l’energia sbagliata non succede quasi niente. Con quella <b>giusta</b>… esplode una festa!'
+'With the wrong energy almost nothing happens. With the <b>right</b> one… it’s party time!'
+
+'Alla manopola'
+'To the dial'
+
+'<b>Acqua!</b> Non succede quasi niente.'
+'<b>Cold!</b> Almost nothing is happening.'
+
+'<b>Acqua acqua…</b> ma qualcosa si muove.'
+'<b>Still cold…</b> but something is stirring.'
+
+'<b>Fuochino!</b> Ci sei vicino.'
+'<b>Warm!</b> You’re close.'
+
+'<b>Fuoco!</b> Fermo lì!'
+'<b>Hot!</b> Stop right there!'
+
+'Acqua','Acqua','Fuochino','Fuoco!'
+'Cold','Cold','Warm','Hot!'
+
+'Energia, in GeV'
+'Energy, in GeV'
+
+'Dieci giorni dopo ne trovarono un’altra. <b>Cercala!</b>'
+'Ten days later they found another one. <b>Look for it!</b>'
+
+'<b>Trascina il pallino viola</b> e cerca l’energia giusta. Come a «acqua, fuochino»!'
+'<b>Drag the purple dot</b> and look for the right energy. Just like playing “hot and cold”!'
+
+'Trovata anche lei! Sono due coppie di <b>charm</b> e anticharm, una più agitata dell’altra.'
+'Found that one too! They are two pairs of <b>charm</b> and anticharm, one more jittery than the other.'
+
+'<b>Fuoco!</b> A 3,1 è nata una coppia: un quark nuovo, il <b>charm</b>, con il suo antigemello.'
+'<b>Hot!</b> At 3.1 a pair is born: a new quark, <b>charm</b>, with its antitwin.'
+
+'Che giornata!':'Ce n’è un’altra?'
+'What a day!':'Is there another one?'
+
+'L’11 novembre 1974 <b>due laboratori</b> lontani lo annunciarono insieme. Ognuno gli aveva dato un nome: oggi si chiama J/ψ.'
+'On 11 November 1974 <b>two labs</b> far apart announced it together. Each had given it a name: today it is called J/ψ.'
+
+'Conosci charm'
+'Meet charm'
+
+'Una creatura sconosciuta si rompe in <b>due muoni</b>. Dai pezzi si calcola <b>quanto pesava</b>.'
+'An unknown creature breaks into <b>two muons</b>. From the pieces you can work out <b>how heavy it was</b>.'
+
+'Pesava 9'
+'It weighed 9'
+
+'Ogni volta si mette un <b>mattone</b> sopra quel numero. Se una torre cresce più delle altre, lì c’è qualcuno!'
+'Each time you put a <b>brick</b> above that number. If one tower grows taller than the others, someone is there!'
+
+'Costruisci']
+'Build']
+
+`Il mattone dice <b>${Q[i]}</b>. Cerca la colonna ${Q[i]}.`
+`The brick says <b>${Q[i]}</b>. Find column ${Q[i]}.`
+
+'Leggi il numero sul mattone rosso e <b>tocca la sua colonna</b>.'
+'Read the number on the red brick and <b>tap its column</b>.'
+
+'Colonna '+
+'Column '+
+
+'La torre del <b>9</b> è la più alta! Ma con sette mattoni potrebbe essere un caso.'
+'The <b>9</b> tower is the tallest! But with seven bricks it could be just luck.'
+
+'Servono più scontri'
+'We need more collisions'
+
+'Accendiamo la macchina veloce. <b>Tieni premuto</b>: quando spunta una montagnola, toccala!'
+'Let’s switch on the fast machine. <b>Hold down</b>: when a little hill pops up, tap it!'
+
+'Qui c’è il quark <b>bottom</b>, in coppia con il suo antigemello.'
+'This is the <b>bottom</b> quark, paired with its antitwin.'
+
+'Il <b>top</b> è il più pesante di tutti, e il più fragile. Si rompe subito in <b>tre pezzi</b>.'
+'The <b>top</b> is the heaviest of all, and the most fragile. It breaks at once into <b>three pieces</b>.'
+
+'Rimetti insieme i pezzi, come un vaso rotto. Ma attento: qui ce ne sono <b>quattro</b>. Uno è un intruso!'
+'Put the pieces back together, like a broken vase. But careful: there are <b>four</b> here. One is an intruder!'
+
+'Alla bilancia'
+'To the scales'
+
+'Così i pezzi <b>pesano troppo</b>. Non era lui: provane un altro.'
+'Now the pieces <b>weigh too much</b>. It wasn’t that one: try another.'
+
+'Così i pezzi <b>pesano poco</b>. Non era lui: provane un altro.'
+'Now the pieces <b>weigh too little</b>. It wasn’t that one: try another.'
+
+'Togli '+
+'Remove '+
+
+'<b>Pari!</b>'
+'<b>Balanced!</b>'
+
+'Altri quattro pezzi. <b>Chi è l’intruso?</b>'
+'Four more pieces. <b>Which one is the intruder?</b>'
+
+'A sinistra c’è il top, a destra i pezzi: pesano troppo! <b>Togli l’intruso</b> e la bilancia va in pari.'
+'The top is on the left, the pieces on the right: they weigh too much! <b>Remove the intruder</b> to balance the scales.'
+
+'<b>Pari!</b> Tre pezzi giusti e il top è di nuovo intero.'
+'<b>Balanced!</b> Three right pieces and the top is whole again.'
+
+'Un altro! Da solo pesa quasi come un <b>atomo d’oro</b>.'
+'Another one! On its own it weighs almost as much as a <b>gold atom</b>.'
+
+'Tre su tre! Nel 1995 bastarono <b>poche decine</b> di top per annunciare la scoperta.'
+'Three out of three! In 1995 <b>a few dozen</b> tops were enough to announce the discovery.'
+
+'Conosci il top'
+'Meet the top'
+
+'Tutto lo spazio è pieno di una <b>neve invisibile</b>: il [[cam|campo di Higgs]]. Chi affonda tanto, <b>pesa tanto</b>.'
+'All of space is full of <b>invisible snow</b>: the [[cam|Higgs field]]. Whoever sinks a lot <b>weighs a lot</b>.'
+
+'La luce scivola, il top affonda'
+'Light glides, the top sinks'
+
+'Se colpisci la neve fortissimo, salta su un <b>fiocco</b>. Quel fiocco è il <b>bosone di Higgs</b>!'
+'If you hit the snow super hard, a <b>snowflake</b> jumps out. That flake is the <b>Higgs boson</b>!'
+
+'Per colpirla così forte serve l’<b>LHC</b>: un anello di 27 chilometri sotto terra.'
+'To hit it that hard you need the <b>LHC</b>: a ring 27 kilometres long, underground.'
+
+'Accendi l’LHC'
+'Switch on the LHC'
+
+'<b>1. Falli correre.</b> Premi quando vedi «Ora!»'
+'<b>1. Get them running.</b> Press when you see “Now!”'
+
+'<b>2. Tienili in pista.</b> Più corrono, più scappano fuori, come su una giostra. <b>Tieni premuto</b> e i [[dip|magneti]] li tirano dentro.'
+'<b>2. Keep them on track.</b> Faster means they slip out, like on a merry-go-round. <b>Hold down</b> and the [[dip|magnets]] pull them in.'
+
+'<b>3. Falli scontrare.</b> Premi quando sono uno sopra l’altro!'
+'<b>3. Make them crash.</b> Press when they are on top of each other!'
+
+'Il fiocco si scioglie subito. A volte diventa <b>due fotoni</b>: due macchie arancioni, senza righe.'
+'The flake melts at once. Sometimes it becomes <b>two photons</b>: two orange spots, with no lines.'
+
+'Cercali'
+'Find them'
+
+'<b>4. Cerca gli indizi.</b> Quale foto ha <b>solo due macchie</b>, senza righe?'
+'<b>4. Look for clues.</b> Which photo has <b>only two spots</b>, with no lines?'
+
+'Due fotoni! Un mattone per la nostra torre.'
+'Two photons! One brick for our tower.'
+
+'Un altro! Ma due fotoni possono nascere anche per caso. Servono tanti scontri.'
+'Another one! But two photons can also appear by chance. We need lots of collisions.'
+
+'<b>5. Trova l’Higgs!</b> Tieni premuto. Quando cresce una montagnola, <b>toccala</b>.'
+'<b>5. Find the Higgs!</b> Hold down. When a little hill grows, <b>tap it</b>.'
+
+con ventidue giochi diversi
+with twenty-two different games
+
+e:['Elettrone','e'
+e:['Electron','e'
+
+f:['Fotone','y'
+f:['Photon','y'
+
+p:['Protone','p'
+p:['Proton','p'
+
+m:['Muone','m'
+m:['Muon','m'
+
+'Sorpresa: arrivano <b>insieme</b>! '
+'Surprise: they land <b>together</b>! '
+
+'Un anello di 27 chilometri'
+'A ring 27 kilometres long'
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
