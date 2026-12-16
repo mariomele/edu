@@ -1772,12 +1772,6 @@ Particles are too small to see. But they leave footprints, like a cat in the sno
 'Clic!'
 'Click!'
 
-con sedici missioni diverse: si entra
-with sixteen different missions: zoom
-
-Sedici missioni per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.
-Sixteen missions to find the 17 elementary particles and the four giants, the forces: every particle is a creature, every mission is a real discovery.
-
 Le pagine dello zoo
 The pages of the zoo
 
@@ -1790,14 +1784,8 @@ They are not particles: they are the <b>forces</b>. You never see them, but they
 Scendi dai giganti
 Go down to the giants
 
-Dove vuoi andare?
-Where do you want to go?
-
 Il sentiero delle missioni
 The mission trail
-
-Ogni tappa è ispirata a una scoperta vera: il luogo e l’anno sono quelli giusti. Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.
-Every stop is inspired by a real discovery: the place and the year are the true ones. Don’t know what an accelerator is? <a href="#cern">Visit CERN first</a>.
 
 <h1 tabindex="-1">Le quattro forze</h1><p>Le particelle sono gli abitanti dello zoo. Le forze sono le regole: decidono chi si attira, chi si respinge e chi si trasforma. Ogni gigante manda in giro un messaggero, il suo bosone.</p>
 <h1 tabindex="-1">The four forces</h1><p>Particles are the ones who live in the zoo. Forces are the rules: they decide who attracts, who repels and who transforms. Each giant sends out a messenger, its boson.</p>
@@ -1973,9 +1961,6 @@ Remember? Equal charges repel. But in the nucleus there are lots of <b>protons</
 'Tieni e spingi'
 'Hold and push'
 
-<b>Clac!</b> Da vicinissimo si è svegliato un altro gigante, più forte della forza elettrica: la <b>forza forte</b>. È la stessa che lega i quark con i [[glu|gluoni]].
-<b>Clack!</b> Up close another giant woke up, stronger than the electric force: the <b>strong force</b>. It’s the same one that binds quarks with [[glu|gluons]].
-
 Due protoni da soli però tremano e si staccano subito. Serve altra colla. <b>Chi aggiungi</b> per tenerli fermi?
 But two protons on their own shake and come apart at once. They need more glue. <b>Who do you add</b> to keep them still?
 
@@ -2047,9 +2032,6 @@ The neutron has <b>one</b> up and two downs. Here there are two ups: <b>who is i
 
 L’elettrone non è fatto di quark. <b>Chi ha due up e un down?</b>
 The electron is not made of quarks. <b>Who has two ups and one down?</b>
-
-Un <b>protone</b>! La forza debole è l’unica che cambia un tipo di quark in un altro. E senza di lei non avremmo il Sole.
-A <b>proton</b>! The weak force is the only one that changes one type of quark into another. And without it we wouldn’t have the Sun.
 
 'Entra nel Sole'
 'Enter the Sun'
@@ -2150,9 +2132,6 @@ k==='0'?'All on'
 <span>Messaggero: $
 <span>Messenger: $
 
-'Rigioca':'Sveglialo'
-'Play again':'Wake it up'
-
 'La calamita','Copenaghen, 1820'
 'The magnet','Copenhagen, 1820'
 
@@ -2191,9 +2170,6 @@ n+' of 3 stars':'to do'
 
 <span>Il tuo grado</span>
 <span>Your rank</span>
-
-${tot} stelle su 48${su?`. A ${su[0]} diventi «${su[1]}»`:'. Le hai prese tutte!'}
-${tot} of 48 stars${su?`. At ${su[0]} you become “${su[1]}”`:'. You have them all!'}
 
 'tre stelle, perfetto!'
 'three stars, perfect!'
@@ -2260,6 +2236,147 @@ magnetic force',br:'Electromagnetic'
 
 FIRME={e:['Elettrone'
 FIRME={e:['Electron'
+
+<span class="ig"></span>Gioca</h2><p>Qui fai tu: provi, sbagli, costruisci e inventi.</p>
+<span class="ig"></span>Play</h2><p>Here it’s up to you: try, get it wrong, build and invent.</p>
+
+<span class="is"></span>Scopri</h2><p>Qui guardi e leggi con calma, per capire come funziona il mondo.</p>
+<span class="is"></span>Discover</h2><p>Here you look and read at your own pace, to see how the world works.</p>
+
+${IGI}Gioca</span>
+${IGI}Play</span>
+
+${ISC}Scopri</span>
+${ISC}Discover</span>
+
+con diciassette missioni diverse: si entra
+with seventeen different missions: zoom
+
+Diciassette missioni per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.
+Seventeen missions to find the 17 elementary particles and the four giants, the forces: every particle is a creature, every mission is a real discovery.
+
+Le missioni sono ispirate a scoperte vere: il luogo e l’anno sono quelli giusti. Solo la sfida finale è inventata. Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.
+The missions are inspired by real discoveries: the place and the year are the true ones. Only the final challenge is made up. Don’t know what an accelerator is? <a href="#cern">Visit CERN first</a>.
+
+${tot} stelle su ${TUTTE}${su?`. A ${su[0]} diventi «${su[1]}»`:'. Le hai prese tutte!'}
+${tot} of ${TUTTE} stars${su?`. At ${su[0]} you become “${su[1]}”`:'. You have them all!'}
+
+<p class="nota">Vuoi metterti alla prova? I giganti ti aspettano nelle tappe del <a href="#missioni">sentiero</a>.</p>
+<p class="nota">Want to test yourself? The giants are waiting for you along the <a href="#missioni">trail</a>.</p>
+
+<dt>Chi la sente</dt>
+<dt>Who feels it</dt>
+
+<dt>Fin dove arriva</dt>
+<dt>How far it reaches</dt>
+
+<dt>Scoperta</dt>
+<dt>Discovery</dt>
+
+'La sfida dei giganti','Sotto il tuo zoo, adesso'
+'The giants’ challenge','Under your zoo, right now'
+
+'Gran finale'
+'Grand finale'
+
+<b>La forza elettromagnetica</b> pensa a cariche, calamite e luce.
+<b>The electromagnetic force</b> looks after charges, magnets and light.
+
+<b>La forza forte</b> tiene stretti i quark e i nuclei.
+<b>The strong force</b> holds quarks and nuclei tight.
+
+<b>La forza debole</b> trasforma una particella in un’altra.
+<b>The weak force</b> turns one particle into another.
+
+<b>La gravità</b> tira giù le cose e tiene in giro lune e pianeti.
+<b>Gravity</b> pulls things down and keeps moons and planets going round.
+
+Il prato non tiene più giù nessuno: <b>volano via tutti!</b>
+Nobody stays on the grass any more: <b>they’re all floating away!</b>
+
+La calamita <b>non si attacca più</b> al frigo!
+The magnet <b>won’t stick</b> to the fridge any more!
+
+Nel nucleo i protoni si spingono: <b>stanno scappando!</b>
+In the nucleus the protons are pushing: <b>they’re getting away!</b>
+
+Questo neutrone è solo: è ora che <b>diventi un protone!</b>
+This neutron is all alone: it’s time it <b>became a proton!</b>
+
+La <b>Luna scappa</b> dalla Terra!
+The <b>Moon is running away</b> from the Earth!
+
+Si è spenta la <b>luce!</b> Servono fotoni.
+The <b>light went out!</b> We need photons.
+
+I tre <b>quark scappano</b> dal protone!
+The three <b>quarks are escaping</b> from the proton!
+
+Un quark down vuole <b>diventare un up!</b>
+A down quark wants to <b>become an up!</b>
+
+La mela si è staccata dal ramo, ma <b>resta a mezz’aria!</b>
+The apple came off the branch, but <b>it’s stuck in mid-air!</b>
+
+L’<b>elettrone scappa</b> dal suo atomo!
+The <b>electron is escaping</b> from its atom!
+
+Il <b>nucleo dell’elio</b> si sta aprendo!
+The <b>helium nucleus</b> is coming apart!
+
+Nel Sole un protone deve <b>diventare un neutrone!</b>
+In the Sun a proton has to <b>become a neutron!</b>
+
+Ora servono <b>tutti e quattro i giganti</b>. Dal cielo cadono i guai: tu chiama <b>il gigante giusto</b>. A ogni risposta esatta lo zoo sale di un gradino. Portalo in cima!
+Now you need <b>all four giants</b>. Trouble is falling from the sky: call <b>the right giant</b>. With every right answer the zoo goes up one step. Take it to the top!
+
+'Comincia'
+'Start'
+
+' <b>Chi chiami?</b>'
+' <b>Who do you call?</b>'
+
+`Non è lavoro suo. ${MANO[r]}<br>${g[1]} <b>Chi chiami?</b>`
+`That’s not this giant’s job. ${MANO[r]}<br>${g[1]} <b>Who do you call?</b>`
+
+' di fila!'
+' in a row!'
+
+'<b>Preso!</b> '
+'<b>Got it!</b> '
+
+Lo zoo è <b>in cima</b>! Nel mondo vero i quattro giganti lavorano così, <b>tutti insieme e senza fermarsi mai</b>. Anche adesso, dentro di te.
+The zoo is <b>at the top</b>! In the real world the four giants work just like this, <b>all together and without ever stopping</b>. Even now, inside you.
+
+'Evviva!'
+'Hooray!'
+
+<b>Clac!</b> Da vicinissimo si è svegliato un altro gigante. È <b>la forza più forte dell’universo!</b> Secondo te, come si chiama?
+<b>Clack!</b> Up close another giant woke up. It’s <b>the strongest force in the universe!</b> What do you think it’s called?
+
+[['Megaforza Galattica'],['Supercolla Cosmica'],['Forza forte',1]]
+[['Galactic Megaforce'],['Cosmic Superglue'],['Strong force',1]]
+
+Si chiama… <b>forza forte</b>! Forza + forte, tutto qui. È la stessa che lega i quark con i [[glu|gluoni]].
+It’s called… the <b>strong force</b>! Strong + force, that’s all. It’s the same one that binds quarks with [[glu|gluons]].
+
+Un <b>protone</b>! A trasformarlo è stato un gigante molto più debole di quello forte. Secondo te, <b>come si chiama?</b>
+A <b>proton</b>! The giant that changed it is much weaker than the strong one. <b>What do you think it’s called?</b>
+
+[['Forza Pigrona'],['Forza debole',1],['Forza Budino']]
+[['Lazybones Force'],['Weak force',1],['Pudding Force']]
+
+Si chiama… <b>forza debole</b>! Forza + debole: ormai conosci il trucco.
+It’s called… the <b>weak force</b>! Weak + force: you know the trick by now.
+
+La forza debole è l’unica che cambia un tipo di quark in un altro. E senza di lei non avremmo il Sole.
+The weak force is the only one that changes one type of quark into another. And without it we wouldn’t have the Sun.
+
+'Indovinato! ':'Bel nome, ma è molto più facile! '
+'You got it! ':'Great name, but it’s much simpler! '
+
+'Ah ah, avanti!'
+'Ha ha, next!'
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]

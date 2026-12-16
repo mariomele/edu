@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lo zoo delle particelle</title>
-<meta name="claude:search" content="Gioco educativo sul Modello Standard e sugli acceleratori di particelle, per bambini e curiosi. Le 17 particelle elementari sono creature da trovare in uno zoo colorato, con sedici missioni diverse: si entra in un anello d’oro fino ai quark, si spingono elettroni e positroni in un anello, si leggono i segnali di un rivelatore, si cerca una V in una camera a nebbia, si fa il trigger, si contano i getti, si trovano picchi di massa fino al bosone di Higgs. C’è anche una visita al CERN, con il tunnel, i magneti e i rivelatori, il film dell’universo dal Big Bang a oggi, un laboratorio per inventare la creatura numero 18 e un dizionario animato.">
-<meta name="description" content="Sedici missioni per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.">
+<meta name="claude:search" content="Gioco educativo sul Modello Standard e sugli acceleratori di particelle, per bambini e curiosi. Le 17 particelle elementari sono creature da trovare in uno zoo colorato, con diciassette missioni diverse: si entra in un anello d’oro fino ai quark, si spingono elettroni e positroni in un anello, si leggono i segnali di un rivelatore, si cerca una V in una camera a nebbia, si fa il trigger, si contano i getti, si trovano picchi di massa fino al bosone di Higgs. C’è anche una visita al CERN, con il tunnel, i magneti e i rivelatori, il film dell’universo dal Big Bang a oggi, un laboratorio per inventare la creatura numero 18 e un dizionario animato.">
+<meta name="description" content="Diciassette missioni per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/particelle/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Imparare giocando">
 <meta property="og:title" content="Lo zoo delle particelle">
-<meta property="og:description" content="Sedici missioni per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.">
+<meta property="og:description" content="Diciassette missioni per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.">
 <meta property="og:url" content="https://mariomele.github.io/edu/particelle/">
 <meta property="og:image" content="https://mariomele.github.io/edu/particelle/og.png">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 main{flex:1;display:flex;flex-direction:column}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 26px;border:0;border-radius:99px;background:var(--notte);color:var(--giallo);font:400 19px/1.1 var(--tit);text-decoration:none;box-shadow:0 5px 0 #00000038;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .btn:hover{background:var(--viola)}.btn:active,.btn.giu{transform:translateY(4px);box-shadow:0 1px 0 #00000038}
-#aiu{background:var(--giallo);color:var(--notte);border-radius:99px;padding:0 16px}#aiu:hover{background:var(--bianco);color:var(--notte)}
+.top #aiu{background:var(--giallo);color:var(--notte);border-radius:99px;padding:0 16px;flex:none}@media(max-width:560px){.top:has(#esci:not([hidden])) .logo{display:none}.top #aiu{margin-left:auto}}.top #aiu:hover{background:var(--bianco);color:var(--notte)}
 .btn:disabled{opacity:.4}.btn,#cv{-webkit-touch-callout:none}.kb:not(:focus){position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
 .btn.alt{background:var(--bianco);color:var(--notte);box-shadow:inset 0 0 0 3px var(--notte),0 5px 0 #00000026}.btn.alt:hover{background:#ece4f7}
 /* barra */
@@ -71,14 +71,16 @@ main{flex:1;display:flex;flex-direction:column}
 .sez{padding-block:clamp(36px,5vw,72px)}.sez>.wrap>h2{font-size:clamp(28px,3.8vw,48px);margin-bottom:8px}.sez>.wrap>p{max-width:62ch;margin-bottom:26px}
 /* pagine */
 #nav{background:var(--viola2);color:var(--bianco);position:relative;z-index:2}#nav :focus-visible{outline-color:var(--giallo);outline-offset:-4px}#navl{display:flex;gap:4px;overflow-x:auto;padding-block:6px;scrollbar-width:none}#navl::-webkit-scrollbar{display:none}
-#navl li{flex:none}#navl a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;font-weight:700;font-size:16px;white-space:nowrap;text-decoration:none}#navl a:hover{background:var(--viola)}#navl a[aria-current]{background:var(--giallo);color:var(--notte)}
+#navl{align-items:center}#navl>a,#navl div,#navl li{flex:none}#navl div,#navl ul{display:flex;align-items:center;gap:2px}#navl div{border-radius:99px;padding-left:14px;margin-left:6px}#navl div>span{display:flex;align-items:center;gap:7px;font-family:var(--tit,inherit);font-weight:700;font-size:16px;margin-right:4px}#navl svg{width:20px;height:20px}#navl .g{background:var(--notte)}#navl .g>span{color:var(--giallo)}#navl .s{box-shadow:inset 0 0 0 2px #b9a3ee}#navl .s>span{color:#d9ccff}#navl .s a[aria-current]{background:var(--bianco)}#navl a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;font-weight:700;font-size:16px;white-space:nowrap;text-decoration:none}#navl a:hover{background:var(--viola)}#navl a[aria-current]{background:var(--giallo);color:var(--notte)}
 .pag{flex:1}.pag h1{font-size:clamp(32px,4.6vw,58px);margin-bottom:8px}
 /* i giganti sotto lo zoo */
 .sotto{background:var(--notte);color:var(--bianco);padding-bottom:clamp(30px,4vw,56px);margin-top:-2px;position:relative;z-index:1}.sotto :focus-visible{outline-color:var(--giallo)}
 .gig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px clamp(8px,3vw,40px)}.gig button{display:block;width:100%;background:none;border:0;padding:0;font-weight:700;font-size:17px;line-height:1.2}.gig svg{width:min(100%,220px);margin:0 auto 10px}.gig button:hover svg{transform:scale(1.04)}
 .gombra svg :not(.oc *)[fill]:not([fill=none]){fill:#65479a}.gombra svg :not(.oc *)[stroke]{stroke:#65479a}
 .reg{margin-top:26px;display:grid;justify-items:start;gap:10px}.reg h2{font-size:clamp(26px,3.4vw,42px)}.reg p{max-width:52ch}.reg .btn{background:var(--giallo);color:var(--notte);margin-top:6px}
-.por{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.por a{display:grid;grid-template-rows:auto 1fr;height:100%;background:var(--c);color:var(--t,var(--notte));border-radius:24px;padding:14px 16px 18px;text-decoration:none;box-shadow:0 6px 0 #0000001f;transition:transform .15s}.por a:hover{transform:translateY(-4px)}
+.porte h2{display:flex;align-items:center;gap:14px}.porte h2 svg{width:48px;height:48px;flex:none}.porte .wrap>p{margin:4px 0 20px}.sco{background:#e6defb}.por{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#pors{grid-template-columns:repeat(5,minmax(0,1fr))}
+#porg a{position:relative;box-shadow:0 9px 0 var(--notte);border:4px solid var(--notte)}#porg .fg{height:150px}#porg .fg{justify-content:flex-start;padding-left:6px}#porg .fg svg{width:112px}#sq .btn{margin-bottom:26px}#porg h3{font-size:25px}#porg .vai{position:absolute;right:14px;top:14px;width:48px;height:48px}#porg .vai svg{width:100%;height:100%;display:block}#porg a:active{transform:translateY(5px);box-shadow:0 4px 0 var(--notte)}
+#pors a{background:var(--bianco);padding:10px 10px 16px;box-shadow:none}#pors .fg{background:var(--c);border-radius:16px}#pors a>div+div{padding:0 6px}.por a{display:grid;grid-template-rows:auto 1fr;height:100%;background:var(--c);color:var(--t,var(--notte));border-radius:24px;padding:14px 16px 18px;text-decoration:none;box-shadow:0 6px 0 #0000001f;transition:transform .15s}.por a:hover{transform:translateY(-4px)}
 .por .fg{display:flex;justify-content:center;align-items:center;height:112px;margin-bottom:8px}.por .fg svg{width:92px;margin-inline:-8px}.por h3{font-size:20px}.por p{font-size:16px;line-height:1.3;margin-top:5px}
 /* il sentiero: un gioco da tavolo, con le tappe in fila a serpente */
 #mi{background:#7fdc8b}.tab0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 40px;margin-bottom:10px}.tab0>div:first-child{flex:1 1 420px}#esito{font-size:20px;font-weight:700;max-width:46ch;margin-bottom:16px}
@@ -90,7 +92,7 @@ main{flex:1;display:flex;flex-direction:column}
 #ped{position:absolute;left:0;top:0;width:84px;z-index:3;pointer-events:none;margin:-104px 0 0 -42px}.nota{max-width:62ch}
 .mappa li a>span:not(.pie){background:#7fdc8be6;border-radius:10px;padding:1px 6px}.mappa .stl{margin-top:2px}
 /* le quattro forze */
-#fz{background:var(--notte);color:var(--bianco)}#fz :focus-visible{outline-color:var(--giallo)}.fzz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:clamp(30px,4vw,56px)}.fzz li{background:var(--c);color:var(--notte);border-radius:26px;padding:16px;display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;line-height:1.35;font-size:17px}.fzz .ch{border:0;padding:10px 8px 0;background:var(--notte);border-radius:20px;display:block;overflow:hidden}.fzz .ch svg{width:min(100%,170px);margin:auto}.fzz h2{font-size:21px;margin:0;hyphens:manual}.fzz .me{display:flex;align-items:center;gap:8px;background:#ffffff8f;border-radius:18px;padding:6px 12px;font-weight:700;min-height:62px;line-height:1.15;font-size:16px}.fzz .me svg{width:46px;flex:none;margin-inline:-3px}.fzz .btn{width:100%;padding-inline:12px}
+#fz{background:var(--notte);color:var(--bianco)}#fz :focus-visible{outline-color:var(--giallo)}.fzz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:clamp(30px,4vw,56px)}.fzz li{background:var(--c);color:var(--notte);border-radius:26px;padding:16px;display:grid;grid-template-rows:auto auto auto auto 1fr;gap:8px;line-height:1.35;font-size:17px}.fzz dl{margin:4px 0 0;font-size:16px}.fzz dt{font-weight:700;margin-top:8px}.fzz dd{margin:0}.mappa .f.q .pie{flex-wrap:wrap;align-content:center}.mappa .f.q .pie svg{width:34px;margin:-1px -2px}.mappa .f.q .pie>span{display:flex}.chi{grid-template-columns:minmax(0,1fr);min-width:0;overflow-wrap:break-word}.chi:disabled{opacity:.35;cursor:default}.fzz .ch{border:0;padding:10px 8px 0;background:var(--notte);border-radius:20px;display:block;overflow:hidden}.fzz .ch svg{width:min(100%,170px);margin:auto}.fzz h2{font-size:21px;margin:0;hyphens:manual}.fzz .me{display:flex;align-items:center;gap:8px;background:#ffffff8f;border-radius:18px;padding:6px 12px;font-weight:700;min-height:62px;line-height:1.15;font-size:16px}.fzz .me svg{width:46px;flex:none;margin-inline:-3px}
 .senza{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:center}#spe{width:100%;height:auto;aspect-ratio:3/2;display:block;border-radius:30px}.senza h2{font-size:clamp(26px,3vw,38px);margin-bottom:8px}#spegni{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}#spegni button{min-height:48px;border:0;border-radius:99px;padding:6px 18px;background:#50347c;color:var(--bianco);font-weight:700}#spegni button:hover{background:var(--viola)}#spegni button[aria-pressed=true]{background:var(--giallo);color:var(--notte)}#sedice{min-height:5.6em}
 /* la squadra */
 #sq{background:var(--teal)}.sqt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:26px}.sqt li{background:var(--bianco);border-radius:24px;padding:18px;text-align:center;font-weight:700;line-height:1.3}.sqt li div{display:flex;justify-content:center;align-items:center;height:110px;margin-bottom:10px}.sqt svg{width:92px;margin-inline:-9px}
@@ -147,7 +149,7 @@ footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:
 @media(max-width:760px){
  body{font-size:17px}.btn{font-size:17px;padding-inline:20px}.top .wrap{column-gap:8px}#conto{padding:3px 10px}
  .zoo{height:max(760px,195vw)}.zoo .tit{width:auto;right:var(--g)}.cr{left:calc(var(--mx)*1%);top:calc(var(--my)*1%);width:calc(var(--ms)*1cqw)}.cr b{display:none}.zoo .sole{width:100cqw;left:22%;top:14%}.zoo .monte{width:74cqw;right:-14%;bottom:34%}
- .por{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.por a{padding:12px}.por .fg{height:84px}.por .fg svg{width:70px}.por h3{font-size:16px}.por p{font-size:15px}.gig{gap:4px}.gig b{display:none}.fzz{grid-template-columns:minmax(0,1fr)}.fzz .ch{align-self:start}.fzz li{grid-template-columns:112px minmax(0,1fr);grid-template-rows:none;column-gap:14px}.fzz .ch{grid-row:1/3}.fzz .me,.fzz .btn{grid-column:1/-1}.senza{grid-template-columns:minmax(0,1fr)}.pie{width:74px;height:74px;border-width:5px}.pie svg{width:60px}.mappa .f .pie{width:80px;height:80px}.mappa .f .pie svg{width:68px}.mappa .q .pie svg{width:40px}.mappa li a{font-size:15px}.stl svg{width:17px}#ped{width:64px;margin:-84px 0 0 -32px}.film,.dz{grid-template-columns:minmax(0,1fr);gap:12px}.film li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;align-items:start}.film li div{grid-row:span 3;height:auto;margin:0;align-self:center;flex-direction:column}.film svg{width:84px}.film.cern li{display:block}.ic span{display:none}.di{order:-1;position:static;grid-template-columns:40% minmax(0,1fr);align-items:center;padding:14px;border-radius:24px;gap:12px}.di .nome{text-align:left}.di dl div{display:block;font-size:15px}.di dd{text-align:left}.sce button{width:62px;height:62px}#def .tel{width:110px}.sqt{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sqt li{padding:10px;font-size:16px}.sqt li div{height:84px}.sqt svg{width:64px}
+ #porg{grid-template-columns:minmax(0,1fr);gap:20px}#porg a{grid-template:none/112px minmax(0,1fr);align-items:center;column-gap:12px;padding-right:62px}#porg .fg{height:96px;margin:0;justify-content:center;padding:0}#porg .fg svg{width:80px;margin-inline:-21px}#porg h3{font-size:18px}#porg .vai{width:42px;height:42px;top:calc(50% - 21px);right:12px}#pors{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#pors li:last-child{grid-column:1/-1}.porte h2 svg{width:40px;height:40px}.por a{padding:12px}.por .fg{height:84px}.por .fg svg{width:70px}.por h3{font-size:16px}.por p{font-size:15px}.gig{gap:4px}.gig b{display:none}.fzz{grid-template-columns:minmax(0,1fr)}.fzz .ch{align-self:start}.fzz li{grid-template-columns:112px minmax(0,1fr);grid-template-rows:none;column-gap:14px}.fzz .ch{grid-row:1/3}.fzz .me,.fzz dl{grid-column:1/-1}.mappa .f.q .pie svg{width:28px}.senza{grid-template-columns:minmax(0,1fr)}.pie{width:74px;height:74px;border-width:5px}.pie svg{width:60px}.mappa .f .pie{width:80px;height:80px}.mappa .f .pie svg{width:68px}.mappa .q .pie svg{width:40px}.mappa li a{font-size:15px}.stl svg{width:17px}#ped{width:64px;margin:-84px 0 0 -32px}.film,.dz{grid-template-columns:minmax(0,1fr);gap:12px}.film li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;align-items:start}.film li div{grid-row:span 3;height:auto;margin:0;align-self:center;flex-direction:column}.film svg{width:84px}.film.cern li{display:block}.ic span{display:none}.di{order:-1;position:static;grid-template-columns:40% minmax(0,1fr);align-items:center;padding:14px;border-radius:24px;gap:12px}.di .nome{text-align:left}.di dl div{display:block;font-size:15px}.di dd{text-align:left}.sce button{width:62px;height:62px}#def .tel{width:110px}.sqt{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sqt li{padding:10px;font-size:16px}.sqt li div{height:84px}.sqt svg{width:64px}
  .tab{grid-template-columns:repeat(3,minmax(0,1fr)) 4px repeat(2,minmax(0,1fr));gap:4px}.cell,.cell.H{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:6px 2px;border-radius:14px;min-height:84px}.cell svg,.cell.H svg{width:46px}.cell .sy{font-size:18px}.cell small{display:none}.tab .gen{font-size:14px}.cell.x small{display:none}
  #play{align-items:start;padding-block:10px 16px}.banco{grid-template-columns:minmax(0,1fr);gap:12px}#cv{width:min(100%,max(210px,100svh - 400px));border-radius:26px}.pan{gap:11px;padding:14px;border-radius:24px}.dice{grid-template-columns:50px minmax(0,1fr);gap:11px}.dice>svg{width:50px}#msg{font-size:17px;min-height:66px;padding:9px 12px}#msg::before{top:16px}
  #ctl{flex-wrap:wrap;gap:8px}#ctl>.btn{flex-basis:118px;padding-inline:12px;font-size:17px;min-height:52px}#ctl>.chi{flex:1 1 0;font-size:15px;padding:5px 2px 7px;border-radius:14px}.chi svg{width:48px}#ric canvas{width:62px;height:62px}#ric b{font-size:17px}
@@ -160,10 +162,17 @@ footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:
  dialog[open]{animation:ap .32s cubic-bezier(.2,1.4,.5,1)}@keyframes ap{from{transform:scale(.86);opacity:0}}}
 @media(prefers-reduced-motion:reduce){.por a,.pie{transition:none}}
 </style>
-</head>
+<!--edu--><meta name="author" content="Mario Mele"><style>.casa-edu{display:flex;align-items:center;gap:10px;min-width:0}
+a.edu.edu.edu{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 12px;border:2px solid currentColor;border-radius:99px;color:var(--edu,inherit);font:700 16px/1 Fredoka,Nunito,sans-serif;text-decoration:none}
+a.edu.edu.edu svg{width:20px;height:20px;transform:none}
+a.edu.edu.edu:hover{background:color-mix(in srgb,currentColor 18%,transparent)}
+a.edu:focus-visible,.firma a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+p.firma.firma{display:block;margin:0;padding:12px 16px;text-align:center;font-weight:700;font-size:16px;line-height:1.5;max-width:none}
+p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){a.edu.edu.edu{padding:0}a.edu.edu.edu span{display:none}.casa-edu{flex:1 1 calc(100% - 160px)}.casa-edu~nav{order:3}}</style><!--/edu--></head>
 <body>
 <header class="top"><div class="wrap">
- <a class="logo" href="#">Lo zoo delle particelle</a>
+ <!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/" aria-label="Torna a edu, tutti i giochi" title="Torna a edu, tutti i giochi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v10h12V10M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>edu</span></a><!--/edu--><a class="logo" href="#">Lo zoo delle particelle</a><!--edu--></span><!--/edu-->
  <span id="conto">0 su 17</span>
  <button type="button" id="aiu" hidden>Aiuto</button>
  <button type="button" id="mus" class="ic" aria-pressed="true" aria-label="Musica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="no" d="M3 3l18 18"/></svg><span>Musica</span></button>
@@ -171,7 +180,7 @@ footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:
  <a class="lk" id="lingua" href="https://mariomele.github.io/edu/particelle/en/" lang="en" hreflang="en" aria-label="English">EN</a>
  <a class="lk" id="esci" href="#" hidden>Esci</a>
 </div></header>
-<nav id="nav" aria-label="Le pagine dello zoo" hidden><ul class="wrap" id="navl"></ul></nav>
+<nav id="nav" aria-label="Le pagine dello zoo" hidden><div class="wrap" id="navl"></div></nav>
 <main>
  <noscript><p class="wrap">Il gioco ha bisogno di JavaScript per partire.</p></noscript>
  <div id="casa">
@@ -182,14 +191,15 @@ footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:
    <div class="tit"><h1 tabindex="-1">Trova le 17 creature dell’universo</h1><p>Sono le particelle elementari: tutto quello che tocchi è fatto di loro.</p><a class="btn" id="via" href="#m1">Prima missione</a></div>
   </section>
   <section class="sotto"><div class="wrap"><ol class="gig" id="gig"></ol><div class="reg"><h2>Sotto lo zoo ci sono quattro giganti</h2><p>Non sono particelle: sono le <b>forze</b>. Non le vedi mai, ma reggono tutto.</p><a class="btn" href="#forze">Scendi dai giganti</a></div></div></section>
-  <section class="sez porte"><div class="wrap"><h2>Dove vuoi andare?</h2><ul class="por" id="por"></ul></div></section>
+  <section class="sez porte gio"><div class="wrap"><h2><span class="ig"></span>Gioca</h2><p>Qui fai tu: provi, sbagli, costruisci e inventi.</p><ul class="por" id="porg"></ul></div></section>
+  <section class="sez porte sco"><div class="wrap"><h2><span class="is"></span>Scopri</h2><p>Qui guardi e leggi con calma, per capire come funziona il mondo.</p><ul class="por" id="pors"></ul></div></section>
  </div>
- <section class="sez pag" id="mi" hidden><div class="wrap"><div class="tab0"><div><h1 tabindex="-1">Il sentiero delle missioni</h1><p id="esito" role="status"></p><a class="btn" id="ora"></a></div><div class="rango" id="rango"></div></div><ol class="mappa" id="mappa"></ol><p class="nota">Ogni tappa è ispirata a una scoperta vera: il luogo e l’anno sono quelli giusti. Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.</p></div></section>
+ <section class="sez pag" id="mi" hidden><div class="wrap"><div class="tab0"><div><h1 tabindex="-1">Il sentiero delle missioni</h1><p id="esito" role="status"></p><a class="btn" id="ora"></a></div><div class="rango" id="rango"></div></div><ol class="mappa" id="mappa"></ol><p class="nota">Le missioni sono ispirate a scoperte vere: il luogo e l’anno sono quelli giusti. Solo la sfida finale è inventata. Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.</p></div></section>
  <section class="sez pag" id="fz" hidden><div class="wrap"><h1 tabindex="-1">Le quattro forze</h1><p>Le particelle sono gli abitanti dello zoo. Le forze sono le regole: decidono chi si attira, chi si respinge e chi si trasforma. Ogni gigante manda in giro un messaggero, il suo bosone.</p><ol class="fzz" id="fzz"></ol>
-  <div class="senza"><canvas id="spe" width="600" height="400" role="img" aria-label="Un mondo in piccolo, con il Sole, un bambino e un atomo"></canvas><div><h2>E se un gigante dorme?</h2><p>Spegni una forza e guarda che cosa succede al mondo.</p><div id="spegni" role="group" aria-label="Spegni una forza"></div><p id="sedice" role="status"></p></div></div></div></section>
+  <div class="senza"><canvas id="spe" width="600" height="400" role="img" aria-label="Un mondo in piccolo, con il Sole, un bambino e un atomo"></canvas><div><h2>E se un gigante dorme?</h2><p>Spegni una forza e guarda che cosa succede al mondo.</p><div id="spegni" role="group" aria-label="Spegni una forza"></div><p id="sedice" role="status"></p></div></div><p class="nota">Vuoi metterti alla prova? I giganti ti aspettano nelle tappe del <a href="#missioni">sentiero</a>.</p></div></section>
  <section class="sez pag" id="ce" hidden><div class="wrap"><h1 tabindex="-1">Come funziona il CERN</h1><p>È il laboratorio dove i fisici fanno scontrare le particelle per scoprire di che cosa è fatto il mondo.</p><ol class="film cern" id="visita"></ol><a class="btn" href="#cern">Scendi nel tunnel</a></div></section>
  <section class="sez pag" id="bb" hidden><div class="wrap"><h1 tabindex="-1">Come è nato il mondo</h1><p>Dal Big Bang fino a te, in otto passi. I primi elementi sono nati in pochi minuti, gli altri nelle stelle.</p><ol class="film" id="film"></ol><a class="btn" href="#bigbang">Guarda nascere l’universo</a></div></section>
- <section class="sez pag" id="sq" hidden><div class="wrap"><h1 tabindex="-1">Come si costruisce il mondo</h1><p>Ogni creatura ha un lavoro. Insieme fanno tutto quello che vedi, e anche te.</p><ol class="sqt" id="sqt"><li>I gluoni incollano i quark: ecco un protone</li><li>Protoni e neutroni si stringono: ecco un nucleo</li><li>Arrivano gli elettroni: ecco un atomo</li><li>Gli atomi si uniscono: acqua, sassi, gatti, tu</li></ol><a class="btn" href="#squadra">Costruiscilo tu</a></div></section>
+ <section class="sez pag" id="sq" hidden><div class="wrap"><h1 tabindex="-1">Come si costruisce il mondo</h1><p>Ogni creatura ha un lavoro. Insieme fanno tutto quello che vedi, e anche te.</p><a class="btn" href="#squadra">Costruiscilo tu</a><ol class="sqt" id="sqt"><li>I gluoni incollano i quark: ecco un protone</li><li>Protoni e neutroni si stringono: ecco un nucleo</li><li>Arrivano gli elettroni: ecco un atomo</li><li>Gli atomi si uniscono: acqua, sassi, gatti, tu</li></ol></div></section>
  <section class="sez pag" id="ms" hidden><div class="wrap"><h1 tabindex="-1">Il Modello Standard</h1><p>È la tabella dei fisici. A sinistra la materia, in tre generazioni: la seconda e la terza sono copie più pesanti della prima. A destra i bosoni.</p><div class="tab" id="tab"></div><p class="leg"><span><i style="--f:#ff8a3d"></i>Quark</span><span><i style="--f:#19c8b9"></i>Leptoni</span><span><i style="--f:#63d471"></i>Bosoni delle forze</span><span><i style="--f:#9fd0f5"></i>Bosone di Higgs</span></p></div></section>
  <section id="play" hidden>
   <svg class="col" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C200 -10 420 20 640 80S1020 60 1200 30V300H0Z"/></svg>
@@ -237,7 +247,7 @@ footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:
 <footer><div class="wrap">
  <p>Gli atomi fatti con queste particelle stanno nel <a href="https://mariomele.github.io/edu/elementi/">Gioco degli Elementi</a>.</p>
  <p>Gioco indipendente, non collegato al CERN. Le collisioni sono simulate e semplificate; date, luoghi e masse sono quelli veri.</p>
-</div></footer>
+</div><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
 <dialog id="man" aria-labelledby="manh"></dialog>
 <script>
 /*LOGICA: niente DOM qui dentro, la prova tools/particelle_test.mjs la esegue da sola */
@@ -770,6 +780,9 @@ async function calamita(){let P=['+','−'],d=.27,meta=.27,fase=0,cor=0,chiodo=0
  fase=2;di('Ultima prova. Una graffetta è attirata in su da una <b>calamita piccola</b>, e in giù dalla gravità di <b>tutta la Terra</b>. Chi vince?');s.scelta=0;
  const r=await scegli([['La calamita','c','btn alt'],['La Terra','t','btn alt']]);s.scelta=null;fase=3;if(r==='c')suona.si();else suona.no();pallini(6,6);di((r==='c'?'Sì! ':'Sembra strano, ma vince la calamita! ')+'La forza elettromagnetica è <b>enormemente più forte</b> della gravità.');await avanti('Conosci il gigante');await scopri('ge')}
 
+/* il nome del gigante: si spara a caso, poi si scopre che è facilissimo. Nessuna risposta conta come errore */
+async function nome(dom,N,svela){sc.scelta=null;di(dom);const r=await scegli(N.map(([t,g])=>[t,g||0,'btn alt']));[392,523,659,880].forEach((f,i)=>nota(f,.16,{q:i*.09}));di((r?'Indovinato! ':'Bel nome, ma è molto più facile! ')+svela);await avanti('Ah ah, avanti!')}
+
 /* ---- gigante 2: i protoni testardi ---- */
 async function testardi(){let d=.34,fase=0,fatto=null,N=['p','p'],nuovo=null,t=0,via=0;
  const s={bg:'#d4f5d8',vai(dt){t+=dt;if(fase===0&&fatto){if(preme)d-=dt*(.05+d*.33);else d=Math.min(.34,d+dt*.22);motore(d<.33?90+(1-d/.34)*340:null,.05);if(d<.105){const f=fatto;fatto=null;d=.075;motore(null);scossa=.5;suona.gloria();f()}}if(nuovo)nuovo.q=Math.min(1,nuovo.q+dt*1.3)},
@@ -781,7 +794,7 @@ async function testardi(){let d=.34,fase=0,fatto=null,N=['p','p'],nuovo=null,t=0
     if(n===4)scritta(c,'Nucleo di elio',m,S*.88,px(.045),{fondo:'#ffffff'})}}};
  sc=s;di('Ti ricordi? Le cariche uguali si respingono. Nel nucleo però ci sono tanti <b>protoni</b>, tutti con il +, e stanno <b>vicinissimi</b>. Come fanno?');await avanti('Proviamo');
  di('<b>Tieni premuto</b> per avvicinare due protoni. Più sono vicini, più si spingono via: non mollare!');await new Promise(r=>{fatto=r;pulsante('Tieni e spingi')});
- pallini(1,4);di('<b>Clac!</b> Da vicinissimo si è svegliato un altro gigante, più forte della forza elettrica: la <b>forza forte</b>. È la stessa che lega i quark con i [[glu|gluoni]].');await avanti();
+ pallini(1,4);await nome('<b>Clac!</b> Da vicinissimo si è svegliato un altro gigante. È <b>la forza più forte dell’universo!</b> Secondo te, come si chiama?',[['Megaforza Galattica'],['Supercolla Cosmica'],['Forza forte',1]],'Si chiama… <b>forza forte</b>! Forza + forte, tutto qui. È la stessa che lega i quark con i [[glu|gluoni]].');
  fase=1;di('Due protoni da soli però tremano e si staccano subito. Serve altra colla. <b>Chi aggiungi</b> per tenerli fermi?');
  while(N.length<4){s.scelta=1;const r=await scegli([[crea('p')+'Protone','p','chi'],[crea('nn')+'Neutrone','n','chi']]);
   if(r==='n'){nuovo=null;N=N.length===2?['p','nn','p']:['p','nn','p','nn'];suona.si();scossa=.15;pallini(N.length-1,4);di(N.length===3?'Meglio! Il <b>neutrone</b> non ha carica: porta colla e non spinge via nessuno. <b>Aggiungine ancora uno.</b>':'Fermissimo! Due protoni e due neutroni: è il nucleo dell’<b>elio</b>, quello dei palloncini.')}
@@ -810,7 +823,7 @@ async function trasformista(){let Q=['u','d','d'],fase=0,fatto=null,tw=9,q=0,urt
  di('Il down è diventato un <b>up</b>! Per un attimo è uscito un [[bos|bosone]] <b>W</b>, che si è trasformato in un elettrone e un antineutrino.');await att(2);await avanti();pallini(1,3);
  di('Adesso conta: <b>due up e un down</b>. Che cosa è diventato il neutrone?');let op=[['p','Protone'],['nn','Neutrone'],['e','Elettrone']];
  for(;;){s.scelta=op.findIndex(o=>o[0]==='p');const r=await scegli(op.map(([k,n])=>[crea(k)+n,k,'chi']));if(r==='p')break;op=op.filter(o=>o[0]!==r);suona.no();di(r==='nn'?'Il neutrone ha <b>un</b> up e due down. Qui gli up sono due: <b>chi è?</b>':'L’elettrone non è fatto di quark. <b>Chi ha due up e un down?</b>')}
- s.scelta=null;suona.si();pallini(2,3);di('Un <b>protone</b>! La forza debole è l’unica che cambia un tipo di quark in un altro. E senza di lei non avremmo il Sole.');await avanti('Entra nel Sole');
+ s.scelta=null;suona.si();pallini(2,3);await nome('Un <b>protone</b>! A trasformarlo è stato un gigante molto più debole di quello forte. Secondo te, <b>come si chiama?</b>',[['Forza Pigrona'],['Forza debole',1],['Forza Budino']],'Si chiama… <b>forza debole</b>! Forza + debole: ormai conosci il trucco.');di('La forza debole è l’unica che cambia un tipo di quark in un altro. E senza di lei non avremmo il Sole.');await avanti('Entra nel Sole');
  fase=1;di('Nel cuore del Sole i protoni si scontrano di continuo, e quasi sempre <b>rimbalzano</b>. <b>Tieni premuto</b> e aspetta il trasformista.');await new Promise(r=>{fatto=r;pulsante('Tieni e fai scontrare')});
  di('Eccolo! Un protone è diventato un <b>neutrone</b>, e i due sono rimasti attaccati. Sono usciti anche un positrone e un neutrino.');await att(1.6);await avanti('E poi?');acceso=.01;pallini(3,3);suona.si();
  di('Così comincia la catena che fa <b>brillare il Sole</b>. Succede di rado: in media un protone aspetta <b>miliardi di anni</b>. Per questo il Sole non si consuma in fretta.');await avanti('Conosci il gigante');await scopri('gd')}
@@ -841,6 +854,44 @@ async function cannone(){let fase=0,cad=0,p=0,verso=1,tiro=null,k=0,fatto=null,s
  for(;;){s.scelta=op.findIndex(o=>o[1]==='n');const r=await scegli(op);if(r==='n')break;op=op.filter(o=>o[1]!==r);suona.no();di(r==='y'?'Il fotone lavora già per la forza elettromagnetica. <b>E allora?</b>':'Il gluone lavora già per la forza forte. <b>E allora?</b>')}
  s.scelta=null;pallini(3,3);suona.gloria();di('Esatto: <b>non lo sa ancora nessuno</b>! Gli hanno già dato un nome, gravitone, ma non l’ha mai visto nessuno. La gravità non sta nemmeno nel Modello Standard.');await avanti('Conosci il gigante');await scopri('gg')}
 
+/* ---- la sfida: i quattro giganti insieme sollevano lo zoo. Cade un guaio, si chiama il gigante giusto ---- */
+const MANO={ge:'<b>La forza elettromagnetica</b> pensa a cariche, calamite e luce.',gf:'<b>La forza forte</b> tiene stretti i quark e i nuclei.',gd:'<b>La forza debole</b> trasforma una particella in un’altra.',gg:'<b>La gravità</b> tira giù le cose e tiene in giro lune e pianeti.'};
+const calam=(c,x,y,r)=>{linea(c,[[x-r*.5,y+r*.5],[x-r*.5,y-r*.4],[x+r*.5,y-r*.4],[x+r*.5,y+r*.5]],C.co,r*.34);for(const q of[-1,1])barra(c,x+q*r*.5-r*.17,y+r*.3,r*.34,r*.34,'#b9b4c9',1)};
+const GUAI=[
+ ['gg','Il prato non tiene più giù nessuno: <b>volano via tutti!</b>',(c,x,y,r)=>bestia(c,'bi',x,y,r*1.6,{gira:.5})],
+ ['ge','La calamita <b>non si attacca più</b> al frigo!',calam],
+ ['gf','Nel nucleo i protoni si spingono: <b>stanno scappando!</b>',(c,x,y,r)=>{bestia(c,'p',x-r*.42,y,r*.95);bestia(c,'p',x+r*.42,y,r*.95)}],
+ ['gd','Questo neutrone è solo: è ora che <b>diventi un protone!</b>',(c,x,y,r)=>bestia(c,'nn',x,y,r*1.5)],
+ ['gg','La <b>Luna scappa</b> dalla Terra!',(c,x,y,r)=>{bestia(c,'te',x-r*.25,y+r*.12,r*1.1);tondo(c,x+r*.58,y-r*.45,r*.2,'#b9b4c9')}],
+ ['ge','Si è spenta la <b>luce!</b> Servono fotoni.',(c,x,y,r)=>bestia(c,'y',x,y,r*1.5)],
+ ['gf','I tre <b>quark scappano</b> dal protone!',(c,x,y,r)=>{bestia(c,'u',x-r*.45,y+r*.25,r*.8);bestia(c,'u',x+r*.45,y+r*.25,r*.8);bestia(c,'d',x,y-r*.4,r*.8)}],
+ ['gd','Un quark down vuole <b>diventare un up!</b>',(c,x,y,r)=>bestia(c,'d',x,y,r*1.5)],
+ ['gg','La mela si è staccata dal ramo, ma <b>resta a mezz’aria!</b>',(c,x,y,r)=>{tondo(c,x-r*.17,y+r*.08,r*.4,C.co);tondo(c,x+r*.17,y+r*.08,r*.4,C.co);linea(c,[[x,y-r*.2],[x+r*.08,y-r*.6]],'#7a4a24',r*.1);linea(c,[[x+r*.1,y-r*.45],[x+r*.4,y-r*.6]],'#2c9c4a',r*.16)}],
+ ['ge','L’<b>elettrone scappa</b> dal suo atomo!',(c,x,y,r)=>bestia(c,'at',x,y,r*1.6)],
+ ['gf','Il <b>nucleo dell’elio</b> si sta aprendo!',(c,x,y,r)=>[['p',-1,-1],['nn',1,-1],['nn',-1,1],['p',1,1]].forEach(([k,a,b])=>bestia(c,k,x+a*r*.34,y+b*r*.34,r*.72))],
+ ['gd','Nel Sole un protone deve <b>diventare un neutrone!</b>',(c,x,y,r)=>bestia(c,'st',x,y,r*1.6)]];
+const CIMA=12;
+async function sfida(){const guai=[GUAI[0],...GUAI.slice(1).map(g=>[Math.random(),g]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])],G=['ge','gf','gd','gg'],su={ge:0,gf:0,gd:0,gg:0},chi=sv.f.slice(0,5);let L=0,al=0,g=null,y=0,vel=.07,a_terra=0,fila=0,cinque=0,festa=0,bum=null;
+ const terra=()=>.72-.36*al/CIMA,gx=i=>S*(.14+i*.24);
+ const s={bg:'#bfe9ff',vai(dt){al+=(L-al)*Math.min(1,dt*4);for(const k of G)su[k]=Math.max(0,su[k]-dt*1.1);cinque=Math.max(0,cinque-dt);if(bum&&(bum.t+=dt*1.8)>=1)bum=null;
+   if(g&&!a_terra){y=Math.min(terra()-.12,y+dt*vel);if(y>=terra()-.121){a_terra=1;scossa=.3;nota(110,.3,{v:.2});aiuta()}}else if(g)y=terra()-.12},
+  disegna(c){const T=S*terra();tondo(c,S*.86,S*.13,S*.07,'#fff3c4');barra(c,0,S*.97,S,S*.04,C.n,0);
+   G.forEach((k,i)=>{const w=S*.25,h=S*.97-T-S*.03,q=su[k],sal=festa&&!fermo?Math.abs(Math.sin(giro*5+i))*.06:0;if(q>0){c.globalAlpha=q*.8;tondo(c,gx(i),S*.97-h/2,S*.15,C.g);c.globalAlpha=1}
+    c.save();c.translate(gx(i),S*.97-h*(1+sal)/2);c.scale(1,h*(1+sal)/w);bestia(c,k,0,0,w);c.restore()});
+   barra(c,S*.02,T-S*.005,S*.96,S*.055,'#0fa79c',S*.025);barra(c,S*.02,T-S*.005,S*.96,S*.024,C.ve,S*.012);
+   chi.forEach((k,i)=>bestia(c,k,S*(.12+i*.14),T-S*.05,S*.11,{sal:festa?.5:.08}));bestia(c,'bi',S*.87,T-S*.07,S*.14,{sal:festa?.4:0});
+   for(let i=0;i<CIMA;i++)barra(c,S*.025,S*(.32-i*.026),S*.04,S*.019,i<L?C.g:'#ffffff',S*.008);
+   if(g){const r=S*.115,X=S*.5,Y=S*y;tondo(c,X,Y,r,'#ffffff',a_terra?C.co:C.n,S*.012);g[2](c,X,Y,r)}
+   if(bum){scoppio(c,S*.5+(bum.x-S*.5)*bum.t,S*bum.y+(S*.85-S*bum.y)*bum.t,S*.1*(1-bum.t*.5),10,C.g)}
+   if(cinque>0)scritta(c,fila+' di fila!',S*.5,S*.1,S*.075,{f:FD,fondo:'#ffffff'})}};
+ sc=s;s.scelta=0;di('Ora servono <b>tutti e quattro i giganti</b>. Dal cielo cadono i guai: tu chiama <b>il gigante giusto</b>. A ogni risposta esatta lo zoo sale di un gradino. Portalo in cima!');await avanti('Comincia');
+ for(let i=0;L<CIMA;i++){g=guai[i%guai.length];y=.15;a_terra=0;vel=.035+.004*L;const ok=G.indexOf(g[0]);let primo=1,no=[];s.scelta=ok;pallini(0,0);di(g[1]+' <b>Chi chiami?</b>');
+  for(;;){const p=scegli(G.map(k=>[crea(k)+`<span>${FZ[k].br.replace('trom','tro\u00adm')}</span>`,k,'chi']));[...ctl.children].forEach((b,j)=>{if(no.includes(G[j]))b.disabled=true});s.tocca=(x,yy)=>{if(yy>terra())ctl.children[Math.min(3,x*4|0)]?.click()};
+   const r=await p;s.tocca=null;if(r===g[0])break;primo=0;fila=0;no.push(r);scossa=.25;suona.no();di(`Non è lavoro suo. ${MANO[r]}<br>${g[1]} <b>Chi chiami?</b>`)}
+  fila=primo?fila+1:0;su[g[0]]=1;bum={t:0,x:gx(ok),y};L++;suona.si();if(fila>=3){cinque=1.4;nota(880+fila*60,.2,{q:.14})}
+  g=null;ctl.replaceChildren();di('<b>Preso!</b> '+MANO[G[ok]]);await att(primo?1.7:2.6)}
+ festa=1;s.scelta=null;for(const k of G)su[k]=1;suona.gloria();di('Lo zoo è <b>in cima</b>! Nel mondo vero i quattro giganti lavorano così, <b>tutti insieme e senza fermarsi mai</b>. Anche adesso, dentro di te.');await avanti('Evviva!')}
+
 /* ---- pagina delle forze: si spegne un gigante e si guarda il mondo ---- */
 const DORME={0:['Tutte accese','Con le quattro forze al lavoro il Sole brilla, tu stai per terra e gli atomi restano interi.'],gg:['Senza gravità','Niente ti tiene per terra: voli via, e con te l’aria e il mare. Il Sole si allarga e si disperde.'],ge:['Senza forza elettromagnetica','Gli elettroni scappano e gli atomi si sfasciano. Niente luce, niente sassi, niente te.'],gf:['Senza forza forte','I nuclei esplodono, e protoni e neutroni si sciolgono in quark. Resta solo l’idrogeno? Nemmeno quello.'],gd:['Senza forza debole','Il Sole non riesce più a trasformare protoni in neutroni, e piano piano si spegne.']};
 let spenta=0,spT=0;
@@ -852,18 +903,17 @@ FIG.senza=(c,t)=>{spT+=1/60;const u=fermo?1:Math.min(1,spT/2.2),g=spenta==='gg'?
  const X=226,Y=88;tondo(c,X,Y,62,'#ffffff');tondo(c,X,Y,62,null,C.n,4);c.save();c.beginPath();c.arc(X,Y,60,0,TAU);c.clip();
  if(f<.15)[['p',-9,-7],['nn',9,-7],['nn',-9,9],['p',9,9]].forEach(([k,x,y])=>bestia(c,k,X+x*(1+f*9),Y+y*(1+f*9),27));else['u','d','u','d','d','u','u','u','d','d','u','d'].forEach((k,i)=>{const a=i*TAU/12,r=14+f*(24+i%3*13);bestia(c,k,X+r*Math.cos(a),Y+r*Math.sin(a),19)});
  for(const q of[0,Math.PI]){const a=t*1.8+q,r=44+e*70;bestia(c,'e',X+r*Math.cos(a),Y+r*Math.sin(a),24)}c.restore()};
-function forze(){$('#fzz').innerHTML=['ge','gf','gd','gg'].map(k=>{const f=FZ[k],si=haF(k),i=FM.findIndex(m=>m[2]===k)+1;return`<li style="--c:${f.c}"><button type="button" class="ch${si?'':' gombra'}" data-k="${k}" aria-label="${f.n}">${crea(k)}</button><h2>${f.n}</h2><p>${f.fa}</p><p class="me">${f.me.map(q=>ha(q)?crea(q):`<span class="ombra">${crea(q)}</span>`).join('')||crea('q')}<span>Messaggero: ${f.mn[0].toLowerCase()+f.mn.slice(1)}</span></p><a class="btn" href="#f${i}">${si?'Rigioca':'Sveglialo'}</a></li>`}).join('');
- for(const b of $('#fzz').querySelectorAll('.ch'))b.onclick=()=>haF(b.dataset.k)?scopri(b.dataset.k,false):location.hash='f'+(FM.findIndex(m=>m[2]===b.dataset.k)+1);
+function forze(){$('#fzz').innerHTML=['ge','gf','gd','gg'].map(k=>{const f=FZ[k];return`<li style="--c:${f.c}"><div class="ch">${crea(k)}</div><h2>${f.n}</h2><p>${f.fa}</p><p class="me">${f.me.map(q=>ha(q)?crea(q):`<span class="ombra">${crea(q)}</span>`).join('')||crea('q')}<span>Messaggero: ${f.mn[0].toLowerCase()+f.mn.slice(1)}</span></p><dl><dt>Chi la sente</dt><dd>${f.chi}</dd><dt>Fin dove arriva</dt><dd>${f.lon}</dd><dt>Scoperta</dt><dd>${f.sto}</dd></dl></li>`}).join('');
  const dormi=(k,muto)=>{spenta=k;spT=0;if(!muto)suona.tic();$('#sedice').innerHTML=`<b>${DORME[k||0][0]}.</b> ${DORME[k||0][1]}`;[...$('#spegni').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===String(k)))};
  if(!$('#spegni').children.length){$('#spegni').append(...['0','ge','gf','gd','gg'].map(k=>{const b=tasto(k==='0'?'Tutte accese':FZ[k].br,'sp',()=>dormi(k==='0'?0:k));b.dataset.k=k;return b}));TELE.push({c:$('#spe'),k:'senza'});if(!girano){girano=1;requestAnimationFrame(giraTele)}}dormi(0,1)}
 
 /* ================= IL SENTIERO: il gioco da tavolo delle missioni ================= */
-const FM=[['La calamita','Copenaghen, 1820','ge','#ffe07a','#ffcb2e'],['Protoni testardi','Osaka, 1935','gf','#a9ebb2','#63d471'],['Il trasformista','Roma, 1934','gd','#ffc4df','#ff9ccb'],['Il cannone di Newton','Cambridge, 1687','gg','#bac6ff','#8fa2ff']];
-/* ogni gigante arriva subito dopo il suo messaggero; la gravità, che non ne ha, chiude */
-const PERC=['m1','m2','m3','f1','m4','m5','m6','m7','m8','f2','m9','m10','f3','m11','m12','f4'];
-const tappaDi=id=>{const f=id[0]==='f',i=+id.slice(1)-1,M=(f?FM:MIS)[i],K=M[2].split(' ');return{id,f,i,t:M[0],w:M[1],K,c:M[3],ok:f?haF(M[2]):K.every(ha)}};
-const prossima=()=>PERC.find(id=>!tappaDi(id).ok)||'',stelle=id=>sv.st[id]||(tappaDi(id).ok?1:0),nomeT=id=>id[0]==='f'?'Gigante '+id.slice(1):'Missione '+id.slice(1);
-const RANGHI=[[0,'Occhio curioso'],[6,'Naso da scienza'],[16,'Mente atomica'],[28,'Cervello quantico'],[40,'Genio delle particelle'],[48,'Leggenda dello zoo']];
+const FM=[['La calamita','Copenaghen, 1820','ge','#ffe07a','#ffcb2e'],['Protoni testardi','Osaka, 1935','gf','#a9ebb2','#63d471'],['Il trasformista','Roma, 1934','gd','#ffc4df','#ff9ccb'],['Il cannone di Newton','Cambridge, 1687','gg','#bac6ff','#8fa2ff'],['La sfida dei giganti','Sotto il tuo zoo, adesso','ge gf gd gg','#bfe9ff','#63d471']];
+/* ogni gigante arriva subito dopo il suo messaggero; alla fine la gravità, che non ne ha, e la sfida di tutti e quattro */
+const PERC=['m1','m2','m3','f1','m4','m5','m6','m7','m8','f2','m9','m10','f3','m11','m12','f4','f5'],TUTTE=PERC.length*3;
+const tappaDi=id=>{const f=id[0]==='f',i=+id.slice(1)-1,M=(f?FM:MIS)[i],K=M[2].split(' ');return{id,f,i,t:M[0],w:M[1],K,c:M[3],ok:f?K[1]?!!sv.st[id]:haF(K[0]):K.every(ha)}};
+const prossima=()=>PERC.find(id=>!tappaDi(id).ok)||'',stelle=id=>sv.st[id]||(tappaDi(id).ok?1:0),nomeT=id=>id==='f5'?'Gran finale':id[0]==='f'?'Gigante '+id.slice(1):'Missione '+id.slice(1);
+const RANGHI=[[0,'Occhio curioso'],[6,'Naso da scienza'],[16,'Mente atomica'],[28,'Cervello quantico'],[40,'Genio delle particelle'],[51,'Leggenda dello zoo']];
 const stl=n=>`<span class="stl" aria-hidden="true">${[1,2,3].map(i=>`<svg viewBox="-92 -92 184 184" class="${i<=n?'si':''}"><path d="${stella(5,42,84)}"/></svg>`).join('')}</span>`;
 let esito=null,pos=[];
 function disponi(){const L=$('#mappa'),W=L.clientWidth;if(!W)return;const n=PERC.length,col=W>980?6:W>640?4:3,cw=W/col,rh=W>640?190:178,H=Math.ceil(n/col)*rh+(W>640?50:40);L.style.height=H+'px';L.style.setProperty('--w',Math.min(170,cw-8)+'px');
@@ -874,8 +924,8 @@ function disponi(){const L=$('#mappa'),W=L.clientWidth;if(!W)return;const n=PERC
  segna(Math.min(sv.po,n-1))}
 const segna=i=>{const p=$('#ped');if(pos[i])p.style.transform=`translate(${pos[i][0]}px,${pos[i][1]-46}px)`};
 async function sentiero(){const L=$('#mappa'),pr=prossima(),tot=PERC.reduce((a,id)=>a+stelle(id),0),r=RANGHI.filter(([n])=>tot>=n).length-1,su=RANGHI[r+1];
- L.innerHTML=PERC.map(id=>{const t=tappaDi(id),o=id===pr,n=stelle(id);return`<li class="${t.f?'f ':''}${t.K.length>1?'q ':''}${o?'ora':''}" style="--c:${t.f?FZ[t.K[0]].c:t.c}"><a href="#${id}" aria-label="${nomeT(id)}, ${t.t}, ${t.ok?n+(n===1?' stella su 3':' stelle su 3'):'da fare'}"><span class="pie">${t.K.slice(0,2).map(k=>`<span class="${t.ok||ha(k)||haF(k)?'':t.f?'gombra':'ombra'}">${crea(k)}</span>`).join('')}${t.f?'':`<span class="n">${t.i+1}</span>`}</span><span>${t.t}</span>${stl(n)}</a></li>`}).join('')+`<svg></svg><div id="ped" aria-hidden="true">${sv.np.trim()?svg(libera(sv.cr)):crea('bi')}</div>`;
- $('#rango').innerHTML=`<span>Il tuo grado</span><b>${RANGHI[r][1]}</b><span class="bar"><i style="transform:scaleX(${tot/48})"></i></span><span>${tot} stelle su 48${su?`. A ${su[0]} diventi «${su[1]}»`:'. Le hai prese tutte!'}</span>`;
+ L.innerHTML=PERC.map(id=>{const t=tappaDi(id),o=id===pr,n=stelle(id);return`<li class="${t.f?'f ':''}${t.K.length>1?'q ':''}${o?'ora':''}" style="--c:${t.f?FZ[t.K[0]].c:t.c}"><a href="#${id}" aria-label="${nomeT(id)}, ${t.t}, ${t.ok?n+(n===1?' stella su 3':' stelle su 3'):'da fare'}"><span class="pie">${t.K.slice(0,t.f?4:2).map(k=>`<span class="${t.ok||ha(k)||haF(k)?'':t.f?'gombra':'ombra'}">${crea(k)}</span>`).join('')}${t.f?'':`<span class="n">${t.i+1}</span>`}</span><span>${t.t}</span>${stl(n)}</a></li>`}).join('')+`<svg></svg><div id="ped" aria-hidden="true">${sv.np.trim()?svg(libera(sv.cr)):crea('bi')}</div>`;
+ $('#rango').innerHTML=`<span>Il tuo grado</span><b>${RANGHI[r][1]}</b><span class="bar"><i style="transform:scaleX(${tot/TUTTE})"></i></span><span>${tot} stelle su ${TUTTE}${su?`. A ${su[0]} diventi «${su[1]}»`:'. Le hai prese tutte!'}</span>`;
  const e=esito;esito=null;$('#esito').textContent=e?`${e.t}: ${e.n===3?'tre stelle, perfetto!':e.n===2?'due stelle! Con meno errori arrivi a tre.':'una stella! Rigioca con meno errori per averne di più.'}`:pr?'Ogni tappa è un gioco. Meno errori fai, più stelle prendi. Puoi rifarle quando vuoi.':'Hai finito il sentiero! Ora puoi rigiocare per prendere tutte le stelle.';
  const b=$('#ora'),t=pr&&tappaDi(pr);b.href=pr?'#'+pr:'#fine';b.textContent=pr?`${nomeT(pr)}: ${t.t}`:'Inventa la numero 18';disponi();
  const meta=pr?PERC.indexOf(pr):PERC.length-1,da=Math.min(sv.po,PERC.length-1);if(meta===da)return;sv.po=meta;salva();if(fermo||Math.abs(meta-da)>3)return segna(meta);
@@ -884,7 +934,8 @@ async function sentiero(){const L=$('#mappa'),pr=prossima(),tot=PERC.reduce((a,i
 addEventListener('resize',()=>{if(!$('#mi').hidden)disponi()});
 
 /* ================= LE PAGINE ================= */
-const PAG={missioni:['mi','Missioni','Segui il sentiero, tappa dopo tappa, e raccogli le stelle.',['u','m','Z'],'#7fdc8b','#63d471'],forze:['fz','Forze','I quattro giganti che tengono insieme il mondo.',['gf','ge'],'#9fb0ff','#2a1046'],laboratorio:['ce','CERN','Scendi nel tunnel dove si scontrano i protoni.',['p'],'#9adcf8','#9adcf8'],origini:['bb','Big Bang','Come è nato l’universo, dal primo istante a te.',['bb'],'#c9b6f7','#45209a'],costruisci:['sq','Costruisci','Dai quark agli atomi, fino all’acqua e ai gatti.',['at'],'#19c8b9','#19c8b9'],tabella:['ms','Tabella','Il Modello Standard: tutte le particelle in ordine.',['t','H'],'#ffb27a','#2a1046'],parole:['parole','Parole','Il dizionario dei fisici, con le figure che si muovono.',['y'],'#fff3c4','#ffcb2e'],fine:['fine','Numero 18','Inventa la particella che nessuno ha ancora trovato.',['q'],'#ff8f9d','#ffcb2e']};
+/* due famiglie: i giochi e le pagine da guardare */const GIOCHI=['missioni','costruisci','fine'],IGI='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#2a1046"/><path d="M18 13v22l18-11z" fill="#ffcb2e" stroke="#ffcb2e" stroke-width="3" stroke-linejoin="round"/></svg>',ISC='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M2 24Q24-2 46 24Q24 50 2 24z" fill="#fff" stroke="#45209a" stroke-width="4" stroke-linejoin="round"/><circle cx="24" cy="24" r="8.5" fill="#2a1046"/><circle cx="27" cy="21" r="2.8" fill="#fff"/></svg>';
+const PAG={missioni:['mi','Missioni','Segui il sentiero, tappa dopo tappa, e raccogli le stelle.',['u','m','Z'],'#7fdc8b','#63d471'],costruisci:['sq','Costruisci','Dai quark agli atomi, fino all’acqua e ai gatti.',['at'],'#19c8b9','#19c8b9'],fine:['fine','Numero 18','Inventa la particella che nessuno ha ancora trovato.',['q'],'#ff8f9d','#ffcb2e'],forze:['fz','Forze','I quattro giganti che tengono insieme il mondo.',['gf','ge'],'#9fb0ff','#2a1046'],laboratorio:['ce','CERN','Scendi nel tunnel dove si scontrano i protoni.',['p'],'#9adcf8','#9adcf8'],origini:['bb','Big Bang','Come è nato l’universo, dal primo istante a te.',['bb'],'#c9b6f7','#45209a'],tabella:['ms','Tabella','Il Modello Standard: tutte le particelle in ordine.',['t','H'],'#ffb27a','#2a1046'],parole:['parole','Parole','Il dizionario dei fisici, con le figure che si muovono.',['y'],'#fff3c4','#ffcb2e']};
 /* ---- tela ---- */
 const cv=$('#cv'),X=cv.getContext('2d');let S=600;
 const FD='"Chango","Baloo 2",sans-serif',FN='"Baloo 2","Noto Sans",sans-serif';
@@ -1270,7 +1321,7 @@ async function squadra(){let p=0,ok=0,t=0;const neve=Array.from({length:60},()=>
 }
 const GIOCA=[null,oro,thomson,ada,chi,nebbiaV,reattore,
  async()=>{await caccia('ta','Un elettrone e un muone',{intro:'Ci sono troppi scontri per tenerli tutti: bisogna scegliere. Chi sceglie si chiama [[tri|trigger]], e oggi sei tu! Cerchiamo questa foto: <b>un elettrone</b> (riga corta) e <b>un muone</b> (riga lunga, arriva al viola).',tempo:15,regola:'Ci sono <b>solo un elettrone e un muone</b>? Salva. C’è altro? Scarta.',bene:'Sai chi c’era dietro? Due <b>tau</b>! Si sono rotti subito: uno è diventato un elettrone, l’altro un muone. Il resto se lo sono portato via i neutrini, invisibili.',fine:'Conosci il tau'});await scopri('ta')},
- getti,invisibile,massoni,bilancia,higgs,libero,squadra,film,visita,calamita,testardi,trasformista,cannone];
+ getti,invisibile,massoni,bilancia,higgs,libero,squadra,film,visita,calamita,testardi,trasformista,cannone,sfida];
 
 /* ================= LO ZOO ================= */
 function conteggio(){$('#conto').textContent=sv.f.length+' su 17'}
@@ -1283,7 +1334,8 @@ function casa(){
  if(sv.np.trim()){const e=el('button','cr si vola',`<span class="om"></span>${svg(libera(sv.cr))}<b>${esc(sv.np.trim())}</b>`);e.type='button';e.style.cssText='--x:66;--y:73;--s:9;--mx:63;--my:36;--ms:17;--i:3';e.setAttribute('aria-label',`Particella 18: ${sv.np.trim()}`);e.onclick=()=>location.hash='fine';z.append(e)}
  const pr=prossima(),v=$('#via');v.textContent=!pr?'La numero 18 tocca a te':pr==='m1'?'Prima missione':nomeT(pr);v.href=pr?'#'+pr:'#fine';
  $('#gig').replaceChildren(...['ge','gf','gd','gg'].map(k=>{const si=haF(k),i=FM.findIndex(m=>m[2]===k)+1,b=el('button',si?'':'gombra',crea(k)+`<b>${si?FZ[k].br:'?'}</b>`),l=el('li');b.type='button';b.setAttribute('aria-label',FZ[k].n+(si?'':', gigante da svegliare'));b.onclick=()=>si?scopri(k,false):location.hash='f'+i;l.append(b);return l}));
- $('#por').innerHTML=Object.entries(PAG).map(([h,[,t,d,K,c]])=>`<li><a href="#${h}" style="--c:${c}"><div class="fg">${h==='fine'&&sv.np.trim()?svg(libera(sv.cr)):K.map(crea).join('')}</div><div><h3>${t}</h3><p>${d}</p></div></a></li>`).join('');conteggio()}
+ const porta=([h,[,t,d,K,c]])=>`<li><a href="#${h}" style="--c:${c}"><div class="fg">${h==='fine'&&sv.np.trim()?svg(libera(sv.cr)):K.map(crea).join('')}</div><div><h3>${t}</h3><p>${d}</p></div>${GIOCHI.includes(h)?`<span class="vai">${IGI}</span>`:''}</a></li>`,P=Object.entries(PAG);
+ $('#porg').innerHTML=P.filter(([h])=>GIOCHI.includes(h)).map(porta).join('');$('#pors').innerHTML=P.filter(([h])=>!GIOCHI.includes(h)).map(porta).join('');conteggio()}
 function origini(){if(!$('#film').children.length)$('#film').append(...FILM.map(([k,w,t,d])=>el('li','',`${k==='p'?`<div>${crea('p')+crea('nn')}</div>`:`<div>${crea(k)}</div>`}<b>${w}</b><h3>${t}</h3><p>${d}</p>`)));}
 function laboratorio(){if(!$('#visita').children.length)$('#visita').append(...VISITA.map(([k,h,d,m])=>{const e=el('li');e.append(telina(k),el('h3','',h),el('p','',d));if(m)e.append(el('p','ng','Nel gioco: missioni '+m));return e}));}
 function costruisci(){$('#sqt').querySelectorAll('div').forEach(d=>d.remove());{const fig=[['u','g','d'],['p','nn'],['p','y','e']].map(v=>v.map(crea).join(''));fig.push(svg(goccia));fig.forEach((f,i)=>$('#sqt').children[i].prepend(el('div','',f)))}}
@@ -1303,11 +1355,13 @@ for(const k of['np','nm']){const i=$('#'+k);i.value=sv[k];i.oninput=()=>{sv[k]=i
 
 /* ---- strada ---- */
 const MOSTRA={missioni:sentiero,forze,laboratorio,origini,costruisci,tabella,parole,fine:targa};
-$('#navl').innerHTML='<li><a href="#">Zoo</a></li>'+Object.entries(PAG).map(([h,p])=>`<li><a href="#${h}">${p[1]}</a></li>`).join('');
-async function strada(){const h=location.hash.slice(1),g=/^([mf])(\d+)$/.exec(h),i=g?+g[2]:0,n=g&&i>=1&&i<=(g[1]==='m'?12:4)?(g[1]==='m'?i:16+i):{libero:13,squadra:14,bigbang:15,cern:16}[h]||0,io=++vivo;
+{const voci=si=>`<ul>${Object.entries(PAG).filter(([h])=>GIOCHI.includes(h)===si).map(([h,p])=>`<li><a href="#${h}">${p[1]}</a></li>`).join('')}</ul>`;
+$('#navl').innerHTML=`<a href="#">Zoo</a><div class="g" role="group" aria-labelledby="ngi"><span id="ngi">${IGI}Gioca</span>${voci(true)}</div><div class="s" role="group" aria-labelledby="nsc"><span id="nsc">${ISC}Scopri</span>${voci(false)}</div>`;
+$('.ig').innerHTML=IGI;$('.is').innerHTML=ISC}
+async function strada(){const h=location.hash.slice(1),g=/^([mf])(\d+)$/.exec(h),i=g?+g[2]:0,n=g&&i>=1&&i<=(g[1]==='m'?12:5)?(g[1]==='m'?i:16+i):{libero:13,squadra:14,bigbang:15,cern:16}[h]||0,io=++vivo;
  sc=null;attese=[];preme=frecce=false;scossa=0;if(ac)motore(null);if($('#man').open){$('#man').onclose=null;$('#man').close()}
  const pag=Object.hasOwn(PAG,h)&&PAG[h];$('#casa').hidden=!!n||!!pag;for(const k in PAG)$('#'+PAG[k][0]).hidden=k!==h;$('#nav').hidden=!pag;$('#play').hidden=!n;$('#esci').hidden=!n;$('#esci').href=n<=12||n>16?'#missioni':'#'+{14:'costruisci',15:'origini',16:'laboratorio'}[n];if(n===13)$('#esci').href='#fine';
- for(const a of $('#navl').querySelectorAll('a')){const si=a.hash==='#'+h;a.toggleAttribute('aria-current',si);if(si){a.setAttribute('aria-current','page');a.parentNode.parentNode.scrollLeft=a.offsetLeft-60}}
+ for(const a of $('#navl').querySelectorAll('a')){const si=a.hash==='#'+h;a.toggleAttribute('aria-current',si);if(si){a.setAttribute('aria-current','page');$('#navl').scrollLeft=a.offsetLeft-120}}
  tono=[0,2,-3,5,-2][n%5];if(mg)mg.gain.setTargetAtTime(n?.5:.8,ac.currentTime,.4);$('#aiu').hidden=!n||n===13;$('#conto').hidden=!!n;ozio=aiu=0;conteggio();const li=$('#lingua');li.hidden=!!n;li.href=li.href.split('#')[0]+(pag?'#'+h:'');document.querySelector('footer').hidden=!!n;scrollTo(0,0);
  const M=n>16?FM[n-17]:n===13?['Collisioni libere','Scegli tu l’energia','','#c3aaf3','#9a76e0']:n===14?['La squadra della materia','Chi fa che cosa?','','#ffe694','#ffcb2e']:n===15?['Il film dell’universo','Dal Big Bang a te','','#b59cf0','#8f6ce0']:n===16?['Visita al CERN','Cento metri sottoterra','','#9adcf8','#63bfe8']:n?MIS[n-1]:['','','',pag?pag[5]:'#ffcb2e','#f5b40f'];document.body.style.setProperty('--mondo',M[3]);document.body.style.setProperty('--colle',M[4]);
  if(n){$('#mt').textContent=M[0];$('#mw').textContent=M[1];pallini(0,0);ricercato();ctl.replaceChildren();di('');$('#dice').querySelector('svg')?.remove();$('#dice').insertAdjacentHTML('afterbegin',crea('e'));$('#mt').focus({preventScroll:true});

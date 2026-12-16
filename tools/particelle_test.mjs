@@ -37,9 +37,10 @@ assert.equal(new Set(par).size,36);for(const k of par)assert(new RegExp(`\\b${k}
 const mel=[...blocco('MEL=[',']').matchAll(/'([^']+)'/g)].map(x=>x[1]);assert(mel.length===16&&mel.every(x=>x.length===8));
 // quanto resta indietro il protone dell'LHC rispetto alla luce, e quanti giri fa
 const gam=6800/.938272,be=Math.sqrt(1-1/gam**2);assert(Math.abs(299792458*(1-be)-3)<.3);assert(be>.99999999);assert(Math.abs(299792.458*be/26.659-11245)<2);
-// il sentiero tocca una volta sola le 12 missioni e le 4 forze; il cannone di Newton va in orbita solo nel verde
-const perc=[...js.match(/const PERC=\[([^\]]+)/)[1].matchAll(/'(\w+)'/g)].map(x=>x[1]);assert.equal(new Set(perc).size,16);assert.equal(perc.length,16);
-for(let i=1;i<=12;i++)assert(perc.includes('m'+i));for(let i=1;i<=4;i++)assert(perc.includes('f'+i));
+// il sentiero tocca una volta sola le 12 missioni, le 4 forze e la sfida finale; il cannone di Newton va in orbita solo nel verde
+const perc=[...js.match(/const PERC=\[([^\]]+)/)[1].matchAll(/'(\w+)'/g)].map(x=>x[1]);assert.equal(new Set(perc).size,17);assert.equal(perc.length,17);
+for(let i=1;i<=12;i++)assert(perc.includes('m'+i));for(let i=1;i<=5;i++)assert(perc.includes('f'+i));
+const guai=[...blocco('const GUAI=[','const CIMA').matchAll(/^ \['(g[efdg])'/gm)].map(x=>x[1]);for(const k of['ge','gf','gd','gg'])assert.equal(guai.filter(x=>x===k).length,3,'guai sbilanciati: '+k);
 const V=new Function('const TAU=Math.PI*2;'+blocco('const TERRA=[',';')+';'+js.match(/const forza2v=.*/)[0]+'\n'+js.match(/function volo\(v\).*/)[0]+';return p=>volo(forza2v(p)).es')();
 for(let p=0;p<=1;p+=.01){const q=V(p);if(p<.375)assert.equal(q,'cade',p);else if(p>.385&&p<.655)assert.equal(q,'orbita',p);else if(p>.665)assert.equal(q,'via',p)}
 console.log('fisica a posto');
