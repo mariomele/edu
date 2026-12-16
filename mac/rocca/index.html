@@ -353,7 +353,9 @@ function ui(){const c=g;c.font=FONT;c.lineWidth=1;c.strokeStyle='#000';
 
 // ===== Suoni sintetizzati =====
 let AC;
-const ac=()=>{if(!sound)return null;try{AC=AC||new AudioContext();if(AC.state==='suspended')AC.resume();return AC;}catch(e){return null;}};
+// il telefono sblocca l'audio solo quando il dito si alza
+for(const e of['pointerup','touchend'])addEventListener(e,()=>ac());
+const ac=()=>{if(!sound)return null;try{AC=AC||new AudioContext();if(AC.state!=='running')AC.resume();return AC;}catch(e){return null;}};
 function osc(f,d,type='square',vol=.05,f2,dl=0){const A=ac();if(!A)return;const t0=A.currentTime+dl,o=A.createOscillator(),gn=A.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);gn.gain.setValueAtTime(vol,t0);gn.gain.exponentialRampToValueAtTime(.0001,t0+d);
   o.connect(gn).connect(A.destination);o.start(t0);o.stop(t0+d+.02);}
