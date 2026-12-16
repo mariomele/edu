@@ -185,7 +185,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('troll/', 'Acchiappatroll', 'Un album di figurine contro i trucchi dei commenti: uomo di paglia, ad personam, falso dilemma. Impari il nome, li costruisci e li smonti in chat.', ['13 figurine', 'Officina', '8-13 anni'], cover_troll),
       ('candor/', 'Candor', 'Accendi la fotocamera o scegli un video: Candor impara com’è di solito un viso e mostra ogni cambiamento. Bugia o verità? Non si può dire, e ti spiega perché.', ['Fotocamera o video', 'Viso e voce', 'Niente bugie inventate'], cover_candor),
       ('elementi/', 'Il Gioco degli Elementi', 'Tutti i 118 elementi come personaggi: esplora la tavola, trova chi parla negli indizi, guarda gli atomi in 3D, accendi una stella e guida un reattore.', ['118 elementi', 'Orbitali 3D', 'Fusione e fissione'], cover_elementi),
-      ('particelle/', 'Lo zoo delle particelle', 'Le 17 particelle elementari sono creature da scovare: dieci missioni diverse, dalla camera a nebbia al trigger, fino al bosone di Higgs.', ['17 particelle', '10 missioni', 'Modello Standard'], cover_particelle),
+      ('particelle/', 'Lo zoo delle particelle', 'Le 17 particelle elementari sono creature da scovare in dodici missioni, con il film del Big Bang e un laboratorio per inventare la numero 18.', ['17 particelle', '12 missioni', 'Modello Standard'], cover_particelle),
       ('mac/', 'Sala Giochi 1-bit', 'Tre giochi in bianco e nero come sui primi computer: scacchi che combattono, air hockey al bar e una fuga a colpi di spada.', ['Scacchi', 'Air hockey', 'Spade'], cover_scacchi)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
@@ -203,7 +203,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('troll/en/', 'Troll Catcher', 'A sticker album against the tricks in comments: straw man, ad hominem, false dilemma. Learn their names, build them and take them apart in a chat.', ['13 stickers', 'Workshop', 'Ages 8-13'], cover_troll),
       ('candor/en/', 'Candor', 'Turn on the camera or pick a video: Candor learns how a face usually looks and shows every change. Lie or truth? No one can tell, and it explains why.', ['Camera or video', 'Face and voice', 'No made-up lies'], cover_candor),
       ('elementi/en/', 'The Elements Game', 'All 118 elements as characters: explore the table, find who is speaking in the clues, see atoms in 3D, light up a star and run a reactor.', ['118 elements', '3D orbitals', 'Fusion and fission'], cover_elementi),
-      ('particelle/en/', 'The Particle Zoo', 'The 17 elementary particles are creatures to track down: ten different missions, from the cloud chamber to the trigger, up to the Higgs boson.', ['17 particles', '10 missions', 'Standard Model'], cover_particelle),
+      ('particelle/en/', 'The Particle Zoo', 'The 17 elementary particles are creatures to track down in twelve missions, with the story of the Big Bang and a workshop to invent number 18.', ['17 particles', '12 missions', 'Standard Model'], cover_particelle),
       ('mac/?lang=en', '1-bit Game Room', 'Three black-and-white games as on the first computers: fighting chess, air hockey at the bar and a sword-fighting escape.', ['Chess', 'Air hockey', 'Swords'], cover_scacchi)]),
 }
 

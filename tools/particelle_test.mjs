@@ -29,4 +29,12 @@ assert.deepEqual(['uud','udd','uuu','ddd'].map(L.caricaTre),[1,0,2,-1]);
 const P={1:[1,1],2:[18,1],5:[13,2],26:[8,4],57:[3,8],71:[17,8],72:[4,6],79:[11,6],86:[18,6],118:[18,7]};
 for(const z in P)assert.deepEqual(L.posto(+z),P[z],'elemento '+z);
 assert.equal(new Set(Array.from({length:118},(_,i)=>L.posto(i+1).join())).size,118);
+// ogni missione ha almeno una creatura, ogni parola ha la sua figura, ogni battuta ha otto ottavi
+const js=html.slice(html.indexOf('/*FINE LOGICA*/')),blocco=(a,b)=>js.slice(js.indexOf(a),js.indexOf(b,js.indexOf(a)));
+const PZt=blocco('PZ={','MIS=');for(let m=1;m<=12;m++)assert(new RegExp(`\\bm:${m},`).test(PZt),'missione senza creatura: '+m);
+const par=[...blocco('const CAPI=',';').matchAll(/'(\w{2,4})'/g)].map(x=>x[1]),fig=blocco('const FIG={','const TELE')+blocco('Object.assign(FIG,','const VISITA');
+assert.equal(new Set(par).size,36);for(const k of par)assert(new RegExp(`\\b${k}(\\(c,t\\)|:\\(c,t\\))`).test(fig),'parola senza figura: '+k);
+const mel=[...blocco('MEL=[',']').matchAll(/'([^']+)'/g)].map(x=>x[1]);assert(mel.length===16&&mel.every(x=>x.length===8));
+// quanto resta indietro il protone dell'LHC rispetto alla luce, e quanti giri fa
+const gam=6800/.938272,be=Math.sqrt(1-1/gam**2);assert(Math.abs(299792458*(1-be)-3)<.3);assert(be>.99999999);assert(Math.abs(299792.458*be/26.659-11245)<2);
 console.log('fisica a posto');

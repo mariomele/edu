@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lo zoo delle particelle</title>
-<meta name="claude:search" content="Gioco educativo sul Modello Standard e sugli acceleratori di particelle, per bambini e curiosi. Le 17 particelle elementari sono creature da trovare in uno zoo colorato, con dieci missioni diverse: si entra in un anello d’oro fino ai quark, si spingono elettroni e positroni in un anello, si leggono i segnali di un rivelatore, si cerca una V in una camera a nebbia, si fa il trigger, si contano i getti, si trovano picchi di massa fino al bosone di Higgs. Con glossario e tabella.">
-<meta name="description" content="Dieci missioni per trovare le 17 particelle elementari, dal quark up al bosone di Higgs: ogni particella è una creatura, ogni missione è una scoperta vera.">
+<meta name="claude:search" content="Gioco educativo sul Modello Standard e sugli acceleratori di particelle, per bambini e curiosi. Le 17 particelle elementari sono creature da trovare in uno zoo colorato, con dodici missioni diverse: si entra in un anello d’oro fino ai quark, si spingono elettroni e positroni in un anello, si leggono i segnali di un rivelatore, si cerca una V in una camera a nebbia, si fa il trigger, si contano i getti, si trovano picchi di massa fino al bosone di Higgs. C’è anche una visita al CERN, con il tunnel, i magneti e i rivelatori, il film dell’universo dal Big Bang a oggi, un laboratorio per inventare la creatura numero 18 e un dizionario animato.">
+<meta name="description" content="Dodici missioni per trovare le 17 particelle elementari, dal quark up al bosone di Higgs: ogni particella è una creatura, ogni missione è una scoperta vera.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/particelle/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Imparare giocando">
 <meta property="og:title" content="Lo zoo delle particelle">
-<meta property="og:description" content="Dieci missioni per trovare le 17 particelle elementari, dal quark up al bosone di Higgs: ogni particella è una creatura, ogni missione è una scoperta vera.">
+<meta property="og:description" content="Dodici missioni per trovare le 17 particelle elementari, dal quark up al bosone di Higgs: ogni particella è una creatura, ogni missione è una scoperta vera.">
 <meta property="og:url" content="https://mariomele.github.io/edu/particelle/">
 <meta property="og:image" content="https://mariomele.github.io/edu/particelle/og.png">
 <meta property="og:image:width" content="1200">
@@ -53,6 +53,7 @@ main{flex:1;display:flex;flex-direction:column}
 .top .wrap{display:flex;align-items:center;gap:6px 18px;min-height:62px}
 .logo{font:400 clamp(15px,1.7vw,20px)/1.05 var(--tit);text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
 .top button,.top .lk{background:none;border:0;min-height:44px;padding:0 8px;font-weight:700;text-decoration:none;display:flex;align-items:center;white-space:nowrap}.top button:hover,.top .lk:hover{color:var(--giallo)}
+.ic svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.top .ic{gap:7px}.no{display:none;stroke:var(--corallo);stroke-width:3}[aria-pressed=false]>svg .no{display:block}[aria-pressed=false].ic{color:#b9a9d0}
 #conto{flex:none;font-weight:700;white-space:nowrap;background:var(--giallo);color:var(--notte);border-radius:99px;padding:3px 14px}
 /* lo zoo */
 .zoo{position:relative;height:clamp(560px,56vw,760px);background:var(--corallo);overflow:hidden;container-type:size;isolation:isolate}
@@ -68,7 +69,7 @@ main{flex:1;display:flex;flex-direction:column}
 .cr:hover svg,.cr:focus-visible svg{transform:translateY(-6%)}.cr.vola .om{display:none}
 /* missioni */
 .sez{padding-block:clamp(36px,5vw,72px)}.sez>.wrap>h2{font-size:clamp(28px,3.8vw,48px);margin-bottom:8px}.sez>.wrap>p{max-width:62ch;margin-bottom:26px}
-.mis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.mis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .mis a{position:relative;display:grid;grid-template-rows:auto 1fr auto;height:100%;background:var(--c);border-radius:24px;padding:14px;text-decoration:none;overflow:hidden;box-shadow:0 6px 0 #0000001f;transition:transform .15s}
 .mis a:hover{transform:translateY(-4px)}.mis .fg{display:flex;justify-content:center;align-items:end;height:104px;margin-bottom:8px}.mis .fg svg{width:96px}.mis .fg.q svg{width:62px;margin-inline:-8px}
 .mis .n{position:absolute;left:12px;top:10px;font:400 22px/1 var(--tit)}
@@ -77,7 +78,7 @@ main{flex:1;display:flex;flex-direction:column}
 /* la squadra */
 #sq{background:var(--teal)}.sqt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:26px}.sqt li{background:var(--bianco);border-radius:24px;padding:18px;text-align:center;font-weight:700;line-height:1.3}.sqt li div{display:flex;justify-content:center;align-items:center;height:110px;margin-bottom:10px}.sqt svg{width:92px;margin-inline:-9px}
 /* tabella */
-#ms{background:var(--notte);color:var(--bianco)}#ms :focus-visible,#gl :focus-visible{outline-color:var(--giallo)}
+#ms{background:var(--notte);color:var(--bianco)}#ms :focus-visible{outline-color:var(--giallo)}
 .tab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 10px repeat(2,minmax(0,1fr));gap:8px}
 .tab .gen{font-weight:700;font-size:15px;align-self:end;text-align:center;line-height:1.15}
 .cell{position:relative;border:0;border-radius:20px;background:color-mix(in srgb,var(--f) 45%,var(--notte));color:var(--bianco);padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) 74px;align-items:center;text-align:left;min-height:92px;line-height:1.15}
@@ -86,8 +87,16 @@ main{flex:1;display:flex;flex-direction:column}
 .cell.H{grid-row:span 2;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center}.cell.H svg{width:100px}
 .cell.x{background:none;box-shadow:inset 0 0 0 4px var(--giallo);color:var(--giallo)}
 .leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-weight:700;font-size:16px}.leg i{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--f);margin-right:7px;vertical-align:-2px}
-/* glossario */
-#gl{background:var(--viola);color:var(--bianco)}.gl{columns:3 300px;column-gap:40px}.gl div{break-inside:avoid;padding:10px 0;border-top:2px solid #ffffff40}.gl dt{font-weight:700;color:var(--giallo);font-size:19px}.gl dd{font-size:17px;line-height:1.35}
+/* il film dell'universo */
+#ce{background:#9adcf8}.film.cern li{background:var(--bianco);padding:12px 12px 16px}.cern .tel{margin-bottom:12px}.cern p{margin:0}.cern .ng{margin-top:8px;font-weight:700;color:var(--viola)}
+#bb{background:var(--viola2);color:var(--bianco)}#bb .btn{background:var(--giallo);color:var(--notte)}#bb :focus-visible,#gl :focus-visible{outline-color:var(--giallo)}
+.film{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:26px}.film li{background:var(--notte);border-radius:24px;padding:16px;line-height:1.35;font-size:17px}.film li div{display:flex;justify-content:center;height:116px;margin-bottom:10px}.film svg{width:116px}.film b{color:var(--giallo)}.film h3{font-size:20px;margin:3px 0 6px}
+/* parole */
+#gl{background:var(--viola);color:var(--bianco)}#gl .btn{background:var(--giallo);color:var(--notte)}.gl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,50px);align-items:center}.gl h2{font-size:clamp(28px,3.8vw,48px);margin-bottom:8px}.gl p{margin-bottom:20px}
+.ante{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tel{display:block;width:100%;aspect-ratio:3/2;border-radius:18px;background:#efe7fb}
+#parole{padding-block:clamp(26px,4vw,52px)}#parole h1{font-size:clamp(32px,4.6vw,58px);margin-bottom:8px}#pag section{margin-block:34px}#pag h2{font-size:clamp(24px,3vw,36px);margin-bottom:14px}
+.dz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.dz article{background:var(--bianco);border-radius:26px;padding:14px 14px 18px}.dz h3{font-size:21px;margin:14px 4px 6px}.dz p{margin-inline:4px;line-height:1.4}
+#def .tel{width:150px;float:left;margin:2px 12px 4px 0;border-radius:12px}#def::after{content:"";display:block;clear:both}
 /* missione */
 #play{flex:1;position:relative;isolation:isolate;display:grid;align-items:center;padding-block:clamp(12px,2.4vw,30px)}
 #play>.col{position:absolute;inset:auto 0 0;height:34%;width:100%;z-index:-1;fill:var(--colle)}
@@ -112,15 +121,17 @@ dialog{border:0;padding:0;margin:auto;width:min(94vw,880px);max-height:94dvh;bor
 .fine{padding-block:clamp(28px,4vw,56px);display:grid;gap:clamp(28px,4vw,56px)}.fine h1{font-size:clamp(32px,4.6vw,58px)}.fine h2{font-size:clamp(25px,3vw,38px);margin-bottom:14px}
 .lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}.lab>div:first-child{display:grid;gap:16px;justify-items:start}
 .campo{display:grid;gap:4px;font-weight:700;width:min(100%,420px)}.campo input{height:52px;border:3px solid var(--notte);border-radius:16px;padding:0 14px;background:var(--bianco);font-size:18px}
-.sce{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}.sce legend{font-weight:700;padding:0;margin-bottom:6px}.sce button{width:54px;height:54px;border:3px solid transparent;border-radius:16px;background:#e0d3f7;color:var(--notte);padding:5px;font-weight:700}.sce button[aria-pressed=true]{border-color:var(--notte)}
-.di{background:var(--corallo);border-radius:34px;padding:26px;display:grid;justify-items:center;text-align:center}.di svg{width:min(100%,280px)}.di p{font:400 clamp(22px,2.6vw,32px)/1.1 var(--tit);overflow-wrap:anywhere}.di small{font-weight:700;margin-top:6px}
+.sce{display:flex;flex-wrap:wrap;gap:8px}.sce button{width:74px;height:74px;border:4px solid transparent;border-radius:18px;background:#f7f2fd;color:var(--notte);padding:6px;font-weight:700}.sce.lunghe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.sce.lunghe button{width:100%;height:auto;min-height:56px;line-height:1.2}.sce button[aria-pressed=true]{border-color:var(--notte);background:var(--bianco)}
+#linguette{display:flex;flex-wrap:wrap;gap:7px}.lin{min-height:44px;border:0;border-radius:99px;padding:4px 15px;background:#ffffff8c;font-weight:700}.lin:hover{background:var(--bianco)}.lin[aria-pressed=true]{background:var(--notte);color:var(--giallo)}#opz{min-height:160px;align-content:start}
+.di{background:var(--corallo);border-radius:34px;padding:26px;display:grid;justify-items:center;text-align:center;gap:10px;align-self:start;position:sticky;top:16px}.di svg,.sce svg{overflow:visible}.di svg{width:min(100%,290px);margin-inline:auto}.di p{font:400 clamp(22px,2.6vw,32px)/1.1 var(--tit);overflow-wrap:anywhere}.di small{font-weight:700;font-size:16px}.di .salta{width:100%}.nome,.di dl{width:100%}.di dl{margin-top:10px;text-align:left}.di dl div{display:flex;justify-content:space-between;gap:14px;border-top:2px solid #2a104633;padding:5px 0;font-weight:700;line-height:1.25}.di dd{text-align:right}
 .righe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px}.righe div{background:var(--bianco);border-radius:24px;padding:18px 20px}.righe dt{font:400 20px/1.1 var(--tit);margin-bottom:6px}
 footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:16px}footer .wrap{display:grid;gap:6px}footer :focus-visible{outline-color:var(--giallo)}
+@media(max-width:1000px) and (min-width:761px){.film,.dz{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px){.mis{grid-template-columns:repeat(3,minmax(0,1fr))}.cell{grid-template-columns:minmax(0,1fr) 54px}}
 @media(max-width:760px){
  body{font-size:17px}.btn{font-size:17px;padding-inline:20px}.top .wrap{column-gap:8px}#conto{padding:3px 10px}
  .zoo{height:max(760px,195vw)}.zoo .tit{width:auto;right:var(--g)}.cr{left:calc(var(--mx)*1%);top:calc(var(--my)*1%);width:calc(var(--ms)*1cqw)}.cr b{display:none}.zoo .sole{width:100cqw;left:22%;top:14%}.zoo .monte{width:74cqw;right:-14%;bottom:34%}
- .mis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mis h3{font-size:15px}.sqt{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sqt li{padding:10px;font-size:16px}.sqt li div{height:84px}.sqt svg{width:64px}
+ .mis{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mis h3{font-size:15px}.film,.dz{grid-template-columns:minmax(0,1fr);gap:12px}.film li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px;align-items:start}.film li div{grid-row:span 3;height:auto;margin:0;align-self:center;flex-direction:column}.film svg{width:84px}.film.cern li{display:block}.gl{grid-template-columns:minmax(0,1fr)}.ic span{display:none}.di{order:-1;position:static;grid-template-columns:40% minmax(0,1fr);align-items:center;padding:14px;border-radius:24px;gap:12px}.di .nome{text-align:left}.di dl div{display:block;font-size:15px}.di dd{text-align:left}.sce button{width:62px;height:62px}#def .tel{width:110px}.sqt{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sqt li{padding:10px;font-size:16px}.sqt li div{height:84px}.sqt svg{width:64px}
  .tab{grid-template-columns:repeat(3,minmax(0,1fr)) 4px repeat(2,minmax(0,1fr));gap:4px}.cell,.cell.H{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;padding:6px 2px;border-radius:14px;min-height:84px}.cell svg,.cell.H svg{width:46px}.cell .sy{font-size:18px}.cell small{display:none}.tab .gen{font-size:14px}.cell.x small{display:none}
  #play{align-items:start;padding-block:10px 16px}.banco{grid-template-columns:minmax(0,1fr);gap:12px}#cv{width:min(100%,max(210px,100svh - 400px));border-radius:26px}.pan{gap:11px;padding:14px;border-radius:24px}.dice{grid-template-columns:50px minmax(0,1fr);gap:11px}.dice>svg{width:50px}#msg{font-size:17px;min-height:66px;padding:9px 12px}#msg::before{top:16px}
  #ctl{flex-wrap:wrap;gap:8px}#ctl>.btn{flex-basis:118px;padding-inline:12px;font-size:17px;min-height:52px}#ctl>.chi{flex:1 1 0;font-size:15px;padding:5px 2px 7px;border-radius:14px}.chi svg{width:48px}#ric canvas{width:62px;height:62px}#ric b{font-size:17px}
@@ -139,7 +150,8 @@ footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:
  <a class="logo" href="#">Lo zoo delle particelle</a>
  <span id="conto">0 su 17</span>
  <button type="button" id="aiu" hidden>Aiuto</button>
- <button type="button" id="snd" aria-pressed="true">Suoni sì</button>
+ <button type="button" id="mus" class="ic" aria-pressed="true" aria-label="Musica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="no" d="M3 3l18 18"/></svg><span>Musica</span></button>
+ <button type="button" id="snd" class="ic" aria-pressed="true" aria-label="Suoni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="no" d="M3 3l18 18"/></svg><span>Suoni</span></button>
  <a class="lk" id="lingua" href="https://mariomele.github.io/edu/particelle/en/" lang="en" hreflang="en" aria-label="English">EN</a>
  <a class="lk" id="esci" href="#" hidden>Esci</a>
 </div></header>
@@ -152,10 +164,12 @@ footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:
    <svg class="sf" viewBox="0 0 1200 690" preserveAspectRatio="none" aria-hidden="true"><path d="M0 410C180 300 380 330 560 420S980 400 1200 415V690H0Z" fill="#19c8b9"/><path d="M0 500C220 420 420 470 640 500S1020 450 1200 500V690H0Z" fill="#0fa79c"/><path d="M0 640Q600 596 1200 640V690H0Z" fill="#2a1046"/></svg>
    <div class="tit"><h1 tabindex="-1">Trova le 17 creature dell’universo</h1><p>Sono le particelle elementari: tutto quello che tocchi è fatto di loro.</p><a class="btn" id="via" href="#m1">Prima missione</a></div>
   </section>
-  <section class="sez"><div class="wrap"><h2>Dieci missioni, dieci scoperte vere</h2><p>Ogni missione è ispirata a un esperimento reale: il luogo e l’anno sono quelli giusti.</p><ol class="mis" id="mis"></ol></div></section>
+  <section class="sez"><div class="wrap"><h2>Dodici missioni, dodici scoperte vere</h2><p>Ogni missione è ispirata a un esperimento reale: il luogo e l’anno sono quelli giusti. Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.</p><ol class="mis" id="mis"></ol></div></section>
+  <section class="sez" id="ce"><div class="wrap"><h2>Come funziona il CERN</h2><p>È il laboratorio dove i fisici fanno scontrare le particelle per scoprire di che cosa è fatto il mondo.</p><ol class="film cern" id="visita"></ol><a class="btn" href="#cern">Scendi nel tunnel</a></div></section>
+  <section class="sez" id="bb"><div class="wrap"><h2>Come è nato il mondo</h2><p>Dal Big Bang fino a te, in otto passi. I primi elementi sono nati in pochi minuti, gli altri nelle stelle.</p><ol class="film" id="film"></ol><a class="btn" href="#bigbang">Guarda nascere l’universo</a></div></section>
   <section class="sez" id="sq"><div class="wrap"><h2>Come si costruisce il mondo</h2><p>Ogni creatura ha un lavoro. Insieme fanno tutto quello che vedi, e anche te.</p><ol class="sqt" id="sqt"><li>I gluoni incollano i quark: ecco un protone</li><li>Protoni e neutroni si stringono: ecco un nucleo</li><li>Arrivano gli elettroni: ecco un atomo</li><li>Gli atomi si uniscono: acqua, sassi, gatti, tu</li></ol><a class="btn" href="#squadra">Costruiscilo tu</a></div></section>
   <section class="sez" id="ms"><div class="wrap"><h2>Il Modello Standard</h2><p>È la tabella dei fisici. A sinistra la materia, in tre generazioni: la seconda e la terza sono copie più pesanti della prima. A destra i bosoni.</p><div class="tab" id="tab"></div><p class="leg"><span><i style="--f:#ff8a3d"></i>Quark</span><span><i style="--f:#19c8b9"></i>Leptoni</span><span><i style="--f:#63d471"></i>Bosoni delle forze</span><span><i style="--f:#9fd0f5"></i>Bosone di Higgs</span></p></div></section>
-  <section class="sez" id="gl"><div class="wrap"><h2>Le parole dei fisici</h2><p>Sono le stesse che si usano al CERN.</p><dl class="gl" id="gls"></dl></div></section>
+  <section class="sez" id="gl"><div class="wrap gl"><div><h2>Le parole dei fisici</h2><p>Trentasei parole che si usano al CERN, ognuna con una figura che si muove e la spiega.</p><a class="btn" href="#parole">Apri il dizionario</a></div><div class="ante" id="anteprima"></div></div></section>
  </div>
  <section id="play" hidden>
   <svg class="col" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C200 -10 420 20 640 80S1020 60 1200 30V300H0Z"/></svg>
@@ -171,14 +185,15 @@ footer{background:var(--notte);color:var(--bianco);padding-block:26px;font-size:
    </div>
   </div>
  </section>
+ <div id="parole" class="wrap" hidden><h1 tabindex="-1">Le parole dei fisici</h1><p>Sono le stesse che si usano al CERN. Guarda la figura, poi leggi.</p><div id="pag"></div><a class="btn" href="#">Torna allo zoo</a></div>
  <div id="fine" class="fine wrap" hidden>
   <section class="lab">
    <div>
     <h1 tabindex="-1">La numero 18 tocca a te</h1>
     <p>Con 17 particelle si spiega tutta la materia che conosciamo, dalle stelle ai calzini. Ma è solo il 5% circa dell’universo. Come sarà la prossima creatura?</p>
-    <fieldset class="sce" id="fo"><legend>Corpo</legend></fieldset>
-    <fieldset class="sce" id="co"><legend>Colore</legend></fieldset>
-    <fieldset class="sce" id="oc"><legend>Occhi</legend></fieldset>
+    <div id="linguette" role="group" aria-label="Che cosa vuoi cambiare"></div>
+    <div id="opz" class="sce" role="group" aria-label="Scelte"></div>
+    <button type="button" class="btn alt" id="caso">Sorprendimi</button>
     <label class="campo">Come si chiama?<input id="np" maxlength="18" autocomplete="off" placeholder="Per esempio, brillone"></label>
     <label class="campo">Chi la scopre?<input id="nm" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome"></label>
     <a class="btn" href="#">Portala allo zoo</a>
@@ -328,9 +343,40 @@ const ZOO={
  p:()=>tris('d','u','u'),ap:()=>`<circle r="80" fill="${C.co}"/>`+tris('d','u','u'),nn:()=>tris('u','d','d'),
  man:()=>`<g transform="rotate(-24)"><path d="M-34 -66a12 12 0 0 1 24 0V-14L30 -8Q46 -4 44 14L38 52Q34 70 16 70H-14Q-30 70 -38 56L-62 16Q-64 0 -50 4L-34 18Z" fill="#fff" stroke="${C.n}" stroke-width="8" stroke-linejoin="round"/></g>`,
  q:()=>corpo(tondone,'#4a2a75',C.n)+occhi(0,-4,14)+bocca(0,22,8,'oh')};
-/* la creatura inventata nel finale */
-const FORME=[tondone,'M-46 46C-60 0 -40 -54 0 -54S60 0 46 46Q0 62 -46 46Z','M0 -64L18 -24L60 -20L28 8L40 52L0 30L-40 52L-28 8L-60 -20L-18 -24Z','M-50 -44H50V30Q50 50 30 50H-30Q-50 50 -50 30Z',spettro],TINTE=[['#ffcb2e','#e09a00'],['#ff6fb1','#d93583'],['#63d471','#3fa34a'],['#3cbcf5','#1b86bd'],['#a855f7','#7c2fd0'],['#ffffff','#bcdcf5']];
-const libera=({f=0,c=0,o=1}={})=>gambe(TINTE[c][1],44,16)+corpo(FORME[f],...TINTE[c])+occhi(0,-8,[15,13,10][o],1.15,o+1)+bocca(0,18,11,'ride');
+/* protagonisti del film dell'universo */
+const stella=(n,r,R)=>Array.from({length:n*2},(_,i)=>{const q=i%2?r:R,a=i*Math.PI/n-Math.PI/2;return(i?'L':'M')+(q*Math.cos(a)).toFixed(1)+' '+(q*Math.sin(a)).toFixed(1)}).join('')+'Z';
+Object.assign(ZOO,{
+ bb:()=>`<path d="${stella(14,52,88)}" fill="#ff8a3d"/><path d="${stella(14,38,66)}" fill="#ffcb2e"/><circle r="32" fill="#fff"/>`+occhi(0,-5,10)+bocca(0,11,8,'oh'),
+ he:()=>[['p',-30,-30],['nn',30,-30],['nn',-30,30],['p',30,30]].map(([k,x,y])=>`<circle cx="${x}" cy="${y}" r="37" fill="${k==='p'?'#d9401f':'#7b68a6'}"/><circle cx="${x-4}" cy="${y-4}" r="31" fill="${k==='p'?'#ff6a3d':'#a595cf'}"/>`).join('')+occhi(0,-6,14)+bocca(0,18,11,'ride'),
+ at:()=>`<circle r="76" fill="none" stroke="#ffcb2e" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/><circle r="30" fill="#d9401f"/><circle cx="-3" cy="-3" r="25" fill="#ff6a3d"/>`+occhi(0,-3,9)+bocca(0,10,7)+`<g transform="translate(58 -46) scale(.36)">${ZOO.e()}</g>`,
+ st:()=>corpo(stella(5,44,84),'#ffcb2e','#f09a00')+occhi(0,-4,12)+bocca(0,17,12,'ride'),
+ su:()=>`<path d="${stella(11,46,90)}" fill="#ff5d73"/><path d="${stella(11,34,66)}" fill="#ffcb2e"/><circle r="30" fill="#fff3c4"/>`+occhi(0,-5,9)+`<path d="M-18 -19l10 4M18 -19l-10 4" stroke="${C.n}" stroke-width="4" stroke-linecap="round"/>`+bocca(0,11,9,'ride'),
+ te:()=>{const k='k'+idc++;return corpo(tondone,'#4cc4f0','#1b86bd').replace(/^/,'<g transform="scale(1.45)">')+`<clipPath id="${k}"><path d="${tondone}"/></clipPath><g clip-path="url(#${k})" fill="#63d471"><path d="M-52 -30q18 -22 38 -14q10 12 -8 20t-12 18t-24 -6z"/><path d="M16 -44q30 4 36 30q-14 10 -24 0t-12 -30z"/><path d="M-10 34q26 -12 40 4t-18 18z"/></g></g>`+occhi(0,-4,14)+bocca(0,20,12,'ride')},
+ bi:()=>corpo('M-34 88Q-34 34 0 34T34 88Z','#5b2bb5','#45209a')+`<circle cy="-8" r="46" fill="#d98b4f"/><circle cx="-4" cy="-11" r="41" fill="#f2ab70"/><path d="M-48 -8C-56 -62 -18 -70 2 -64C40 -70 56 -34 48 -8C40 -22 34 -34 22 -38C0 -26 -30 -28 -38 -30C-42 -24 -44 -16 -48 -8Z" fill="#4a2a1c"/>`+occhi(0,-6,11)+bocca(0,14,11,'ride')});
+const FILM=[['bb','13,8 miliardi di anni fa','Il Big Bang','L’universo comincia caldissimo. Dentro c’è una zuppa di tutte le creature dello zoo.'],
+ ['p','Una frazione di secondo dopo','I quark si abbracciano','Si raffredda un po’ e i quark si uniscono a tre a tre: ecco protoni e neutroni.'],
+ ['he','Nei primi minuti','I primi nuclei','Protoni e neutroni si stringono: nasce l’elio, con un pizzico di litio. I protoni rimasti soli sono idrogeno.'],
+ ['at','380.000 anni dopo','I primi atomi','Gli elettroni si fermano attorno ai nuclei. La nebbia sparisce e la luce parte.'],
+ ['st','Oltre 100 milioni di anni dopo','Le prime stelle','La gravità raduna il gas, che si stringe e si accende.'],
+ ['su','Quando muoiono le stelle','Nuovi elementi','Le stelle grandi fabbricano carbonio, ossigeno e ferro. Quando esplodono li spargono nello spazio.'],
+ ['te','Circa 4,6 miliardi di anni fa','Il Sole e la Terra','Da una nuvola di gas e polvere di stelle nascono il Sole, la Terra e gli altri pianeti.'],
+ ['bi','Oggi','Tu','L’idrogeno che hai dentro viene dal Big Bang, quasi tutto il resto dalle stelle.']];
+/* la creatura inventata nel finale: ogni pezzo si sceglie da solo */
+const FORME=[tondone,'M-46 46C-60 0 -40 -54 0 -54S60 0 46 46Q0 62 -46 46Z','M0 -64L18 -24L60 -20L28 8L40 52L0 30L-40 52L-28 8L-60 -20L-18 -24Z','M-50 -44H50V30Q50 50 30 50H-30Q-50 50 -50 30Z',spettro,'M0 54C-66 14 -62 -44 -28 -46C-10 -47 0 -34 0 -26C0 -34 10 -47 28 -46C62 -44 66 14 0 54Z','M0 -62L60 46Q0 62 -60 46Z','M0 -66Q14 -78 24 -62Q44 -66 46 -44Q68 -36 60 -12Q76 8 58 24Q62 48 38 50Q24 66 0 56Q-24 66 -38 50Q-62 48 -58 24Q-76 8 -60 -12Q-68 -36 -46 -44Q-44 -66 -24 -62Q-14 -78 0 -66Z','M-30 -50H30L58 0L30 50H-30L-58 0Z','M0 -70C14 -34 54 -14 54 20C54 44 30 56 0 56S-54 44 -54 20C-54 -14 -14 -34 0 -70Z'],
+TINTE=[['#ffcb2e','#e09a00'],['#ff6fb1','#d93583'],['#63d471','#3fa34a'],['#3cbcf5','#1b86bd'],['#a855f7','#7c2fd0'],['#ffffff','#bcdcf5'],['#ff6a3d','#c93a17'],['#19c8b9','#0a968d'],['#6a5a80','#4a2a75'],['#ffb3c7','#e87a9a']];
+const ZAMPE=[()=>'',o=>gambe(o,44,16),o=>[-1,1].map(s=>`<path d="M${s*40} -4C${s*70} -48 ${s*96} -34 ${s*88} -8C${s*86} 12 ${s*60} 20 ${s*40} 12Z" fill="#fff" stroke="${o}" stroke-width="5"/>`).join(''),o=>[-30,-10,10,30].map((x,i)=>`<path d="M${x} 38q${i%2?12:-12} 18 0 30t${i%2?8:-8} 14" fill="none" stroke="${o}" stroke-width="9" stroke-linecap="round"/>`).join(''),o=>[-26,26].map(x=>`<circle cx="${x}" cy="62" r="17" fill="${C.n}"/><circle cx="${x}" cy="62" r="7" fill="${C.g}"/>`).join(''),()=>`<path d="M-24 44L-12 84L0 64L12 84L24 44Z" fill="#5b2bb5"/><path d="M-12 44L0 70L12 44Z" fill="${C.g}"/>`];
+const PELLE=[()=>'',()=>[[-34,-26,9],[32,-34,7],[-38,18,7],[38,16,10],[-14,42,8],[18,44,6],[2,-46,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join(''),()=>[-52,-28,-4,20,44].map(y=>`<path d="M-80 ${y}h160v10h-160z"/>`).join(''),()=>[[-36,-28],[36,-30],[-38,24],[38,24],[0,46]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="${stella(5,5,12)}"/>`).join(''),()=>'<path d="M-70 -60q40 -10 44 22t-50 20zM70 60q-46 8 -48 -20t54 -26zM20 -70q34 10 24 26t-30 -6z"/>'];
+const TESTA=[()=>'',()=>`<path d="M-14 -44Q-20 -70 -30 -78M14 -44Q20 -70 30 -78" fill="none" stroke="${C.n}" stroke-width="5"/><circle cx="-31" cy="-80" r="9" fill="${C.co}"/><circle cx="31" cy="-80" r="9" fill="${C.co}"/>`,()=>`<path d="M-38 -34Q-58 -56 -44 -78Q-36 -54 -18 -46ZM38 -34Q58 -56 44 -78Q36 -54 18 -46Z" fill="#fff" stroke="${C.n}" stroke-width="4" stroke-linejoin="round"/>`,()=>casco(-30),()=>`<path d="M-32 -40L-38 -80L-16 -60L0 -88L16 -60L38 -80L32 -40Z" fill="${C.g}" stroke="${C.n}" stroke-width="4" stroke-linejoin="round"/><circle cy="-54" r="6" fill="${C.co}"/>`,()=>`<path d="M-24 -40Q-44 -80 -10 -66Q-8 -94 10 -70Q36 -86 26 -40Q0 -54 -24 -40Z" fill="${C.v}"/>`,(a,o)=>[-1,1].map(s=>`<path d="M${s*16} -42L${s*46} -82L${s*50} -24Z" fill="${o}" stroke="${o}" stroke-width="8" stroke-linejoin="round"/><path d="M${s*28} -42L${s*43} -66L${s*44} -34Z" fill="#ffb3c7"/>`).join(''),()=>`<path d="M0 -46V-62" stroke="${C.ve2}" stroke-width="6"/>`+[0,1,2,3,4].map(i=>`<circle cx="${(13*Math.cos(i*1.2566)).toFixed(1)}" cy="${(-72+13*Math.sin(i*1.2566)).toFixed(1)}" r="9" fill="#ff7ab8"/>`).join('')+`<circle cy="-72" r="8" fill="${C.g}"/>`,()=>`<path d="M-30 -42L4 -94L30 -42Z" fill="${C.v}"/><path d="M-46 -40Q0 -56 46 -40" fill="none" stroke="${C.v2}" stroke-width="12" stroke-linecap="round"/><path transform="translate(2 -60)" d="${stella(5,5,11)}" fill="${C.g}"/>`];
+const ADD=[()=>'',()=>[-17,17].map(x=>`<circle cx="${x}" cy="-8" r="19" fill="#ffffff55" stroke="${C.n}" stroke-width="5"/>`).join('')+`<path d="M-4 -10q4 -5 8 0" fill="none" stroke="${C.n}" stroke-width="5"/>`,()=>`<path d="M-40 -20h80v10q-2 22 -19 22T3 -10h-6q-1 22 -18 22T-40 -10z" fill="${C.n}"/><path d="M-30 -14l8 14M10 -14l8 14" stroke="#fff" stroke-width="3"/>`,()=>`<path d="M0 44L-24 32V58ZM0 44L24 32V58Z" fill="${C.t}" stroke="${C.n}" stroke-width="4" stroke-linejoin="round"/><circle cy="45" r="6" fill="${C.n}"/>`,()=>baffi(10),()=>`<path d="M-44 34Q0 54 44 34L46 46Q0 66 -46 46Z" fill="${C.t}"/><path d="M20 48l6 32h14l-6 -36z" fill="#0a968d"/>`,()=>''];
+const MANTO=`<path d="M-34 -34L-74 66Q0 84 74 66L34 -34Z" fill="${C.t}"/><path d="M-34 -34L-74 66Q-50 72 -34 72Z" fill="#0a968d"/>`;
+const sguardo=(e,xs,y,r,o)=>e===1?xs.map(x=>`<path d="M${x-r-1} ${y}a${r+1} ${r*1.15+1} 0 0 1 ${2*r+2} 0z" fill="${o}"/>`).join(''):e===2?xs.map(x=>`<path d="M${x-r*Math.sign(x)*-1} ${y-r*1.7}L${x-r*Math.sign(x)} ${y-r*1.05}" stroke="${C.n}" stroke-width="5" stroke-linecap="round"/>`).join(''):e===3?xs.map(x=>[-.6,0,.6].map(k=>`<path d="M${x+r*k} ${y-r*1.1}l${r*k*.7} ${-r*.6}" stroke="${C.n}" stroke-width="4" stroke-linecap="round"/>`).join('')).join(''):e===4?xs.map(x=>`<path transform="translate(${x+1} ${y+1})" d="${stella(5,r*.4,r*.95)}" fill="${C.co}"/>`).join(''):'';
+const bocche=(b,y)=>b===3?`<path d="M-16 ${y}h32q-3 15 -16 15T-16 ${y}z" fill="${C.n}"/><path d="M-11 ${y}l4 8l4 -8zM3 ${y}l4 8l4 -8z" fill="#fff"/>`:b===4?`<path d="M-18 ${y+4}q6 -9 12 0t12 0t12 0" fill="none" stroke="${C.n}" stroke-width="4.5" stroke-linecap="round"/>`:b===5?bocca(0,y,11)+`<path d="M2 ${y+6}q12 -2 10 8t-12 2z" fill="${C.co}"/>`:bocca(0,y,11,['ride','','oh'][b]);
+/* f corpo, c colore, o quanti occhi, e sguardo, b bocca, t testa, z zampe, p pelle, a accessori, m massa, q carica, w superpotere */
+const PEZZI=[['f','Corpo',FORME.length],['c','Colore',TINTE.length],['p','Pelle',PELLE.length],['o','Occhi',3],['e','Sguardo',5],['b','Bocca',6],['t','Testa',TESTA.length],['z','Zampe',ZAMPE.length],['a','Accessori',ADD.length],
+ ['m','Massa',['Più leggera di un elettrone','Come un protone','Come un atomo d’oro','Più pesante del top']],['q','Carica',['−1','0','+1']],['w','Superpotere',['Tiene insieme le galassie','Attraversa i muri','Rimbalza sulla luce','Diventa invisibile','Balla quando è felice','Fa ridere gli elettroni']]];
+const quantiP=n=>Array.isArray(n)?n.length:n,CR0={f:0,c:0,p:0,o:1,e:0,b:0,t:0,z:1,a:0,m:1,q:1,w:0};
+const libera=cr=>{const{f,c,p,o,e,b,t,z,a,m}=cr,[k1,k2]=TINTE[c],r=[15,13,10][o],k='k'+idc++,xs=(o===0?[0]:o===2?[-1,0,1]:[-1,1]).map(s=>s*r*1.15*(o===2?1.75:1)),sc=[.72,.86,1,1.12][m];
+ return`<g transform="translate(0 ${(1-sc)*70}) scale(${sc})">${a===6?MANTO:''}${ZAMPE[z](k2)}${t===6?TESTA[6](k1,k2):''}${corpo(FORME[f],k1,k2)}<clipPath id="${k}"><path d="${FORME[f]}"/></clipPath><g clip-path="url(#${k})" fill="${k2}" opacity=".6">${PELLE[p]()}</g>${occhi(0,-8,r,1.15,o+1)}${sguardo(e,xs,-8,r,k2)}${bocche(b,18)}${ADD[a]()}${t===6?'':TESTA[t](k1,k2)}</g>`};
 const svg=(x,n)=>`<svg viewBox="-92 -95 184 184" ${n?`role="img" aria-label="${esc(n)}"`:'aria-hidden="true"'}>${x}</svg>`,crea=k=>svg(ZOO[k]());
 /* le stesse creature sulla tela, come immagini */
 const IMG={};function bestia(c,k,x,y,h,{gira=0,specchio,al=1,sal=0}={}){
@@ -341,29 +387,35 @@ const IMG={};function bestia(c,k,x,y,h,{gira=0,specchio,al=1,sal=0}={}){
 const COL={q:'#ff8a3d',l:'#19c8b9',f:'#63d471',h:'#9fd0f5'},FAM={q:'Quark',l:'Leptone',f:'Bosone, porta una forza',h:'Bosone di Higgs'};
 const PZ={
 u:{s:'u',n:'Quark up',g:'q',m:1,ca:'+2/3',ma:'2,2 MeV',ge:'Prima',mat:'Con down costruisco protoni e neutroni, cioè il cuore di ogni atomo.',d:'Sono leggero e ho la punta in su. Due di me e un down fanno un protone.',st:'Stanford, 1968. Gli elettroni sparati contro i protoni rimbalzavano su qualcosa di piccolissimo: eravamo noi.'},
-c:{s:'c',n:'Quark charm',g:'q',m:8,ca:'+2/3',ma:'1,27 GeV',ge:'Seconda',mat:'Non sto negli atomi: sono un cugino pesante di up e duro pochissimo.',d:'Mi hanno scoperto due laboratori diversi, e lo hanno annunciato lo stesso giorno.',st:'11 novembre 1974. Samuel Ting a Brookhaven e Burton Richter a Stanford: Nobel a tutti e due.'},
-t:{s:'t',n:'Quark top',g:'q',m:9,ca:'+2/3',ma:'173 GeV',ge:'Terza',vi:'Circa 5 × 10<sup>−25</sup> secondi',mat:'Non sto negli atomi: sono il cugino più pesante di up e sparisco subito.',d:'Sono la particella elementare più pesante. Decado così in fretta che non riesco a stringere amicizia con nessun quark.',st:'Fermilab, vicino a Chicago, 1995. Mi cercavano dal 1977.'},
-g:{s:'g',n:'Gluone',g:'f',m:6,ca:'0',ma:'0',fo:'Interazione forte',mat:'Sono la colla: tengo insieme i quark, i protoni e i neutroni.',d:'Sono la molla che tiene insieme i quark. Se provi a separarli, l’energia della molla cresce.',st:'DESY, Amburgo, 1979. Ogni tanto i getti erano tre invece di due: il terzo ero io.'},
-H:{s:'H',n:'Bosone di Higgs',g:'h',m:10,ca:'0',ma:'125 GeV',vi:'Circa 10<sup>−22</sup> secondi',mat:'Vengo dal campo che dà massa a elettroni e quark. Senza, non ci sarebbero atomi.',d:'Vengo da un campo che riempie tutto lo spazio, come neve. Chi ci affonda ha massa, chi ci scivola sopra no.',st:'CERN, 4 luglio 2012, con gli esperimenti ATLAS e CMS. Peter Higgs e François Englert ci avevano pensato nel 1964.'},
+c:{s:'c',n:'Quark charm',g:'q',m:10,ca:'+2/3',ma:'1,27 GeV',ge:'Seconda',mat:'Non sto negli atomi: sono un cugino pesante di up e duro pochissimo.',d:'Mi hanno scoperto due laboratori diversi, e lo hanno annunciato lo stesso giorno.',st:'11 novembre 1974. Samuel Ting a Brookhaven e Burton Richter a Stanford: Nobel a tutti e due.'},
+t:{s:'t',n:'Quark top',g:'q',m:11,ca:'+2/3',ma:'173 GeV',ge:'Terza',vi:'Circa 5 × 10<sup>−25</sup> secondi',mat:'Non sto negli atomi: sono il cugino più pesante di up e sparisco subito.',d:'Sono la particella elementare più pesante. Decado così in fretta che non riesco a stringere amicizia con nessun quark.',st:'Fermilab, vicino a Chicago, 1995. Mi cercavano dal 1977.'},
+g:{s:'g',n:'Gluone',g:'f',m:8,ca:'0',ma:'0',fo:'Interazione forte',mat:'Sono la colla: tengo insieme i quark, i protoni e i neutroni.',d:'Sono la molla che tiene insieme i quark. Se provi a separarli, l’energia della molla cresce.',st:'DESY, Amburgo, 1979. Ogni tanto i getti erano tre invece di due: il terzo ero io.'},
+H:{s:'H',n:'Bosone di Higgs',g:'h',m:12,ca:'0',ma:'125 GeV',vi:'Circa 10<sup>−22</sup> secondi',mat:'Vengo dal campo che dà massa a elettroni e quark. Senza, non ci sarebbero atomi.',d:'Vengo da un campo che riempie tutto lo spazio, come neve. Chi ci affonda ha massa, chi ci scivola sopra no.',st:'CERN, 4 luglio 2012, con gli esperimenti ATLAS e CMS. Peter Higgs e François Englert ci avevano pensato nel 1964.'},
 d:{s:'d',n:'Quark down',g:'q',m:1,ca:'−1/3',ma:'4,7 MeV',ge:'Prima',mat:'Con up costruisco protoni e neutroni, cioè il cuore di ogni atomo.',d:'Ho la punta in giù. Due di me e un up fanno un neutrone.',st:'Stanford, 1968. Mi scoprirono insieme a up, dentro i protoni.'},
-s:{s:'s',n:'Quark strange',g:'q',m:4,ca:'−1/3',ma:'94 MeV',ge:'Seconda',mat:'Non sto negli atomi: sono un cugino pesante di down e duro pochissimo.',d:'Le mie particelle vivevano molto più del previsto e nessuno capiva perché. Così le chiamarono strane.',st:'Manchester, 1947. George Rochester e Clifford Butler fotografarono una V in una camera a nebbia.'},
-b:{s:'b',n:'Quark bottom',g:'q',m:8,ca:'−1/3',ma:'4,2 GeV',ge:'Terza',mat:'Non sto negli atomi: sono il cugino più pesante di down e duro pochissimo.',d:'Dentro le particelle che formo faccio un passetto di qualche millimetro, poi decado. Così i rivelatori mi riconoscono.',st:'Fermilab, 1977. Mi scoprì la squadra di Leon Lederman, in un picco di coppie di muoni come il tuo.'},
-y:{s:'γ',n:'Fotone',g:'f',m:2,ca:'0',ma:'0',fo:'Interazione elettromagnetica',mat:'Porto la forza elettrica, che tiene gli elettroni vicini al nucleo. E faccio la luce.',d:'Sono la luce. Non ho massa, perciò viaggio sempre alla velocità più alta che esista.',st:'Berna, 1905. Albert Einstein capì che la luce è fatta di quanti.'},
-e:{s:'e',n:'Elettrone',g:'l',m:1,ca:'−1',ma:'0,511 MeV',ge:'Prima',mat:'Giro attorno al nucleo e aiuto gli atomi a unirsi, per esempio nell’acqua.',d:'Corro nei fili e accendo le lampadine. Formo anche le nuvole attorno ai nuclei degli atomi.',st:'Cambridge, 1897, Joseph John Thomson. Sono la prima particella elementare mai scoperta.'},
-m:{s:'μ',n:'Muone',g:'l',m:3,ca:'−1',ma:'105,7 MeV',ge:'Seconda',vi:'2,2 microsecondi',mat:'Non sto negli atomi: sono un cugino pesante dell’elettrone e duro un attimo.',d:'Sono come un elettrone, ma con una massa 207 volte più grande. Porto il casco perché attraverso i muri.',st:'Pasadena, 1936, Carl Anderson e Seth Neddermeyer. Il fisico Isidor Rabi chiese: «E questo chi l’ha ordinato?»'},
-ta:{s:'τ',n:'Tau',g:'l',m:5,ca:'−1',ma:'1,777 GeV',ge:'Terza',vi:'Circa 3 × 10<sup>−13</sup> secondi',mat:'Non sto negli atomi: sono il cugino più pesante dell’elettrone e sparisco subito.',d:'Sono il fratellone dell’elettrone: la mia massa è quasi il doppio di quella di un protone.',st:'Stanford, 1975. Martin Perl notò collisioni con un elettrone, un muone e nient’altro di visibile.'},
-Z:{s:'Z',n:'Bosone Z',g:'f',m:8,ca:'0',ma:'91,2 GeV',fo:'Interazione debole',vi:'Circa 3 × 10<sup>−25</sup> secondi',mat:'Faccio rimbalzare i neutrini sulla materia. Nelle cose di tutti i giorni non mi noti.',d:'Porto la forza debole, come W, ma senza carica. Quando decado posso diventare due muoni.',st:'CERN, 1983. Mi scoprirono pochi mesi dopo W.'},
-ne:{s:'ν<sub>e</sub>',n:'Neutrino elettronico',g:'l',m:7,ca:'0',ma:'Meno di 1 eV, ma non zero',ge:'Prima',mat:'Non costruisco niente: nasco nel Sole e attraverso tutto, anche te.',d:'Attraverso la Terra intera senza accorgermene. Ogni secondo, miliardi di noi passano dall’unghia del tuo pollice.',st:'Savannah River, 1956. Frederick Reines e Clyde Cowan mi scoprirono accanto a un reattore nucleare.'},
-nm:{s:'ν<sub>μ</sub>',n:'Neutrino muonico',g:'l',m:7,ca:'0',ma:'Meno di 1 eV, ma non zero',ge:'Seconda',mat:'Non costruisco niente: passo attraverso la materia quasi senza toccarla.',d:'Porto il casco come il muone: nasciamo spesso insieme.',st:'Brookhaven, 1962. Lederman, Schwartz e Steinberger dimostrarono che esiste più di un tipo di neutrino.'},
-nt:{s:'ν<sub>τ</sub>',n:'Neutrino tauonico',g:'l',m:7,ca:'0',ma:'Meno di 1 eV, ma non zero',ge:'Terza',mat:'Non costruisco niente: sono il fantasma più difficile da vedere.',d:'Ho i baffi come il tau. Sono l’ultimo leptone scoperto.',st:'Fermilab, 2000. Nei primi dati mi trovarono solo quattro volte.'},
-W:{s:'W',n:'Bosone W',g:'f',m:7,ca:'+1 o −1',ma:'80,4 GeV',fo:'Interazione debole',vi:'Circa 3 × 10<sup>−25</sup> secondi',mat:'Trasformo i protoni in neutroni dentro il Sole, e così il Sole ci scalda.',d:'Trasformo un quark in un altro. Senza di me il Sole non si accenderebbe.',st:'CERN, gennaio 1983, con la squadra di Carlo Rubbia. Nobel l’anno dopo, con Simon van der Meer.'}};
+s:{s:'s',n:'Quark strange',g:'q',m:5,ca:'−1/3',ma:'93 MeV',ge:'Seconda',mat:'Non sto negli atomi: sono un cugino pesante di down e duro pochissimo.',d:'Le mie particelle vivevano molto più del previsto e nessuno capiva perché. Così le chiamarono strane.',st:'Manchester, 1947. George Rochester e Clifford Butler pubblicarono la foto di una V in una camera a nebbia.'},
+b:{s:'b',n:'Quark bottom',g:'q',m:10,ca:'−1/3',ma:'4,2 GeV',ge:'Terza',mat:'Non sto negli atomi: sono il cugino più pesante di down e duro pochissimo.',d:'Dentro le particelle che formo faccio un passetto di qualche millimetro, poi decado. Così i rivelatori mi riconoscono.',st:'Fermilab, 1977. Mi scoprì la squadra di Leon Lederman, in un picco di coppie di muoni come il tuo.'},
+y:{s:'γ',n:'Fotone',g:'f',m:3,ca:'0',ma:'0',fo:'Interazione elettromagnetica',mat:'Porto la forza elettrica, che tiene gli elettroni vicini al nucleo. E faccio la luce.',d:'Sono la luce. Non ho massa, perciò viaggio sempre alla velocità più alta che esista.',st:'Berna, 1905. Albert Einstein capì che la luce è fatta di quanti.'},
+e:{s:'e',n:'Elettrone',g:'l',m:2,ca:'−1',ma:'0,511 MeV',ge:'Prima',mat:'Giro attorno al nucleo e aiuto gli atomi a unirsi, per esempio nell’acqua.',d:'Corro nei fili e accendo le lampadine. Formo anche le nuvole attorno ai nuclei degli atomi.',st:'Cambridge, 1897, Joseph John Thomson. Sono la prima particella elementare mai scoperta.'},
+m:{s:'μ',n:'Muone',g:'l',m:4,ca:'−1',ma:'105,7 MeV',ge:'Seconda',vi:'2,2 microsecondi',mat:'Non sto negli atomi: sono un cugino pesante dell’elettrone e duro un attimo.',d:'Sono come un elettrone, ma con una massa 207 volte più grande. Porto il casco perché attraverso i muri.',st:'Pasadena, 1936, Carl Anderson e Seth Neddermeyer. Il fisico Isidor Rabi chiese: «E questo chi l’ha ordinato?»'},
+ta:{s:'τ',n:'Tau',g:'l',m:7,ca:'−1',ma:'1,777 GeV',ge:'Terza',vi:'Circa 3 × 10<sup>−13</sup> secondi',mat:'Non sto negli atomi: sono il cugino più pesante dell’elettrone e sparisco subito.',d:'Sono il fratellone dell’elettrone: la mia massa è quasi il doppio di quella di un protone.',st:'Stanford, 1975. Martin Perl notò collisioni con un elettrone, un muone e nient’altro di visibile.'},
+Z:{s:'Z',n:'Bosone Z',g:'f',m:10,ca:'0',ma:'91,2 GeV',fo:'Interazione debole',vi:'Circa 3 × 10<sup>−25</sup> secondi',mat:'Faccio rimbalzare i neutrini sulla materia. Nelle cose di tutti i giorni non mi noti.',d:'Porto la forza debole, come W, ma senza carica. Quando decado posso diventare due muoni.',st:'CERN, 1983. Mi scoprirono pochi mesi dopo W.'},
+ne:{s:'ν<sub>e</sub>',n:'Neutrino elettronico',g:'l',m:6,ca:'0',ma:'Meno di 1 eV, ma non zero',ge:'Prima',mat:'Non costruisco niente: nasco nel Sole e attraverso tutto, anche te.',d:'Attraverso la Terra intera senza accorgermene. Ogni secondo, miliardi di noi passano dall’unghia del tuo pollice.',st:'Savannah River, 1956. Frederick Reines e Clyde Cowan mi scoprirono accanto a un reattore nucleare.'},
+nm:{s:'ν<sub>μ</sub>',n:'Neutrino muonico',g:'l',m:9,ca:'0',ma:'Meno di 1 eV, ma non zero',ge:'Seconda',mat:'Non costruisco niente: passo attraverso la materia quasi senza toccarla.',d:'Porto il casco come il muone: nasciamo spesso insieme.',st:'Brookhaven, 1962. Lederman, Schwartz e Steinberger dimostrarono che esiste più di un tipo di neutrino.'},
+nt:{s:'ν<sub>τ</sub>',n:'Neutrino tauonico',g:'l',m:9,ca:'0',ma:'Meno di 1 eV, ma non zero',ge:'Terza',mat:'Non costruisco niente: sono il fantasma più difficile da vedere.',d:'Ho i baffi come il tau. Sono l’ultimo leptone scoperto.',st:'Fermilab, 2000. Nei primi dati mi trovarono solo quattro volte.'},
+W:{s:'W',n:'Bosone W',g:'f',m:9,ca:'+1 o −1',ma:'80,4 GeV',fo:'Interazione debole',vi:'Circa 3 × 10<sup>−25</sup> secondi',mat:'Trasformo i protoni in neutroni dentro il Sole, e così il Sole ci scalda.',d:'Trasformo un quark in un altro. Senza di me il Sole non si accenderebbe.',st:'CERN, gennaio 1983, con la squadra di Carlo Rubbia. Nobel l’anno dopo, con Simon van der Meer.'}};
 /* nome, dove e quando, particelle, colore del mondo, colore della collina */
 const MIS=[
- ['Dentro l’oro','Un anello, oggi','u d e','#ffe694','#ffcb2e'],['Materia e antimateria','Frascati, 1961','y','#ff8f9d','#f7596d'],['Chi è passato?','Pasadena, 1936','m','#5fdccf','#19c8b9'],
- ['La V dal nulla','Manchester, 1947','s','#8fd9f7','#4cc4f0'],['Il trigger','Stanford, 1975','ta','#ffb27a','#ff8a3d'],['Tre getti','Amburgo, 1979','g','#93e59d','#57c866'],
- ['L’invisibile','CERN, 1983','W ne nm nt','#c3aaf3','#9a76e0'],['Picchi di massa','CERN, 2010','c b Z','#ffa6d0','#ff7ab8'],['Il più pesante','Fermilab, 1995','t','#a5c8ff','#6aa3f5'],['Il bosone di Higgs','CERN, 2012','H','#a9d8f8','#7fc0ee']];
+ ['Dentro l’oro','Un anello, oggi','u d','#ffe694','#ffcb2e'],['Il raggio misterioso','Cambridge, 1897','e','#8fe3d9','#4fcabd'],['Materia e antimateria','Frascati, 1961','y','#ff8f9d','#f7596d'],['Chi è passato?','Pasadena, 1936','m','#5fdccf','#19c8b9'],
+ ['La V dal nulla','Manchester, 1947','s','#8fd9f7','#4cc4f0'],['Due lampi','Savannah River, 1956','ne','#b9c4ff','#8c9bf0'],['Il trigger','Stanford, 1975','ta','#ffb27a','#ff8a3d'],['Tre getti','Amburgo, 1979','g','#93e59d','#57c866'],
+ ['L’invisibile','CERN, 1983','W nm nt','#c3aaf3','#9a76e0'],['Picchi di massa','CERN, 2010','c b Z','#ffa6d0','#ff7ab8'],['Il più pesante','Fermilab, 1995','t','#a5c8ff','#6aa3f5'],['Il bosone di Higgs','CERN, 2012','H','#a9d8f8','#7fc0ee']];
 /* le parole dei fisici: si toccano nei testi e stanno tutte in fondo alla pagina */
 const GL={
+ acc:['Acceleratore','Una macchina che fa correre le particelle fortissimo dentro un tubo, per poi farle scontrare.'],
+ fas:['Fascio','Tantissime particelle che viaggiano insieme nella stessa direzione, divise in gruppi.'],
+ sco:['Collisione','Due particelle si scontrano e la loro energia diventa particelle nuove.'],
+ riv:['Rivelatore','La macchina fotografica gigante che circonda lo scontro. Ogni suo strato vede particelle diverse.'],
+ sup:['Superconduttore','Un materiale che, quando è freddissimo, lascia passare l’elettricità senza nessun ostacolo.'],
+ vuo:['Vuoto','Un posto senza aria e quasi senza niente. Nel tubo serve perché i protoni non sbattano contro l’aria.'],
  ele:['Particella elementare','Una particella che, per quanto ne sappiamo, non è fatta di pezzi più piccoli.'],
  qua:['Quark','Le particelle che formano protoni e neutroni. Ce ne sono sei tipi, e non si vedono mai da soli.'],
  lep:['Leptone','Elettrone, muone, tau e i tre neutrini. Non sentono l’interazione forte.'],
@@ -396,14 +448,15 @@ const GL={
  cam:['Campo di Higgs','Riempie tutto lo spazio. Le particelle elementari che ci interagiscono hanno massa.']};
 
 /* ---- salvataggio ---- */
-const SK='particelle1';let sv={f:[],snd:true,np:'',nm:'',cr:{f:0,c:0,o:1}};
-try{const o=JSON.parse(localStorage.getItem(SK));if(o&&Array.isArray(o.f))sv={...sv,...o,f:o.f.filter(k=>PZ[k])}}catch{}
-if(!FORME[sv.cr?.f]||!TINTE[sv.cr?.c]||!(sv.cr?.o in[0,1,2]))sv.cr={f:0,c:0,o:1};
+const SK='particelle1';let sv={f:[],snd:true,mus:true,np:'',nm:'',cr:{...CR0}};
+try{const o=JSON.parse(localStorage.getItem(SK));if(o&&Array.isArray(o.f))sv={...sv,...o,mus:o.mus??o.snd??true,f:o.f.filter(k=>PZ[k])}}catch{}
+sv.cr={...CR0,...sv.cr};for(const[k,,n]of PEZZI)if(!(Number.isInteger(sv.cr[k])&&sv.cr[k]>=0&&sv.cr[k]<quantiP(n)))sv.cr[k]=CR0[k];
 const salva=()=>{try{localStorage.setItem(SK,JSON.stringify(sv))}catch{}};
 const ha=k=>sv.f.includes(k),fatta=i=>MIS[i-1][2].split(' ').every(ha),prossima=()=>MIS.findIndex((_,i)=>!fatta(i+1))+1;
 /* ---- suoni ---- */
 let ac,mast,ronza;
-function audio(){if(!sv.snd)return;if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();mast=ac.createGain();mast.gain.value=.5;const l=ac.createDynamicsCompressor();mast.connect(l);l.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+function contesto(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();mast=ac.createGain();mast.gain.value=.5;const l=ac.createDynamicsCompressor();mast.connect(l);l.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+const audio=()=>sv.snd&&contesto();
 function nota(f,d=.15,{t='triangle',v=.22,q=0,a}={}){if(!audio())return;const n=ac.currentTime+q,o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,n);if(a)o.frequency.exponentialRampToValueAtTime(a,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g);g.connect(mast);o.start(n);o.stop(n+d+.02)}
 function fruscio(d,f0,f1,v,q=0){if(!audio())return;const n=ac.currentTime+q,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),l=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;l.type='lowpass';l.frequency.setValueAtTime(f0,n);l.frequency.exponentialRampToValueAtTime(f1,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);s.connect(l);l.connect(g);g.connect(mast);s.start(n)}
 function motore(f,v=.07){if(f==null){if(ronza){ronza.g.gain.setTargetAtTime(0,ac.currentTime,.08);ronza.o.stop(ac.currentTime+.5);ronza=null}return}
@@ -415,6 +468,249 @@ const suona={tic:()=>nota(620,.05,{v:.08}),si:()=>[660,880].forEach((f,i)=>nota(
  botto:ev=>{fruscio(.9,5200,90,.5);nota(150,.7,{a:32,t:'sine',v:.6});visibili(ev).forEach((o,i)=>nota(TONI[o.k],.5,{q:.1+i*.05,v:.1}))},
  gloria:()=>[262,392,523,659,784,1047].forEach((f,i)=>nota(f,.9,{q:i*.07,v:.14}))};
 
+
+/* ---- musica: un giretto di marimba composto qui, 16 battute in do; a ogni giro cambia un po' e ogni missione la sposta di tono ---- */
+const ACC=[0,9,5,7,0,9,7,0,5,0,7,9,5,0,7,7].map(r=>[r,r+(r===9?3:4),r+7]),
+MEL=['4-7-9-7-','4-0---24','5-9-7-5-','2---7---','4-7-c-9-','7-4---42','2-5-4-2-','0-------','9-975---','7-4-0---','2-4-7-4-','0-------','9-c-9-7-','4-7-4---','5-4-2-4-','7-------'],OTT=60/104/2;
+let mg=null,mt=0,passoM=0,quando=0,tono=0;
+function pizzico(c,out,f,t,d,v,tipo='triangle'){const o=c.createOscillator(),g=c.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0006,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.03)}
+function ottavo(c,out,n,t,tn=0){const b=(n>>3)%16,k=n%8,giroM=(n>>7)%4,A=ACC[b],hz=(s,o)=>261.63*2**((s+tn)/12+o);
+ if(k%4===0)pizzico(c,out,hz(A[k?2:0],-2),t,.55,.34,'sine');
+ pizzico(c,out,hz(A[[0,1,2,1,0,2,1,2][k]],0),t,.28,k%2?.075:.05);
+ if(k%2)pizzico(c,out,5200,t,.03,.012,'square');
+ const m=MEL[b][k];if(m!=='-'&&giroM!==2){const s=m==='c'?12:+m;pizzico(c,out,hz(s,1),t,.6,.15);pizzico(c,out,hz(s,giroM===1?0:2),t,giroM===1?.5:.14,.045,'sine')}}
+function musica(){const va=sv.mus&&!document.hidden;if(!va){if(mg){clearInterval(mt);mg.gain.setTargetAtTime(0,ac.currentTime,.1);const g=mg;mg=null;setTimeout(()=>g.disconnect(),900)}return}
+ if(mg||!contesto())return;mg=ac.createGain();mg.gain.value=.8;mg.connect(ac.destination);quando=ac.currentTime+.12;
+ mt=setInterval(()=>{if(ac.state!=='running'){quando=ac.currentTime+.12;return}if(quando<ac.currentTime)quando=ac.currentTime+.05;while(quando<ac.currentTime+.5){ottavo(ac,mg,passoM++,quando,tono);quando+=OTT}},120)}
+/* i browser lasciano partire l'audio solo dopo il primo tocco */
+for(const t of['pointerup','keydown'])addEventListener(t,()=>{if(sv.mus&&!mg)musica()});
+document.addEventListener('visibilitychange',musica);
+
+/* ---- missione 2: il tubo di Thomson. Il raggio finisce dove sta il dito ---- */
+async function thomson(){let y=.5,mira=.5,B=null,st=0,su=null,n=0,cerca=0;const A=.3,D=.56,F=.9,L=(D-A)/2+F-D;
+ const a=x=>.5+(y-.5)*(x<A?0:x<D?(x-A)**2/(2*(D-A)):(D-A)/2+x-D)/L;
+ const s={bg:C.n,vai(dt){y+=(mira-y)*Math.min(1,dt*9);if(B!=null&&su){if((cerca+=dt)>8){cerca=0;aiuta()}st=Math.abs(y-B)<.06?st+dt:0;if(st>.45){const f=su;su=null;scossa=.25;suona.si();f()}}},
+  disegna(c){barra(c,S*.04,S*.08,S*.92,S*.84,'#43246b',S*.12);const d=y-.5,v=Math.abs(d)>.03;
+   for(const[q,g]of[[.2,-1],[.75,1]]){const pos=g*d>0&&v,neg=v&&!pos;barra(c,S*A,S*q,S*(D-A),S*.05,pos?C.co:neg?C.t:C.gr,S*.02);if(v)scritta(c,pos?'+':'−',S*(A+D)/2,S*(q+(g<0?-.045:.095)),S*.09,{f:FD,col:'#ffffff'})}
+   barra(c,S*.05,S*.43,S*.1,S*.14,C.a,S*.03);const P=[];for(let x=.15;x<=F;x+=.015)P.push([x*S,a(x)*S]);linea(c,P,'#7ff5d8',S*.02);linea(c,P,'#ffffff',S*.006);
+   if(!fermo)for(let i=0;i<4;i++){const x=.15+((giro*.35+i/4)%1)*(F-.15);tondo(c,x*S,a(x)*S,S*.014,C.g)}
+   linea(c,[[F*S,S*.14],[F*S,S*.86]],C.ve,S*.03);tondo(c,F*S,y*S,S*.035,'#f4ffe0');
+   if(B!=null){scoppio(c,F*S,B*S,S*(.06+(fermo?0:.008*Math.sin(giro*6))),5,C.g);tondo(c,F*S,B*S,S*.022,su?C.co:C.ve)}},
+  muovi(x,q,g){if(g)mira=Math.max(.16,Math.min(.84,q))},tocca(x,q){s.muovi(x,q,1)},freccia(q,w){mira=Math.max(.16,Math.min(.84,mira+(w||q)*.04))},qui:()=>su?[F-.02,B,n===0?1:0]:null};
+ sc=s;di('Nel 1897 il fisico Thomson studia un raggio misterioso dentro un tubo di vetro quasi senza aria. Di che cosa è fatto? Proviamo a <b>piegarlo</b>!');await avanti('Accendi il raggio');
+ for(;n<3;n++){pallini(n,3);B=[.26,.72,.36][n];st=cerca=0;di(n?'Un altro bersaglio. <b>Porta il raggio sulla stella.</b>':'<b>Trascina il dito su e giù</b> sul disegno: il raggio si piega. Portalo sulla stella.');ctl.replaceChildren();await new Promise(r=>su=r)}
+ pallini(3,3);B=null;di('Guarda bene: il raggio si piega sempre verso la piastra con il segno <b>+</b>. Il + attira chi ha la carica opposta. <b>Che carica ha il raggio?</b>');mira=.24;
+ let op=[['Positiva, +','p','btn alt'],['Negativa, −','n','btn alt'],['Nessuna','z','btn alt']];
+ for(;;){s.scelta=op.findIndex(o=>o[1]==='n');const r=await scegli(op);if(r==='n')break;op=op.filter(o=>o[1]!==r);suona.no();di(r==='p'?'Due cariche uguali si respingono: il raggio scapperebbe dal +. <b>E allora?</b>':'Senza carica andrebbe dritto, e invece si piega. <b>E allora?</b>')}
+ suona.si();let k=0;sc={bg:'#dff8f4',vai(dt){const p=k|0;k=Math.min(1836,k+dt*620);if((k|0)>p&&(k/90|0)>(p/90|0))nota(300+k/4,.06,{v:.05})},disegna(c){const q=S*.9/46;c.fillStyle=C.t2;for(let i=0;i<(k|0);i++){c.beginPath();c.arc(S*.05+q*(i%46+.5),S*.25+q*((i/46|0)+.5)*.9,q*.38,0,TAU);c.fill()}scritta(c,NUM(k),S/2,S*.13,S*.13,{f:FD})}};
+ di('Giusto, negativa! Il raggio è fatto di <b>elettroni</b>. Sono leggerissimi: ne servono circa <b>1.836</b> per pesare come un protone. Thomson capì che gli atomi hanno dei pezzi dentro.');await avanti('Conosci l’elettrone');await scopri('e')}
+
+/* ---- missione 6: i due lampi del neutrino ---- */
+async function reattore(){let P=[],t=0,si=null,preso=null,sb=0;
+ const posti=()=>[0,1,2,3,4,5].sort(()=>Math.random()-.5).map(i=>[.42+(i%3)*.21+rnd(-.03,.03),.34+(i/3|0)*.34+rnd(-.05,.05)]);
+ const lampo=(c,x,y,e,col)=>{if(e<0||e>.5)return;const r=S*.11*(1-e);c.globalAlpha=1-e*1.6;scoppio(c,x,y,r,9,col);tondo(c,x,y,r*.35,'#ffffff');c.globalAlpha=1};
+ const s={bg:'#1d2a6b',vai(dt){t+=dt;P.forEach((p,i)=>{const e=(t+p.f)%3.4;if(p.e>e)p.n=0;if(si&&p.n===0){p.n=1;nota(p.due?700:420,.1,{v:.05})}if(si&&p.due&&p.n===1&&e>.7){p.n=2;nota(1050,.16,{v:.07})}p.e=e})},
+  disegna(c){barra(c,S*.3,S*.16,S*.67,S*.72,'#3f7fe0',S*.05);barra(c,S*.3,S*.2,S*.67,S*.68,'#2f62c4',S*.05);
+   c.fillStyle='#e6dff0';c.beginPath();c.moveTo(S*.03,S*.88);c.quadraticCurveTo(S*.09,S*.6,S*.05,S*.34);c.lineTo(S*.21,S*.34);c.quadraticCurveTo(S*.17,S*.6,S*.23,S*.88);c.fill();tondo(c,S*.13,S*.74,S*.035,C.g);
+   if(!preso)for(let i=0;i<7;i++){const f=(giro*.16+i*.37)%1;bestia(c,'ne',S*(.12+f*.95),S*(.24+((i*.29)%.62)),S*.1,{al:.32*Math.sin(f*Math.PI)})}
+   for(const p of P){const x=p.x*S,y=p.y*S;tondo(c,x,y,S*.012,'#a9c8ff');if(preso)continue;lampo(c,x,y,p.e,C.g);if(p.due)lampo(c,x,y,p.e-.7,'#7ff0ff')}
+   if(preso){const x=preso.x*S,y=preso.y*S,q=Math.min(1,(t-preso.t)*1.6);scoppio(c,x,y,S*.13,11,C.g);bestia(c,'ne',x,y,S*.2,{sal:.06});bestia(c,'ep',x-S*.16*q,y-S*.1*q,S*.14);bestia(c,'nn',x+S*.16*q,y+S*.1*q,S*.14)}},
+  qui(){const p=si&&P.find(p=>p.due);return p?[p.x,p.y]:null},
+  tocca(x,y){if(!si)return;const p=P.map(p=>[Math.hypot(p.x-x,p.y-y),p]).sort((a,b)=>a[0]-b[0])[0];if(p[0]>.15)return;s.prendi(p[1])},
+  prendi(p){if(!si)return;if(p.due){const f=si;si=null;preso={...p,t};scossa=.35;suona.gloria();f()}else{suona.no();if(++sb>1)aiuta();di('Qui il lampo è <b>uno solo</b>: non era un neutrino. Cerca dove ne vedi due, giallo e poi azzurro.')}}};
+ sc=s;di('Un reattore nucleare sforna tantissimi <b>neutrini</b>. Sono come fantasmi: attraversano i muri, la Terra e anche te. Come si fa a prenderne uno?');await avanti();
+ di('Reines e Cowan misero delle vasche d’acqua vicino al reattore. Quasi tutti i fantasmi passano dritti. Ogni tanto però uno <b>urta un protone</b>, e si vedono <b>due lampi</b>.');await avanti('Guarda la vasca');
+ for(let i=0;i<3;i++){pallini(i,3);const Q=posti().slice(0,[2,4,5][i]);preso=null;sb=0;t=0;P=Q.map(([x,y],j)=>({x,y,due:j===0,f:3.4-.5-j*3.2/Q.length,e:9,n:0}));
+  di(i?'Adesso i lampi sono di più. <b>Tocca dove ne vedi due</b>, giallo e poi azzurro.':'Un lampo solo non conta. <b>Tocca il punto dove ne vedi due</b>: prima giallo, poi azzurro.');
+  await new Promise(r=>{si=r;ctl.replaceChildren(...P.map((p,j)=>tastiera('Punto '+(j+1),()=>s.prendi(p))))});pallini(i+1,3);
+  di(['<b>Preso!</b> Il neutrino ha urtato un protone, e sono nati un <b>neutrone</b> e un <b>positrone</b>.','Un altro! Il lampo giallo lo fa il positrone. Quello azzurro il neutrone, un attimo dopo.','Tre su tre! Nel loro esperimento ne vedevano solo <b>circa tre all’ora</b>.'][i]);await avanti(i<2?'Il prossimo':'Conosci il neutrino')}
+ await scopri('ne')}
+
+/* ---- il film dell'universo: otto scene, tutte si fanno premendo o toccando ---- */
+async function film(){let p=0,q=0,t=0,fatto=null,pronti=0;const RIT=[.45,.4,0,.42,.42,0,.5,.45],
+ POL=Array.from({length:110},(_,i)=>[rnd(0,TAU),rnd(.2,.75),rnd(.004,.012),i%5]),TIN=['#ffcb2e','#ff8a3d','#4cc4f0','#ff7ab8','#ffffff'],
+ ZUP=['u','d','e','y','g','c','s','b','m','ne','W','Z','t','ta','nm','H'].map((k,i)=>[k,i*2.4,.14+.33*Math.sqrt(i/16),rnd(.5,1.2)]),
+ NUC=[['p',.2,.28],['nn',.78,.24],['nn',.24,.76],['p',.8,.72]].map(a=>({k:a[0],x:a[1],y:a[2],q:0,si:0})),
+ STR=[['Idrogeno','#ff8a3d'],['Elio','#ffcb2e'],['Carbonio','#63d471'],['Ossigeno','#4cc4f0'],['Ferro','#8c7aa6']];
+ const s={bg:C.n,vai(dt){t+=dt;if(fatto&&RIT[p]&&preme){q=Math.min(1,q+dt*RIT[p]);motore(60+q*200,.05);if(q>=1)s.via()}else motore(null);NUC.forEach(n=>{if(n.si)n.q=Math.min(1,n.q+dt*3)})},
+  via(){const f=fatto;if(!f)return;fatto=null;motore(null);suona.gloria();scossa=.4;f()},
+  disegna(c){const m=S/2,stelle=al=>{c.globalAlpha=al;for(const[a,r,z,i]of POL)tondo(c,m+S*r*Math.cos(a),m+S*r*Math.sin(a),S*z*.45,TIN[i]);c.globalAlpha=1};s.bg=C.n;
+   if(p===0){if(q>0){const r=q*q*S*.85;tondo(c,m,m,r,'#ff5d73');tondo(c,m,m,r*.78,'#ff8a3d');tondo(c,m,m,r*.52,'#ffcb2e');scoppio(c,m,m,S*.2*(1-q*.4),14,'#ffffff');for(const[k,a,d,v]of ZUP){const D=d*q;bestia(c,k,m+S*D*Math.cos(a+giro*.2*v),m+S*D*Math.sin(a+giro*.2*v),S*.15*Math.max(.1,q))}}else{const z=fermo?1:1+.3*Math.sin(t*4);tondo(c,m,m,S*.03*z,'#ffffff');tondo(c,m,m,S*.05*z,null,C.g,3)}}
+   else if(p===1){s.bg=q<.5?'#ff8a3d':'#f2703d';[['u',.2,.2,0,0],['u',.75,.2,0,1],['d',.5,.85,0,2],['u',.85,.6,1,0],['d',.15,.65,1,1],['d',.5,.12,1,2]].forEach(([k,x,y,g,i])=>{const a=-TAU/4+i*TAU/3,e=q*q*(3-2*q),gx=(g?.71:.29)+.1*Math.cos(a),gy=.5+.1*Math.sin(a),w=(1-e)*.06;if(i===0&&e>.8)tondo(c,(g?.71:.29)*S,m,S*.2,'#ffffffaa');bestia(c,k,S*(x+(gx-x)*e+w*Math.sin(giro*3+i+g)),S*(y+(gy-y)*e+w*Math.cos(giro*2.6+i*2)),S*.17)});if(q>=1){scritta(c,'Protone',S*.29,S*.77,px(.045),{fondo:'#ffffff'});scritta(c,'Neutrone',S*.71,S*.77,px(.045),{fondo:'#ffffff'})}}
+   else if(p===2){s.bg='#e8604c';const F=[[-1,-1],[1,-1],[-1,1],[1,1]];let j=0;NUC.forEach((n,i)=>{const w=n.si?0:.03,X=n.x+w*Math.sin(giro*1.5+i*2),Y=n.y+w*Math.cos(giro*1.3+i),g=F[i];bestia(c,n.k,S*(X+(.5+g[0]*.07-X)*n.q),S*(Y+(.5+g[1]*.07-Y)*n.q),S*(.22-.04*n.q));j+=n.si});if(j===4&&t>.5)scritta(c,'Nucleo di elio',m,S*.75,px(.05),{fondo:'#ffffff'})}
+   else if(p===3){c.globalAlpha=q;stelle(q);c.globalAlpha=1-q;c.fillStyle='#ff9d4a';c.fillRect(0,0,S,S);c.globalAlpha=1;for(let i=0;i<9;i++){const x=.18+.32*(i%3),y=.2+.3*(i/3|0),v=giro*2+i,e=q;tondo(c,x*S,y*S,S*.035,'#ff6a3d');if(e>.6)tondo(c,x*S,y*S,S*.1,null,'#ffffff55',2);const r=.1+(1-e)*.14;bestia(c,'e',S*(x+r*Math.cos(v*(1+(1-e)))),S*(y+r*Math.sin(v)),S*.07)}if(q>=1)for(let i=0;i<5;i++){const f=(giro*.25+i/5)%1;bestia(c,'y',S*(-.1+f*1.2),S*(.1+i*.19),S*.13)}}
+   else if(p===4){stelle(.35);for(const[a,r,z,i]of POL){const d=r*(1-q*.8),f=a+q*2.5;tondo(c,m+S*d*Math.cos(f),m+S*d*Math.sin(f),S*z,i%2?'#ff8a3d':'#ff7ab8')}if(q>=1)bestia(c,'st',m,m,S*.62,{sal:.02});else tondo(c,m,m,S*.16*q,'#ffcb2e')}
+   else if(p===5){stelle(.5);const n=q;for(let i=0;i<=n;i++){const r=S*(.42-i*.075);tondo(c,m,m,r,STR[i][1])}STR.slice(0,n+1).forEach(([e],i)=>{scritta(c,e,m,i===4?m:m-S*(.42-i*.075)+S*.037,px(.034),{fondo:'#ffffff'})})}
+   else if(p===6){stelle(.5);if(q<1){const w=fermo?0:q*S*.01;bestia(c,'st',m+rnd(-w,w),m+rnd(-w,w),S*(.55-.25*q),{})}else{const e=Math.min(1,t*.8);for(const[a,r,z,i]of POL)tondo(c,m+S*r*e*Math.cos(a),m+S*r*e*Math.sin(a),S*z*1.3,TIN[i]);bestia(c,'su',m,m,S*.5,{sal:.02})}}
+   else if(p===7){stelle(.4);const x=S*.24,y=S*.3;for(const[a,r,z,i]of POL){const d=r*.75,f=a+q*3*(1-r*.5);c.globalAlpha=1-q*.75;tondo(c,m+(x-m)*q*.6+S*d*Math.cos(f),m+(y-m)*q*.6+S*d*.5*Math.sin(f),S*z,TIN[i]);c.globalAlpha=1}if(q<1)tondo(c,x,y,S*(.04+.12*q),'#ffcb2e');else{bestia(c,'st',x,y,S*.42);bestia(c,'te',S*.68,S*.64,S*.4,{sal:.03})}}
+   else{s.bg='#bfe9ff';tondo(c,S*.82,S*.16,S*.1,C.g);c.fillStyle=C.ve;c.fillRect(0,S*.8,S,S*.2);bestia(c,'bi',m,S*.58,S*.62,{sal:.02});if(fatto===null&&pronti)[[.16,.5,'Idrogeno','#ff8a3d'],[.84,.42,'Ossigeno','#4cc4f0'],[.15,.72,'Carbonio','#63d471'],[.85,.66,'Ferro','#b7a8cc']].forEach(([a,b,n,k],i)=>scritta(c,n,S*a,S*(b+(fermo?0:.01*Math.sin(giro*2+i))),px(.04),{fondo:k}))}
+  },
+  qui(){if(p!==2||!fatto)return null;const n=NUC.find(n=>!n.si);return n?[n.x,n.y,1]:null},
+  tocca(x,y){if(p!==2||!fatto)return;const n=NUC.filter(n=>!n.si).map(n=>[Math.hypot(n.x-x,n.y-y),n]).sort((a,b)=>a[0]-b[0])[0];if(n&&n[0]<.17)s.prendi(n[1])},
+  prendi(n){if(n.si)return;n.si=1;nota(440+NUC.filter(n=>n.si).length*110,.2);if(NUC.every(n=>n.si)){t=0;s.via()}}};
+ const scena=async(i,testo,b,dopo,poi)=>{p=i;q=0;t=0;pallini(i,9);di(testo);await new Promise(r=>{fatto=r;if(i===2)ctl.replaceChildren(...NUC.map((n,j)=>tastiera('Particella '+(j+1),()=>s.prendi(n))));else pulsante(b)});pallini(i+1,9);di(dopo);t=0;await avanti(poi)};
+ sc=s;
+ await scena(0,'Torniamo indietro di <b>13,8 miliardi di anni</b>. Niente stelle, niente pianeti, nemmeno gli atomi. <b>Tieni premuto</b> per far cominciare tutto.','Big Bang!','Ecco il <b>Big Bang</b>! L’universo è caldissimo e si allarga. Dentro c’è una zuppa con <b>tutte le creature dello zoo</b>, anche quelle pesanti che oggi nascono solo negli scontri.');
+ await scena(1,'Fa troppo caldo: i quark corrono e nessuno sta con nessuno. <b>Tieni premuto</b> per far raffreddare l’universo.','Raffredda','È passata solo una <b>frazione di secondo</b>. I quark rallentano e i <b>gluoni</b> li incollano a tre a tre: ecco i primi <b>protoni e neutroni</b>!');
+ await scena(2,'Siamo nei <b>primi minuti</b>. Protoni e neutroni si possono unire. <b>Toccali tutti e quattro</b>: due protoni e due neutroni.','','Hai fatto un <b>nucleo di elio</b>! I protoni rimasti soli sono nuclei di <b>idrogeno</b>. Nasce anche un pizzico di litio. Sono i primi elementi della tavola periodica.');
+ await scena(3,'Per centinaia di migliaia di anni l’universo è una nebbia luminosa: la luce sbatte contro gli elettroni liberi. <b>Tieni premuto</b> per raffreddare ancora.','Raffredda','Dopo <b>380.000 anni</b> gli elettroni si fermano attorno ai nuclei: ecco i <b>primi atomi</b>! La nebbia sparisce e i fotoni volano via. Quella luce si vede ancora oggi, con telescopi speciali.');
+ await scena(4,'Ora è tutto buio, con nuvole di idrogeno e di elio. La <b>gravità</b> le tira insieme piano piano. <b>Tieni premuto</b> per aiutarla.','Stringi la nuvola','Si è accesa una <b>stella</b>! Le prime nacquero forse 100 milioni di anni dopo il Big Bang. Nel centro fa così caldo che i nuclei si uniscono.');
+ p=5;q=0;t=0;pallini(5,9);di('Una stella grande è una <b>fabbrica di elementi</b>: unisce nuclei piccoli e ne fa di più grandi. <b>Tocca «Fondi»</b> e guarda che cosa nasce.');
+ while(q<4){await scegli([['Fondi',1]]);q++;nota(300+q*120,.3);scossa=.15;di(['','Dall’idrogeno nasce l’<b>elio</b>. È così che brilla anche il Sole.','Dall’elio nasce il <b>carbonio</b>: serve a tutti gli esseri viventi.','Poi arriva l’<b>ossigeno</b>, quello che respiri.','Alla fine il <b>ferro</b>. Qui la fabbrica si ferma: unire il ferro non dà più energia.'][q])}
+ pallini(6,9);await avanti('E adesso?');
+ await scena(6,'Senza più energia, la stella grande crolla su se stessa. <b>Tieni premuto</b>…','Crolla','Bum, una <b>supernova</b>! Gli elementi volano nello spazio. Quelli più pesanti, come l’<b>oro</b>, nascono in eventi violentissimi: per esempio quando si scontrano due stelle di neutroni.');
+ await scena(7,'La polvere delle vecchie stelle si mescola ad altro gas. <b>Tieni premuto</b> per raccoglierla di nuovo.','Raccogli la polvere','Ecco il <b>Sole</b> e la <b>Terra</b>, circa 4,6 miliardi di anni fa. Dentro ci sono pezzi di stelle morte molto prima.');
+ p=8;q=0;t=0;pronti=0;pallini(8,9);di('E poi tocca a te. Ultima domanda: nel tuo corpo c’è tanta acqua, e nell’acqua c’è l’<b>idrogeno</b>. <b>Quando è nato quell’idrogeno?</b>');
+ let op=[['Il giorno che sono nato','a','btn alt'],['Con i dinosauri','d','btn alt'],['Dopo il Big Bang','b','btn alt']];
+ for(;;){s.scelta=op.findIndex(o=>o[1]==='b');const r=await scegli(op);if(r==='b')break;op=op.filter(o=>o[1]!==r);suona.no();di('Molto, molto prima! <b>Ti ricordi chi è nato per primo?</b>')}
+ pronti=1;pallini(9,9);suona.gloria();di('Sì! Il tuo idrogeno ha quasi <b>13,8 miliardi di anni</b>. Il carbonio, l’ossigeno e il ferro vengono dalle stelle. Sei fatto di <b>Big Bang e polvere di stelle</b>.');await avanti('Torna allo zoo')}
+
+/* ================= LE PAROLE: ogni parola ha la sua figura che si muove. Tela di 300 x 200 ================= */
+const CAPI=[['Dentro il CERN',['acc','fas','sco','riv','sup','vuo']],['Chi abita nello zoo',['ele','qua','lep','bos','gen','mes']],['Che cosa combinano',['glu','cnf','ant','ann','dec','cam']],['La macchina',['rad','dip','col','ev','tri','neb']],['Il rivelatore',['tra','ecal','hcal','mu','ver','jet']],['Come si fa una scoperta',['pt','mis','inv','ris','fon','sig']]];
+const liscia=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},dopo=(t,a,b)=>liscia((t-a)/(b-a));
+const salto=(t,i,h=9)=>fermo?0:-Math.abs(Math.sin(t*2.4+i*.8))*h;
+const fila=(c,K,t,h,y)=>K.forEach((k,i)=>bestia(c,k,150+(i-(K.length-1)/2)*(270/K.length),y+salto(t,i),h));
+/* i quattro strati del rivelatore, con una particella che si ferma nel suo */
+const strati=(c,t,hi,K)=>{[[34,52,'#ffffff'],[100,30,'#ffcb2e'],[144,44,'#ff8a3d'],[204,30,'#8f6ce0']].forEach(([x,w,f],i)=>{c.globalAlpha=i===hi?1:.35;barra(c,x,14,w,172,f,10);c.globalAlpha=1});
+ const u=t%3/3;K.forEach(([k,q],i)=>{const y=200*(i+1)/(K.length+1),f=[86,115,166,262][hi],x=-20+(f+20)*liscia(u*1.5);if(q)for(let a=38;a<Math.min(x-8,84);a+=10)tondo(c,a,y,3,C.piu);if(hi===3)for(const a of[112,166,219])if(x>a)tondo(c,a,y,5,C.n);if(u>.66&&hi!==3&&hi)scoppio(c,f,y,30,9,C.g);bestia(c,k,x,y,46)})};
+const isto=(c,n,f,col)=>{for(let i=0;i<n;i++){const h=f(i);barra(c,22+i*256/n,178-h,256/n-3,h,col?.(i)||C.v,2)}linea(c,[[16,180],[284,180]],C.n,4)};
+const ES=[['m','m'],['f','f'],['j','j']].map(k=>scontro(k));
+const FIG={
+ ele(c,t){const u=t%4,a=dopo(u,1,2);tondo(c,82,100,62*(1-a*.3),a<.5?'#ffffff':'#ffffff66');['d','u','u'].forEach((k,i)=>{const f=-TAU/4+i*TAU/3,r=24+a*26;bestia(c,k,82+r*Math.cos(f),98+r*Math.sin(f),42)});bestia(c,'e',222,98+salto(t,0),86);scritta(c,'3 pezzi',82,182,16);scritta(c,'1 solo',222,182,16)},
+ qua(c,t){fila(c,['u','c','t'],t,72,56);fila(c,['d','s','b'],t+1,72,146)},
+ lep(c,t){fila(c,['e','m','ta'],t,74,56);fila(c,['ne','nm','nt'],t+1,66,148)},
+ bos(c,t){['y','g','W','Z'].forEach((k,i)=>bestia(c,k,46+i%2*76,54+(i>>1)*88+salto(t,i),70));bestia(c,'H',222,100+salto(t,5,5),122)},
+ gen(c,t){[['u','d',44],['c','s',58],['t','b',76]].forEach(([a,b,h],i)=>{barra(c,12+i*94,10,88,180,['#fff3c4','#ffe08a','#ffc04d'][i],16);bestia(c,a,56+i*94,62+salto(t,i,5),h);bestia(c,b,56+i*94,132+salto(t,i+2,5),h);scritta(c,String(i+1),56+i*94,178,18,{f:FD})})},
+ mes(c,t){tondo(c,150,100,78,'#ffffff');const w=fermo?0:Math.sin(t*3)*6;molla(c,[112-w,100],[188+w,100],8);bestia(c,'u',108-w,98,78);bestia(c,'ad',192+w,98,78)},
+ glu(c,t){tre(c,150,106,50+(fermo?0:Math.sin(t*3)*5),70,'udu');bestia(c,'g',262,58+salto(t,0),56)},
+ cnf(c,t){const u=t%5,a=dopo(u,.5,2.4),r=u>2.4,d=32+a*76;if(!r){molla(c,[150-d,100],[150+d,100],9*(1-a*.5),a>.7?C.piu:C.ve2);bestia(c,'u',150-d,98,62);bestia(c,'ad',150+d,98,62)}else{const e=dopo(u,2.4,3);if(u<2.8)scoppio(c,150,100,60*(2.9-u),11,C.g);for(const s of[-1,1]){molla(c,[150+s*108,100],[150+s*(108-60*e),100],7);bestia(c,s<0?'u':'ad',150+s*108,98,62);bestia(c,s<0?'ad':'u',150+s*(108-60*e),98,62*Math.max(.2,e))}}},
+ ant(c,t){linea(c,[[150,18],[150,182]],C.n,4,[3,12]);bestia(c,'e',82,96+salto(t,0),98);bestia(c,'ep',218,96+salto(t,0),98,{specchio:1});scritta(c,'−',82,172,34,{f:FD});scritta(c,'+',218,172,34,{f:FD})},
+ ann(c,t){const u=t%3.4,a=dopo(u,0,1.3);if(u<1.3){bestia(c,'e',40+88*a,100,66);bestia(c,'ep',260-88*a,100,66,{specchio:1})}else{const e=(u-1.3)/2.1;if(e<.35)scoppio(c,150,100,80*(1-e*2),13,C.g);bestia(c,'y',150-120*Math.min(1,e*1.4),100-62*Math.min(1,e*1.4),58);bestia(c,'y',150+120*Math.min(1,e*1.4),100+62*Math.min(1,e*1.4),58)}},
+ dec(c,t){const u=t%3.6;if(u<1.6)bestia(c,'m',150+(u>1&&!fermo?rnd(-3,3):0),100,100);else{const e=Math.min(1,(u-1.6)*1.3);if(e<.5)scoppio(c,150,100,70*(1-e),11,C.g);[['e',-96,40],['ne',0,-58],['nm',96,40]].forEach(([k,x,y])=>bestia(c,k,150+x*e,100+y*e,58))}},
+ cam(c,t){barra(c,0,0,300,200,'#8ec9f5',0);for(let i=0;i<46;i++)tondo(c,(i*67.3)%300,((i*41.7)+(fermo?0:t*14))%200,2+i%3,'#ffffff');const f=(t*.5)%1,g=(t*.12)%1;bestia(c,'y',-30+360*f,52,54);bestia(c,'t',-50+400*g,138,92);for(let i=0;i<5;i++)tondo(c,-50+400*g-40-i*12,172,7,'#ffffff')},
+ rad(c,t){const u=t%2.4/2.4,x=u<.4?-20+u*300:100+(u-.4)*460;linea(c,[[0,104],[300,104]],'#ffffff',26);barra(c,104,40,92,128,C.a,22);barra(c,118,86,64,36,C.n,12);scritta(c,'+',150,62,30,{f:FD,col:'#ffffff'});if(u>.4)for(let i=1;i<5;i++)linea(c,[[x-30-i*13,94+i%2*18],[x-44-i*13,94+i%2*18]],C.g,5);bestia(c,'p',x,102,52)},
+ dip(c,t){const A=u=>[150+118*Math.cos(Math.PI*(1-u)),188-142*Math.sin(Math.PI*(1-u))],P=[];for(let u=0;u<=1.001;u+=.04)P.push(A(u));linea(c,P,'#ffffff',34);for(const u of[.18,.39,.61,.82]){const[x,y]=A(u),a=Math.atan2(y-188,(x-150)*1.2);c.save();c.translate(x,y);c.rotate(a);barra(c,17,-21,17,42,C.v,4);barra(c,-34,-21,17,42,C.v,4);c.restore()}bestia(c,'p',...A(t*.42%1),46)},
+ col(c,t){rivela(c,150,100,96,ES[(t/3|0)%3],Math.max(-.4,t%3*1.1-.4))},
+ ev(c,t){[['e',34,'0,5 MeV',52],['p',66,'1 GeV',150],['H',112,'125 GeV',244]].forEach(([k,h,n,x],i)=>{bestia(c,k,x,156-h/2+salto(t,i,5),h);scritta(c,n,x,178,16)})},
+ tri(c,t){linea(c,[[0,112],[150,112]],'#ffffff',44);linea(c,[[150,112],[300,52]],C.ve,30);linea(c,[[150,112],[300,172]],'#d8cdea',30);for(let i=0;i<5;i++){const u=((t*.22+i/5)%1),ok=i===2,x=u*320-10,y=x<150?112:112+(x-150)*(ok?-.4:.4);tondo(c,x,y,13,ok?C.g:C.gr);if(ok)scoppio(c,x,y,10,5,C.co)}bestia(c,'man',150,128+salto(t,0,5),62)},
+ neb(c,t){barra(c,0,0,300,200,'#163f6b',0);const u=t%3.2/2.6;for(let i=0;i<60;i++){const f=i/60;if(f<u){const x=300*f,y=170-150*f+60*Math.sin(f*2.6);tondo(c,x+(i*7%5-2),y+(i*11%7-3),2.2+i%3*.6,'#e6f4ff')}}if(u<1)bestia(c,'e',300*u,170-150*u+60*Math.sin(u*2.6),42)},
+ tra:(c,t)=>strati(c,t,0,[['e',1],['m',1]]),ecal:(c,t)=>strati(c,t,1,[['e',1],['y',0]]),hcal:(c,t)=>strati(c,t,2,[['p',1]]),mu:(c,t)=>strati(c,t,3,[['m',1]]),
+ ver(c,t){barra(c,0,0,300,200,'#163f6b',0);const e=dopo(t%3,.2,1.6);for(const s of[-1,1]){const P=[];for(let u=0;u<=e;u+=.05)P.push([80+190*u,100+s*(70*u+14*u*u)]);if(P.length>1)linea(c,P,s<0?'#ff8fa0':'#7ff0e2',5)}const r=15+(fermo?0:4*Math.sin(t*5));tondo(c,80,100,r,null,C.g,5);tondo(c,80,100,5,'#ffffff')},
+ jet(c,t){const e=dopo(t%2.6,.1,1.2);for(let i=0;i<11;i++){const a=(i-5)*.075,l=(150+i*37%70)*e;linea(c,[[44,100],[44+l*Math.cos(a),100+l*Math.sin(a)*1.5]],i%2?C.piu:C.meno,4)}bestia(c,'u',40,98,66);if(e>.9)barra(c,262,64,24,72,C.a,6)},
+ pt(c,t){const w=fermo?0:Math.sin(t*2)*4;for(const s of[-1,1]){const x=150+s*(96+w);linea(c,[[150,100],[x,100]],s<0?C.a:C.v,12);c.fillStyle=s<0?C.a:C.v;punta(c,x,100,s<0?Math.PI:0,26);bestia(c,s<0?'e':'m',150+s*110,46,56)}tondo(c,150,100,17,C.ve2,'#ffffff',5);scritta(c,'Pari!',150,158,20,{f:FD})},
+ mis(c,t){const e=dopo(t%3.6,1,1.8);linea(c,[[150,100],[66,100]],C.a,12);c.fillStyle=C.a;punta(c,60,100,Math.PI,26);bestia(c,'e',54,46,56);if(e>0){c.globalAlpha=e;linea(c,[[150,100],[234,100]],C.gr,9,[3,15]);bestia(c,'ne',244,94,76,{al:e});c.globalAlpha=1}else scritta(c,'?',236,100,60,{f:FD});tondo(c,150+(e-1)*22,100,15,e>.9?C.ve2:C.piu,'#ffffff',4)},
+ inv(c,t){const a=dopo(t%4,.8,2);if(a<.98){bestia(c,'m',70+56*a,100,74);bestia(c,'m',230-56*a,100,74,{specchio:1});scritta(c,'+',150,100,44,{f:FD})}else{scoppio(c,150,90,84,13,C.g);bestia(c,'Z',150,88,96);scritta(c,'91 GeV',150,178,20,{f:FD})}},
+ ris(c,t){const a=dopo(t%4,.2,2.4);isto(c,24,i=>a*(34-i*.7+i*37%9+92*Math.exp(-((i-13)**2)/3)),i=>Math.abs(i-13)<3?C.co:C.v);if(a>.95)bestia(c,'Z',166,32+salto(t,0,5),50)},
+ fon(c,t){for(let i=0;i<18;i++)bestia(c,i===10?'H':'q',26+i%6*50,38+(i/6|0)*62+salto(t,i,4),i===10?58:50)},
+ sig(c,t){const n=Math.min(5,(t%5)*1.5|0);for(let i=0;i<5;i++)barra(c,24+i*52,150-(i+1)*21,44,(i+1)*21,i<n?(i===4?C.ve:C.v):'#ded2f2',8);for(let i=0;i<5;i++)scritta(c,String(i+1),46+i*52,168,18,{f:FD});if(n===5)scritta(c,'Scoperta!',92,40,24,{f:FD})}};
+const TELE=[];let girano=0;
+function telina(k){const c=el('canvas','tel');c.setAttribute('aria-hidden','true');TELE.push({c,k});if(!girano){girano=1;requestAnimationFrame(giraTele)}return c}
+let preT=0;
+function giraTele(ts){const s0=S,d=Math.min(.05,(ts-preT)/1000||0);preT=ts;if(!corre)giro+=d;
+ for(let i=TELE.length;i--;)if(!TELE[i].c.isConnected)TELE.splice(i,1);if(!TELE.length)return girano=0;
+ for(const{c,k}of TELE){const r=c.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)continue;const z=r.width/300*Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(300*z)){c.width=Math.round(300*z);c.height=Math.round(200*z)}
+  const x=c.getContext('2d');x.setTransform(z,0,0,z,0,0);x.clearRect(0,0,300,200);S=300;x.save();FIG[k](x,fermo?1.75:ts/1000);x.restore()}
+ S=s0;requestAnimationFrame(giraTele)}
+function parole(){if($('#pag').children.length)return;$('#pag').append(...CAPI.map(([t,K],i)=>{const s=el('section','',`<h2>${t}</h2>`),g=el('div','dz');g.append(...K.map(k=>{const a=el('article');a.append(telina(k),el('h3','',GL[k][0]),el('p','',GL[k][1]));return a}));s.append(g);return s}))}
+
+/* ================= LA VISITA AL CERN: undici tappe. Numeri presi dalle pagine di home.cern ================= */
+const LHC={giri:11245,km:26.659,freddo:-271.3,spazio:-270.5,gev:6800},
+/* esperimento: nome, dove sta sull'anello (angolo), lunghezza e altezza in metri, colore, chi ci lavora dentro, che cosa cerca */
+ESPER=[['ATLAS',.5,46,25,'#ff8a3d',['H','y'],'<b>ATLAS</b> è il più grande: 46 metri per 25, come un palazzo di otto piani messo sottoterra. Cerca creature nuove. Nel 2012 ha trovato l’<b>Higgs</b>, insieme a CMS.'],
+ ['CMS',0,21,15,'#e0304f',['H','m'],'<b>CMS</b> è più piccolo di ATLAS, ma pesa il doppio: <b>14.000 tonnellate</b>. Anche lui ha trovato l’<b>Higgs</b>. Sono in due apposta: così uno controlla l’altro.'],
+ ['ALICE',.66,26,16,'#5b2bb5',['u','g','d'],'<b>ALICE</b> guarda scontri tra nuclei di piombo. Per un istante i quark e i gluoni tornano una <b>zuppa caldissima</b>, come appena dopo il Big Bang.'],
+ ['LHCb',.36,21,10,'#19c8b9',['b','ad'],'<b>LHCb</b> studia il quark <b>bottom</b>. Vuole capire perché nel mondo c’è tanta materia e quasi niente [[ant|antimateria]].']],
+CATENA=[['Linac4',.05,.93,0],['Booster',.13,.8,.045],['PS',.27,.8,.085],['SPS',.4,.6,.15],['LHC',.6,.4,.36]],
+TUBO=u=>{const a=Math.PI*(1-u);return[.5+.4*Math.cos(a),.92-.62*Math.sin(a)]};
+const fiocco=(c,x,y,r,al=1)=>{c.globalAlpha=al;for(let i=0;i<3;i++){const a=i*TAU/6;linea(c,[[x-r*Math.cos(a),y-r*Math.sin(a)],[x+r*Math.cos(a),y+r*Math.sin(a)]],'#ffffff',Math.max(1.5,r*.22))}c.globalAlpha=1};
+/* anello visto dall'alto, con i quattro esperimenti; sc2 è il lato del disegno */
+function mappa(c,x,y,L,{nomi,uno,giro:g}={}){const R=L*.34;tondo(c,x,y,R,null,'#ffffff',L*.035);tondo(c,x,y,R,null,C.v,L*.018);
+ for(const[n,a,,,col]of ESPER){const X=x+R*Math.sin(a*TAU),Y=y-R*Math.cos(a*TAU),me=uno===n;tondo(c,X,Y,L*(me?.055:.034),col,'#ffffff',L*.01);if(nomi)scritta(c,n,x+(R+L*.02)*.62*Math.sin(a*TAU),y-(R+L*.02)*.72*Math.cos(a*TAU),px(.04),{fondo:me?C.g:'#ffffff'})}
+ if(g!=null)bestia(c,'p',x+R*Math.sin(g),y-R*Math.cos(g),L*.12)}
+/* il rivelatore a strati, tagliato come un'arancia */
+const BUCCE=[[.17,'#ffffff','Tracciatore'],[.26,'#ffcb2e','Calorimetro giallo'],[.36,'#ff8a3d','Calorimetro arancione'],[.46,'#8f6be0','Camere per muoni']];
+function arancia(c,x,y,L,n){tondo(c,x,y,L*.46,'#cfc2e6');for(let i=n-1;i>=0;i--)tondo(c,x,y,L*BUCCE[i][0],BUCCE[i][1],'#2a104633',2);tondo(c,x,y,L*.025,C.n)}
+
+async function visita(){let p=0,q=0,t=0,fatto=null,n=0,scelto=null,aria=[],ev=null,mag=0;const RIT=[.36,.24,0,.3,.26,0,0,.55,0,0,0],
+ STELLE=Array.from({length:40},()=>[Math.random(),Math.random(),rnd(.4,1.3)]),NEVE=Array.from({length:26},()=>[rnd(.42,.98),Math.random(),rnd(.012,.026)]);
+ const s={bg:C.n,vai(dt){t+=dt;if(fatto&&RIT[p]&&preme){q=Math.min(1,q+dt*RIT[p]);motore(p===4?220-q*150:60+q*200,.05);if(q>=1)s.via()}else motore(null)},
+  via(){const f=fatto;if(!f)return;fatto=null;motore(null);suona.gloria();scossa=.3;f()},
+  disegna(c){const m=S/2;s.bg=C.n;
+   if(p===0){const o=q*1.5,Y=y=>S*(y-o);s.bg='#bfe9ff';tondo(c,S*.84,Y(.14),S*.08,C.g);
+    c.fillStyle='#8fb7d9';c.beginPath();c.moveTo(0,Y(.62));c.lineTo(S*.2,Y(.3));c.lineTo(S*.34,Y(.46));c.lineTo(S*.5,Y(.26));c.lineTo(S*.78,Y(.62));c.fill();
+    [['#63d471',.6,.1],['#b9804a',.7,.35],['#a06b3d',1.05,.35],['#87562f',1.4,.4],['#6e4426',1.8,.8]].forEach(([f,y,h])=>{c.fillStyle=f;c.fillRect(0,Y(y),S,S*h+1)});
+    for(let i=0;i<26;i++)tondo(c,(i*.137%1)*S,Y(.76+(i*.083%1.6)),S*(.008+i%3*.005),'#00000022');
+    for(const[x,h,f]of[[.1,.12,C.co],[.24,.09,C.a],[.74,.1,C.v],[.9,.13,C.co]]){barra(c,S*(x-.05),Y(.6-h),S*.1,S*h,'#fffaf0',2);c.fillStyle=f;c.beginPath();c.moveTo(S*(x-.07),Y(.6-h));c.lineTo(S*x,Y(.54-h));c.lineTo(S*(x+.07),Y(.6-h));c.fill()}
+    c.fillStyle=C.n;c.fillRect(S*.4,Y(.6),S*.2,S*1.3);barra(c,0,Y(1.76),S,S*.36,'#4b3a63',0);barra(c,0,Y(1.94),S,S*.1,'#4cc4f0',0);for(let i=0;i<6;i++)barra(c,S*(i*.18+.02),Y(1.94),S*.02,S*.1,'#ffffff',0);
+    linea(c,[[m,Math.max(0,Y(.5))],[m,S*.34]],C.gr,3);barra(c,S*.415,S*.34,S*.17,S*.26,C.g,S*.02);barra(c,S*.43,S*.36,S*.14,S*.2,'#fff3c4',S*.015);bestia(c,'bi',m,S*.475,S*.17);
+    scritta(c,NUM(q*100)+' metri',S*.2,S*.1,px(.06),{fondo:C.g});if(q>=1)scritta(c,'Il tubo dei protoni',S*.22,S*.6,px(.036),{fondo:'#ffffff'})}
+   else if(p===1){s.bg='#a6dd8c';c.fillStyle='#86c96b';for(let i=0;i<14;i++)tondo(c,(i*.29%1)*S,(i*.41%1)*S,S*.07,'#95d27a');c.fillStyle='#4cc4f0';c.beginPath();c.moveTo(S,S*.5);c.quadraticCurveTo(S*.9,S*.72,S*.8,S*.96);c.quadraticCurveTo(S*.95,S,S,S*.9);c.fill();
+    linea(c,[[S*.2,S],[S*.4,S*.86],[S*.66,S*.72],[S*.82,S*.42],[S,S*.3]],C.n,3,[7,8]);mappa(c,m,S*.46,S,{nomi:q>=1,giro:Math.PI+q*TAU});
+    scritta(c,'Francia',S*.14,S*.07,px(.045),{fondo:'#ffffff'});scritta(c,'Svizzera',S*.56,S*.95,px(.045),{fondo:'#ffffff'});scritta(c,'Ginevra',S*.86,S*.86,px(.045),{fondo:C.g});scritta(c,NUM(q*27)+' km',m,S*.46,S*.1,{f:FD,fondo:q<1?'#ffffff':undefined})}
+   else if(p===2){s.bg='#ffe694';CATENA.forEach(([nome,x,y,r],i)=>{const on=i<=n;if(!r)linea(c,[[S*.04,S*.95],[S*.11,S*.85]],on?C.a:'#e2c76a',S*.022);else tondo(c,S*x,S*y,S*r,null,on?[C.a,C.co,C.ve2,C.t2,C.v][i]:'#e9cf74',S*.02)});
+    CATENA.forEach(([nome,x,y,r],i)=>{if(i<=n)scritta(c,nome,S*(i?x:.19),S*(i===4?y:i===0?.955:y+r+.045),px(i===4?.06:.036),{fondo:i===n?C.g:'#ffffff'})});
+    const[,x,y,r]=CATENA[n],a=giro*(1.6+n*.7);if(n)bestia(c,'p',S*(x+r*Math.sin(a)),S*(y-r*Math.cos(a)),S*.11);else bestia(c,'p',S*.075,S*(.95-(t*.5%1)*.12),S*.11)}
+   else if(p===3){for(const[x,y,z]of STELLE){const X=((x-t*z*(.15+q))%1+1)%1;linea(c,[[X*S,y*S],[(X+.02+q*.1)*S,y*S]],'#7d55d6',2)}
+    for(const[y,k,x,f]of[[.36,'y',.8,C.g],[.66,'p',.16+.635*q,C.co]]){linea(c,[[0,S*y],[S*(x-.06),S*y]],f,S*.02);bestia(c,k,S*x,S*y,S*.21)}
+    scritta(c,q>=1?'99,999999%':NUM(q*99)+'%',m,S*.14,S*.1,{f:FD,col:'#ffffff'});scritta(c,'della velocità della luce',m,S*.22,px(.04),{col:C.g});if(q>=1)scritta(c,LHC.giri.toLocaleString('it-IT',{useGrouping:'always'})+' giri al secondo',m,S*.88,px(.05),{fondo:C.g})}
+   else if(p===4){const T=20+(LHC.freddo-20)*q,yt=v=>S*(.1+.72*(20-v)/(20-LHC.freddo));s.bg=q<.35?'#ffcf9a':q<.75?'#a9dcf7':'#5a8fd6';
+    barra(c,S*.09,S*.06,S*.07,S*.8,'#ffffff',S*.035);barra(c,S*.11,yt(T),S*.03,S*.84-yt(T),C.co,S*.015);tondo(c,S*.125,S*.88,S*.055,C.co,'#ffffff',4);
+    for(const[v,nome,dy]of[[20,'La tua stanza',0],[-18,'Il freezer',.01],[-89,'Antartide',0],[LHC.spazio,'Lo spazio',-.045]])if(T<=v+.5)scritta(c,nome,S*.31,yt(v)+dy*S,px(.037),{fondo:'#ffffff'});if(q>=1)scritta(c,'I magneti',S*.31,yt(LHC.freddo)+S*.025,px(.037),{fondo:C.g});
+    for(const[x,y,r]of NEVE)fiocco(c,x*S,((y+(fermo?0:giro*.05))%1)*S,r*S,Math.max(0,q-.2));const w=q>.4&&q<1&&!fermo?Math.sin(giro*40)*S*.006:0;tondo(c,S*.7,S*.5,S*.21,q<1?C.a:'#dff3ff',C.n,5);tondo(c,S*.7,S*.5,S*.14,'#ffffff',C.n,4);bestia(c,'p',S*.7+w,S*.5,S*.23);
+    scritta(c,(q>=1?'−271,3':NUM(T).replace('-','−'))+' °C',S*.73,S*.16,S*.08,{f:FD,fondo:'#ffffff'})}
+   else if(p===5){s.bg='#ded2f7';const P=[];for(let u=0;u<=1.001;u+=.04)P.push(TUBO(u).map(v=>v*S));linea(c,P,'#ffffff',S*.12);linea(c,P,mag?C.t:'#cdbfe8',S*.015);
+    for(const u of[.14,.32,.5,.68,.86]){const[x,y]=TUBO(u),a=Math.atan2((y-.92)/.62,(x-.5)/.4);c.save();c.translate(x*S,y*S);c.rotate(a);for(const d of[.07,-.115])barra(c,S*d,-S*.065,S*.045,S*.13,mag?C.g:C.v,S*.012);c.restore()}
+    const u=t*.45%1;if(mag)bestia(c,'p',...TUBO(u).map(v=>v*S),S*.13);else if(u<.35)bestia(c,'p',...TUBO(u*.4).map(v=>v*S),S*.13);else{const[x,y]=TUBO(.14),k=(u-.35)*1.5;bestia(c,'p',S*(x+k*.12),S*(y-k),S*.13,{gira:fermo?0:k*3})}}
+   else if(p===6){s.bg='#d9f1ff';barra(c,0,S*.2,S,S*.6,C.a,0);barra(c,0,S*.25,S,S*.5,'#ffffff',0);for(const a of aria)if(!a.via){const w=fermo?0:S*.012,x=a.x*S+w*Math.sin(giro*3+a.x*9),y=a.y*S+w*Math.cos(giro*2+a.y*9);tondo(c,x-S*.026,y,S*.042,'#4cc4f0');tondo(c,x+S*.026,y,S*.042,'#7fd6f7')}
+    const v=aria.every(a=>a.via);bestia(c,'p',v?((t*1.1)%1.3-.15)*S:S*(.1+(fermo?0:.012*Math.abs(Math.sin(giro*8)))),m,S*.17);if(v)scritta(c,'Vuoto!',m,S*.11,px(.07),{fondo:C.ve})}
+   else if(p===7){if(ev&&q>=1){rivela(c,m,m,S*.485,ev,Math.min(1,t*1.2-.1))}else{barra(c,0,S*.4,S,S*.2,'#43246b',0);for(const g of[-1,1])for(let i=0;i<46;i++){const a=i*2.4,r=S*.07*Math.sqrt(i/46),d=S*(.44*(1-q)+.01);tondo(c,m+g*(d+r*Math.cos(a)*1.5),m+r*Math.sin(a),S*.011,g<0?C.t:C.co)}for(const g of[-1,1])bestia(c,'p',m+g*S*(.44*(1-q)+.02),m,S*.12)}}
+   else if(p===8){s.bg='#efe7fb';arancia(c,m,m,S,n);if(n){const[r,,nome]=BUCCE[n-1];scritta(c,nome,m,m-S*(n===1?.0:r-.045),px(.04),{fondo:C.g})}bestia(c,'bi',S*.06,S*.955,S*.056);scritta(c,'Tu',S*.14,S*.955,px(.036),{fondo:'#ffffff'})}
+   else if(p===9){s.bg='#a6dd8c';if(!scelto)mappa(c,m,m,S*1.1,{nomi:1,giro:giro});else{s.bg='#6e4426';const[nome,,l,h,col,K]=scelto,u=S*.0185,W=l*u,H=h*u,Y=S*.82;barra(c,0,S*.82,S,S*.18,'#4b3a63',0);barra(c,0,Y-H/2-S*.012,S,S*.024,'#4cc4f0',0);barra(c,m-W/2,Y-H,W,H,col,S*.03);for(let i=1;i<5;i++)barra(c,m-W/2+W*i/5-S*.006,Y-H,S*.012,H,'#00000022',0);
+     K.forEach((k,i)=>bestia(c,k,m+(i-(K.length-1)/2)*S*.17,Y-H/2,S*.15,{sal:.03}));scritta(c,nome,m,S*.12,S*.12,{f:FD,col:'#ffffff'});scritta(c,`${l} metri × ${h}`,m,S*.22,px(.045),{col:C.g});bestia(c,'bi',S*.05,Y-S*.018,S*.04);scritta(c,'Tu',S*.05,Y+S*.05,px(.034),{fondo:'#ffffff'})}}
+   else{anello(c,{testo:'27',uni:'chilometri'});fascio(c,[[giro,.39]],C.t,'p');fascio(c,[[-giro,.39]],C.co,'p')}},
+  qui(){if(p!==6||!fatto)return null;const a=aria.find(a=>!a.via);return a?[a.x,a.y,1]:null},
+  tocca(x,y){if(p!==6||!fatto)return;const a=aria.filter(a=>!a.via).map(a=>[Math.hypot(a.x-x,a.y-y),a]).sort((a,b)=>a[0]-b[0])[0];if(a&&a[0]<.16)s.prendi(a[1])},
+  prendi(a){if(a.via||!fatto)return;a.via=1;nota(500+aria.filter(a=>a.via).length*90,.14);if(aria.every(a=>a.via)){t=0;s.via()}}};
+ const N=11,tappa=i=>{p=i;q=t=n=0;pallini(i,N)},tieni=async(i,testo,b,dopo,poi)=>{tappa(i);di(testo);await new Promise(r=>{fatto=r;pulsante(b)});pallini(i+1,N);t=0;di(dopo);await avanti(poi)};
+ sc=s;
+ await tieni(0,'Il <b>CERN</b> è un grande laboratorio vicino a Ginevra, tra Svizzera e Francia. Sopra ci sono prati e case. Il bello è sotto! <b>Tieni premuto</b> per scendere.','Scendi','Siamo <b>100 metri sottoterra</b>. Qui c’è un [[acc|acceleratore]]: un tubo dove corrono i protoni. La roccia sopra la testa ferma buona parte delle particelle che piovono dal cielo.');
+ await tieni(1,'Il tubo si chiude ad anello. Si chiama <b>LHC</b> ed è l’acceleratore più grande del mondo. <b>Tieni premuto</b> per fare un giro intero.','Fai il giro','<b>27 chilometri</b>! A piedi ci vogliono più di cinque ore. L’anello passa sotto due nazioni. I quattro punti colorati sono gli <b>esperimenti</b>: lì i protoni si scontrano.');
+ tappa(2);di('I protoni vengono da un gas, l’<b>idrogeno</b>. Non partono subito nell’anello grande: prima prendono la rincorsa in quelli piccoli. <b>Premi per mandarli avanti.</b>');
+ while(n<4){await scegli([['Al prossimo!',1]]);n++;nota(300+n*130,.25);scossa=.12;di(['','Dal <b>Linac4</b>, che è dritto, al <b>Booster</b>.','Ora il <b>PS</b>: è nato nel 1959 e lo usano ancora.','Poi l’<b>SPS</b>, lungo 7 chilometri. Qui nel 1983 hanno scoperto W e Z.','Eccoci nell’<b>LHC</b>! È come cambiare le marce in bicicletta: ogni anello dà più velocità.'][n])}
+ pallini(3,N);await avanti();
+ await tieni(3,'Niente corre più veloce della <b>luce</b>. Il protone può solo provare a raggiungerla. <b>Tieni premuto</b> per accelerare!','Accelera','Quasi! In un secondo resta indietro di <b>circa 3 metri</b> appena. A questa velocità fa il giro dell’anello <b>11.245 volte al secondo</b>. La luce però non la raggiunge mai.');
+ await tieni(4,'Per far curvare protoni così veloci servono magneti fortissimi, e funzionano solo al <b>grande freddo</b>. <b>Tieni premuto</b> per raffreddare.','Raffredda','<b>271 gradi sotto zero</b>: più freddo dello spazio tra le stelle! Così l’elettricità corre nei magneti senza nessun ostacolo. Si chiamano [[sup|superconduttori]].');
+ tappa(5);mag=0;di('Ops! Senza magneti il protone va dritto e sbatte contro il tubo. <b>Accendi i magneti</b> e guarda.');await avanti('Accendi i magneti');mag=1;t=0;suona.si();scossa=.2;pallini(6,N);
+ di('Ecco, ora curva! Lungo l’anello ci sono <b>1.232 magneti</b> così, i [[dip|dipoli]]. Ognuno è lungo 15 metri, più di un autobus. Nel gioco li accendi tu, nelle missioni 9 e 12.');await avanti();
+ tappa(6);aria=[[.3,.36],[.48,.62],[.62,.36],[.78,.6],[.92,.4],[.34,.64]].map(([x,y])=>({x,y}));di('Nel tubo non ci deve essere <b>aria</b>, se no i protoni ci sbattono contro. <b>Tocca le palline azzurre</b> per toglierla tutta.');
+ await new Promise(r=>{fatto=r;ctl.replaceChildren(...aria.map((a,i)=>tastiera('Aria '+(i+1),()=>s.prendi(a))))});pallini(7,N);di('Pulito! Dentro il tubo c’è il [[vuo|vuoto]]: quasi niente, come sulla Luna. Ora i protoni corrono liberi.');await avanti();
+ ev=scontro(['m','m','j']);
+ await tieni(7,'I protoni viaggiano in gruppi, i [[fas|fasci]]. Uno gira in un senso, uno nell’altro. In ogni gruppo ce ne sono circa <b>100 miliardi</b>! <b>Tieni premuto</b> per farli incontrare.','Scontra','Bum! Quasi tutti si mancano, ma qualcuno si scontra. L’energia diventa <b>creature nuove</b>, che schizzano via. Quando tutto va a pieno ritmo succede più di <b>un miliardo di volte al secondo</b>.');
+ tappa(8);di('Le creature nuove spariscono subito. Per vederle serve un [[riv|rivelatore]]: una <b>macchina fotografica gigante</b> a strati, come una cipolla. Guardalo tagliato a fetta. <b>Aggiungi gli strati!</b>');
+ while(n<4){await scegli([['Aggiungi uno strato',1]]);n++;nota(300+n*120,.25);di(['','Il <b>tracciatore</b> segna la strada, come le impronte sulla neve.','Lo strato <b>giallo</b> ferma elettroni e fotoni e misura la loro energia.','Lo strato <b>arancione</b> ferma i protoni e le altre creature fatte di quark.','Lo strato <b>viola</b> vede chi riesce ad attraversare tutto: i <b>muoni</b>.'][n])}
+ pallini(9,N);await avanti();di('Quel puntino in basso sei <b>tu</b>: il rivelatore più grande è alto 25 metri! Quando nelle missioni vedi questo cerchio colorato, ora sai che cos’è.');await avanti();
+ tappa(9);scelto=null;di('Attorno all’anello ci sono <b>quattro grandi esperimenti</b>. Ognuno ha il suo rivelatore. <b>Vai a trovarli tutti!</b>');
+ for(let E=[...ESPER];E.length;){const r=await scegli(E.map(e=>[e[0],e,'btn alt']));scelto=r;E=E.filter(e=>e!==r);suona.si();di(r[6])}
+ pallini(10,N);await avanti();
+ tappa(10);di('Adesso sai leggere il gioco: l’<b>anello</b> è il tunnel, le <b>scie</b> sono i fasci, il <b>cerchio a strati</b> è il rivelatore. L’ultima cosa: <b>l’LHC ora è spento</b>. Lo stanno potenziando, e dovrebbe ripartire verso la metà del 2030.');pallini(N,N);suona.gloria();await avanti('Torna allo zoo')}
+
+/* figure della sezione in home e delle parole nuove */
+Object.assign(FIG,{
+ sot(c,t){barra(c,0,0,300,200,'#bfe9ff',0);tondo(c,262,24,13,C.g);barra(c,0,52,300,10,C.ve,0);barra(c,0,62,300,138,'#a06b3d',0);for(const[x,f]of[[40,C.co],[78,C.a],[226,C.v]]){barra(c,x-11,32,22,21,'#fffaf0',1);c.fillStyle=f;c.beginPath();c.moveTo(x-16,33);c.lineTo(x,18);c.lineTo(x+16,33);c.fill()}for(let i=0;i<14;i++)tondo(c,i*67%300,74+i*29%66,2+i%3,'#00000022');barra(c,138,52,24,110,C.n,0);barra(c,0,146,300,44,'#4b3a63',0);barra(c,0,164,300,12,'#4cc4f0',0);
+  const u=fermo?1:liscia((t%5-.4)/2.4),y=44+u*112;barra(c,139,y-16,22,32,C.g,4);bestia(c,'bi',150,y,24);scritta(c,'100 m',210,108,20,{fondo:'#ffffff'})},
+ lun(c,t){barra(c,0,0,300,200,'#a6dd8c',0);mappa(c,150,100,230,{giro:fermo?1:t*.9});scritta(c,'27 km',150,100,26,{f:FD})},
+ idr(c,t){const n=fermo?3:t*.8%4|0,R=[[36,160,14],[84,146,24],[144,118,38],[236,94,56]];R.forEach(([x,y,r],i)=>tondo(c,x,y,r,null,i<=n?[C.a,C.co,C.ve2,C.v][i]:'#d8cdea',7));const[x,y,r]=R[n],a=t*(3+n);bestia(c,'p',x+r*Math.sin(a),y-r*Math.cos(a),34)},
+ vel(c,t){barra(c,0,0,300,200,C.n,0);for(let i=0;i<16;i++){const X=((i*47-(fermo?0:t*(160+i%4*60)))%340+340)%340-20;linea(c,[[X,i*31%200],[X+24,i*31%200]],'#7d55d6',2)}for(const[y,k,x,f]of[[62,'y',232,C.g],[140,'p',226+(fermo?0:Math.sin(t*3)*3),C.co]]){linea(c,[[0,y],[x-20,y]],f,7);bestia(c,k,x,y,66)}},
+ esp(c,t){barra(c,0,0,300,200,'#a6dd8c',0);mappa(c,150,100,250,{uno:ESPER[fermo?0:(t/1.2|0)%4][0]});ESPER.forEach(([n,a])=>scritta(c,n,150+52*Math.sin(a*TAU)*1.05,100-56*Math.cos(a*TAU),15,{fondo:'#ffffff'}))},
+ acc(c,t){tondo(c,150,100,72,null,C.v,26);tondo(c,150,100,72,null,'#7d55d6',4);barra(c,134,12,32,32,C.a,6);const a=fermo?1:t*2.2;bestia(c,'p',150+72*Math.sin(a),100-72*Math.cos(a),44)},
+ fas(c,t){barra(c,0,52,300,96,'#ffffff',0);for(const[y,g,f]of[[78,1,C.t2],[122,-1,C.co]])for(let k=0;k<3;k++){const X=((k*130+(fermo?20:t*90))%390)-45,x=g>0?X:300-X;for(let i=0;i<16;i++)tondo(c,x+17*Math.sqrt(i/16)*Math.cos(i*2.4)*1.3,y+12*Math.sqrt(i/16)*Math.sin(i*2.4),4,f)}},
+ sco(c,t){const u=t%3.2,d=Math.max(0,1-u/1.1);if(d>0)for(const g of[-1,1])bestia(c,'p',150+g*(26+110*d),100,62);else{const e=Math.min(1,(u-1.1)*1.2);scoppio(c,150,100,80*(1-e*.45),13,C.g);[['m',-1,-.6],['y',1,-.7],['u',-.9,.7],['e',1,.6]].forEach(([k,x,y])=>bestia(c,k,150+x*105*e,100+y*86*e,48))}},
+ riv(c,t){arancia(c,100,100,190,fermo?4:Math.min(4,1+(t%5)|0));bestia(c,'bi',230,142,74);scritta(c,'Clic!',232,66,24,{f:FD,fondo:C.g})},
+ sup(c,t){const a=fermo?1:dopo(t%5,.6,2.4);barra(c,0,0,300,200,a<.5?'#ffdcb8':'#bfe4fb',0);barra(c,20,74,260,52,a<.9?C.a:'#e9f8ff',26);for(let i=0;i<6;i++){const v=a<.9?18:120,x=24+((i*44+t*v)%252);scoppio(c,x,100,11,5,C.g);if(a<.9)tondo(c,x+16,100+(i%2?11:-11),6,C.n)}for(let i=0;i<7;i++)fiocco(c,24+i*42,i%2?38:164,11,a);scritta(c,a<.9?'Ostacoli':'Via libera!',150,i3(a),18,{fondo:'#ffffff'})},
+ vuo(c,t){barra(c,0,36,300,128,C.a,0);barra(c,0,50,300,100,'#ffffff',0);const a=fermo?1:dopo(t%5,.6,2);for(let i=0;i<7;i++)if(a<1){c.globalAlpha=1-a;const x=84+i*31,y=72+i*37%58-a*60;tondo(c,x-7,y,11,'#4cc4f0');tondo(c,x+7,y,11,'#7fd6f7')}c.globalAlpha=1;bestia(c,'p',a<1?42:42+(fermo?110:(t%5-2)*150%330),100,58)}});
+const i3=a=>a<.9?28:176;
+const VISITA=[['sot','Cento metri sottoterra','Vicino a Ginevra, sotto prati e case, tra Svizzera e Francia.'],['lun','Un anello di 27 chilometri','Si chiama LHC ed è il più grande del mondo. Nel gioco trovi anche anelli più piccoli.','3, 9 e 12'],['idr','La rincorsa','I protoni vengono dall’idrogeno e passano da anelli sempre più grandi.'],['vel','Quasi come la luce','I protoni arrivano al 99,999999% della velocità della luce.'],
+ ['sup','Più freddo dello spazio','I magneti lavorano a 271 gradi sotto zero, e così diventano fortissimi.','9 e 12'],['vuo','Un tubo senz’aria','Dentro c’è il vuoto: i protoni non devono sbattere contro niente.'],['riv','I rivelatori','Macchine fotografiche alte come palazzi, fatte a strati come una cipolla.','4, 7, 8 e 9'],['esp','Quattro esperimenti','ATLAS, CMS, ALICE e LHCb: ognuno cerca risposte diverse.']];
 /* ---- tela ---- */
 const cv=$('#cv'),X=cv.getContext('2d');let S=600;
 const FD='"Chango","Baloo 2",sans-serif',FN='"Baloo 2","Noto Sans",sans-serif';
@@ -490,8 +786,8 @@ addEventListener('keydown',e=>{const v=FRE[e.key];if(!v||!sc||$('#man').open||e.
 addEventListener('blur',()=>preme=false);
 
 /* ---- pannello: la guida parla, le parole sottolineate si toccano ---- */
-const ctl=$('#ctl'),di=t=>{$('#msg').innerHTML=t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g,'<button type="button" class="pa" data-g="$1">$2</button>');$('#def').hidden=true};
-$('#msg').onclick=e=>{const k=e.target.dataset?.g,d=$('#def');if(!k)return;if(!d.hidden&&d.dataset.g===k)return d.hidden=true;d.dataset.g=k;d.innerHTML=`<b>${GL[k][0]}.</b> ${GL[k][1]}`;d.hidden=false;d.scrollIntoView({block:'nearest'});suona.tic()};
+const ctl=$('#ctl'),di=t=>{$('#msg').innerHTML=t.replace(/\[\[(\w+)\|([^\]]+)\]\]/g,'<button type="button" class="pa" data-g="$1">$2</button>');$('#def').hidden=true;$('#def').replaceChildren()};
+$('#msg').onclick=e=>{const k=e.target.dataset?.g,d=$('#def');if(!k)return;if(!d.hidden&&d.dataset.g===k)return d.hidden=true;d.dataset.g=k;d.innerHTML=`<b>${GL[k][0]}.</b> ${GL[k][1]}`;d.prepend(telina(k));d.hidden=false;d.scrollIntoView({block:'nearest'});suona.tic()};
 const rimetti=i=>{if(i>=0)ctl.children[Math.min(i,ctl.children.length-1)]?.focus({preventScroll:true})},fuoco=()=>[...ctl.children].indexOf(document.activeElement);
 const tastiera=(t,f)=>tasto(t,'btn alt kb',f);/* compare solo a chi usa il tasto Tab */
 const tasto=(t,c,f)=>{const b=el('button',c||'btn',t);b.type='button';b.onclick=f;return b};
@@ -572,10 +868,10 @@ async function oro(){
  di('Ora un <b>neutrone</b>. La ricetta cambia: <b>un up e due down</b>.');await prova('ddu','un neutrone: un up e due down');pallini(2,3);
  di('Un neutrone! La sua carica è zero. Per fare un atomo manca chi gira attorno: l’<b>elettrone</b>.');await avanti('Aggiungi un elettrone');
  sc={bg:'#fff4cf',vai(){},disegna(c){const m=S/2,a=giro*1.6;for(let i=5;i;i--){c.globalAlpha=.16;tondo(c,m,m,S*(.1+i*.07),C.t)}c.globalAlpha=1;bestia(c,'p',m,m,S*.36);bestia(c,'e',m+S*.36*Math.cos(a),m+S*.36*Math.sin(a),S*.17)}};
- pallini(3,3);suona.si();di('Un protone al centro, un elettrone che gira: hai fatto un <b>atomo di idrogeno</b>, il più semplice di tutti.');await avanti('E gli altri 117?');
+ pallini(3,3);suona.si();di('Un protone al centro, un elettrone che gira: hai fatto un <b>atomo di idrogeno</b>, il più semplice di tutti. L’elettrone lo conoscerai nella prossima missione.');await avanti('E gli altri 117?');
  let n=0;sc={bg:'#fff4cf',vai(dt){const p=n|0;n=Math.min(118,n+dt*55);if((n|0)>p&&(n|0)%4===0)nota(260+n*6,.07,{v:.05})},disegna(c){const q=S/19;for(let Z=1;Z<=118;Z++){const[x,y]=posto(Z);barra(c,q*(x-.45),S*.32+q*(y-1)+(y>7?q*.4:0),q*.88,q*.88,Z<=n?[C.co,C.t,C.v,C.a][(x+y)%4]:'#f0dfa6',q*.2)}scritta(c,String(n|0),S/2,S*.17,S*.17,{f:FD})}};
- di('Oro, ferro, ossigeno: cambia solo quanti pezzi metti. <b>Tutti i 118 elementi</b> si fanno con up, down ed elettroni, tenuti insieme dai gluoni e dalla forza elettrica.');await avanti('Conoscile');
- for(const k of['u','d','e'])await scopri(k);
+ di('Oro, ferro, ossigeno: cambia solo quanti pezzi metti. <b>Tutti i 118 elementi</b> si fanno con up, down ed elettroni, tenuti insieme dai gluoni e dalla forza elettrica.');await avanti('Conosci up e down');
+ for(const k of['u','d'])await scopri(k);
 }
 
 /* ---- l'acceleratore: sotto terra, con le creature in corsa ---- */
@@ -613,7 +909,7 @@ function mira(){return new Promise(fatto=>{let t=0,fr=0,es='',st=0,sb=0;const s=
 async function ada(){
  sc={bg:'#ffe1e6',vai(){},disegna(c){const m=S/2;bestia(c,'e',m-S*.22,m,S*.4,{sal:.06});bestia(c,'ep',m+S*.22,m,S*.4,{specchio:1,sal:.06});linea(c,[[m,S*.2],[m,S*.8]],C.n,4,[3,14]);scritta(c,'Elettrone',m-S*.23,S*.78,px(.044));scritta(c,'Positrone',m+S*.23,S*.78,px(.044));scritta(c,'Carica −1',m-S*.23,S*.85,px(.036));scritta(c,'Carica +1',m+S*.23,S*.85,px(.036))}};
  di('L’elettrone ha un gemello al contrario: il <b>positrone</b>. Sono uguali, ma la carica è opposta. Il gemello è fatto di [[ant|antimateria]]. Che succede se si toccano?');await avanti();
- di('Facciamoli correre! Quando passano nella [[rad|cavità]] in alto prendono una spinta, come su un’altalena. <b>Premi «Spingi» quando vedi «Ora!»</b>');
+ di('Facciamoli correre in un [[acc|acceleratore]]! Quando passano nella [[rad|cavità]] in alto prendono una spinta, come su un’altalena. <b>Premi «Spingi» quando vedi «Ora!»</b>');
  await spinta({max:500,uni:'MeV per fascio',w0:2.2,w1:3.4,serve:6,chi:['e','ep']});
  /* l'annichilazione al rallentatore */
  di('Corrono fortissimo. Guarda al rallentatore…');ctl.replaceChildren();let t=0,bo=0;
@@ -635,7 +931,7 @@ async function chi(){let k=null,x=0,vis=1,par=[],ul=0;
    if(s.fer&&k!=='m')for(const[a,l]of par)linea(c,[[S*(st-.04),yy(st)],[S*(st-.04)+l*S*(k==='p'?.13:.09)*Math.cos(a),yy(st)+l*S*(k==='p'?.19:.11)*Math.sin(a)*1.6]],k==='p'?'#b3240a':'#a85f00',W*.55);
    if(!s.fer||vis)bestia(c,vis&&s.fer?FIRME[k][1]:'q',Math.min(S*.86,S*x-(k==='m'?0:S*.05)),yy(Math.min(x,1))-(s.fer&&vis?S*.03:0),S*(s.fer&&vis?.24:.13),{sal:s.fer&&vis?.08:0})}};
  sc=s;s.manda=q=>{k=q;x=0;vis=0;s.x=0;s.fer=0;ul=0;par=[]};s.svela=()=>vis=1;
- di('Le particelle sono troppo piccole per vederle. Ma lasciano impronte, come un gatto sulla neve! Il rivelatore ha quattro strati colorati: <b>guarda dove si ferma ognuna</b>.');await avanti('Via!');
+ di('Le particelle sono troppo piccole per vederle. Ma lasciano impronte, come un gatto sulla neve! Il [[riv|rivelatore]] ha quattro strati colorati: <b>guarda dove si ferma ognuna</b>.');await avanti('Via!');
  for(const q of['e','f','p','m']){s.manda(q);vis=1;di(`<b>${FIRME[q][0]}.</b> ${FIRME[q][3]}`);s.svela();await avanti(q==='m'?'Ora indovina':'Avanti')}
  const giri=['m','e','f','p'].sort(()=>Math.random()-.5);while(giri.length<4){const k=pick('efmp');if(k!==giri.at(-1))giri.push(k)}
  for(let i=0;i<giri.length;i++){const g=giri[i];pallini(i,giri.length);s.manda(g);di('Chi è passato? Guarda <b>se ci sono i puntini</b> e <b>in che colore si ferma</b>.');
@@ -655,7 +951,7 @@ async function nebbiaV(){let F=nebbia(3),cur=null,fatto=null,segno=null;
   freccia(a,b){cur=cur||[300,300];cur=[Math.max(0,Math.min(600,cur[0]+a*9)),Math.max(0,Math.min(600,cur[1]+b*9))]},
   qui:()=>s.gioca&&!fatto?[F.v[0]/600,F.v[1]/600]:null,tocca(x,y){if(fatto||!s.gioca)return;s.prova([x*600,y*600])},
   prova(p){if(Math.hypot(p[0]-F.v[0],p[1]-F.v[1])<58){cur=null;fatto=.01;suona.si();s.ok()}else{segno=p;suona.no();s.no()}}};
- carica(1);sc=s;di('Questa è una foto del 1947 rifatta da noi. Nella [[neb|camera a nebbia]] le particelle lasciano una scia, come gli aerei nel cielo. <b>Una scia è strana: ha la forma di una V sdraiata.</b>');await avanti('Cerca la V');
+ carica(1);sc=s;di('Questa è una foto famosa, pubblicata nel 1947 e rifatta da noi. Nella [[neb|camera a nebbia]] le particelle lasciano una scia, come gli aerei nel cielo. <b>Una scia è strana: ha la forma di una V sdraiata.</b>');await avanti('Cerca la V');
  const DOPO=['Trovata! Da sinistra arrivava una particella invisibile. Lì si è rotta in due, e i due pezzi hanno lasciato la V. Si dice che è [[dec|decaduta]].','Esatto! Un pezzo curva in su e l’altro in giù: hanno cariche opposte, e un magnete li piega da parti diverse.','Ancora lei! Vive meno di un battito di ciglia, ma per una particella così è tantissimo.'];
  for(let i=0;i<3;i++){pallini(i,3);carica([1,2,4][i]);s.gioca=1;di(i?'Un’altra foto, con più scie. <b>Tocca la punta della V.</b>':'La V sdraiata sembra un becco aperto: &lt;. <b>Tocca la sua punta</b>, dove le due scie si uniscono.');
   ctl.replaceChildren(tastiera('Controlla il punto',()=>{if(cur)s.prova(cur);else{cur=[300,300];di('Muovi il mirino con le frecce della tastiera, oppure tocca la foto.')}}));
@@ -711,12 +1007,12 @@ async function invisibile(){
  let nu=null,sb=0;const prova=()=>{if(!at)return;if(gap(dir,nu.a)<.32)s.ok();else{suona.no();if(++sb>1)aiuta();di('Non ancora: la pallina è rossa. Porta il fantasma <b>dalla parte opposta</b> alle frecce colorate.')}};
  s.qui=()=>at?[.5+.4*Math.cos(nu.a),.5+.4*Math.sin(nu.a)]:null;s.muovi=(x,y,g)=>{if(at&&g)dir=Math.atan2(y-.5,x-.5)};s.tocca=(x,y)=>s.muovi(x,y,1);s.lascia=prova;s.prova=prova;s.freccia=(a,b)=>{if(at)dir+=(a||b)*.08};
  s.gira=a=>dir=a;sc=s;di('Dopo uno scontro c’è una regola: <b>le frecce devono pareggiare</b>, come in un tiro alla fune finito pari. Se da una parte manca qualcosa, è scappato un <b>neutrino</b>: è invisibile, come un fantasma! [[pt|Perché pareggiano?]]');await avanti('Scontra i fasci');
- const giri=[['e','ne','Da una parte c’è un elettrone, dall’altra niente: manca un fantasma! <b>Trascinalo dalla parte opposta</b>, finché la pallina diventa verde.','Elettrone e neutrino elettronico nascono in coppia.'],['mj','nm','Qui le frecce sono due. Dove è scappato il fantasma? <b>Trascinalo finché la pallina diventa verde.</b>','Con il muone nasce il neutrino muonico.'],['xj','nt','L’ultimo. I fisici la chiamano [[mis|energia mancante]]. <b>Trascina il fantasma</b> finché la pallina diventa verde.','Con il tau nasce il neutrino tauonico.']];
+ const giri=[['e','ne','Da una parte c’è un elettrone, dall’altra niente: manca un fantasma! <b>Trascinalo dalla parte opposta</b>, finché la pallina diventa verde.','È il neutrino elettronico, che conosci già. Nasce in coppia con l’elettrone.'],['mj','nm','Qui le frecce sono due. Dove è scappato il fantasma? <b>Trascinalo finché la pallina diventa verde.</b>','Con il muone nasce il neutrino muonico.'],['xj','nt','L’ultimo. I fisici la chiamano [[mis|energia mancante]]. <b>Trascina il fantasma</b> finché la pallina diventa verde.','Con il tau nasce il neutrino tauonico.']];
  for(let i=0;i<3;i++){const[t,id,dom,dopo]=giri[i];pallini(i,3);K=id;at=null;s.mostra(scontro([...t],1));ctl.replaceChildren();di('…');await att(1.4);nu=s.ev.find(o=>o.k==='n');dir=nu.a+pick([1,-1])*rnd(1.5,2.6);di(dom);at=1;
   sb=0;await new Promise(r=>{s.ok=r;ctl.replaceChildren(tastiera('È scappato di qui',prova))});
   at=null;s.nu=1;pallini(i+1,3);suona.si();nota(1760,.6,{v:.07});di(`<b>Trovato!</b> Ora è tutto pari. ${dopo}`);await avanti()}
  pallini(3,3);di('Tre fantasmi diversi, uno per ogni compagno. E tutti nati dalla stessa creatura, che si era appena rotta: il <b>bosone W</b>.');await avanti('Conoscili tutti');
- for(const k of['W','ne','nm','nt'])await scopri(k);
+ for(const k of['W','nm','nt'])await scopri(k);
 }
 const punta=(c,x,y,a,l)=>{c.beginPath();c.moveTo(x+l*Math.cos(a),y+l*Math.sin(a));c.lineTo(x+l*.7*Math.cos(a+2.1),y+l*.7*Math.sin(a+2.1));c.lineTo(x+l*.7*Math.cos(a-2.1),y+l*.7*Math.sin(a-2.1));c.fill()};
 /* 8 e 10: istogramma. Tieni premuto per fare collisioni, poi tocca il picco */
@@ -799,9 +1095,9 @@ async function squadra(){let p=0,ok=0,t=0;const neve=Array.from({length:60},()=>
  p=5;suona.si();di('Gli atomi si uniscono tra loro: due di <b>idrogeno</b> e uno di <b>ossigeno</b> fanno l’<b>acqua</b>. Con altri atomi si fanno sassi, gatti, gelati e anche te!');await avanti('E gli altri dello zoo?');
  p=6;di('Queste creature sono <b>cugine più pesanti</b>: durano un attimo e poi si trasformano in quelle leggere. Subito dopo il Big Bang erano dappertutto. Oggi nascono negli scontri.');await avanti('Torna allo zoo');
 }
-const GIOCA=[null,oro,ada,chi,nebbiaV,
+const GIOCA=[null,oro,thomson,ada,chi,nebbiaV,reattore,
  async()=>{await caccia('ta','Un elettrone e un muone',{intro:'Ci sono troppi scontri per tenerli tutti: bisogna scegliere. Chi sceglie si chiama [[tri|trigger]], e oggi sei tu! Cerchiamo questa foto: <b>un elettrone</b> (riga corta) e <b>un muone</b> (riga lunga, arriva al viola).',tempo:15,regola:'Ci sono <b>solo un elettrone e un muone</b>? Salva. C’è altro? Scarta.',bene:'Sai chi c’era dietro? Due <b>tau</b>! Si sono rotti subito: uno è diventato un elettrone, l’altro un muone. Il resto se lo sono portato via i neutrini, invisibili.',fine:'Conosci il tau'});await scopri('ta')},
- getti,invisibile,massoni,bilancia,higgs,null,squadra];
+ getti,invisibile,massoni,bilancia,higgs,libero,squadra,film,visita];
 
 /* ================= LO ZOO ================= */
 function conteggio(){$('#conto').textContent=sv.f.length+' su 17'}
@@ -811,30 +1107,40 @@ const POSTI={H:[75,63,15.5,74,64,25],y:[57,24,8,87,45,17,1],ne:[43,62,5.2,11,50,
 const goccia=`<path d="M0 -84C16 -44 60 -14 60 26C60 62 32 84 0 84S-60 62 -60 26C-60 -14 -16 -44 0 -84Z" fill="#4cc4f0"/>`+occhi(0,14,13)+bocca(0,38,13,'ride');
 function casa(){$('#sqt').querySelectorAll('div').forEach(d=>d.remove());
  const z=$('#zoo');z.querySelectorAll('.cr').forEach(b=>b.remove());Object.entries(POSTI).forEach(([k,[x,y,s,a,b,c,v]],i)=>{const si=ha(k),p=PZ[k],e=el('button',`cr${si?' si':' ombra'}${v?' vola':''}`,`<span class="om"></span>${crea(k)}${si?`<b>${p.n.replace(/^(Quark|Bosone) (di )?/,'').replace(/^./,q=>q.toUpperCase())}</b>`:'<b aria-hidden="true">?</b>'}`);e.type='button';e.style.cssText=`--x:${x};--y:${y};--s:${s};--mx:${a};--my:${b};--ms:${c};--i:${i}`;e.setAttribute('aria-label',si?p.n:`${p.n}, da trovare nella missione ${p.m}`);e.onclick=()=>si?scopri(k,false):location.hash='m'+p.m;z.append(e)});
+ if(sv.np.trim()){const e=el('button','cr si vola',`<span class="om"></span>${svg(libera(sv.cr))}<b>${esc(sv.np.trim())}</b>`);e.type='button';e.style.cssText='--x:66;--y:73;--s:9;--mx:63;--my:36;--ms:17;--i:3';e.setAttribute('aria-label',`Particella 18: ${sv.np.trim()}`);e.onclick=()=>location.hash='fine';z.append(e)}
+ if(!$('#film').children.length)$('#film').append(...FILM.map(([k,w,t,d])=>el('li','',`${k==='p'?`<div>${crea('p')+crea('nn')}</div>`:`<div>${crea(k)}</div>`}<b>${w}</b><h3>${t}</h3><p>${d}</p>`)));
+ if(!$('#visita').children.length)$('#visita').append(...VISITA.map(([k,h,d,m])=>{const e=el('li');e.append(telina(k),el('h3','',h),el('p','',d));if(m)e.append(el('p','ng','Nel gioco: missioni '+m));return e}));
+ if(!$('#anteprima').children.length)$('#anteprima').append(...['ann','cnf','cam'].map(telina));
  const pr=prossima(),v=$('#via');v.textContent=!pr?'La numero 18 tocca a te':pr===1?'Prima missione':'Missione '+pr;v.href=pr?'#m'+pr:'#fine';
  {const fig=[['u','g','d'],['p','nn'],['p','y','e']].map(v=>v.map(crea).join(''));fig.push(svg(goccia));fig.forEach((f,i)=>$('#sqt').children[i].prepend(el('div','',f)))}$('#mis').innerHTML=MIS.map(([t,w,f,c],i)=>{const ok=fatta(i+1),o=i+1===pr,F=f.split(' ');return`<li><a href="#m${i+1}" class="${o?'ora':''}" style="--c:${c}"><span class="n">${i+1}</span><div class="fg${F.length>1?' q':''}">${F.slice(0,3).map(k=>ha(k)?crea(k):`<span class="ombra">${crea(k)}</span>`).join('')}</div><div><h3>${t}</h3><small>${w}</small></div><span class="st">${ok?'Fatta':o?'Tocca a te':'Gioca'}</span></a></li>`}).join('');
  const riga=(...k)=>k,n=sv.np.trim(),T=[...['Prima','Seconda','Terza','','Forze','Higgs'].map(t=>el('span','gen',t)),...riga('u','c','t','','g','H','d','s','b','','y','e','m','ta','','Z','18','ne','nm','nt','','W').map(k=>{if(!k)return el('span');
   if(k==='18'){const b=el('button','cell x H',(n?svg(libera(sv.cr)):`<span class="sy">18?</span>`)+`<small>${n?esc(n):'Ancora da trovare'}</small>`);b.type='button';b.setAttribute('aria-label',n?`Particella 18: ${n}`:'Particella 18, ancora da trovare');b.onclick=()=>location.hash='fine';return b}
   const p=PZ[k],si=ha(k),b=el('button',`cell ${k==='H'?'H':''}${si?' si':' ombra'}`,`<span><span class="sy">${p.s}</span><small>${si?p.n.replace(/^(Quark|Bosone) (di )?/,'').replace(/^./,q=>q.toUpperCase()):'Missione '+p.m}</small></span>${crea(k)}`);b.type='button';b.style.setProperty('--f',COL[p.g]);b.setAttribute('aria-label',si?p.n:`${p.n}, da trovare nella missione ${p.m}`);b.onclick=()=>si?scopri(k,false):location.hash='m'+p.m;return b})];
- $('#tab').replaceChildren(...T);$('#gls').innerHTML=Object.values(GL).sort((a,b)=>a[0].localeCompare(b[0])).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');nuove=[];conteggio()}
+ $('#tab').replaceChildren(...T);nuove=[];conteggio()}
 /* ---- la creatura numero 18 ---- */
-function targa(){const n=sv.np.trim(),c=sv.nm.trim();$('#di').innerHTML=`<div class="salta">${svg(libera(sv.cr))}</div><p>${n?esc(n):'Ancora senza nome'}</p><small>${c?'Scoperta da '+esc(c):''}</small>`;
- for(const[id,k,N]of[['fo','f',FORME.length],['co','c',TINTE.length],['oc','o',3]]){const F=$('#'+id),q=[...F.querySelectorAll('button')];
-  if(!q.length)F.append(...Array.from({length:N},(_,i)=>{const b=tasto('','sc',()=>{sv.cr[k]=i;salva();suona.tic();targa()});b.setAttribute('aria-label',`${F.querySelector('legend').textContent} ${i+1}`);return b}));
-  [...F.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-pressed',sv.cr[k]===i);b.innerHTML=k==='o'?String(i+1):svg(corpo(FORME[k==='f'?i:0],...TINTE[k==='c'?i:sv.cr.c]))})}}
+let pezzo=0;
+function targa(){const n=sv.np.trim(),c=sv.nm.trim(),cr=sv.cr,fu=document.activeElement,io=fu?.closest?.('#linguette,#opz'),q=io&&[...io.children].indexOf(fu);
+ $('#di').innerHTML=`<div class="salta">${svg(libera(cr))}</div><div class="nome"><p>${n?esc(n):'Ancora senza nome'}</p><small>${c?'Scoperta da '+esc(c):''}</small><dl>${PEZZI.slice(9).map(([k,t,v])=>`<div><dt>${t}</dt><dd>${v[cr[k]]}</dd></div>`).join('')}</dl></div>`;
+ $('#linguette').replaceChildren(...PEZZI.map(([,t],i)=>{const b=tasto(t,'lin',()=>{pezzo=i;suona.tic();targa()});b.setAttribute('aria-pressed',i===pezzo);return b}));
+ const[k,t,N]=PEZZI[pezzo];$('#opz').classList.toggle('lunghe',k==='m'||k==='w');$('#opz').replaceChildren(...Array.from({length:quantiP(N)},(_,i)=>{const b=tasto(Array.isArray(N)?N[i]:svg(libera({...cr,[k]:i,m:2})),'sc',()=>{cr[k]=i;salva();suona.tic();targa()});b.setAttribute('aria-pressed',cr[k]===i);if(!Array.isArray(N))b.setAttribute('aria-label',`${t} ${i+1}`);return b}));
+ if(io)io.children[q]?.focus({preventScroll:true})}
+$('#caso').onclick=()=>{for(const[k,,N]of PEZZI)sv.cr[k]=Math.random()*quantiP(N)|0;salva();suona.si();targa()};
 for(const k of['np','nm']){const i=$('#'+k);i.value=sv[k];i.oninput=()=>{sv[k]=i.value;salva();targa()}}
 
 /* ---- strada ---- */
-async function strada(){const h=location.hash.slice(1),m=/^m(\d+)$/.exec(h),n=m&&+m[1]>=1&&+m[1]<=10?+m[1]:h==='libero'?11:h==='squadra'?12:0,io=++vivo;
+async function strada(){const h=location.hash.slice(1),m=/^m(\d+)$/.exec(h),n=m&&+m[1]>=1&&+m[1]<=12?+m[1]:{libero:13,squadra:14,bigbang:15,cern:16}[h]||0,io=++vivo;
  sc=null;attese=[];preme=frecce=false;scossa=0;if(ac)motore(null);if($('#man').open){$('#man').onclose=null;$('#man').close()}
- $('#casa').hidden=!!n||h==='fine';$('#play').hidden=!n;$('#fine').hidden=h!=='fine';$('#esci').hidden=!n&&h!=='fine';$('#aiu').hidden=!n||n===11;$('#conto').hidden=!!n;ozio=aiu=0;$('#lingua').hidden=!$('#esci').hidden;document.querySelector('footer').hidden=!!n;scrollTo(0,0);
- const M=n===11?['Collisioni libere','Scegli tu l’energia','','#c3aaf3','#9a76e0']:n===12?['La squadra della materia','Chi fa che cosa?','','#ffe694','#ffcb2e']:n?MIS[n-1]:['','','','#ffcb2e','#f5b40f'];document.body.style.setProperty('--mondo',M[3]);document.body.style.setProperty('--colle',M[4]);
+ const pag=h==='fine'||h==='parole';$('#casa').hidden=!!n||pag;$('#parole').hidden=h!=='parole';$('#play').hidden=!n;$('#fine').hidden=h!=='fine';$('#esci').hidden=!n&&!pag;tono=[0,2,-3,5,-2][n%5];if(mg)mg.gain.setTargetAtTime(n?.5:.8,ac.currentTime,.4);$('#aiu').hidden=!n||n===13;$('#conto').hidden=!!n;ozio=aiu=0;$('#lingua').hidden=!$('#esci').hidden;document.querySelector('footer').hidden=!!n;scrollTo(0,0);
+ const M=n===13?['Collisioni libere','Scegli tu l’energia','','#c3aaf3','#9a76e0']:n===14?['La squadra della materia','Chi fa che cosa?','','#ffe694','#ffcb2e']:n===15?['Il film dell’universo','Dal Big Bang a te','','#b59cf0','#8f6ce0']:n===16?['Visita al CERN','Cento metri sottoterra','','#9adcf8','#63bfe8']:n?MIS[n-1]:['','','','#ffcb2e','#f5b40f'];document.body.style.setProperty('--mondo',M[3]);document.body.style.setProperty('--colle',M[4]);
  if(n){$('#mt').textContent=M[0];$('#mw').textContent=M[1];pallini(0,0);ricercato();ctl.replaceChildren();di('');$('#dice').querySelector('svg')?.remove();$('#dice').insertAdjacentHTML('afterbegin',crea('e'));$('#mt').focus({preventScroll:true});
   sc={disegna(){}};if(!corre){corre=1;prec=performance.now();requestAnimationFrame(passo)}
-  if(n===11)return libero();await GIOCA[n]();if(io!==vivo)return;location.hash=!prossima()&&n===10?'fine':''}
- else if(h==='fine'){targa();$('#fine h1').focus({preventScroll:true})}else casa()}
+  if(n===13)return libero();await GIOCA[n]();if(io!==vivo)return;location.hash=!prossima()&&n===12?'fine':''}
+ else if(h==='parole'){parole();$('#parole h1').focus({preventScroll:true})}else if(h==='fine'){targa();$('#fine h1').focus({preventScroll:true})}else casa()}
 $('#snd').onclick=()=>{sv.snd=!sv.snd;if(!sv.snd&&ac)motore(null);salva();suoni()};
-const suoni=()=>{$('#snd').textContent=sv.snd?'Suoni sì':'Suoni no';$('#snd').setAttribute('aria-pressed',sv.snd)};
+$('#mus').onclick=()=>{sv.mus=!sv.mus;salva();musica();suoni()};
+const suoni=()=>{$('#snd').setAttribute('aria-pressed',sv.snd);$('#mus').setAttribute('aria-pressed',sv.mus)};
+/* sui telefoni bassi il pulsante nuovo resta sempre in vista */
+new MutationObserver(()=>ctl.lastElementChild&&!$('#play').hidden&&ctl.scrollIntoView({block:'nearest'})).observe(ctl,{childList:true});
 /* i font e le creature servono anche alla tela */
 for(const f of['400 40px Chango','700 20px "Baloo 2"'])document.fonts?.load(f).catch(()=>{});document.fonts?.load('900 40px "Noto Sans"','γμτνψ').catch(()=>{});
 for(const k in ZOO)bestia(X,k,0,0,0);

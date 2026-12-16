@@ -17,12 +17,6 @@ PAIRS = '''
 <title>Lo zoo delle particelle</title>
 <title>The Particle Zoo</title>
 
-Gioco educativo sul Modello Standard e sugli acceleratori di particelle, per bambini e curiosi. Le 17 particelle elementari sono creature da trovare in uno zoo colorato, con dieci missioni diverse: si entra in un anello d’oro fino ai quark, si spingono elettroni e positroni in un anello, si leggono i segnali di un rivelatore, si cerca una V in una camera a nebbia, si fa il trigger, si contano i getti, si trovano picchi di massa fino al bosone di Higgs. Con glossario e tabella.
-An educational game about the Standard Model and particle accelerators, for kids and curious minds. The 17 elementary particles are creatures to find in a colourful zoo, with ten different missions: zoom into a gold ring down to the quarks, push electrons and positrons around a ring, read the signals of a detector, look for a V in a cloud chamber, be the trigger, count the jets, find mass peaks up to the Higgs boson. With a glossary and the full table.
-
-Dieci missioni per trovare le 17 particelle elementari, dal quark up al bosone di Higgs: ogni particella è una creatura, ogni missione è una scoperta vera.
-Ten missions to find the 17 elementary particles, from the up quark to the Higgs boson: every particle is a creature, every mission is a real discovery.
-
 content="Imparare giocando"
 content="Learning by playing"
 
@@ -56,9 +50,6 @@ href="#">The Particle Zoo</a>
 0 su 17</span>
 0 of 17</span>
 
-aria-pressed="true">Suoni sì</button>
-aria-pressed="true">Sound on</button>
-
 href="https://mariomele.github.io/edu/particelle/en/" lang="en" hreflang="en" aria-label="English">EN</a>
 href="https://mariomele.github.io/edu/particelle/" lang="it" hreflang="it" aria-label="Italiano">IT</a>
 
@@ -76,9 +67,6 @@ They are the elementary particles: everything you touch is made of them.
 
 href="#m1">Prima missione</a>
 href="#m1">First mission</a>
-
-Dieci missioni, dieci scoperte vere
-Ten missions, ten real discoveries
 
 Ogni missione è ispirata a un esperimento reale: il luogo e l’anno sono quelli giusti.
 Every mission is inspired by a real experiment: the place and the year are the true ones.
@@ -98,9 +86,6 @@ Every mission is inspired by a real experiment: the place and the year are the t
 </i>Bosone di Higgs</span>
 </i>Higgs boson</span>
 
-<h2>Le parole dei fisici</h2><p>Sono le stesse che si usano al CERN.</p>
-<h2>The physicists’ words</h2><p>The same ones they use at CERN.</p>
-
 aria-label="La scena della missione"
 aria-label="The mission scene"
 
@@ -109,15 +94,6 @@ Number 18 is up to you</h1>
 
 Con 17 particelle si spiega tutta la materia che conosciamo, dalle stelle ai calzini. Ma è solo il 5% circa dell’universo. Come sarà la prossima creatura?
 With 17 particles we can explain all the matter we know, from stars to socks. But that is only about 5% of the universe. What will the next creature look like?
-
-<legend>Corpo</legend>
-<legend>Body</legend>
-
-<legend>Colore</legend>
-<legend>Colour</legend>
-
-<legend>Occhi</legend>
-<legend>Eyes</legend>
 
 Come si chiama?<input
 What is it called?<input
@@ -329,8 +305,8 @@ Stanford, 1968. They discovered me together with up, inside protons.
 Le mie particelle vivevano molto più del previsto e nessuno capiva perché. Così le chiamarono strane.
 My particles lived much longer than expected and nobody knew why. So they called them strange.
 
-Manchester, 1947. George Rochester e Clifford Butler fotografarono una V in una camera a nebbia.
-Manchester, 1947. George Rochester and Clifford Butler photographed a V in a cloud chamber.
+Manchester, 1947. George Rochester e Clifford Butler pubblicarono la foto di una V in una camera a nebbia.
+Manchester, 1947. George Rochester and Clifford Butler published the photo of a V in a cloud chamber.
 
 Dentro le particelle che formo faccio un passetto di qualche millimetro, poi decado. Così i rivelatori mi riconoscono.
 Inside the particles I form I take a little step of a few millimetres, then I decay. That is how detectors recognise me.
@@ -590,9 +566,6 @@ Add an electron
 E gli altri 117?
 And the other 117?
 
-avanti('Conoscile')
-avanti('Meet them')
-
 toLocaleString('it-IT'
 toLocaleString('en-GB'
 
@@ -695,9 +668,6 @@ avanti('Next one')
 avanti('Scontra i fasci')
 avanti('Collide the beams')
 
-Elettrone e neutrino elettronico nascono in coppia.
-Electron and electron neutrino are born as a pair.
-
 Con il muone nasce il neutrino muonico.
 With the muon comes the muon neutrino.
 
@@ -796,9 +766,6 @@ ${ok?'Done':o?'Your turn':'Play'}
 
 ['Collisioni libere','Scegli tu l’energia'
 ['Free collisions','You choose the energy'
-
-sv.snd?'Suoni sì':'Suoni no'
-sv.snd?'Sound on':'Sound off'
 
 hidden>Aiuto</button>
 hidden>Help</button>
@@ -950,9 +917,6 @@ fuori?'Press!':preme?'Good!':'Escaping…'
 L’elettrone ha un gemello al contrario: il <b>positrone</b>. Sono uguali, ma la carica è opposta. Il gemello è fatto di [[ant|antimateria]]. Che succede se si toccano?
 The electron has an opposite twin: the <b>positron</b>. They are the same, but the charge is opposite. The twin is made of [[ant|antimatter]]. What happens if they touch?
 
-Facciamoli correre! Quando passano nella [[rad|cavità]] in alto prendono una spinta, come su un’altalena. <b>Premi «Spingi» quando vedi «Ora!»</b>
-Let’s make them run! When they pass through the [[rad|cavity]] at the top they get a push, like on a swing. <b>Press “Push” when you see “Now!”</b>
-
 Corrono fortissimo. Guarda al rallentatore…
 They are running super fast. Watch in slow motion…
 
@@ -971,9 +935,6 @@ It leaves red dots and stops in the <b>orange layer</b>.
 Attraversa tutto e arriva <b>fino al viola</b>.
 It goes through everything and reaches <b>the purple</b>.
 
-Le particelle sono troppo piccole per vederle. Ma lasciano impronte, come un gatto sulla neve! Il rivelatore ha quattro strati colorati: <b>guarda dove si ferma ognuna</b>.
-Particles are too small to see. But they leave footprints, like a cat in the snow! The detector has four coloured layers: <b>watch where each one stops</b>.
-
 Chi è passato? Guarda <b>se ci sono i puntini</b> e <b>in che colore si ferma</b>.
 Who went by? Look <b>for dots</b> and <b>at the colour where it stops</b>.
 
@@ -986,8 +947,8 @@ Who went by? Look <b>for dots</b> and <b>at the colour where it stops</b>.
 Che occhio! Il <b>muone</b> è quello che arriva più lontano. Ne piovono dal cielo: uno attraversa la tua mano circa ogni secondo, e non senti niente.
 Sharp eyes! The <b>muon</b> is the one that goes furthest. They rain from the sky: one passes through your hand about every second, and you feel nothing.
 
-Questa è una foto del 1947 rifatta da noi. Nella [[neb|camera a nebbia]] le particelle lasciano una scia, come gli aerei nel cielo. <b>Una scia è strana: ha la forma di una V sdraiata.</b>
-This is a 1947 photo, redrawn by us. In a [[neb|cloud chamber]] particles leave a trail, like planes in the sky. <b>One trail is odd: it looks like a V lying down.</b>
+Questa è una foto famosa, pubblicata nel 1947 e rifatta da noi. Nella [[neb|camera a nebbia]] le particelle lasciano una scia, come gli aerei nel cielo. <b>Una scia è strana: ha la forma di una V sdraiata.</b>
+This is a famous photo, published in 1947 and redrawn by us. In a [[neb|cloud chamber]] particles leave a trail, like planes in the sky. <b>One trail is odd: it looks like a V lying down.</b>
 
 Trovata! Da sinistra arrivava una particella invisibile. Lì si è rotta in due, e i due pezzi hanno lasciato la V. Si dice che è [[dec|decaduta]].
 Found it! An invisible particle was coming from the left. There it broke in two, and the two pieces left the V. We say it [[dec|decayed]].
@@ -1258,6 +1219,606 @@ Back to the zoo
 
 ['La squadra della materia','Chi fa che cosa?'
 ['The matter team','Who does what?'
+
+con dodici missioni diverse: si entra
+with twelve different missions: zoom
+
+aria-label="Musica"
+aria-label="Music"
+
+<span>Musica</span>
+<span>Music</span>
+
+aria-label="Suoni"
+aria-label="Sounds"
+
+<span>Suoni</span>
+<span>Sounds</span>
+
+Dodici missioni, dodici scoperte vere
+Twelve missions, twelve real discoveries
+
+Come è nato il mondo
+How the world was born
+
+Dal Big Bang fino a te, in otto passi. I primi elementi sono nati in pochi minuti, gli altri nelle stelle.
+From the Big Bang to you, in eight steps. The first elements were born in a few minutes, the others in the stars.
+
+Guarda nascere l’universo
+Watch the universe begin
+
+Apri il dizionario
+Open the dictionary
+
+Sono le stesse che si usano al CERN. Guarda la figura, poi leggi.
+They are the same ones used at CERN. Look at the picture, then read.
+
+aria-label="Che cosa vuoi cambiare"
+aria-label="What do you want to change"
+
+aria-label="Scelte"
+aria-label="Choices"
+
+Sorprendimi
+Surprise me
+
+'Il raggio misterioso'
+'The mystery ray'
+
+'Due lampi'
+'Two flashes'
+
+'13,8 miliardi di anni fa','Il Big Bang','L’universo comincia caldissimo. Dentro c’è una zuppa di tutte le creature dello zoo.'
+'13.8 billion years ago','The Big Bang','The universe begins incredibly hot. Inside is a soup of all the creatures in the zoo.'
+
+'Una frazione di secondo dopo','I quark si abbracciano','Si raffredda un po’ e i quark si uniscono a tre a tre: ecco protoni e neutroni.'
+'A split second later','The quarks hug','It cools down a little and the quarks join up in threes: here are protons and neutrons.'
+
+'Nei primi minuti','I primi nuclei','Protoni e neutroni si stringono: nasce l’elio, con un pizzico di litio. I protoni rimasti soli sono idrogeno.'
+'In the first minutes','The first nuclei','Protons and neutrons squeeze together: helium is born, with a pinch of lithium. The protons left alone are hydrogen.'
+
+'380.000 anni dopo','I primi atomi','Gli elettroni si fermano attorno ai nuclei. La nebbia sparisce e la luce parte.'
+'380,000 years later','The first atoms','Electrons settle around the nuclei. The fog clears and light sets off.'
+
+'Oltre 100 milioni di anni dopo','Le prime stelle','La gravità raduna il gas, che si stringe e si accende.'
+'Over 100 million years later','The first stars','Gravity gathers the gas, which squeezes together and lights up.'
+
+'Quando muoiono le stelle','Nuovi elementi','Le stelle grandi fabbricano carbonio, ossigeno e ferro. Quando esplodono li spargono nello spazio.'
+'When stars die','New elements','Big stars make carbon, oxygen and iron. When they explode they scatter them through space.'
+
+'Circa 4,6 miliardi di anni fa','Il Sole e la Terra','Da una nuvola di gas e polvere di stelle nascono il Sole, la Terra e gli altri pianeti.'
+'About 4.6 billion years ago','The Sun and the Earth','The Sun, the Earth and the other planets are born from a cloud of gas and stardust.'
+
+'Oggi','Tu','L’idrogeno che hai dentro viene dal Big Bang, quasi tutto il resto dalle stelle.'
+'Today','You','The hydrogen inside you comes from the Big Bang, almost everything else from the stars.'
+
+['f','Corpo'
+['f','Body'
+
+['c','Colore'
+['c','Colour'
+
+['p','Pelle'
+['p','Skin'
+
+['o','Occhi'
+['o','Eyes'
+
+['e','Sguardo'
+['e','Look'
+
+['b','Bocca'
+['b','Mouth'
+
+['t','Testa'
+['t','Head'
+
+['z','Zampe'
+['z','Legs'
+
+['a','Accessori'
+['a','Extras'
+
+'Massa',['Più leggera di un elettrone','Come un protone','Come un atomo d’oro','Più pesante del top']
+'Mass',['Lighter than an electron','Like a proton','Like a gold atom','Heavier than the top']
+
+['q','Carica'
+['q','Charge'
+
+'Superpotere',['Tiene insieme le galassie','Attraversa i muri','Rimbalza sulla luce','Diventa invisibile','Balla quando è felice','Fa ridere gli elettroni']
+'Superpower',['Holds galaxies together','Walks through walls','Bounces off light','Turns invisible','Dances when happy','Makes electrons laugh']
+
+Nel 1897 il fisico Thomson studia un raggio misterioso dentro un tubo di vetro quasi senza aria. Di che cosa è fatto? Proviamo a <b>piegarlo</b>!
+In 1897 the physicist Thomson studies a mystery ray inside a glass tube with almost no air. What is it made of? Let’s try to <b>bend</b> it!
+
+Accendi il raggio
+Switch on the ray
+
+Un altro bersaglio. <b>Porta il raggio sulla stella.</b>
+Another target. <b>Bring the ray to the star.</b>
+
+<b>Trascina il dito su e giù</b> sul disegno: il raggio si piega. Portalo sulla stella.
+<b>Drag your finger up and down</b> on the picture: the ray bends. Bring it to the star.
+
+Guarda bene: il raggio si piega sempre verso la piastra con il segno <b>+</b>. Il + attira chi ha la carica opposta. <b>Che carica ha il raggio?</b>
+Look closely: the ray always bends towards the plate with the <b>+</b> sign. The + attracts whatever has the opposite charge. <b>What charge does the ray have?</b>
+
+'Positiva, +'
+'Positive, +'
+
+'Negativa, −'
+'Negative, −'
+
+'Nessuna'
+'None'
+
+Due cariche uguali si respingono: il raggio scapperebbe dal +. <b>E allora?</b>
+Two equal charges push each other away: the ray would run from the +. <b>So what is it?</b>
+
+Senza carica andrebbe dritto, e invece si piega. <b>E allora?</b>
+With no charge it would go straight, but it bends. <b>So what is it?</b>
+
+Giusto, negativa! Il raggio è fatto di <b>elettroni</b>. Sono leggerissimi: ne servono circa <b>1.836</b> per pesare come un protone. Thomson capì che gli atomi hanno dei pezzi dentro.
+Right, negative! The ray is made of <b>electrons</b>. They are super light: it takes about <b>1,836</b> of them to weigh as much as a proton. Thomson realised that atoms have pieces inside.
+
+Conosci l’elettrone
+Meet the electron
+
+Qui il lampo è <b>uno solo</b>: non era un neutrino. Cerca dove ne vedi due, giallo e poi azzurro.
+There is <b>only one</b> flash here: that was no neutrino. Look for a spot with two, yellow and then blue.
+
+Un reattore nucleare sforna tantissimi <b>neutrini</b>. Sono come fantasmi: attraversano i muri, la Terra e anche te. Come si fa a prenderne uno?
+A nuclear reactor churns out loads of <b>neutrinos</b>. They are like ghosts: they go through walls, the Earth and even you. How do you catch one?
+
+Reines e Cowan misero delle vasche d’acqua vicino al reattore. Quasi tutti i fantasmi passano dritti. Ogni tanto però uno <b>urta un protone</b>, e si vedono <b>due lampi</b>.
+Reines and Cowan put water tanks near the reactor. Almost all the ghosts go straight through. But every now and then one <b>hits a proton</b>, and you see <b>two flashes</b>.
+
+Guarda la vasca
+Watch the tank
+
+Adesso i lampi sono di più. <b>Tocca dove ne vedi due</b>, giallo e poi azzurro.
+Now there are more flashes. <b>Tap where you see two</b>, yellow and then blue.
+
+Un lampo solo non conta. <b>Tocca il punto dove ne vedi due</b>: prima giallo, poi azzurro.
+A single flash doesn’t count. <b>Tap the spot where you see two</b>: first yellow, then blue.
+
+tastiera('Punto '
+tastiera('Spot '
+
+<b>Preso!</b> Il neutrino ha urtato un protone, e sono nati un <b>neutrone</b> e un <b>positrone</b>.
+<b>Got it!</b> The neutrino hit a proton, and a <b>neutron</b> and a <b>positron</b> were born.
+
+Un altro! Il lampo giallo lo fa il positrone. Quello azzurro il neutrone, un attimo dopo.
+Another one! The positron makes the yellow flash. The neutron makes the blue one, a moment later.
+
+Tre su tre! Nel loro esperimento ne vedevano solo <b>circa tre all’ora</b>.
+Three out of three! In their experiment they saw only <b>about three an hour</b>.
+
+'Il prossimo':'Conosci il neutrino'
+'Next one':'Meet the neutrino'
+
+'Idrogeno'
+'Hydrogen'
+
+'Elio'
+'Helium'
+
+'Carbonio'
+'Carbon'
+
+'Ossigeno'
+'Oxygen'
+
+'Ferro'
+'Iron'
+
+'Neutrone'
+'Neutron'
+
+'Nucleo di elio'
+'Helium nucleus'
+
+tastiera('Particella '
+tastiera('Particle '
+
+Torniamo indietro di <b>13,8 miliardi di anni</b>. Niente stelle, niente pianeti, nemmeno gli atomi. <b>Tieni premuto</b> per far cominciare tutto.
+Let’s go back <b>13.8 billion years</b>. No stars, no planets, not even atoms. <b>Press and hold</b> to start everything.
+
+Ecco il <b>Big Bang</b>! L’universo è caldissimo e si allarga. Dentro c’è una zuppa con <b>tutte le creature dello zoo</b>, anche quelle pesanti che oggi nascono solo negli scontri.
+Here is the <b>Big Bang</b>! The universe is incredibly hot and it spreads out. Inside is a soup with <b>all the creatures in the zoo</b>, even the heavy ones that today are born only in collisions.
+
+Fa troppo caldo: i quark corrono e nessuno sta con nessuno. <b>Tieni premuto</b> per far raffreddare l’universo.
+It’s too hot: the quarks rush about and nobody sticks together. <b>Press and hold</b> to cool the universe down.
+
+'Raffredda'
+'Cool down'
+
+È passata solo una <b>frazione di secondo</b>. I quark rallentano e i <b>gluoni</b> li incollano a tre a tre: ecco i primi <b>protoni e neutroni</b>!
+Only a <b>split second</b> has gone by. The quarks slow down and the <b>gluons</b> glue them together in threes: here are the first <b>protons and neutrons</b>!
+
+Siamo nei <b>primi minuti</b>. Protoni e neutroni si possono unire. <b>Toccali tutti e quattro</b>: due protoni e due neutroni.
+We are in the <b>first minutes</b>. Protons and neutrons can join up. <b>Tap all four</b>: two protons and two neutrons.
+
+Hai fatto un <b>nucleo di elio</b>! I protoni rimasti soli sono nuclei di <b>idrogeno</b>. Nasce anche un pizzico di litio. Sono i primi elementi della tavola periodica.
+You made a <b>helium nucleus</b>! The protons left alone are <b>hydrogen</b> nuclei. A pinch of lithium is born too. They are the first elements of the periodic table.
+
+Per centinaia di migliaia di anni l’universo è una nebbia luminosa: la luce sbatte contro gli elettroni liberi. <b>Tieni premuto</b> per raffreddare ancora.
+For hundreds of thousands of years the universe is a glowing fog: light keeps bumping into the free electrons. <b>Press and hold</b> to cool it some more.
+
+Dopo <b>380.000 anni</b> gli elettroni si fermano attorno ai nuclei: ecco i <b>primi atomi</b>! La nebbia sparisce e i fotoni volano via. Quella luce si vede ancora oggi, con telescopi speciali.
+After <b>380,000 years</b> the electrons settle around the nuclei: here are the <b>first atoms</b>! The fog clears and the photons fly away. We can still see that light today, with special telescopes.
+
+Ora è tutto buio, con nuvole di idrogeno e di elio. La <b>gravità</b> le tira insieme piano piano. <b>Tieni premuto</b> per aiutarla.
+Now it’s all dark, with clouds of hydrogen and helium. <b>Gravity</b> slowly pulls them together. <b>Press and hold</b> to help it.
+
+'Stringi la nuvola'
+'Squeeze the cloud'
+
+Si è accesa una <b>stella</b>! Le prime nacquero forse 100 milioni di anni dopo il Big Bang. Nel centro fa così caldo che i nuclei si uniscono.
+A <b>star</b> has lit up! The first ones were born perhaps 100 million years after the Big Bang. The centre is so hot that nuclei join together.
+
+Una stella grande è una <b>fabbrica di elementi</b>: unisce nuclei piccoli e ne fa di più grandi. <b>Tocca «Fondi»</b> e guarda che cosa nasce.
+A big star is a <b>factory of elements</b>: it joins small nuclei into bigger ones. <b>Tap “Fuse”</b> and see what is born.
+
+[['Fondi',1]]
+[['Fuse',1]]
+
+Dall’idrogeno nasce l’<b>elio</b>. È così che brilla anche il Sole.
+Hydrogen turns into <b>helium</b>. That is how the Sun shines too.
+
+Dall’elio nasce il <b>carbonio</b>: serve a tutti gli esseri viventi.
+Helium turns into <b>carbon</b>: every living thing needs it.
+
+Poi arriva l’<b>ossigeno</b>, quello che respiri.
+Then comes <b>oxygen</b>, the one you breathe.
+
+Alla fine il <b>ferro</b>. Qui la fabbrica si ferma: unire il ferro non dà più energia.
+Last comes <b>iron</b>. Here the factory stops: joining iron gives no more energy.
+
+'E adesso?'
+'What now?'
+
+Senza più energia, la stella grande crolla su se stessa. <b>Tieni premuto</b>…
+With no more energy, the big star collapses in on itself. <b>Press and hold</b>…
+
+'Crolla'
+'Collapse'
+
+Bum, una <b>supernova</b>! Gli elementi volano nello spazio. Quelli più pesanti, come l’<b>oro</b>, nascono in eventi violentissimi: per esempio quando si scontrano due stelle di neutroni.
+Boom, a <b>supernova</b>! The elements fly out into space. The heaviest ones, like <b>gold</b>, are born in very violent events: for example when two neutron stars crash into each other.
+
+La polvere delle vecchie stelle si mescola ad altro gas. <b>Tieni premuto</b> per raccoglierla di nuovo.
+The dust of the old stars mixes with other gas. <b>Press and hold</b> to gather it up again.
+
+'Raccogli la polvere'
+'Gather the dust'
+
+Ecco il <b>Sole</b> e la <b>Terra</b>, circa 4,6 miliardi di anni fa. Dentro ci sono pezzi di stelle morte molto prima.
+Here are the <b>Sun</b> and the <b>Earth</b>, about 4.6 billion years ago. Inside are pieces of stars that died long before.
+
+E poi tocca a te. Ultima domanda: nel tuo corpo c’è tanta acqua, e nell’acqua c’è l’<b>idrogeno</b>. <b>Quando è nato quell’idrogeno?</b>
+And then it’s your turn. Last question: there is a lot of water in your body, and in water there is <b>hydrogen</b>. <b>When was that hydrogen born?</b>
+
+'Il giorno che sono nato'
+'On my birthday'
+
+'Con i dinosauri'
+'With the dinosaurs'
+
+'Dopo il Big Bang'
+'After the Big Bang'
+
+Molto, molto prima! <b>Ti ricordi chi è nato per primo?</b>
+Much, much earlier! <b>Do you remember who was born first?</b>
+
+Sì! Il tuo idrogeno ha quasi <b>13,8 miliardi di anni</b>. Il carbonio, l’ossigeno e il ferro vengono dalle stelle. Sei fatto di <b>Big Bang e polvere di stelle</b>.
+Yes! Your hydrogen is almost <b>13.8 billion years</b> old. The carbon, oxygen and iron come from the stars. You are made of <b>Big Bang and stardust</b>.
+
+'Chi abita nello zoo'
+'Who lives in the zoo'
+
+'Che cosa combinano'
+'What they get up to'
+
+'La macchina'
+'The machine'
+
+'Il rivelatore'
+'The detector'
+
+'Come si fa una scoperta'
+'How to make a discovery'
+
+'3 pezzi'
+'3 pieces'
+
+'1 solo'
+'just 1'
+
+'0,5 MeV'
+'0.5 MeV'
+
+'Pari!'
+'Balanced!'
+
+'Scoperta!'
+'Discovery!'
+
+L’elettrone lo conoscerai nella prossima missione.
+You’ll meet the electron in the next mission.
+
+'Conosci up e down'
+'Meet up and down'
+
+È il neutrino elettronico, che conosci già. Nasce in coppia con l’elettrone.
+It’s the electron neutrino, which you already know. It is born together with the electron.
+
+'Il film dell’universo','Dal Big Bang a te'
+'The story of the universe','From the Big Bang to you'
+
+`Particella 18: 
+`Particle 18: 
+
+Dodici missioni per trovare le 17 particelle elementari, dal quark up al bosone di Higgs: ogni particella è una creatura, ogni missione è una scoperta vera.
+Twelve missions to find the 17 elementary particles, from the up quark to the Higgs boson: every particle is a creature, every mission is a real discovery.
+
+Le parole dei fisici
+The words physicists use
+
+Come funziona il CERN
+How CERN works
+
+È il laboratorio dove i fisici fanno scontrare le particelle per scoprire di che cosa è fatto il mondo.
+It’s the laboratory where physicists smash particles together to find out what the world is made of.
+
+Scendi nel tunnel
+Go down into the tunnel
+
+Trentasei parole che si usano al CERN, ognuna con una figura che si muove e la spiega.
+Thirty-six words used at CERN, each with a moving picture that explains it.
+
+'Acceleratore','Una macchina che fa correre le particelle fortissimo dentro un tubo, per poi farle scontrare.'
+'Accelerator','A machine that makes particles race very fast inside a pipe, and then makes them collide.'
+
+'Fascio','Tantissime particelle che viaggiano insieme nella stessa direzione, divise in gruppi.'
+'Beam','Loads of particles travelling together in the same direction, split into bunches.'
+
+'Collisione','Due particelle si scontrano e la loro energia diventa particelle nuove.'
+'Collision','Two particles crash and their energy turns into new particles.'
+
+'Rivelatore','La macchina fotografica gigante che circonda lo scontro. Ogni suo strato vede particelle diverse.'
+'Detector','The giant camera around the collision. Each of its layers sees different particles.'
+
+'Superconduttore','Un materiale che, quando è freddissimo, lascia passare l’elettricità senza nessun ostacolo.'
+'Superconductor','A material that, when it is extremely cold, lets electricity through with nothing in its way.'
+
+'Vuoto','Un posto senza aria e quasi senza niente. Nel tubo serve perché i protoni non sbattano contro l’aria.'
+'Vacuum','A place with no air and almost nothing at all. The pipe needs it so that protons don’t bump into air.'
+
+'Dentro il CERN'
+'Inside CERN'
+
+<b>ATLAS</b> è il più grande: 46 metri per 25, come un palazzo di otto piani messo sottoterra. Cerca creature nuove. Nel 2012 ha trovato l’<b>Higgs</b>, insieme a CMS.
+<b>ATLAS</b> is the biggest: 46 metres by 25, like an eight-storey building put underground. It looks for new creatures. In 2012 it found the <b>Higgs</b>, together with CMS.
+
+<b>CMS</b> è più piccolo di ATLAS, ma pesa il doppio: <b>14.000 tonnellate</b>. Anche lui ha trovato l’<b>Higgs</b>. Sono in due apposta: così uno controlla l’altro.
+<b>CMS</b> is smaller than ATLAS, but weighs twice as much: <b>14,000 tonnes</b>. It found the <b>Higgs</b> too. There are two on purpose: each one checks the other.
+
+<b>ALICE</b> guarda scontri tra nuclei di piombo. Per un istante i quark e i gluoni tornano una <b>zuppa caldissima</b>, come appena dopo il Big Bang.
+<b>ALICE</b> watches collisions between lead nuclei. For an instant quarks and gluons become a <b>super hot soup</b> again, like just after the Big Bang.
+
+<b>LHCb</b> studia il quark <b>bottom</b>. Vuole capire perché nel mondo c’è tanta materia e quasi niente [[ant|antimateria]].
+<b>LHCb</b> studies the <b>bottom</b> quark. It wants to understand why the world has so much matter and almost no [[ant|antimatter]].
+
+'Tracciatore']
+'Tracker']
+
+'Calorimetro giallo'
+'Yellow calorimeter'
+
+'Calorimetro arancione'
+'Orange calorimeter'
+
+'Camere per muoni']]
+'Muon chambers']]
+
+' metri'
+' metres'
+
+'Il tubo dei protoni'
+'The proton pipe'
+
+'Francia'
+'France'
+
+'Svizzera'
+'Switzerland'
+
+'Ginevra'
+'Geneva'
+
+'99,999999%'
+'99.999999%'
+
+'della velocità della luce'
+'of the speed of light'
+
+' giri al secondo'
+' laps per second'
+
+'La tua stanza'
+'Your room'
+
+'Il freezer'
+'The freezer'
+
+'Antartide'
+'Antarctica'
+
+'Lo spazio'
+'Outer space'
+
+'I magneti'
+'The magnets'
+
+'−271,3'
+'−271.3'
+
+'Vuoto!'
+'Vacuum!'
+
+'Tu'
+'You'
+
+`${l} metri × ${h}`
+`${l} metres × ${h}`
+
+Il <b>CERN</b> è un grande laboratorio vicino a Ginevra, tra Svizzera e Francia. Sopra ci sono prati e case. Il bello è sotto! <b>Tieni premuto</b> per scendere.
+<b>CERN</b> is a big laboratory near Geneva, between Switzerland and France. Above there are fields and houses. The best part is below! <b>Press and hold</b> to go down.
+
+'Scendi'
+'Go down'
+
+Siamo <b>100 metri sottoterra</b>. Qui c’è un [[acc|acceleratore]]: un tubo dove corrono i protoni. La roccia sopra la testa ferma buona parte delle particelle che piovono dal cielo.
+We are <b>100 metres underground</b>. Here is an [[acc|accelerator]]: a pipe where protons race. The rock above our heads stops many of the particles that rain down from the sky.
+
+Il tubo si chiude ad anello. Si chiama <b>LHC</b> ed è l’acceleratore più grande del mondo. <b>Tieni premuto</b> per fare un giro intero.
+The pipe closes into a ring. It’s called the <b>LHC</b> and it’s the biggest accelerator in the world. <b>Press and hold</b> to do a full lap.
+
+'Fai il giro'
+'Do a lap'
+
+<b>27 chilometri</b>! A piedi ci vogliono più di cinque ore. L’anello passa sotto due nazioni. I quattro punti colorati sono gli <b>esperimenti</b>: lì i protoni si scontrano.
+<b>27 kilometres</b>! On foot it takes more than five hours. The ring runs under two countries. The four coloured dots are the <b>experiments</b>: that’s where the protons collide.
+
+I protoni vengono da un gas, l’<b>idrogeno</b>. Non partono subito nell’anello grande: prima prendono la rincorsa in quelli piccoli. <b>Premi per mandarli avanti.</b>
+The protons come from a gas, <b>hydrogen</b>. They don’t start in the big ring: first they take a run-up in the small ones. <b>Press to send them on.</b>
+
+'Al prossimo!'
+'Next one!'
+
+Dal <b>Linac4</b>, che è dritto, al <b>Booster</b>.
+From <b>Linac4</b>, which is straight, to the <b>Booster</b>.
+
+Ora il <b>PS</b>: è nato nel 1959 e lo usano ancora.
+Now the <b>PS</b>: it was born in 1959 and they still use it.
+
+Poi l’<b>SPS</b>, lungo 7 chilometri. Qui nel 1983 hanno scoperto W e Z.
+Then the <b>SPS</b>, 7 kilometres long. This is where W and Z were discovered in 1983.
+
+Eccoci nell’<b>LHC</b>! È come cambiare le marce in bicicletta: ogni anello dà più velocità.
+Here we are in the <b>LHC</b>! It’s like changing gears on a bike: each ring adds more speed.
+
+Niente corre più veloce della <b>luce</b>. Il protone può solo provare a raggiungerla. <b>Tieni premuto</b> per accelerare!
+Nothing goes faster than <b>light</b>. The proton can only try to catch up. <b>Press and hold</b> to speed up!
+
+'Accelera'
+'Speed up'
+
+Quasi! In un secondo resta indietro di <b>circa 3 metri</b> appena. A questa velocità fa il giro dell’anello <b>11.245 volte al secondo</b>. La luce però non la raggiunge mai.
+So close! In one second it falls only <b>about 3 metres</b> behind. At this speed it goes around the ring <b>11,245 times a second</b>. But it never catches the light.
+
+Per far curvare protoni così veloci servono magneti fortissimi, e funzionano solo al <b>grande freddo</b>. <b>Tieni premuto</b> per raffreddare.
+To bend protons this fast you need super strong magnets, and they only work in the <b>deep cold</b>. <b>Press and hold</b> to cool them.
+
+<b>271 gradi sotto zero</b>: più freddo dello spazio tra le stelle! Così l’elettricità corre nei magneti senza nessun ostacolo. Si chiamano [[sup|superconduttori]].
+<b>271 degrees below zero</b>: colder than the space between the stars! This way electricity runs through the magnets with nothing in its way. They are called [[sup|superconductors]].
+
+Ops! Senza magneti il protone va dritto e sbatte contro il tubo. <b>Accendi i magneti</b> e guarda.
+Oops! Without magnets the proton goes straight and hits the pipe. <b>Switch on the magnets</b> and watch.
+
+Ecco, ora curva! Lungo l’anello ci sono <b>1.232 magneti</b> così, i [[dip|dipoli]]. Ognuno è lungo 15 metri, più di un autobus. Nel gioco li accendi tu, nelle missioni 9 e 12.
+There, now it turns! Along the ring there are <b>1,232 magnets</b> like these, the [[dip|dipoles]]. Each one is 15 metres long, longer than a bus. In the game you switch them on, in missions 9 and 12.
+
+Nel tubo non ci deve essere <b>aria</b>, se no i protoni ci sbattono contro. <b>Tocca le palline azzurre</b> per toglierla tutta.
+There must be no <b>air</b> in the pipe, or the protons bump into it. <b>Tap the blue balls</b> to take it all out.
+
+tastiera('Aria '
+tastiera('Air '
+
+Pulito! Dentro il tubo c’è il [[vuo|vuoto]]: quasi niente, come sulla Luna. Ora i protoni corrono liberi.
+All clean! Inside the pipe there is a [[vuo|vacuum]]: almost nothing, like on the Moon. Now the protons run free.
+
+I protoni viaggiano in gruppi, i [[fas|fasci]]. Uno gira in un senso, uno nell’altro. In ogni gruppo ce ne sono circa <b>100 miliardi</b>! <b>Tieni premuto</b> per farli incontrare.
+Protons travel in two [[fas|beams]], split into bunches. One beam goes one way, one goes the other. Each bunch holds about <b>100 billion</b> of them! <b>Press and hold</b> to make them meet.
+
+Le creature nuove spariscono subito. Per vederle serve un [[riv|rivelatore]]: una <b>macchina fotografica gigante</b> a strati, come una cipolla. Guardalo tagliato a fetta. <b>Aggiungi gli strati!</b>
+The new creatures vanish right away. To see them you need a [[riv|detector]]: a <b>giant camera</b> in layers, like an onion. Look at it cut into a slice. <b>Add the layers!</b>
+
+'Aggiungi uno strato'
+'Add a layer'
+
+Il <b>tracciatore</b> segna la strada, come le impronte sulla neve.
+The <b>tracker</b> marks the path, like footprints in the snow.
+
+Lo strato <b>giallo</b> ferma elettroni e fotoni e misura la loro energia.
+The <b>yellow</b> layer stops electrons and photons and measures their energy.
+
+Lo strato <b>arancione</b> ferma i protoni e le altre creature fatte di quark.
+The <b>orange</b> layer stops protons and the other creatures made of quarks.
+
+Lo strato <b>viola</b> vede chi riesce ad attraversare tutto: i <b>muoni</b>.
+The <b>purple</b> layer sees those who get through everything: the <b>muons</b>.
+
+Quel puntino in basso sei <b>tu</b>: il rivelatore più grande è alto 25 metri! Quando nelle missioni vedi questo cerchio colorato, ora sai che cos’è.
+That tiny dot at the bottom is <b>you</b>: the biggest detector is 25 metres tall! When you see this coloured circle in the missions, now you know what it is.
+
+Attorno all’anello ci sono <b>quattro grandi esperimenti</b>. Ognuno ha il suo rivelatore. <b>Vai a trovarli tutti!</b>
+Around the ring there are <b>four big experiments</b>. Each one has its own detector. <b>Visit them all!</b>
+
+Adesso sai leggere il gioco: l’<b>anello</b> è il tunnel, le <b>scie</b> sono i fasci, il <b>cerchio a strati</b> è il rivelatore. L’ultima cosa: <b>l’LHC ora è spento</b>. Lo stanno potenziando, e dovrebbe ripartire verso la metà del 2030.
+Now you can read the game: the <b>ring</b> is the tunnel, the <b>trails</b> are the beams, the <b>layered circle</b> is the detector. One last thing: <b>the LHC is switched off right now</b>. They are making it more powerful, and it should restart around the middle of 2030.
+
+'Visita al CERN','Cento metri sottoterra'
+'A visit to CERN','One hundred metres underground'
+
+'Ostacoli':'Via libera!'
+'Obstacles':'All clear!'
+
+'Nel gioco: missioni '
+'In the game: missions '
+
+'Cento metri sottoterra','Vicino a Ginevra, sotto prati e case, tra Svizzera e Francia.'
+'One hundred metres down','Near Geneva, under fields and houses, between Switzerland and France.'
+
+'La rincorsa','I protoni vengono dall’idrogeno e passano da anelli sempre più grandi.'
+'The run-up','Protons come from hydrogen and pass through bigger and bigger rings.'
+
+'Quasi come la luce','I protoni arrivano al 99,999999% della velocità della luce.'
+'Almost like light','Protons reach 99.999999% of the speed of light.'
+
+'Più freddo dello spazio','I magneti lavorano a 271 gradi sotto zero, e così diventano fortissimi.','9 e 12'
+'Colder than space','The magnets work at 271 degrees below zero, and that makes them super strong.','9 and 12'
+
+'Un tubo senz’aria','Dentro c’è il vuoto: i protoni non devono sbattere contro niente.'
+'A pipe with no air','There is a vacuum inside: the protons must not bump into anything.'
+
+'I rivelatori','Macchine fotografiche alte come palazzi, fatte a strati come una cipolla.','4, 7, 8 e 9'
+'The detectors','Cameras as tall as buildings, made in layers like an onion.','4, 7, 8 and 9'
+
+'Quattro esperimenti','ATLAS, CMS, ALICE e LHCb: ognuno cerca risposte diverse.'
+'Four experiments','ATLAS, CMS, ALICE and LHCb: each one looks for different answers.'
+
+Gioco educativo sul Modello Standard e sugli acceleratori di particelle, per bambini e curiosi. Le 17 particelle elementari sono creature da trovare in uno zoo colorato, con dodici missioni diverse: si entra in un anello d’oro fino ai quark, si spingono elettroni e positroni in un anello, si leggono i segnali di un rivelatore, si cerca una V in una camera a nebbia, si fa il trigger, si contano i getti, si trovano picchi di massa fino al bosone di Higgs. C’è anche una visita al CERN, con il tunnel, i magneti e i rivelatori, il film dell’universo dal Big Bang a oggi, un laboratorio per inventare la creatura numero 18 e un dizionario animato.
+An educational game about the Standard Model and particle accelerators, for kids and curious minds. The 17 elementary particles are creatures to find in a colourful zoo, with twelve different missions: zoom into a gold ring down to the quarks, push electrons and positrons around a ring, read the signals of a detector, look for a V in a cloud chamber, be the trigger, count the jets, find mass peaks up to the Higgs boson. It also has a visit to CERN, with the tunnel, the magnets and the detectors, the story of the universe from the Big Bang to today, a workshop to invent creature number 18 and an animated dictionary.
+
+Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.
+Don’t know what an accelerator is? <a href="#cern">Visit CERN first</a>.
+
+Facciamoli correre in un [[acc|acceleratore]]! Quando passano nella [[rad|cavità]] in alto prendono una spinta, come su un’altalena. <b>Premi «Spingi» quando vedi «Ora!»</b>
+Let’s make them race in an [[acc|accelerator]]! When they pass through the [[rad|cavity]] at the top they get a push, like on a swing. <b>Press “Push” when you see “Now!”</b>
+
+Le particelle sono troppo piccole per vederle. Ma lasciano impronte, come un gatto sulla neve! Il [[riv|rivelatore]] ha quattro strati colorati: <b>guarda dove si ferma ognuna</b>.
+Particles are too small to see. But they leave footprints, like a cat in the snow! The [[riv|detector]] has four coloured layers: <b>watch where each one stops</b>.
+
+'Scontra','Bum! Quasi tutti si mancano, ma qualcuno si scontra. L’energia diventa <b>creature nuove</b>, che schizzano via. Quando tutto va a pieno ritmo succede più di <b>un miliardo di volte al secondo</b>.
+'Collide','Boom! Almost all of them miss, but a few collide. The energy turns into <b>new creatures</b> that shoot away. At full speed this happens more than <b>a billion times a second</b>.
+
+'Un anello di 27 chilometri','Si chiama LHC ed è il più grande del mondo. Nel gioco trovi anche anelli più piccoli.','3, 9 e 12'
+'A 27-kilometre ring','It’s called the LHC and it’s the biggest in the world. In the game you’ll also find smaller rings.','3, 9 and 12'
+
+'Clic!'
+'Click!'
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
@@ -1271,7 +1832,7 @@ s = re.sub('|'.join(re.escape(k) for k in sorted(d, key=len, reverse=True)), lam
 # nothing Italian may survive outside comments and code identifiers
 body = re.sub(r'<style>.*?</style>|/\*.*?\*/|<!--.*?-->', '', s, flags=re.S)
 left = [l for l in re.findall(r"'[^'\n]*'|`[^`\n]*`|>[^<\n]+<", body)
-        if re.search(r"[àèéìòù]|\b(il|lo|la|gli|una|uno|di(?= [a-z])|del|della|che|con|sono|questo|questa|premuto|scontri|missione|peso|carica)\b", l, re.I) and '=>' not in l]
+        if re.search(r"[àèéìòù]|\b(il|lo|la|gli|una|uno|di(?= [a-z])|del|della|dei|delle|che|con|sono|questo|questa|premuto|scontri|missione|peso|carica)\b", l, re.I) and '=>' not in l]
 if left:
     raise SystemExit('still in Italian:\n' + '\n'.join(left))
 
