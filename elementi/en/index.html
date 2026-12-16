@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Elements Game</title>
-<meta name="claude:search" content="Educational game about the periodic table with all 118 elements: explore it by family, by state at different temperatures and by year of discovery; in the Hunt you guess the element from a first-person clue, in Symbol rush you match names and symbols against the clock, and in Nucleus you fuse nuclei in a star up to a supernova and run a fission reactor. Element cards show the atom in 3D with its s, p, d, f orbitals.">
+<meta name="claude:search" content="Educational game about the periodic table with all 118 elements: explore it by family, by state at different temperatures and by year of discovery; in the Hunt you guess the element from a first-person clue, in Symbol rush you match names and symbols against the clock, in Nucleus you drop nuclei into a star and fuse them in chains up to a supernova, set off a uranium chain reaction, run a nuclear power plant for a whole day and keep a tokamak plasma floating; in Molecules you drag atoms together to build water, methane, salt and vinegar, then glucose, vanillin and aspirin, and run five chemical reactions while watching the energy; in Bonds you watch orbitals merge in single, double, triple, ionic and metallic bonds; in Uncertainty you shoot electrons through a slit and squeeze an atom to discover Heisenberg's principle. Element cards show the atom in 3D with its s, p, d, f orbitals.">
 <meta name="description" content="Explore, find and collect all 118 elements of the periodic table: families, states of matter, the history of discovery and a clue hunt.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -48,8 +48,8 @@ nav a,.snd,.lang{color:var(--ink);text-decoration:none;font:800 16px Nunito,sans
 nav a.on{background:var(--ink);color:var(--dk)}nav a:not(.on):hover,.snd:hover,.lang:hover{background:#ffffff14}
 nav small{font:800 14px Nunito,sans-serif;opacity:.7}
 .snd{color:var(--soft);padding:8px 10px}.snd .sl,.snd.off .w{display:none}.snd.off .sl{display:block}
-@media(max-width:760px){nav{order:3;flex-basis:100%;margin:0}.snd{margin-left:auto}nav a{padding:8px 11px}}
-@media(max-width:420px){.logo svg{width:34px;height:34px}.logo h1{font-size:20px}}
+@media(max-width:760px){nav{order:3;flex-basis:100%;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.lang{margin-left:auto}.lang,.snd{padding:8px}nav a{padding:8px 11px;white-space:nowrap;flex:none}}
+@media(max-width:420px){.logo svg{width:28px;height:28px}.logo h1{font-size:17px}}
 main{flex:1;padding:0 max(3vw,16px) 28px}
 .stage,.lp{max-width:1160px;margin:0 auto}
 .bar,.cbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:4px 0 12px}
@@ -202,23 +202,19 @@ footer{padding:16px max(3vw,16px) 24px;color:var(--soft);font-size:14px;text-ali
 .hill .lb.fu{fill:#ff86b8}.hill .lb.fi{fill:#3cc7f5}.hill .ax{fill:var(--soft);font-size:13px}
 .fz{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
 .chm{position:relative;aspect-ratio:1.15;border-radius:26px;overflow:hidden;background:#110d29}
-.chm .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--st) 0,color-mix(in srgb,var(--st) 35%,transparent) 22%,transparent 58%);transition:background .8s}
-.nb{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;animation:drift 3.2s ease-in-out infinite alternate}
-.nb b,.pop b,.xu b,.xf b{font:700 15px Fredoka,sans-serif;color:var(--ink);background:#0009;border-radius:8px;padding:0 6px}
-.nb:hover .nk{transform:scale(1.12)}.nk{transition:transform .2s var(--ep);overflow:visible}
-.nb.no{animation:shake .4s}
-@keyframes drift{from{translate:0 -5px}to{translate:0 5px}}
-.core{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed #ffffff55;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0;padding:6px}
-.core.made{border-color:transparent}.pop{display:flex;flex-direction:column;align-items:center;animation:pop .6s var(--ep)}
+.xu b,.xf b{font:700 15px Fredoka,sans-serif;color:var(--ink);background:#0009;border-radius:8px;padding:0 6px}
+.nk{transition:transform .2s var(--ep);overflow:visible}
 @keyframes pop{from{transform:scale(.2);opacity:0}}
-.who{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:var(--dk);font-weight:800;font-size:14px;mix-blend-mode:normal}.chm .who{color:#fff;text-shadow:0 1px 4px #000}
-.chm.nova .glow{animation:nova 2.4s var(--eo) forwards}
-@keyframes nova{0%{transform:scale(1)}25%{transform:scale(.25);filter:brightness(2)}40%{transform:scale(.2)}100%{transform:scale(2.6);opacity:.9;background:radial-gradient(circle,#fff 0,#ffd84d 18%,#ff6b5a 34%,#a17dff 48%,transparent 62%)}}
 .fp h2{font-size:clamp(28px,3.6vw,40px);margin:4px 0 10px}.ft{max-width:60ch;margin-bottom:12px}
 .rcs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}.rcs i{font-style:normal;font-weight:800}
 .rc{display:inline-flex;align-items:center;gap:6px;background:var(--pan2);border-radius:12px;padding:4px 10px;font:700 18px Fredoka,sans-serif}
 .fst{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.fst span{background:var(--pan2);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--soft);font-weight:800;display:flex;flex-direction:column}.fst b{color:var(--ink);font:700 18px Fredoka,sans-serif}
-.frg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px}.frg .ch{width:58px;padding:8px 4px 4px;border-radius:14px;animation:none}.frg .ch span{font-size:22px}.frg .ch b{font-size:11px}.frg .ch svg{width:30px}.frg span{font-weight:800;color:var(--soft);font-size:14px;margin:0 4px}
+.frg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 10px}.frg .ch{width:58px;padding:8px 4px 4px;border-radius:14px;animation:none}.frg .ch span{font-size:22px}.frg .ch b{display:none}.frg .ch svg{width:30px}.frg>span{font-weight:800;color:var(--soft);font-size:14px;margin:0 4px}
+.fcw{min-width:0}#fc,.cvx{display:block;width:100%;aspect-ratio:600/560;border-radius:26px;background:#0b0822;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#fc:focus-visible,.cvx:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mh{max-width:70ch}.mh h2{font-size:clamp(30px,4vw,44px);margin-bottom:8px}.mha{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px}.mha span{background:var(--pan2);border-radius:18px;padding:8px 16px 8px 8px;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:8px;font-weight:700;color:var(--soft)}.mha svg{grid-row:1/3}.mha b{font:700 18px Fredoka,sans-serif;color:var(--ink);align-self:end}
+.mgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}.mc{position:relative;background:var(--pan2);border:0;border-radius:20px;padding:16px 10px 14px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:transform .2s var(--ep)}.mc:hover{transform:translateY(-4px)}.mc:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.mc b{font:700 17px/1.15 Fredoka,sans-serif;margin-top:4px}.mc span{color:var(--soft);font-weight:800;font-size:15px}.mc i{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--dk);font:800 16px/26px Nunito,sans-serif}
+.fo{color:var(--gold);font-size:.75em;white-space:nowrap}.fo sub,.mc sub{font-size:.7em;vertical-align:baseline;position:relative;top:.25em}.bl{width:18px;height:18px;border-radius:50%}.mms{background:#4a2a4f;color:#ffe3ea;border-radius:14px;padding:10px 14px;font-weight:700;margin-bottom:12px;max-width:60ch}.mhc{display:block;width:100%;max-width:300px;aspect-ratio:3/2;background:#19143a;border-radius:18px;margin-bottom:12px}.ht{color:var(--soft);font-weight:700;font-size:15px;margin-top:12px}.mdn{display:flex;gap:16px;align-items:flex-start}.mdn svg{flex:none}
 .chm.fis{background:radial-gradient(circle,#1c2a5e,#0b1533 70%)}
 .xd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .xu,.xf{display:flex;flex-direction:column;align-items:center;gap:4px}.xf{position:absolute;animation:split 1s var(--eo) forwards}
@@ -231,16 +227,36 @@ footer{padding:16px max(3vw,16px) 24px;color:var(--soft);font-size:14px;text-ali
 @keyframes fly{to{transform:translate(var(--fx),var(--fy));opacity:0}}
 .rx{display:flex;flex-direction:column;gap:12px}.rx .pg{flex:none}.rxh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
 .rxh h2{font-size:clamp(24px,3vw,34px)}#rxs[data-z=ok]{color:var(--ok)}#rxs[data-z=hot]{color:var(--gold)}#rxs[data-z=bad]{color:var(--ko)}
-.gg{position:relative;width:min(100%,340px);padding-top:4px}.gz{height:16px;border-radius:99px;background:linear-gradient(90deg,#5d567f 0 16%,var(--ok) 16% 36%,var(--gold) 36% 60%,var(--ko) 60%)}
+.gg{position:relative;width:min(100%,340px);padding-top:4px}.gg::before{content:'';display:block;height:16px;border-radius:99px;background:linear-gradient(90deg,#5d567f 0 68%,var(--ko) 68%)}.gz{position:absolute;top:4px;height:16px;border-radius:6px;background:var(--ok)}
 .gg i{position:absolute;top:0;width:6px;height:24px;margin-left:-3px;border-radius:3px;background:var(--ink);transition:left .15s linear}.gg span{display:block;font-size:13px;font-weight:800;color:var(--soft);margin-top:6px}.gg b{color:var(--ink)}
-#rxc{width:100%;border-radius:20px;display:block}
+#rxc{width:100%;aspect-ratio:2;border-radius:20px;display:block}#rct{width:100%;aspect-ratio:800/170;border-radius:20px;display:block}.rcr{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:18px;align-items:start}.rcp .rxc{display:block}.rcp .rxc input{width:100%}.rcp .fst{margin:10px 0 14px}
+.hb{font-size:clamp(30px,4vw,46px);margin:4px 0 10px}.stc svg{align-self:center}.mdc{aspect-ratio:600/320}.flm{display:block;width:100%;max-width:960px;aspect-ratio:16/9;border-radius:22px;background:#0b0822}.fp .mts{margin-bottom:12px}.mms b{color:#fff}
+#rpl{width:100%;aspect-ratio:800/150;border-radius:20px;display:block}.pw{margin:0}.pw i{font-style:normal}.gg em{position:absolute;top:24px;font:800 13px Nunito,sans-serif;color:var(--soft);transform:translateX(-50%)}.gg em:last-of-type{transform:none}.gg .ggt{margin-top:24px;font-size:15px}.gg .ggt b{font:700 30px/1 Fredoka,sans-serif}
+@media(max-width:560px){#rpl{aspect-ratio:420/150}}
+.mms.nt{background:var(--pan2);margin:10px 0 0}@media(min-width:761px) and (max-width:1280px){nav{gap:0}nav a{padding:8px 9px;font-size:15px}.top{gap:8px 10px}.lang,.snd{padding:8px}}
+.gst{position:relative;aspect-ratio:600/560;border-radius:26px;overflow:hidden;background:radial-gradient(circle,#241c56,#110d29 72%)}.gst canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}.gst canvas:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+#gv{display:block;width:100%;aspect-ratio:600/130;border-radius:18px;margin-top:10px}.gsl{margin-top:6px}.gsl label{min-width:150px}.gbr{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}a.btn{text-decoration:none}
+.gck{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.gck li{font-weight:800;color:var(--soft);display:flex;gap:10px;align-items:center}.gck li::before{content:'';width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);flex:none}.gck li.on{color:var(--ink)}.gck li.on::before{content:'✓';background:var(--ok);color:var(--dk);font:800 14px/22px Nunito,sans-serif;text-align:center;box-shadow:none}
+.gtb{display:grid;gap:6px;margin:4px 0 10px}.gtb div{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:2px 10px}.gtb span{height:12px;border-radius:6px;background:linear-gradient(90deg,#4a8cff,#7fdcff)}.gtb small{grid-column:2;font:800 13px Nunito,sans-serif;color:var(--soft)}
+@media(max-width:560px){#gv{aspect-ratio:380/130}}
+.gd{color:var(--gold)}.n4{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.mlv{margin-top:30px}.mlv h3{font:700 26px Fredoka,sans-serif;margin:0}.mlv h3 small{font:800 14px Nunito,sans-serif;color:var(--soft);margin-left:8px}.mlv p{color:var(--soft);margin:2px 0 0}.rxg{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.mc em{font-style:normal;font-size:18px;letter-spacing:2px}
+.rxf{font:700 20px Fredoka,sans-serif;color:var(--gold);margin:-4px 0 10px}.rxf sub{font-size:.7em}
+.ehl{display:block;width:100%;max-width:480px;background:#110d29;border-radius:18px;margin:4px 0 10px}.ehl path{fill:none;stroke-width:1.5}.ehl .e0{stroke:#ffffff50}.ehl .e1{stroke:#5ff0a0;stroke-dasharray:5 6}.ehl .e2{stroke:#ffd84d90;stroke-dasharray:2 6}.ehl .ln{stroke:#fff;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.ehl circle{fill:#ff74c4}.ehl circle.ok{fill:#5ff0a0}.ehl text{font:700 12px Nunito,sans-serif;fill:#bcb6e2}.ehl .g{fill:#5ff0a0}.ehl .s{fill:#ffd84d}
+.frl{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}.frl li{display:flex;align-items:center;gap:5px;background:var(--pan2);border-radius:14px;padding:6px 12px;min-height:46px;opacity:.6}.frl li.on{opacity:1;box-shadow:inset 0 0 0 2px var(--ok)}.nb{width:32px;height:32px;border-radius:50%;background:var(--c);color:var(--dk);display:inline-grid;place-items:center;font:700 16px Fredoka,sans-serif;flex:none}.frl i{font-style:normal;font-weight:800;color:var(--soft);margin:0 3px}.frl b{font:700 18px Fredoka,sans-serif;margin-left:4px}
+.ibr{display:grid;gap:8px;margin:12px 0 14px;max-width:460px}.ibr p{font-weight:700}.ibr i{display:block;height:14px;border-radius:9px;background:#110d29;overflow:hidden;margin-top:4px}.ibr em{display:block;height:100%;border-radius:9px;background:var(--gold)}.ibr p+p em{background:#5cc8f5}.inm{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--dk);display:grid;place-items:center;font:700 22px Fredoka,sans-serif}
+.scr{background:#e2323f;color:#fff;box-shadow:0 5px 0 #8d1822;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}.scr small{font:800 13px Nunito,sans-serif}
+.boss{display:flex;gap:14px;align-items:center;background:var(--pan2);border-radius:20px;padding:12px 16px;min-height:112px}.boss .ch{width:64px;padding:12px 4px 6px;border-radius:14px;flex:none;animation:none}.boss .ch span{font-size:26px}.boss .ch svg{width:34px}.boss .ch b{font-size:11px;top:4px;left:6px}.boss.al{background:#5a2a4a}.boss .row{margin-top:8px}.stl{color:var(--gold)}
+@media(max-width:480px){.mgr{grid-template-columns:1fr 1fr}.mha{display:grid;grid-template-columns:1fr 1fr}.mha span{padding-right:6px;column-gap:4px;font-size:15px}.mha svg{width:46px;height:46px}}
+.rxe .btn.alt{background:#463f80}
+@media(max-width:760px){.rxh{position:sticky;top:0;z-index:2;background:var(--pan);padding:8px 0}.rcp{order:-1}.rcp .fst{margin:4px 0 8px}.boss{min-height:196px}.boss .ch{display:none}.boss .btn{padding:8px 12px}}
+.dt{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:6px}.dt span{background:var(--pan2);border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;align-items:center;text-align:center}.dt b{font:700 18px Fredoka,sans-serif;margin-top:6px}.dt small{font:800 13px Nunito,sans-serif;color:var(--soft)}.dt i{font:700 26px Fredoka,sans-serif}
 .rxc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.rxc label{font:700 18px Fredoka,sans-serif;display:flex;flex-direction:column}.rxc small{font:800 13px Nunito,sans-serif;color:var(--soft)}
 .rxc input{flex:1 1 220px;height:44px;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer}
 .rxc input::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#8d88b5,#4a4470)}.rxc input::-moz-range-track{height:12px;border-radius:9px;background:linear-gradient(90deg,#8d88b5,#4a4470)}
 .rxc input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;background:var(--ink);box-shadow:0 3px 0 #0007}.rxc input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--ink)}
 .rxc input:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:9px}
 .rxe{background:var(--pan2);border-radius:20px;padding:18px}.rxe h2{margin-bottom:6px}
-@media(max-width:760px){.fz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.fz,.rcr{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -252,6 +268,9 @@ footer{padding:16px max(3vw,16px) 24px;color:var(--soft);font-size:14px;text-ali
     <a href="#caccia" data-m="caccia">Hunt <small id="cnt">0/118</small></a>
     <a href="#lampo" data-m="lampo">Symbol rush</a>
     <a href="#nucleo" data-m="nucleo">Nucleus</a>
+    <a href="#molecole" data-m="molecole">Molecules</a>
+    <a href="#legami" data-m="legami">Bonds</a>
+    <a href="#incertezza" data-m="incertezza">Uncertainty</a>
   </nav>
   <a class="lang" href="../" lang="it" hreflang="it" aria-label="Italiano">IT</a>
   <button class="snd" id="snd" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="sl" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -272,6 +291,9 @@ footer{padding:16px max(3vw,16px) 24px;color:var(--soft);font-size:14px;text-ali
   </section>
   <section class="lp" id="lp" hidden><div class="lpc" id="lpc"></div></section>
   <section class="lp" id="nu" hidden><div class="lpc" id="nuc"></div></section>
+  <section class="lp" id="mo" hidden><div class="lpc" id="mop"></div></section>
+  <section class="lp" id="gm0" hidden><div class="lpc" id="gop"></div></section>
+  <section class="lp" id="in0" hidden><div class="lpc" id="iop"></div></section>
 </main>
 <footer>Temperatures at normal pressure. For the heaviest elements some values are estimates and many have never been measured.</footer>
 <dialog id="dlg" aria-label="Element card"></dialog>
@@ -446,7 +468,7 @@ const tv=v=>Math.round(6000*(v/1000)**2.2),vt=T=>Math.round(1000*(T/6000)**(1/2.
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 const KEY='elementi1';
-const S={mode:'esplora',lens:'fam',T:298,Y:2026,fam:'',found:{},tgt:0,ph:'ask',hint:0,wrong:0,msg:'',last:0,best:0,snd:true,hov:0,sel:1};
+const S={mode:'esplora',lens:'fam',T:298,Y:2026,fam:'',found:{},tgt:0,ph:'ask',hint:0,wrong:0,msg:'',last:0,best:0,snd:true,hov:0,sel:1,mol:{},star:{},bon:{},fb:{},chn:0,rx:{},inc:{}};
 let st0=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}};
 const saveSoon=()=>{clearTimeout(st0);st0=setTimeout(save,300)};
@@ -652,9 +674,8 @@ function lEnd(){if(!L.on)return;L.on=0;clearInterval(L.iv);const rec=L.sc>S.best
 
 
 // ===== Nucleo: fusione e fissione =====
-const ISO={H:[1,1],He:[4,2],C:[12,6],O:[16,8],Ne:[20,10],Mg:[24,12],Si:[28,14],Fe:[56,26],U:[235,92],Ba:[141,56],Kr:[92,36]};
-const ART={He:'helium',C:'carbon',O:'oxygen',Ne:'neon',Mg:'magnesium',Si:'silicon',Fe:'iron'};
-const bySym=s=>E.find(e=>e.s===s),iso=s=>`<sup>${ISO[s][0]}</sup>${s}`;
+const ISO={H:[1,1],He:[4,2],C:[12,6],O:[16,8],Ne:[20,10],Mg:[24,12],Si:[28,14],Fe:[56,26],U:[235,92],D:[2,1],He3:[3,2],T:[3,1],n:[1,0],Ba:[141,56],Kr:[92,36]};
+const bySym=s=>E.find(e=>e.s===s),LB={He3:'He'},iso=s=>`<sup>${ISO[s][0]}</sup>${LB[s]||s}`;
 // nucleo disegnato: A palline a girasole, Z protoni (rossi) sparsi tra i neutroni
 function nuk(s,px){const [A,Z]=ISO[s],R=Math.sqrt(A)+1.2;let g='';
  for(let i=A-1;i>=0;i--){const r=Math.sqrt(i+.5),t=i*2.39996,p=Math.floor((i+1)*Z/A)>Math.floor(i*Z/A);g+=`<circle cx="${(r*Math.cos(t)).toFixed(2)}" cy="${(r*Math.sin(t)).toFixed(2)}" r=".98" fill="${p?'#ff6b5a':'#cfc9f2'}"/>`}
@@ -671,52 +692,264 @@ function hill(){const X=a=>20+Math.sqrt(a/240)*570,Y=b=>250-b*25,// asse in radi
  <path d="M${X(228)} ${Y(7.0)} Q${X(140)} ${Y(7.7)} ${X(66)} ${Y(8.3)}" class="ar fi"/><text x="${X(150)}" y="${Y(7.15)}" class="lb fi" text-anchor="middle">← fission</text>
  <text x="20" y="282" class="ax">light nuclei</text><text x="600" y="282" class="ax" text-anchor="end">heavy nuclei</text></svg>`}
 
-const FU=[
- {need:{H:4},make:'He',mev:26.7,T:'15 million °C',st:'#ffd84d',who:'A star like the Sun',txt:'Four hydrogen nuclei have become one helium nucleus. The Sun does this all the time: every second it turns about 600 million tonnes of hydrogen, and the mass that disappears becomes the light that warms us.'},
- {need:{He:3},make:'C',mev:7.3,T:'100 million °C',st:'#ff8a4d',who:'A red giant',txt:'Three helium nuclei have joined into one carbon: this happens in red giant stars. The carbon in your body was born just like this, inside a star.'},
- {need:{C:1,He:1},make:'O',mev:7.2,T:'200 million °C',st:'#ff6b5a',who:'A red giant',txt:'Carbon plus helium makes oxygen. The oxygen you breathe was forged in stars that exploded before the Sun was born.'},
- {need:{O:1,He:1},make:'Ne',mev:4.7,T:'1 billion °C',st:'#ff74c4',who:'A supergiant',txt:'Here is neon, the gas in glowing signs. Only stars much bigger than the Sun get this far, and they burn faster and faster: hydrogen lasts millions of years, neon about one year.'},
- {need:{Ne:1,He:1},make:'Mg',mev:9.3,T:'1.5 billion °C',st:'#a17dff',who:'A supergiant',txt:'Magnesium: you find it in the chlorophyll of green leaves and in white fireworks.'},
- {need:{Mg:1,He:1},make:'Si',mev:10,T:'2 billion °C',st:'#5d86ff',who:'A supergiant',txt:'Silicon, the one in sand and computer chips. By now each stage lasts only a few months.'},
- {need:{Si:2},make:'Fe',mev:10.9,T:'3 billion °C',st:'#9fe0ff',who:'The core of a supergiant',txt:'Two silicons make a nucleus of mass 56: it is born as nickel and soon becomes iron. This stage lasts about a day. Iron sits at the top of the energy hill: beyond it there is nothing more to gain.'},
- {need:{Fe:1,He:1},end:1,T:'over 3 billion °C',st:'#ffffff',who:'The core of a supergiant'}];
+// --- fusione: si fanno cadere nuclei nel cuore della stella. Chi tocca i compagni giusti si fonde ---
+// ricette vere: in = nucleo, n = quanti simili devono toccarsi, w = oppure con chi, deg = milioni di °C
+const FX_=[
+ {in:'H',n:4,out:'He',mev:26.7,deg:15,txt:'<b>Helium!</b> Four protons together, but two of them turned into neutrons: that is why a positron and a neutrino fly away. This is how the Sun shines.'},
+ {in:'He',n:3,out:'C',mev:7.3,deg:100,txt:'<b>Carbon!</b> It takes three helium nuclei at the same moment. The carbon in your body was born just like this, inside a star.'},
+ {in:'C',w:'He',out:'O',mev:7.2,deg:200,txt:'<b>Oxygen!</b> The oxygen you breathe came out of stars that ended before the Sun was born.'},
+ {in:'O',n:2,out:'Si',mev:9.6,deg:2000,ex:'He',txt:'<b>Silicon!</b> It is in sand and in computer chips. The two oxygens also leave one helium nucleus over, ready to start again.'},
+ {in:'Si',n:2,out:'Fe',mev:10.9,deg:3000,txt:'<b>Iron!</b> It is born as nickel and then changes. Fusing iron gives no more energy: when the core is full of it, the star collapses.'}];
+// tre stelle, tre finali. mx = quante ricette riesce ad accendere, go = obiettivo, q = probabilità che il prossimo nucleo sia elio
+const STAR={r:{n:'Red dwarf',m:'a tenth of the Sun',v:'trillions of years',c:'#ff6b4a',R:9,e:'Helium white dwarf',mx:1,go:['He',6],q:0,deg:6},
+ s:{n:'Like the Sun',m:'as much as the Sun',v:'about 10 billion years',c:'#ffd84d',R:20,e:'White dwarf',mx:3,go:['O',4],q:.4,deg:15},
+ g:{n:'Giant',m:'twenty times the Sun',v:'about 10 million years',c:'#8fc7ff',R:44,e:'Supernova',mx:5,go:['Fe',2],q:.65,deg:35}};
+const sun=k=>{const q=STAR[k];return`<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><circle cx="48" cy="48" r="${q.R+3}" fill="${q.c}" opacity=".35"/><circle cx="48" cy="48" r="${q.R}" fill="${q.c}"/></svg>`};
+function fPick(){N.g='fp';cancelAnimationFrame(N.raf);const k=Object.keys(S.star).length;
+ nuc().innerHTML=`<p class="kick">Heart of a star · ${k} of 3 endings</p><h2 class="hb">How big will you make it?</h2>
+ <div class="nug">${Object.entries(STAR).map(([k,q])=>`<div class="ncard stc">${sun(k)}<h3>${q.n}</h3><p>It weighs ${q.m} and lives ${q.v}.<br><b>${S.star[k]?`Ending: ${q.e} ✓`:'Ending to discover'}</b>${S.fb[k]?`<br>Your record: ${S.fb[k]} nuclei`:''}</p><button class="btn" data-n="st${k}">Light it</button></div>`).join('')}</div>
+ ${S.star.g?`<div class="row"><button class="btn alt" data-n="film">Watch the film: You are made of stars</button></div>`:''}<div class="row"><button class="btn sm alt" data-n="home">Back to Nucleus</button></div>`}
 const N={g:'',F:null,R:null,raf:0};
 const nuc=()=>$('#nuc');
-function nIntro(){N.g='';cancelAnimationFrame(N.raf);
- nuc().innerHTML=`<div class="lpi">${ch(bySym('Fe'),{big:1,joy:1})}<div><h2>Nucleus</h2><p>At the centre of every atom is a nucleus made of <b class="pr">protons</b> and <b class="ne">neutrons</b>. The protons decide which element it is. To turn one element into another you have to change the nucleus, and there are two ways.</p></div></div>
- <div class="nug"><div class="ncard">${nuk('He',76)}<h3>Fusion</h3><p>Join light nuclei the way stars do, from hydrogen all the way to iron. Then find out what happens when the star can't go on.</p><button class="btn" data-n="fu">Light up a star</button></div>
- <div class="ncard">${nuk('U',76)}<h3>Fission</h3><p>Split heavy uranium nuclei with a neutron and run a chain reaction without letting it get away.</p><button class="btn" data-n="fi">Run the reactor</button></div></div>
+const tkIco=()=>`<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><g fill="none"><circle cx="38" cy="38" r="23" stroke="#a3aade" stroke-width="21"/><circle cx="38" cy="38" r="23" stroke="#1a1440" stroke-width="16"/><circle cx="38" cy="38" r="23" stroke="#ff74c4" stroke-width="8"/><circle cx="38" cy="38" r="23" stroke="#fff0c8" stroke-width="3"/></g>${[0,1,2,3,4,5].map(i=>`<rect x="34" y="1" width="8" height="12" rx="3" fill="#7d84c9" transform="rotate(${i*60} 38 38)"/>`).join('')}</svg>`;
+const ceIco='<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><path d="M8 68c8-16 6-28 3-40h26c-3 12-5 24 3 40z" fill="#cfc9f2"/><path d="M14 24c-4-10 8-14 12-10 4-8 16-4 12 4 4 2 2 8-2 8z" fill="#fff"/><path d="M44 68V44h26v24z" fill="#8d86c2"/><path d="M50 50h5v5h-5zM59 50h5v5h-5zM50 59h5v5h-5zM59 59h5v5h-5z" fill="#ffe27a"/></svg>';
+function nIntro(){N.g='';cancelAnimationFrame(N.raf);const ks=Object.keys(S.star).length,c=(i,h,p,b,a,d)=>`<div class="ncard">${i}<h3>${h}</h3><p>${p}${d?`<br><b class="gd">${d}</b>`:''}</p><button class="btn" data-n="${a}">${b}</button></div>`;
+ nuc().innerHTML=`<div class="lpi">${ch(bySym('Fe'),{big:1,joy:1})}<div><h2>Nucleus</h2><p>At the centre of every atom there is a nucleus made of <b class="pr">protons</b> and <b class="ne">neutrons</b>. You can <b>join</b> small nuclei or <b>split</b> big ones: both release an enormous amount of energy.</p></div></div>
+ <div class="nug n4">${c(nuk('He',76),'Heart of a star','Drop nuclei into the heart of a star, fuse them in chains and get all the way to the supernova.','Light a star','fu',`${ks} of 3 endings`)}
+ ${c(nuk('U',76),'Chain reaction','You have just one neutron. Choose where to launch it and see how many uranium nuclei split.','Launch the neutron','fi',S.chn?`Level ${S.chn} of ${CH.length} passed`:'')}
+ ${c(ceIco,'The power plant','You are the boss of the control room: give a city electricity for a whole day.','Run the plant','run')}
+ ${c(tkIco(),'The tokamak','Keep a gas ten times hotter than the heart of the Sun hanging inside a ring of magnets.','Start the tokamak','tk')}</div>
+ ${S.star.g?'<div class="row"><button class="btn alt" data-n="film">Watch the film: You are made of stars</button></div>':''}
  <div class="hw"><h3>Why do both release energy?</h3>${hill()}<p>The higher a nucleus sits, the more solid it is: its pieces are tightly bound. Iron is at the top. Joining light nuclei (fusion) or splitting heavy ones (fission) both move towards iron, and the difference is released as energy.</p></div>`}
 
-// --- fusione ---
-function fStart(){N.g='fu';N.F={lv:0,mev:0,ph:'ask'};fLevel()}
-function fLevel(){const F=N.F,L=FU[F.lv],need=Object.entries(L.need).flatMap(([s,k])=>Array(k).fill(s));
- const extra=[...new Set(['H','He',F.lv>0?FU[F.lv-1].make:'H'])].filter(s=>!L.need[s]||Object.keys(L.need).length>1).slice(0,2);
- const all=shuf([...need,...extra]);F.pool=all.map((s,i)=>{const a=i/all.length*6.283+Math.random()*.4,r=36+Math.random()*6;return{s,id:i,x:50+r*Math.cos(a),y:50+r*Math.sin(a)*.86}});
- F.got=[];F.ph='ask';fRender()}
-function fRender(){const F=N.F,L=FU[F.lv],el=s=>bySym(s).n,nova=F.ph==='nova';
- const rec=Object.entries(L.need).map(([s,k])=>`<span class="rc">${k} × ${nuk(s,26)} ${iso(s)}</span>`).join('<i>+</i>');
- let head,body,btn;
- if(nova){head='Supernova!';body='Fusing iron does not release energy, it uses it up. With no energy left the star\'s core collapses in less than a second and the star explodes: a supernova, which for a few weeks shines like billions of suns. In the explosion, and when neutron stars collide, the elements heavier than iron are born, such as gold and uranium.';
-  btn=`<button class="btn" data-n="fu">Light up another star</button><button class="btn alt" data-n="fi">Try fission</button>`}
- else if(F.ph==='made'){head=`Here's ${ART[L.make]}! +${L.mev} MeV`;body=L.txt;btn=`<button class="btn" data-n="next">${F.lv<FU.length-2?'Next':'Last stage'}</button>`}
- else{head=L.end?'Try to fuse iron':`Make ${ART[L.make]} ${iso(L.make)}`;body=`<span class="rcs">${rec}</span>${L.end?'Iron is at the top of the energy hill. What happens if the star tries to go further?':'Tap the right nuclei to bring them into the star\'s core.'}`;btn=''}
- const core=nova?'':F.ph==='made'?`<div class="pop">${nuk(L.make,110)}<b>${iso(L.make)}</b></div>`:F.got.map(s=>nuk(s,ISO[s][0]>20?52:38)).join('');
- nuc().innerHTML=`<div class="fz"><div class="chm${nova?' nova':''}" style="--st:${L.st}"><div class="glow"></div>
- ${F.ph==='ask'?F.pool.filter(p=>!p.used).map(p=>`<button class="nb" data-id="${p.id}" style="left:${p.x.toFixed(1)}%;top:${p.y.toFixed(1)}%;animation-delay:-${(p.id*.7).toFixed(1)}s" aria-label="${el(p.s)}-${ISO[p.s][0]}">${nuk(p.s,ISO[p.s][0]>20?56:ISO[p.s][0]>3?44:26)}<b>${iso(p.s)}</b></button>`).join(''):''}
- <div class="core${F.ph==='made'?' made':''}" id="core">${core}</div><p class="who">${L.who}</p></div>
- <div class="fp"><p class="kick">Light up a star · stage ${Math.min(F.lv+1,FU.length)} of ${FU.length}</p><h2>${head}</h2><p class="ft">${body}</p>
- <div class="fst"><span>Temperature<b>${L.T}</b></span><span>Energy released<b>${F.mev.toFixed(1)} MeV</b></span></div>
- ${nova?`<p class="kick">Elements forged by your star</p><div class="frg">${['H','He','C','O','Ne','Mg','Si','Fe'].map(s=>ch(bySym(s))).join('')}<span>and in the explosion</span>${['Au','U'].map(s=>ch(bySym(s),{joy:1})).join('')}</div>`:''}
- <div class="row">${btn}<button class="btn sm alt" data-n="home">Back to Nucleus</button></div></div></div>`}
-function fTap(id){const F=N.F,L=FU[F.lv],p=F.pool[id];if(!p||p.used||F.ph!=='ask')return;
- const left=k=>(L.need[k]||0)-F.got.filter(s=>s===k).length;
- if(left(p.s)<=0){sKo();const b=nuc().querySelector(`[data-id="${id}"]`);b?.classList.add('no');setTimeout(()=>b?.classList.remove('no'),450);
-  say(L.need[p.s]?`That's enough: you need ${L.need[p.s]} ${bySym(p.s).n.toLowerCase()}.`:`${bySym(p.s).n} isn't needed here: check the recipe.`);return}
- p.used=1;F.got.push(p.s);beep(420+F.got.length*90,.1,'triangle',.05);
- if(Object.keys(L.need).every(k=>left(k)===0)){
-  if(L.end){F.ph='nova';fRender();beep(90,1.2,'sawtooth',.06);setTimeout(()=>{sWin();burst($('.chm'))},700);return}
-  F.mev+=L.mev;F.ph='made';fRender();sOk();burst($('#core'))}else fRender()}
+// Spazio fisso 600×560. La gravità tira tutti verso il centro; i nuclei pesanti spostano quelli leggeri e affondano
+const FW=600,FH=560,FX=300,FY=280,FR=268,LIM=196;
+const RC={H:'#5cc8f5',He:'#ffd84d',C:'#a59fce',Ne:'#ff74c4',O:'#5d86ff',Si:'#35d6a6',Fe:'#ff9a5c'},PR={H:21,He:30,C:41,O:50,Si:62,Fe:77};
+const nb=s=>`<span class="nb" style="--c:${RC[s]}">${s}</span>`,nr=s=>10*Math.cbrt(ISO[s][0])+10,dec=v=>v.toFixed(1);
+const deg=m=>m>=1000?`${dec(m/1000)} billion °C`:`${Math.round(m)} million °C`;
+const fNext=F=>F.n.He||F.k==='g'?Math.random()<STAR[F.k].q?'He':'H':'H';
+function fStart(k){cancelAnimationFrame(N.raf);N.g='fu';const F=N.F={k,st:STAR[k].c,ph:'ask',ps:[],fz:[],n:{},mev:0,use:0,a:-1.57,cd:0,sq:1,cb:0,cbt:0,best:0,ov:0,rings:[],t:0,wv:[],em:[],tx:[],news:'',last:0,aim:0};F.nx=[fNext(F),fNext(F)];
+ nuc().innerHTML=`<div class="fz"><div class="fcw"><canvas id="fc" tabindex="0" role="application" aria-label="Heart of the star. Arrows to move around it, space to drop the nucleus."></canvas></div><div class="fp" id="fpp"></div></div>`;
+ fBind($('#fc'));fPanel();N.raf=requestAnimationFrame(fLoop)}
+const fAdd=(F,s,x,y,o)=>{const p={s,x,y,px:x,py:y,r:PR[s],g:0,age:0,f:null,...o};F.ps.push(p);return p};
+function fDrop(F){if(F.ph!=='ask'||F.cd>0)return;const s=F.nx.shift(),r=FR-PR[s]-4,x=FX+r*Math.cos(F.a),y=FY+r*Math.sin(F.a);F.nx.push(fNext(F));
+ fAdd(F,s,x,y,{px:x+7*Math.cos(F.a),py:y+7*Math.sin(F.a),g:1});F.cd=.3;F.use++;beep(s==='H'?300:240,.1,'sine',.05);fCount(F)}
+function fQuake(F){if(F.ph!=='ask'||!F.sq)return;F.sq--;F.shk=.7;beep(70,.6,'sawtooth',.08);F.wv.push({t:0,c:'#ffffff'});fPanel()}
+// un passo: Verlet con vincoli, così il mucchio resta stabile
+function fMove(F,h){const P=F.ps;for(const p of P){if(p.f)continue;let vx=p.x-p.px,vy=p.y-p.py;const v=Math.hypot(vx,vy),k=Math.min(1,5/(v||1))*.98;p.px=p.x;p.py=p.y;
+  const dx=FX-p.x,dy=FY-p.y,r=Math.hypot(dx,dy)||1,g=(620+90*Math.log(ISO[p.s][0]))*h*h*Math.min(1,r/30),j=F.shk>0?260*h:0;p.x+=vx*k+dx/r*g+(Math.random()-.5)*j;p.y+=vy*k+dy/r*g+(Math.random()-.5)*j}
+ for(let n=0;n<5;n++)for(let i=0;i<P.length;i++){const a=P[i];if(a.f)continue;const q=Math.hypot(a.x-FX,a.y-FY),m=FR-6-a.r;if(q>m){a.x=FX+(a.x-FX)*m/q;a.y=FY+(a.y-FY)*m/q}
+  for(let k=i+1;k<P.length;k++){const b=P[k];if(b.f)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=a.r*(.35+.65*a.g)+b.r*(.35+.65*b.g)-d;if(o<=0)continue;const A=ISO[a.s][0],B=ISO[b.s][0],u=o*.9*B/(A+B),w=o*.9*A/(A+B);a.x-=dx/d*u;a.y-=dy/d*u;b.x+=dx/d*w;b.y+=dy/d*w}}}
+const fTouch=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+4;
+function fMatch(F){const ok=F.ps.filter(p=>!p.f&&p.age>.2&&Math.hypot(p.x-FX,p.y-FY)<LIM+20),R=FX_.slice(0,STAR[F.k].mx);
+ for(let i=R.length-1;i>=0;i--){const L=R[i],A=ok.filter(p=>p.s===L.in&&!p.f);
+  if(L.w){for(const a of A){const b=ok.find(q=>q.s===L.w&&!q.f&&fTouch(a,q));if(b)fJoin(F,[a,b],L)}continue}
+  for(const a of A){if(a.f)continue;const g=[a];for(let j=0;j<g.length&&g.length<L.n;j++)for(const q of A)if(g.length<L.n&&!q.f&&!g.includes(q)&&fTouch(g[j],q))g.push(q);if(g.length===L.n)fJoin(F,g,L)}}}
+function fJoin(F,g,L){const f={L,g,t:0,x:g.reduce((t,p)=>t+p.x,0)/g.length,y:g.reduce((t,p)=>t+p.y,0)/g.length};g.forEach(p=>{p.f=f;p.x0=p.x;p.y0=p.y});F.fz.push(f)}
+function fDone(F,f){const L=f.L,nw=!F.n[L.out];F.ps=F.ps.filter(p=>p.f!==f);fAdd(F,L.out,f.x,f.y);if(L.ex)fAdd(F,L.ex,f.x+PR[L.out],f.y);F.n[L.out]=(F.n[L.out]||0)+1;F.mev+=L.mev;
+ F.cb=F.cbt>0?F.cb+1:1;F.cbt=1.5;F.best=Math.max(F.best,F.cb);F.wv.push({t:0,c:RC[L.out],x:f.x,y:f.y,R:PR[L.out]*3.2});F.tx.push({t:0,x:f.x,y:f.y,s:F.cb>1?`Chain ×${F.cb}!`:`+${dec(L.mev)} MeV`,c:F.cb>1?'#ff9ad5':'#ffd84d',z:F.cb>1?22+F.cb*3:22});
+ for(const p of F.ps){const dx=p.x-f.x,dy=p.y-f.y,d=Math.hypot(dx,dy);if(d>1&&d<110&&!p.f){const k=1.5*(1-d/110);p.px-=dx/d*k;p.py-=dy/d*k}}// la fusione spinge in fuori
+ const b=420*2**(Math.min(12,F.cb*2)/12);beep(b,.16,'triangle',.07);beep(b*1.5,.2,'triangle',.05,.07);
+ if(L.out==='He')['nu','e'].forEach(q=>F.em.push({q,x:f.x,y:f.y,a:Math.random()*6.283,t:0,mute:F.n.He>2}));
+ if(nw){F.news=L.txt;F.lvT=L.deg;F.sq++;F.st=[STAR[F.k].c,'#ff9a4d','#ff74c4','#b59bff','#9fe0ff'][FX_.indexOf(L)];sOk();F.wv.push({t:0,c:'#ffffff'})}
+ const [s,n]=STAR[F.k].go;if((F.n[s]||0)>=n){F.ph='full';F.end=1.4;F.aim=0;const b=S.fb[F.k];if(!b||F.use<b)S.fb[F.k]=F.use;F.rings=['H',...FX_.slice(0,STAR[F.k].mx-1).map(q=>q.out)].slice(0,5)}
+ nw||F.ph==='full'?fPanel():fCount(F)}
+function fBlow(F){F.ov=0;const q=F.ps.filter(p=>!p.f).sort((a,b)=>Math.hypot(b.x-FX,b.y-FY)-Math.hypot(a.x-FX,a.y-FY)).slice(0,Math.ceil(F.ps.length*.4));F.ps=F.ps.filter(p=>!q.includes(p));
+ F.gone=q.map(p=>({...p,t:0}));F.wv.push({t:0,c:'#ff8f9e'});sKo();say('Too crowded! The star has blown away the outermost nuclei.')}
+function fStep(F,dt){F.t+=dt;F.wv=F.wv.filter(w=>(w.t+=dt*1.5)<1);F.em=F.em.filter(q=>(q.t+=dt)<1.8);F.tx=F.tx.filter(q=>(q.t+=dt)<1.2);F.gone=(F.gone||[]).filter(q=>(q.t+=dt)<1);
+ if(F.ph==='seq'){fSeq(F,dt);return}if(F.ph==='nova')return;
+ F.cd-=dt;F.cbt-=dt;F.shk=(F.shk||0)-dt;F.acc=(F.acc||0)+dt;let n=0;while(F.acc>=1/120&&n++<6){F.acc-=1/120;fMove(F,1/120)}if(n>6)F.acc=0;
+ for(const p of F.ps){p.age+=dt;p.g=Math.min(1,p.g+dt*3);if(p.f){const k=es(p.f.t/.16);p.x=p.x0+(p.f.x-p.x0)*k;p.y=p.y0+(p.f.y-p.y0)*k}}
+ F.fz=F.fz.filter(f=>(f.t+=dt)<.16||(fDone(F,f),false));
+ if(F.ph==='full'){if((F.end-=dt)<=0)F.k==='g'?fNova(F):fFin(F);return}
+ fMatch(F);F.out=F.ps.some(p=>!p.f&&p.age>1.3&&Math.hypot(p.x-FX,p.y-FY)+p.r>LIM+24);F.ov=F.out?F.ov+dt:0;if(F.ov>2)fBlow(F)}
+function fCount(F){const set=(q,t)=>{const e=$(q);if(e&&e.textContent!==t)e.textContent=t},[s,n]=STAR[F.k].go;set('#fgo',`${Math.min(n,F.n[s]||0)} of ${n}`);set('#fus',String(F.use));set('#fme',`${dec(F.mev)} MeV`);set('#fbe',F.best?`×${F.best}`:'–')}
+function fPanel(){const F=N.F,P=$('#fpp'),Q=STAR[F.k];if(!P)return;const home='<button class="btn sm alt" data-n="home">Back to Nucleus</button>';
+ if(F.ph==='ask'||F.ph==='full'){const rec=FX_.slice(0,Q.mx).map(L=>`<li class="${F.n[L.out]?'on':''}">${(L.w?[L.in,L.w]:Array(L.n).fill(L.in)).map(nb).join('')}<i>→</i>${nb(L.out)}<b>${bySym(L.out).n}</b></li>`).join('');
+  P.innerHTML=`<p class="kick">${Q.n}</p><h2>Make ${Q.go[1]} ${bySym(Q.go[0]).n.toLowerCase()} nuclei <span class="fo" id="fgo"></span></h2>
+  <p class="ft" aria-live="polite">${F.news||'Tap the star to drop a nucleus. When the right partners touch, <b>they fuse</b>. Put equal ones close together, and stay inside the dashed line.'}</p>
+  <ul class="frl">${rec}</ul>
+  <div class="fst"><span>Nuclei used<b id="fus">0</b></span><span>Energy released<b id="fme"></b></span><span>Longest chain<b id="fbe"></b></span><span>Heat of the core<b>${deg(F.lvT>15?F.lvT:Q.deg)}</b></span></div>
+  <div class="row"><button class="btn" data-n="sq"${F.sq?'':' disabled'}>Shake the star (${F.sq})</button>${home}</div>`;fCount(F)}
+ else if(F.ph==='seq'){const b=F.nv[F.nb];P.innerHTML=`<p class="kick">${b.k}</p><h2>${b.h}</h2><p class="ft">${b.b}</p><div class="row"><button class="btn sm alt" data-n="skip">Skip</button></div>`}
+ else{const res=`<div class="fst"><span>Nuclei used<b>${F.use}</b></span><span>Your record<b>${S.fb[F.k]}</b></span><span>Energy released<b>${dec(F.mev)} MeV</b></span><span>Longest chain<b>×${F.best}</b></span></div>`;
+ if(F.k!=='g')P.innerHTML=`<p class="kick">${Q.n} · ending discovered</p><h2>${Q.e}</h2><p class="ft">${F.k==='s'?'No explosion: the Sun is too light to fuse carbon. It leaves a colourful nebula and a heart that cools slowly for billions of years.':'Red dwarfs are the smallest and thriftiest stars. About three stars out of four are like this, but you can\'t see any of them with the naked eye: they are too faint.'}</p>${res}<p class="ft">Endings discovered: <b>${Object.keys(S.star).length} of 3</b>.</p><div class="row"><button class="btn" data-n="fu">Try another star</button><button class="btn alt" data-n="st${F.k}">Beat the record</button><button class="btn alt" data-n="replay">Watch the ending again</button>${home}</div>`;
+ else P.innerHTML=`<p class="kick">Your star became a supernova</p><h2>You are made of stars</h2><p class="ft">Fusing iron doesn't release energy, it uses it up: that's why the core collapsed. The elements heavier than iron, like gold and uranium, are born in the explosion and when neutron stars collide.</p>${res}
+  <p class="kick">Elements forged by your star</p><div class="frg">${['He','C','O','Si','Fe'].map(s=>ch(bySym(s))).join('')}<span>and in explosions</span>${['Au','U'].map(s=>ch(bySym(s),{joy:1})).join('')}</div>
+  <div class="row"><button class="btn" data-n="film">Watch the film</button><button class="btn alt" data-n="stg">Beat the record</button><button class="btn alt" data-n="fu">Light up another star</button><button class="btn alt" data-n="replay">Watch the supernova again</button><button class="btn alt" data-n="fi">Try fission</button></div>`}}
+function fBind(cv){const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*FW/r.width-FX,(e.clientY-r.top)*FH/r.height-FY]},on=p=>N.F.ph==='ask'&&Math.hypot(...p)<FR+12;let dn=0;
+ const aim=p=>{const F=N.F;if(Math.hypot(...p)>14)F.a=Math.atan2(p[1],p[0]);F.aim=1};
+ cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(on(pos(t)))e.preventDefault()},{passive:false});
+ cv.addEventListener('pointerdown',e=>{const p=pos(e);if(!on(p))return;dn=1;cv.setPointerCapture(e.pointerId);aim(p)});
+ cv.addEventListener('pointermove',e=>{const p=pos(e);if(dn||on(p))aim(p);cv.style.cursor=on(p)?'pointer':''});
+ cv.addEventListener('pointerup',()=>{if(dn){dn=0;fDrop(N.F)}});cv.addEventListener('pointercancel',()=>{dn=0});cv.addEventListener('pointerleave',()=>{if(!dn)N.F.aim=0});
+ cv.addEventListener('keydown',e=>{const F=N.F,k=e.key;if(F.ph!=='ask')return;F.aim=1;if(k==='ArrowRight'||k==='ArrowDown')F.a+=.14;else if(k==='ArrowLeft'||k==='ArrowUp')F.a-=.14;else if(k===' '||k==='Enter')fDrop(F);else return;e.preventDefault()})}
+function fLoop(now){const F=N.F,cv=$('#fc');if(!cv||S.mode!=='nucleo'||N.g!=='fu'){N.raf=0;return}
+ const dt=Math.min(.05,Math.max(0,(now-(F.last||now))/1000));F.last=now;fStep(F,dt);fDraw(cvFit(cv,FW,FH),F);N.raf=requestAnimationFrame(fLoop)}
+
+// disegno
+const SKY=Array.from({length:70},(_,i)=>[(i*197.3)%FW,(i*131.7)%FH,.6+(i%4)*.4]);
+const disc=(x,a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,Math.max(0,r),0,6.283);x.fill()};
+const rgba=(h,a)=>h+Math.round(Math.max(0,Math.min(1,a))*255).toString(16).padStart(2,'0');
+function dNuc(x,s,X,Y,k,lab){const [A,Z]=ISO[s],R=nr(s)*k,u=R/(Math.sqrt(A)+.6);if(R<1)return;
+ for(let i=A-1;i>=0;i--){const r=Math.sqrt(i+.5)*(A>1?1:0),t=i*2.39996,p=Math.floor((i+1)*Z/A)>Math.floor(i*Z/A),a=X+r*Math.cos(t)*u,b=Y+r*Math.sin(t)*u;
+  disc(x,a,b,u,p?'#c8402f':'#8d86c2');disc(x,a-u*.1,b-u*.12,u*.84,p?'#ff6b5a':'#cfc9f2');if(u>5)disc(x,a-u*.32,b-u*.36,u*.22,'#ffffffb0')}
+ if(lab){const n=String(A);x.font='700 11px Fredoka';const w1=x.measureText(n).width;x.font='700 17px Fredoka';const w=w1+x.measureText(LB[s]||s).width+12,y=Y+R+13;
+  x.fillStyle='#000000a8';x.beginPath();x.roundRect(X-w/2,y-10,w,21,8);x.fill();x.fillStyle='#fff';x.textAlign='left';x.textBaseline='middle';x.fillText(LB[s]||s,X-w/2+6+w1,y+1);x.font='700 11px Fredoka';x.fillText(n,X-w/2+6,y-3)}}
+// nucleo con gli occhi e il simbolo
+function dPal(x,p,o={}){const R=p.r*(.4+.6*es(p.g)),X=p.x,Y=p.y;disc(x,X,Y,R,rgba(RC[p.s],.45));dNuc(x,p.s,X,Y,R*.96/nr(p.s),0);const e=R*.36,ey=Y-R*.2,bl=(N.F.t+p.x*.01)%3.6<.1?.15:1;
+ for(const g of [-1,1]){x.fillStyle='#fff';x.strokeStyle='#16122e90';x.lineWidth=1.5;x.beginPath();x.ellipse(X+g*e,ey,R*.25,R*.3*bl,0,0,6.283);x.fill();x.stroke();if(bl===1){const a=o.bad?-1.57:Math.atan2(FY-Y,FX-X);disc(x,X+g*e+Math.cos(a)*R*.08,ey+Math.sin(a)*R*.09,R*.13,'#16122e')}}
+ x.font=`700 ${Math.round(Math.max(13,R*.56))}px Fredoka`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=Math.max(3,R*.12);x.lineJoin='round';x.strokeStyle='#16122e';x.strokeText(p.s,X,Y+R*.48);x.fillStyle='#fff';x.fillText(p.s,X,Y+R*.48)}
+function fSky(x){x.globalAlpha=1;x.fillStyle='#0b0822';x.fillRect(0,0,FW,FH);for(const [a,b,r] of SKY)disc(x,a,b,r,'#ffffff80')}
+function fShell(x,F,q){// stella in sezione: strati esterni e cavità del cuore
+ let r=FR*q;const g=x.createRadialGradient(FX,FY,r*.9,FX,FY,r*1.13);g.addColorStop(0,rgba(F.st,.5));g.addColorStop(1,rgba(F.st,0));x.fillStyle=g;x.fillRect(0,0,FW,FH);
+ disc(x,FX,FY,r,F.st);disc(x,FX-5*q,FY-5*q,r-5*q,'#ffffff4d');r-=8*q;for(const s of F.rings){disc(x,FX,FY,r,RC[s]);disc(x,FX+3*q,FY+3*q,r-4*q,'#00000030');r-=11*q}
+ return r}
+function fDraw(x,F){if(F.ph==='seq'||F.ph==='nova'){(F.k==='g'?dNova:dEnd)(x,F);return}
+ fSky(x);x.save();if(F.shk>0&&!RM)x.translate(Math.sin(F.t*70)*5,Math.cos(F.t*83)*5);
+ disc(x,FX,FY,FR+10,rgba(F.st,.25));disc(x,FX,FY,FR,F.st);disc(x,FX,FY,FR-6,'#1b1240');
+ const g=x.createRadialGradient(FX,FY,0,FX,FY,LIM+30);g.addColorStop(0,rgba(F.st,.75));g.addColorStop(.5,rgba(F.st,.3));g.addColorStop(1,rgba(F.st,0));disc(x,FX,FY,LIM+30,g);
+ const dg=F.ov>0?.5+.5*Math.sin(F.t*14):0;x.setLineDash([8,10]);x.lineWidth=3+dg*3;x.strokeStyle=F.ov>0?'#ff6b7e':'#ffffff55';x.beginPath();x.arc(FX,FY,LIM+24,0,6.283);x.stroke();x.setLineDash([]);
+ // frecce della gravità
+ x.strokeStyle='#ffffff60';x.lineWidth=4;x.lineCap='round';x.lineJoin='round';const sl=RM?0:(F.t*20)%16;for(let i=0;i<8;i++){x.save();x.translate(FX,FY);x.rotate(i*.7854+.39);x.beginPath();x.moveTo(FR-16-sl,-8);x.lineTo(FR-25-sl,0);x.lineTo(FR-16-sl,8);x.stroke();x.restore()}
+ const nw=F.nx[0];if(F.ph==='ask'){const r=FR-PR[nw]-4,X=FX+r*Math.cos(F.a),Y=FY+r*Math.sin(F.a);x.setLineDash([3,9]);x.strokeStyle='#ffffffa0';x.lineWidth=3;x.beginPath();x.moveTo(X,Y);x.lineTo(FX,FY);x.stroke();x.setLineDash([]);x.globalAlpha=F.cd>0?.35:1;dPal(x,{s:nw,x:X,y:Y,r:PR[nw],g:1});x.globalAlpha=1}
+ for(const w of F.wv){x.strokeStyle=rgba(w.c,1-w.t);x.lineWidth=8*(1-w.t)+1;x.beginPath();x.arc(w.x??FX,w.y??FY,w.R?w.R*(.3+w.t):30+w.t*(FR-40),0,6.283);x.stroke()}
+ for(const p of [...F.ps].sort((a,b)=>a.r-b.r))dPal(x,p,{bad:F.ov>0});
+ for(const p of F.gone){const a=Math.atan2(p.y-FY,p.x-FX),d=p.t*420;x.globalAlpha=1-p.t;dPal(x,{...p,x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d,g:1},{bad:1});x.globalAlpha=1}
+ for(const q of F.em)dEm(x,q);
+ for(const q of F.tx){x.globalAlpha=Math.min(1,2.4-q.t*2);x.font=`700 ${q.z}px Fredoka`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=6;x.strokeStyle='#15112f';x.strokeText(q.s,q.x,q.y-30-q.t*34);x.fillStyle=q.c;x.fillText(q.s,q.x,q.y-30-q.t*34)}x.globalAlpha=1;x.restore();
+ if(F.ph==='ask'){x.font='700 15px Fredoka';x.textAlign='left';x.textBaseline='middle';x.fillStyle='#cfc9f2';x.fillText('Next',14,24);dPal(x,{s:F.nx[1],x:34,y:58,r:PR[F.nx[1]]*.85,g:1})}
+ else{x.fillStyle=`rgba(255,255,255,${(.7*es(1-F.end/1.4)).toFixed(2)})`;x.fillRect(0,0,FW,FH)}}
+
+const EMN={nu:['neutrino','#cfe9ff',430],e:['positron','#ff86b8',70],g:['light','#ffe27a',170],H:['proton','#ff6b5a',95]};
+function dEm(x,q){const [n,c,v]=EMN[q.q],ox=q.x,oy=q.y,d=48+(q.q==='e'?Math.min(60,v*q.t):v*q.t),X=ox+d*Math.cos(q.a),Y=oy+d*Math.sin(q.a),f=Math.max(0,Math.min(1,3.6-q.t*2));x.globalAlpha=f;
+ if(q.q==='H')dNuc(x,'H',X,Y,.8,0);
+ else if(q.q==='g'){x.strokeStyle=c;x.lineWidth=4;x.lineCap='round';x.beginPath();for(let i=0;i<=24;i++){const u=d-i*2.2,w=7*Math.sin(i*.8),a=ox+u*Math.cos(q.a)-w*Math.sin(q.a),b=oy+u*Math.sin(q.a)+w*Math.cos(q.a);i?x.lineTo(a,b):x.moveTo(a,b)}x.stroke()}
+ else if(q.q==='e'&&q.t>.85){disc(x,X,Y,10+60*(q.t-.85),rgba('#ffffff',.7-(q.t-.85)))}else disc(x,X,Y,7,c);
+ if(q.mute){x.globalAlpha=1;return}x.font='700 17px Fredoka';x.textAlign='center';x.textBaseline='middle';x.lineWidth=5;x.strokeStyle='#15112f';x.strokeText(n,X,Y-22);x.fillStyle=c;x.fillText(n,X,Y-22);x.globalAlpha=1}
+
+// --- supernova: silenzio, crollo, rimbalzo, polvere, pianeta, mano ---
+const NV=[{t:0,k:'The end of the star',h:'Silence',b:'Iron gives no energy. Nothing pushes outwards any more: only gravity is left.'},
+ {t:4,k:'The end of the star',h:'Collapse!',b:'In less than a second the core is crushed to the size of a city.'},
+ {t:5.6,k:'The end of the star',h:'Supernova!',b:'The core can shrink no further and bounces back: the shock wave crosses the layers and hurls them into space. For a few weeks it shines like billions of suns.'},
+ {t:12,k:'After the explosion',h:'Stardust',b:'Carbon, oxygen, silicon and iron spread through space. A small neutron star is left at the centre.'},
+ {t:18,k:'Millions of years later',h:'A planet',b:'The dust gathers around a new star and forms a rocky planet.'},
+ {t:24,k:'Much, much later',h:'A hand',b:'The calcium in your bones and the iron in your blood come from stars that exploded.'},{t:32}];
+const es=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+// dita: base, nocca, punta
+const HB=[[[244,322],[229,240],[222,158]],[[288,306],[286,212],[286,122]],[[331,312],[342,226],[350,146]],[[370,336],[394,272],[412,210]],[[240,438],[184,384],[150,322]]];
+const HV=[[300,552],[306,470],[300,400],[318,340],[338,262],[347,180]];
+let HND=null;
+function hand(){if(HND)return HND;const c=document.createElement('canvas');c.width=FW*2;c.height=FH*2;const x=c.getContext('2d');x.scale(2,2);x.lineCap=x.lineJoin='round';
+ const body=()=>{x.beginPath();x.moveTo(240,330);x.lineTo(372,338);x.lineTo(372,440);x.lineTo(346,500);x.lineTo(346,600);x.lineTo(258,600);x.lineTo(256,500);x.lineTo(238,440);x.closePath();x.stroke();x.fill();for(const f of HB){x.beginPath();f.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke()}};
+ x.strokeStyle=x.fillStyle='#7d4b3c';x.lineWidth=54;body();x.strokeStyle=x.fillStyle='#c98a68';x.lineWidth=44;body();
+ x.strokeStyle='#fff3d9';for(const f of HB){x.lineWidth=11;const w=f===HB[4]?[286,486]:[292+(f[0][0]-300)*.25,478];for(const [a,b] of [[w,f[0]],[f[0],f[1]],[f[1],f[2]]]){const m=.1;x.beginPath();x.moveTo(a[0]+(b[0]-a[0])*m,a[1]+(b[1]-a[1])*m);x.lineTo(b[0]-(b[0]-a[0])*m,b[1]-(b[1]-a[1])*m);x.stroke()}}
+ x.strokeStyle='#e2323f';x.lineWidth=6;x.beginPath();x.moveTo(...HV[0]);for(let i=1;i<HV.length-1;i++){const a=HV[i],b=HV[i+1];x.quadraticCurveTo(...a,(a[0]+b[0])/2,(a[1]+b[1])/2)}x.lineTo(...HV.at(-1));x.stroke();
+ return HND=c}
+function fNova(F){F.ph='seq';F.nv=NV;F.nt=0;F.nb=0;F.drag=null;F.hold=0;const ks=[...F.rings,'Fe'];
+ F.dust=Array.from({length:280},(_,i)=>{const s=ks[i%ks.length],a=Math.random()*6.283,n=ks.indexOf(s),q=Math.sqrt(Math.random())*92,b=Math.random()*6.283,v=i%4===0;
+  let h;if(v){const j=Math.random()*(HV.length-1)|0,u=Math.random();h=[HV[j][0]+(HV[j+1][0]-HV[j][0])*u,HV[j][1]+(HV[j+1][1]-HV[j][1])*u]}else{const f=HB[i%5],j=Math.random()*2|0,u=Math.random();h=[f[j][0]+(f[j+1][0]-f[j][0])*u,f[j][1]+(f[j+1][1]-f[j][1])*u]}
+  return{s,a,r:(250-n*24)*.9,v:(330-n*34)*(.55+Math.random()*.6),z:1.6+Math.random()*3.2,w:(Math.random()-.5)*.5,p:[FX+q*Math.cos(b),FY+q*Math.sin(b)],h,d:Math.random()}});fPanel()}
+function fSeq(F,dt){F.nt+=dt;const nx=F.nv[F.nb+1];if(F.nt<nx.t)return;F.nb++;
+ if(F.nb===F.nv.length-1){F.ph='nova';S.star[F.k]=1;save();sWin();fPanel();return}
+ if(F.k!=='g'){beep([330,392,523][F.nb]||440,.7,'sine',.05);fPanel();return}
+ if(F.nb===1)[0,.2,.4,.6,.8].forEach((t,i)=>beep(260-i*45,.3,'sawtooth',.04,t));
+ if(F.nb===2){beep(55,1.8,'sawtooth',.11);beep(38,2.2,'square',.07)}
+ if(F.nb>2)beep([392,440,523][F.nb-3],.6,'sine',.05);fPanel()}
+function dNova(x,F){const t=F.nt,B=NV[2].t,e=t-B;fSky(x);x.save();
+ if(e<0){const c=es((t-NV[1].t)/(B-NV[1].t)),q=1-.93*c*c,dim=es(t/3);
+  const r=fShell(x,F,q);disc(x,FX,FY,r,'#1b1240');disc(x,FX,FY,FR*q+1,`rgba(8,5,26,${(.62*dim*(1-c)).toFixed(3)})`);
+  dNuc(x,'Fe',FX,FY,Math.max(.25,q),0);disc(x,FX,FY,6+16*c,rgba('#ffffff',c));x.restore();return}
+ if(!RM&&e<1.2)x.translate(Math.sin(e*70)*7*(1.2-e),Math.cos(e*83)*7*(1.2-e));
+ const pl=es((t-NV[4].t)/3.5),hn=es((t-NV[5].t)/3),neb=Math.min(1,e/1.5)*(1-pl);
+ // nebulosa
+ if(neb>0)for(const [c,k,a] of [['#a17dff',1.25,.34],['#ff5f9e',.95,.34],['#ffb04d',.62,.4]]){const r=Math.min(1,e/5)**.6*290*k+20,g=x.createRadialGradient(FX,FY,r*.25,FX,FY,r);g.addColorStop(0,rgba(c,0));g.addColorStop(.6,rgba(c,a*neb));g.addColorStop(1,rgba(c,0));x.fillStyle=g;x.fillRect(-20,-20,FW+40,FH+40)}
+ // onda d'urto
+ if(e<3){x.strokeStyle=`rgba(255,255,255,${(1-e/3).toFixed(3)})`;x.lineWidth=16*(1-e/3)+2;x.beginPath();x.arc(FX,FY,20+e*210,0,6.283);x.stroke()}
+ if(pl<1)disc(x,FX,FY,7*(1-pl),'#dff3ff');
+ if(pl>0&&hn<1){x.globalAlpha=es((t-NV[4].t-1.8)/2)*(1-hn);dPlanet(x,t);x.globalAlpha=1}
+ if(hn>0){x.globalAlpha=es((t-NV[5].t-1)/2.2);x.drawImage(hand(),0,0,FW,FH);x.globalAlpha=1}
+ const fade=1-es((t-NV[5].t-3)/2.5);
+ for(const p of F.dust){const v=(1-Math.exp(-.55*e))/.55,r=Math.min(p.r,p.r*.25+e*260)*.5+p.v*v*.62,a=p.a+p.w*(1-Math.exp(-.2*e));let X=FX+r*Math.cos(a),Y=FY+r*Math.sin(a);
+  const k=es((t-NV[4].t-p.d*.9)/2.6),h=es((t-NV[5].t-p.d*.8)/2.2);X+=(p.p[0]-X)*k;Y+=(p.p[1]-Y)*k;X+=(p.h[0]-X)*h;Y+=(p.h[1]-Y)*h;
+  x.globalAlpha=h>0?fade:k>.98?1-es((t-NV[4].t-3.4)/1.5)*.9:1;disc(x,X,Y,p.z,RC[p.s])}
+ x.globalAlpha=1;x.restore();
+ if(hn>.9)for(const [s,X,Y,c] of [['Ca',452,150,'#fff3d9'],['Fe',452,420,'#ff8a8f']]){const a=es((t-NV[5].t-3.4)/1);x.globalAlpha=a;x.strokeStyle=c;x.lineWidth=2.5;x.beginPath();x.moveTo(X-8,Y);x.lineTo(s==='Ca'?362:312,s==='Ca'?178:440);x.stroke();x.font='700 22px Fredoka';x.textAlign='left';x.textBaseline='middle';x.fillStyle=c;x.fillText(bySym(s).n,X,Y);x.globalAlpha=1}
+ const f=e<1.4?(1-e/1.4)**1.5*(RM?.35:1):0;if(f>0){x.fillStyle=`rgba(255,255,255,${f.toFixed(3)})`;x.fillRect(0,0,FW,FH)}}
+// --- gli altri due finali: il Sole si sfoglia, la nana rossa si spegne piano
+const NVS={s:[{t:0,k:'In about 5 billion years',h:'Red giant',b:'The fuel in the heart has run out and the Sun swells more than a hundred times. Mercury and Venus are swallowed, perhaps the Earth too.'},
+ {t:7,k:'Soon after',h:'Planetary nebula',b:'The outer layers drift away gently, without exploding, and form a ring of coloured gas.'},
+ {t:14,k:'What is left',h:'White dwarf',b:'The heart of carbon and oxygen weighs about half as much as the Sun, but is the size of the Earth. One teaspoon would weigh as much as an elephant.'},{t:21}],
+ r:[{t:0,k:'Trillions of years later',h:'Still shining',b:'The red dwarf keeps stirring all its hydrogen and burns it very slowly. Around it, one after another, the other stars go out.'},
+ {t:7,k:'Towards the end',h:'It turns blue',b:'It heats up and changes colour. Nobody has ever seen it: the universe is 13.8 billion years old, too young for any red dwarf to have died yet.'},
+ {t:13,k:'What is left',h:'A little ball of helium',b:'When the hydrogen runs out it fades quietly and becomes a small white dwarf, made of helium.'},{t:19}]};
+function fFin(F){F.ph='seq';F.nv=NVS[F.k];F.nt=0;F.nb=0;F.hold=0;F.drag=null;fPanel()}
+const mixc=(a,b,t)=>{const A=hex(a),B=hex(b);return'#'+A.map((v,i)=>Math.round((v+(B[i]-v)*t)*255).toString(16).padStart(2,'0')).join('')};
+const ball=(x,X,Y,r,c)=>{const g=x.createRadialGradient(X,Y,r*.8,X,Y,r*1.7);g.addColorStop(0,rgba(c,.55));g.addColorStop(1,rgba(c,0));disc(x,X,Y,r*1.7,g);disc(x,X,Y,r,c);disc(x,X-r*.08,Y-r*.1,r*.86,rgba('#ffffff',.22))};
+function dEnd(x,F){const t=F.nt,b=F.nv,tx=(s,X,Y,c)=>{x.font='700 18px Fredoka';x.textAlign='center';x.textBaseline='middle';x.fillStyle=c||'#fff';x.fillText(s,X,Y)};
+ if(F.k==='r'){x.fillStyle='#0b0822';x.fillRect(0,0,FW,FH);const q=es(t/7);SKY.forEach(([a,c,r],i)=>{const v=1-Math.max(0,Math.min(1,q*1.5-i/70*.5));if(v>0)disc(x,a,c,r*1.4,rgba('#ffffff',.7*v))});
+  const bl=es((t-b[1].t)/4),wd=es((t-b[2].t)/3),c=mixc(mixc('#ff6b4a','#8fd0ff',bl),'#eef4ff',wd);ball(x,FX,FY,(74+14*bl)*(1-wd)+9*wd+(RM?0:Math.sin(t*2)*1.5*(1-wd)),c);
+  tx(`${Math.round(Math.min(1,t/13)*6000+13.8).toLocaleString('en-US')} billion years`,FX,500,'#bcb6e2');return}
+ fSky(x);const sw=es(t/5),neb=t-b[1].t,wd=es(neb/3),R=(30+118*sw)*(1-wd)+9*wd;
+ // pianeti: Mercurio, Venere, Terra
+ if(neb<2)[[62,4,'#a59fce',2.1],[98,7,'#ffcf8a',1.3],[168,8,'#4f9cf5',.8]].forEach(([d,r,c,w])=>{if(R>d-4)return;x.globalAlpha=Math.max(0,1-Math.max(0,neb));x.strokeStyle='#ffffff22';x.lineWidth=1.5;x.beginPath();x.arc(FX,FY,d,0,6.283);x.stroke();disc(x,FX+d*Math.cos(t*w+d),FY+d*Math.sin(t*w+d),r,c);x.globalAlpha=1});
+ if(neb>0){const f=1-es((neb-9)/6)*.5;for(const [c,k,a] of [['#ff5f6e',1.12,.55],['#ffb04d',.9,.45],['#35d6a6',.68,.6],['#5cc8f5',.46,.5]]){const r=(1-Math.exp(-neb*.45))*235*k+R,g=x.createRadialGradient(FX,FY,r*.45,FX,FY,r);g.addColorStop(0,rgba(c,0));g.addColorStop(.72,rgba(c,a*f*Math.min(1,neb)));g.addColorStop(1,rgba(c,0));disc(x,FX,FY,r,g)}}
+ ball(x,FX,FY,Math.max(6,R),mixc(mixc('#ffd84d','#ff5a3c',sw),'#eaf4ff',wd));
+ const e=es((t-b[2].t-.5)/1.2);if(e>0){x.globalAlpha=e;disc(x,FX+70,FY,9,'#3c8fe8');disc(x,FX+68,FY-2,4,'#4fb56a');tx('white dwarf',FX-64,FY);tx('Earth',FX+112,FY);x.globalAlpha=1}}
+function dPlanet(x,t){const R=98;x.save();x.beginPath();x.arc(FX,FY,R,0,6.283);x.clip();x.fillStyle='#2f7fd6';x.fillRect(FX-R,FY-R,2*R,2*R);
+ x.fillStyle='#4fb56a';const s=RM?0:(t-18)*9;for(const [a,b,w,h] of [[-150,-34,52,28],[-95,30,30,40],[-20,-50,40,20],[10,22,46,26],[95,-18,34,38],[-210,40,40,22]]){x.beginPath();x.ellipse(FX+a+s+30,FY+b,w,h,.4,0,6.283);x.fill()}
+ x.fillStyle='#ffffffd0';for(const [a,b,w] of [[-60,-62,46],[40,-8,38],[-30,58,52]]){x.beginPath();x.ellipse(FX+a+s*1.5-20,FY+b,w,6,0,0,6.283);x.fill()}
+ x.fillStyle='#0a0824a0';x.beginPath();x.arc(FX,FY,R+2,0,6.283);x.arc(FX-32,FY-24,R+4,6.283,0,true);x.fill();x.restore()}
+
+// --- il film che si sblocca con la supernova
+function fFilm(){N.g='mv';cancelAnimationFrame(N.raf);
+ nuc().innerHTML=`<p class="kick">The film · one minute</p><h2 class="hb">You are made of stars</h2><video class="flm" src="film.mp4" poster="film.jpg" controls autoplay playsinline></video><div class="row"><button class="btn" data-n="fu">Light up another star</button><button class="btn sm alt" data-n="home">Back to Nucleus</button></div>`}
+
+// --- tokamak: la fusione sulla Terra. Ciambella vista dall'alto, 10 magneti da toccare quando il plasma si gonfia ---
+const TK={n:10,ok:150,win:25,ro:232,ri:84};
+function kIntro(){N.g='tk';N.K=null;cancelAnimationFrame(N.raf);
+ nuc().innerHTML=`<div class="rx"><div><p class="kick">Fusion on Earth</p><h2>A star in a doughnut</h2></div>
+ <p class="ft">The Sun has enormous gravity that squeezes nuclei together. We don't, so we have to heat them much more: <b>150 million degrees</b>, ten times the Sun's core. No material can stand that heat, so the scorching gas, called <b>plasma</b>, is held floating by powerful magnets inside a doughnut-shaped machine: the <b>tokamak</b>.</p>
+ <div class="dt"><span>${nuk('D',40)}<b>deuterium</b><small>comes from water</small></span><i>+</i><span>${nuk('T',46)}<b>tritium</b><small>made from lithium</small></span><i>→</i><span>${nuk('He',52)}<b>helium</b><small>harmless, as in balloons</small></span><i>+</i><span>${nuk('n',24)}<b>neutron</b><small>carries the energy away</small></span></div>
+ <div class="row"><button class="btn" data-n="tkgo">Start the tokamak</button><button class="btn sm alt" data-n="home">Back to Nucleus</button></div></div>`}
+function kStart(){N.g='tk';cancelAnimationFrame(N.raf);N.K={t:0,T:5,ok:0,s:Array.from({length:TK.n},()=>({b:0,on:0,z:0})),nx:1.5,fx:[],ph:'run',hit:0,sel:-1,last:0,msg:'',mt:0};
+ nuc().innerHTML=`<div class="fz"><div class="fcw"><canvas id="kc" class="cvx" tabindex="0" role="application" aria-label="Tokamak seen from above. Arrow keys to pick a magnet, space to switch it on."></canvas></div>
+ <div class="fp"><p class="kick">Fusion on Earth</p><h2 id="kh">Heat the plasma</h2><p class="ft">When the plasma bulges towards the wall, <b>tap the nearest magnet</b> to push it back. The more you heat it, the more restless it gets.</p>
+ <div class="fst"><span>Plasma temperature<b id="kt"></b></span><span>You need at least<b>${TK.ok} million °C</b></span></div>
+ <div class="rxc"><label for="kr">Heating<small>microwaves and particle beams</small></label><input type="range" id="kr" min="0" max="100" value="30" aria-label="Heating power, in percent"></div>
+ <div class="pg"><div class="pgb"><i id="kp"></i></div><p>Fusion on: <b id="kk">0</b> of ${TK.win} seconds</p></div><p class="mms" id="km" role="status" hidden></p>
+ <div class="row"><button class="btn sm alt" data-n="home">Back to Nucleus</button></div></div></div>`;
+ const cv=$('#kc'),pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*FW/r.width-FX,(e.clientY-r.top)*FH/r.height-FY]};
+ cv.addEventListener('pointerdown',e=>{const [x,y]=pos(e),r=Math.hypot(x,y);N.K.sel=-1;if(r>50)kFire(Math.floor(((Math.atan2(y,x)+6.2832)%6.2832)/6.2832*TK.n+.5)%TK.n)});
+ cv.addEventListener('keydown',e=>{const K=N.K;if(e.key==='ArrowRight'||e.key==='ArrowDown')K.sel=(K.sel+1)%TK.n;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')K.sel=(Math.max(K.sel,0)+TK.n-1)%TK.n;else if(e.key===' '||e.key==='Enter'){K.sel=Math.max(K.sel,0);kFire(K.sel)}else return;e.preventDefault()});
+ N.raf=requestAnimationFrame(kLoop)}
+function kFire(i){const K=N.K,s=K.s[i];if(K.ph!=='run')return;s.z=1;if(s.on){s.on=0;beep(700+60*i,.12,'triangle',.05)}else beep(240,.07,'sine',.03)}
+function kStep(K,dt,heat){K.t+=dt;K.T+=(5+heat*225-K.T)*.28*dt;K.hit=Math.max(0,K.hit-dt);K.nx-=dt*(.35+K.T/110);
+ if(K.nx<=0){K.nx=1.5+Math.random()*.7;const f=K.s.filter(s=>!s.on&&s.b<.05);if(f.length)f[Math.random()*f.length|0].on=1}
+ for(const s of K.s){s.z=Math.max(0,s.z-dt*2.5);s.b=s.on?s.b+dt*(.2+K.T/900):Math.max(0,s.b-dt*3);
+  if(s.b>=1){s.on=0;s.b=.9;K.T*=.55;K.hit=1;K.s.forEach(q=>q.on=0);K.msg='The plasma touched the wall and cooled down at once. No explosion: fusion simply switches itself off. Heat it up and try again.';sKo()}}
+ if(K.T>=TK.ok){K.ok+=dt;K.msg='';if(Math.random()<dt*9){const a=Math.random()*6.283;K.fx.push({a,t:0})}}K.fx=K.fx.filter(f=>(f.t+=dt)<.9)}
+function kLoop(now){const K=N.K,cv=$('#kc');if(!K||!cv||S.mode!=='nucleo'||K.ph!=='run'){N.raf=0;return}const dt=Math.min(.05,Math.max(0,(now-(K.last||now))/1000));K.last=now;kStep(K,dt,+$('#kr').value/100);kDraw(cvFit(cv,FW,FH),K);
+ const set=(q,t)=>{const e=$(q);if(e.textContent!==t)e.textContent=t};set('#kt',deg(K.T));set('#kk',String(Math.floor(K.ok)));$('#kp').style.width=Math.min(100,K.ok/TK.win*100)+'%';
+ set('#kh',K.T>=TK.ok?'Fusion is on!':K.T>100?'Almost there: more heat':'Heat the plasma');const m=$('#km');m.hidden=!K.msg;set('#km',K.msg);
+ if(K.ok>=TK.win){K.ph='won';sWin();const P=nuc().querySelector('.fp');P.innerHTML=`<p class="kick">Fusion on Earth</p><h2>You lit a star!</h2><p class="ft">For ${TK.win} seconds deuterium and tritium fused into helium. In 2025 the French tokamak WEST held its plasma for more than 22 minutes.</p><p class="ft">Today these machines still use more energy than they give. To take the next step, dozens of countries are building <b>ITER</b> together in France: some of its giant magnets were made in Italy.</p><div class="row"><button class="btn" data-n="tkgo">Play again</button><button class="btn alt" data-n="fi">Try fission</button><button class="btn sm alt" data-n="home">Back to Nucleus</button></div>`;burst($('#kc'));return}
+ N.raf=requestAnimationFrame(kLoop)}
+function kDraw(x,K){x.fillStyle='#0d1030';x.fillRect(0,0,FW,FH);x.save();x.translate(FX,FY);const {ro,ri,n}=TK,h=Math.min(1,K.T/TK.ok),rm=(ro+ri)/2;
+ // magneti: bobine che abbracciano la ciambella
+ for(let i=0;i<n;i++){const s=K.s[i],w=s.on?.5+.5*Math.sin(K.t*12):0;x.save();x.rotate(i/n*6.2832);x.fillStyle='#4a4f86';x.beginPath();x.roundRect(ri-34,-21,ro-ri+68,42,14);x.fill();x.fillStyle=s.z>0?'#5ff0a0':s.on?`rgb(255,${190-90*w|0},90)`:'#7d84c9';x.beginPath();x.roundRect(ro+8,-27,36,54,12);x.fill();x.fillStyle='#ffffff40';x.fillRect(ro+15,-18,5,36);if(K.sel===i){x.strokeStyle='#ffd84d';x.lineWidth=4;x.beginPath();x.roundRect(ro+3,-32,46,64,14);x.stroke()}x.restore()}
+ // camera
+ const ring=(a,b,c)=>{x.fillStyle=c;x.beginPath();x.arc(0,0,a,0,6.2832);x.arc(0,0,b,0,6.2832,true);x.fill('evenodd')};
+ ring(ro+10,ri-10,K.hit>0?'#ff8a6a':'#a3aade');ring(ro,ri,'#1a1440');ring(ro-5,ri+5,'#120d30');
+ // plasma: contorno deformato dai rigonfiamenti
+ const bl=a=>K.s.reduce((t,s,i)=>{const d=Math.atan2(Math.sin(a-i/n*6.2832),Math.cos(a-i/n*6.2832));return t+s.b*Math.exp(-d*d/.045)},0),col=h<.4?'#b05cff':h<.8?'#ff74c4':h<1?'#ffb0dc':'#fff0c8';
+ const path=k=>{x.beginPath();for(const g of [1,-1]){for(let i=0;i<=120;i++){const a=i/120*6.2832*g,b=bl(a),w=(22+16*h)*k+Math.sin(a*5+K.t*4)*2.5,r=g>0?rm+w+b*(ro-rm-w):rm-w+b*6;i?x.lineTo(r*Math.cos(a),r*Math.sin(a)):x.moveTo(r*Math.cos(a),r*Math.sin(a))}x.closePath()}x.fill('evenodd')};
+ x.fillStyle='#7a2a9a';path(1.35);x.fillStyle=h<.4?'#9a44e0':'#ff5fae';path(1);x.fillStyle=col;path(.55);
+ // particelle che corrono lungo le linee magnetiche
+ for(let i=0;i<46;i++){const a=i*2.4+(RM?0:K.t*(1+h*2.4)),r=rm+((i*37)%31-15)*(.8+h*.5);disc(x,r*Math.cos(a),r*Math.sin(a),2.6,i%2?'#ffffffd0':'#ffd84dd0')}
+ for(const f of K.fx){const r=rm+f.t*210,X=r*Math.cos(f.a),Y=r*Math.sin(f.a),q=1-f.t/.9;disc(x,rm*Math.cos(f.a),rm*Math.sin(f.a),26*f.t+6,rgba('#ffffff',q*.7));disc(x,X,Y,5,rgba('#cfc9f2',q))}
+ if(K.hit>0)ring(ro,ri,rgba('#5a6cff',K.hit*.4));
+ // solenoide al centro
+ disc(x,0,0,ri-18,'#4a4f86');disc(x,0,0,ri-28,'#2a2459');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='700 30px Fredoka';x.fillText(String(Math.round(K.T)),0,-6);x.font='700 14px Fredoka';x.fillText('million °C',0,18);x.restore()}
 
 // --- fissione ---
 function xDemo(){N.g='fi';cancelAnimationFrame(N.raf);
@@ -725,28 +958,122 @@ function xDemo(){N.g='fi';cancelAnimationFrame(N.raf);
  <div class="row" id="xb"><button class="btn" data-n="shot">Fire a neutron</button><button class="btn sm alt" data-n="home">Back to Nucleus</button></div></div></div>`}
 function xShot(){const n=$('#xn'),u=$('#xu');if(!n||n.classList.contains('go'))return;n.classList.add('go');beep(600,.15,'sine',.04);
  setTimeout(()=>{beep(120,.5,'sawtooth',.06);u.outerHTML=`<div class="xf a">${nuk('Ba',112)}<b>${iso('Ba')}</b></div><div class="xf b">${nuk('Kr',94)}<b>${iso('Kr')}</b></div>${[0,1,2].map(i=>`<i class="nn out o${i}"></i>`).join('')}`;n.remove();burst($('#xd'));
-  $('#xt').innerHTML='The neutron made the uranium unstable: it split into <b>barium</b> and <b>krypton</b> and shot out <b>3 new neutrons</b>. Each fission releases about 200 MeV, tens of millions of times more than a chemical reaction: one gram of uranium gives the energy of about 3 tonnes of coal. And those 3 neutrons can split more nuclei…';
-  $('#xb').innerHTML='<button class="btn" data-n="run">Start the reactor</button><button class="btn sm alt" data-n="home">Back to Nucleus</button>'},650)}
+  $('#xt').innerHTML='The neutron made the uranium unstable: it split into <b>barium</b> and <b>krypton</b> and threw out <b>3 new neutrons</b>. Each fission releases about 200 MeV, tens of millions of times more than a chemical reaction: one gram of uranium gives the energy of about 3 tonnes of coal. And those 3 neutrons can split more nuclei: how far will the chain go?';
+  $('#xb').innerHTML='<button class="btn" data-n="ch0">Start the chain</button><button class="btn sm alt" data-n="home">Back to Nucleus</button>'},650)}
+// --- reazione a catena: un neutrone solo. Con pochi nuclei i neutroni scappano, con tanti la reazione si mantiene da sola ---
+const CH=[{n:16,go:5,h:'Few nuclei',t:'Tap the point to launch the neutron from. Every split nucleus releases three more: look for the most crowded area.'},
+ {n:22,go:15,h:'More uranium',t:'Now the nuclei are closer together. Fewer neutrons escape and the chain goes further.'},
+ {n:36,go:32,h:'Critical mass',t:'With enough uranium together, almost every neutron finds a target. Look at the speed!'}];
+function cStart(lv){N.g='fi';N.R=N.Q=null;cancelAnimationFrame(N.raf);const L=CH[lv],C=N.C={lv,us:[],ne:[],fl:[],fr:[],n:0,w:0,ph:'ask',t:0,last:0,log:[],x:300,y:280,key:0};
+ for(let i=0,k=0;i<L.n&&k<9000;k++){const a=Math.random()*6.283,r=245*Math.sqrt(Math.random())*(i%3?.8:1),x=300+r*Math.cos(a),y=280+r*Math.sin(a);if(C.us.every(u=>Math.hypot(u.x-x,u.y-y)>46-k/900)){C.us.push({x,y,z:0});i++}}
+ nuc().innerHTML=`<div class="fz"><div class="fcw"><canvas id="cc" class="cvx" tabindex="0" role="application" aria-label="Uranium nuclei. Arrows to move the aim, space to launch the neutron."></canvas></div><div class="fp" id="ccp" aria-live="polite"></div></div>`;
+ const cv=$('#cc'),pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*FW/r.width,(e.clientY-r.top)*FH/r.height]};
+ cv.addEventListener('pointermove',e=>{[C.x,C.y]=pos(e);C.key=1});cv.addEventListener('click',e=>{[C.x,C.y]=pos(e);cFire()});
+ cv.addEventListener('keydown',e=>{const k=e.key,d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[k];if(d){C.key=1;C.x=Math.max(10,Math.min(590,C.x+d[0]));C.y=Math.max(10,Math.min(550,C.y+d[1]))}else if(k===' '||k==='Enter')cFire();else return;e.preventDefault()});
+ cPanel();N.raf=requestAnimationFrame(cLoop)}
+function cPanel(){const C=N.C,L=CH[C.lv],P=$('#ccp'),ok=C.n>=L.go,end=C.ph==='end';if(!P)return;
+ P.innerHTML=`<p class="kick">Chain reaction · level ${C.lv+1} of ${CH.length}</p><h2>${end?ok?`${C.n} nuclei split!`:`Only ${C.n}: it died out`:L.h}</h2>
+ <p class="ft">${!end?L.t:ok?['With few nuclei almost all the neutrons escape and the chain soon stops.','The closer the nuclei, the longer the chain. What counts is how much uranium there is and how tightly it is packed.','This is the <b>critical mass</b>: the reaction runs on its own, faster and faster. In a power plant the control rods soak up the extra neutrons, so each fission sets off just one more.'][C.lv]:'Too many neutrons got out without meeting anyone. Try a spot with more neighbours.'}</p>
+ <div class="fst"><span>Goal<b>${L.go} nuclei</b></span><span>Split<b id="cnn">${C.n}</b></span><span>Neutrons escaped<b id="cnw">${C.w}</b></span></div>
+ <div class="row">${end?ok?C.lv<CH.length-1?`<button class="btn" data-n="ch${C.lv+1}">Level ${C.lv+2}</button><button class="btn alt" data-n="ch${C.lv}">Again</button>`:'<button class="btn" data-n="run">Now keep it under control: the plant</button><button class="btn alt" data-n="mod">Try slowing down the neutrons</button>':`<button class="btn" data-n="ch${C.lv}">Try again</button>`:''}<button class="btn sm alt" data-n="home">Back to Nucleus</button></div>`}
+function cFire(){const C=N.C;if(C.ph!=='ask')return;C.ph='go';C.key=0;const u=C.us.reduce((b,q)=>Math.hypot(q.x-C.x,q.y-C.y)<Math.hypot(b.x-C.x,b.y-C.y)?q:b),a=Math.atan2(u.y-C.y,u.x-C.x);C.ne.push({x:C.x,y:C.y,a,v:300});beep(700,.12,'sine',.05)}
+function cStep(C,dt){C.t+=dt;C.fl=C.fl.filter(f=>(f.t+=dt)<.7);C.fr=C.fr.filter(f=>(f.t+=dt)<1);C.shk=Math.max(0,(C.shk||0)-dt*5);const nw=[];
+ C.ne=C.ne.filter(n=>{for(let k=0;k<4;k++){n.x+=Math.cos(n.a)*n.v*dt/4;n.y+=Math.sin(n.a)*n.v*dt/4;const u=C.us.find(u=>!u.z&&Math.hypot(u.x-n.x,u.y-n.y)<19);if(u){u.z=.16;return false}}if(n.x<-10||n.y<-10||n.x>610||n.y>570){C.w++;return false}return true});
+ C.us=C.us.filter(u=>{if(!u.z||(u.z-=dt)>0)return true;C.n++;C.shk=Math.min(1.4,C.shk+.35);C.fl.push({x:u.x,y:u.y,t:0});const a=Math.random()*6.283;C.fr.push({x:u.x,y:u.y,a,t:0,s:'Ba'},{x:u.x,y:u.y,a:a+3.14,t:0,s:'Kr'});for(let i=0;i<3;i++)nw.push({x:u.x,y:u.y,a:a+1.1+i*2.094+Math.random()*.6,v:250});beep(110+C.n*9,.18,'sawtooth',.035);return false});
+ C.ne.push(...nw);const set=(q,v)=>{const e=$(q);if(e&&e.textContent!==String(v))e.textContent=v};if(C.ph==='go'){set('#cnn',C.n);set('#cnw',C.w);
+  if(!C.ne.length&&!C.us.some(u=>u.z)&&!C.fl.length){C.ph='end';const ok=C.n>=CH[C.lv].go;if(ok){S.chn=Math.max(S.chn,C.lv+1);save();sWin();burst($('#cc'))}else sKo();cPanel()}}}
+function cLoop(now){const C=N.C,cv=$('#cc');if(!C||!cv||S.mode!=='nucleo'){N.raf=0;return}const dt=Math.min(.04,Math.max(0,(now-(C.last||now))/1000));C.last=now;cStep(C,dt);
+ const x=cvFit(cv,FW,FH);x.fillStyle='#0d1030';x.fillRect(0,0,FW,FH);x.save();if(!RM&&C.shk)x.translate(Math.sin(C.t*90)*6*C.shk,Math.cos(C.t*77)*6*C.shk);
+ for(const u of C.us){if(u.z)disc(x,u.x,u.y,34,'#ffd84d70');dNuc(x,'U',u.x+(u.z&&!RM?Math.sin(C.t*80)*3:0),u.y,(u.z?22:18)/nr('U'),0);if(!u.z)for(const g of [-1,1]){disc(x,u.x+g*6,u.y-3,4.6,'#fff');disc(x,u.x+g*6,u.y-2,2.2,'#16122e')}}
+ for(const f of C.fl){const q=f.t/.7;disc(x,f.x,f.y,12+46*q,rgba('#ffd84d',.6*(1-q)));x.strokeStyle=rgba('#ffffff',1-q);x.lineWidth=5*(1-q)+1;x.beginPath();x.arc(f.x,f.y,14+64*q,0,6.283);x.stroke()}
+ for(const f of C.fr){x.globalAlpha=1-f.t;const d=60*(1-(1-f.t)**2);dNuc(x,f.s,f.x+d*Math.cos(f.a),f.y+d*Math.sin(f.a),.34,0);x.globalAlpha=1}
+ for(const n of C.ne){x.strokeStyle='#9fe8ff';x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(n.x-Math.cos(n.a)*20,n.y-Math.sin(n.a)*20);x.lineTo(n.x,n.y);x.stroke();disc(x,n.x,n.y,5.5,'#fff')}
+ if(C.ph==='ask'&&C.key){const u=C.us.reduce((b,q)=>Math.hypot(q.x-C.x,q.y-C.y)<Math.hypot(b.x-C.x,b.y-C.y)?q:b);x.setLineDash([5,7]);x.strokeStyle='#ffd84d';x.lineWidth=3;x.beginPath();x.moveTo(C.x,C.y);x.lineTo(u.x,u.y);x.stroke();x.setLineDash([]);disc(x,C.x,C.y,8,'#ffd84d')}
+ if(C.ph!=='ask'){x.font='700 46px Fredoka';x.textAlign='left';x.textBaseline='top';x.fillStyle='#fff';x.fillText(String(C.n),18,14)}x.restore();N.raf=requestAnimationFrame(cLoop)}
+// moderatore: i neutroni lenti spezzano l'uranio-235 molto più facilmente. l = velocità che resta dopo un urto, d = strada tra due urti
+const MT={no:{n:'Nothing',c:'#0000',r:0},pb:{n:'Lead',c:'#8d88b5',r:15,l:.985,d:24},h2o:{n:'Water',c:'#5cc8f5',r:6,l:.52,d:22},c:{n:'Graphite',c:'#6b6496',r:10,l:.74,d:17}};
+function xMod(){N.g='fi';N.R=null;cancelAnimationFrame(N.raf);N.Q={m:'no',ne:[],q:0,hit:0,out:0,wait:0,res:{},fl:[],t:0,last:0};
+ nuc().innerHTML=`<div class="fz"><div class="fcw"><canvas id="xmc" class="cvx mdc" role="img" aria-label="Neutrons crossing a material and reaching the uranium"></canvas></div><div class="fp"><p class="kick">Fission · the moderator test</p><h2>Slow the neutrons down</h2>
+ <p class="ft">Neutrons leave the uranium at 20,000 kilometres per second: so fast that they usually go past other nuclei without splitting them. What will you put in the way to slow them? <b>Find the two materials that work.</b></p>
+ <div class="row mts" id="xmm"></div><div class="row"><button class="btn" data-n="mgo" id="xmg">Lancia 10 neutroni</button></div><p class="mms" id="xms" role="status" hidden></p><div class="row" id="xme"><button class="btn sm alt" data-n="run">Go to the control room</button><button class="btn sm alt" data-n="home">Back to Nucleus</button></div></div></div>`;
+ xMat('no');N.raf=requestAnimationFrame(xLoop)}
+function xMat(k){const Q=N.Q;if(Q.q||Q.ne.length)return;Q.m=k;Q.at=[];const m=MT[k];if(m.r)for(let i=0;i<(k==='h2o'?150:k==='c'?90:44);i++)Q.at.push([178+Math.random()*224,24+Math.random()*272,0]);
+ $('#xmm').innerHTML=Object.entries(MT).map(([q,v])=>`<button class="chip${q===k?' on':''}" data-n="mt-${q}" aria-pressed="${q===k}">${v.n}${q in Q.res?` · ${Q.res[q]} su 10`:''}</button>`).join('')}
+function xFire(){const Q=N.Q;if(Q.q||Q.ne.length)return;Q.q=10;Q.hit=0;Q.wait=0;$('#xmg').disabled=true;$('#xms').hidden=true}
+function xStep(Q,dt){Q.t+=dt;const m=MT[Q.m];Q.wait-=dt;if(Q.q&&Q.wait<=0){Q.wait=.28;Q.q--;Q.ne.push({x:20,y:60+Math.random()*200,a:0,v:420,d:0,k:0});beep(700,.05,'sine',.025)}
+ for(const a of Q.at)a[2]=Math.max(0,a[2]-dt*4);Q.fl=Q.fl.filter(f=>(f.t+=dt)<.8);
+ const had=Q.ne.length;Q.ne=Q.ne.filter(n=>{const s=n.v*dt;n.x+=Math.cos(n.a)*s;n.y+=Math.sin(n.a)*s;if(n.y<16||n.y>304){n.a=-n.a;n.y=Math.max(16,Math.min(304,n.y))}
+  if(m.r&&n.x>180&&n.x<400){n.d+=s;if(n.d>m.d){n.d=0;n.v=Math.max(80,n.v*m.l);n.a=(Math.random()-.5)*2.3;const q=Q.at.reduce((b,a)=>Math.hypot(a[0]-n.x,a[1]-n.y)<Math.hypot(b[0]-n.x,b[1]-n.y)?a:b);q[0]=n.x+8;q[1]=n.y;q[2]=1}}else if(n.x>=400)n.a*=.9;
+  if(!n.k&&n.x>=505){n.k=1;if(Math.random()<(n.v<130?.9:.08)){Q.hit++;Q.fl.push({x:n.x,y:n.y,t:0});beep(140,.25,'sawtooth',.04);return false}}return n.x<620});
+ if(had&&!Q.ne.length&&!Q.q){Q.res[Q.m]=Q.hit;const ok=Q.res.h2o!=null&&Q.res.c!=null,M=$('#xms');M.hidden=false;
+  M.innerHTML=`<b>${Q.hit} nuclei split out of 10.</b> `+{no:'Too fast: almost all of them go past without doing anything.',pb:'Lead is very heavy: the neutron bounces off it like a marble off a bowling ball, and stays fast.',h2o:'The hydrogen in water weighs as much as a neutron: on average each hit takes away half of its energy, like two equal marbles.',c:'The carbon in graphite slows them less at each hit, but there are many hits. The first reactor in history, built by Enrico Fermi in 1942, worked this way.'}[Q.m];
+  (Q.hit>5?sOk:sKo)();xMat(Q.m);$('#xmg').disabled=false;if(ok&&!Q.won){Q.won=1;sWin();burst($('#xmc'));$('#xme').innerHTML='<p class="ft"><b>You found both!</b> They are called <b>moderators</b>. In your power plant the moderator is water, which also carries the heat away.</p><button class="btn" data-n="run">Go to the control room</button><button class="btn sm alt" data-n="home">Back to Nucleus</button>'}}}
+function xLoop(now){const Q=N.Q,cv=$('#xmc');if(!cv||S.mode!=='nucleo'){N.raf=0;return}const dt=Math.min(.04,Math.max(0,(now-(Q.last||now))/1000));Q.last=now;xStep(Q,dt);
+ const x=cvFit(cv,600,320),m=MT[Q.m];x.fillStyle='#0b1533';x.fillRect(0,0,600,320);
+ if(m.r){x.fillStyle=rgba(m.c,.2);x.beginPath();x.roundRect(172,8,236,304,18);x.fill();for(const a of Q.at)disc(x,a[0],a[1],m.r+a[2]*3,a[2]?'#fff3c4':rgba(m.c,.75))}else{x.setLineDash([6,8]);x.strokeStyle='#ffffff40';x.lineWidth=2;x.beginPath();x.roundRect(172,8,236,304,18);x.stroke();x.setLineDash([])}
+ for(let i=0;i<5;i++)dNuc(x,'U',540,38+i*61,.36,0);
+ for(const f of Q.fl){const q=f.t/.8;x.globalAlpha=1-q;disc(x,530,f.y,12+50*q,'#ffd84d60');disc(x,530+40*q,f.y-46*q,10,'#ff9a5c');disc(x,530-30*q,f.y+46*q,9,'#a98bff');x.globalAlpha=1}
+ for(const n of Q.ne){const h=Math.max(0,Math.min(1,(n.v-80)/340)),c=mixc('#7fdcff','#ff5c74',h);x.strokeStyle=c;x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(n.x-Math.cos(n.a)*n.v*.07,n.y-Math.sin(n.a)*n.v*.07);x.lineTo(n.x,n.y);x.stroke();disc(x,n.x,n.y,6,'#fff')}
+ x.font='700 17px Fredoka';x.textAlign='left';x.textBaseline='middle';x.fillStyle='#ff8f9e';x.fillText('● fast',16,24);x.fillStyle='#7fdcff';x.fillText('● slow',16,48);
+ N.raf=requestAnimationFrame(xLoop)}
 // reattore: i neutroni spezzano l'uranio, ogni fissione ne libera 2-3, le barre li assorbono
-const RG={ok:[8,18],hot:30,max:50,win:25};// tarato con una simulazione: barre al 65-75% = zona verde, tutte fuori = circa 48
-function rStart(){N.g='fi';
- nuc().innerHTML=`<div class="rx"><div class="rxh"><div><p class="kick">Run the reactor</p><h2 id="rxs">Raise the rods to start the reaction</h2></div>
- <div class="gg" role="meter" aria-label="Power" aria-valuemin="0" aria-valuemax="${RG.max}" id="gg"><div class="gz"></div><i id="ggn"></i><span>Power <b id="ggv">0</b> fissions per second</span></div></div>
- <canvas id="rxc"></canvas>
- <div class="rxc"><label for="rxr">Control rods<small>to the right the rods go down and absorb more neutrons</small></label><input type="range" id="rxr" min="0" max="100" value="90" aria-label="How far the control rods are lowered, in percent"></div>
- <div class="pg"><div class="pgb"><i id="rxp"></i></div><p>Keep the power in the green zone: <b id="rxk">0</b> of ${RG.win} seconds</p></div>
- <p class="ft">Each fission releases neutrons that cause more fissions: that's the <b>chain reaction</b>. The control rods absorb neutrons: lower them if the power climbs too high, raise them if it drops. The rods move slowly, so think ahead.</p>
+// centrale: un turno di 24 ore in circa 110 secondi. La città chiede più o meno corrente, e ogni tanto c'è da decidere
+const RG={w:4.5,hot:34,max:50,day:110,mw:50};// mw = megawatt elettrici per ogni unità di potenza del gioco
+const nf=(v,d=0)=>v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}),mwr=p=>nf(Math.round(p*RG.mw/10)*10);
+const DEM=[[6,11],[9,17],[13,13],[16,13],[20,20],[24,12],[30,10]];
+const REV=[
+ {q:'Water pump number 1 has stopped! What do we do?',ok:'Start the backup pump',no:'Wait for it to recover',y:'Water carries the heat away from the core. That is why there are always backup pumps.',wt:1},
+ {q:'Lightning broke a power line: for a few hours the city can take less electricity.',ok:'Lower the rods a little',no:'Raise the rods all the way',y:'You only make the electricity that is needed: the green zone has dropped, follow it.',dn:1},
+ {q:'A technician left a helmet near the core and wants to go in and get it.',ok:'No one goes in while it is running',no:'Fine, but be quick',y:'A running core gives off radiation. Water and thick concrete walls protect the people outside.'},
+ {q:'We have some used fuel. Where do we put it?',ok:'In the pool, under water',no:'In the rubbish bin',y:'It stays hot and radioactive: first it spends years in a pool, then it goes into special containers that must be watched for a very long time. It is the hardest problem of nuclear power.'},
+ {q:'One sensor shows a strange value, the other two are normal.',ok:'Have it checked right away',no:'Ignore it, it must be broken',y:'In a power plant every reading is taken more than once, and every doubt gets checked.'}];
+const hhmm=h=>`${String(Math.floor(h)%24).padStart(2,'0')}:${String(Math.floor(h%1*6)*10).padStart(2,'0')}`;
+const rDem=(R,h)=>{let v=10;for(let i=1;i<DEM.length;i++)if(h<=DEM[i][0]){const [a,b]=DEM[i-1],[c,d]=DEM[i];v=b+(d-b)*es((h-a)/(c-a));break}return v-(h<R.dn?3.5:0)};
+function rSay(h,j){const b=$('#rbb');if(b){b.innerHTML=h;b.closest('.boss').classList.toggle('al',!!j)}}
+function rStart(){N.g='fi';cancelAnimationFrame(N.raf);
+ nuc().innerHTML=`<div class="rx"><div class="rxh"><div><p class="kick">Control room · <b id="rhr">06:00</b></p><h2 id="rxs">Raise the rods to start the reaction</h2></div>
+ <div class="gg" role="meter" aria-label="Electric power in megawatts" aria-valuemin="0" aria-valuemax="${RG.max*RG.mw}" id="gg"><div class="gz" id="ggz"></div><i id="ggn"></i><em style="left:40%">1,000</em><em style="left:68%">1,700</em><em style="right:0">MW</em><span class="ggt"><b id="ggv">0</b> MW</span><span>The city needs <b id="ggd">550</b> MW</span></div></div>
+ <div class="boss">${ch(bySym('U'))}<div id="rbb" aria-live="polite"><b>Good morning, boss!</b> Today the power plant is in your hands. Raise the rods until the needle enters the green zone: that's the electricity the city needs.</div></div>
+ <canvas id="rct" role="img" aria-label="The power plant and the city it lights up"></canvas>
+ <div class="fst pw"><span>Heat from the core<b id="rth">0 MW</b></span><span>Homes you can power<b id="rca">0</b></span><span>Nuclei split every second<b><i id="rfi">0</i> billion billion</b></span></div>
+ <canvas id="rpl" role="img" aria-label="Chart of the power during the shift, with a green band for what the city needs"></canvas>
+ <div class="rcr"><canvas id="rxc" role="img" aria-label="The reactor core"></canvas><div class="rcp">
+ <div class="rxc"><label for="rxr">Control rods<small>to the right they go down and slow the reaction</small></label><input type="range" id="rxr" min="0" max="100" value="90" aria-label="How far the control rods are lowered, in percent"></div>
+ <div class="fst"><span>Core water<b id="rwt">290 °C</b></span><span>City supplied<b id="rxk">–</b></span><span>Coming up<b id="rnx">–</b></span></div>
+ <button class="btn scr" data-n="scram">SCRAM<small>shut it all down now</small></button></div></div>
+ <div class="pg"><div class="pgb"><i id="rxp"></i></div><p>Your shift ends at 06:00 tomorrow</p></div>
+ <p class="ft">Fissions heat the water, steam spins the turbine and the turbine makes electricity. Out of three megawatts of heat only one becomes electricity: the rest goes into the air or the water. Only water vapour comes out of the tower. The rods move slowly: think ahead.</p>
  <div class="row"><button class="btn sm alt" data-n="home">Back to Nucleus</button></div></div>`;
- // il nocciolo vive in uno spazio fisso 800×400, poi si scala sullo schermo: stessa fisica su telefono e computer
- const cv=$('#rxc'),w=800,h=400,cw=cv.clientWidth,d=(devicePixelRatio||1)*cw/w;cv.width=cw*(devicePixelRatio||1);cv.height=cv.width/2;cv.style.height=cw/2+'px';
- const cols=8,rows=5,sites=[];for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)sites.push({x:(c+.5)/cols*w,y:(r+.5)/rows*h,cd:0});
+ const w=800,h=400,cols=8,rows=5,sites=[];for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)sites.push({x:(c+.5)/cols*w,y:(r+.5)/rows*h,cd:0});
  const rods=[];for(let b=1;b<cols;b++)rods.push(b/cols*w);
- N.R={w,h,d,sites,rods,ne:[],nb:[],fr:[],fl:[],fis:[],dep:.9,ok:0,hot:0,src:0,ph:'run',t:0,pw:0};N.raf=requestAnimationFrame(rLoop)}
+ const ev=shuf(REV.slice(1)).slice(0,2);ev.splice(Math.random()*3|0,0,REV[0]);
+ N.R={w,h,sites,rods,ne:[],nb:[],fr:[],fl:[],fis:[],dep:.9,log:[],ok:0,hot:0,src:0,ph:'run',t:0,pw:0,hr:6,go:0,dn:0,ev:ev.map((e,i)=>({...e,h:[10,15,21.5][i]})),cur:null,good:0,done:0,wt:290,sat:0,sp:0};N.raf=requestAnimationFrame(rLoop)}
+function rAsk(R){const e=R.cur=R.ev.shift();e.t=16;if(e.dn)R.dn=R.hr+5;beep(880,.12,'square',.03);beep(660,.16,'square',.03,.14);
+ const b=shuf([`<button class="btn sm" data-n="evok">${e.ok}</button>`,`<button class="btn sm" data-n="evno">${e.no}</button>`]).join('');rSay(`<b>Boss, we need a decision!</b> ${e.q}<div class="row">${b}</div>`,1)}
+function rAns(ok){const R=N.R,e=R?.cur;if(!e||R.ph!=='run')return;R.cur=null;R.done++;if(ok===1){R.good++;sOk()}else sKo();rSay(`<b>${ok===1?'Great decision, boss!':ok===0?'Better not, boss.':"Time's up: the automatic systems took care of it."}</b> ${e.y}`)}
+// la città: centrale a sinistra, case a destra; le finestre si accendono quando arriva abbastanza corrente
+const BLD=Array.from({length:17},(_,i)=>[372+i*25,34+(i*47)%58]);
+function rCity(x,R){const W=800,H=170,h=R.hr%24,day=Math.max(0,Math.min(1,h<12?(h-5.5)/2.5:(20.5-h)/2.5)),mix=(a,b)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*day)).join()})`;
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,mix([14,12,44],[74,150,224]));g.addColorStop(1,mix([52,38,96],[190,226,250]));x.fillStyle=g;x.fillRect(0,0,W,H);
+ const a=((h-6+24)%24)/24*6.2832;disc(x,400-330*Math.cos(a),150-125*Math.sin(a),17,'#ffd84d');disc(x,400+330*Math.cos(a),150+125*Math.sin(a),13,'#e9e6ff');
+ x.fillStyle=mix([26,30,54],[86,160,100]);x.fillRect(0,H-22,W,22);
+ for(let i=0;i<7;i++){const q=((R.gt||0)*.16+i/7)%1;disc(x,84+q*46+Math.sin(i*2)*8,52-q*52,(9+q*19)*Math.min(1,R.pw/14),`rgba(255,255,255,${(.6*(1-q)).toFixed(2)})`)}
+ x.fillStyle='#d5d3e6';x.beginPath();x.moveTo(46,H-20);x.quadraticCurveTo(72,96,62,52);x.lineTo(106,52);x.quadraticCurveTo(96,96,122,H-20);x.fill();x.fillStyle='#00000022';x.beginPath();x.moveTo(96,H-20);x.quadraticCurveTo(86,96,92,52);x.lineTo(106,52);x.quadraticCurveTo(96,96,122,H-20);x.fill();
+ x.fillStyle='#f0eefa';x.fillRect(140,96,56,H-116);x.beginPath();x.arc(168,96,28,3.1416,0);x.fill();x.fillStyle='#a59fce';x.fillRect(206,104,86,H-124);x.fillStyle='#1b1640';x.beginPath();x.arc(249,127,18,0,6.283);x.fill();
+ x.save();x.translate(249,127);x.rotate(R.sp);x.strokeStyle='#ffd84d';x.lineWidth=5;x.lineCap='round';for(let i=0;i<4;i++){x.rotate(1.5708);x.beginPath();x.moveTo(0,0);x.lineTo(13,0);x.stroke()}x.restore();
+ x.strokeStyle=mix([150,146,190],[70,70,100]);x.lineWidth=3;x.beginPath();x.moveTo(330,H-20);x.lineTo(330,70);x.moveTo(317,82);x.lineTo(343,82);x.stroke();x.lineWidth=1.5;x.beginPath();x.moveTo(292,108);x.quadraticCurveTo(312,104,318,82);x.moveTo(342,82);x.quadraticCurveTo(356,108,372,104);x.stroke();
+ const L=R.sat;BLD.forEach(([X,b],i)=>{x.fillStyle=mix([38,34,78],[120,124,170]);x.fillRect(X,H-20-b,22,b);for(let r=0;r*13<b-12;r++)for(let c=0;c<2;c++){const on=(i*7+r*3+c*5)%17/17<L;x.fillStyle=on?'#ffe27a':mix([20,18,48],[84,88,130]);x.fillRect(X+4+c*8,H-20-b+6+r*13,6,7)}})}
+// potenza nelle 24 ore: fascia verde = richiesta, linea bianca = quello che hai prodotto
+function rPlot(R){const cv=$('#rpl'),W=cv.clientWidth<520?420:800,H=150,x=cvFit(cv,W,H),X=h=>58+(h-6)/24*(W-70),Y=p=>H-24-p/40*(H-34);x.fillStyle='#110d29';x.fillRect(0,0,W,H);x.font='700 13px Nunito';x.textBaseline='middle';
+ for(const m of [0,500,1000,1500]){const y=Y(m/RG.mw);x.strokeStyle='#ffffff18';x.lineWidth=1;x.beginPath();x.moveTo(58,y);x.lineTo(W-12,y);x.stroke();x.fillStyle='#bcb6e2';x.textAlign='right';x.fillText(m?nf(m):'0 MW',52,y)}
+ x.textAlign='center';for(let h=6;h<=30;h+=6)x.fillText(hhmm(h),Math.min(W-28,Math.max(70,X(h))),H-10);
+ x.fillStyle='#3fe0a04d';x.beginPath();for(let h=6;h<=30;h+=.5)x.lineTo(X(h),Y(rDem(R,h)+RG.w));for(let h=30;h>=6;h-=.5)x.lineTo(X(h),Y(rDem(R,h)-RG.w));x.fill();
+ x.strokeStyle='#fff';x.lineWidth=3;x.lineJoin='round';x.beginPath();R.log.forEach((p,i)=>x.lineTo(X(6+i/4),Y(Math.min(39,p))));x.lineTo(X(R.hr),Y(Math.min(39,R.pw)));x.stroke();disc(x,X(R.hr),Y(Math.min(39,R.pw)),6,'#ffd84d')}
 function rFis(R,s,now){s.cd=.7;R.fis.push(now);const k=Math.random()<.5?2:3;
  for(let i=0;i<k;i++){const a=Math.random()*6.283;R.nb.push({x:s.x,y:s.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:2.6})}
  const a=Math.random()*6.283;R.fr.push({x:s.x,y:s.y,vx:Math.cos(a)*60,vy:Math.sin(a)*60,t:0,c:'#ff9a5c'},{x:s.x,y:s.y,vx:-Math.cos(a)*70,vy:-Math.sin(a)*70,t:0,c:'#a98bff'});R.fl.push({x:s.x,y:s.y,t:0})}
 function rLoop(now){const R=N.R,cv=$('#rxc');if(!R||!cv||S.mode!=='nucleo'||R.ph!=='run'){N.raf=0;return}
- const dt=Math.min(.05,(now-(R.t||now))/1000);R.t=now;R.gt=(R.gt||0)+dt;// tempo di gioco: la potenza non dipende dagli fps
+ const dt=Math.min(.05,Math.max(0,(now-(R.t||now))/1000));R.t=now;R.gt=(R.gt||0)+dt;// tempo di gioco: la potenza non dipende dagli fps
  const tgt=+$('#rxr').value/100;R.dep+=Math.max(-.35*dt,Math.min(.35*dt,tgt-R.dep));
  R.src-=dt;if(R.src<=0){R.src=1.4;const a=Math.random()*6.283;R.ne.push({x:Math.random()*R.w,y:Math.random()*R.h,vx:Math.cos(a)*170,vy:Math.sin(a)*170,l:2.6})}// sorgente debole: il reattore non si spegne mai del tutto
  R.sites.forEach(s=>s.cd=Math.max(0,s.cd-dt));const rh=R.dep*R.h;
@@ -756,33 +1083,457 @@ function rLoop(now){const R=N.R,cv=$('#rxc');if(!R||!cv||S.mode!=='nucleo'||R.ph
   for(const s of R.sites)if(!s.cd&&(n.x-s.x)**2+(n.y-s.y)**2<256){rFis(R,s,R.gt);return false}return true});
  R.ne=R.ne.concat(R.nb);R.nb=[];if(R.ne.length>500)R.ne.length=500;
  R.fis=R.fis.filter(t=>R.gt-t<1);R.pw+=(R.fis.length-R.pw)*Math.min(1,dt*4);const p=R.pw;
- const zone=p<RG.ok[0]?'low':p<=RG.ok[1]?'ok':p<RG.hot?'hot':'bad';
- if(zone==='ok')R.ok+=dt;R.hot=zone==='bad'?R.hot+dt:0;
- $('#ggn').style.left=Math.min(100,p/RG.max*100).toFixed(1)+'%';$('#ggv').textContent=Math.round(p);$('#gg').setAttribute('aria-valuenow',Math.round(p));
- $('#rxp').style.width=Math.min(100,R.ok/RG.win*100).toFixed(1)+'%';$('#rxk').textContent=Math.floor(R.ok);
- const msg={low:'Too weak: raise the rods a little',ok:'Perfect: a steady chain reaction',hot:'Heating up! Lower the rods',bad:'Danger! Lower the rods now'}[zone];const hs=$('#rxs');if(hs.textContent!==msg)hs.textContent=msg;hs.dataset.z=zone;
+ const dm=rDem(R,R.hr),lo=dm-RG.w,hi=dm+RG.w,zone=p<lo?'low':p<=hi?'ok':p<RG.hot?'hi':'bad';if(zone==='ok'&&!R.go){R.go=1;rSay('<b>The plant is running!</b> Demand changes during the day: keep the needle in the green.')}
+ R.sat+=(Math.min(1,p/lo)-R.sat)*Math.min(1,dt*2);R.sp+=dt*p*.35;R.hot=zone==='bad'?R.hot+dt:0;
+ if(R.go){R.hr+=dt*24/RG.day;if(zone==='ok')R.ok+=dt;R.tot=(R.tot||0)+dt;if(R.ev.length&&!R.cur&&R.hr>=R.ev[0].h)rAsk(R)}
+ if(R.cur&&(R.cur.t-=dt)<=0)rAns(2);R.wt+=((R.cur?.wt?345:280+p*.8)-R.wt)*dt*(R.cur?.wt?.12:.5);
+ $('#ggz').style.cssText=`left:${lo/RG.max*100}%;width:${(hi-lo)/RG.max*100}%`;$('#ggn').style.left=Math.min(100,p/RG.max*100).toFixed(1)+'%';$('#gg').setAttribute('aria-valuenow',Math.round(p*RG.mw));
+ const set=(q,t)=>{const e=$(q);if(e.textContent!==t)e.textContent=t},fu=rDem(R,Math.min(30,R.hr+2))-dm;
+ set('#ggv',mwr(p));set('#ggd',mwr(dm));set('#rth',mwr(p*3)+' MW');set('#rca',nf(p*RG.mw/350,1)+' million');set('#rfi',nf(p*RG.mw*3/32));R.mwh=(R.mwh||0)+(R.go?p*RG.mw*dt*24/RG.day:0);if(R.go){const i=Math.floor((R.hr-6)*4);if(R.log[i]==null)R.log[i]=p}rPlot(R);set('#rhr',hhmm(R.hr));set('#rwt',Math.round(R.wt)+' °C');$('#rwt').style.color=R.wt>315?'var(--ko)':'';
+ set('#rxk',R.tot?Math.round(R.ok/R.tot*100)+'%':'–');set('#rnx',fu>1?'more power ↑':fu<-1?'less power ↓':'same as now');$('#rxp').style.width=((R.hr-6)/24*100).toFixed(1)+'%';
+ const hs=$('#rxs');set('#rxs',{low:R.go?'City in the dark: raise the rods a little':'Raise the rods to start the reaction',ok:'Perfect, boss: the city has its power',hi:'Too much power: lower the rods',bad:'Danger! Lower the rods now'}[zone]);hs.dataset.z=zone==='hi'?'hot':zone;
+ rCity(cvFit($('#rct'),800,170),R);
  // disegno
- const x=cv.getContext('2d');x.setTransform(R.d,0,0,R.d,0,0);x.fillStyle='#0b1533';x.fillRect(0,0,R.w,R.h);
+ const x=cvFit(cv,R.w,R.h);x.fillStyle='#0b1533';x.fillRect(0,0,R.w,R.h);
  x.fillStyle=`rgba(60,160,255,${Math.min(.45,p/60).toFixed(3)})`;x.fillRect(0,0,R.w,R.h);// il bagliore blu dell'acqua (effetto Čerenkov)
  for(const s of R.sites){x.fillStyle=s.cd?`rgba(255,154,92,${(.25+s.cd).toFixed(2)})`:'#3fe0a0';x.beginPath();x.arc(s.x,s.y,s.cd?6:8,0,6.283);x.fill()}
  R.fl=R.fl.filter(f=>(f.t+=dt)<.4);for(const f of R.fl){x.strokeStyle=`rgba(255,255,255,${(1-f.t/.4).toFixed(2)})`;x.lineWidth=2;x.beginPath();x.arc(f.x,f.y,8+f.t*60,0,6.283);x.stroke()}
  R.fr=R.fr.filter(f=>(f.t+=dt)<.7);for(const f of R.fr){f.x+=f.vx*dt;f.y+=f.vy*dt;x.globalAlpha=1-f.t/.7;x.fillStyle=f.c;x.beginPath();x.arc(f.x,f.y,4,0,6.283);x.fill()}x.globalAlpha=1;
  x.strokeStyle='#ffffffaa';x.lineWidth=1.5;x.fillStyle='#fff';for(const n of R.ne){x.beginPath();x.moveTo(n.x-n.vx*.04,n.y-n.vy*.04);x.lineTo(n.x,n.y);x.stroke();x.fillRect(n.x-1.5,n.y-1.5,3,3)}
  for(const r of R.rods){x.fillStyle='#4a4470';x.fillRect(r-7,0,14,rh);x.fillStyle='#8d88b5';x.fillRect(r-7,Math.max(0,rh-6),14,6)}
- if(R.hot>1.5){R.ph='scram';rEnd(false);return}if(R.ok>=RG.win){R.ph='won';rEnd(true);return}
+ if(R.hot>1.5){R.ph='scram';rEnd(0);return}if(R.hr>=30){R.ph='won';rEnd(1);return}
  N.raf=requestAnimationFrame(rLoop)}
-function rEnd(won){const b=nuc().querySelector('.rx');(won?sWin:sKo)();
- const box=document.createElement('div');box.className='rxe';box.innerHTML=won?`<h2>Reactor steady!</h2><p>You kept the chain reaction under control for ${RG.win} seconds. In a real power plant the heat from fission warms the water around the fuel, the steam spins the turbines and the turbines make electricity.</p>`:`<h2>SCRAM!</h2><p>The power climbed too high: all the rods dropped at once for safety and the reactor shut down. That's called a SCRAM. Try again, lowering the rods a moment before the power rises.</p>`;
- box.innerHTML+=`<div class="row"><button class="btn" data-n="run">${won?'Play again':'Try again'}</button><button class="btn alt" data-n="fu">Try fusion</button></div>`;b.prepend(box);if(won)burst(box);box.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
-function nClick(ev){const id=ev.target.closest('[data-id]');if(id&&N.g==='fu'){fTap(+id.dataset.id);return}
- const a=ev.target.closest('[data-n]')?.dataset.n;if(!a)return;
- if(a==='home')nIntro();if(a==='fu')fStart();if(a==='fi')xDemo();if(a==='shot')xShot();if(a==='run')rStart();
- if(a==='next'){N.F.lv++;fLevel()}}
+// come = 1 turno finito, 0 spegnimento automatico, 2 spegnimento deciso dal giocatore
+function rEnd(how){const R=N.R,b=nuc().querySelector('.rx'),pc=Math.round(R.ok/(R.tot||1)*100),st=1+(pc>=45)+(pc>=65&&R.good===R.done);(how===1?sWin:sKo)();
+ const box=document.createElement('div');box.className='rxe';box.innerHTML=how===1?`<p class="kick">06:00 · end of shift</p><h2>Shift over, boss!  <span class="stl" role="img" aria-label="${st} out of 3">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></h2><p>The city had the right amount of power ${pc}% of the time, and you made ${R.good} good decisions out of ${R.done}.</p><div class="fst pw"><span>Energy produced<b>${nf(R.mwh/1000,1)} GWh</b></span><span>Average power<b>${mwr(R.mwh/24/RG.mw)} MW</b></span><span>Uranium-235 split<b>${nf(R.mwh*3/24000,1)} kg</b></span><span>Coal saved<b>${nf(Math.round(R.mwh*3/24000*30)*100)} t</b></span></div><p> A plant like this gives off almost no carbon dioxide, but it leaves waste that must be guarded for a long time.</p>`
+ :how===2?`<h2>SCRAM pressed</h2><p>The rods dropped and the reaction stopped. In a real plant, anyone with a safety doubt shuts it down, and nobody tells them off. The water must keep flowing, though: the core stays hot for a long time.</p>`
+ :`<h2>SCRAM!</h2><p>The power climbed too high: all the rods dropped at once and the reactor shut itself down. It's a safety system. Try again, lowering the rods a moment before the power rises.</p>`;
+ box.innerHTML+=`<div class="row"><button class="btn" data-n="run">${how===1?'Another shift':'Try again'}</button><button class="btn alt" data-n="fu">Try fusion</button></div>`;b.prepend(box);if(how===1)burst(box);box.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+function nClick(ev){const a=ev.target.closest('[data-n]')?.dataset.n;if(!a)return;
+ if(a==='home')nIntro();if(a==='fu')fPick();if(/^st[rsg]$/.test(a))fStart(a[2]);if(a==='film')fFilm();if(a==='mod')xMod();if(a==='mgo')xFire();if(a.startsWith('mt-'))xMat(a.slice(3));if(a==='fi')xDemo();if(a==='shot')xShot();if(a==='run')rStart();
+ if(a==='sq')fQuake(N.F);if(/^ch\d$/.test(a))cStart(+a[2]);if(a==='skip'){N.F.nt=N.F.nv.at(-1).t;N.F.nb=N.F.nv.length-2}if(a==='replay')(N.F.k==='g'?fNova:fFin)(N.F);if(a==='tk')kIntro();if(a==='tkgo')kStart();if(a==='evok')rAns(1);if(a==='evno')rAns(0);if(a==='scram'&&N.R.ph==='run'){N.R.ph='scram';rEnd(2)}}
 
-const MODES=['esplora','caccia','lampo','nucleo'];
+// ===== Molecole: gli atomi si tengono per mano =====
+// h = atomi pesanti, b = legami [da, a, quanti]; gli idrogeni si aggiungono da soli per riempire le mani rimaste
+const VAL={H:1,O:2,N:3,C:4,Na:1,Cl:1},MR={H:23,O:31,N:32,C:33,Na:36,Cl:38},MC={H:'#dfe9ff',O:'#ff6b5a',N:'#5d86ff',C:'#6b6496',Na:'#a17dff',Cl:'#35d6a6'};
+const MOL=[
+ {id:'h2o',f:'H2O',h:['O'],b:[],n:'Water',a:"water",tip:'Drag a hydrogen close to the oxygen and let go: they hold hands. Oxygen has two hands, so it needs two friends.',txt:'You drink it, you swim in it, and more than half of your body is water. The molecule is bent like a mouse\'s head with its ears: that\'s one reason why water forms drops and ice floats.'},
+ {id:'ch4',f:'CH4',h:['C'],b:[],n:'Methane',a:'methane',tip:'Carbon has four hands: it\'s the friendliest of them all.',txt:'It\'s the gas in many stoves and boilers. On its own it has no smell: the stink is added on purpose, so people notice a leak. Cows make it too, mostly by burping.'},
+ {id:'o2',f:'O2',h:['O','O'],b:[[0,1,2]],n:'Oxygen in the air',a:"the oxygen in the air",tip:'Join the two atoms, then tap the bond: it becomes double, and they hold on with two hands each.',txt:'It\'s the part of the air you need to live: about a fifth of every breath. The two atoms share four electrons: that\'s a double bond, stronger than a single one.'},
+ {id:'co2',f:'CO2',h:['O','C','O'],b:[[0,1,2],[1,2,2]],n:'Carbon dioxide',a:"carbon dioxide",tip:'Carbon has four hands and each oxygen has two: you need double bonds. Tap a bond to double it.',txt:'It\'s the bubbles in fizzy drinks. You breathe it out and plants use it to grow. There\'s only a little in the air, but it traps heat: too much warms the Earth.'},
+ {id:'nacl',f:'NaCl',ion:1,at:['Na','Cl','Na','Cl'],n:'Table salt',a:'table salt',tip:'Nobody holds hands here. Sodium has one electron too many and chlorine is missing one: bring each sodium close to a chlorine.',txt:'Sodium gave an electron to chlorine: now one is positive and the other negative, so they attract each other. That\'s an ionic bond. Salt isn\'t made of separate molecules but of crystals: rows and rows of atoms in little cubes, like the grains seen up close.'},
+ {id:'nh3',f:'NH3',h:['N'],b:[],n:'Ammonia',a:"ammonia",tip:'Nitrogen has three hands.',txt:'It has a very strong smell and is found in some cleaning products. It\'s mostly used to make the fertilisers that feed crops. Careful: never sniff it, and never mix it with bleach, because that makes a poisonous gas.'},
+ {id:'h2o2',f:'H2O2',h:['O','O'],b:[[0,1,1]],n:'Hydrogen peroxide',a:"hydrogen peroxide",tip:'It\'s like water, but with one more oxygen. Where could it fit?',txt:'Just one extra oxygen turns water into a disinfectant. It foams on a scratch because it breaks down into water and oxygen: the bubbles are oxygen.'},
+ {id:'etoh',f:'C2H6O',h:['C','C','O'],b:[[0,1,1],[1,2,1]],n:'Alcohol',a:"alcohol",tip:'Two carbons in a row, with an oxygen at the end holding a hydrogen.',txt:'It\'s called ethanol. In hand gel it kills germs and evaporates in no time, which is why it feels cool. It\'s also the alcohol in wine and beer, which are not drinks for children.'},
+ {id:'acet',f:'C2H4O2',h:['C','C','O','O'],b:[[0,1,1],[1,2,2],[1,3,1]],n:'Vinegar',a:"the acid in vinegar",tip:'One carbon holds three hydrogens. The other holds two oxygens: one with a double bond, the other with a single bond.',txt:'It\'s acetic acid, which gives vinegar its sour taste. There\'s only a little in the bottle, about 6 parts in 100: the rest is almost all water. With baking soda it makes a mountain of bubbles.'},
+ {id:'acetone',f:'C3H6O',h:['C','C','C','O'],b:[[0,1,1],[1,2,1],[1,3,2]],pre:1,n:'Acetone',a:"acetone",tip:'Three carbons in a row. The hydrogens are already in place: find where the oxygen goes, with a double bond.',txt:'It takes off nail polish by dissolving it. It evaporates quickly and catches fire easily, so it must be used far from flames. Your body makes a tiny bit of it too.'},
+ {id:'benz',f:'C6H6',h:['C','C','C','C','C','C'],b:[[0,1,2],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1]],pre:1,n:'Benzene',a:'benzene',tip:'Make a ring of six carbons, then double every other bond.',txt:'Six carbons in a circle. In reality the electrons move around the whole ring, and the six bonds are all the same. There\'s a little in petrol and it is poisonous, but rings like this are also in aspirin and in the scent of vanilla.'}];
+// livello 2: si lavora a pezzi. cut = legami da fare (gli altri sono già fatti), r = quanti dei primi atomi formano l'anello
+MOL.push(
+ {lv:2,id:'n2',f:'N2',h:['N','N'],b:[[0,1,3]],n:'Nitrogen',a:"nitrogen",tip:'Each nitrogen has three hands and there are only the two of them here. How many times must you tap the bond?',txt:'It is almost four fifths of the air you breathe. Its triple bond is one of the strongest there are, so nitrogen reacts with almost nothing: that is why it goes into bags of crisps, to keep them crunchy.'},
+ {lv:2,id:'c2h4',f:'C2H4',h:['C','C'],b:[[0,1,2]],n:'Ethylene',a:"ethylene",tip:'Two carbons, four hydrogens. If some hands are left over, try a double bond.',txt:'Ripe bananas release it into the air, and it ripens the fruit nearby. Try it: a hard kiwi shut in a bag with a banana goes soft sooner. Lots of ethylene molecules in a row make polyethylene, the plastic of shopping bags.'},
+ {lv:2,id:'form',f:'CH2O2',h:['C','O','O'],b:[[0,1,2],[0,2,1]],n:'Formic acid',a:"formic acid",tip:'It is like the acid in vinegar, but with only one carbon.',txt:'Its name comes from the Latin word for ant: many ants use it to defend themselves, by spraying it or with a bite that burns. It is in stinging nettles too.'},
+ {lv:2,id:'urea',f:'CH4N2O',h:['C','O','N','N'],b:[[0,1,2],[0,2,1],[0,3,1]],cut:[0,1,2],n:'Urea',a:"urea",tip:'Now you have ready-made pieces. NH<sub>2</sub> has one free hand: who goes in the middle?',txt:'It is in your pee: it is how the body gets rid of extra nitrogen. In 1828 Friedrich Wöhler made it in a laboratory and amazed everyone: people thought the substances of living things could only be made inside a body.'},
+ {lv:2,id:'gly',f:'C2H5NO2',h:['N','C','C','O','O'],b:[[0,1,1],[1,2,1],[2,3,2],[2,4,1]],cut:[0,1],n:'Glycine',a:'glycine',tip:'Three pieces: NH<sub>2</sub>, CH<sub>2</sub> and the acid group COOH. Only one has two free hands, and it goes in the middle.',txt:'It is the smallest of the amino acids, the building blocks of proteins: muscles, hair and nails are made this way. The Rosetta probe even found it on a comet.'},
+ {lv:2,id:'gluc',f:'C6H12O6',r:6,h:['O','C','C','C','C','C','O','O','O','O','C','O'],b:[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,0,1],[1,6,1],[2,7,1],[3,8,1],[4,9,1],[5,10,1],[10,11,1]],cut:[6,7,8,9,10],n:'Glucose',a:'glucose',tip:'A ring with five free hands. Attach the four OH groups and the piece with the carbon: that one goes next to the oxygen of the ring.',txt:'It is the sugar that travels in your blood and fuels your brain. Plants build it from light, water and carbon dioxide. One glucose joined to one fructose is the sugar in your sugar bowl.'},
+ {lv:2,id:'van',f:'C8H8O3',r:6,h:['C','C','C','C','C','C','C','O','O','O','C'],b:[[0,1,2],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1],[0,6,1],[6,7,2],[3,8,1],[2,9,1],[9,10,1]],cut:[6,8,9],n:'Vanillin',a:'vanillin',tip:'Three pieces to attach to a benzene ring. The position matters too: look carefully at the model.',txt:'It is the smell of vanilla. The pod comes from an orchid, but almost all the vanillin in sweets is made in laboratories: it is exactly the same molecule. Move one piece and the smell changes.'},
+ {lv:2,id:'asp',f:'C9H8O4',r:6,h:['C','C','C','C','C','C','C','O','O','O','C','O','C'],b:[[0,1,2],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1],[0,6,1],[6,7,2],[6,8,1],[1,9,1],[9,10,1],[10,11,2],[10,12,1]],cut:[6,9,10],n:'Aspirin',a:"aspirin",tip:'The ring has two free hands, side by side. One piece needs an oxygen to act as a bridge.',txt:'Its full name is acetylsalicylic acid. It comes from an ancient idea: willow bark against pain. In 1897 Bayer made it gentler on the stomach. It is a medicine: only an adult gives it, and usually not to children.'});
+// livello 3: reazioni. Si rompono i legami di partenza e si ricompongono gli stessi atomi. pk = cima della collina da non superare per le tre stelle
+const H2={at:['H','H'],b:[[0,1,1]]},mB=id=>MOL.find(m=>m.id===id);
+const RX=[
+ {id:'fire',from:[H2,H2,mB('o2')],to:[mB('h2o'),mB('h2o')],f:'2 H2 + O2 → 2 H2O',n:'The rocket engine',ic:'rocket',pk:934,tip:'Hydrogen and oxygen are gases. Tap the bonds to break them, then bring the atoms together and make <b>two water molecules</b>.',txt:'This is the reaction that pushes many rockets: water vapour comes out of the exhaust. Without a spark the two gases can stay together for years, because nobody helps them climb the hill.'},
+ {id:'stove',from:[mB('ch4'),mB('o2'),mB('o2')],to:[mB('co2'),mB('h2o'),mB('h2o')],f:'CH4 + 2 O2 → CO2 + 2 H2O',n:'The flame on the cooker',ic:'ch4',pk:911,tip:'Methane burns with oxygen. You need to get <b>one carbon dioxide and two waters</b>.',txt:'It happens every time you light the gas: the heat that cooks the pasta comes from the new bonds, stronger than the old ones. Notice: no atom has vanished, they just changed partners.'},
+ {id:'haber',from:[mB('n2'),H2,H2,H2],to:[mB('nh3'),mB('nh3')],f:'N2 + 3 H2 → 2 NH3',n:'Fertiliser from the air',ic:'wheat',pk:1381,tip:'The nitrogen in the air has a triple bond: the climb is steep. Make <b>two ammonias</b>.',txt:'Fritz Haber and Carl Bosch found a way to do it on a large scale, with an iron catalyst. The fertiliser it gives helps to feed about half the people in the world.'},
+ {id:'foam',from:[mB('h2o2'),mB('h2o2')],to:[mB('h2o'),mB('h2o'),mB('o2')],f:'2 H2O2 → 2 H2O + O2',n:'The foam on a scratch',ic:'h2o2',pk:755,tip:'Two hydrogen peroxide molecules become <b>two waters and one oxygen</b>. The bond between two oxygens is the weakest: start there.',txt:'On a scratch there is a helper, the catalase in blood: it breaks millions of molecules a second. The oxygen comes out as bubbles, and there is the foam.'},
+ {id:'split',from:[mB('h2o'),mB('h2o')],to:[H2,H2,mB('o2')],f:'2 H2O → 2 H2 + O2',n:'Hydrogen from the Sun',ic:'sun',pk:1416,tip:'It is the rocket in reverse. Turn the water back into <b>two hydrogens and one oxygen</b>, and see where the energy line ends.',txt:'Here the finish is higher than the start: you have to put the energy in, for example with a solar panel. You get it back when you burn the hydrogen: it is a way to store sunlight.'}];
+// energia dei legami in kJ per mole (valori medi)
+const EB={HH1:436,OO1:146,OO2:498,HO1:463,CH1:413,CO1:358,CO2:799,CO3:1072,NN1:163,NN2:418,NN3:945,HN1:391,CC1:347,CC2:614,CC3:839,CN1:305,CN2:615,CN3:891,NO1:201,NO2:607},eB=(i,j,o)=>o?EB[[M.at[i].s,M.at[j].s].sort().join('')+o]:0;
+const mSt=id=>{const p=S.rx[id],q=RX.find(r=>r.id===id);return!p?0:p<=q.pk?3:p<q.mx?2:1};
+// isomeri con un nome: const ISOM=[{h:['C','O','C'],b:[[0,1,1],[1,2,1]],n:'dimethyl ether, the gas in some spray cans'},{h:['C','O','C','O'],b:[[0,1,1],[1,2,1],[2,3,2]],n:'methyl formate'},{h:['C','C','C','O'],b:[[0,1,1],[1,2,1],[2,3,2]],n:'propanal'}];
+const sub=f=>f.replace(/([A-Za-z])(\d+)/g,'$1<sub>$2</sub>');
+function mFull(m){if(m.at)return{a:m.at.slice(),b:m.b||[[0,1,1],[2,3,1]]};const a=m.h.slice(),b=m.b.map(x=>x.slice());
+ m.h.forEach((s,i)=>{let k=VAL[s]-b.reduce((t,x)=>t+(x[0]===i||x[1]===i?x[2]:0),0);while(k-->0){b.push([i,a.length,1]);a.push('H')}});return{a,b}}
+// impronta del grafo: due molecole uguali hanno la stessa, comunque siano disegnate
+function mSig(a,b){let l=a.slice();for(let r=0;r<6;r++){l=l.map((s,i)=>s+'('+b.filter(x=>x[0]===i||x[1]===i).map(x=>x[2]+l[x[0]===i?x[1]:x[0]]).sort().join()+')');const u=[...new Set(l)].sort();if(r<5)l=l.map((s,i)=>a[i]+u.indexOf(s))}return l.sort().join('|')}
+const M={g:'',i:0,at:[],bd:[],ph:'',t:0,raf:0,drag:null,sel:-1,pick:-1,msg:'',last:0};
+const mop=()=>$('#mop');
+const ICO={n2:'<path d="M16 8h32l-3 6 3 42H16l3-42z" fill="#ff6b5a"/><path d="M16 8h32l-3 6H19z" fill="#ffd84d"/><ellipse cx="28" cy="34" rx="9" ry="6" fill="#ffd84d"/><ellipse cx="38" cy="42" rx="9" ry="6" fill="#ffb04d"/>',c2h4:'<path d="M14 14c2 24 14 38 38 36l2-6C36 44 26 32 20 12z" fill="#ffd84d"/><path d="M14 14l6-2-1-6h-5z" fill="#8a6a3c"/><path d="M20 22c6 18 16 26 30 27" stroke="#e0a93a" stroke-width="2.500" fill="none"/>',form:'<g fill="#b5563c"><circle cx="16" cy="34" r="8"/><ellipse cx="30" cy="34" rx="7" ry="6"/><ellipse cx="48" cy="33" rx="12" ry="9"/></g><path d="M26 39l-6 12M31 40v12M35 39l7 12M13 27L8 17M19 27l3-11" stroke="#b5563c" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="32" r="2.500" fill="#fff"/>',urea:'<path d="M24 8h16v14l12 28a6 6 0 0 1-6 8H18a6 6 0 0 1-6-8l12-28z" fill="#cfe9ff"/><path d="M19 38h26l6 14a4 4 0 0 1-4 5H17a4 4 0 0 1-4-5z" fill="#ffd84d"/><rect x="21" y="6" width="22" height="5" rx="2" fill="#f5f3ff"/>',gly:'<path d="M60 6L28 26l10 12z" fill="#5cc8f5" opacity=".6"/><path d="M54 22L30 34l8 8z" fill="#cfe9ff" opacity=".7"/><circle cx="24" cy="42" r="15" fill="#a59fce"/><circle cx="19" cy="38" r="4" fill="#7d76ad"/><circle cx="29" cy="48" r="3" fill="#7d76ad"/>',gluc:'<path d="M12 26l20-10 20 10v20L32 56 12 46z" fill="#fff"/><path d="M12 26l20 10 20-10-20-10z" fill="#f5f3ff"/><path d="M32 36v20l20-10V26z" fill="#cfc9f2"/><circle cx="22" cy="40" r="1.500" fill="#a59fce"/><circle cx="26" cy="47" r="1.500" fill="#a59fce"/><circle cx="18" cy="46" r="1.500" fill="#a59fce"/>',van:'<g fill="#fff3c4"><ellipse cx="32" cy="14" rx="7" ry="11"/><ellipse cx="15" cy="27" rx="11" ry="7"/><ellipse cx="49" cy="27" rx="11" ry="7"/><ellipse cx="22" cy="43" rx="7" ry="10"/><ellipse cx="42" cy="43" rx="7" ry="10"/></g><circle cx="32" cy="29" r="8" fill="#ffb04d"/><path d="M10 58c14-2 30-2 44-6" stroke="#6b4a2f" stroke-width="5" stroke-linecap="round"/>',asp:'<circle cx="32" cy="34" r="22" fill="#cfc9f2"/><circle cx="32" cy="31" r="22" fill="#fff"/><path d="M14 31h36" stroke="#cfc9f2" stroke-width="3.500"/>',rocket:'<path d="M32 4c10 8 12 20 10 34H22C20 24 22 12 32 4z" fill="#f5f3ff"/><circle cx="32" cy="22" r="5" fill="#3c9df5"/><path d="M22 28l-8 12 8 1zM42 28l8 12-8 1z" fill="#ff6b5a"/><path d="M25 41h14c0 8-4 14-7 19-3-5-7-11-7-19z" fill="#ffd84d"/>',wheat:'<path d="M32 60V22" stroke="#e0a93a" stroke-width="4"/><g fill="#ffd84d"><ellipse cx="32" cy="12" rx="5" ry="9"/><ellipse cx="23" cy="24" rx="5" ry="9" transform="rotate(-35 23 24)"/><ellipse cx="41" cy="24" rx="5" ry="9" transform="rotate(35 41 24)"/><ellipse cx="23" cy="39" rx="5" ry="9" transform="rotate(-35 23 39)"/><ellipse cx="41" cy="39" rx="5" ry="9" transform="rotate(35 41 39)"/></g>',sun:'<circle cx="46" cy="16" r="10" fill="#ffd84d"/><path d="M8 50l8-24h28l8 24z" fill="#3c6fd8"/><path d="M12 38h36M23 26l-3 24M37 26l3 24" stroke="#cfe9ff" stroke-width="2.500"/><path d="M30 50v9M20 59h20" stroke="#a59fce" stroke-width="4"/>',h2o:'<path d="M14 10h36l-5 44H19z" fill="#cfe9ff"/><path d="M16.500 26h31l-3.300 26H19.800z" fill="#3c9df5"/>',ch4:'<path d="M32 8c3 12 14 16 14 28a14 14 0 0 1-28 0c0-9 10-13 14-28z" fill="#3c9df5"/><path d="M32 28c2 6 6 8 6 13a6 6 0 0 1-12 0c0-5 4-7 6-13z" fill="#cfe9ff"/><rect x="12" y="52" width="40" height="5" rx="2.500" fill="#f5f3ff"/>',o2:'<path d="M31 8h2v20c0 6 4 4 9 10 7 8 8 18 1 18-8 0-10-6-10-18h-2c0 12-2 18-10 18-7 0-6-10 1-18 5-6 9-4 9-10z" fill="#ff8f9e"/>',co2:'<path d="M18 8h28l-3 48H21z" fill="#ff8a4d"/><circle cx="27" cy="44" r="3" fill="#fff"/><circle cx="36" cy="34" r="4" fill="#fff"/><circle cx="29" cy="24" r="2.500" fill="#fff"/><circle cx="38" cy="18" r="2" fill="#fff"/>',nacl:'<path d="M22 20h20l5 36H17z" fill="#cfe9ff"/><path d="M20 36h24l3 20H17z" fill="#fff"/><path d="M22 20a10 10 0 0 1 20 0z" fill="#a59fce"/><circle cx="28" cy="15" r="1.500" fill="#16122e"/><circle cx="36" cy="15" r="1.500" fill="#16122e"/>',nh3:'<path d="M20 30h24v24a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z" fill="#35d6a6"/><path d="M27 20h10v10H27zM18 10h24v10H24l-6 5z" fill="#f5f3ff"/><path d="M46 12l6-3M46 16h7" stroke="#cfe9ff" stroke-width="2.500"/>',h2o2:'<rect x="20" y="20" width="24" height="38" rx="5" fill="#f5f3ff"/><rect x="25" y="8" width="14" height="12" rx="2" fill="#ff6b5a"/><path d="M29 31h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#ff6b5a"/>',etoh:'<rect x="18" y="26" width="28" height="32" rx="6" fill="#5cc8f5"/><path d="M28 26V16h-8v-5h18v5h-4v10z" fill="#f5f3ff"/><path d="M32 33c3 5 6 7 6 11a6 6 0 0 1-12 0c0-4 3-6 6-11z" fill="#fff"/>',acet:'<path d="M28 8h8v12c0 5 9 8 9 18v16a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4V38c0-10 9-13 9-18z" fill="#a8483f"/><rect x="27" y="6" width="10" height="7" rx="2" fill="#ffd84d"/><rect x="22" y="38" width="20" height="11" fill="#fff3d9"/>',acetone:'<rect x="18" y="32" width="28" height="26" rx="7" fill="#ff74c4"/><rect x="26" y="6" width="12" height="26" rx="3" fill="#f5f3ff"/><path d="M24 38v12" stroke="#ffc3e6" stroke-width="3" stroke-linecap="round"/>',benz:'<rect x="14" y="10" width="24" height="48" rx="4" fill="#ffd84d"/><rect x="19" y="16" width="14" height="12" rx="2" fill="#16122e"/><path d="M38 34h5v14a4 4 0 0 0 8 0V24l-7-7" fill="none" stroke="#f5f3ff" stroke-width="3.500"/>'};
+const mIco=(id,p)=>`<svg viewBox="0 0 64 64" width="${p}" height="${p}" aria-hidden="true">${ICO[id]}</svg>`;
+function mIntro(){M.g='';cancelAnimationFrame(M.raf);M.raf=0;const hand=s=>{const k=VAL[s],r=15;return`<svg viewBox="-30 -30 60 60" width="62" height="62" aria-hidden="true">${Array.from({length:k},(_,i)=>{const a=i/k*6.283-1.571,c=Math.cos(a),d=Math.sin(a);return`<path d="M${c*r} ${d*r}L${c*23} ${d*23}" stroke="${MC[s]}" stroke-width="5"/><circle cx="${c*24}" cy="${d*24}" r="4.500" fill="#ffd84d"/>`}).join('')}<circle r="16" fill="${MC[s]}"/><text y="6" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="${s==='C'?'#fff':'#16122e'}">${s}</text></svg>`};
+ mop().innerHTML=`<div class="mh"><h2>Molecules</h2><p>Atoms join by holding hands. Each hand is an electron to share, and two joined hands make a <b>bond</b>. A molecule is ready when no hand is left free.</p></div>
+ <div class="mha">${[['H','one hand'],['O','two hands'],['N','three hands'],['C','four hands']].map(([s,t])=>`<span>${hand(s)}<b>${bySym(s).n}</b>${t}</span>`).join('')}</div>
+ ${[[1,'Level 1 · Atom by atom','The molecules around the house.'],[2,'Level 2 · In pieces, like chemists','Bigger molecules: attach the ready-made groups in the right place.']].map(([l,h,s])=>`<section class="mlv"><h3>${h} <small>${MOL.filter(m=>(m.lv||1)===l&&S.mol[m.id]).length} of ${MOL.filter(m=>(m.lv||1)===l).length}</small></h3><p>${s}</p><div class="mgr">${MOL.map((m,i)=>(m.lv||1)!==l?'':`<button class="mc${S.mol[m.id]?' ok':''}" data-k="${i}">${mIco(m.id,54)}<b>${m.n}</b><span>${sub(m.f)}</span>${S.mol[m.id]?'<i aria-label="done">✓</i>':''}</button>`).join('')}</div></section>`).join('')}
+ <section class="mlv"><h3>Level 3 · Reactions <small>${RX.reduce((s,q)=>s+mSt(q.id),0)} of ${RX.length*3} stars</small></h3><p>Break the bonds, put the atoms back together and follow the energy as it rises and falls.</p><div class="mgr rxg">${RX.map((m,i)=>`<button class="mc${S.rx[m.id]?' ok':''}" data-r="${i}">${mIco(m.ic,54)}<b>${m.n}</b><span>${sub(m.f)}</span><em class="stl" aria-label="${mSt(m.id)} of 3 stars">${'★'.repeat(mSt(m.id))}${'☆'.repeat(3-mSt(m.id))}</em></button>`).join('')}</div></section>`}
+const mFree=i=>VAL[M.at[i].s]-M.bd.reduce((t,b)=>t+(b.i===i||b.j===i?b.o:0),0);
+const mBond=(i,j)=>M.bd.find(b=>b.i===i&&b.j===j||b.i===j&&b.j===i);
+const mLen=(a,b)=>MR[a.s]+MR[b.s]+30;
+function mComp(){const c=M.at.map((_,i)=>i);let ch=1;while(ch){ch=0;for(const b of M.bd){const m=Math.min(c[b.i],c[b.j]);if(c[b.i]!==m||c[b.j]!==m){c[b.i]=c[b.j]=m;ch=1}}}M.at.forEach((a,i)=>a.c=c[i]);return new Set(c).size}
+const mW=()=>FW*M.z,mH=()=>FH*M.z;
+// disposizione di partenza di un pezzo: anello regolare e rami verso fuori
+function mLay(ids,bd,r){const P={},dir={},nb=i=>bd.filter(b=>b[0]===i||b[1]===i).map(b=>b[0]===i?b[1]:b[0]),q=[];
+ if(r){const R=48/Math.sin(Math.PI/r);for(let i=0;i<r;i++){const a=i/r*6.283-1.571;P[i]=[R*Math.cos(a),R*Math.sin(a)];dir[i]=a;q.push(i)}}else{P[ids[0]]=[0,0];q.push(ids[0])}
+ for(let k=0;k<q.length;k++){const i=q[k],c=nb(i).filter(j=>!P[j]).sort((a,b)=>MR[M.at[b].s]-MR[M.at[a].s]),n=c.length;c.forEach((j,z)=>{const a=dir[i]==null?z/n*6.283+.4:dir[i]+(n>1?(z-(n-1)/2)*(n>2?1.15:1.7):r&&i<r?0:k%2?.8:-.8),l=mLen(M.at[i],M.at[j]);P[j]=[P[i][0]+l*Math.cos(a),P[i][1]+l*Math.sin(a)];dir[j]=a;q.push(j)})}
+ const cx=ids.reduce((s,i)=>s+P[i][0],0)/ids.length,cy=ids.reduce((s,i)=>s+P[i][1],0)/ids.length;for(const i of ids){P[i][0]-=cx;P[i][1]-=cy}return P}
+function mStart(i,rx){const m=(rx?RX:MOL)[i],f=rx?m.from.reduce((F,q)=>{const g=mFull(q),o=F.a.length;return{a:[...F.a,...g.a],b:[...F.b,...g.b.map(([p,c,k])=>[p+o,c+o,k])]}},{a:[],b:[]}):mFull(m),n=f.a.length;
+ Object.assign(M,{g:'b',m,rx:!!rx,i,ph:'b',bd:[],drag:null,sel:-1,pick:-1,msg:'',hint:null,D:null,last:0,yaw:.5,pit:.35,en:0,eh:[0],z:rx?1.2:n>14?1.5:m.cut?1.15:1});
+ const nh=m.pre?m.h.length:n,ord=shuf([...Array(nh).keys()]);
+ M.at=f.a.map((s,k)=>{const q=ord.indexOf(k),o=k>=nh?null:(nh>7&&q%2?.5:1),a=q/nh*6.283+.3;return{s,x:o?300+205*o*Math.cos(a):0,y:o?280+190*o*Math.sin(a):0,vx:0,vy:0,h:[],c:0,bl:Math.random()*5}});
+ if(m.pre)f.b.filter(b=>b[1]>=nh).forEach(([p,q],k)=>{const a=M.at[p],g=Math.random()*6.283+k;M.at[q].x=a.x+60*Math.cos(g);M.at[q].y=a.y+60*Math.sin(g);M.bd.push({i:p,j:q,o:1,t:9})});
+ if(m.cut||rx){const b=f.b.filter((_,k)=>!m.cut?.includes(k));M.bd=b.map(([i,j,o])=>({i,j,o,t:9}));mComp();const g={};M.at.forEach((a,k)=>(g[a.c]=g[a.c]||[]).push(k));const G=shuf(Object.values(g)).sort((a,b)=>(m.r?b.length-a.length:0)),c=G.length;
+  G.forEach((ids,k)=>{const P=mLay(ids,b,m.r&&ids.includes(0)?m.r:0),big=m.r&&!k,w=k/(c-(m.r?1:0))*6.283+.5,x=big?mW()/2:mW()/2+mW()*(m.r?.4:.29)*Math.cos(w),y=big?mH()/2:mH()/2+mH()*(m.r?.4:.29)*Math.sin(w);for(const j of ids){M.at[j].x=x+P[j][0];M.at[j].y=y+P[j][1]}})}
+ if(rx&&!m.mx)m.mx=f.b.reduce((s,[i,j,o])=>s+eB(i,j,o),0);
+ mComp();
+ mop().innerHTML=`<div class="fz"><div class="fcw"><canvas id="mc" class="cvx" tabindex="0" role="application" aria-label="Molecule bench. Arrow keys to pick an atom, space to grab it, then arrows and space on the atom to join it to."></canvas></div><div class="fp" id="mpp" aria-live="polite"></div></div>`;
+ mBind($('#mc'));mPanel();cancelAnimationFrame(M.raf);M.raf=requestAnimationFrame(mLoop);scrollTo({top:0})}
+// la collina dell'energia: rompere un legame costa, formarne uno ripaga
+function mHill(){const h=M.eh,fin=M.ph==='done',q=M.m,end=q.to.reduce((s,k)=>{const f=mFull(k);return s-f.b.reduce((t,[i,j,o])=>t+EB[[f.a[i],f.a[j]].sort().join('')+o],0)},q.mx),hi=Math.max(q.pk*1.15,...h)+60,lo=Math.min(0,end,...h)-90,n=Math.max(12,h.length),X=i=>14+i/n*352,Y=v=>12+(hi-v)/(hi-lo)*136;
+ return`<svg class="ehl" viewBox="0 0 380 172" role="img" aria-label="Energy: now ${h.at(-1)}, highest point ${Math.max(...h)}"><path d="M8 ${Y(0)}H372" class="e0"/><text x="372" y="${Y(0)+(end<0?-5:14)}" text-anchor="end">start</text><path d="M8 ${Y(end)}H372" class="e1"/><text x="372" y="${Y(end)+(end<0?14:-5)}" text-anchor="end" class="g">finish</text><path d="M8 ${Y(q.pk)}H372" class="e2"/><text x="372" y="${Y(q.pk)-5}" text-anchor="end" class="s">★★★ stay below</text>
+ <path d="M${X(0)} ${Y(0)}${h.slice(1).map((v,i)=>`V${Y(v)}H${X(i+1)}`).join('')}" class="ln"/><circle cx="${X(h.length-1)}" cy="${Y(h.at(-1))}" r="7" class="${fin?'ok':''}"/></svg>`}
+function mPanelR(P){const m=M.m,all='<button class="btn sm alt" data-n="all">All molecules</button>',pk=Math.max(...M.eh),d=M.en,st=pk<=m.pk?3:pk<m.mx?2:1;
+ if(M.ph==='b')P.innerHTML=`<p class="kick">Reaction · ${M.i+1} of ${RX.length}</p><h2>${m.n}</h2><p class="rxf">${sub(m.f)}</p><p class="ft">${m.tip}</p>${M.msg?`<p class="mms">${M.msg}</p>`:''}${mHill()}<p class="ht">Breaking a bond costs energy and raises the line. Making one lowers it. If you break everything at once the hill gets very high: take turns!</p><div class="row"><button class="btn sm alt" data-n="redo">Start again</button>${all}</div>`;
+ else P.innerHTML=`<p class="kick">Same atoms, new molecules</p><h2>${m.n} <span class="stl" role="img" aria-label="${st} of 3 stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></h2>${mHill()}<p class="ft">${d<0?`You spent <b>${pk}</b> to reach the top, but in the end you gained <b>${-d}</b>: that is the energy that comes out as heat.`:`In the end you are <b>${d}</b> short: this reaction does not run by itself, someone else has to supply the energy.`} <small>(kJ per mole)</small></p><p class="ft">${m.txt}</p><p class="ft">${st<3?'Try again with a lower hill: break only what you need right away.':'A very low hill! <b>Catalysts</b> do exactly this: they find a path with less climbing.'}</p><div class="row">${M.i<RX.length-1?`<button class="btn" data-r="${M.i+1}">${RX[M.i+1].n}</button>`:''}<button class="btn${st<3?'':' alt'}" data-n="redo">${st<3?'Find the lowest path':'Do it again'}</button>${all}</div>`}
+function mPanel(){const m=M.m,P=$('#mpp');if(!P)return;if(M.rx){mPanelR(P);return}const all='<button class="btn sm alt" data-n="all">All molecules</button>';
+ if(M.ph==='b'){const cnt={};mFull(m).a.forEach(s=>cnt[s]=(cnt[s]||0)+1);const fr=M.at.reduce((t,_,i)=>t+mFree(i),0);
+  P.innerHTML=`<p class="kick">Level ${m.lv||1} · ${M.i+1} of ${MOL.length}</p><h2>${m.n} <span class="fo">${sub(m.f)}</span></h2><div class="rcs">${Object.entries(cnt).map(([s,k])=>`<span class="rc"><i class="bl" style="background:${MC[s]}"></i>${k} × ${bySym(s).n}</span>`).join('')}</div>
+  <p class="ft">${m.tip}</p>${M.msg?`<p class="mms">${M.msg}</p>`:''}<div class="fst"><span>${m.ion?'Electrons to move':'Hands still free'}<b>${m.ion?fr/2:fr}</b></span></div>
+  ${M.hint?'<canvas id="mh" class="mhc" role="img" aria-label="Model of the molecule to build"></canvas>':''}
+  <div class="row">${M.hint||m.ion?'':'<button class="btn sm" data-n="hint">Show me the model</button>'}<button class="btn sm alt" data-n="redo">Start again</button>${all}</div><p class="ht">${m.ion?'':'Tap a bond to make it double. If it cannot be, it comes apart.'}</p>`}
+ else{const nx=MOL.findIndex((q,k)=>k>M.i&&!S.mol[q.id]),k=nx<0?MOL.findIndex(q=>!S.mol[q.id]):nx;
+  P.innerHTML=`<p class="kick">${m.ion?'Every electron is in its place!':'No free hands: it is ready!'}</p><h2>${m.n} <span class="fo">${sub(m.f)}</span></h2><div class="mdn">${mIco(m.id,84)}<p class="ft">${m.txt}</p></div><div class="row">${k>=0?`<button class="btn" data-k="${k}">Build ${MOL[k].a}</button>`:'<button class="btn" data-r="0">Go to the reactions</button>'}<a class="btn sm alt" href="#legami">How does a bond work?</a>${all}</div><p class="ht">Drag the model to turn it.</p>`}}
+function mLink(i,j){const a=M.at[i],b=M.at[j],e=mBond(i,j),m=M.m,o0=e?.o||0;M.msg='';
+ if(e){const up=!m.ion&&mFree(i)>0&&mFree(j)>0&&e.o<3;if(up){e.o++;e.t=0;sOk()}else{M.bd.splice(M.bd.indexOf(e),1);beep(220,.12,'triangle',.05);const q=Math.hypot(b.x-a.x,b.y-a.y)||1;for(const [z,g] of [[a,-1],[b,1]]){z.vx+=g*(b.x-a.x)/q*260;z.vy+=g*(b.y-a.y)/q*260}}}
+ else if(m.ion&&a.s===b.s){sKo();M.msg=a.s==='Na'?'Two sodiums won\'t join: they both have an electron to give away.':'Two chlorines won\'t join here: they are both missing an electron.'}
+ else if(mFree(i)<1||mFree(j)<1){sKo();const z=mFree(i)<1?a:b;M.msg=m.ion?'This atom has already traded its electron.':`${bySym(z.s).n}: it has no free hands left.`}
+ else{M.bd.push({i,j,o:1,t:0});beep(520,.1,'triangle',.06);beep(780,.14,'triangle',.05,.06)}
+ if(M.rx){const v=eB(i,j,o0)-eB(i,j,mBond(i,j)?.o||0);if(v){M.en+=v;M.eh.push(M.en)}}mCheck();mPanel()}
+const mSubs=()=>[...new Set(M.at.map(a=>a.c))].map(c=>{const g=M.at.map((_,i)=>i).filter(i=>M.at[i].c===c);return mSig(g.map(i=>M.at[i].s),M.bd.filter(b=>M.at[b.i].c===c).map(b=>[g.indexOf(b.i),g.indexOf(b.j),b.o]))});
+function mCheck(){const n=mComp(),fr=M.at.map((_,i)=>mFree(i)),m=M.m;
+ if(fr.some(v=>v)){const can=fr.some((v,i)=>v&&fr.some((w,j)=>j>i&&w));if(!can&&!M.msg)M.msg='This way some hands stay empty. Tap a bond to undo it and try another way.';return}
+ if(M.rx){const sf=q=>{const f=mFull(q);return mSig(f.a,f.b)},g=mSubs();if([...g].sort().join()!==m.to.map(sf).sort().join()){if(M.eh.length>1&&g.slice().sort().join()!==m.from.map(sf).sort().join()){const k=[...new Set(g.map(s=>MOL.find(q=>!q.ion&&sf(q)===s)?.n))].filter(Boolean);beep(440,.2,'triangle');M.msg=`No hand is free, but this is not the right result yet${k.length?`. You made: ${k.join(', ').toLowerCase()}`:''}. Break a bond and try again.`}return}
+  M.ph='done';M.t0=M.t;M.drag=null;const pk=Math.max(...M.eh);S.rx[m.id]=Math.min(S.rx[m.id]||1e9,pk);save();sWin();burst($('#mc'));return}
+ if(!m.ion){const a=M.at.map(z=>z.s),sg=mSig(a,M.bd.map(b=>[b.i,b.j,b.o])),sf=q=>{const f=mFull(q);return mSig(f.a,f.b)};
+  if(n>1){sKo();M.msg='No hand is free, but you made separate molecules! Undo a bond and join them into one.';return}
+  if(sg!==sf(m)){const k=ISOM.find(q=>sf(q)===sg);beep(440,.2,'triangle');M.msg=`You discovered another molecule${k?`: ${k.n}`:''}! It has the same atoms, joined in a different order: that's called an <b>isomer</b>. To make ${m.a}, undo a bond and try again.`;return}}
+ M.ph='done';M.t0=M.t;M.drag=null;S.mol[m.id]=1;save();M.z=1;M.D=m.ion?mSalt():mModel(M.at,M.bd.map(b=>[b.i,b.j,b.o]));sWin();burst($('#mc'))}
+
+// modello 3D: molle sui legami e repulsione tra vicini; le coppie solitarie (s:'') piegano acqua e ammoniaca
+function mModel(at,bd){const cx=at.reduce((t,a)=>t+a.x,0)/at.length,cy=at.reduce((t,a)=>t+a.y,0)/at.length;
+ const p=at.map((a,i)=>({s:a.s,x:a.x-cx,y:a.y-cy,z:((i*37)%11-5)*3})),b=bd.map(([i,j,o])=>({i,j,o,l:MR[p[i].s]+MR[p[j].s]+14}));
+ at.forEach((a,i)=>{const k={O:2,N:1}[a.s]||0;for(let q=0;q<k;q++){b.push({i,j:p.length,o:0,l:48});p.push({s:'',x:p[i].x+(q?9:-7),y:p[i].y+(q?-5:8),z:p[i].z+(q?12:-12)})}});
+ const nb=p.map((_,i)=>b.filter(e=>e.i===i||e.j===i).map(e=>e.i===i?e.j:e.i));return{p,b,nb}}
+function mRelax(D,n){const {p,b,nb}=D,len=(i,j)=>b.find(e=>e.i===i&&e.j===j||e.i===j&&e.j===i).l;while(n--){const f=p.map(()=>[0,0,0]),ap=(i,j,g)=>{const d=[p[i].x-p[j].x,p[i].y-p[j].y,p[i].z-p[j].z],r=Math.hypot(...d)||1,v=g(r)/r;for(let k=0;k<3;k++){f[i][k]+=d[k]*v;f[j][k]-=d[k]*v}};
+  for(const e of b)ap(e.i,e.j,r=>(e.l-r)*.3);
+  nb.forEach((l,c)=>{for(let x=0;x<l.length;x++)for(let y=x+1;y<l.length;y++){const u=len(c,l[x]),v=len(c,l[y]),t=Math.cos([0,0,3.14159,2.0944,1.9106][l.length]);ap(l[x],l[y],r=>(Math.sqrt(u*u+v*v-2*u*v*t)-r)*.22)}});
+  for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(p[i].s&&p[j].s&&!nb[i].includes(j))ap(i,j,r=>Math.min(5,2600/(r*r)));
+  p.forEach((q,i)=>{const r=Math.hypot(...f[i]),m=Math.min(1,10/(r||1))*.6;q.x+=f[i][0]*m;q.y+=f[i][1]*m;q.z+=f[i][2]*m})}
+ const v=p.filter(q=>q.s),c=k=>v.reduce((t,q)=>t+q[k],0)/v.length,x=c('x'),y=c('y'),z=c('z');p.forEach(q=>{q.x-=x;q.y-=y;q.z-=z})}
+function mSalt(){const p=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)p.push({s:(i+j+k)%2?'Cl':'Na',x:(i-1.5)*72,y:(j-1.5)*72,z:(k-1.5)*72});return{p,b:[],nb:null}}
+function mBall(x,s,X,Y,R,o={}){const c=MC[s];disc(x,X,Y,R,c);x.save();x.beginPath();x.arc(X,Y,R,0,6.283);x.clip();disc(x,X,Y,R,'#00000038');disc(x,X-R*.13,Y-R*.15,R*.96,c);disc(x,X-R*.36,Y-R*.42,R*.3,'#ffffff55');x.restore();
+ const e=R*.36,ey=Y-R*.16;if(o.joy){x.strokeStyle='#16122e';x.lineWidth=R*.1;x.lineCap='round';for(const g of [-1,1]){x.beginPath();x.arc(X+g*e,ey+R*.08,R*.17,3.5,5.93);x.stroke()}}
+ else{const bl=o.bl?.15:1;for(const g of [-1,1]){x.fillStyle='#fff';x.strokeStyle='#16122e55';x.lineWidth=1.5;x.beginPath();x.ellipse(X+g*e,ey,R*.23,R*.28*bl,0,0,6.283);x.fill();x.stroke();if(!o.bl)disc(x,X+g*e+(o.lx||0)*R*.08,ey+(o.ly||0)*R*.09,R*.12,'#16122e')}}
+ x.fillStyle=s==='C'?'#fff':'#16122e';x.font=`700 ${Math.round(R*.62)}px Fredoka`;x.textAlign='center';x.textBaseline='middle';x.fillText(s,X,Y+R*.5)}
+// disegna il modello 3D centrato in X,Y dentro un cerchio di raggio R
+function mDraw3(x,D,X,Y,R,yaw,pit){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),ex=Math.max(...D.p.filter(q=>q.s).map(q=>Math.hypot(q.x,q.y,q.z)+MR[q.s])),k=Math.min(1.5,R/ex);
+ const q=D.p.map(p=>{const a=p.x*cy+p.z*sy,c=-p.x*sy+p.z*cy,b=p.y*cp-c*sp,d=p.y*sp+c*cp,w=900/(900-d*k);return{s:p.s,x:X+a*k*w,y:Y+b*k*w,z:d,w:k*w}});
+ const it=q.filter(p=>p.s).map(p=>({z:p.z,p}));for(const b of D.b)if(b.o)it.push({z:(q[b.i].z+q[b.j].z)/2-1,b});it.sort((a,b)=>a.z-b.z);
+ for(const t of it){if(t.p){mBall(x,t.p.s,t.p.x,t.p.y,MR[t.p.s]*t.p.w*(D.nb?1:.86),{joy:1});if(!D.nb)mSign(x,t.p.x,t.p.y,MR[t.p.s]*t.p.w*.86,t.p.s)}else{const a=q[t.b.i],c=q[t.b.j],u=MR[a.s]*.8/t.b.l,v=1-MR[c.s]*.8/t.b.l;mBar(x,a.x+(c.x-a.x)*u,a.y+(c.y-a.y)*u,a.x+(c.x-a.x)*v,a.y+(c.y-a.y)*v,t.b.o,a.w)}}}
+function mBar(x,a,b,c,d,o,k){const r=Math.hypot(c-a,d-b)||1,nx=-(d-b)/r,ny=(c-a)/r;x.lineCap='butt';for(let i=0;i<o;i++){const g=(i-(o-1)/2)*13*k;for(const [w,s] of [[9,'#8d86c2'],[4.5,'#f5f3ff']]){x.strokeStyle=s;x.lineWidth=w*k;x.beginPath();x.moveTo(a+nx*g,b+ny*g);x.lineTo(c+nx*g,d+ny*g);x.stroke()}}}
+function mSign(x,X,Y,R,s){const a=X+R*.72,b=Y-R*.72;disc(x,a,b,R*.34,'#fff');x.fillStyle='#16122e';x.fillRect(a-R*.2,b-R*.045,R*.4,R*.09);if(s==='Na')x.fillRect(a-R*.045,b-R*.2,R*.09,R*.4)}
+
+const mCand=()=>{const D=M.drag;if(!D||!D.mv)return-1;const a=M.at[D.i];let r=-1,d=1e9;M.at.forEach((b,j)=>{if(j===D.i||mBond(D.i,j)||a.c===b.c&&M.bd.length<3)return;const q=Math.hypot(a.x-b.x,a.y-b.y);if(q<MR[a.s]+MR[b.s]+42&&q<d&&(mFree(j)>0&&mFree(D.i)>0)){d=q;r=j}});return r};
+function mStep(dt){M.t+=dt;for(const b of M.bd)b.t+=dt;if(M.D){if(M.D.nb)mRelax(M.D,4);if(!M.drag&&!RM)M.yaw+=dt*.5;return}
+ const A=M.at,n=A.length,dc=M.drag?.mv?A[M.drag.i].c:-1;
+ for(let s=0;s<2;s++){const h=dt/2;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=A[i],b=A[j],dx=b.x-a.x,dy=b.y-a.y,r=Math.hypot(dx,dy)||1,e=mBond(i,j);let f=0;
+   if(e)f=(r-mLen(a,b))*70;else if(a.c===b.c)f=-Math.min(1400,9e6/(r*r));else{const w=MR[a.s]+MR[b.s]+34;if(r<w&&a.c!==dc&&b.c!==dc)f=(r-w)*30}
+   if(f){const u=f*h/r;a.vx+=dx*u;a.vy+=dy*u;b.vx-=dx*u;b.vy-=dy*u}}
+  const k=Math.exp(-7*h);A.forEach((a,i)=>{const R=MR[a.s]+20;if(a.x<R)a.vx+=(R-a.x)*60*h;if(a.x>mW()-R)a.vx-=(a.x-mW()+R)*60*h;if(a.y<R)a.vy+=(R-a.y)*60*h;if(a.y>mH()-R)a.vy-=(a.y-mH()+R)*60*h;
+   a.vx*=k;a.vy*=k;if(M.drag?.mv&&M.drag.i===i){a.x=M.drag.x;a.y=M.drag.y;a.vx=a.vy=0}else{a.x+=a.vx*h;a.y+=a.vy*h}})}
+ // le mani libere si spostano dove c'è spazio
+ A.forEach((a,i)=>{const f=mFree(i);while(a.h.length<f)a.h.push(Math.random()*6.283);a.h.length=f;const bs=M.bd.filter(b=>b.i===i||b.j===i).map(b=>{const o=A[b.i===i?b.j:b.i];return Math.atan2(o.y-a.y,o.x-a.x)});
+  a.h=a.h.map((g,q)=>{let v=0;for(const t of [...bs,...a.h.filter((_,z)=>z!==q)]){const d=Math.atan2(Math.sin(g-t),Math.cos(g-t));v+=Math.sign(d||1)/Math.max(.25,Math.abs(d))}return g+Math.max(-4,Math.min(4,v*1.6))*dt})})}
+function mDraw(x){x.fillStyle='#19143a';x.fillRect(0,0,mW(),mH());x.fillStyle='#ffffff10';for(let i=0;i<15*M.z;i++)for(let j=0;j<14*M.z;j++)x.fillRect(20+i*40,20+j*40,3,3);
+ if(M.D){const k=es((M.t-M.t0)/1.1),g=x.createRadialGradient(300,280,10,300,280,290);g.addColorStop(0,`rgba(255,216,77,${.3*k})`);g.addColorStop(1,'rgba(255,216,77,0)');x.fillStyle=g;x.fillRect(0,0,FW,FH);mDraw3(x,M.D,300,280,(RM?1:.8+.2*k)*250,M.yaw,M.pit);return}
+ const A=M.at,ion=M.m.ion,cd=mCand();
+ for(const b of M.bd){const a=A[b.i],c=A[b.j],mx=(a.x+c.x)/2,my=(a.y+c.y)/2;
+  if(ion){const na=a.s==='Na'?a:c,cl=na===a?c:a,k=es(b.t/.7);x.setLineDash([3,9]);x.strokeStyle='#ffd84d';x.lineWidth=4;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(c.x,c.y);x.stroke();x.setLineDash([]);if(k<1)b.e=[na.x+(cl.x-na.x)*k,na.y+(cl.y-na.y)*k-40*Math.sin(k*3.14)];else b.e=null;continue}
+  mBar(x,a.x,a.y,c.x,c.y,b.o,1);const r=Math.hypot(c.x-a.x,c.y-a.y)||1,nx=-(c.y-a.y)/r,ny=(c.x-a.x)/r,ux=(c.x-a.x)/r,uy=(c.y-a.y)/r,pu=1+Math.max(0,.5-b.t)*2.4;
+  for(let i=0;i<b.o;i++){const g=(i-(b.o-1)/2)*15;for(const q of [-5.5,5.5])disc(x,mx+nx*g+ux*q,my+ny*g+uy*q,4.6*pu,'#ffd84d')}}
+ if(cd>=0){const a=A[M.drag.i],c=A[cd];x.setLineDash([8,7]);x.strokeStyle='#5ff0a0';x.lineWidth=5;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(c.x,c.y);x.stroke();x.setLineDash([]);x.lineWidth=4;x.beginPath();x.arc(c.x,c.y,MR[c.s]+8,0,6.283);x.stroke()}
+ A.forEach((a,i)=>{const R=MR[a.s],w=a.s==='Na'||a.s==='Cl';if(!w||mFree(i))a.h.forEach(g=>{const c=Math.cos(g),d=Math.sin(g);if(a.s==='Cl'){x.strokeStyle='#ffd84d';x.lineWidth=2.5;x.setLineDash([3,3]);x.beginPath();x.arc(a.x+c*(R+9),a.y+d*(R+9),7,0,6.283);x.stroke();x.setLineDash([]);return}
+   if(!w){x.strokeStyle=MC[a.s];x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(a.x+c*R*.8,a.y+d*R*.8);x.lineTo(a.x+c*(R+12),a.y+d*(R+12));x.stroke()}disc(x,a.x+c*(R+(w?9:14)),a.y+d*(R+(w?9:14)),7,'#ffd84d')});
+  const D=M.drag?.mv?A[M.drag.i]:null,l=D&&D!==a?Math.hypot(D.x-a.x,D.y-a.y)||1:0;
+  mBall(x,a.s,a.x,a.y,R*(D===a?1.08:1),{joy:!mFree(i),bl:(M.t+a.bl)%4<.12,lx:l?(D.x-a.x)/l:0,ly:l?(D.y-a.y)/l:0});if(w&&!mFree(i))mSign(x,a.x,a.y,R,a.s);
+  if(M.sel===i||M.pick===i){x.strokeStyle=M.pick===i?'#5ff0a0':'#ffd84d';x.lineWidth=4;x.beginPath();x.arc(a.x,a.y,R+7,0,6.283);x.stroke()}});
+ for(const b of M.bd)if(b.e)disc(x,...b.e,9,'#ffd84d')}
+function cvFit(cv,W,H){const d=devicePixelRatio||1,w=Math.round(cv.clientWidth*d);if(cv.width!==w){cv.width=w;cv.height=Math.round(w*H/W)}const x=cv.getContext('2d');x.setTransform(w/W,0,0,w/W,0,0);return x}
+function mLoop(now){const cv=$('#mc');if(!cv||S.mode!=='molecole'||M.g!=='b'){M.raf=0;return}const dt=Math.min(.033,Math.max(0,(now-(M.last||now))/1000));M.last=now;mStep(dt);mDraw(cvFit(cv,mW(),mH()));
+ const h=$('#mh');if(h&&M.hint){const x=cvFit(h,300,200);x.clearRect(0,0,300,200);mDraw3(x,M.hint,150,100,92,RM?.5:M.t*.6,.3)}M.raf=requestAnimationFrame(mLoop)}
+function mBind(cv){const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*mW()/r.width,(e.clientY-r.top)*mH()/r.height]};
+ const hit=(X,Y)=>{let i=-1,d=1e9;M.at.forEach((a,k)=>{const q=Math.hypot(a.x-X,a.y-Y);if(q<Math.max(MR[a.s]+8,40*M.z)&&q<d){d=q;i=k}});const b=M.bd.find(b=>Math.hypot((M.at[b.i].x+M.at[b.j].x)/2-X,(M.at[b.i].y+M.at[b.j].y)/2-Y)<20*M.z);return{i,b}};
+ cv.addEventListener('touchstart',e=>{const t=hit(...pos(e.touches[0]));if(M.ph!=='b'||t.i>=0||t.b)e.preventDefault()},{passive:false});
+ cv.addEventListener('pointerdown',e=>{const [x,y]=pos(e);M.sel=M.pick=-1;if(M.ph!=='b'){M.drag={x,y};cv.setPointerCapture(e.pointerId);return}const t=hit(x,y);if(t.i<0&&!t.b)return;cv.setPointerCapture(e.pointerId);M.drag={i:t.i<0?t.b.i:t.i,b:t.b,x,y,x0:x,y0:y,mv:0}});
+ cv.addEventListener('pointermove',e=>{const [x,y]=pos(e),D=M.drag;if(!D){cv.style.cursor=M.ph!=='b'||hit(x,y).i>=0||hit(x,y).b?'grab':'';return}if(M.ph!=='b'){M.yaw+=(x-D.x)*.01;M.pit=Math.max(-1.4,Math.min(1.4,M.pit-(y-D.y)*.01));D.x=x;D.y=y;return}
+  if(Math.hypot(x-D.x0,y-D.y0)>12)D.mv=1;D.x=Math.max(20,Math.min(mW()-20,x));D.y=Math.max(20,Math.min(mH()-20,y))});
+ cv.addEventListener('pointerup',()=>{const D=M.drag;if(M.ph!=='b'){M.drag=null;return}if(!D)return;if(D.mv){const a=M.at[D.i];a.x=D.x;a.y=D.y;let j=mCand();
+   if(j<0)j=M.at.findIndex((b,k)=>k!==D.i&&!mBond(D.i,k)&&a.c!==b.c&&Math.hypot(a.x-b.x,a.y-b.y)<MR[a.s]+MR[b.s]+10);M.drag=null;if(j>=0)mLink(D.i,j)}else{M.drag=null;if(D.b)mLink(D.b.i,D.b.j)}});
+ cv.addEventListener('pointercancel',()=>{M.drag=null});
+ cv.addEventListener('keydown',e=>{const n=M.at.length,k=e.key;if(M.ph!=='b'){if(k==='ArrowLeft')M.yaw-=.2;else if(k==='ArrowRight')M.yaw+=.2;else return;e.preventDefault();return}
+  if(k==='ArrowRight'||k==='ArrowDown')M.sel=(M.sel+1)%n;else if(k==='ArrowLeft'||k==='ArrowUp')M.sel=(Math.max(M.sel,0)+n-1)%n;
+  else if(k===' '||k==='Enter'){if(M.sel<0)M.sel=0;else if(M.pick<0)M.pick=M.sel;else{const p=M.pick;M.pick=-1;if(p!==M.sel)mLink(p,M.sel)}}else return;
+  say(`${bySym(M.at[Math.max(M.sel,0)].s).n} ${Math.max(M.sel,0)+1}`);e.preventDefault()})}
+function mClick(ev){const k=ev.target.closest('[data-k]');if(k){mStart(+k.dataset.k);return}const rx=ev.target.closest('[data-r]');if(rx){mStart(+rx.dataset.r,1);return}const a=ev.target.closest('[data-n]')?.dataset.n;
+ if(a==='all')mIntro();if(a==='redo')mStart(M.i,M.rx);if(a==='hint'){const f=mFull(M.m),n=M.m.h.length;M.hint=mModel(f.a.map((s,i)=>{const p=i<n?i:f.b.find(b=>b[1]===i)[0],g=p/n*6.283,r=i<n?90:170;return{s,x:(n>1?Math.cos(g)*r:0)+(i<n?0:Math.cos(i*2.4)*40),y:(n>1?Math.sin(g)*r:0)+(i<n?0:Math.sin(i*2.4)*40)}}),f.b);mRelax(M.hint,600);mPanel()}}
+
+// ===== Legami: cosa fanno gli orbitali quando due atomi si avvicinano =====
+// Le nuvole sono calcolate davvero: ogni orbitale è un'onda, le onde si sommano e si disegna la superficie dove la somma vale iso.
+// Distanze in ångström (1 Å = 100 pm). t = termini dell'onda: [x,y,z, zeta, dx,dy,dz (lobi p), s, campo]
+const GB=[
+ {id:'s',n:'Single bond',w:'Hydrogen H₂',A:'H',B:'H',r0:.74,max:3.4,min:.45,D:436,a:1.95,v:2.5,r:2.9,iso:[.24,9,9],el:[[0,0],[1,0]],
+  tip:'Each hydrogen has <b>just one electron</b>, in a round orbital. Drag the atom on the right towards the other one, then let go.',
+  h:'A shared pair',txt:'The two spheres have merged into a single cloud, and the two electrons now belong to both nuclei. They are mostly <b>in the middle</b>: they are negative and attract the two positive nuclei, like glue. A bond like this, on the line between the two atoms, is called <b>sigma (σ)</b>.',life:'The bonds in water and methane are single bonds too.'},
+ {id:'d',n:'Double bond',w:'Ethylene C₂H₄',A:'C',B:'C',r0:1.34,r1:1.54,max:3.2,min:.95,D:614,D1:347,a:1.9,v:2.35,r:2.9,iso:[.075,.045,9],el:[[0,0],[1,0],[0,1],[1,1]],tw:80,
+  tip:'Carbon has orbitals that point towards the other atom (blue) and a dumbbell-shaped <b>p orbital</b>, sideways (pink). First bring the two atoms closer.',
+  h:'Sigma plus pi',txt:'The orbitals facing each other make the <b>sigma</b> bond. The two dumbbells, when parallel, touch <b>side by side</b>, above and below: that is the <b>pi (π)</b> bond. Try turning one: the π breaks. That is why a double bond cannot rotate.',life:'Ethylene is the gas that ripens bananas. A double bond also holds together the oxygen you breathe.'},
+ {id:'t',n:'Triple bond',w:'Nitrogen N₂',A:'N',B:'N',r0:1.10,max:3,min:.78,D:945,a:2,v:2.15,r:2.8,iso:[.07,.043,.043],el:[[0,0],[1,0],[0,1],[1,1],[0,2],[1,2]],
+  tip:'Each nitrogen shares <b>three electrons</b>: one in the orbital pointing at the other atom and two in the crossed dumbbells. Bring them closer: they will lock on one after the other.',
+  h:'Three bonds at once',txt:'One <b>sigma</b> in the centre and <b>two pi bonds</b>, crossed: six electrons between two atoms. It is one of the strongest bonds there are, and the atoms are very close.',life:'Almost four fifths of the air is nitrogen like this. It holds so tightly that hardly anything can split it: lightning can, and so can some bacteria in plant roots.'},
+ {id:'i',n:'Ionic bond',w:'Salt NaCl',A:'Na',B:'Cl',r0:2.36,max:6,min:1.9,D:412,a:.95,v:4.3,r:5,iso:[.15,.06,.2],el:[[0,0],[1,1]],
+  tip:'Sodium has <b>a single electron</b> in a large orbital, far from the nucleus. Chlorine is missing <b>one</b> to fill its dumbbell. Bring them closer.',
+  h:'An electron given away',txt:'Here the cloud is not shared: the electron has <b>moved</b> from sodium to chlorine. Sodium is left positive and smaller, chlorine has become negative and larger. Opposite charges attract: that is the <b>ionic bond</b>.',life:'In salt every ion attracts all its neighbours, on every side: that is how a crystal forms.'},
+ {id:'m',n:'Metallic bond',w:'Copper Cu',A:'Cu',met:1,r0:2.56,v:5.4,iso:[.2,9,9],el:[],
+  tip:'Copper has <b>one outer electron</b> in a very wide round orbital. Add one atom at a time and watch the clouds.',
+  h:'A sea of electrons',txt:'The clouds of all the atoms have merged into <b>one</b>. The electrons no longer belong to anyone: they roam freely through the whole piece of metal, and hold the positive ions together.',life:'Now put it to the test.'}];
+const GC=[['#7fdcff','#4a8cff'],['#ff86b8','#a98bff'],['#ffb04d','#5fe0b0']],GR={H:20,C:23,N:23,Na:20,Cl:24,Cu:19};
+MC.Cu='#ff9a5c';
+const G={g:'',i:0,raf:0,gl:null,cv:null};
+const gop=()=>$('#gop');
+const gIco=id=>{const l=(a,b,c,d,f,r=0)=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" fill="${f}" opacity=".85" transform="rotate(${r} ${a} ${b})"/>`,n=(a,b,c='#fff',r=4)=>`<circle cx="${a}" cy="${b}" r="${r}" fill="${c}"/>`,e=(a,b)=>n(a,b,'#ffd84d',3);
+ return`<svg viewBox="0 0 84 60" width="112" height="80" aria-hidden="true">${{s:l(32,30,17,16,'#4a8cff')+l(52,30,17,16,'#4a8cff')+l(42,30,13,14,'#7fdcff')+n(31,30)+n(53,30)+e(40,26)+e(45,34),
+ d:l(42,14,26,9,'#ff86b8')+l(42,46,26,9,'#a98bff')+l(42,30,19,7,'#7fdcff')+n(25,30)+n(59,30)+e(38,30)+e(46,30)+e(36,14)+e(50,46),
+ t:l(42,12,24,8,'#ff86b8')+l(42,48,24,8,'#a98bff')+l(42,22,22,6,'#ffb04d')+l(42,38,22,6,'#5fe0b0')+l(42,30,17,6,'#7fdcff')+n(27,30)+n(57,30)+e(38,30)+e(46,30),
+ i:n(22,30,'#a17dff',11)+n(57,30,'#35d6a6',21)+`<path d="M18 30h8M22 26v8M52 30h10" stroke="#16122e" stroke-width="3" stroke-linecap="round"/>`+e(44,17),
+ m:`<rect x="8" y="6" width="68" height="48" rx="18" fill="#7fdcff" opacity=".4"/>`+[20,42,64].map(a=>[17,43].map(b=>n(a,b,'#ff9a5c',7)).join('')).join('')+e(31,12)+e(52,30)+e(29,34)+e(72,30)+e(54,50)+e(13,30)}[id]}</svg>`};
+function gIntro(){G.g='';cancelAnimationFrame(G.raf);G.raf=0;const k=Object.keys(S.bon).length;
+ gop().innerHTML=`<div class="mh"><h2>How does a bond work?</h2><p>An electron is also a <b>wave</b>: the orbital is the cloud where it can be. When two atoms come close, their clouds overlap and something new happens. There are five ways: try them all.</p></div>
+ <p class="kick">Bonds discovered · ${k} of ${GB.length}</p><div class="mgr gbr">${GB.map((b,i)=>`<button class="mc" data-g="${i}">${gIco(b.id)}<b>${b.n}</b><span>${b.w}</span>${S.bon[b.id]?'<i aria-label="done">✓</i>':''}</button>`).join('')}</div>
+ <div class="row"><a class="btn sm alt" href="#molecole">Build the molecules</a></div>`}
+// i due atomi stanno sull'asse x, simmetrici; nel metallo una griglia 3×3 che si riempie
+const GP=[[0,0],[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,-1]];
+function gTerms(){const b=GB[G.i],h=G.r/2,c=Math.cos(G.tw),s=Math.sin(G.tw),k=G.k;
+ if(b.id==='s')return[[-h,0,0,1.89,0,0,0,1,0],[h,0,0,1.89,0,0,0,1,0]];
+ if(b.id==='d')return[[-h,0,0,3.07,1,0,0,.33,0],[h,0,0,3.07,-1,0,0,.33,0],[-h,0,0,3.07,0,1,0,0,1],[h,0,0,3.07,0,c,s,0,1]];
+ if(b.id==='t')return[[-h,0,0,3.4,1,0,0,.3,0],[h,0,0,3.4,-1,0,0,.3,0],[-h,0,0,3.4,0,1,0,0,1],[h,0,0,3.4,0,1,0,0,1],[-h,0,0,3.4,0,0,1,0,2],[h,0,0,3.4,0,0,1,0,2]];
+ if(b.id==='i')return[[-h,0,0,1.02,0,0,0,1-k,0],[h,0,0,2.1-.15*k,1,0,0,0,1],[h,0,0,1.55-.42*k,0,0,0,1,2]];
+ return GP.map((p,i)=>{const q=G.ap[i]||0;return[p[0]*b.r0*(1+(1-q)*1.2),p[1]*b.r0*(1+(1-q)*1.2),0,1.2,0,0,0,q,0]})}
+const gVal=(T,f,x,y,z)=>{let v=0;for(const t of T){if(t[8]!==f)continue;const a=x-t[0],b=y-t[1],c=z-t[2];v+=(t[7]+t[4]*a+t[5]*b+t[6]*c)*Math.exp(-t[3]*Math.hypot(a,b,c))}return v};
+// energia di legame (curva di Morse): il fondo della valle è la distanza perfetta
+const gDb=b=>{const c=b.D1?Math.cos(G.tw)**2:1;return{D:b.D1?b.D1+(b.D-b.D1)*c:b.D,r0:b.r1?b.r1+(b.r0-b.r1)*c:b.r0}};
+// l'inquadratura si stringe mentre gli atomi si avvicinano
+const gView=b=>b.met?b.v*(G.na<2?.6:1):b.v*(.72+.28*Math.min(1,Math.max(0,(G.r-b.r0)/(b.r-b.r0))));
+const gE=(b,r)=>{const {D,r0}=gDb(b),e=Math.exp(-b.a*(r-r0));return D*((1-e)**2-1)};
+function gStart(i){const b=GB[i];cancelAnimationFrame(G.raf);Object.assign(G,{g:'b',i,r:b.r,v:b.v,tw:(b.tw||0)*Math.PI/180,k:b.met?0:0,hop:0,hold:Infinity,ok:0,ph:'b',t:0,last:0,yaw:.35,pit:.3,drag:null,ap:b.met?[1]:[],na:1,st:'',lab:''});
+ G.el=b.el.map(([a,f])=>({a,f,p:null,q:null}));if(b.met)G.el=[{a:0,f:0}];
+ gop().innerHTML=`<div class="fz"><div class="fcw"><div class="gst"><canvas id="gg1" aria-hidden="true"></canvas><canvas id="gc" tabindex="0" role="application" aria-label="Orbitals of the two atoms in 3D. ${b.met?'Arrow keys to turn.':'Left and right arrow keys to move the atoms closer or apart, up and down to turn the view.'}"></canvas></div>
+ <p class="mms nt" id="gm" role="status"></p>${b.met?'':`<canvas id="gv" role="img" aria-label="Energy valley: the lowest point is the distance where the atoms are most comfortable"></canvas><div class="rxc gsl"><label for="gr">Distance<small>picometres: <b id="grv"></b></small></label><input type="range" id="gr" min="${b.min*100}" max="${b.max*100}" value="${b.r*100}" step="1" aria-label="Distance between the two atoms in picometres"></div>${b.tw?`<div class="rxc gsl"><label for="gw">Turn the carbon<small>until the pink dumbbells are parallel</small></label><input type="range" id="gw" min="-90" max="90" value="${b.tw}" step="1" aria-label="Rotation of the carbon on the right, in degrees"></div>`:''}`}</div><div class="fp" id="gpp"></div></div>`;
+ gPanel();gBind();G.gl=gGl($('#gg1'),Math.max(2,gTerms().length));if(!G.gl)say('This device cannot show the 3D clouds: watch the energy valley.');
+ G.raf=requestAnimationFrame(gLoop);scrollTo({top:0})}
+function gPanel(){const b=GB[G.i],P=$('#gpp'),all='<button class="btn sm alt" data-g="all">All bonds</button>';
+ if(G.ph==='b'){const steps={s:['The clouds touch','The pair is shared'],d:['Sigma bond (σ)','Dumbbells parallel','Pi bond (π)'],t:['Sigma bond (σ)','First pi (π)','Second pi (π)'],i:['The electron jumps','The ions attract'],m:['Two atoms: a bond','Nine atoms: a sea']}[b.id];
+  P.innerHTML=`<p class="kick">${b.w}</p><h2>${b.n}</h2><p class="ft">${b.tip}</p><ul class="gck">${steps.map((s,i)=>`<li data-c="${i}">${s}</li>`).join('')}</ul>${b.met?'<div class="row"><button class="btn" data-g="add">Add an atom</button></div>':''}<div class="row">${all}</div><p class="ht">Drag the background to turn the view. The golden dots are the electrons.</p>`}
+ else{const nx=GB.findIndex((q,k)=>k>G.i&&!S.bon[q.id]),k=nx<0?GB.findIndex(q=>!S.bon[q.id]):nx;
+  const tab=b.id==='d'||b.id==='t'?`<p class="kick">Between two carbon atoms</p><div class="gtb">${[['single',347,154],['double',614,134],['triple',839,120]].map(([n,e,d])=>`<div><b>${n}</b><span style="width:${e/8.39}%"></span><small>${e} kJ/mol · ${d} pm</small></div>`).join('')}</div><p class="ft">More shared electrons: a stronger and shorter bond.</p>`:'';
+  const lab=b.id==='i'?'<div class="row"><button class="btn alt" data-g="salt">See the crystal</button><button class="btn alt" data-g="hsalt">Hit it with a hammer</button></div>':b.met?'<div class="row"><button class="btn alt" data-g="pila">Connect a battery</button><button class="btn alt" data-g="hmet">Hammer the copper</button><button class="btn alt" data-g="hsalt">Hammer the salt</button></div>':'';
+  P.innerHTML=`<p class="kick">${b.n} · done!</p><h2>${b.h}</h2><p class="ft">${b.txt}</p>${b.met?'':`<div class="fst"><span>Distance<b>${Math.round(b.r0*100)} pm</b></span><span>Energy to break it<b>${b.D} kJ/mol</b></span></div>`}${tab}<p class="ft">${b.life}</p>${lab}<div class="row">${k>=0?`<button class="btn" data-g="${k}">${GB[k].n}</button>`:'<a class="btn" href="#molecole">Build the molecules</a>'}<button class="btn sm alt" data-g="${G.i}">Do it again</button>${all}</div>`}}
+function gSay(t){const m=$('#gm');if(m&&m.innerHTML!==t){m.innerHTML=t;m.hidden=!t}}
+const gCk=(i,v)=>{const l=gop().querySelector(`[data-c="${i}"]`);if(l&&l.classList.contains('on')!==v){l.classList.toggle('on',v);if(v)beep(520+i*130,.16,'triangle',.06)}};
+function gWin(){const b=GB[G.i];G.ph='done';gSay('');S.bon[b.id]=1;save();sWin();burst($('#gc'));gPanel()}
+function gAdd(){const n=G.na;if(n>=9||G.ph!=='b')return;G.ap[n]=0;G.na++;G.el.push({a:n,f:0});beep(330+n*45,.14,'triangle',.06)}
+function gStep(dt){const b=GB[G.i];G.t+=dt;G.v+=(gView(b)-G.v)*Math.min(1,dt*3);if(!G.drag?.rot&&!RM&&!G.lab)G.yaw+=dt*.22*Math.cos(G.t*.4)*(G.drag?0:1); // dondola: così l'asse del legame resta visibile
+if(G.hold>0&&!G.drag?.mv)G.hold-=dt;
+ if(b.met){G.ap=G.ap.map(v=>Math.min(1,v+dt*1.6));if(G.ph==='b'){gCk(0,G.na>1&&G.ap[1]===1);gCk(1,G.na===9&&G.ap[8]===1);gSay(G.na<2?'One atom alone: its electron stays with it.':G.na<9?`${G.na} atoms, a single cloud. Watch the electrons: they move from one atom to another.`:'');if(G.na===9&&G.ap[8]===1&&(G.ok+=dt)>1.2)gWin()}}
+ else{const {D,r0}=gDb(b),e=Math.exp(-b.a*(G.r-r0)),f=-2*b.a*(1-e)*e;
+  if(!(G.hold>0)&&!G.drag?.mv){if(b.id!=='i'||G.k>0||G.r<r0)G.r+=Math.max(-2,Math.min(2,f*1.3*(b.id==='i'?1.6:1)))*dt;const R=$('#gr');if(R&&+R.value!==Math.round(G.r*100))R.value=Math.round(G.r*100)}
+  if(b.id==='i'&&G.r<3.5&&!G.hop){G.hop=1;G.k=.001;beep(880,.25,'sine',.06)}if(G.hop)G.k=Math.min(1,G.k+dt*1.5);
+  const near=Math.abs(G.r-r0)<.035;
+  if(b.tw&&Math.abs(G.tw)<.2&&near&&!(G.hold>0))G.tw*=Math.exp(-6*dt);
+  if(G.ph==='b'){let done=near,m='';const push=G.r<r0-.1;
+   if(b.id==='s'){gCk(0,G.r<2.3);gCk(1,near);m=push?'Too close! The two positive nuclei push each other away.':G.r<2.3?'The two waves add up. Let go: they attract each other.':'Still far apart: each electron stays in its own cloud.'}
+   if(b.id==='d'){const p=Math.abs(G.tw)<.2;gCk(0,G.r<2.1);gCk(1,p);gCk(2,p&&G.r<1.75);done=near&&Math.abs(G.tw)<.03;m=push?'Too close! The nuclei push each other away.':G.r>=2.1?'The blue orbitals are reaching for each other.':p?'Dumbbells parallel: they merge above and below.':'The sigma is there: for now it is a single bond. Now <b>turn</b> the carbon on the right.'}
+   if(b.id==='t'){gCk(0,G.r<2);gCk(1,G.r<1.6);gCk(2,G.r<1.5);m=push?'Too close! The nuclei push each other away.':G.r>=2?'The blue orbitals are reaching for each other.':G.r>=1.5?'Sigma locked. A little closer, and the dumbbells touch too.':'All three at once: let them go.'}
+   if(b.id==='i'){gCk(0,G.k===1);gCk(1,near&&G.k===1);done=near&&G.k===1;m=push?'Too close! The clouds push each other away.':!G.hop?'The sodium electron is still at home.':G.k<1?'It jumps!':'One is positive, the other negative: let go, they attract.'}
+   gSay(m);G.ok=done&&!(G.hold>0)?G.ok+dt:0;if(G.ok>.7)gWin()}}
+ gEl(dt)}
+// gli elettroni saltano a caso, ma restano più spesso dove l'onda è più forte (|ψ|²)
+function gEl(dt){const b=GB[G.i],T=gTerms(),home=e=>b.met?[T[e.a][0],T[e.a][1],0]:[e.a?G.r/2:-G.r/2,0,0];
+ for(const e of G.el){const f=b.id==='i'&&e.a===0&&G.k>=1?1:e.f,rnd=w=>(Math.random()-.5)*w;
+  if(!e.p||gVal(T,f,...e.p)**2<b.iso[f]**2*.4){const h=home({a:b.id==='i'&&G.k>=1?1:e.a});e.p=h.map(v=>v+rnd(.8));e.q=e.q||e.p.slice()}
+  if(Math.random()<dt*9){const w=b.id==='i'||b.met?2.6:1.3,n=e.p.map(v=>v+rnd(w)),a=gVal(T,f,...e.p)**2,c=gVal(T,f,...n)**2;if(Math.abs(Math.sqrt(c))>b.iso[f]*.9&&Math.random()<c/(a||1e-9))e.p=n}
+  e.q=e.q.map((v,i)=>v+(e.p[i]-v)*Math.min(1,dt*7))}
+ if(b.id==='i'&&G.k>0&&G.k<1){const k=es(G.k),e=G.el[0];e.p=[-G.r/2+G.r*k,.9*Math.sin(k*3.14),0];e.q=e.p.slice()}}
+function gGl(cv,n){G.gl?.getExtension('WEBGL_lose_context')?.loseContext();const g=cv.getContext('webgl',{antialias:false});if(!g)return null;
+ const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);return o},pr=g.createProgram();
+ g.attachShader(pr,sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=p;gl_Position=vec4(p,0.,1.);}'));
+ g.attachShader(pr,sh(g.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform vec4 P[${n}],Q[${n}];uniform vec3 K[${n}],I,O,X,Y,Z,A[3],C[3];uniform vec2 V;uniform float B;
+ vec3 F(vec3 p){vec3 f=vec3(0.);for(int i=0;i<${n};i++){vec3 r=p-P[i].xyz;f+=K[i]*((Q[i].w+dot(Q[i].xyz,r))*exp(-P[i].w*length(r)));}return f;}
+ void main(){vec3 o=X*u.x*V.x-Y*u.y*V.y,acc=vec3(0.);float a=0.,ds=2.*B/64.,t=B;vec3 f0=F(o+Z*t),g0=abs(f0)-I;
+ for(int i=0;i<64;i++){t-=ds;vec3 p=o+Z*t,f=F(p),g=abs(f)-I;
+ for(int j=0;j<3;j++)if(g0[j]*g[j]<0.){float s=g0[j]/(g0[j]-g[j]);vec3 h=o+Z*(t+ds*(1.-s));float e=.02;vec3 c=F(h);
+ vec3 N=vec3(abs(F(h+vec3(e,0.,0.))[j]),abs(F(h+vec3(0.,e,0.))[j]),abs(F(h+vec3(0.,0.,e))[j]))-abs(c[j]);N=-normalize(N);vec3 n=vec3(dot(N,X),dot(N,Y),dot(N,Z));bool bk=n.z<0.;if(bk)n=-n;
+ float d=max(dot(n,normalize(vec3(-.5,-.7,.6))),0.),sp=pow(max(dot(n,normalize(vec3(-.28,-.39,.88))),0.),40.),fr=pow(1.-n.z,2.);vec3 q=c[j]<0.?C[j]:A[j];
+ q=q*(.38+.72*d)+vec3(sp*.7)+q*fr*.6;float w=O[j]*(bk?.28:.5+.45*fr+sp*.4);w=clamp(w,0.,1.);acc+=(1.-a)*w*q;a+=(1.-a)*w;}
+ g0=g;if(a>.97)break;}gl_FragColor=vec4(acc,a);}`));
+ g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS)){console.warn(g.getProgramInfoLog(pr));return null}g.useProgram(pr);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(pr,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
+ g.U=k=>g.getUniformLocation(pr,k);g.n=n;return g}
+function gCloud(R3){const b=GB[G.i],g=G.gl,cv=g?.canvas;if(!g||!cv.clientWidth)return;const w=Math.min(620,Math.round(cv.clientWidth*(devicePixelRatio||1))),h=Math.round(w*FH/FW);if(cv.width!==w){cv.width=w;cv.height=h}g.viewport(0,0,w,h);
+ const T=gTerms(),v=G.v,I=b.iso.slice(),O=b.id==='i'?[1-G.k,.45+.5*G.k,.3+.2*G.k]:b.id==='s'||b.met?[.8,0,0]:[.95,.85,.85];
+ g.uniform4fv(g.U('P'),T.flatMap(t=>t.slice(0,4)));g.uniform4fv(g.U('Q'),T.flatMap(t=>t.slice(4,8)));g.uniform3fv(g.U('K'),T.flatMap(t=>[0,1,2].map(k=>+(t[8]===k))));
+ g.uniform3fv(g.U('I'),I);g.uniform3fv(g.U('O'),O);g.uniform3fv(g.U('X'),R3[0]);g.uniform3fv(g.U('Y'),R3[1]);g.uniform3fv(g.U('Z'),R3[2]);
+ const col=b.id==='i'?[['#c9a6ff','#c9a6ff'],['#5fe0b0','#2fb58a'],['#35d6a6','#35d6a6']]:GC;g.uniform3fv(g.U('A'),col.flatMap(c=>hex(c[0])));g.uniform3fv(g.U('C'),col.flatMap(c=>hex(c[1])));
+ g.uniform2f(g.U('V'),v,v*FH/FW);g.uniform1f(g.U('B'),v);g.drawArrays(g.TRIANGLES,0,3)}
+function gDraw(x){const b=GB[G.i],cy=Math.cos(G.yaw),sy=Math.sin(G.yaw),cx=Math.cos(G.pit),sx=Math.sin(G.pit),k=FX/G.v;x.clearRect(0,0,FW,FH);
+ // stessa rotazione dello shader: righe X, Y, Z della vista
+ const M3=b.met?[[cy,0,sy],[sy*sx,cx,-cy*sx],[-sy*cx,sx,cy*cx]]:[[cy,0,sy],[sy*sx,cx,-cy*sx],[-sy*cx,sx,cy*cx]],pr=p=>M3.map((r,i)=>(r[0]*p[0]+r[1]*p[1]+r[2]*p[2])*(i<2?k:1)+[FX,FY,0][i]);
+ gCloud(M3);const it=[];
+ if(b.met)gTerms().slice(0,G.na).forEach((t,i)=>it.push({p:pr(t),s:'Cu',a:G.ap[i]}));
+ else{const A=pr([-G.r/2,0,0]),C=pr([G.r/2,0,0]);G.bp=C;it.push({p:A,s:b.A},{p:C,s:b.B});
+  // gli idrogeni dell'etilene: sul piano perpendicolare al manubrio, girano con il loro carbonio
+  if(b.id==='d')for(const [g,t] of [[-1,0],[1,G.tw]])for(const q of [-1,1]){const u=[g*(G.r/2+.54),-q*.94*Math.sin(t),q*.94*Math.cos(t)];it.push({p:pr(u),s:'H',f:g<0?A:C})}}
+ it.sort((a,c)=>a.p[2]-c.p[2]);
+ for(const q of it)if(q.f){x.strokeStyle='#cfc9f2a0';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(q.f[0],q.f[1]);x.lineTo(q.p[0],q.p[1]);x.stroke()}
+ for(const q of it){let R=(GR[q.s]||15)*(q.f?.8:1);if(b.id==='i')R*=q.s==='Na'?1.15:1;x.globalAlpha=q.a??1;mBall(x,q.s,q.p[0],q.p[1],R,{joy:G.ph==='done'});if(b.id==='i'&&G.k===1||b.met&&G.na>1)mSign(x,q.p[0],q.p[1],R,q.s==='Cu'?'Na':q.s);x.globalAlpha=1}
+ for(const e of G.el)if(e.q){const p=pr(e.q);disc(x,p[0],p[1],13,'#ffd84d45');disc(x,p[0],p[1],5.5,'#fff3c4');disc(x,p[0],p[1],3.6,'#ffd84d')}
+ if(G.ph==='b'&&!b.met&&G.hold<=0&&G.r===b.r){const C=G.bp;x.strokeStyle='#ffd84d';x.lineWidth=5;x.lineCap='round';const d=RM?0:Math.sin(G.t*4)*6;x.beginPath();x.moveTo(C[0]-40+d,C[1]+46);x.lineTo(C[0]-78+d,C[1]+46);x.moveTo(C[0]-66+d,C[1]+35);x.lineTo(C[0]-78+d,C[1]+46);x.lineTo(C[0]-66+d,C[1]+57);x.stroke()}}
+function gValley(){const cv=$('#gv');if(!cv)return;const b=GB[G.i],W=cv.clientWidth<480?380:600,H=130,x=cvFit(cv,W,H),X=r=>14+(r-b.min)/(b.max-b.min)*(W-28),Y=e=>26-e/b.D*80,{r0}=gDb(b);x.fillStyle='#110d29';x.fillRect(0,0,W,H);
+ const cu=()=>{for(let i=0;i<=120;i++){const r=b.min+(b.max-b.min)*i/120;x.lineTo(X(r),Math.max(-20,Y(gE(b,r))))}};x.beginPath();x.moveTo(X(b.min),H);cu();x.lineTo(X(b.max),H);x.fillStyle='#2a2459';x.fill();x.beginPath();cu();x.strokeStyle='#a17dff';x.lineWidth=4;x.stroke();
+ const y=Y(gE(b,G.r)),n=Math.abs(G.r-r0)<.04;disc(x,X(G.r),Math.max(14,y-11),11,n?'#3fe0a0':'#ffd84d');x.font='800 14px Nunito';x.fillStyle='#bcb6e2';x.textBaseline='middle';x.textAlign='right';x.fillText('far apart →',W-12,H-14);x.textAlign='left';x.fillText('← close',12,H-14);
+ x.textAlign='center';x.fillStyle=n?'#3fe0a0':'#f5f3ff';x.fillText('happiest here',Math.max(128,X(r0)),H-14)}
+function gLoop(now){const cv=$('#gc');if(!cv||S.mode!=='legami'){G.raf=0;return}const dt=Math.min(.05,Math.max(0,(now-(G.last||now))/1000));G.last=now;
+ if(G.lab){G.lt+=dt;$('#gg1').style.visibility='hidden';gLab(cvFit(cv,FW,FH),dt)}else{gStep(dt);gDraw(cvFit(cv,FW,FH));gValley();const v=$('#grv');if(v){const s=String(Math.round(G.r*100));if(v.textContent!==s)v.textContent=s}const w=$('#gw');if(w&&!(G.hold>0)){const a=Math.round(G.tw*180/Math.PI);if(+w.value!==a)w.value=a}}
+ G.raf=requestAnimationFrame(gLoop)}
+function gBind(){const cv=$('#gc'),b=GB[G.i],pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*FW/r.width,(e.clientY-r.top)*FH/r.height]},on=(x,y)=>!b.met&&G.bp&&Math.hypot(x-G.bp[0],y-G.bp[1])<80;
+ cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+ cv.addEventListener('pointerdown',e=>{if(G.lab)return;const [x,y]=pos(e),m=on(x,y);cv.setPointerCapture(e.pointerId);G.drag={x,y,mv:m,rot:!m,dx:m?x-G.bp[0]:0}});
+ cv.addEventListener('pointermove',e=>{const [x,y]=pos(e),D=G.drag;if(!D){cv.style.cursor=on(x,y)?'ew-resize':'grab';return}
+  if(D.mv){const c=Math.cos(G.yaw),q=(x-D.dx-FX)/(FX/G.v)*2/(Math.abs(c)<.35?.35*Math.sign(c||1):c);G.r=Math.max(b.min,Math.min(b.max,q));G.hold=.15;const R=$('#gr');if(R)R.value=Math.round(G.r*100)}
+  else{G.yaw+=(x-D.x)*.008;G.pit=Math.max(-1.4,Math.min(1.4,G.pit+(y-D.y)*.008));D.x=x;D.y=y}});
+ const up=()=>{G.drag=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('keydown',e=>{const k=e.key;if(G.lab)return;if(k==='ArrowUp')G.pit-=.12;else if(k==='ArrowDown')G.pit+=.12;else if(k==='ArrowLeft'||k==='ArrowRight'){const g=k==='ArrowLeft'?-1:1;if(b.met)G.yaw+=g*.12;else{G.r=Math.max(b.min,Math.min(b.max,G.r+g*.08));G.hold=.5}}else return;e.preventDefault()});
+ $('#gr')?.addEventListener('input',e=>{if(G.lab)return;G.r=+e.target.value/100;G.hold=.35});
+ $('#gw')?.addEventListener('input',e=>{if(G.lab)return;G.tw=+e.target.value*Math.PI/180;G.hold=.35})}
+// --- prove sul pezzo intero: pila, martello, cristallo. Vista 2D, 7 colonne × 5 righe
+function gTry(k){G.lab=k;gop().querySelectorAll('#gv,.gsl').forEach(e=>e.hidden=true);G.lt=0;G.done=0;if(k!=='salt')G.mar=Array.from({length:35},()=>({x:80+Math.random()*430,y:150+Math.random()*280,a:Math.random()*6.283}));else G.D=mSalt();
+ gSay({pila:'The battery pushes the free electrons, which all flow the same way: that is <b>electric current</b>. This is why wires are made of copper.',hmet:'The layers slide, but the sea of electrons follows and holds them together: the metal <b>bends</b> without breaking.',hsalt:'One layer slides by one place and now positive faces positive: they push apart and the crystal <b>cracks</b>.',salt:'Every sodium is surrounded by six chlorines, and every chlorine by six sodiums. Grains of salt are little cubes because the ions are arranged this way.'}[k])}
+function gLab(x,dt){const k=G.lab,t=G.lt;x.fillStyle='#19143a';x.fillRect(0,0,FW,FH);if(k==='salt'){if(!RM&&!G.drag)G.yaw+=dt*.3;mDraw3(x,G.D,FX,FY,255,G.yaw,.4);return}
+ const salt=k==='hsalt',hit=k!=='pila',s=hit?es((t-.75)/(salt?.25:.8)):0,fly=salt?es((t-1.1)/.9):0,cw=60,x0=110,y0=170;
+ if(hit&&t>.72&&!G.done){G.done=1;beep(150,.2,'square',.07);if(salt){beep(1400,.08,'square',.04,.35);beep(900,.12,'square',.04,.42)}else beep(620,.7,'triangle',.07)}
+ const row=j=>j<2?{dx:s*cw,dy:-fly*70,r:fly*-.12}:{dx:0,dy:fly*18,r:0};
+ if(!salt){x.fillStyle='#7fdcff38';for(const j of [0,1,2,3,4]){const q=row(j);x.beginPath();x.roundRect(x0-44+q.dx,y0-42+j*cw,6*cw+88,84,30);x.fill()}}
+ for(let j=0;j<5;j++){const q=row(j);x.save();x.translate(x0+3*cw+q.dx,y0+cw/2+q.dy);x.rotate(q.r);for(let i=0;i<7;i++){const sy=salt?((i+j)%2?'Cl':'Na'):'Cu',X=(i-3)*cw,Y=(j-.5)*cw,R=salt?(sy==='Cl'?31:22):22;mBall(x,sy,X,Y,R,{joy:!(salt&&s>.5)});mSign(x,X,Y,R,sy==='Cl'?'Cl':'Na')}x.restore()}
+ if(salt&&s>.9&&fly<.6){x.fillStyle='#ffd84d';x.font='700 44px Fredoka';x.textAlign='center';x.fillText('Crack!',FX,70)}
+ if(!salt)for(const e of G.mar){if(Math.random()<dt*3)e.a=Math.random()*6.283;const j=Math.floor((e.y-y0+cw/2)/cw),dr=k==='pila'?150:0;e.x+=(Math.cos(e.a)*70+dr)*dt;e.y+=Math.sin(e.a)*70*dt;if(e.x>510)e.x=k==='pila'?70:(e.a=3.14,510);if(e.x<70){e.x=70;e.a=0}e.y=Math.max(136,Math.min(444,e.y));const o=j<2?s*cw*.9:0;disc(x,e.x+o,e.y,10,'#ffd84d45');disc(x,e.x+o,e.y,5,'#ffd84d')}
+ if(k==='pila'){const gl=es(t),by=430;x.strokeStyle='#ff9a5c';x.lineWidth=7;x.lineJoin='round';x.beginPath();x.moveTo(66,290);x.lineTo(28,290);x.lineTo(28,516);x.lineTo(252,516);x.moveTo(348,516);x.lineTo(556,516);x.lineTo(556,290);x.lineTo(514,290);x.stroke();
+  x.fillStyle='#f5f3ff';x.beginPath();x.roundRect(250,492,86,48,8);x.fill();x.fillStyle='#ffa94d';x.fillRect(306,492,30,48);x.fillRect(336,506,12,20);x.fillStyle='#16122e';x.font='700 26px Fredoka';x.textAlign='center';x.textBaseline='middle';x.fillText('−',276,517);x.fillText('+',321,517);
+  const g=x.createRadialGradient(556,by,6,556,by,90);g.addColorStop(0,rgba('#ffe27a',.9*gl));g.addColorStop(1,rgba('#ffe27a',0));x.fillStyle=g;x.fillRect(460,by-90,140,180);disc(x,556,by,22,mixc('#4a4470','#fff3c4',gl));disc(x,556,by,9,mixc('#8d88b5','#ffd84d',gl))}
+ if(hit&&t<1.8){const a=t<.72?-1.1+es((t-.2)/.5)*1.1:-es((t-.9)/.6)*.9;x.save();x.globalAlpha=1-es((t-1.2)/.5);x.translate(26,330);x.rotate(a);x.fillStyle='#c98a68';x.beginPath();x.roundRect(-7,-150,14,170,6);x.fill();x.fillStyle='#a3aade';x.beginPath();x.roundRect(-28,-172,50,44,7);x.fill();x.fillStyle='#ffffff50';x.fillRect(-22,-167,38,7);x.restore()}}
+function gClick(ev){const k=ev.target.closest('[data-g]')?.dataset.g;if(!k)return;if(k==='all')gIntro();else if(k==='add')gAdd();else if(/^\d$/.test(k))gStart(+k);else gTry(k)}
+
+// ===== Incertezza: il principio di indeterminazione =====
+// Gli elettroni passano da una fessura e si aprono a ventaglio. s = larghezza del passaggio, d = distanza percorsa:
+// la macchia è larga √(s² + (k·d/s)²), la formula vera di un pacchetto d'onda gaussiano. k si riduce con la massa.
+// shortcut: i bordi della fessura sono sfumati (gaussiani), niente frange di diffrazione
+const IK={e:{n:'Electron',k:3,r:6,c:'#5cc8f5'},p:{n:'Proton',k:3/1836,r:9,c:'#ff6b5a'},b:{n:'Football',k:0,r:15,c:'#fff'}};
+const IL=[{n:'The slit',d:300,lab:1},{n:'Near goal',d:130,go:8,tg:[[-44,44]],t:'Choose how narrow to make the slit, then shoot 10 electrons. You need 8 in the goal.'},
+ {n:'Far goal',d:335,go:8,tg:[[-66,66]],t:'Now the goal is further away: the electrons have more room to spread out. Does the same slit still work?'},
+ {n:'Behind the wall',d:335,go:4,tg:[[-292,-90],[90,292]],t:'There is a wall in the middle. All the electrons start out straight: how can you make them go sideways? Just 4 in the two goals will do.'},
+ {n:'What do you throw?',d:335,go:8,tg:[[-20,20]],kd:1,t:'The goal is far away and very narrow. Can you do it with an electron? Try changing what you throw.'},
+ {n:'Squeeze the atom',at:1}];
+const I={g:'',lv:0,raf:0};
+const iop=()=>$('#iop'),iS=()=>5*14**(1-I.w),iSig=(u=1)=>{const s=iS(),q=IK[I.k].k*IL[I.lv].d*u/s;return Math.hypot(s,q)},SLY=440;
+const gau=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+function iIntro(){I.g='';cancelAnimationFrame(I.raf);I.raf=0;const k=IL.filter((_,i)=>S.inc[i]).length;
+ iop().innerHTML=`<div class="mh"><h2>The uncertainty principle</h2><p>A ball is in one place and goes in one direction. An electron is different: it is a wave, and it never has both of these exactly. <b>The more exact its position, the less exact its direction.</b> Werner Heisenberg discovered this in 1927, when he was 25.</p></div>
+ <div class="row"><button class="btn" data-i="${k&&k<IL.length?IL.findIndex((_,i)=>!S.inc[i]):0}">${k&&k<IL.length?'Continue':'Start'}</button></div>
+ <p class="kick" style="margin-top:22px">${k} of ${IL.length} tests</p><div class="mgr">${IL.map((l,i)=>`<button class="mc${S.inc[i]?' ok':''}" data-i="${i}"><b class="inm">${i+1}</b><b>${l.n}</b>${S.inc[i]?'<i aria-label="done">✓</i>':''}</button>`).join('')}</div>`}
+function iStart(lv){cancelAnimationFrame(I.raf);const L=IL[lv];Object.assign(I,{g:'b',lv,k:'e',w:.45,fly:[],hs:[],q:0,wt:0,hit:0,n:0,ph:L.lab?'guess':'ask',t:0,last:0,seen:{},gs:'',a:1,v:0,dr:0,ok:{},rest:0});
+ iop().innerHTML=`<div class="fz"><div class="fcw"><canvas id="ic" class="cvx" ${L.at?'tabindex="0" role="application" aria-label="Hydrogen atom. Down arrow to squeeze the cloud, up arrow to widen it, space to let it go."':'role="img" aria-label="Electrons going through a slit and landing on a screen"'}></canvas></div><div class="fp" id="ipp"></div></div>`;
+ if(L.at)iAtBind($('#ic'));iPanel();I.raf=requestAnimationFrame(iLoop);scrollTo({top:0})}
+const iBtn=()=>'<button class="btn sm alt" data-i="all">All the tests</button>';
+function iPanel(){const L=IL[I.lv],P=$('#ipp');if(!P)return;const kick=`<p class="kick">Test ${I.lv+1} of ${IL.length}</p>`,nx=I.lv<IL.length-1?`<button class="btn" data-i="${I.lv+1}">Next: ${IL[I.lv+1].n}</button>`:'';
+ if(L.at){iAtPanel(P,kick);return}
+ const ctl=`<div class="rxc"><label for="isl">Slit<small>move right to narrow it</small></label><input type="range" id="isl" min="0" max="100" value="${Math.round(I.w*100)}" aria-label="How narrow the slit is, in percent"></div>
+ <div class="ibr"><p>I know <b>where</b> it passes<i><em id="ib1"></em></i></p><p>I know <b>where it will go</b><i><em id="ib2"></em></i></p></div>`;
+ if(I.ph==='guess')P.innerHTML=`${kick}<h2>First, take a guess</h2><p class="ft">Electrons go through a slit and leave a mark on the screen at the top. If you make the slit <b>narrower</b>, the patch on the screen gets…</p><div class="row"><button class="btn alt" data-i="g-n">narrower</button><button class="btn alt" data-i="g-w">wider</button></div>`;
+ else if(I.ph==='lab')P.innerHTML=`${kick}<h2>Now try it</h2><p class="ft">You said <b>${I.gs==='w'?'wider':'narrower'}</b>. Move the slider both ways and watch the patch.</p>${ctl}<ul class="gck"><li class="${I.seen.w?'on':''}">Wide slit</li><li class="${I.seen.n?'on':''}">Very narrow slit</li></ul><div class="row">${iBtn()}</div>`;
+ else if(I.ph==='won'&&L.lab)P.innerHTML=`${kick}<h2>${I.gs==='w'?'You were right!':'Surprise!'}</h2><p class="ft">Narrow the slit and the patch <b>gets wider</b>. With a narrow slit you know exactly where the electron passes, so its direction becomes uncertain: it fans out.</p><p class="ft">It is not the instruments' fault. The electron is a wave, and a wave forced through a small hole spreads out, like sea waves at the entrance of a harbour.</p>${ctl}<div class="row">${nx}${iBtn()}</div>`;
+ else{const won=I.ph==='won',lost=I.ph==='lost',m=won?['','Not too wide, not too narrow: the best slit is in between, and nobody can beat that size.','To go far you need a slightly wider slit: less exact about where it passes, more exact about where it goes.','You used uncertainty as a tool! The more you narrow the slit, the more directions the electrons take, and they go around the wall.',`${I.k==='p'?'A proton weighs 1836 times as much as an electron':'A football weighs half a kilo: that many electrons is a number with thirty digits'}. The uncertainty is still there, but it is too small to see. That is why balls fly straight in our world.`][I.lv]:
+   L.kd&&I.k==='e'?'The electron is too light: it spreads out anyway. Try something heavier.':I.lv===3?'Almost all of them go straight and hit the wall. You need a much wider fan.':iS()**2<IK[I.k].k*L.d?'The slit is too narrow: the fan opened too much. Widen it a little.':'The slit is too wide: they start out already spread. Narrow it a little.';
+  P.innerHTML=`${kick}<h2>${won?'Passed!':L.n}</h2><p class="ft" aria-live="polite">${won||lost?m:L.t}</p>${L.kd?`<div class="row mts">${Object.entries(IK).map(([k,v])=>`<button class="chip${I.k===k?' on':''}" data-i="k-${k}" aria-pressed="${I.k===k}">${v.n}</button>`).join('')}</div>`:''}${ctl}
+  <div class="fst"><span>Shots<b id="itn"></b></span><span>${L.tg.length>1?'In the goals':'In the goal'}<b id="ith"></b></span><span>Goal to reach<b>${L.go} of 10</b></span></div><div class="row">${won?nx:`<button class="btn" data-i="fire" id="ifi">${lost?'Try again':'Shoot 10'}</button>`}${won?'<button class="btn alt" data-i="fire" id="ifi">Shoot again</button>':''}${iBtn()}</div>`}
+ const s=$('#isl');if(s)s.oninput=()=>{I.w=s.value/100;I.hs=[];I.fly=I.fly.filter(f=>f.t<.25).map(f=>({...f,x:gau()*iSig()}));iBars()};iBars()}
+function iBars(){const a=$('#ib1'),b=$('#ib2');if(!a)return;const s=iS(),f=Math.log(s/5)/Math.log(14);a.style.width=(8+84*(1-f))+'%';b.style.width=(I.k==='e'?8+84*f:97)+'%';const set=(q,t)=>{const e=$(q);if(e)e.textContent=t};set('#itn',`${I.n} of 10`);set('#ith',I.hit)}
+function iStep(dt){const L=IL[I.lv];I.t+=dt;if(L.at){iAtStep(dt);return}
+ if(I.ph==='lab'||I.ph==='won'&&L.lab){if((I.wt-=dt)<=0){I.wt=.07;iShot()}
+  if(I.ph==='lab'){for(const [k,c] of [['w',I.w<.3],['n',I.w>.85]])if(c&&!I.seen[k]){I.z=(I.z||0)+dt;if(I.z>1.6){I.seen[k]=1;I.z=0;sOk();const l=document.querySelectorAll('#ipp .gck li')[k==='w'?0:1];l?.classList.add('on')}}if(I.seen.w&&I.seen.n){I.ph='won';iWin()}}}
+ if(I.q&&(I.wt-=dt)<=0){I.wt=.42;I.q--;iShot()}
+ I.fly=I.fly.filter(f=>{f.t+=dt/(.35+L.d/480);if(f.t<1.25)return true;I.hs.push({x:f.x,j:Math.random(),c:f.c,t:I.t});if(I.hs.length>240)I.hs.shift();
+  if(!L.lab){I.n++;const ok=L.tg.some(([a,b])=>f.x>=a&&f.x<=b);if(ok){I.hit++;beep(760+I.hit*40,.1,'triangle',.05)}else beep(150,.12,'square',.025);iBars();
+   if(!I.q&&I.n===10){if(I.hit>=L.go){I.ph='won';iWin()}else{I.ph='lost';sKo();iPanel()}}}return false});
+ const s=$('#ifi');if(s)s.disabled=I.ph==='go';const r=$('#isl');if(r)r.disabled=I.ph==='go'}
+const iShot=()=>I.fly.push({t:0,x:gau()*iSig(),w:I.w,c:IK[I.k].c});
+function iWin(){S.inc[I.lv]=1;save();sWin();burst($('#ic'));iPanel()}
+function iLoop(now){const cv=$('#ic');if(!cv||S.mode!=='incertezza'||I.g!=='b'){I.raf=0;return}const dt=Math.min(.05,Math.max(0,(now-(I.last||now))/1000));I.last=now;iStep(dt);const x=cvFit(cv,FW,FH);IL[I.lv].at?iAtDraw(x):iDraw(x);I.raf=requestAnimationFrame(iLoop)}
+function iDraw(x){const L=IL[I.lv],K=IK[I.k],s=iS(),top=SLY-L.d;x.fillStyle='#0f1238';x.fillRect(0,0,FW,FH);x.fillStyle='#ffffff0c';for(let i=0;i<15;i++)for(let j=0;j<14;j++)x.fillRect(20+i*40,20+j*40,3,3);
+ // ventaglio: quanto è larga l'onda a ogni altezza
+ const fan=(m,c)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<=20;i++)x.lineTo(FX-m*iSig(i/20),SLY-L.d*i/20);for(let i=20;i>=0;i--)x.lineTo(FX+m*iSig(i/20),SLY-L.d*i/20);x.fill()};x.save();x.beginPath();x.rect(0,top,FW,L.d);x.clip();fan(2,rgba(K.c,.1));fan(1.35,rgba(K.c,.13));fan(.7,rgba(K.c,.16));
+ // creste dell'onda
+ if(K.k>.1){x.lineWidth=3;for(let i=0;i<9;i++){const u=((RM?0:I.t*.35)+i/9)%1,w=iSig(u)*1.3,y=SLY-L.d*u,b=w*Math.min(.5,w/(L.d*2));x.strokeStyle=rgba(K.c,.5*(1-u*.6));x.beginPath();x.moveTo(FX-w,y+b);x.quadraticCurveTo(FX,y-b,FX+w,y+b);x.stroke()}}x.restore();
+ // schermo e porte
+ x.fillStyle='#2a2560';x.fillRect(0,top-8,FW,8);
+ if(L.tg){if(L.tg.length>1){x.fillStyle='#ff6b5a';x.beginPath();x.roundRect(FX-88,top-12,176,20,5);x.fill()}
+  for(const [a,b] of L.tg){x.fillStyle='#3fe0a033';x.fillRect(FX+a,top-62,b-a,54);x.strokeStyle='#ffffff30';x.lineWidth=1.5;x.beginPath();for(let q=a+12;q<b;q+=12){x.moveTo(FX+q,top-62);x.lineTo(FX+q,top-8)}for(let q=12;q<54;q+=12){x.moveTo(FX+a,top-8-q);x.lineTo(FX+b,top-8-q)}x.stroke();x.strokeStyle='#fff';x.lineWidth=6;x.lineJoin='round';x.beginPath();x.moveTo(FX+a,top-6);x.lineTo(FX+a,top-62);x.lineTo(FX+b,top-62);x.lineTo(FX+b,top-6);x.stroke()}}
+ // segni lasciati sullo schermo: si impilano e disegnano la curva
+ const bins={};for(const h of I.hs){const X=FX+h.x;if(X<4||X>FW-4)continue;const r=L.lab?4:K.r,b=Math.round(X/(r*2));bins[b]=(bins[b]||0)+1;disc(x,L.lab?b*r*2:X,L.lab?top-12-r-(bins[b]-1)*6:top-16-h.j*36,Math.min(r,9),h.c)}
+ // fessura
+ const o=s*1.5+4;for(const g of [-1,1]){x.fillStyle='#8d86c2';const a=g<0?0:FX+o,w=g<0?FX-o:FW-FX-o;x.beginPath();x.roundRect(a,SLY-2,w,24,g<0?[0,8,8,0]:[8,0,0,8]);x.fill();x.fillStyle='#b9b2ea';x.fillRect(a,SLY-2,w,6)}
+ // lanciatore
+ x.fillStyle='#4a4470';x.beginPath();x.roundRect(FX-30,FH-30,60,40,10);x.fill();x.fillStyle='#a59fce';x.fillRect(FX-13,FH-46,26,20);
+ for(const f of I.fly){if(f.t<.25){const u=f.t/.25;disc(x,FX,FH-46+(SLY+10-FH+46)*u,K.r,K.c);continue}const u=Math.min(1,f.t-.25),y=SLY-L.d*u,w=iSig(u);
+  if(I.k==='e'){x.save();x.translate(FX,y);x.scale(1,Math.min(1,15/w));const g=x.createRadialGradient(0,0,0,0,0,w*1.5);g.addColorStop(0,rgba('#ffffff',.75));g.addColorStop(.4,rgba(K.c,.5));g.addColorStop(1,rgba(K.c,0));disc(x,0,0,w*1.5,g);x.restore()}else{const X=FX+f.x*u;disc(x,X,y,K.r,K.c);if(I.k==='b'){disc(x,X,y,5,'#16122e');for(let i=0;i<5;i++)disc(x,X+11*Math.cos(i*1.257+I.t*5),y+11*Math.sin(i*1.257+I.t*5),2.6,'#16122e')}}}}
+
+// ultima prova: l'atomo di idrogeno. a = raggio della nuvola in raggi di Bohr; energia = 1/a² (agitazione) − 2/a (attrazione)
+const PX=112,iPm=()=>Math.round(I.a*52.9);
+function iAtStep(dt){if(I.dr){I.a+=(Math.max(.3,Math.min(2.2,I.dr))-I.a)*Math.min(1,dt*9);I.v=0}else{for(let i=0;i<4;i++){const h=dt/4;I.v+=Math.min(3,2/I.a**3-2/I.a**2)*26*h;I.v*=Math.exp(-6*h);I.a=Math.max(.25,I.a+I.v*h)}}
+ const pm=iPm(),o=I.ok,c=Object.keys(o).length;if(I.dr&&pm<=22)o.s=1;if(I.dr&&pm>=95)o.l=1;if(o.s&&o.l&&!I.dr&&Math.abs(I.v)<.02&&Math.abs(I.a-1)<.03){I.rest+=dt;if(I.rest>.4)o.r=1}else I.rest=0;
+ const set=(q,t)=>{const e=$(q);if(e&&e.textContent!==t)e.textContent=t};set('#ipm',`${pm} picometres`);set('#ivl',`${(Math.round(21.9/I.a)*100).toLocaleString('en-US',{useGrouping:'always'})} km/s`);
+ if(Object.keys(o).length!==c){sOk();if(o.r&&I.ph!=='won'){I.ph='won';iWin()}else iPanel()}}
+function iAtPanel(P,kick){const o=I.ok,won=I.ph==='won';P.innerHTML=`${kick}<h2>${won?'That is why atoms do not collapse':'Squeeze the atom'}</h2><p class="ft" aria-live="polite">${won?'The proton attracts the electron, yet it does not swallow it. If you squeeze it into a small space its speed becomes more uncertain, so bigger, and it spreads out again. The balance is at <b>53 picometres</b>: the size of the hydrogen atom.':'This is a hydrogen atom: a proton and the cloud of its electron. If the proton attracts it, why doesn\'t it fall in? <b>Drag the edge</b> of the cloud towards the centre and outwards.'}</p>
+ ${won?'<p class="ft">This is why orbitals are clouds and not orbits, and why you do not sink through the floor: matter takes up space.</p>':`<ul class="gck"><li class="${o.s?'on':''}">Squeeze it to 22 picometres</li><li class="${o.l?'on':''}">Pull it past 95 picometres</li><li class="${o.r?'on':''}">Let it go: where does it stop?</li></ul>`}
+ <div class="fst"><span>Width of the cloud<b id="ipm"></b></span><span>Typical speed of the electron<b id="ivl"></b></span></div><div class="row">${won?'<a class="btn" href="#esplora">See the orbitals of the elements</a>':''}${iBtn()}</div>`}
+function iAtBind(cv){const d=e=>{const r=cv.getBoundingClientRect();return Math.hypot((e.clientX-r.left)*FW/r.width-FX,(e.clientY-r.top)*FH/r.height-FY)/PX};
+ cv.addEventListener('touchstart',e=>{if(d(e.touches[0])<2.4)e.preventDefault()},{passive:false});
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);I.dr=d(e)});cv.addEventListener('pointermove',e=>{if(I.dr)I.dr=Math.max(.01,d(e));cv.style.cursor=I.dr?'grabbing':'grab'});
+ for(const k of ['pointerup','pointercancel'])cv.addEventListener(k,()=>{I.dr=0});
+ cv.addEventListener('keydown',e=>{if(e.key==='ArrowDown')I.dr=Math.max(.3,(I.dr||I.a)-.12);else if(e.key==='ArrowUp')I.dr=Math.min(2.2,(I.dr||I.a)+.12);else if(e.key===' ')I.dr=0;else return;e.preventDefault()})}
+function iAtDraw(x){x.fillStyle='#0b0822';x.fillRect(0,0,FW,FH);const a=I.a,R=a*PX,ag=Math.min(1,.28/a/a);
+ const g=x.createRadialGradient(FX,FY,0,FX,FY,R*1.7);g.addColorStop(0,rgba(mixc('#5cc8f5','#ffffff',ag),.95));g.addColorStop(.35,rgba('#5cc8f5',.6));g.addColorStop(.6,rgba('#3c6fd8',.35));g.addColorStop(1,rgba('#3c6fd8',0));disc(x,FX,FY,R*1.7,g);
+ x.setLineDash([6,9]);x.strokeStyle='#ffd84d80';x.lineWidth=2;x.beginPath();x.arc(FX,FY,PX,0,6.283);x.stroke();x.setLineDash([]);
+ // il bordo trema di più quando la nuvola è stretta
+ x.strokeStyle=I.dr?'#ffd84d':'#fff';x.lineWidth=5;x.beginPath();for(let i=0;i<=90;i++){const t=i/90*6.2832,w=RM?0:(Math.sin(t*7+I.t*22/a)+Math.sin(t*11-I.t*31/a))*2.6/a;x.lineTo(FX+(R+w)*Math.cos(t),FY+(R+w)*Math.sin(t))}x.closePath();x.stroke();
+ for(let i=0;i<4;i++){const t=i*1.5708+.785,c=Math.cos(t),s=Math.sin(t);x.save();x.translate(FX+c*R,FY+s*R);x.rotate(t);disc(x,0,0,13,'#fff');x.fillStyle='#16122e';x.beginPath();x.moveTo(-3,-5);x.lineTo(-9,0);x.lineTo(-3,5);x.moveTo(3,-5);x.lineTo(9,0);x.lineTo(3,5);x.fill();x.restore()}
+ dNuc(x,'H',FX,FY,.5,0);x.font='700 17px Fredoka';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#ffd84d';x.fillText(`${iPm()} pm`,FX,Math.max(22,FY-R-26))}
+function iClick(ev){const k=ev.target.closest('[data-i]')?.dataset.i;if(!k)return;if(k==='all')iIntro();else if(/^\d$/.test(k))iStart(+k);else if(k.startsWith('g-')){I.gs=k[2];I.ph='lab';I.w=.45;iPanel()}else if(k.startsWith('k-')){if(I.ph!=='go'){I.k=k[2];I.hs=[];I.ph='ask';I.n=I.hit=0;iPanel()}}
+ else if(k==='fire'&&I.ph!=='go'){I.ph='go';I.hs=[];I.n=I.hit=0;I.q=10;I.wt=0;const W=I.w;iPanel();I.w=W}}
+
+const MODES=['esplora','caccia','lampo','nucleo','molecole','legami','incertezza'];
 function setMode(m){S.mode=m;document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.m===m;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- stage.hidden=m==='lampo'||m==='nucleo';lp.hidden=m!=='lampo';$('#nu').hidden=m!=='nucleo';
- if(m==='nucleo'){if(!N.g)nIntro()}else{cancelAnimationFrame(N.raf);N.raf=0;if(N.g==='fi'&&N.R)nIntro()}
+ stage.hidden=m!=='esplora'&&m!=='caccia';lp.hidden=m!=='lampo';$('#nu').hidden=m!=='nucleo';$('#mo').hidden=m!=='molecole';$('#gm0').hidden=m!=='legami';$('#in0').hidden=m!=='incertezza';
+ if(m==='incertezza'){if(!I.g)iIntro();else{cancelAnimationFrame(I.raf);I.last=0;I.raf=requestAnimationFrame(iLoop)}}
+ if(m==='legami'){if(!G.g)gIntro();else{cancelAnimationFrame(G.raf);G.last=0;G.raf=requestAnimationFrame(gLoop)}}
+ const nv=$('nav'),on=$('nav a.on');nv.scrollLeft=on.offsetLeft-nv.offsetLeft-60;
+ if(m==='molecole'){if(!M.g)mIntro();else{cancelAnimationFrame(M.raf);M.last=0;M.raf=requestAnimationFrame(mLoop)}}
+ if(m==='nucleo'){if(!N.g)nIntro();else if(N.g==='fu'&&$('#fc')){cancelAnimationFrame(N.raf);N.F.last=0;N.raf=requestAnimationFrame(fLoop)}}else{cancelAnimationFrame(N.raf);N.raf=0;if(N.g==='fi'||N.g==='tk'||N.g==='mv')nIntro()}
  if(m!=='lampo'){L.on=0;clearInterval(L.iv)}else if(!L.on)lIntro();
  if(m!=='esplora')stopPlay();
  if(m==='caccia'&&!S.tgt)pick();
@@ -806,7 +1557,7 @@ function bind(){
  ctl.addEventListener('click',ev=>{const c=ev.target.closest('[data-t]');if(c){S.T=+c.dataset.t;$('#rT').value=vt(S.T);upd()}if(ev.target.closest('#play'))tPlay()});
  leg.addEventListener('click',ev=>{const f=ev.target.closest('[data-f]')?.dataset.f;if(!f)return;S.fam=S.fam===f?'':f;S.hov=0;paint();legend();hudE();save()});
  let armed=0;$('#rs').addEventListener('click',ev=>{const b=ev.currentTarget;if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='Start over'},3000);b.textContent='Sure? Tap again';return}clearTimeout(armed);armed=0;b.textContent='Start over';S.found={};S.tgt=0;S.last=0;pick();paint();drawHud();legend();count();save()});
- $('#nuc').addEventListener('click',nClick);
+ $('#nuc').addEventListener('click',nClick);$('#mop').addEventListener('click',mClick);$('#gop').addEventListener('click',gClick);$('#iop').addEventListener('click',iClick);
  lpc.addEventListener('click',ev=>{if(ev.target.closest('[data-a="go"]'))lGo();const o=ev.target.closest('.op');if(o)lAns(+o.dataset.i)});
  dlg.addEventListener('click',ev=>{if(ev.target===dlg){dlg.close();return}const d=ev.target.closest('[data-d]')?.dataset.d;if(d==='x')dlg.close();if(d==='p')open(S.sel>1?S.sel-1:118);if(d==='n')open(S.sel<118?S.sel+1:1);const v=ev.target.closest('[data-v]')?.dataset.v;if(v&&v!==A3.view){A3.view=v;open(S.sel)}const o=ev.target.closest('[data-o]');if(o)a3Focus(+o.dataset.o);if(ev.target.closest('[data-a3]'))a3Play()});
  const snd=$('#snd');const sl=()=>{snd.classList.toggle('off',!S.snd);snd.setAttribute('aria-pressed',S.snd)};sl();
