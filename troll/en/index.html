@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Troll Catcher</title>
 <meta name="claude:search" content="Educational game for children and teens about logical fallacies in social media comments: straw man, ad hominem, tu quoque, false dilemma, slippery slope and more. Find the trick in a comment, learn its real name, pick the answer that takes it apart, build one in the workshop and unmask whole conversations in the final test. Pink and lime sticker album look.">
-<meta name="description" content="A sticker album for learning to spot and take apart the logical tricks in comments: straw man, ad hominem, false dilemma and ten more. For ages 8 to 13.">
+<meta name="description" content="A sticker album for learning to spot and take apart the logical tricks in comments: straw man, ad hominem, false dilemma and sixteen more. For ages 8 to 13.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/troll/">
 <link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/troll/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Troll Catcher">
-<meta property="og:description" content="Find the trick in the comment, learn its real name and take it apart. Thirteen stickers, a workshop and three chats to unmask.">
+<meta property="og:description" content="Find the trick in the comment, learn its real name and take it apart. Three levels, nineteen stickers and a final duel with the Megatroll.">
 <meta property="og:url" content="https://mariomele.github.io/edu/troll/en/">
 <meta property="og:image" content="https://mariomele.github.io/edu/troll/en/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
  * nav: ink bar, wordmark and two links · signature: the sticker album that fills as you play · states: empty slot, caught, locked, wrong, right · sticker: sheet, vinyl in dark
  * axes: light/display-heavy/chromatic-magenta · posture: full-palette · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: R, dropped a timer, a score counter and sound effects so one gesture stays on screen at a time */
-/* Hallmark · waive 80 · thirteen troll characters, each one the collectible of the game · each drawn troll (Linguaccia, Gregge, Coccodrillo) is a figurina that children catch in the album */
+/* Hallmark · waive 80 · nineteen troll characters, each one the collectible of the game · each drawn troll (Linguaccia, Gregge, Coccodrillo) is a figurina that children catch in the album */
 :root{
  color-scheme:light dark;
  --space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;
@@ -48,6 +48,7 @@
  --color-accent:oklch(56% .225 2);--color-accent-deep:oklch(49% .205 2);--color-accent-ink:oklch(99.5% .003 82);
  --color-accent-2:oklch(87.6% .179 119);--color-accent-2-deep:oklch(79% .175 122);--color-sack:oklch(86% .085 75);
  --color-focus:light-dark(oklch(49% .205 2),oklch(87.6% .179 119));
+ --color-ray:light-dark(oklch(87.6% .179 119),oklch(33% .06 121));--color-lv2-paper:light-dark(oklch(87.6% .179 119),oklch(27% .055 124));--color-lv2-paper-2:light-dark(oklch(92% .12 117),oklch(34% .065 124));--color-lv2-muted:light-dark(oklch(36% .06 118),oklch(84% .05 118));--color-lv2-rule:light-dark(oklch(62% .12 122),oklch(55% .09 122));--color-lv2-ray:light-dark(oklch(93.5% .1 116),oklch(35% .08 124));--color-lv3-paper:oklch(35% .145 2);--color-lv3-paper-2:oklch(41% .16 2);--color-lv3-card:oklch(22% .055 2);--color-lv3-ink:oklch(97% .012 20);--color-lv3-muted:oklch(86% .06 5);--color-lv3-rule:oklch(62% .14 2);--color-lv3-shadow:oklch(14% .045 2);--color-lv3-band:oklch(14% .03 2);--color-lv3-ray:oklch(41% .165 2);
  --font-display:"Bowlby One SC","Arial Black",sans-serif;--font-body:"Sofia Sans",ui-sans-serif,system-ui,sans-serif;
  --radius-card:18px;--radius-pill:999px;--rule-bar:2px;
  --shadow-card:5px 6px 0 var(--color-shadow);--shadow-press:1px 1px 0 var(--color-shadow);
@@ -129,7 +130,7 @@ li:nth-child(odd) .slot.got .st{rotate:-3deg}li:nth-child(even) .slot.got .st{ro
 .steps{display:flex;flex-wrap:wrap;gap:var(--space-xs);list-style:none;margin:0 0 var(--space-lg);padding:0;font-weight:700}
 .steps li{padding:var(--space-2xs) var(--space-md);border-radius:var(--radius-pill);box-shadow:inset 0 0 0 2px var(--color-rule);color:var(--color-muted)}
 .steps li.on{background:var(--color-ink);color:var(--color-paper);box-shadow:none}
-.steps li.ok{background:var(--color-accent-2);color:var(--color-art);box-shadow:none}
+.steps li.ok{background:var(--color-accent-2);color:var(--color-art);box-shadow:inset 0 0 0 2px var(--color-art)}
 .hunt{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--space-xl);align-items:start}
 .chat{display:grid;gap:var(--space-md);align-content:start}
 .where{font-weight:700;color:var(--color-muted);font-size:var(--text-sm)}
@@ -140,7 +141,7 @@ li:nth-child(odd) .slot.got .st{rotate:-3deg}li:nth-child(even) .slot.got .st{ro
 .say{position:relative;background:var(--color-card);border:var(--rule-bar) solid var(--color-ink);border-radius:var(--radius-card) var(--radius-card) var(--radius-card) 4px;padding:var(--space-sm) var(--space-md);font-size:var(--text-lg);line-height:1.35}
 .say b{display:block;font-size:var(--text-sm);color:var(--color-muted)}
 .say.hot{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-accent-ink)}.say.hot b{color:inherit}
-.say.cool{background:var(--color-accent-2);border-color:var(--color-accent-2);color:var(--color-art)}.say.cool b{color:inherit}
+.say.cool{background:var(--color-accent-2);border-color:var(--color-art);color:var(--color-art)}.say.cool b{color:inherit}
 .segs{display:grid;gap:var(--space-xs);margin-top:var(--space-xs)}
 .seg{width:100%;min-height:48px;text-align:left;padding:var(--space-xs) var(--space-sm);border:var(--rule-bar) dashed var(--color-muted);border-radius:12px;background:transparent;font-size:var(--text-lg);line-height:1.3;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out)}
 .seg:hover:enabled{background:var(--color-accent-2);color:var(--color-art)}
@@ -207,15 +208,73 @@ footer{border-top:var(--rule-bar) dashed var(--color-rule)}
 footer .wrap{padding-block:var(--space-lg);display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:center;justify-content:space-between}
 footer a{text-underline-offset:.2em;font-weight:700}
 
+/* livelli: ognuno ha la sua carta */
+:root[data-lv="2"]{--color-paper:var(--color-lv2-paper);--color-paper-2:var(--color-lv2-paper-2);--color-muted:var(--color-lv2-muted);--color-rule:var(--color-lv2-rule);--color-ray:var(--color-lv2-ray)}
+:root[data-lv="3"]{color-scheme:dark;--color-paper:var(--color-lv3-paper);--color-paper-2:var(--color-lv3-paper-2);--color-card:var(--color-lv3-card);--color-ink:var(--color-lv3-ink);--color-muted:var(--color-lv3-muted);--color-rule:var(--color-lv3-rule);--color-shadow:var(--color-lv3-shadow);--color-band:var(--color-lv3-band);--color-ray:var(--color-lv3-ray)}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:var(--space-md);margin-bottom:var(--space-xl)}
+.levels a{display:flex;align-items:center;gap:var(--space-sm);min-height:60px;padding:var(--space-2xs) var(--space-lg) var(--space-2xs) var(--space-xs);border:4px solid var(--color-white);border-radius:var(--radius-pill);color:var(--color-art);text-decoration:none;font-weight:700;line-height:1.15;box-shadow:3px 4px 0 var(--color-shadow);transition:translate var(--dur-micro) var(--ease-out)}
+.levels a:hover{translate:0 -2px}.levels a:active{translate:2px 2px}
+.levels b{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--radius-pill);background:var(--color-art);color:var(--color-white);font:400 var(--text-title)/1 var(--font-display)}
+.levels .lv1{background:var(--color-band-ink)}.levels .lv2{background:var(--color-accent-2)}.levels .lv3{background:var(--color-accent);color:var(--color-accent-ink)}
+.levels [aria-current]{rotate:-2deg;outline:3px solid var(--color-ink);outline-offset:2px}
+.levels [aria-current]:focus-visible{outline:5px solid var(--color-focus)}
+
+/* raggi dietro le figurine, occhi che seguono il dito */
+.open{isolation:isolate}.levels,.album{position:relative;z-index:1}
+.scene::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(112%,560px);aspect-ratio:1;border-radius:var(--radius-pill);background:repeating-conic-gradient(var(--color-ray) 0 10deg,transparent 10deg 20deg);transform:translate(-50%,-50%);animation:turn 90s linear infinite}
+@keyframes turn{from{transform:translate(-50%,-50%)}to{transform:translate(-50%,-50%) rotate(1turn)}}
+.pu{transition:translate var(--dur-short) var(--ease-out)}.scene .pu{translate:calc(var(--ex,0)*1px) calc(var(--ey,0)*1px)}
+.scene .eye{transform-box:fill-box;transform-origin:center;animation:blink 5s linear infinite}.scene .st:nth-child(2) .eye{animation-delay:-1.7s}.scene .st:nth-child(3) .eye{animation-delay:-3.4s}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+.scene.solo{display:grid;place-items:center;grid-template-columns:minmax(0,1fr)}.scene.solo>.st{grid-area:1/1;rotate:none;width:min(100%,400px);margin:0}.scene.solo>.say{grid-area:2/1;margin:calc(-1*var(--space-lg)) 0 0}
+.chat>.scene.solo{isolation:isolate;padding-block:var(--space-md);overflow:clip;border-radius:var(--radius-card)}.chat>.scene.solo>.st{width:min(62%,290px)}
+.solo [data-p]{transform-box:fill-box;transform-origin:center;transition:transform 900ms cubic-bezier(.5,-.3,.8,.6)}
+.solo .off{transform:translateY(300px) rotate(50deg) scale(0)}.free [data-p]{display:none}
+.solo .st.hit{animation:hit var(--dur-long) var(--ease-out)}.solo .st.grow{animation:grow var(--dur-long) var(--ease-out)}
+@keyframes hit{20%{transform:translateX(-14px) rotate(-5deg)}50%{transform:translateX(11px) rotate(4deg)}75%{transform:translateX(-5px)}}
+@keyframes grow{40%{transform:scale(1.12)}}
+
+/* figurine brillanti */
+.slot{grid-template-columns:minmax(0,1fr);hyphens:auto}.trial .btn{padding-inline:var(--space-md)}
+.slot.foil{background:repeating-conic-gradient(from 5deg at 50% 42%,var(--color-accent-2) 0 10deg,var(--color-white) 10deg 20deg);color:var(--color-art);border:var(--rule-bar) solid var(--color-art)}
+.slot.foil>span:last-child{background:var(--color-white);border-radius:12px;padding:var(--space-2xs)}
+.slot.foil .st{transition:scale var(--dur-short) var(--ease-out)}.slot.foil:hover .st{scale:1.08}
+:root[data-lv="2"] .slot.foil{background:repeating-conic-gradient(from 5deg at 50% 42%,var(--color-accent) 0 10deg,var(--color-white) 10deg 20deg)}
+
+/* smontato: la figurina si spezza e si ricompone */
+.torn{position:relative;width:min(190px,46%)}.torn .st{width:100%}.torn .st+.st{position:absolute;inset:0}
+.torn .st{clip-path:polygon(-20% -20%,54% -20%,44% 30%,58% 55%,46% 80%,52% 120%,-20% 120%);animation:tear-l 900ms var(--ease-out) both}
+.torn .st+.st{clip-path:polygon(120% -20%,54% -20%,44% 30%,58% 55%,46% 80%,52% 120%,120% 120%);animation-name:tear-r}
+@keyframes tear-l{25%,45%{transform:translateX(-22px) rotate(-11deg)}}@keyframes tear-r{25%,45%{transform:translateX(22px) rotate(11deg)}}
+
+/* coriandoli */
+.party{position:fixed;inset:0;z-index:9;pointer-events:none;display:grid;place-items:center;overflow:clip}
+.party i{grid-area:1/1;width:18px;height:18px;border:3px solid var(--color-white);background:var(--color-accent);animation:burst 1.4s var(--ease-out) var(--d) both}
+.party i:nth-child(3n){background:var(--color-accent-2);border-radius:var(--radius-pill)}.party i:nth-child(3n+1){background:var(--color-art);height:10px}
+@keyframes burst{from{opacity:1;transform:scale(.3)}70%{opacity:1}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 16vh)) rotate(var(--r))}}
+
+/* livello 3 */
+.trial{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:var(--space-lg);align-items:center}
+.duet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}.duet .st{grid-area:1/1/2/4;rotate:-6deg}.duet .st+.st{grid-area:1/3/2/6;rotate:7deg;margin-top:38%}.duet.over .st+.st{margin-top:0}
+.duelcard{align-items:center;isolation:isolate;overflow:clip}.duelcard .scene.solo>.st{width:min(100%,300px)}
+.pair{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xl);padding-top:var(--space-xl)}
+.pair .msg{align-items:start}.pair .say{border-radius:4px var(--radius-card) var(--radius-card)}.pair .seg{min-height:96px}
+.seg.true{background:var(--color-accent-2);color:var(--color-art);border:var(--rule-bar) solid var(--color-art)}
+.opt[aria-pressed=true]{background:var(--color-ink);color:var(--color-paper)}
+.opt[aria-pressed=true]:is(.yes,:hover){background:var(--color-accent-2);color:var(--color-art)}.opt[aria-pressed=true].no{background:transparent;color:var(--color-muted)}
+
 @media(max-width:359px){.top a{padding-inline:var(--space-2xs);font-size:var(--text-sm)}.top .logo{margin-left:0;font-size:.86rem}}
 @media(max-width:860px){
  .open,.hunt,.album,.notes,.exam,.skills{grid-template-columns:minmax(0,1fr)}.stay{position:static}
  .open{gap:var(--space-lg);padding-bottom:var(--space-xl)}.scene{max-width:440px}
  .moves{grid-template-columns:minmax(0,1fr)}
+ .levels{margin-bottom:var(--space-lg)}.duelcard .scene{order:-1}
  .wrap{padding-top:var(--space-lg)}.hunt{gap:var(--space-lg)}
 }
 @media(max-width:560px){
  .page,.side,dialog{padding:var(--space-md)}
+ .levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-xs)}.levels a{flex-direction:column;gap:var(--space-2xs);padding:var(--space-xs) var(--space-2xs);border-radius:var(--radius-card);text-align:center;font-size:var(--text-sm)}.levels b{width:34px;height:34px;font-size:var(--text-md)}
+ .pair{grid-template-columns:minmax(0,1fr);gap:var(--space-xl)}.pair .seg{min-height:64px}.trial{gap:var(--space-md)}.torn{width:130px}.torn .st{width:100%}.chat>.scene.solo>.st{width:min(50%,190px)}
  .last{grid-template-columns:minmax(0,1fr)}.last .st{width:130px}
  .peek{width:76px}.side .st{width:130px}
  .quad .opt{grid-template-columns:40px minmax(0,1fr);gap:var(--space-xs);padding:var(--space-xs);font-size:var(--text-sm)}
@@ -240,10 +299,16 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- i disegni delle figurine (200 x 200) ---------- */
-const eye=(x,y,r=13,dx=2,dy=2)=>`<circle class="w" cx="${x}" cy="${y}" r="${r}"/><circle class="k n" cx="${x+dx}" cy="${y+dy}" r="${r*.48}"/>`;
+const eye=(x,y,r=13,dx=2,dy=2)=>`<g class="eye"><circle class="w" cx="${x}" cy="${y}" r="${r}"/><circle class="k n pu" cx="${x+dx}" cy="${y+dy}" r="${r*.48}"/></g>`;
 const sheep=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="w" d="M20 62c-16-4-14-28 4-28 0-20 28-24 36-10 14-12 38-2 34 16 18 2 18 26 2 28-4 16-26 18-34 8-12 12-36 8-42-14Z"/><path class="k" d="M42 40h34q6 40-17 44-23-4-17-44Z"/><circle class="w n" cx="51" cy="56" r="6"/><circle class="w n" cx="68" cy="56" r="6"/></g>`;
 const star=[...Array(10)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/5,r=i%2?46:88;return `${(100+r*Math.cos(a)).toFixed(1)},${(106+r*Math.sin(a)).toFixed(1)}`}).join(' ');
 const ART={
+ ciliegina:`<path d="M74 92Q84 44 136 22Q150 62 146 108"/><path class="l" d="M136 22q32-18 56 4-24 26-56-4Z"/><circle class="d" cx="146" cy="138" r="36"/>${eye(144,130,9,-4,1)}${eye(164,130,9,-4,1)}<path d="M146 154q8-6 16 0"/><circle class="p" cx="72" cy="138" r="54"/><path class="wl" d="M32 124q6-18 22-26"/>${eye(54,132,14,4,-2)}${eye(92,132,14,4,-2)}<path d="M36 110l26 8M110 110l-26 8"/><path class="k" d="M46 156q28 12 56-2-4 28-28 28t-28-26Z"/>`,
+ porta:`<path class="w" d="M30 50h140v92H30Z"/><path d="M30 74h140M30 120h140M56 50v92M144 50v92"/><path class="p" d="M14 34h172v112h-20V54H34v92H14Z"/><path class="w n" d="M58 70h84v54H58Z"/>${eye(80,88,16,5,2)}${eye(120,88,16,5,2)}<path class="k" d="M78 112h44q-4 18-22 18t-22-18Z"/><path d="M24 146l14 24M176 146l-18 20"/><path class="l" d="M24 190q-2-20 16-22l24 12q6 10-4 10ZM140 184q4-20 20-20l26 10q6 12-6 12Z"/>`,
+ bilancia:`<path class="k" d="M62 190h76l-12-18H74Z"/><path class="d" d="M90 90h20v82H90Z"/><path d="M28 42L172 82" style="stroke-width:13"/><path d="M28 42L8 92M28 42l22 50M172 82l-24 44M172 82l20 44"/><path class="l" d="M0 92h58q-6 24-29 24T0 92Z"/><path class="l" d="M140 126h60q-6 26-30 26t-30-26Z"/><path class="w" d="M16 90q4-22 28-26-2 20-28 26Z"/><circle class="k" cx="170" cy="104" r="21"/><circle class="p" cx="100" cy="60" r="38"/>${eye(84,54,12,-4,2)}${eye(116,60,12,5,3)}<path d="M82 80q18 10 34-2"/>`,
+ girotondo:`<path class="l" fill-rule="evenodd" d="M100 30a78 78 0 1 0 .1 0ZM100 78a30 30 0 1 1-.1 0Z"/><path d="M36 66l32 24M24 118l46-6M52 170l28-36M110 186l-6-48M164 152l-38-26M178 98l-48 6"/><path class="d" d="M66 44l-34-14 22 34Z"/><path class="p" d="M70 46q6-34 50-36 46 0 52 34 2 30-36 36-58 4-66-34Z"/>${eye(112,34,13,-4,2)}${eye(142,36,13,-4,2)}<path class="k" d="M74 52q30 18 62 8-8 18-32 16-24-2-30-24Z"/><path class="w" d="M86 58l5 12 7-9ZM112 62l4 11 8-11Z"/>`,
+ uncino:`<path d="M54 78q-4-50 48-50t48 46q0 28-28 40-20 8-20 32" style="stroke-width:54"/><path class="pl" d="M54 78q-4-50 48-50t48 46q0 28-28 40-20 8-20 32" style="stroke-width:43"/>${eye(86,34,15,3,5)}${eye(122,36,15,-3,5)}<path d="M72 14l18 8M140 18l-18 6"/><path class="w" d="M34 82l8 16 8-14 8 14 10-16Z"/><circle class="l" cx="102" cy="182" r="15"/><path d="M90 118l10 10M122 136l-12 2"/>`,
+ dinosauro:`<path class="d" d="M60 44L34 42l16 24-26 4 18 22-28 10 22 18-24 18h30ZM86 22L70 6l-4 28Z"/><path class="l" d="M22 190q-4-64 34-84 8-6 6-28-2-54 50-60 64-6 76 30 4 26-24 32l-44 4q-2 12 10 24 30 30 14 82Z"/>${eye(112,50,15,4,2)}<path d="M94 30q16-12 34 0"/><path class="k" d="M122 80q38 2 64-18-2 20-26 24Z"/><path class="w" d="M136 80l5 9 6-11ZM156 75l6 9 5-13Z"/><path d="M116 122l28 8-6 12M60 190q-8-34 12-48"/><circle class="k n" cx="178" cy="44" r="4"/>`,
  linguaccia:`<path class="d" d="M48 56L34 16l38 18ZM152 52l16-38-38 18Z"/><path class="p" d="M28 110C22 52 62 24 102 25c46 2 74 36 70 88-3 42-32 62-72 62s-68-22-72-65Z"/>${eye(70,78,15,3,3)}<path d="M116 82q16-18 32 0"/><path class="k" d="M54 108q48 20 94 0-2 38-46 38t-48-38Z"/><path class="l" d="M82 120q20 8 42 0v48q-2 22-21 22t-21-22Z"/><path d="M103 132v32"/>`,
  specchio:`<rect class="d" x="86" y="136" width="28" height="56" rx="12"/><ellipse class="p" cx="100" cy="82" rx="64" ry="68"/><ellipse class="w" cx="100" cy="82" rx="47" ry="51"/><path d="M66 70q6-18 20-26"/><path d="M72 66l20 8M128 66l-20 8"/>${eye(84,84,10,2,1)}${eye(116,84,10,-2,1)}<path d="M82 112q18 10 36-6"/><path class="l" d="M150 130v-34a9 9 0 0 1 18 0v22h12q12 2 12 14v14q0 20-20 20h-10q-18-2-18-20 0-12 6-16Z"/>`,
  paglia:`<path class="k" d="M92 150h16v42H92Z"/><path d="M20 118L6 108M18 130H2M20 142L6 152M180 118l14-10M182 130h16M180 142l14 10"/><path class="p" d="M20 112h160v36h-38v36H58v-36H20Z"/><path class="l" d="M110 150h22v22h-22Z"/><path class="g" d="M62 72l-18 28 18-4-4 22 22-16M138 72l18 28-18-4 4 22-22-16"/><circle class="s" cx="100" cy="82" r="42"/><path class="l" d="M22 60q78-30 156 0-78 26-156 0Z"/><path class="l" d="M62 52L80 14q22-12 40 0l18 38q-38 14-76 0Z"/><path class="p" d="M62 50l6-14q32 12 64 0l6 14q-38 14-76 0Z"/>${eye(83,86,9,1,1)}${eye(117,86,9,1,1)}<path class="p" d="M100 92l7 11H93Z"/><path d="M76 106q24 16 48 0M88 106v11M112 106v11"/><path class="p n" d="M66 98h10v7H66ZM124 98h10v7h-10Z"/>`,
@@ -260,6 +325,16 @@ const ART={
  nessuno:`<path class="l" d="M24 44q0-18 18-18h116q18 0 18 18v84q0 18-18 18H92l-38 34v-34H42q-18 0-18-18Z"/><circle class="k n" cx="74" cy="72" r="8"/><circle class="k n" cx="126" cy="72" r="8"/><path d="M66 96q34 34 68 0"/>`
 };
 const art=id=>`<svg viewBox="0 0 200 200" aria-hidden="true"><g class="art">${ART[id]}</g></svg>`;
+// il Trollone: sotto c'è Pulce, sopra sei pezzi che cadono uno per trucco (data-p = turno)
+const bossArt=()=>`<svg viewBox="-20 0 360 330" aria-hidden="true"><g class="art">
+ <g class="pup"><path class="l" d="M118 306l-6 18h26l2-16M180 308l2 16h26l-6-18"/><path class="l" d="M98 250q-2-62 62-64 64 2 62 64-2 62-62 62t-62-62Z"/><path d="M160 186q-8-22 10-30M170 156q14 2 12 14"/>${eye(138,236,17,3,4)}${eye(182,236,17,-3,4)}<path d="M146 270q14 10 28 0"/></g>
+ <g data-p="5"><path class="p" d="M62 300Q30 130 82 92q78-50 156 0 52 38 20 208l-28-22-24 24-26-24-20 24-22-24-26 24-24-24Z"/><path class="w" d="M86 226q74 34 148 0-4 46-74 48-70-2-74-48Z"/><path d="M112 235v28M138 241v31M164 242v31M190 239v30M212 233v20"/>${eye(124,158,27,4,5)}${eye(196,158,27,-4,5)}<path d="M92 122l48 18M228 122l-48 18"/><path class="l" d="M232 190q26 2 22 30-24 4-22-30Z"/></g>
+ <g data-p="4"><path class="g" d="M82 92L58 62l36 6-4-38 32 26 12-38 24 34 24-34 12 38 32-26-4 38 36-6-24 30q-76-44-156 0Z"/></g>
+ <g data-p="3"><path d="M236 284q30-6 46-36" style="stroke-width:24"/><path class="pl" d="M236 284q30-6 46-36" style="stroke-width:13"/><path d="M286 234q-2-30 22-48M286 234q14-24 34-24"/><circle class="d" cx="276" cy="250" r="22"/><circle class="d" cx="314" cy="236" r="20"/></g>
+ <g data-p="2"><path d="M66 250Q30 250 22 216" style="stroke-width:24"/><path class="pl" d="M66 250Q30 250 22 216" style="stroke-width:13"/><path class="w" d="M-12 150h66v54h-66Z"/><path d="M10 150v54M32 150v54M-12 177h66"/><path class="l" d="M-18 138h78v72h-14v-58h-50v58h-14Z"/></g>
+ <g data-p="1"><path class="d" d="M74 102Q34 92 30 40q36 10 64 44ZM246 102q40-10 44-62-36 10-64 44Z"/></g>
+ <g data-p="0"><path class="s" d="M78 96q82-34 164 0-82 28-164 0Z"/><path class="s" d="M116 86l16-44q28-14 56 0l16 44q-44 14-88 0Z"/><path class="p" d="M116 86l6-16q38 12 76 0l6 16q-44 14-88 0Z"/></g>
+</g></svg>`;
 const st=(id,c='')=>`<span class="st ${c}">${art(id)}</span>`;
 
 /* ---------- i troll. segs: il commento a pezzi, bad: il pezzo col trucco, hints: perché gli altri pezzi sono onesti ----------
@@ -406,10 +481,76 @@ const T=[
  rep:[['Come on, Samir, admit you’ve lost!','fuoco','Spotting trolls isn’t for beating your friends.','Samir','Then I’m not talking any more.'],
   ['Samir explained it badly, but he may be right. Shall we check?','ok','That’s a true Troll Catcher: take the trick apart, then look for the truth.','Samir','Wool traps air, and air holds the heat. That’s why!'],
   ['Right: wool is out!','ride','Now you all have cold feet, and one more Know-it-all.','Nina','Brrr. But I won.']],
- tell:'Someone finds a trick and says: “So you’re wrong”.',move:'Take the trick apart, then still check whether the thing is true.',say:'You explained it badly. But is it true?'}
+ tell:'Someone finds a trick and says: “So you’re wrong”.',move:'Take the trick apart, then still check whether the thing is true.',say:'You explained it badly. But is it true?'},
+
+{id:'ciliegina',n:'Cherry Picker',a:'the Cherry Picker',k:'Cherry picking, showing only the handy evidence',where:'Class chat',
+ post:['Teo','How did the tournament go?'],who:'Leo',
+ segs:['It was a long tournament.','We’re unbeatable: just look at the match against 3A, we won five nil!','We lost the other four.'],bad:1,
+ hints:['He’s only telling the story. Keep looking.','','That’s awkward news, and Leo said it anyway. That part is honest.'],
+ swap:['Leo shows','one match they won','Leo sets aside','four matches they lost'],
+ why:'It picks the nicest pieces of evidence from the basket and leaves the rest.',
+ rep:[['You’re just rubbish!','fuoco','An insult, and nobody is talking about the five matches any more.','Leo','Say that again if you dare!'],
+  ['Unbeatable! Let’s write it on the wall!','ride','Now half the school believes one match out of five.','Leo','I knew it, we’re legends!'],
+  ['Great match! And what if we count all five?','ok','Teo said well done, then put all the evidence back in the basket.','Leo','One win, four losses. We need to train.']],
+ tell:'You see one lovely piece of evidence, and nobody mentions the rest.',move:'Ask to see all the evidence, even the awkward bits.',say:'And all the other cases?'},
+
+{id:'porta',n:'Runaway Goal',a:'the Runaway Goal',k:'Moving the goalposts',where:'Comments under a drawing',
+ post:['Amina','Here’s the horse! You said one horse and I’m in the club.'],who:'Zoe',
+ segs:['The horse turned out well.','The club meets on Tuesdays.','But now you have to draw ten, with your eyes shut!'],bad:2,
+ hints:['That’s a sincere compliment. Keep looking.','That’s just a day of the week. Keep looking.'],
+ swap:['Zoe had asked for','one horse','Now she asks for','ten horses, eyes shut'],
+ why:'Just as you’re about to score, it moves the goal. So you can never win.',
+ rep:[['We said one horse, and here it is. Does the first rule still count?','ok','Amina reminded Zoe of the first rule, and the goal went back where it was.','Zoe','Yes, that was the rule. Welcome to the club!'],
+  ['Ten? All right, I’ll start now…','ride','Amina draws until bedtime. Tomorrow it will be a hundred horses.','Zoe','With wings, please!'],
+  ['Your club is pathetic!','fuoco','Now nobody remembers the rule.','Zoe','Then stay out of it!']],
+ tell:'You did what they asked, and then the request changes.',move:'Bring back the first rule and ask which one counts.',say:'That wasn’t the rule before. Which one counts?'},
+
+{id:'bilancia',n:'Wonky Scales',a:'the Wonky Scales',k:'False equivalence',where:'Friends’ chat',
+ post:['Amina','Gaming until three in the morning isn’t a good idea.'],who:'Teo',
+ segs:['You read in bed for ten minutes: that’s exactly the same thing!','I like gaming in the evening.','There’s school tomorrow.'],bad:0,
+ hints:['','That’s his taste, and it’s fine. Keep looking.','That’s a fact. Keep looking.'],
+ swap:['On one side','ten minutes with a book','On the other side','a whole night of gaming'],
+ why:'It puts two slightly similar things on the scales and says they weigh the same.',
+ rep:[['You’ve never opened a book in your life!','fuoco','The Loudmouth has turned up too, and the scales are still wonky.','Teo','And you’re deadly boring!'],
+  ['You do both in bed. But do ten minutes weigh as much as a whole night?','ok','Amina said what’s similar, then pointed to the difference that matters.','Teo','No. I’d be asleep on my feet tomorrow.'],
+  ['True, I’ll stop reading then.','ride','The book stays shut, and Teo games until three.','Teo','Good night! I mean, good morning!']],
+ tell:'Two different things get called “the same thing”.',move:'Say how they’re alike, then point to the difference that matters.',say:'They’re a bit alike. But do they weigh the same?'},
+
+{id:'girotondo',n:'Roundabout',a:'the Roundabout',k:'Circular reasoning, also called begging the question',where:'Team chat',
+ post:['Elia','Why should Leo be captain?'],who:'Samir',
+ segs:['Leo is the best captain because nobody else is better than him!','Giada is a good player too.','We vote on Friday.'],bad:0,
+ hints:['','That’s honest, and it doesn’t even help Leo. Keep looking.','That’s just a date. Keep looking.'],
+ swap:['Samir says','Leo is the best','And his reason is','nobody is better than Leo'],
+ why:'It goes round in circles: the reason is the same sentence in different words.',
+ rep:[['Oh, if he’s the best because he’s the best…','ride','Now two people are going round, and nobody has got anywhere.','Samir','Exactly! Because he’s the best!'],
+  ['You only say that because you’re his little puppy!','fuoco','Now it’s about Samir, and there’s still no reason.','Samir','Who are you calling a puppy?'],
+  ['You’ve already said that. What does Leo do well?','ok','Elia asked for a new reason, and the roundabout stopped.','Samir','He passes to everyone and never shouts.']],
+ tell:'The “because” says the same thing in other words.',move:'Ask for a new reason, different from the first sentence.',say:'You’ve already said that. What’s the reason?'},
+
+{id:'uncino',n:'Hook',a:'the Hook',k:'Loaded question',where:'Team chat',
+ post:['Nina','Hi everyone, I’ll be there soon!'],who:'Giada',
+ segs:['We’re waiting at the pitch.','Have you stopped being a bully, yes or no?','Bring some water too.'],bad:1,
+ hints:['That’s a friendly message. Keep looking.','','That’s a normal request. Keep looking.'],
+ swap:['From outside it looks like','a yes or no question','Inside it hides','“you’re a bully”'],
+ why:'The accusation is hidden in the question: answer yes or no and you’re hooked.',
+ rep:[['Yes, I’ve stopped.','ride','Nina said yes, and now it sounds as if she used to do it.','Giada','So you admit it!'],
+  ['That question takes something for granted. Tell me what happened.','ok','Nina didn’t bite: she pulled out the hidden accusation and talked about it.','Giada','You picked the teams yesterday without asking. It hurt my feelings.'],
+  ['No! And you’re a witch!','fuoco','She said no, and now it sounds as if she’s still at it. Plus there’s an insult.','Giada','Did you all see that?']],
+ tell:'If you answer yes or no, you admit something you never said.',move:'Don’t say yes or no: pull out what the question is hiding.',say:'Your question takes something for granted. Let’s talk about that.'},
+
+{id:'dinosauro',n:'Dinosaur',a:'the Dinosaur',k:'Appeal to tradition',where:'Class chat',
+ post:['Zoe','What if Year 6 dressed up for carnival too?'],who:'Elia',
+ segs:['Carnival is a month away.','I’ve got a pirate costume.','Year 6 have never dressed up, so it’s not done.'],bad:2,
+ hints:['That’s just a date. Keep looking.','Sounds as if he’d like to. Keep looking.'],
+ swap:['Elia says','it’s never been done','But he doesn’t say','why it would be wrong'],
+ why:'It mixes up “old” and “right”. A thing can be old and good, or just old.',
+ rep:[['True, it’s never been done. Is there a reason not to start?','ok','Zoe agreed with Elia about the past, then asked for the reason.','Elia','I can’t think of one. I’ll be the pirate!'],
+  ['You talk like a mummy!','fuoco','Now it’s about mummies, and carnival has vanished.','Elia','You’re the mummy!'],
+  ['Oh, never mind then.','ride','One idea fewer, and the pirate costume stays in the wardrobe.','Elia','Pity, though.']],
+ tell:'The reason is “we’ve always done it this way”, or “it’s never been done”.',move:'Ask why it’s done that way, and whether the reason still holds today.',say:'It’s always been done this way. But why?'}
 ];
 const by=Object.fromEntries(T.map(t=>[t.id,t]));
-const MAIN=T.slice(0,12);
+const MAIN=T.slice(0,12),EXP=T.slice(13);
 
 /* ---------- pagine dell’album e sfide. item: [chi, post, chi, commento, risposta, perché, opzioni] ---------- */
 const P=[
@@ -436,12 +577,24 @@ const P=[
  ['Giada','Aliens drive the number 12 bus? Come on.','Samir','Nobody has proved they don’t, so it’s true.','fantasma','The proof has to come from whoever is talking about aliens.'],
  ['Zoe','I’m going out without a jacket.','Leo','It’s three degrees outside: you’ll be cold.','nessuno','That’s a close consequence, and it’s well explained. No avalanche.'],
  ['Teo','I’m going to bed half an hour later tonight.','Nina','Tomorrow an hour, then two, and by Christmas you’ll never sleep again!','scivolone','From half an hour to “never again” in a single sentence.'],
- ['Nina','I put on my new hat and found five euros.','Elia','It’s the hat! It brings money.','gallo','First the hat, then the money. But the hat didn’t put it there.',['gallo','aringa','scivolone','nessuno']]]}
+ ['Nina','I put on my new hat and found five euros.','Elia','It’s the hat! It brings money.','gallo','First the hat, then the money. But the hat didn’t put it there.',['gallo','aringa','scivolone','nessuno']]]},
+{n:'Rigged evidence',t:['ciliegina','porta','bilancia'],q:[
+ ['Elia','Is that backpack comfortable?','Zoe','It has a hundred reviews: I’ll send you the good one.','ciliegina','One review out of a hundred. What about the other ninety-nine?',['ciliegina','famoso','gregge','porta','bilancia','nessuno']],
+ ['Leo','I’ve tidied my room, like you said. Shall we play?','Nina','Now you have to tidy the cellar as well.','porta','The rule was the room. Once it was done, the cellar popped up.',['aringa','porta','bivio','coccodrillo','ciliegina','nessuno']],
+ ['Teo','I stepped on a flower by accident.','Samir','That’s like cutting down a forest!','bilancia','A flower and a forest are both green, but they don’t weigh the same.',['scivolone','timbro','bilancia','paglia','porta','nessuno']],
+ ['Giada','Can I bring my dog on the trip?','Amina','Four dogs have come so far: three were fine, one got lost. Let’s ask first.','nessuno','Amina counted every case, even the awkward one.',['ciliegina','timbro','gallo','dinosauro','bilancia','nessuno']],
+ ['Zoe','The film felt long to me.','Leo','A million people saw it, so it isn’t long.','gregge','A million people don’t make a film shorter. The Flock is back!',['ciliegina','bilancia','famoso','gregge','porta','nessuno']]]},
+{n:'Dead ends',t:['girotondo','uncino','dinosauro'],q:[
+ ['Samir','How do you know that video is true?','Teo','Because it tells the truth.','girotondo','“It’s true because it’s true”: there’s still no reason.',['gregge','girotondo','fantasma','famoso','dinosauro','nessuno']],
+ ['Amina','Hi Elia!','Elia','Why are you always so mean to me?','uncino','The question takes it for granted that Amina is mean. She only said hello.',['uncino','linguaccia','paglia','coccodrillo','girotondo','nessuno']],
+ ['Leo','What if we moved the desks around?','Giada','They were like this when my sister was here. They stay like this.','dinosauro','We know how long they’ve been there, not why it’s the right place.',['gallo','famoso','dinosauro','girotondo','bivio','nessuno']],
+ ['Nina','Why does bread go in a bag?','Zoe','Because it dries out in the air.','nessuno','That’s a new reason, and you can check it: just leave a slice out.',['girotondo','dinosauro','gallo','scivolone','uncino','nessuno']],
+ ['Zoe','I’d like to try the violin.','Samir','Either you play guitar with us, or you’re against music.','bivio','It hid all the other roads, violin included. Welcome back, Crossroads!',['dinosauro','uncino','bivio','paglia','girotondo','nessuno']]]}
 ];
 console.assert(T.every(t=>ART[t.id]&&t.segs[t.bad]&&t.segs.every((_,i)=>i===t.bad||t.hints[i])&&t.rep.filter(r=>r[1]==='ok').length===1)&&P.every(p=>p.q.every(q=>(q[6]||[...p.t,'nessuno']).includes(q[4]))),'dati del gioco');
 
 /* ---------- nomi veri e officina. LAB: ricetta, frase di partenza, [il trucco giusto, un altro trucco, il suo nome, la risposta onesta], tema da scrivere, esempio, domanda di controllo ---------- */
-const REAL={linguaccia:'Ad hominem',specchio:'Tu quoque',paglia:'Straw man',bivio:'False dilemma',timbro:'Hasty generalization',gallo:'Post hoc',gregge:'Ad populum',famoso:'False authority',coccodrillo:'Appeal to pity',aringa:'Red herring',scivolone:'Slippery slope',fantasma:'Shifting the burden of proof',sapientone:'Fallacy fallacy'};
+const REAL={linguaccia:'Ad hominem',specchio:'Tu quoque',paglia:'Straw man',bivio:'False dilemma',timbro:'Hasty generalization',gallo:'Post hoc',gregge:'Ad populum',famoso:'False authority',coccodrillo:'Appeal to pity',aringa:'Red herring',scivolone:'Slippery slope',fantasma:'Shifting the burden of proof',sapientone:'Fallacy fallacy',ciliegina:'Cherry picking',porta:'Moving the goalposts',bilancia:'False equivalence',girotondo:'Circular reasoning',uncino:'Loaded question',dinosauro:'Appeal to tradition'};
 const LAB={
 linguaccia:['Forget the idea and attack what the person is like.','Lemon ice cream is the best.',['Of course you’d say that, with that lemon of a nose!','It’s lemon, or no ice cream at all.','bivio','I like chocolate better.'],'We should read a book a month.','Listen to you, with that squeaky duck voice!','Is it about the person instead of the idea?'],
 specchio:['Find a mistake the speaker has made and use it to throw away their idea.','You should brush your teeth every night.',['You didn’t do it yesterday, so it’s pointless.','With teeth like yours, you’d better keep quiet.','linguaccia','I think in the morning too.'],'Let’s turn off the lights when we go out.','You left the bathroom light on yesterday, so you can’t say that.','Does it use the speaker’s mistake to avoid the idea?'],
@@ -454,7 +607,13 @@ famoso:['Find a famous person and have them talk about something they know nothi
 coccodrillo:['Make people feel sad or guilty, and don’t give any reason.','I need my bike today, I can’t lend it to you.',['Then I’ll have the saddest afternoon of my life, and it’s your fault.','Everyone lends theirs, so you have to.','gregge','OK. Maybe tomorrow?'],'I won’t let you copy my test.','If I fail I’ll cry for a week, and it’ll be your fault.','Does it go for feelings without giving a reason?'],
 aringa:['Drop the question and throw in a louder subject.','Have you finished tidying up?',['Did you see that the neighbour has a new dog?','You haven’t tidied up either, so you can’t ask.','specchio','Not yet, there’s still the desk.'],'Who ate the last biscuit?','Did you know it might snow tomorrow?','Was the question left without an answer?'],
 scivolone:['Start from something small and end in disaster, skipping the explanations.','Can I go to bed at ten tonight?',['Then you’ll want eleven, then dawn, and you’ll sleep in class for ever!','Either bed at nine, or no breakfast.','bivio','You’re up early tomorrow: you’ll be tired.'],'Shall we get a goldfish?','Then a cat, then a horse, and we’ll end up living in a zoo!','Does it leap from a small step to a disaster?'],
-fantasma:['Say something without proof and ask the other person to disprove it.','Can your teddy really talk?',['Prove he can’t talk. You can’t? Then he can.','Everybody knows he can talk.','gregge','No, it’s a game I play.'],'Is there really treasure under the school?','You prove there isn’t. See? So there is.','Does it ask the other person for the proof?']};
+fantasma:['Say something without proof and ask the other person to disprove it.','Can your teddy really talk?',['Prove he can’t talk. You can’t? Then he can.','Everybody knows he can talk.','gregge','No, it’s a game I play.'],'Is there really treasure under the school?','You prove there isn’t. See? So there is.','Does it ask the other person for the proof?'],
+ciliegina:['Out of all the evidence, show only the handy bit and hide the rest.','Can you score a basket?',['Watch this video: a basket from halfway! Let’s not mention the other shots.','Everyone says so.','gregge','I score about three out of ten.'],'Is your dog obedient?','He once sat down right away. Let’s not talk about the rest.','Does it show one piece of evidence and hide the rest?'],
+porta:['As soon as the other person does what you asked, ask for more.','I’ve finished my homework, can we play now?',['First you have to do tomorrow’s too. And the day after’s.','Either we play cards, or nothing.','bivio','Yes, I’ll get the ball.'],'I found the sticker you wanted. Shall we swap?','Now I want three, and all of them shiny.','Does the request change once it’s been met?'],
+bilancia:['Take two things that are a bit alike and say they’re the same.','I ate a biscuit before dinner.',['That’s the same as emptying the whole cupboard!','Then two, then a hundred, and you’ll live on biscuits for ever.','scivolone','Are you still hungry?'],'I forgot to say hello to the neighbour.','That’s the same as slamming the door in her face.','Does it say two very different things are the same?'],
+girotondo:['Repeat the same idea in other words and call it a reason.','Why is blue the nicest colour?',['Because no colour is as nice as blue.','Because everybody likes it.','gregge','It reminds me of the sea.'],'Why is that book boring?','Because you get bored reading it.','Does the “because” repeat the same thing?'],
+uncino:['Hide an accusation inside a question, so every answer is wrong.','Can I play with you?',['Have you stopped cheating?','In those clown shoes? No.','linguaccia','Yes, we need one more.'],'Here’s my project on dolphins.','Who did you copy it from this time?','Does the question take something bad for granted?'],
+dinosauro:['Turn down a new idea just because it’s new.','What if we tried carrots for a snack?',['We’ve always had crackers for a snack.','So you want to ban snacks!','paglia','I like them with a dip.'],'Shall we have the party in the garden?','The party has always been in the living room.','Is the only reason that it’s always been done this way?']};
 
 /* ---------- prova finale: tre conversazioni intere. Messaggio onesto: [chi, testo, perché]. Con trucco: [chi, testo, id, [risposta buona, due sbagliate]] ---------- */
 const TALK=[
@@ -488,55 +647,118 @@ const TALK=[
 ];
 console.assert(MAIN.every(t=>LAB[t.id]&&ART[LAB[t.id][2][2]])&&TALK.every(c=>c.m.filter(m=>m[3]).length===4)&&new Set(TALK.flatMap(c=>c.m.filter(m=>m[3]).map(m=>m[2]))).size===12,'officina e prova finale');
 
+/* ---------- livello 3. TWIN: [chi, post, trucco, [chi, frase con trucco], [chi, frase onesta], perché] ---------- */
+const TWIN=[
+ ['Amina','Which toothpaste is best?','famoso',['Teo','The green one: my favourite singer says so.'],['Giada','The green one: my dentist says so.'],'The dentist knows about teeth. The singer knows about songs.'],
+ ['Samir','Done: seven times eight is 54.','linguaccia',['Zoe','Wrong: you’re hopeless.'],['Nina','Wrong: it’s 56.'],'One answer corrects the sum, the other hits the person. Pointing out a mistake is honest.'],
+ ['Leo','What’s the new canteen like?','timbro',['Elia','The pasta was mushy today: the food is always bad.'],['Amina','I kept notes for a month: fifteen good lunches out of twenty.'],'One day is a single case. A month of notes starts to be evidence.'],
+ ['Zoe','What if I ate ten ice creams?','scivolone',['Samir','Then you’ll want a hundred, and end up living at the North Pole!'],['Giada','That’s a lot: you’ll get tummy ache.'],'The honest one talks about consequences too, but takes just one step, and we know why it happens.'],
+ ['Nina','My plant has grown!','gallo',['Leo','You sang to it yesterday: it was the song.'],['Teo','I have two the same: only the one I water grows. Maybe it’s the water.'],'Comparing two identical plants is a little experiment. “It came after” isn’t.'],
+ ['Teo','I’m bringing walnut cake tomorrow.','coccodrillo',['Zoe','If it isn’t chocolate, you’ll break my heart.'],['Leo','I’m allergic to nuts: I could get ill.'],'Leo talks about feeling bad too, but there’s a real reason to take seriously.'],
+ ['Elia','What time do we leave for the trip?','bivio',['Nina','Either at seven, or the trip is ruined.'],['Samir','Either at seven, or we miss the only train.'],'Sometimes there really are only two roads. You can tell because someone can explain why.'],
+ ['Giada','Why do we keep to the right in the corridor?','dinosauro',['Elia','Because we’ve always done it that way.'],['Amina','Because that way we don’t bump into each other.'],'A tradition can be a great one. But a good reason is one that still works today.']
+];
+/* DUO: [chi, post, chi, commento con due trucchi, i sei nomi (i primi due sono giusti), perché] */
+const DUO=[
+ ['Giada','We could have fruit for a snack.','Teo','So you want to ban biscuits! And that’s you talking, potato nose.',['paglia','linguaccia','gregge','gallo','dinosauro','fantasma'],'First he made up a ban, then he went for Giada’s nose.'],
+ ['Leo','Is it true that cats can see ghosts?','Zoe','Everyone believes it, and my favourite footballer is sure of it too.',['gregge','famoso','specchio','uncino','bilancia','scivolone'],'First she counts people, then she calls in a football expert. No evidence about cats.'],
+ ['Amina','Can I play too?','Elia','Only Year 6 have ever played here. Either you grow up fast, or you watch.',['dinosauro','bivio','ciliegina','famoso','aringa','gallo'],'“Ever” isn’t a reason, and between growing up and watching there’s also playing.'],
+ ['Samir','Nina, did you use up the glue?','Nina','You used up the tape yesterday! And have you seen how sunny it is?',['specchio','aringa','coccodrillo','porta','fantasma','gregge'],'First she throws the question back, then she changes the subject. And the glue?'],
+ ['Nina','I’m sleeping at my grandparents’ on Saturday.','Leo','Last time it rained afterwards: that was your fault. Go again and there’ll be a flood and the whole town will sink!',['gallo','scivolone','linguaccia','famoso','girotondo','specchio'],'“After” turned into “because of”, and from there it slides all the way to disaster.'],
+ ['Zoe','Why is that game the best?','Samir','Because it’s better than all the rest. And if you don’t believe me, prove it isn’t!',['girotondo','fantasma','timbro','coccodrillo','paglia','aringa'],'The reason repeats the sentence, and Zoe is supposed to bring the proof. Samir hasn’t done a thing.']
+];
+/* BOSS: [tua battuta prima (o ''), il Trollone, trucco, [risposta buona, accende la rissa, gli dà ragione]] */
+const BIG='Megatroll',PUP='Pip',ME='You';
+const BOSS=[
+ ['I’d like a bench in the playground, for anyone who wants to read at break.','A bench? So you want to ban everyone from running!','paglia',['I didn’t say that. One bench, and everyone still runs.','You can’t even read!','Yes, no more running! Everyone sit down!']],
+ ['','And you’re the one asking, with that snail backpack?','linguaccia',['My backpack has nothing to do with it. What don’t you like about the bench?','And you’ve got a face like a toad!','True, sorry I spoke.']],
+ ['You asked for ten signatures: here they are.','Ten? Now you need a thousand!','porta',['You said ten. Does the first rule still count?','You’re a walking swindle!','A thousand? Fine, it’ll take me two years.']],
+ ['Ten other schools already have a bench.','And in one of them it broke! Just look at that one, never mind the other nine.','ciliegina',['Let’s look at all ten, including the nine that work.','You made that up, as usual!','It broke? Let’s forget it then.']],
+ ['','There has never been a bench in this playground. So there shouldn’t be one.','dinosauro',['True, there never has been. But what’s the reason?','Your brain is full of mould!','Oh well, if there’s never been one…']],
+ ['','If you put it there I’ll cry every break, and it’ll be your fault!','coccodrillo',['I’m sorry you feel bad. What are you really worried about?','Go on and cry, who cares!','Don’t cry! No bench, I promise.']]
+];
+const TRUCE=[[PUP,'I was scared there’d be no room left to play ball.'],[ME,'Then let’s put it by the wall, away from the ball. How’s that?'],[PUP,'Yes! And can I read there too sometimes?']];
+console.assert(EXP.length===6&&EXP.every(t=>LAB[t.id]&&REAL[t.id]&&ART[LAB[t.id][2][2]])&&TWIN.every(x=>by[x[2]]&&new Set([x[0],x[3][0],x[4][0]]).size===3)&&DUO.every(d=>new Set(d[4]).size===6&&d[4].every(x=>by[x]))&&BOSS.every(b=>by[b[2]]&&b[3].length===3),'livelli 2 e 3');
+
 /* ---------- stato ---------- */
-const KEY='troll1';const blank=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk}});let S=blank(),fresh='';
+const KEY='troll1';const blank=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss});let S=blank(),fresh='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const pass=i=>(S.quiz[i]||0)>=4;
 const full=i=>P[i].t.every(id=>S.got[id]);
-const allPass=()=>P.every((_,i)=>pass(i));
-const talkOpen=()=>S.got.sapientone&&P.every((_,i)=>S.lab[i]);
-function next(){
- for(let i=0;i<4;i++){const id=P[i].t.find(id=>!S.got[id]);if(id)return{h:'caccia-'+id,t:Object.keys(S.got).length?'Hunt '+by[id].a:'Start the hunt',id};
+const LVN=['','Hunter','Expert','Master'];
+let L=1;const home=(l=L)=>l>1?'livello-'+l:'album';
+const isExp=id=>EXP.some(t=>t.id===id);
+const basic=P.slice(0,4);
+const allPass=()=>basic.every((_,i)=>pass(i));
+const talkOpen=()=>S.got.sapientone&&basic.every((_,i)=>S.lab[i]);
+const count=l=>l===1?[[...MAIN,by.sapientone].filter(t=>S.got[t.id]).length,13]:l===2?[EXP.filter(t=>S.got[t.id]).length,6]:[['twin','duo','boss'].filter(k=>S[k]!=null).length,3];
+// il passo successivo, a partire dal livello in cui ci si trova
+function next(l=L){
+ const page=i=>{const id=P[i].t.find(id=>!S.got[id]);if(id)return{h:'caccia-'+id,t:Object.keys(S.got).length?'Hunt '+by[id].a:'Start the hunt',id};
   if(!pass(i))return{h:'sfida-'+(i+1),t:'Play the challenge: '+P[i].n};
-  if(!S.lab[i])return{h:'officina-'+(i+1),t:'Go to the workshop: '+P[i].n}}
- if(!S.got.sapientone)return{h:'caccia-sapientone',t:'Find the last troll',id:'sapientone'};
- const c=TALK.findIndex((_,i)=>!S.talk[i]);return c<0?{h:'diploma',t:'See your diploma'}:{h:'prova-'+(c+1),t:'Final test: '+TALK[c].n};
+  if(!S.lab[i])return{h:'officina-'+(i+1),t:'Go to the workshop: '+P[i].n}};
+ if(l<2){for(let i=0;i<4;i++){const s=page(i);if(s)return s}
+  if(!S.got.sapientone)return{h:'caccia-sapientone',t:'Find the last troll',id:'sapientone'};
+  const c=TALK.findIndex((_,i)=>!S.talk[i]);if(c>=0)return{h:'prova-'+(c+1),t:'Final test: '+TALK[c].n};
+  if(!S.dip)return{h:'diploma',t:'See your diploma'}}
+ if(l<3)for(const i of [4,5]){const s=page(i);if(s)return s}
+ if(S.twin==null)return{h:'gemelli',t:'Play Twins'};
+ if(S.duo==null)return{h:'doppi',t:'Play Double trick'};
+ if(S.boss==null)return{h:'duello',t:'Face the Megatroll'};
+ return{h:'maestro',t:'See your Master diploma'};
+}
+// coriandoli di ritagli adesivi, solo quando si vince qualcosa
+function party(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const b=document.createElement('div');b.className='party';b.setAttribute('aria-hidden','true');
+ b.innerHTML=[...Array(26)].map((_,i)=>{const a=Math.PI*2*i/26+Math.random()*.3,r=34+Math.random()*30;return `<i style="--x:${(Math.cos(a)*r).toFixed(0)}vmin;--y:${(Math.sin(a)*r).toFixed(0)}vmin;--r:${(Math.random()*720-360).toFixed(0)}deg;--d:${(Math.random()*120).toFixed(0)}ms"></i>`}).join('');
+ document.body.append(b);setTimeout(()=>b.remove(),1700);
 }
 
 /* ---------- pezzi ---------- */
 const main=$('#main'),dlg=$('#card');
-const COL={You:['--color-accent-2','--color-art'],Nina:['--color-accent','--color-accent-ink'],Teo:['--color-accent-2','--color-art'],Amina:['--color-ink','--color-paper'],Leo:['--color-accent-2-deep','--color-art'],Samir:['--color-accent-deep','--color-accent-ink'],Zoe:['--color-ink','--color-paper'],Giada:['--color-accent-2','--color-art'],Elia:['--color-accent','--color-accent-ink']};
-const msg=(who,body,c='',i=-1)=>`<div class="msg ${i<0?'':'in'}" style="--i:${Math.max(0,i)};--av:var(${COL[who][0]});--avk:var(${COL[who][1]})"><span class="av" aria-hidden="true">${who[0]}</span><div class="say ${c}"><b>${who}</b>${body}</div></div>`;
+const COL={You:['--color-accent-2','--color-art'],Nina:['--color-accent','--color-accent-ink'],Teo:['--color-accent-2','--color-art'],Amina:['--color-ink','--color-paper'],Leo:['--color-accent-2-deep','--color-art'],Samir:['--color-accent-deep','--color-accent-ink'],Zoe:['--color-ink','--color-paper'],Giada:['--color-accent-2','--color-art'],Elia:['--color-accent','--color-accent-ink'],[BIG]:['--color-accent','--color-accent-ink'],[PUP]:['--color-accent-2','--color-art']};
+const msg=(who,body,c='',i=-1)=>`<div class="msg ${i<0?'':'in'}" style="--i:${Math.max(0,i)};--av:var(${COL[who][0]});--avk:var(${COL[who][1]})"><span class="av" aria-hidden="true">${who===BIG?'!':who[0]}</span><div class="say ${c}"><b>${who}</b>${body}</div></div>`;
 const HEAT={1:['Calm',.12,'--color-accent-2'],2:['Heating up',.5,'--color-accent'],3:['About to blow',1,'--color-accent']};
-const heat=(el,n)=>{const[h,v,c]=HEAT[n];el.style.setProperty('--v',v);el.style.setProperty('--h',`var(${c})`);$('span:last-child',el).textContent=h};
+const heat=(el,n,at)=>{const[h,v,c]=HEAT[n];el.style.setProperty('--v',at??v);el.style.setProperty('--h',`var(${c})`);$('span:last-child',el).textContent=h};
 const glide=el=>el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 const focusOn=(el,scroll)=>{if(!el)return;el.tabIndex=-1;el.focus({preventScroll:true});const y=el.getBoundingClientRect().top;if(scroll&&(y<0||y>innerHeight*.72))glide(el.closest('.side'))};
 
 /* ---------- album ---------- */
+const HERO={
+ 1:['Catch the trolls in the comments','A troll is a trick, never a person. Learn its real name, how it’s built and how to take it apart.',['linguaccia','paglia','coccodrillo'],'So you want to throw away every video game!'],
+ 2:['Six tricks that fool grown-ups too','They sound like real reasoning. Look closely: some evidence is missing, or a reason.',['ciliegina','dinosauro','uncino'],'We’ve always done it this way!'],
+ 3:['Here the tricks get mixed up','No more help: twin sentences, double tricks and, at the end, the Megatroll.',[],'Nobody can take my tricks apart!']};
 function album(){
- const nx=next(),n=MAIN.filter(t=>S.got[t.id]).length;
- const slot=id=>{const t=by[id],g=S.got[id];
-  return `<li>${g?`<button type="button" class="slot got ${fresh===id?'new':''}" data-card="${id}"><span class="pic">${st(id)}</span><span>${t.n}<small>${REAL[id]}</small></span></button>`
+ const nx=next(),[h,p,trio,yell]=HERO[L],n=MAIN.filter(t=>S.got[t.id]).length;
+ const slot=id=>{const t=by[id],g=S.got[id],foil=S.lab[P.findIndex(p=>p.t.includes(id))];
+  return `<li>${g?`<button type="button" class="slot got ${foil?'foil':''} ${fresh===id?'new':''}" data-card="${id}"><span class="pic">${st(id)}</span><span>${t.n}<small>${REAL[id]}</small></span></button>`
    :`<a class="slot empty ${nx.id===id?'next':''}" href="#caccia-${id}" aria-label="To find: ${t.n}"><span class="pic">${art(id)}</span><span>${t.n}</span></a>`}</li>`};
- main.innerHTML=`<div class="wrap">
- <section class="open"><div class="stack"><h1>Catch the trolls in the comments</h1>
-  <p class="big">A troll is a trick, never a person. Learn its real name, how it’s built and how to take it apart.</p>
-  <a class="btn go" href="#${nx.h}">${nx.t}</a>
-  ${n?`<p class="soft">You’ve stuck in ${n} of 12 stickers.</p>`:''}</div>
-  <div class="scene" aria-hidden="true">${st('linguaccia')}${st('paglia')}${st('coccodrillo')}<div class="say hot">So you want to throw away every video game!</div></div></section>
- <div class="album">${P.map((p,i)=>`<section class="page"><h2>${p.n}</h2><ul class="slots">${p.t.map(slot).join('')}</ul>
-  ${full(i)?`<div class="row"><a class="btn" href="#sfida-${i+1}">Challenge${i in S.quiz?`, ${S.quiz[i]} of 5`:''}</a>${pass(i)?`<a class="btn" href="#officina-${i+1}">Workshop${S.lab[i]?', done':''}</a>`:'<span class="soft">Get 4 of 5 to open the workshop.</span>'}</div>`
-   :`<p class="soft">Find the three trolls to open the challenge.</p>`}</section>`).join('')}
+ const page=i=>{const p=P[i];return `<section class="page"><h2>${p.n}</h2><ul class="slots">${p.t.map(slot).join('')}</ul>
+  ${full(i)?`<div class="row"><a class="btn" href="#sfida-${i+1}">Challenge${i in S.quiz?`, ${S.quiz[i]} of 5`:''}</a>${pass(i)?`<a class="btn" href="#officina-${i+1}">Workshop${S.lab[i]?', done':''}</a>`:'<span class="soft">Get 4 of 5 to open the workshop.</span>'}</div>${pass(i)&&!S.lab[i]?'<p class="soft">Finish the workshop and these stickers turn shiny.</p>':''}`
+   :`<p class="soft">Find the three trolls to open the challenge.</p>`}</section>`};
+ const body={
+ 1:()=>`${[0,1,2,3].map(page).join('')}
  <section class="page last">${S.got.sapientone?`<span class="st got">${art('sapientone')}</span><div class="stack"><h2>Know-it-all</h2><p>The last troll lives in the head of anyone who can spot all the others.</p><div class="row"><button type="button" class="btn" data-card="sapientone">See the sticker</button></div></div>`
   :`<span class="st shut">${art('sapientone')}</span><div class="stack"><h2>The last troll</h2><p>${allPass()?'It’s the hardest to see, because it hides in the player.':'It only appears once you pass all four challenges, with at least 4 right answers out of 5.'}</p>${allPass()?'<a class="btn" href="#caccia-sapientone">Look for it</a>':''}</div>`}</section>
  <section class="page exam"><div class="stack"><h2>The final test</h2><p>Three whole conversations, twelve hidden tricks. Find them, say the real name and answer.</p>${talkOpen()?'':'<p class="soft">It opens after the four workshops and the Know-it-all.</p>'}</div>
-  ${talkOpen()?`<div class="opts">${TALK.map((c,i)=>`<a class="opt" href="#prova-${i+1}">${c.n}${S.talk[i]?`<span class="soft">Found ${S.talk[i].t}, named ${S.talk[i].n}, answered ${S.talk[i].r} of 4</span>`:''}</a>`).join('')}${TALK.every((_,i)=>S.talk[i])?'<a class="btn" href="#diploma">See your diploma</a>':''}</div>`:''}</section>
- </div></div>`;
+  ${talkOpen()?`<div class="opts">${TALK.map((c,i)=>`<a class="opt" href="#prova-${i+1}">${c.n}${S.talk[i]?`<span class="soft">Found ${S.talk[i].t}, named ${S.talk[i].n}, answered ${S.talk[i].r} of 4</span>`:''}</a>`).join('')}${TALK.every((_,i)=>S.talk[i])?'<a class="btn" href="#diploma">See your diploma</a>':''}</div>`:''}</section>`,
+ 2:()=>page(4)+page(5),
+ 3:()=>`<section class="page trial"><div class="duet" aria-hidden="true">${st('nessuno')}${st('linguaccia')}</div><div class="stack"><h2>Twins</h2><p>Two answers that look alike: one is honest, the other is a trick.</p><a class="btn" href="#gemelli">${S.twin==null?'Play':`Play again, ${S.twin} of 8`}</a></div></section>
+ <section class="page trial"><div class="duet over" aria-hidden="true">${st('gallo')}${st('aringa')}</div><div class="stack"><h2>Double trick</h2><p>One comment, two trolls inside. Find them both.</p><a class="btn" href="#doppi">${S.duo==null?'Play':`Play again, ${S.duo} of 12`}</a></div></section>
+ <section class="page exam duelcard"><div class="stack"><h2>The duel</h2><p>The Megatroll changes trick with every message. Take them apart one by one and find out who’s underneath.</p>${duelOpen()?`<a class="btn ${S.boss==null?'go':''}" href="#duello">${S.boss==null?'Face the Megatroll':'Duel again'}</a>`:'<p class="soft">It opens after Twins and Double trick.</p>'}${S.boss==null?'':'<a class="btn" href="#maestro">Master diploma</a>'}</div><div class="scene solo ${S.boss==null?'':'free'}" aria-hidden="true"><span class="st">${bossArt()}</span></div></section>`};
+ main.innerHTML=`<div class="wrap">
+ <nav class="levels" aria-label="Levels">${[1,2,3].map(l=>{const[a,b]=count(l);return `<a class="lv${l}" href="#${home(l)}" ${l===L?'aria-current="page"':''}><b>${l}</b><span>${LVN[l]}<small>${a} of ${b}</small></span></a>`}).join('')}</nav>
+ <section class="open"><div class="stack"><h1>${h}</h1><p class="big">${p}</p><a class="btn go" href="#${nx.h}">${nx.t}</a>
+  ${L===1&&n?`<p class="soft">You’ve stuck in ${n} of 12 stickers.</p>`:''}</div>
+  <div class="scene ${L===3?'solo':''}" aria-hidden="true">${L===3?`<span class="st">${bossArt()}</span>`:trio.map(x=>st(x)).join('')}<div class="say hot">${yell}</div></div></section>
+ <div class="album">${body[L]()}</div></div>`;
  cards();
  const nw=$('.slot.new')||(fresh&&$('.last'));fresh='';
- if(nw)nw.scrollIntoView({block:'center'});else scrollTo(0,0);
+ if(nw){nw.scrollIntoView({block:'center'});setTimeout(party,450)}else scrollTo(0,0);
  return nw;
 }
+const duelOpen=()=>S.twin!=null&&S.duo!=null;
 function card(id){const t=by[id];
  dlg.innerHTML=`<div class="stack"><div class="head">${st(id)}<div><h2 id="card-h">${t.n}</h2><p><strong>${t.k}</strong></p></div></div>
  <dl class="facts"><div><dt>What it does</dt><dd>${t.why}</dd></div><div><dt>How to spot it</dt><dd>${t.tell}</dd></div><div><dt>Your move</dt><dd>${t.move}</dd></div></dl>
@@ -547,7 +769,7 @@ function card(id){const t=by[id];
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 
 // nomi veri fra cui scegliere, quello giusto compreso
-const names=(id,n)=>shuffle([id,...shuffle(T.filter(t=>t.id!==id&&t.id!=='sapientone')).slice(0,n-1).map(t=>t.id)]).map(x=>`<button type="button" class="opt" data-o="${x}">${REAL[x]}</button>`).join('');
+const names=(id,n)=>shuffle([id,...shuffle(T.filter(t=>t.id!==id&&t.id!=='sapientone'&&(L>1||!isExp(t.id)))).slice(0,n-1).map(t=>t.id)]).map(x=>`<button type="button" class="opt" data-o="${x}">${REAL[x]}</button>`).join('');
 // pulsante appena comparso: azione, fuoco e bene in vista
 const tap=(b,f)=>{b.onclick=f;b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})};
 
@@ -579,15 +801,24 @@ function hunt(id){
  const verdict=i=>{const[txt,k,why,w2,t2]=order[i],ok=k==='ok',me=id==='sapientone'?'You':pw;
   more.innerHTML=msg(me,txt,ok?'cool':'',0)+msg(w2,t2,k==='fuoco'?'hot':'',1);heat(H,ok?1:k==='fuoco'?3:2);
   if(ok){step(2);S.got[id]=1;save();
-   side.innerHTML=`${st(id)}<h2>Troll taken apart!</h2><p>${why}</p><p class="ready">A ready phrase to keep in your pocket <q>${t.say}</q></p><div id="name" class="stack" style="width:100%"><h3>Write the label: what’s its real name?</h3><div class="opts">${names(id,3)}</div></div>`;
+   side.innerHTML=`<div class="torn">${st(id)}${st(id)}</div><h2>Troll taken apart!</h2><p>${why}</p><p class="ready">A ready phrase to keep in your pocket <q>${t.say}</q></p><div id="name" class="stack" style="width:100%"><h3>Write the label: what’s its real name?</h3><div class="opts">${names(id,3)}</div></div>`;
    $$('#name .opt').forEach(b=>b.onclick=()=>{if(b.dataset.o!==id){b.disabled=true;b.classList.add('no');return}
-    $('#name').innerHTML=`<p><strong>${REAL[id]}.</strong> Right label!</p><button type="button" class="btn go">Stick it in</button>`;tap($('#name .btn'),()=>{fresh=id;location.hash='album'})})}
+    $('#name').innerHTML=`<p><strong>${REAL[id]}.</strong> Right label!</p><button type="button" class="btn go">Stick it in</button>`;tap($('#name .btn'),()=>{fresh=id;location.hash=home()})})}
   else{bad.add(i);
    side.innerHTML=`<h2>${k==='fuoco'?'The chat catches fire.':'The troll is laughing.'}</h2><p>${why}</p><button type="button" class="btn go">Try another answer</button>`;
    $('.btn',side).onclick=reply}
   focusOn($('h2',side));
   if(more.getBoundingClientRect().top<0||side.getBoundingClientRect().bottom>innerHeight)glide(more)}; // su telefono: prima la reazione della chat, sotto la spiegazione
  scrollTo(0,0);return $('h1',side);
+}
+
+/* ---------- schermata del risultato, uguale per sfide, gemelli e doppi ---------- */
+function finish(box,ok,n,win,h,p,ids,again){
+ const nx=next();
+ box.innerHTML=`<div class="open"><div class="stack"><p class="figure">${ok} of ${n}</p><h1 style="font-size:var(--text-section)">${h}</h1><p class="big">${p}</p>
+ <div class="row">${win?`<a class="btn go" href="#${nx.h}">${nx.t}</a>`:'<button type="button" class="btn go" id="again">Try again</button>'}<a class="btn" href="#${home()}">Back to the album</a></div></div>
+ <div class="scene" aria-hidden="true">${ids.map(x=>st(x)).join('')}</div></div>`;
+ if(win)party();else $('#again').onclick=again;scrollTo(0,0);focusOn($('h1',box));
 }
 
 /* ---------- sfida: cinque commenti, anche onesti ---------- */
@@ -603,11 +834,8 @@ function quiz(p){
    $('#why').innerHTML=`<p><strong>${good?'Right!':ans==='nessuno'?'There was no troll here.':'It was '+by[ans].a+', real name '+REAL[ans].toLowerCase()+'.'}</strong> ${why}</p><button type="button" class="btn go">${k<4?'Next comment':'See the result'}</button>`;
    const n=$('#why .btn');n.onclick=()=>{k++;k<5?ask():end()};n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})});
   scrollTo(0,0);focusOn($('h1',box))};
- const end=()=>{S.quiz[p]=Math.max(S.quiz[p]||0,ok);save();const win=ok>=4,nx=next();
-  box.innerHTML=`<div class="open"><div class="stack"><p class="figure">${ok} of 5</p><h1 style="font-size:var(--text-section)">${win?'Challenge passed!':'Nearly there.'}</h1><p class="big">${win?'You spotted the tricks, and the honest comments too.':'You need 4 right answers. Look at the stickers again, then have another go.'}</p>
-  <div class="row">${win?`<a class="btn go" href="#${nx.h}">${nx.t}</a>`:'<button type="button" class="btn go" id="again">Try again</button>'}<a class="btn" href="#album">Back to the album</a></div></div>
-  <div class="scene" aria-hidden="true">${D.t.map(x=>st(x)).join('')}</div></div>`;
-  if(!win)$('#again').onclick=()=>quiz(p);scrollTo(0,0);focusOn($('h1',box))};
+ const end=()=>{S.quiz[p]=Math.max(S.quiz[p]||0,ok);save();
+  finish(box,ok,5,ok>=4,ok>=4?'Challenge passed!':'Nearly there.',ok>=4?'You spotted the tricks, and the honest comments too.':'You need 4 right answers. Look at the stickers again, then have another go.',D.t,()=>quiz(p))};
  ask();return $('h1',box);
 }
 
@@ -631,8 +859,8 @@ function lab(p){
  const check=v=>{const id=ids[k],[,,,idea,ex,ask]=LAB[id];
   frame(msg('Nina',idea)+msg('You','<span id="own"></span>','hot'),`<h1 style="font-size:var(--text-section)">Check your trick</h1><p class="big">${ask}</p><p>An example: “${ex}”</p><p class="ready">What if someone said it to you? Take it apart like this: <q>${by[id].say}</q></p><div class="row"><button type="button" class="btn go">Yes, it works</button><button type="button" class="btn" id="redo">No, I’ll rewrite it</button></div>`);
   $('#own').textContent=v;$('#redo').onclick=()=>write(v);$('.btn.go',box).onclick=()=>{k++;k<3?pick():end()};focusOn($('h1',box))};
- const end=()=>{S.lab[p]=1;save();const nx=next();
-  box.innerHTML=`<div class="open"><div class="stack"><h1>Three tricks built</h1><p class="big">Now you know what’s inside them. The workshop is just for play: in real chats, you only ever take these tricks apart.</p><div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><a class="btn" href="#album">Back to the album</a></div></div><div class="scene" aria-hidden="true">${ids.map(x=>st(x)).join('')}</div></div>`;scrollTo(0,0);focusOn($('h1',box))};
+ const end=()=>{S.lab[p]=1;save();party();const nx=next();
+  box.innerHTML=`<div class="open"><div class="stack"><h1>Three tricks built</h1><p class="big">Now you know what’s inside them. The workshop is just for play: in real chats, you only ever take these tricks apart.</p><div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><a class="btn" href="#${home()}">Back to the album</a></div></div><div class="scene" aria-hidden="true">${ids.map(x=>st(x)).join('')}</div></div>`;scrollTo(0,0);focusOn($('h1',box))};
  pick();return $('h1',box);
 }
 
@@ -666,14 +894,92 @@ const skills=(R,n)=>`<dl class="skills"><div><dt>Finding</dt><dd>${R.t} of ${n}<
 const review=ids=>ids.length?`<div class="stack"><h2>To go over again</h2><div class="row">${ids.map(id=>`<button type="button" class="btn" data-card="${id}">${REAL[id]}</button>`).join('')}</div></div>`:'';
 const cards=()=>$$('[data-card]').forEach(b=>b.onclick=()=>card(b.dataset.card));
 function diploma(){
+ S.dip=1;save();
  const a=TALK.map((_,i)=>S.talk[i]),R={t:0,n:0,r:0};a.forEach(x=>{for(const q in R)R[q]+=x[q]});
  const win=Object.values(R).every(v=>v>=9),miss=[...new Set(a.flatMap(x=>x.miss))];
  main.innerHTML=`<div class="wrap stack"><h1>${win?'Troll Catcher diploma':'Your diploma is close'}</h1><p class="big">${win?'You know the names of the tricks, how they’re built and how to take them apart in a conversation.':'You need at least 9 points out of 12 in each skill. Go over the stickers and replay a conversation from the album.'}</p>${skills(R,12)}${review(miss)}
- <div class="stack"><h2>The real test</h2><p>This week, listen to a discussion in class, at dinner or in a video. Find a trick, say its name in your head and try a ready phrase. Then look for a trick that slipped out of your own mouth.</p></div><div class="row"><a class="btn go" href="#album">Back to the album</a><a class="btn" href="#mosse">Go over the moves</a></div></div>`;
- cards();scrollTo(0,0);return $('h1',main);
+ <div class="stack"><h2>The real test</h2><p>This week, listen to a discussion in class, at dinner or in a video. Find a trick, say its name in your head and try a ready phrase. Then look for a trick that slipped out of your own mouth.</p></div><div class="row">${win?'<a class="btn go" href="#livello-2">Go to level 2</a>':''}<a class="btn ${win?'':'go'}" href="#${home()}">Back to the album</a><a class="btn" href="#mosse">Go over the moves</a></div></div>`;
+ if(win)party();cards();scrollTo(0,0);return $('h1',main);
+}
+
+/* ---------- livello 3: gemelli, una risposta onesta e una col trucco ---------- */
+function twins(){
+ let k=0,ok=0;const n=TWIN.length;main.innerHTML='<div class="wrap" id="q"></div>';const box=$('#q');
+ const ask=()=>{const[w,post,id,trick,fair,why]=TWIN[k];
+  box.innerHTML=`<div class="stack"><p class="where">Twins, pair ${k+1} of ${n}</p><h1 style="font-size:var(--text-section)">Which answer is the trick?</h1><div class="chat">${msg(w,post)}</div>
+  <div class="pair">${shuffle([[...trick,1],[...fair,0]]).map(([w,t,bad],i)=>msg(w,`<button type="button" class="seg" data-bad="${bad}">${t}</button>`,'',i)).join('')}</div><div id="why" class="stack" aria-live="polite"></div></div>`;
+  $$('.seg',box).forEach(b=>b.onclick=()=>{const good=b.dataset.bad==='1';ok+=good;
+   $$('.seg',box).forEach(x=>{x.disabled=true;const bad=x.dataset.bad==='1';x.classList.add(bad?'trick':'true');if(bad)x.closest('.say').insertAdjacentHTML('beforeend',`<span class="peek">${st(id)}</span>`)});
+   $('#why').innerHTML=`<p class="big"><strong>${good?'Right!':'That one was honest.'}</strong> The trick is: ${REAL[id].toLowerCase()}. ${why}</p><button type="button" class="btn go">${k<n-1?'Next pair':'See the result'}</button>`;
+   tap($('#why .btn'),()=>{k++;k<n?ask():end()})});
+  scrollTo(0,0);focusOn($('h1',box))};
+ const end=()=>{S.twin=Math.max(S.twin||0,ok);save();const win=ok>=6;
+  finish(box,ok,n,win,win?'A master’s eye':'Tricky twins',win?'The difference isn’t the tone: it’s a reason you can check.':'Look for the reason you can check. With 6 of 8 you’re diploma material.',['nessuno','famoso','linguaccia'],twins)};
+ ask();return $('h1',box);
+}
+/* ---------- livello 3: due trucchi nello stesso commento ---------- */
+function duos(){
+ let k=0,ok=0;const n=DUO.length;main.innerHTML='<div class="wrap" id="q"></div>';const box=$('#q');
+ const ask=()=>{const[w,post,w2,text,six,why]=DUO[k],right=six.slice(0,2);
+  box.innerHTML=`<div class="hunt"><section class="chat" aria-label="Chat"><p class="where">Double trick, comment ${k+1} of ${n}</p>${msg(w,post,'',0)}${msg(w2,text,'',1)}</section>
+  <section class="side"><div class="stack"><h1 style="font-size:var(--text-section)">Which two tricks does ${w2} use?</h1><p class="hint" id="left" aria-live="polite">Pick two.</p>
+  <div class="opts quad">${shuffle(six).map(x=>`<button type="button" class="opt" aria-pressed="false" data-o="${x}">${art(x)}<span>${REAL[x]}<small>${by[x].n}</small></span></button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div></div></section></div>`;
+  const all=$$('.opt',box);
+  all.forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+   const on=all.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.dataset.o);
+   $('#left').textContent=on.length?'One more. Tap it again to change your mind.':'Pick two.';
+   if(on.length<2)return;
+   const hit=on.filter(x=>right.includes(x)).length;ok+=hit;$('#left').textContent='';
+   all.forEach(x=>{x.disabled=true;if(right.includes(x.dataset.o))x.classList.add('yes');else if(on.includes(x.dataset.o))x.classList.add('no')});
+   $('#why').innerHTML=`<p><strong>${['It was the other two.','One out of two.','Both of them!'][hit]}</strong> ${why}</p><button type="button" class="btn go">${k<n-1?'Next comment':'See the result'}</button>`;
+   tap($('#why .btn'),()=>{k++;k<n?ask():end()})});
+  scrollTo(0,0);focusOn($('h1',box))};
+ const end=()=>{S.duo=Math.max(S.duo||0,ok);save();const win=ok>=9;
+  finish(box,ok,2*n,win,win?'Two at a time!':'Double tricks are sneaky',win?'When a comment confuses you, split it into sentences: there’s often more than one trick.':'Read one sentence at a time and name each one. With 9 of 12 you’re diploma material.',['gallo','paglia','aringa'],duos)};
+ ask();return $('h1',box);
+}
+/* ---------- livello 3: il duello ---------- */
+function duel(){
+ let k=0,hot=0,slips=0;const n=BOSS.length;
+ main.innerHTML=`<div class="wrap"><div class="hunt"><section class="chat" aria-label="Chat"><div class="scene solo" aria-hidden="true"><span class="st">${bossArt()}</span></div><div class="heat"><span>Row-o-meter</span><i aria-hidden="true"></i><span aria-live="polite"></span></div><div id="talk" class="chat" aria-live="polite"></div></section><section class="side stay"><div class="stack" id="side"></div></section></div></div>`;
+ const side=$('#side'),chat=$('#talk'),boss=$('.solo .st'),H=$('.heat'),warm=()=>heat(H,hot<2?1:hot<4?2:3,.08+hot*.23);
+ const shake=c=>{boss.classList.remove('hit','grow');void boss.offsetWidth;boss.classList.add(c)};
+ const slip=()=>{hot++;slips++;warm();shake('grow');return hot>4};
+ const round=()=>{const[lead,text,id]=BOSS[k];chat.innerHTML=(lead?msg(ME,lead,'cool',0):'')+msg(BIG,text,'hot',lead?1:0);
+  side.innerHTML=`<p class="where">Trick ${k+1} of ${n}</p><h1 style="font-size:var(--text-section)">Which trick is it using?</h1><div class="opts">${names(id,4)}</div><p class="hint" aria-live="polite"></p>`;
+  $$('.opt',side).forEach(b=>b.onclick=()=>{if(b.dataset.o===id)return answer();
+   b.disabled=true;b.classList.add('no');if(slip())return boom();$('.hint',side).textContent='Not that one, and the Megatroll swells up. Try again.'});
+  focusOn($('h1',side))};
+ const answer=()=>{const[,,id,three]=BOSS[k];
+  side.innerHTML=`<h2>${REAL[id]}. Now what do you write?</h2><div class="opts">${shuffle(three).map(t=>`<button type="button" class="opt">${t}</button>`).join('')}</div><p class="hint" aria-live="polite"></p>`;
+  $$('.opt',side).forEach(b=>b.onclick=()=>{const i=three.indexOf(b.textContent);
+   if(!i)return hit(three[0]);
+   b.disabled=true;b.classList.add('no');if(slip())return boom();
+   $('.hint',side).textContent=i===1?'Hooray, a fight! The Megatroll is delighted. Try another answer.':'You let it win, and it’s laughing. Try another answer.'});
+  focusOn($('h2',side))};
+ const hit=t=>{const id=BOSS[k][2];hot=Math.max(0,hot-1);warm();chat.innerHTML=msg(BIG,BOSS[k][1],'hot')+msg(ME,t,'cool',0);
+  shake('hit');$(`[data-p="${k}"]`,boss).classList.add('off');k++;
+  side.innerHTML=`<h2>${k<n?'One piece down!':'There are no tricks left.'}</h2><p>${by[id].move}</p><button type="button" class="btn go">${k<n?'Next trick':'See who’s underneath'}</button>`;
+  tap($('.btn',side),()=>{scrollTo(0,0);k<n?round():end()});scrollTo(0,0)}; // in cima: si deve vedere il pezzo che cade
+ const boom=()=>{chat.innerHTML=msg(BIG,'Ha ha! Now everyone is fighting!','hot',0);
+  side.innerHTML='<h2>The chat blew up.</h2><p>It happens to everyone. Breathe, read the message again and ask yourself if it’s about the bench or something else.</p><button type="button" class="btn go">Start the duel again</button>';
+  tap($('.btn',side),()=>focusOn(duel()))};
+ const end=()=>{S.boss=S.boss==null?slips:Math.min(S.boss,slips);save();party();
+  chat.innerHTML=TRUCE.map(([w,t],i)=>msg(w,t,w===ME?'cool':'',i)).join('');
+  side.innerHTML=`<h2>Under the Megatroll there was Pip</h2><p class="big">Behind a trick there’s often someone who is scared of not being heard.</p><p>Take the trick apart, then listen to the person: that’s the master’s move.</p><a class="btn go" href="#maestro">Get your Master diploma</a>`;
+  focusOn($('h2',side))};
+ warm();round();scrollTo(0,0);return $('h1',side);
+}
+function master(){
+ const ok=S.twin>=6&&S.duo>=9,nl=S.boss;
+ main.innerHTML=`<div class="wrap"><div class="open"><div class="stack"><h1>${ok?'Master Troll Catcher':'Your Master diploma is close'}</h1><p class="big">${ok?'You can tell a trick from a good reason, even when they look alike. And you can listen to whoever is underneath.':'You need 6 pairs of 8 in Twins and 9 tricks of 12 in Double trick.'}</p></div><div class="scene solo free" aria-hidden="true"><span class="st">${bossArt()}</span></div></div>
+ <dl class="skills"><div><dt>Twins</dt><dd>${S.twin} of 8</dd></div><div><dt>Double trick</dt><dd>${S.duo} of 12</dd></div><div><dt>Duel</dt><dd>${nl?nl+(nl>1?' slips':' slip'):'Perfect'}</dd></div></dl>
+ <div class="stack"><h2>The master’s mission</h2><p>Pick an idea you don’t like and find the best reason for it. If you can say it better than the person defending it, no troll can fool you any more.</p><div class="row">${ok?'':`<a class="btn go" href="#${S.twin<6?'gemelli':'doppi'}">Try again</a>`}<a class="btn ${ok?'go':''}" href="#${home()}">Back to the album</a></div></div></div>`;
+ if(ok)party();scrollTo(0,0);return $('h1',main);
 }
 
 /* ---------- le mosse ---------- */
+const table=list=>`<table><thead><tr><th scope="col">Real name</th><th scope="col">How to spot it</th><th scope="col">What you can say</th></tr></thead><tbody>${list.map(t=>`<tr><th scope="row">${art(t.id)}<span>${REAL[t.id]}<small>${t.n}</small></span></th><td>${t.tell}</td><td>“${t.say}”</td></tr>`).join('')}</tbody></table>`;
 function moves(){
  main.innerHTML=`<div class="wrap stack" style="display:block"><div class="stack" style="margin-bottom:var(--space-xl)"><h1>Three moves against any troll</h1><p class="big">They work in comments, in class and even at dinner.</p></div>
  <ol class="moves"><li><h2>Stop</h2><p>If you feel like answering right away, that’s just what the troll wants. Count to ten.</p></li>
@@ -681,7 +987,7 @@ function moves(){
  <li><h2>Back to the point</h2><p>Answer kindly and bring the chat back to the idea. Take apart the trick, never the person.</p></li></ol>
  <div class="notes" style="margin-bottom:var(--space-2xl)"><div class="stack"><h2>What is a fallacy?</h2><p>It’s reasoning that sounds right but has a hole in it: the conclusion doesn’t follow from what was said. The trolls in the album are fallacies.</p></div><div class="stack"><h2>And a bias?</h2><p>It’s an automatic shortcut of the mind that leads us wrong without us noticing. Biases help fallacies work: if we tend to follow the group, ad populum wins us over sooner.</p></div></div>
  <h2>Twelve names to know</h2>
- <table><thead><tr><th scope="col">Real name</th><th scope="col">How to spot it</th><th scope="col">What you can say</th></tr></thead><tbody>${MAIN.map(t=>`<tr><th scope="row">${art(t.id)}<span>${REAL[t.id]}<small>${t.n}</small></span></th><td>${t.tell}</td><td>“${t.say}”</td></tr>`).join('')}</tbody></table>
+ ${table(MAIN)}<h2>Six names for experts</h2>${table(EXP)}
  <div class="notes"><div class="stack"><h2>When not to answer</h2><p>If someone keeps insulting you, threatens you or asks you for secrets, it isn’t a discussion. Don’t answer, save the messages, block them and tell an adult you trust straight away.</p></div>
  <div class="stack"><h2>For parents and teachers</h2><p>In English, “ad hominem” usually means attacking the person, and “tu quoque” is the “you too” version. Schopenhauer drew the line differently: for him ad hominem turns what you said or did against you, while ad personam simply insults you.</p><p>A good question after the game: “Which of these trolls slips out of you now and then?” Everyone has at least one.</p></div></div></div>`;
  scrollTo(0,0);return $('h1');
@@ -692,21 +998,29 @@ let first=true;
 function route(){
  if(dlg.open)dlg.close();
  const h=location.hash.slice(1),[v,a]=h.split(/-(.+)/);let el;
+ L=v==='livello'?(a==='3'?3:2):v==='caccia'&&isExp(a)||/^(sfida|officina)$/.test(v)&&a>4?2:/^(gemelli|doppi|duello|maestro)$/.test(v)?3:v==='mosse'?L:1;
+ document.documentElement.dataset.lv=L;
  if(v==='caccia'&&by[a]&&(a!=='sapientone'||allPass()||S.got.sapientone))el=hunt(a);
  else if(v==='sfida'&&P[a-1]&&full(a-1))el=quiz(a-1);
  else if(v==='officina'&&P[a-1]&&pass(a-1))el=lab(a-1);
  else if(v==='prova'&&TALK[a-1]&&talkOpen())el=talk(a-1);
  else if(v==='diploma'&&TALK.every((_,i)=>S.talk[i]))el=diploma();
+ else if(v==='gemelli')el=twins();
+ else if(v==='doppi')el=duos();
+ else if(v==='duello'&&duelOpen())el=duel();
+ else if(v==='maestro'&&duelOpen()&&S.boss!=null)el=master();
  else if(v==='mosse')el=moves();
  else el=album();
- $$('.top nav a').forEach(x=>x.hash==='#'+(v||'album')?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+ $$('.top nav a').forEach(x=>x.hash==='#'+(!v||v==='livello'?'album':v)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
  if(!first)focusOn(el);first=false;
 }
 const rs=$('#reset');let sure;
 rs.onclick=()=>{if(!sure){rs.textContent='Sure? Tap again to empty it';sure=setTimeout(()=>{sure=0;rs.textContent='Empty the album'},4000);return}
- clearTimeout(sure);sure=0;rs.textContent='Empty the album';S=blank();save();location.hash==='#album'?route():location.hash='album'};
+ clearTimeout(sure);sure=0;rs.textContent='Empty the album';S=blank();save();location.hash==='#'+home()?route():location.hash=home()};
 function boot(d){let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=blank(s);route()}
 addEventListener('hashchange',route);
+// gli occhi delle figurine grandi guardano il dito
+addEventListener('pointermove',e=>{const s=document.documentElement.style,c=v=>Math.max(-1,Math.min(1,v));s.setProperty('--ex',(c(e.clientX/innerWidth*2-1)*4).toFixed(1));s.setProperty('--ey',(c(e.clientY/innerHeight*2-1)*3).toFixed(1))},{passive:true});
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
