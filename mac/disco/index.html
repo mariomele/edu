@@ -21,17 +21,17 @@ let W=512,H=342;const cv=document.getElementById('c');let g=cv.getContext('2d',{
 const PREF=JSON.parse(localStorage.getItem('discoVolante')||'{}');
 const qlang=new URLSearchParams(location.search).get('lang');
 let lang=qlang==='en'||qlang==='it'?qlang:PREF.lang||(/^it/i.test(navigator.language)?'it':'en');
-let sound=PREF.sound??true,music=PREF.music??true,foe=0;
-const savePref=()=>localStorage.setItem('discoVolante',JSON.stringify({lang,sound,music}));
+let sound=PREF.sound??true,music=PREF.music??true,pad=PREF.pad==='rect'?'rect':'round',foe=0;
+const savePref=()=>localStorage.setItem('discoVolante',JSON.stringify({lang,sound,music,pad}));
 
 // ===== Testi =====
 const TXT={
- it:{title:'Disco Volante',about:'Informazioni…',hall:'◂ Sala giochi',game:'Partita',newg:'Nuova partita',sound:'Effetti',music:'Musica',on:'sì',off:'no',foe:'Avversario',lang:'Lingua',
+ it:{title:'Disco Volante',about:'Informazioni…',hall:'◂ Sala giochi',game:'Partita',newg:'Nuova partita',sound:'Effetti',music:'Musica',on:'sì',off:'no',round:'Racchette rotonde',rect:'Racchette rettangolari',foe:'Avversario',lang:'Lingua',
   you:'Tu',play:'Gioca',goal:'GOL!',ready:'Pronti…',
   info:['Air hockey al Bar Cometa. Muovi la tua racchetta col mouse','o col dito nella metà di tavolo vicina a te, colpisci il disco','e mandalo nella porta in fondo. Vince chi arriva a 7.','Gli strani clienti del bar arrivano a caso: dal menu Avversario puoi sceglierne uno.'],
   win:(n,a,b)=>[`Hai battuto ${n} ${a} a ${b}!`],lose:(n,a,b)=>[`${n} ha vinto ${b} a ${a}.`],last:'Hai battuto tutti gli strani clienti del Bar Cometa!',
   next:'Prossimo avversario',again:'Rivincita'},
- en:{title:'Flying Saucer',about:'About…',hall:'◂ Game room',game:'Game',newg:'New match',sound:'Sounds',music:'Music',on:'on',off:'off',foe:'Opponent',lang:'Language',
+ en:{title:'Flying Saucer',about:'About…',hall:'◂ Game room',game:'Game',newg:'New match',sound:'Sounds',music:'Music',on:'on',off:'off',round:'Round paddles',rect:'Rectangular paddles',foe:'Opponent',lang:'Language',
   you:'You',play:'Play',goal:'GOAL!',ready:'Ready…',
   info:['Air hockey at the Comet Bar. Move your paddle with the mouse','or your finger in the half of the table near you, hit the puck','and send it into the far goal. First to 7 wins.','The bar’s strange regulars turn up at random: pick one from the Opponent menu.'],
   win:(n,a,b)=>[`You beat ${n} ${a} to ${b}!`],lose:(n,a,b)=>[`${n} won ${b} to ${a}.`],last:'You beat all the Comet Bar’s strange regulars!',
@@ -99,7 +99,7 @@ function rect(x,y,w,h,f){fs(f);g.fillRect(x,y,w,h);g.strokeRect(x+.5,y+.5,w-1,h-
 function limb(x1,y1,x2,y2,w,f){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L*w/2,ny=dx/L*w/2;poly([x1+nx,y1+ny,x2+nx,y2+ny,x2-nx,y2-ny,x1-nx,y1-ny],f);}
 
 // ===== Tavolo in prospettiva: x da -0,5 a 0,5, y da 0 (tu) a TL (avversario) =====
-const TL=1.6,K=.81,RK=.034,RP=.055,GOAL=.34,MID=TL/2;let NW=440,NY=318,HY=20,CX=256,FAR=150,FS2=1.15,PORT=false;
+const TL=1.6,K=.81,RK=.034,RP=.055,BW=.072,BD=.02,GOAL=.34,MID=TL/2;let NW=440,NY=318,HY=20,CX=256,FAR=150,FS2=1.15,PORT=false;
 const dep=y=>1+y*K;
 const P=(x,y)=>{const d=dep(y);return[CX+x*NW/d,HY+(NY-HY)/d,NW/d];};
 const unP=(sx,sy)=>{const d=(NY-HY)/Math.max(1,sy-HY);return[(sx-CX)*d/NW,(d-1)/K];};
@@ -116,6 +116,7 @@ const PANEL=()=>PORT?38:H; // altezza del fianco davanti
 const BTN=()=>{const y=P(0,-.05)[1]+(PORT?7:8),w=PORT?118:112,h=PORT?25:21;return[
   {x:PORT?14:22,y,w,h,on:music,t:t('music')+': '+t(music?'on':'off'),f:()=>{music=!music;}},
   {x:W-w-(PORT?14:22),y,w,h,on:sound,t:t('sound')+': '+t(sound?'on':'off'),f:()=>{sound=!sound;}}];};
+const HW=()=>pad==='rect'?BW:RP; // mezza larghezza della racchetta
 const AX=()=>70*NW/440; // quanto si sposta l'avversario sul fondo del tavolo
 
 // ===== Stato =====
@@ -129,7 +130,7 @@ function setMood(m,d=1.6){mood=m;moodT=d;}
 
 // ===== Fisica =====
 function predictX(y0){if(pk.vy<=.01)return pk.x;const L=.5-RK,s=4*L;let x=pk.x+pk.vx*(y0-pk.y)/pk.vy;x=((x+L)%s+s)%s;return x<=2*L?x-L:3*L-x;}
-function aiThink(){const f=FOES[foe],n=()=>(Math.random()*2-1)*f.err;ai.think=f.react*(.7+Math.random()*.6);
+function aiThink(){const f=FOES[foe],n=()=>(Math.random()*2-1)*(f.err+(pad==='rect'?.075:0));/* la rettangolare copre di più: senza un errore maggiore parerebbero tutto */ai.think=f.react*(.7+Math.random()*.6);
   if(pk.y>MID-.05&&(pk.vy<.4||pk.y>1.25)){ // attacca: mettiti dietro il disco rispetto alla porta e passaci attraverso
     const ax=n()*1.5,dx=pk.x-ax,dy=pk.y+.15,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,bx=pk.x+ux*(RP+RK+.04),by=pk.y+uy*(RP+RK+.04);
     const behind=Math.hypot(ai.x-bx,ai.y-by)<.05||(ai.y>pk.y+.02&&Math.abs(ai.x-pk.x)<RP);
@@ -137,10 +138,15 @@ function aiThink(){const f=FOES[foe],n=()=>(Math.random()*2-1)*f.err;ai.think=f.
   }else if(pk.vy>0){ai.tx=predictX(1.42)+n();ai.ty=1.42;ai.strike=1;}
   else{ai.tx=pk.x*.35+n()*.5;ai.ty=1.5;ai.strike=1;}}
 function moveAI(dt){const f=FOES[foe],sp=f.spd*(ai.strike||1);ai.px=ai.x;ai.py=ai.y;
-  const tx=Math.max(-.5+RP,Math.min(.5-RP,ai.tx)),ty=Math.max(MID+RP,Math.min(TL-RP*.6,ai.ty)),dx=tx-ai.x,dy=ty-ai.y,L=Math.hypot(dx,dy),s=Math.min(L,sp*dt);
+  const tx=Math.max(-.5+HW(),Math.min(.5-HW(),ai.tx)),ty=Math.max(MID+RP,Math.min(TL-RP*.6,ai.ty)),dx=tx-ai.x,dy=ty-ai.y,L=Math.hypot(dx,dy),s=Math.min(L,sp*dt);
   if(L>1e-4){ai.x+=dx/L*s;ai.y+=dy/L*s;}}
-function hitPaddle(p,x,y,vx,vy,isAI){const dx=pk.x-x,dy=pk.y-y,L=Math.hypot(dx,dy),R=RP+RK;if(L>=R||L<1e-6)return;
-  const nx=dx/L,ny=dy/L;pk.x=x+nx*R;pk.y=y+ny*R;const rv=(pk.vx-vx)*nx+(pk.vy-vy)*ny;
+function hitPaddle(p,x,y,vx,vy,isAI){let nx,ny;
+  if(pad==='rect'){ // punto del rettangolo più vicino al disco
+    const ox=pk.x-x,oy=pk.y-y,cx=Math.max(-BW,Math.min(BW,ox)),cy=Math.max(-BD,Math.min(BD,oy)),dx=ox-cx,dy=oy-cy,L=Math.hypot(dx,dy);if(L>=RK)return;
+    if(Math.abs(ox)<=BW){const sy=oy<0?-1:1,q=ox/BW*.3,m=Math.hypot(q,1);pk.y=y+sy*(BD+RK);nx=q/m;ny=sy/m;} // faccia piatta: verso i bordi devia un po', così si può mirare
+    else{if(L<1e-6)return;nx=dx/L;ny=dy/L;pk.x=x+cx+nx*RK;pk.y=y+cy+ny*RK;}}
+  else{const dx=pk.x-x,dy=pk.y-y,L=Math.hypot(dx,dy),R=RP+RK;if(L>=R||L<1e-6)return;nx=dx/L;ny=dy/L;pk.x=x+nx*R;pk.y=y+ny*R;}
+  const rv=(pk.vx-vx)*nx+(pk.vy-vy)*ny;
   if(rv<0){pk.vx-=1.85*rv*nx;pk.vy-=1.85*rv*ny;const sp=Math.hypot(pk.vx,pk.vy),M=isAI?2.1+FOES[foe].pow*.35:2.45;if(sp>M){pk.vx*=M/sp;pk.vy*=M/sp;}
     const k=Math.min(1,-rv/2);SFX.hit(k);if(k>.55)spark(pk.x,pk.y);}}
 function wall(){SFX.wall();}
@@ -208,7 +214,11 @@ function room(){
 function cyl(x,y,r,h,f,top){const[sx,sy,s]=P(x,y),rx=r*s,ry=rx*.55/dep(y),hh=h*s;
   ell(sx,sy,rx,ry,f);fs(f);g.fillRect(sx-rx,sy-hh,rx*2,hh);g.beginPath();g.moveTo(sx-rx,sy);g.lineTo(sx-rx,sy-hh);g.moveTo(sx+rx,sy);g.lineTo(sx+rx,sy-hh);g.stroke();
   ell(sx,sy-hh,rx,ry,top||'w');return[sx,sy-hh,rx,ry];}
-function mallet(p,dark){const[sx,sy,rx,ry]=cyl(p.x,p.y,RP,.022,dark?'k':'d',dark?'m':'w');
+function mallet(p,dark){if(pad==='rect'){
+    const h=.05,c=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>P(p.x+a*BW,p.y+b*BD)),u=c.map(q=>[q[0],q[1]-h*q[2]]),face=(i,j,f)=>poly([...c[i].slice(0,2),...c[j].slice(0,2),...u[j],...u[i]],f);
+    face(0,3,'k');face(1,2,'k');face(0,1,dark?'k':'d');poly(u.flat(),dark?'m':'w');
+    const m=[(u[0][0]+u[2][0])/2,(u[0][1]+u[2][1])/2],w=c[0][2]*.03;rect(Math.round(m[0]-w),Math.round(m[1]-w*.9),Math.round(w*2),Math.round(w*1.1),dark?'k':'m');return[m[0],m[1]-w*.6];}
+  const[sx,sy,rx,ry]=cyl(p.x,p.y,RP,.022,dark?'k':'d',dark?'m':'w');
   const s=P(p.x,p.y)[2];ell(sx,sy,rx*.55,ry*.55,dark?'k':'m');fs(dark?'d':'w');g.fillRect(sx-rx*.28,sy-s*.05,rx*.56,s*.05);
   g.beginPath();g.moveTo(sx-rx*.28,sy);g.lineTo(sx-rx*.28,sy-s*.05);g.moveTo(sx+rx*.28,sy);g.lineTo(sx+rx*.28,sy-s*.05);g.stroke();ell(sx,sy-s*.05,rx*.3,ry*.3,dark?'m':'w');return[sx,sy-s*.05];}
 function table(){
@@ -395,7 +405,7 @@ function scene(){
 const FONT='bold 12px Geneva, Verdana, sans-serif';
 const MENUS=()=>[
   {t:'◉',items:[[t('about'),()=>showInfo()],[t('hall'),()=>location.href='../'+(lang==='en'?'?lang=en':'')]]},
-  {t:t('game'),items:[[t('newg'),()=>newMatch()],['-'],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;savePref();},()=>music]]},
+  {t:t('game'),items:[[t('newg'),()=>newMatch()],['-'],...['round','rect'].map(k=>[t(k),()=>{pad=k;savePref();},()=>pad===k]),['-'],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;savePref();},()=>music]]},
   {t:t('foe'),items:FOES.map((f,i)=>[nm(i)+'  '+'★'.repeat(f.st)+(beaten.includes(i)?'  ✓':''),()=>{foe=i;savePref();newMatch();},()=>foe===i])},
   {t:t('lang'),items:[['Italiano',()=>setLang('it'),()=>lang==='it'],['English',()=>setLang('en'),()=>lang==='en']]}];
 let menus;
@@ -503,7 +513,7 @@ function jukebox(){const A=music&&AC&&AC.state==='running'?AC:null;if(!A||alertB
 
 // ===== Input =====
 const pos=(e)=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-cv.clientLeft)*W/cv.clientWidth,(e.clientY-r.top-cv.clientTop)*H/cv.clientHeight];};
-function aim(x,y){let[tx,ty]=unP(x,y);me.tx=Math.max(-.5+RP,Math.min(.5-RP,tx));me.ty=Math.max(RP*.6,Math.min(MID-RP,ty));}
+function aim(x,y){let[tx,ty]=unP(x,y);me.tx=Math.max(-.5+HW(),Math.min(.5-HW(),tx));me.ty=Math.max(RP*.6,Math.min(MID-RP,ty));}
 function menuDown(x,y){
   if(y<20){const i=menus.findIndex(m=>x>=m.x&&x<m.x+m.w);open=i===open?-1:i;hover=-1;return true;}
   if(open<0)return false;const m=menus[open],[bx,by,bw,bh]=m.box;
