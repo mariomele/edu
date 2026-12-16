@@ -68,12 +68,6 @@ They are the elementary particles: everything you touch is made of them.
 href="#m1">Prima missione</a>
 href="#m1">First mission</a>
 
-Ogni missione è ispirata a un esperimento reale: il luogo e l’anno sono quelli giusti.
-Every mission is inspired by a real experiment: the place and the year are the true ones.
-
-<h2>Il Modello Standard</h2><p>È la tabella dei fisici. A sinistra la materia, in tre generazioni: la seconda e la terza sono copie più pesanti della prima. A destra i bosoni.</p>
-<h2>The Standard Model</h2><p>This is the physicists’ table. On the left, matter, in three generations: the second and the third are heavier copies of the first. On the right, the bosons.</p>
-
 </i>Quark</span>
 </i>Quarks</span>
 
@@ -208,15 +202,6 @@ ge:'Second'
 
 ge:'Terza'
 ge:'Third'
-
-fo:'Interazione forte'
-fo:'Strong interaction'
-
-fo:'Interazione elettromagnetica'
-fo:'Electromagnetic interaction'
-
-fo:'Interazione debole'
-fo:'Weak interaction'
 
 Circa 5 × 10<sup>−25</sup> secondi
 About 5 × 10<sup>−25</sup> seconds
@@ -404,12 +389,6 @@ CERN, January 1983, with Carlo Rubbia’s team. A Nobel Prize the next year, wit
 ['Quark','Le particelle che formano protoni e neutroni. Ce ne sono sei tipi, e non si vedono mai da soli.']
 ['Quark','The particles that make up protons and neutrons. There are six types, and they are never seen alone.']
 
-['Leptone','Elettrone, muone, tau e i tre neutrini. Non sentono l’interazione forte.']
-['Lepton','Electron, muon, tau and the three neutrinos. They do not feel the strong interaction.']
-
-['Interazione forte','La forza che tiene insieme i quark. La portano i gluoni.']
-['Strong interaction','The force that holds quarks together. Gluons carry it.']
-
 ['Confinamento','Se allontani due quark, l’energia tra loro cresce finché ne nascono altri due. Per questo un quark non resta mai solo.']
 ['Confinement','If you pull two quarks apart, the energy between them grows until two more are born. That is why a quark is never left alone.']
 
@@ -526,9 +505,6 @@ R('Lifetime',
 
 R('Scoperta',
 R('Discovery',
-
-${nuova?'Portala allo zoo':'Chiudi'}
-${nuova?'Take it to the zoo':'Close'}
 
 'Ingrandito '+(z<3?Math.round(10**z)+' volte':z<6?'migliaia di volte':z<9?'milioni di volte':z<12?'miliardi di volte':'migliaia di miliardi di volte')
 'Magnified '+(z<3?Math.round(10**z)+' times':z<6?'thousands of times':z<9?'millions of times':z<12?'billions of times':'trillions of times')
@@ -739,12 +715,6 @@ p.n.replace(/ (quark|boson)$/,'')
 
 `${p.n}, da trovare nella missione ${p.m}`
 `${p.n}, to be found in mission ${p.m}`
-
-'La numero 18 tocca a te':pr===1?'Prima missione':'Missione '+pr
-'Number 18 is up to you':pr===1?'First mission':'Mission '+pr
-
-${ok?'Fatta':o?'Tocca a te':'Gioca'}
-${ok?'Done':o?'Your turn':'Play'}
 
 ['Prima','Seconda','Terza','','Forze','Higgs']
 ['First','Second','Third','','Forces','Higgs']
@@ -1220,9 +1190,6 @@ Back to the zoo
 ['La squadra della materia','Chi fa che cosa?'
 ['The matter team','Who does what?'
 
-con dodici missioni diverse: si entra
-with twelve different missions: zoom
-
 aria-label="Musica"
 aria-label="Music"
 
@@ -1235,9 +1202,6 @@ aria-label="Sounds"
 <span>Suoni</span>
 <span>Sounds</span>
 
-Dodici missioni, dodici scoperte vere
-Twelve missions, twelve real discoveries
-
 Come è nato il mondo
 How the world was born
 
@@ -1246,9 +1210,6 @@ From the Big Bang to you, in eight steps. The first elements were born in a few 
 
 Guarda nascere l’universo
 Watch the universe begin
-
-Apri il dizionario
-Open the dictionary
 
 Sono le stesse che si usano al CERN. Guarda la figura, poi leggi.
 They are the same ones used at CERN. Look at the picture, then read.
@@ -1559,9 +1520,6 @@ It’s the electron neutrino, which you already know. It is born together with t
 `Particella 18: 
 `Particle 18: 
 
-Dodici missioni per trovare le 17 particelle elementari, dal quark up al bosone di Higgs: ogni particella è una creatura, ogni missione è una scoperta vera.
-Twelve missions to find the 17 elementary particles, from the up quark to the Higgs boson: every particle is a creature, every mission is a real discovery.
-
 Le parole dei fisici
 The words physicists use
 
@@ -1573,9 +1531,6 @@ It’s the laboratory where physicists smash particles together to find out what
 
 Scendi nel tunnel
 Go down into the tunnel
-
-Trentasei parole che si usano al CERN, ognuna con una figura che si muove e la spiega.
-Thirty-six words used at CERN, each with a moving picture that explains it.
 
 'Acceleratore','Una macchina che fa correre le particelle fortissimo dentro un tubo, per poi farle scontrare.'
 'Accelerator','A machine that makes particles race very fast inside a pipe, and then makes them collide.'
@@ -1799,9 +1754,6 @@ Now you can read the game: the <b>ring</b> is the tunnel, the <b>trails</b> are 
 'Quattro esperimenti','ATLAS, CMS, ALICE e LHCb: ognuno cerca risposte diverse.'
 'Four experiments','ATLAS, CMS, ALICE and LHCb: each one looks for different answers.'
 
-Gioco educativo sul Modello Standard e sugli acceleratori di particelle, per bambini e curiosi. Le 17 particelle elementari sono creature da trovare in uno zoo colorato, con dodici missioni diverse: si entra in un anello d’oro fino ai quark, si spingono elettroni e positroni in un anello, si leggono i segnali di un rivelatore, si cerca una V in una camera a nebbia, si fa il trigger, si contano i getti, si trovano picchi di massa fino al bosone di Higgs. C’è anche una visita al CERN, con il tunnel, i magneti e i rivelatori, il film dell’universo dal Big Bang a oggi, un laboratorio per inventare la creatura numero 18 e un dizionario animato.
-An educational game about the Standard Model and particle accelerators, for kids and curious minds. The 17 elementary particles are creatures to find in a colourful zoo, with twelve different missions: zoom into a gold ring down to the quarks, push electrons and positrons around a ring, read the signals of a detector, look for a V in a cloud chamber, be the trigger, count the jets, find mass peaks up to the Higgs boson. It also has a visit to CERN, with the tunnel, the magnets and the detectors, the story of the universe from the Big Bang to today, a workshop to invent creature number 18 and an animated dictionary.
-
 Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.
 Don’t know what an accelerator is? <a href="#cern">Visit CERN first</a>.
 
@@ -1819,6 +1771,495 @@ Particles are too small to see. But they leave footprints, like a cat in the sno
 
 'Clic!'
 'Click!'
+
+con sedici missioni diverse: si entra
+with sixteen different missions: zoom
+
+Sedici missioni per trovare le 17 particelle elementari e i quattro giganti, le forze: ogni particella è una creatura, ogni missione è una scoperta vera.
+Sixteen missions to find the 17 elementary particles and the four giants, the forces: every particle is a creature, every mission is a real discovery.
+
+Le pagine dello zoo
+The pages of the zoo
+
+Sotto lo zoo ci sono quattro giganti
+Under the zoo live four giants
+
+Non sono particelle: sono le <b>forze</b>. Non le vedi mai, ma reggono tutto.
+They are not particles: they are the <b>forces</b>. You never see them, but they hold everything up.
+
+Scendi dai giganti
+Go down to the giants
+
+Dove vuoi andare?
+Where do you want to go?
+
+Il sentiero delle missioni
+The mission trail
+
+Ogni tappa è ispirata a una scoperta vera: il luogo e l’anno sono quelli giusti. Non sai che cos’è un acceleratore? <a href="#cern">Visita prima il CERN</a>.
+Every stop is inspired by a real discovery: the place and the year are the true ones. Don’t know what an accelerator is? <a href="#cern">Visit CERN first</a>.
+
+<h1 tabindex="-1">Le quattro forze</h1><p>Le particelle sono gli abitanti dello zoo. Le forze sono le regole: decidono chi si attira, chi si respinge e chi si trasforma. Ogni gigante manda in giro un messaggero, il suo bosone.</p>
+<h1 tabindex="-1">The four forces</h1><p>Particles are the ones who live in the zoo. Forces are the rules: they decide who attracts, who repels and who transforms. Each giant sends out a messenger, its boson.</p>
+
+Un mondo in piccolo, con il Sole, un bambino e un atomo
+A tiny world, with the Sun, a child and an atom
+
+E se un gigante dorme?
+What if a giant falls asleep?
+
+Spegni una forza e guarda che cosa succede al mondo.
+Switch off a force and see what happens to the world.
+
+aria-label="Spegni una forza"
+aria-label="Switch off a force"
+
+<h1 tabindex="-1">Come funziona il CERN</h1><p>È il laboratorio dove i fisici fanno scontrare le particelle per scoprire di che cosa è fatto il mondo.</p>
+<h1 tabindex="-1">How CERN works</h1><p>It’s the laboratory where physicists smash particles together to find out what the world is made of.</p>
+
+<h1 tabindex="-1">Come è nato il mondo</h1>
+<h1 tabindex="-1">How the world was born</h1>
+
+<h1 tabindex="-1">Come si costruisce il mondo</h1><p>Ogni creatura ha un lavoro. Insieme fanno tutto quello che vedi, e anche te.</p>
+<h1 tabindex="-1">How the world is built</h1><p>Every creature has a job. Together they make everything you see, and you too.</p>
+
+<h1 tabindex="-1">Il Modello Standard</h1><p>È la tabella dei fisici. A sinistra la materia, in tre generazioni: la seconda e la terza sono copie più pesanti della prima. A destra i bosoni.</p>
+<h1 tabindex="-1">The Standard Model</h1><p>This is the physicists’ table. On the left, matter, in three generations: the second and the third are heavier copies of the first. On the right, the bosons.</p>
+
+fo:'Forza forte'
+fo:'Strong force'
+
+fo:'Forza elettromagnetica'
+fo:'Electromagnetic force'
+
+fo:'Forza debole'
+fo:'Weak force'
+
+['Forza forte','La forza che tiene insieme i quark. La portano i gluoni. I fisici la chiamano anche interazione forte.']
+['Strong force','The force that holds quarks together. Gluons carry it. Physicists also call it the strong interaction.']
+
+mn:'Il fotone',fa:'Attira le cariche opposte e respinge quelle uguali. Tiene gli elettroni attorno al nucleo e fa la luce.'
+mn:'The photon',fa:'It pulls opposite charges together and pushes equal ones apart. It keeps electrons around the nucleus and makes light.'
+
+Sono la corrente, le calamite e la luce: è sempre la stessa forza. Se non cadi attraverso la sedia è merito mio.
+I am electricity, magnets and light: it’s always the same force. If you don’t fall through your chair, that’s thanks to me.
+
+chi:'Chi ha carica elettrica'
+chi:'Anyone with electric charge'
+
+Lontanissimo, ma più si va lontano e più è debole
+Very, very far, but the farther you go the weaker it gets
+
+Copenaghen, 1820. Hans Christian Ørsted accese una corrente vicino a una bussola, e l’ago si mosse.
+Copenhagen, 1820. Hans Christian Ørsted switched on a current near a compass, and the needle moved.
+
+n:'Forza forte',br:'Forte'
+n:'Strong force',br:'Strong'
+
+mn:'Il gluone',fa:'Incolla i quark dentro i protoni, e tiene stretti protoni e neutroni nel nucleo.'
+mn:'The gluon',fa:'It glues quarks inside protons, and holds protons and neutrons tight in the nucleus.'
+
+Sono la più forte di tutte, ma ho le braccia cortissime: appena fuori dal nucleo non mi sente più nessuno.
+I am the strongest of all, but my arms are very short: just outside the nucleus nobody feels me any more.
+
+chi:'Quark e gluoni',lon:'Solo dentro il nucleo'
+chi:'Quarks and gluons',lon:'Only inside the nucleus'
+
+Osaka, 1935. Hideki Yukawa spiegò che cosa tiene unito il nucleo. Ai quark e ai gluoni si arrivò molto dopo.
+Osaka, 1935. Hideki Yukawa explained what holds the nucleus together. Quarks and gluons came much later.
+
+n:'Forza debole',br:'Debole'
+n:'Weak force',br:'Weak'
+
+mn:'I bosoni W e Z',fa:'Trasforma una particella in un’altra. Così un neutrone diventa protone, e il Sole può brillare.'
+mn:'The W and Z bosons',fa:'It turns one particle into another. That’s how a neutron becomes a proton, and how the Sun can shine.'
+
+Non attiro e non spingo quasi niente. Io trasformo! Agisco di rado, e per questo il Sole dura tanto.
+I hardly pull or push anything. I transform! I act rarely, and that’s why the Sun lasts so long.
+
+Tutti i quark e tutti i leptoni, anche i neutrini
+All quarks and all leptons, even neutrinos
+
+Ancora meno della forza forte
+Even less far than the strong force
+
+Roma, 1934. Enrico Fermi pubblicò la prima teoria di questa forza, partendo dai neutroni che si trasformano.
+Rome, 1934. Enrico Fermi published the first theory of this force, starting from neutrons that transform.
+
+n:'Gravità',br:'Gravità'
+n:'Gravity',br:'Gravity'
+
+Nessuno lo ha mai trovato
+Nobody has ever found it
+
+Attira tutto verso tutto. Tiene te per terra, la Luna attorno alla Terra e la Terra attorno al Sole.
+It pulls everything towards everything. It keeps you on the ground, the Moon around the Earth and the Earth around the Sun.
+
+Sono la più debole dei quattro, ma arrivo dappertutto e non smetto mai di tirare. Per questo comando le stelle e i pianeti.
+I am the weakest of the four, but I reach everywhere and never stop pulling. That’s why I rule stars and planets.
+
+Tutti, anche la luce
+Everyone, even light
+
+1687. Isaac Newton capì che la mela e la Luna cadono per la stessa ragione.
+1687. Isaac Newton showed that the apple and the Moon fall for the same reason.
+
+Sotto lo zoo vive un gigante che sta dappertutto: nelle prese, nelle calamite, nella luce. Scopriamo la sua <b>prima regola</b>.
+Under the zoo lives a giant who is everywhere: in sockets, in magnets, in light. Let’s discover its <b>first rule</b>.
+
+Cariche <b>opposte si attirano</b>. Per questo l’elettrone, che è −, resta vicino al nucleo, che è +.
+<b>Opposite charges attract</b>. That’s why the electron, which is −, stays near the nucleus, which is +.
+
+Cariche <b>uguali si respingono</b>. Due elettroni non vogliono mai stare vicini.
+<b>Equal charges repel</b>. Two electrons never want to be close.
+
+Anche le calamite hanno due lati, Nord e Sud. <b>Lati opposti si attirano</b>.
+Magnets have two sides too, North and South. <b>Opposite sides attract</b>.
+
+<b>Lati uguali si respingono</b>: prova con due calamite vere, sembra che ci sia una molla.
+<b>Equal sides repel</b>: try it with two real magnets, it feels like there’s a spring.
+
+Ecco due cariche elettriche. <b>Che cosa fanno?</b>
+Here are two electric charges. <b>What do they do?</b>
+
+Ecco due calamite. <b>Che cosa fanno?</b>
+Here are two magnets. <b>What do they do?</b>
+
+'Si attirano'
+'They attract'
+
+'Si respingono'
+'They repel'
+
+Guarda bene: è il contrario. 
+Look closely: it’s the opposite. 
+
+Elettricità e calamite sembrano due cose diverse. Ma nel 1820 Ørsted mette una bussola vicino a un filo… <b>Tieni premuto</b> per accendere la corrente.
+Electricity and magnets look like two different things. But in 1820 Ørsted puts a compass near a wire… <b>Press and hold</b> to switch on the current.
+
+'Accendi la corrente'
+'Switch on the current'
+
+L’ago si è girato! La corrente nel filo si comporta come una calamita. <b>Elettricità e magnetismo sono la stessa forza</b>: la forza elettromagnetica.
+The needle turned! The current in the wire behaves like a magnet. <b>Electricity and magnetism are the same force</b>: the electromagnetic force.
+
+Ultima prova. Una graffetta è attirata in su da una <b>calamita piccola</b>, e in giù dalla gravità di <b>tutta la Terra</b>. Chi vince?
+Last test. A paper clip is pulled up by a <b>small magnet</b>, and down by the gravity of <b>the whole Earth</b>. Who wins?
+
+'La calamita','c'
+'The magnet','c'
+
+'La Terra','t'
+'The Earth','t'
+
+(r==='c'?'Sì! ':'Sembra strano, ma vince la calamita! ')+'La forza elettromagnetica è <b>enormemente più forte</b> della gravità.'
+(r==='c'?'Yes! ':'It seems strange, but the magnet wins! ')+'The electromagnetic force is <b>enormously stronger</b> than gravity.'
+
+'Conosci il gigante'
+'Meet the giant'
+
+'Nucleo di elio',m,S*.88
+'Helium nucleus',m,S*.88
+
+Ti ricordi? Le cariche uguali si respingono. Nel nucleo però ci sono tanti <b>protoni</b>, tutti con il +, e stanno <b>vicinissimi</b>. Come fanno?
+Remember? Equal charges repel. But in the nucleus there are lots of <b>protons</b>, all with a +, and they sit <b>very close together</b>. How do they do it?
+
+'Proviamo'
+'Let’s try'
+
+<b>Tieni premuto</b> per avvicinare due protoni. Più sono vicini, più si spingono via: non mollare!
+<b>Press and hold</b> to bring two protons closer. The closer they are, the harder they push away: don’t let go!
+
+'Tieni e spingi'
+'Hold and push'
+
+<b>Clac!</b> Da vicinissimo si è svegliato un altro gigante, più forte della forza elettrica: la <b>forza forte</b>. È la stessa che lega i quark con i [[glu|gluoni]].
+<b>Clack!</b> Up close another giant woke up, stronger than the electric force: the <b>strong force</b>. It’s the same one that binds quarks with [[glu|gluons]].
+
+Due protoni da soli però tremano e si staccano subito. Serve altra colla. <b>Chi aggiungi</b> per tenerli fermi?
+But two protons on their own shake and come apart at once. They need more glue. <b>Who do you add</b> to keep them still?
+
++'Protone','p','chi'
++'Proton','p','chi'
+
++'Neutrone','n','chi'
++'Neutron','n','chi'
+
+Meglio! Il <b>neutrone</b> non ha carica: porta colla e non spinge via nessuno. <b>Aggiungine ancora uno.</b>
+Better! The <b>neutron</b> has no charge: it brings glue and pushes nobody away. <b>Add one more.</b>
+
+Fermissimo! Due protoni e due neutroni: è il nucleo dell’<b>elio</b>, quello dei palloncini.
+Rock solid! Two protons and two neutrons: it’s the nucleus of <b>helium</b>, the gas in balloons.
+
+Un altro protone spinge ancora di più, e rimbalza via. Ci vuole qualcuno <b>senza carica</b>.
+Another proton pushes even harder, and bounces off. You need someone <b>with no charge</b>.
+
+'Fino alla Luna'
+'As far as the Moon'
+
+'Per tutta la stanza'
+'Across the room'
+
+'Solo dentro il nucleo','n'
+'Only inside the nucleus','n'
+
+Se è così forte, perché non la senti mai? <b>Fin dove arriva</b>, secondo te?
+If it’s so strong, why do you never feel it? <b>How far does it reach</b>, do you think?
+
+Se arrivasse così lontano, si incollerebbe tutto! <b>Pensa più piccolo.</b>
+If it reached that far, everything would stick together! <b>Think smaller.</b>
+
+Giusto! È fortissima, ma ha le <b>braccia cortissime</b>. Due protoni la sentono solo quando quasi si toccano.
+Right! It’s super strong, but it has <b>very short arms</b>. Two protons feel it only when they almost touch.
+
+'Antineutrino',S*.8
+'Antineutrino',S*.8
+
+scritta(c,'Elettrone',S*.84
+scritta(c,'Electron',S*.84
+
+'Protone':'Neutrone',m*.8
+'Proton':'Neutron',m*.8
+
+'Questo è un <b>up</b>, ed è tranquillo. Tocca uno dei due <b>down</b>, quelli che tremano.'
+'This is an <b>up</b>, and it’s calm. Tap one of the two <b>downs</b>, the shaking ones.'
+
+Questo è un <b>neutrone</b>: un up e due down. Da solo, fuori da un nucleo, dura in media <b>un quarto d’ora</b>. Poi arriva il gigante trasformista.
+This is a <b>neutron</b>: one up and two downs. Alone, outside a nucleus, it lasts on average <b>a quarter of an hour</b>. Then the shape-shifting giant arrives.
+
+'Fammi vedere'
+'Show me'
+
+Uno dei due <b>down</b> sta per cambiare. <b>Toccalo!</b>
+One of the two <b>downs</b> is about to change. <b>Tap it!</b>
+
+Il down è diventato un <b>up</b>! Per un attimo è uscito un [[bos|bosone]] <b>W</b>, che si è trasformato in un elettrone e un antineutrino.
+The down has become an <b>up</b>! For an instant out came a <b>W</b> [[bos|boson]], which turned into an electron and an antineutrino.
+
+Adesso conta: <b>due up e un down</b>. Che cosa è diventato il neutrone?
+Now count: <b>two ups and one down</b>. What has the neutron become?
+
+[['p','Protone'],['nn','Neutrone'],['e','Elettrone']]
+[['p','Proton'],['nn','Neutron'],['e','Electron']]
+
+Il neutrone ha <b>un</b> up e due down. Qui gli up sono due: <b>chi è?</b>
+The neutron has <b>one</b> up and two downs. Here there are two ups: <b>who is it?</b>
+
+L’elettrone non è fatto di quark. <b>Chi ha due up e un down?</b>
+The electron is not made of quarks. <b>Who has two ups and one down?</b>
+
+Un <b>protone</b>! La forza debole è l’unica che cambia un tipo di quark in un altro. E senza di lei non avremmo il Sole.
+A <b>proton</b>! The weak force is the only one that changes one type of quark into another. And without it we wouldn’t have the Sun.
+
+'Entra nel Sole'
+'Enter the Sun'
+
+Nel cuore del Sole i protoni si scontrano di continuo, e quasi sempre <b>rimbalzano</b>. <b>Tieni premuto</b> e aspetta il trasformista.
+In the heart of the Sun protons keep bumping into each other, and almost always <b>bounce off</b>. <b>Press and hold</b>, and wait for the shape-shifter.
+
+'Tieni e fai scontrare'
+'Hold and bump them'
+
+Eccolo! Un protone è diventato un <b>neutrone</b>, e i due sono rimasti attaccati. Sono usciti anche un positrone e un neutrino.
+There it is! One proton became a <b>neutron</b>, and the two stayed together. A positron and a neutrino came out too.
+
+'E poi?'
+'And then?'
+
+Così comincia la catena che fa <b>brillare il Sole</b>. Succede di rado: in media un protone aspetta <b>miliardi di anni</b>. Per questo il Sole non si consuma in fretta.
+This starts the chain that makes <b>the Sun shine</b>. It happens rarely: on average a proton waits <b>billions of years</b>. That’s why the Sun doesn’t burn out quickly.
+
+<b>Troppo piano:</b> la palla ricade sulla Terra. Aspetta che la freccia arrivi nel <b>verde</b>.
+<b>Too slow:</b> the ball falls back to Earth. Wait until the arrow is in the <b>green</b>.
+
+<b>Troppo forte:</b> la palla scappa lontanissimo. Aspetta che la freccia sia nel <b>verde</b>.
+<b>Too fast:</b> the ball flies far, far away. Wait until the arrow is in the <b>green</b>.
+
+scritta(c,'Martello'
+scritta(c,'Hammer'
+
+scritta(c,'Piuma'
+scritta(c,'Feather'
+
+L’ultimo gigante lo conosci bene: ti tiene per terra. Nel 1971 l’astronauta David Scott, sulla Luna, lasciò cadere insieme <b>un martello e una piuma</b>. Lassù non c’è aria. <b>Chi arriva prima?</b>
+You know the last giant well: it keeps you on the ground. In 1971, on the Moon, the astronaut David Scott dropped <b>a hammer and a feather</b> together. There’s no air up there. <b>Which lands first?</b>
+
+'Il martello','m'
+'The hammer','m'
+
+'La piuma','p'
+'The feather','p'
+
+'Insieme','i'
+'Together','i'
+
+(r==='i'?'Proprio così, <b>insieme</b>! ':'Sorpresa: arrivano <b>insieme</b>! ')+'La gravità fa cadere tutto allo stesso modo. Sulla Terra la piuma è lenta solo perché la frena l’aria.'
+(r==='i'?'That’s it, <b>together</b>! ':'Surprise: they land <b>together</b>! ')+'Gravity makes everything fall in the same way. On Earth the feather is slow only because air holds it back.'
+
+'E la Luna perché non cade?'
+'Why doesn’t the Moon fall?'
+
+Se lo chiese anche Newton, e immaginò un cannone su una montagna altissima. <b>Premi «Spara» quando la freccia è nel verde.</b>
+Newton wondered too, and imagined a cannon on a very high mountain. <b>Press “Fire” when the arrow is in the green.</b>
+
+pulsante('Spara'
+pulsante('Fire'
+
+<b>In orbita!</b> La palla continua a cadere, ma la Terra è rotonda e le curva via da sotto: la manca sempre.
+<b>In orbit!</b> The ball keeps falling, but the Earth is round and curves away beneath it: it always misses.
+
+La <b>Luna</b> fa così: cade sempre attorno alla Terra. La mela, la Luna e tu: <b>è la stessa forza</b>. Ogni gigante ha un messaggero. <b>Chi porta la gravità?</b>
+That’s what the <b>Moon</b> does: it’s always falling around the Earth. The apple, the Moon and you: <b>it’s the same force</b>. Every giant has a messenger. <b>Who carries gravity?</b>
+
+'Il fotone','y'
+'The photon','y'
+
+'Il gluone','g'
+'The gluon','g'
+
+'Nessuno lo sa'
+'Nobody knows'
+
+Il fotone lavora già per la forza elettromagnetica. <b>E allora?</b>
+The photon already works for the electromagnetic force. <b>So who is it?</b>
+
+Il gluone lavora già per la forza forte. <b>E allora?</b>
+The gluon already works for the strong force. <b>So who is it?</b>
+
+Esatto: <b>non lo sa ancora nessuno</b>! Gli hanno già dato un nome, gravitone, ma non l’ha mai visto nessuno. La gravità non sta nemmeno nel Modello Standard.
+Exactly: <b>nobody knows yet</b>! It already has a name, the graviton, but nobody has ever seen it. Gravity isn’t even in the Standard Model.
+
+['Tutte accese','Con le quattro forze al lavoro il Sole brilla, tu stai per terra e gli atomi restano interi.']
+['All switched on','With the four forces at work the Sun shines, you stay on the ground and atoms stay whole.']
+
+['Senza gravità','Niente ti tiene per terra: voli via, e con te l’aria e il mare. Il Sole si allarga e si disperde.']
+['Without gravity','Nothing keeps you on the ground: you fly away, and so do the air and the sea. The Sun swells and scatters.']
+
+['Senza forza elettromagnetica','Gli elettroni scappano e gli atomi si sfasciano. Niente luce, niente sassi, niente te.']
+['Without the electromagnetic force','Electrons run away and atoms fall apart. No light, no stones, no you.']
+
+['Senza forza forte','I nuclei esplodono, e protoni e neutroni si sciolgono in quark. Resta solo l’idrogeno? Nemmeno quello.']
+['Without the strong force','Nuclei burst, and protons and neutrons melt into quarks. Not even hydrogen is left.']
+
+['Senza forza debole','Il Sole non riesce più a trasformare protoni in neutroni, e piano piano si spegne.']
+['Without the weak force','The Sun can no longer turn protons into neutrons, and little by little it goes out.']
+
+k==='0'?'Tutte accese'
+k==='0'?'All on'
+
+<span>Messaggero: $
+<span>Messenger: $
+
+'Rigioca':'Sveglialo'
+'Play again':'Wake it up'
+
+'La calamita','Copenaghen, 1820'
+'The magnet','Copenhagen, 1820'
+
+'Protoni testardi'
+'Stubborn protons'
+
+'Il trasformista','Roma, 1934'
+'The shape-shifter','Rome, 1934'
+
+'Il cannone di Newton'
+'Newton’s cannon'
+
+'Gigante '+id.slice(1):'Missione '+id.slice(1)
+'Giant '+id.slice(1):'Mission '+id.slice(1)
+
+'Occhio curioso'
+'Curious eye'
+
+'Naso da scienza'
+'Nose for science'
+
+'Mente atomica'
+'Atomic mind'
+
+'Cervello quantico'
+'Quantum brain'
+
+'Genio delle particelle'
+'Particle genius'
+
+'Leggenda dello zoo'
+'Legend of the zoo'
+
+n+(n===1?' stella su 3':' stelle su 3'):'da fare'
+n+' of 3 stars':'to do'
+
+<span>Il tuo grado</span>
+<span>Your rank</span>
+
+${tot} stelle su 48${su?`. A ${su[0]} diventi «${su[1]}»`:'. Le hai prese tutte!'}
+${tot} of 48 stars${su?`. At ${su[0]} you become “${su[1]}”`:'. You have them all!'}
+
+'tre stelle, perfetto!'
+'three stars, perfect!'
+
+'due stelle! Con meno errori arrivi a tre.'
+'two stars! Fewer mistakes will get you three.'
+
+'una stella! Rigioca con meno errori per averne di più.'
+'one star! Play again with fewer mistakes to get more.'
+
+'Ogni tappa è un gioco. Meno errori fai, più stelle prendi. Puoi rifarle quando vuoi.'
+'Every stop is a game. The fewer mistakes you make, the more stars you get. Play them again whenever you like.'
+
+'Hai finito il sentiero! Ora puoi rigiocare per prendere tutte le stelle.'
+'You finished the trail! Now you can play again to get all the stars.'
+
+'Inventa la numero 18'
+'Invent number 18'
+
+'Missioni','Segui il sentiero, tappa dopo tappa, e raccogli le stelle.'
+'Missions','Follow the trail, stop by stop, and collect the stars.'
+
+'Forze','I quattro giganti che tengono insieme il mondo.'
+'Forces','The four giants that hold the world together.'
+
+'Scendi nel tunnel dove si scontrano i protoni.'
+'Go down the tunnel where protons collide.'
+
+'Come è nato l’universo, dal primo istante a te.'
+'How the universe was born, from the first instant to you.'
+
+'Costruisci','Dai quark agli atomi, fino all’acqua e ai gatti.'
+'Build','From quarks to atoms, all the way to water and cats.'
+
+'Tabella','Il Modello Standard: tutte le particelle in ordine.'
+'Table','The Standard Model: all the particles in order.'
+
+'Parole','Il dizionario dei fisici, con le figure che si muovono.'
+'Words','The physicists’ dictionary, with pictures that move.'
+
+'Numero 18','Inventa la particella che nessuno ha ancora trovato.'
+'Number 18','Invent the particle nobody has found yet.'
+
+R('Che cosa fa',p.fa)+R('Messaggero',p.mn)+R('Chi la sente',p.chi)+R('Fin dove arriva',p.lon)+R('Scoperta',p.sto)
+R('What it does',p.fa)+R('Messenger',p.mn)+R('Who feels it',p.chi)+R('How far it reaches',p.lon)+R('Discovery',p.sto)
+
+${nuova?F?'Svegliato!':'Portala allo zoo':'Chiudi'}
+${nuova?F?'It’s awake!':'Take it to the zoo':'Close'}
+
+'La numero 18 tocca a te':pr==='m1'?'Prima missione'
+'Number 18 is up to you':pr==='m1'?'First mission'
+
+', gigante da svegliare'
+', a giant to wake up'
+
+n:'Forza elettro
+n:'Electro
+
+magnetica',br:'Elettromagnetica'
+magnetic force',br:'Electromagnetic'
+
+['Leptone','Elettrone, muone, tau e i tre neutrini. Non sentono la forza forte.']
+['Lepton','Electron, muon, tau and the three neutrinos. They do not feel the strong force.']
+
+FIRME={e:['Elettrone'
+FIRME={e:['Electron'
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
