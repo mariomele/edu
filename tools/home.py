@@ -241,15 +241,14 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('cipolla', 'Do you help others, cheat them or hurt yourself? Four squares to see who gains.'),
    ('candor', 'Turn on your camera and answer the questions. Candor watches what changes in your face.')])}
 
-# two descriptions for each game: for the child (a hook) and for the parent (subject, then what is learned and why)
-TESTI = {'it': dict(chi='Le descrizioni sono', bimbi='Per bambini', grandi='Per genitori',
-   su=('Apri una scatola e vedi che cosa succede.', 'Ogni gioco parte da un’idea vera: un esperimento, una scoperta, un libro. Qui trovi che cosa si impara e perché.'), G={
+# two descriptions for each game: the hook everyone sees and, behind the button, the one for the parent (subject, then what is learned and why)
+TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', su='Ogni gioco parte da un’idea vera: un esperimento, una scoperta, un libro. Le proporzioni fra gioco e teoria sono una stima indicativa.', G={
    'elementi': ('L’elio fa volare i palloncini, il ferro nasce nelle stelle. E gli altri 116 elementi?',
       'Chimica e fisica', 'La tavola periodica si esplora per famiglie, temperatura e anno di scoperta, poi si costruiscono molecole e si guarda dentro gli atomi. Chi ci ha giocato ritrova a scuola simboli che conosce già.'),
    'particelle': ('Se tagli una mela in pezzi sempre più piccoli, alla fine che cosa trovi? Vai a scoprirlo allo zoo.',
       'Fisica delle particelle', 'Le 17 particelle del Modello Standard, le forze della natura e il lavoro del CERN, una missione alla volta. Si capisce di che cosa è fatta la materia e come si studia ciò che nessuno può vedere.'),
    'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?',
-      'Storia della scrittura', 'Il bambino ridisegna i segni e li mette in fila, dagli Egizi a oggi. Scopre che l’alfabeto è un’invenzione passata da un popolo all’altro. Pensato dai 6 ai 10 anni, con una voce che legge.'),
+      'Storia della scrittura', 'Il bambino ridisegna i segni e li mette in fila, dagli Egizi a oggi. Scopre che l’alfabeto è un’invenzione passata da un popolo all’altro.'),
    'bias': ('Quattro bancarelle truccate e un Professore molto furbo. Scommetti che ci caschi?',
       'Come sbaglia il pensiero', 'Prima si cade nel trucco, poi si scopre perché: un numero sentito per caso che sposta le stime, i soldi già spesi che spingono a continuare. Dagli studi di Daniel Kahneman. Chi conosce questi errori impara a fermarsi prima di decidere.'),
    'ariely': ('Gilda la Gazza ha un trucco a ogni piano. Riesci a uscire senza farti fregare?',
@@ -257,7 +256,7 @@ TESTI = {'it': dict(chi='Le descrizioni sono', bimbi='Per bambini', grandi='Per 
    'linguaggio': ('Un pappagallo dirige un giornale. Cambia una parola sola e la notizia diventa un’altra!',
       'Leggere con spirito critico', 'Una parola può cambiare il ricordo di un incidente, una frase ripetuta sembra più vera. Si provano esperimenti famosi, come quello di Loftus e Palmer, per imparare a leggere titoli e notizie senza farsi guidare.'),
    'troll': ('I troll si nascondono nei commenti. Scopri il loro trucco e attaccali nell’album!',
-      'Discutere bene', 'Ogni troll è una fallacia, cioè un ragionamento che sembra giusto e non lo è, come attaccare la persona invece dell’idea. Si impara a riconoscerla, a darle un nome e a rispondere con calma. Un percorso per la primaria, uno per medie e superiori.'),
+      'Discutere bene', 'Ogni troll è una fallacia, cioè un ragionamento che sembra giusto e non lo è, come attaccare la persona invece dell’idea. Si impara a riconoscerla, a darle un nome e a rispondere con calma.'),
    'mathgames': ('Punti, dadi e quadretti: sfida un amico o il computer. C’è un modo per vincere sempre?',
       'Logica e probabilità', 'Tredici giochi di strategia abituano a pensare alla mossa dopo e a cercare la regola nascosta. Altri sei, da soli, mostrano dove l’intuito sbaglia: grafici che ingannano, coincidenze, numeri che raddoppiano.'),
    'nash': ('Condividi o arraffi? Attento: anche l’altro sta pensando a che cosa farai tu.',
@@ -270,14 +269,13 @@ TESTI = {'it': dict(chi='Le descrizioni sono', bimbi='Per bambini', grandi='Per 
       'Non fidarsi troppo delle macchine', 'La fotocamera misura quanto cambiano viso e voce, ma su «bugia o verità» il verdetto è sempre «non si può dire». Si capisce che misurare non è sapere. Le riprese restano sul dispositivo. Meglio usarlo insieme.'),
    'mac': ('Scacchi che si picchiano, dodici strani sfidanti al bar e una fuga a colpi di spada.',
       'Strategia e vecchi computer', 'Gli scacchi hanno le regole vere e allenano a prevedere le mosse. Gli altri due chiedono riflessi e tempismo. È lo svago della collana, e mostra com’erano i giochi di fine anni ’80, fatti solo di punti neri e bianchi.')}),
- 'en': dict(chi='The descriptions are', bimbi='For kids', grandi='For parents',
-   su=('Open a box and see what happens.', 'Every game starts from a real idea: an experiment, a discovery, a book. Here is what kids learn, and why.'), G={
+ 'en': dict(grandi='For parents: what they learn', su='Every game starts from a real idea: an experiment, a discovery, a book. The balance of play and theory is a rough estimate.', G={
    'elementi': ('Helium lifts balloons, iron is born in stars. What about the other 116 elements?',
       'Chemistry and physics', 'Kids explore the periodic table by family, temperature and year of discovery, then build molecules and look inside atoms. Later, at school, the symbols are already familiar.'),
    'particelle': ('If you cut an apple into smaller and smaller pieces, what do you find in the end? Ask at the zoo.',
       'Particle physics', 'The 17 particles of the Standard Model, the forces of nature and the work of CERN, one mission at a time. Kids learn what matter is made of and how we study what nobody can see.'),
    'alphabet': ('The A was once an ox head. What about the first letter of your name?',
-      'The history of writing', 'Children redraw the signs and put them in order, from Egypt to today. They find out that the alphabet is an invention handed from one people to another. Made for ages 6 to 10, with a voice that reads aloud.'),
+      'The history of writing', 'Children redraw the signs and put them in order, from Egypt to today. They find out that the alphabet is an invention handed from one people to another.'),
    'bias': ('Four rigged booths and a very sly Professor. Bet you will fall for it?',
       'How thinking goes wrong', 'First you fall for the trick, then you see why: a number heard by chance that shifts your guess, money already spent that pushes you on. From the work of Daniel Kahneman. Knowing these mistakes helps you stop before you decide.'),
    'ariely': ('Gilda the Magpie has a trick on every floor. Can you get out without being fooled?',
@@ -299,13 +297,50 @@ TESTI = {'it': dict(chi='Le descrizioni sono', bimbi='Per bambini', grandi='Per 
    'mac': ('Chess pieces that punch, twelve odd challengers at the bar and a sword-fighting escape.',
       'Strategy and old computers', 'The chess follows the real rules and trains kids to plan ahead. The other two need reflexes and timing. This is the light-hearted one, and it shows what games looked like in the late ’80s, made only of black and white dots.')})}
 
+# the parent's card: play out of 10 (the rest is theory, our estimate), reading 1-3, then for whom, how long, what it trains.
+# ages and minutes only where the game itself states them
+SCHEDE = {'it': dict(v=('Gioco', 'Teoria', 'Da leggere', 'Per chi', 'Si gioca', 'Allena'), l=('poco', 'il giusto', 'parecchio'), voce='con voce che legge', G={
+   'elementi': (5, 2, 'ragazzi e adulti curiosi', 'da soli, quando si vuole', 'memoria, curiosità, causa ed effetto'),
+   'particelle': (6, 2, 'bambini e adulti curiosi', 'da soli, a missioni', 'osservazione, tempismo, pazienza'),
+   'alphabet': (5, 1, 'bambini dai 6 ai 10 anni', 'da soli, 10–15 minuti', 'scrittura, memoria, confronto'),
+   'bias': (5, 3, 'ragazzi e adulti curiosi', 'da soli, una bancarella alla volta', 'dubbio, autocontrollo'),
+   'ariely': (5, 3, 'ragazzi e adulti curiosi', 'da soli, un piano alla volta', 'confronto dei prezzi, scelta'),
+   'linguaggio': (4, 3, 'ragazzi e adulti curiosi', 'da soli, una pagina alla volta', 'lettura attenta, memoria'),
+   'troll': (6, 3, 'ragazzi dagli 8 ai 13 anni, più un percorso fino alle superiori', 'da soli o in classe', 'ragionamento, calma, parole giuste'),
+   'mathgames': (7, 2, 'chi ama le sfide', 'da soli o in due, 3–20 minuti', 'strategia, calcolo, stima'),
+   'nash': (5, 2, 'bambini e ragazzi', 'da soli, a livelli', 'previsione, collaborazione'),
+   'cipolla': (6, 2, 'bambini', 'da soli, a storie', 'empatia, scelta, responsabilità'),
+   'bit': (8, 2, 'tre livelli: fino a 8, fino a 16 e dai 16 anni', 'da soli, da 30 minuti a 3 ore', 'pianificazione, grandi numeri'),
+   'candor': (5, 1, 'ragazzi e adulti curiosi', 'da soli o in due: uno risponde, l’altro osserva', 'osservazione, dubbio'),
+   'mac': (9, 1, 'tutti', 'da soli; gli scacchi anche in due', 'strategia, riflessi')}),
+ 'en': dict(v=('Play', 'Theory', 'Reading', 'For', 'Played', 'Trains'), l=('a little', 'some', 'quite a lot'), voce='with a voice that reads', G={
+   'elementi': (5, 2, 'kids and curious adults', 'alone, at any pace', 'memory, curiosity, cause and effect'),
+   'particelle': (6, 2, 'children and curious adults', 'alone, in missions', 'observation, timing, patience'),
+   'alphabet': (5, 1, 'children aged 6 to 10', 'alone, 10–15 minutes', 'writing, memory, comparison'),
+   'bias': (5, 3, 'kids and curious adults', 'alone, one booth at a time', 'doubt, self-control'),
+   'ariely': (5, 3, 'kids and curious adults', 'alone, one floor at a time', 'comparing prices, choosing'),
+   'linguaggio': (4, 3, 'kids and curious adults', 'alone, one page at a time', 'careful reading, memory'),
+   'troll': (6, 3, 'kids aged 8 to 13', 'alone or together', 'reasoning, calm, the right words'),
+   'mathgames': (7, 2, 'anyone who loves a challenge', 'alone or in two, 3–20 minutes', 'strategy, arithmetic, estimation'),
+   'nash': (5, 2, 'children and teens', 'alone, in levels', 'prediction, cooperation'),
+   'cipolla': (6, 2, 'children', 'alone, story by story', 'empathy, choice, responsibility'),
+   'bit': (8, 2, 'three levels: up to 8, up to 16 and over 16', 'alone, from 30 minutes to 3 hours', 'planning, big numbers'),
+   'candor': (5, 1, 'kids and curious adults', 'alone or in two: one answers, one watches', 'observation, doubt'),
+   'mac': (9, 1, 'everyone', 'alone; chess also in two', 'strategy, reflexes')})}
+VOCE = ('alphabet', 'particelle', 'cipolla')  # these read the text aloud
+
+def scheda(t, k):
+    c = SCHEDE[t['lang']]; v = c['v']; g, n, chi, come, cosa = c['G'][k]
+    leggi = f'<span class="libri" aria-hidden="true">{"<i class=si></i>" * n}{"<i></i>" * (3 - n)}</span>{c["l"][n-1]}' + (f', {c["voce"]}' if k in VOCE else '')
+    righe = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in zip(v[2:], (leggi, chi, come, cosa)))
+    return (f'<div class="scheda"><div class="quanto"><span>{v[0]} {g}</span><span>{v[1]} {10-g}</span></div><div class="bilancia" aria-hidden="true">{"<i></i>" * g}{"<i class=te></i>" * (10 - g)}</div><dl>{righe}</dl></div>')
+
 def scelta(t):
     v = TESTI[t['lang']]
-    return (f'<div class="chi-legge"><fieldset><legend>{v["chi"]}</legend><label><input type="radio" name="chi" id="bimbi" checked><span>{v["bimbi"]}</span></label><label><input type="radio" name="chi" id="grandi"><span>{v["grandi"]}</span></label></fieldset>'
-            f'<p class="bimbo">{v["su"][0]}</p><p class="adulto">{v["su"][1]}</p></div><script>{CHI}</script>\n')
+    return (f'<div class="chi-legge"><label><input type="checkbox" role="switch" id="grandi"><span>{v["grandi"]}</span></label><p class="adulto">{v["su"]}</p></div><script>{CHI}</script>\n')
 
 # the choice is remembered; it runs before the shelves are drawn, so nothing flashes
-CHI = "{const g=document.getElementById('grandi');try{g.checked=localStorage.eduChi=='grandi'}catch{}document.querySelector('.chi-legge').addEventListener('change',()=>{try{localStorage.eduChi=g.checked?'grandi':'bimbi'}catch{}})}"
+CHI = "{const g=document.getElementById('grandi');try{g.checked=localStorage.eduChi=='grandi'}catch{}g.onchange=()=>{try{localStorage.eduChi=g.checked?'grandi':''}catch{}}}"
 
 # how to put the site on the phone's home screen: button names as in Apple's and Chrome's own help pages
 SEGNI = {'share': '<path d="M12 15V3M8 7l4-4 4 4M7 10H5v11h14V10h-2"/>', 'add': '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>', 'ok': '<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'dots': '<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="4"/>', 'globe': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18M12 3c-6 6-6 12 0 18"/>', 'down': '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>'}
@@ -379,14 +414,21 @@ h3{font:600 21px/1.15 var(--display);letter-spacing:-.02em;margin:0 0 4px;text-w
 h3 a{color:inherit;text-decoration:none}h3 a::after{content:"";position:absolute;inset:0;z-index:2;border-radius:12px}
 h3 a:focus-visible{outline:none}h3 a:focus-visible::after{outline:3px solid var(--focus);outline-offset:6px}
 .txt p{margin:0;color:var(--soft);font-size:17px;max-width:34ch;text-wrap:pretty}
-.txt .adulto{font-size:16px;max-width:38ch}.adulto b{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}
-/* who is reading: one radio pair swaps every description, with no script needed */
-.adulto,body:has(#grandi:checked) .bimbo{display:none}body:has(#grandi:checked) .adulto{display:block}
+.adulto b{display:block;font-weight:600;color:var(--ink);margin-bottom:4px}.txt .adulto p{font-size:16px;max-width:38ch}
+/* one checkbox swaps every description, with no script needed */
+.adulto,body:has(#grandi:checked) .breve{display:none}body:has(#grandi:checked) .adulto{display:block}
 .chi-legge{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:48px}.chi-legge p{margin:0;flex:1 1 320px;max-width:56ch;color:var(--soft);text-wrap:pretty}
-fieldset{display:flex;margin:0;padding:4px;border:0;border-radius:99px;background:var(--night);color:var(--paper)}legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-fieldset span{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;font-weight:600;color:var(--paper);white-space:nowrap;transition:background-color .15s,color .15s}
-fieldset input:checked+span{background:var(--saffron);color:var(--ink)}fieldset input:focus-visible+span{outline:3px solid var(--focus);outline-offset:6px}
+.chi-legge label{position:relative;cursor:pointer}.chi-legge input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chi-legge span{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 20px 8px 12px;border-radius:99px;background:var(--night);color:var(--paper);font-weight:600;line-height:1.2;transition:background-color .15s,color .15s}
+.chi-legge span::before{content:"";flex:none;width:44px;height:26px;border-radius:99px;background:radial-gradient(circle at 13px 50%,var(--night) 8px,transparent 9px) var(--paper)}
+.chi-legge label:hover span{background:var(--focus-i)}.chi-legge input:checked+span{background:var(--saffron);color:var(--ink)}
+.chi-legge input:checked+span::before{background:radial-gradient(circle at 31px 50%,var(--saffron) 8px,transparent 9px) var(--ink)}.chi-legge input:focus-visible+span{outline:3px solid var(--focus);outline-offset:4px}
+/* the parent's card: cards on one shelf start on the same line */
+body:has(#grandi:checked) :is(.txt,.txt .adulto){display:contents}body:has(#grandi:checked) .row{row-gap:0}body:has(#grandi:checked) .game{grid-row:span 4;grid-template-rows:subgrid;row-gap:0}body:has(#grandi:checked) .game h3{padding-top:36px}
+.scheda{padding:16px 0 24px;font-size:15px;line-height:1.35}.quanto{display:flex;justify-content:space-between;font-weight:600}
+.bilancia{display:flex;gap:3px;margin:6px 0 12px}.bilancia i{flex:1;height:14px;border-radius:3px;background:var(--saffron)}.bilancia .te{background:var(--focus-i)}
+dl{margin:0}dl div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;font-weight:500}
+.libri{display:inline-flex;gap:3px;margin-right:8px}.libri i{width:10px;height:10px;border-radius:50%;border:2px solid var(--focus-i)}.libri .si{background:var(--focus-i)}
 .it-only{font:500 16px var(--text);color:var(--soft)}
 @media(hover:hover){.game:hover .box{transform:translateY(-8px) rotate(-1.2deg)}.game:hover h3 a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}}
 .game:active .box{transform:none}
@@ -412,12 +454,12 @@ footer img{display:block;width:100%;height:auto;margin-top:40px;order:-1}
 .game{grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto;gap:16px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}.game::before{display:none}
 .box{border-radius:12px}.txt{padding:0}h3{font-size:19px}.txt p{font-size:16px;line-height:1.35}
 .chi-legge{margin-bottom:32px}.chi-legge p{flex-basis:100%}
-/* the long text gets the full width, under cover and title */
-body:has(#grandi:checked) .txt{display:contents}body:has(#grandi:checked) .game{gap:12px 16px;padding:20px 0}.txt .adulto{grid-column:1/-1;max-width:none;line-height:1.45}
+/* text and card get the full width, under cover and title */
+body:has(#grandi:checked) .game{grid-row:auto;grid-template-rows:none;gap:12px 16px;padding:24px 0}body:has(#grandi:checked) .game h3{padding:0}.txt .adulto>*{grid-column:1/-1}.txt .adulto p{max-width:none;line-height:1.45}.scheda{padding:0}
 .installa{padding:48px 0}.installa .in{grid-template-columns:minmax(0,1fr)}.perche{grid-template-columns:72px minmax(0,1fr);gap:16px}.perche img{width:72px;height:72px;border-radius:16px}
 footer .in{grid-template-columns:minmax(0,1fr);padding-top:48px}footer img{margin-top:0;order:0}}
 @media(max-width:360px){.logo{gap:8px;font-size:18px}.logo img{width:36px;height:36px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,.pill,.pup,.invito,.gioca,fieldset span{transition:none}.game:hover .box{transform:none}}"""
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,.pill,.pup,.invito,.gioca,.chi-legge span{transition:none}.game:hover .box{transform:none}}"""
 
 # the pupils look at the pointer (or at the last touch)
 OCCHI = "if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const m=document.querySelector('.emme'),p=[...m.querySelectorAll('.pup')];addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),k=1322/r.width;p.forEach(c=>{const x=(e.clientX-r.x)*k-(+c.getAttribute('cx')-34),y=(e.clientY-r.y)*k-300,d=Math.hypot(x,y)||1,q=Math.min(60,d/6);c.style.transform=`translate(${x/d*q-34}px,${y/d*q}px)`})},{passive:true})}"
@@ -429,7 +471,7 @@ def page(t):
         href, name, cov = games[k]
         bimbo, tema, adulto = TESTI[t['lang']]['G'][k]
         return (f'<li class="game"><div class="box">{cov(t)}</div><div class="txt"><h3><a href="{b}{href}">{html.escape(name)}</a>{t["it_only"] if k == "mathgames" else ""}</h3>'
-                f'<p class="bimbo">{html.escape(bimbo)}</p><p class="adulto"><b>{html.escape(tema)}</b> {html.escape(adulto)}</p></div></li>\n')
+                f'<p class="breve">{html.escape(bimbo)}</p><div class="adulto"><p><b>{html.escape(tema)}</b> {html.escape(adulto)}</p>{scheda(t, k)}</div></div></li>\n')
     shelves = ''.join(f'<section class="shelf" id="{i}" aria-labelledby="h-{i}"><h2 id="h-{i}">{name}</h2>\n<ul class="row{" four" if len(ks) == 4 else ""}">\n{"".join(map(card, ks))}</ul></section>\n'
                       for i, name, ks in t['S'])
     jump = ''.join(f'<a class="pill" href="#{i}">{name}</a>' for i, name, _ in t['S']) + f'<a class="pill app" href="#app">{INSTALLA[t["lang"]]["pill"]}</a>'
@@ -488,7 +530,7 @@ def og(t):
 if __name__ == '__main__':
     # every game is on one shelf, in both languages
     for t in T.values():
-        assert sorted(k for *_, ks in t['S'] for k in ks) == sorted(g[0].split('/')[0] for g in t['P']) == sorted(k for k, _ in INVITI[t['lang']]['G']) == sorted(TESTI[t['lang']]['G'])
+        assert sorted(k for *_, ks in t['S'] for k in ks) == sorted(g[0].split('/')[0] for g in t['P']) == sorted(k for k, _ in INVITI[t['lang']]['G']) == sorted(TESTI[t['lang']]['G']) == sorted(SCHEDE[t['lang']]['G'])
     (ROOT / 'en').mkdir(exist_ok=True)
     (ROOT / 'favicon.svg').write_text(icona(340))
     (ROOT / 'manifest.webmanifest').write_text(manifesto(T['it']))
