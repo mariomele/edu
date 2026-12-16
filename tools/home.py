@@ -135,6 +135,21 @@ def cover_elementi(t):
             '<g transform="translate(306 248)" fill="none" stroke-width="5"><ellipse rx="44" ry="15" stroke="#3cc7f5"/><ellipse rx="44" ry="15" stroke="#ff74c4" transform="rotate(60)"/><ellipse rx="44" ry="15" stroke="#ffd84d" transform="rotate(-60)"/></g>'
             '<circle cx="306" cy="248" r="10" fill="#ff6b5a"/></svg>')
 
+def cover_particelle(t):
+    # a collision seen from the front: detector rings, three sprays of tracks and one muon getting out
+    import math
+    P = lambda r, a: f'{200 + r*math.cos(a):.1f} {150 + r*math.sin(a):.1f}'
+    ring = lambda r, w, n: f'<circle cx="200" cy="150" r="{r}" stroke-width="{w}" stroke-dasharray="{math.tau*r/n*.86:.2f} {math.tau*r/n*.14:.2f}"/>'
+    track = lambda a, b, r, col: f'<path d="M200 150Q{P(r*.55, a)} {P(r, a + b)}" stroke="{col}"/>'
+    jets = ''
+    for a in (2.5, 4.1, .55):
+        jets += ''.join(track(a + d, b, 74 + 5*i, ('#ff7a00', '#00a0b8')[i % 2]) for i, (d, b) in enumerate([(-.2, -.1), (-.1, .14), (0, -.06), (.1, .12), (.2, -.12)]))
+        jets += f'<path d="M{P(104, a - .28)}A104 104 0 0 1 {P(104, a + .28)}" stroke="#ff7a00" stroke-width="20" stroke-linecap="butt"/>'
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#e7e3d8"/><circle cx="200" cy="150" r="64" fill="#d9d5c8"/>'
+            f'<g fill="none" stroke="#d3cec0">{ring(78, 12, 40)}{ring(104, 20, 40)}{ring(128, 7, 40)}{ring(142, 7, 40)}</g>'
+            f'<g fill="none" stroke-width="3.5" stroke-linecap="round" style="mix-blend-mode:multiply">{jets}{track(5.5, .3, 152, "#00a0b8")}</g>'
+            '<circle cx="200" cy="150" r="5" fill="#17130f"/></svg>')
+
 def cover_scacchi(t):
     # a 1-bit desktop window with the board in perspective and a knight in front
     P = lambda u, v: (200 + (u - 4) * 225 / (6 + v), 1680 / (6 + v) - 20)
@@ -172,6 +187,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('troll/', 'Acchiappatroll', 'Un album di figurine contro i trucchi dei commenti: uomo di paglia, ad personam, falso dilemma. Impari il nome, li costruisci e li smonti in chat.', ['13 figurine', 'Officina', '8-13 anni'], cover_troll),
       ('candor/', 'Candor', 'Accendi la fotocamera o scegli un video: Candor impara com’è di solito un viso e mostra ogni cambiamento. Bugia o verità? Non si può dire, e ti spiega perché.', ['Fotocamera o video', 'Viso e voce', 'Niente bugie inventate'], cover_candor),
       ('elementi/', 'Il Gioco degli Elementi', 'Tutti i 118 elementi come personaggi: esplora la tavola, trova chi parla negli indizi, guarda gli atomi in 3D, accendi una stella e guida un reattore.', ['118 elementi', 'Orbitali 3D', 'Fusione e fissione'], cover_elementi),
+      ('particelle/', 'Il Gioco delle Particelle', 'Accendi l’acceleratore, fai scontrare la materia e leggi le tracce: dieci missioni per trovare i 17 pezzi dell’universo, fino al bosone di Higgs.', ['17 particelle', '10 missioni', 'Modello Standard'], cover_particelle),
       ('mac/', 'Sala Giochi 1-bit', 'Tre giochi in bianco e nero come sui primi computer: scacchi che combattono, air hockey al bar e una fuga a colpi di spada.', ['Scacchi', 'Air hockey', 'Spade'], cover_scacchi)]),
  'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
@@ -189,6 +205,7 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('troll/en/', 'Troll Catcher', 'A sticker album against the tricks in comments: straw man, ad hominem, false dilemma. Learn their names, build them and take them apart in a chat.', ['13 stickers', 'Workshop', 'Ages 8-13'], cover_troll),
       ('candor/en/', 'Candor', 'Turn on the camera or pick a video: Candor learns how a face usually looks and shows every change. Lie or truth? No one can tell, and it explains why.', ['Camera or video', 'Face and voice', 'No made-up lies'], cover_candor),
       ('elementi/en/', 'The Elements Game', 'All 118 elements as characters: explore the table, find who is speaking in the clues, see atoms in 3D, light up a star and run a reactor.', ['118 elements', '3D orbitals', 'Fusion and fission'], cover_elementi),
+      ('particelle/en/', 'The Particle Game', 'Switch on the accelerator, smash matter together and read the tracks: ten missions to find the 17 pieces of the universe, up to the Higgs boson.', ['17 particles', '10 missions', 'Standard Model'], cover_particelle),
       ('mac/?lang=en', '1-bit Game Room', 'Three black-and-white games as on the first computers: fighting chess, air hockey at the bar and a sword-fighting escape.', ['Chess', 'Air hockey', 'Swords'], cover_scacchi)]),
 }
 

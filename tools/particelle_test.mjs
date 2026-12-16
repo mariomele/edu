@@ -1,0 +1,25 @@
+// Prova della fisica del Gioco delle Particelle: node tools/particelle_test.mjs
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../particelle/index.html',import.meta.url),'utf8');
+const src=html.split('/*LOGICA')[1].split('/*FINE LOGICA*/')[0];
+const L=new Function('/*LOGICA'+src+';return{somma,scontro,CACCE,daSigla,MUONI,HIGGS,MAXN,caricaTre,posto,LIBERI,gap}')();
+// le spinte di lato fanno sempre pari, neutrini compresi
+const pari=ev=>{const[x,y]=L.somma(ev);assert(Math.hypot(x,y)<1e-6)};
+for(const[id,c]of Object.entries(L.CACCE))for(let i=0;i<400;i++){
+ for(const s of c.si){const ev=L.daSigla(s);pari(ev);assert(c.ok(ev),`${id}: ${s} doveva andare bene`)}
+ for(const s of c.no){const ev=L.daSigla(s);pari(ev);assert(!c.ok(ev),`${id}: ${s} non doveva andare bene`)}
+}
+for(const l of L.LIBERI)for(let i=0;i<200;i++)pari(L.daSigla(l[1]));
+// il neutrino esce dalla parte opposta alla somma delle altre spinte
+for(const t of['e','mj','xj'])for(let i=0;i<400;i++){const ev=L.scontro([...t],1),n=ev.find(o=>o.k==='n'),[x,y]=L.somma(ev.filter(o=>o!==n));assert(L.gap(n.a,Math.atan2(-y,-x))<1e-6)}
+// con abbastanza scontri le montagne superano 5 sigma, la pianura quasi mai
+const N=L.MAXN;for(const f of[L.MUONI,L.HIGGS]){let pia=0,prove=0;
+ for(let t=0;t<150;t++){const g=f();g.aggiungi(N);
+  for(const p of g.picchi)assert(Math.max(...[-1,0,1].map(d=>g.sigma(g.u(p.m)+d/g.n)))>5,`${p.id} sotto 5 sigma`);
+  for(let i=0;i<g.n;i++){const x=(i+.5)/g.n;if(g.picchi.every(p=>Math.abs(x-g.u(p.m))*g.n>6)){prove++;if(g.sigma(x)>5)pia++}}}
+ assert(pia/prove<.001,`troppe montagne false: ${pia}/${prove}`)}
+assert.deepEqual(['uud','udd','uuu','ddd'].map(L.caricaTre),[1,0,2,-1]);
+const P={1:[1,1],2:[18,1],5:[13,2],26:[8,4],57:[3,8],71:[17,8],72:[4,6],79:[11,6],86:[18,6],118:[18,7]};
+for(const z in P)assert.deepEqual(L.posto(+z),P[z],'elemento '+z);
+assert.equal(new Set(Array.from({length:118},(_,i)=>L.posto(i+1).join())).size,118);
+console.log('fisica a posto');
