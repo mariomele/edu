@@ -107,8 +107,9 @@ const unP=(sx,sy)=>{const d=(NY-HY)/Math.max(1,sy-HY);return[(sx-CX)*d/NW,(d-1)/
 function layout(){PORT=innerWidth<innerHeight&&location.hash!=='#og';
   W=PORT?360:512;H=PORT?Math.round(Math.max(520,Math.min(680,W*(innerHeight-8)/(innerWidth-8)))):342;
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}document.body.style.setProperty('--ar',W/H);g.lineJoin='round';
-  CX=W/2;NW=PORT?318:440;NY=H-(PORT?126:46);const fT=PORT?190:150, // sotto resta margine: i gesti del telefono partono dal bordo basso
-  q=1/dep(TL);HY=(fT-NY*q)/(1-q);FAR=P(0,TL)[1];FS2=1;}
+  CX=W/2;NW=PORT?318:440;NY=H-(PORT?126:46);/* sotto resta margine: i gesti del telefono partono dal bordo basso */const fT=PORT?Math.max(180,Math.round(NY-NW*.82)):150, // in verticale il tavolo è profondo poco meno di quanto è largo
+  
+  q=1/dep(TL);HY=(fT-NY*q)/(1-q);FAR=fT;FS2=PORT?Math.min(1.45,(FAR-72)/118):1;}
 layout();addEventListener('resize',layout);
 const PANEL=()=>PORT?38:H; // altezza del fianco davanti
 // pulsanti sul fianco del tavolo: musica ed effetti si accendono e spengono a parte
@@ -365,7 +366,7 @@ function drawHand(x,y){const f=FOES[foe],id=f.id;
 function drawBubble(){if(!bubble)return;g.font=FONT;const txt=(q,x,y)=>{g.fillText(q,x,y);g.fillText(q,x+.5,y);}; // due passate: le lettere sottili non spariscono in 1-bit
   const bx=Math.round(CX+ai.x*AX()),len=q=>Math.ceil(g.measureText(q).width),L=[bubble.t];
   if(PORT){ // in verticale sta sopra la testa, in una riga
-    const w=len(L[0])+18,x=Math.round(Math.max(5,Math.min(W-5-w,bx-w/2))),y=42;g.fillStyle='#fff';g.beginPath();g.roundRect(x,y,w,20,9);g.fill();g.stroke();
+    const w=len(L[0])+18,x=Math.round(Math.max(5,Math.min(W-5-w,bx-w/2))),y=Math.max(42,Math.round(FAR-118*FS2-32));g.fillStyle='#fff';g.beginPath();g.roundRect(x,y,w,20,9);g.fill();g.stroke();
     poly([bx-5,y+20,bx+5,y+20,bx,y+30],'w');g.fillStyle='#fff';g.fillRect(bx-4,y+17,8,4);g.fillStyle='#000';txt(L[0],x+9,y+14);return;}
   if(len(L[0])>150){const ws=L[0].split(' ');let a='';while(len(a+ws[0])<len(L[0])/2+8&&ws.length>1)a+=ws.shift()+' ';L[0]=a;L[1]=ws.join(' ');} // in orizzontale sta accanto, a capo se è lunga
   const w=Math.max(...L.map(len))+18,h=6+L.length*14,right=bx+40+w<W-6,x=right?bx+40:Math.max(6,bx-40-w),y=84;
@@ -376,17 +377,17 @@ function scene(){
   const hand=P(ai.x,ai.y);const sh=foeDraw(hand);
   table();
   // braccio dell'avversario sulla racchetta
-  const top=[hand[0],hand[1]-hand[2]*.06],el=[(sh[0]+top[0])/2+(sh[0]<top[0]?6:-6),(sh[1]+top[1])/2-8];limb(sh[0],sh[1],el[0],el[1],FOES[foe].aw,FOES[foe].arm);
-  const objs=[{y:ai.y,f:()=>{const k=mallet(ai,true);limb(el[0],el[1],k[0],k[1]-3,FOES[foe].aw-1,FOES[foe].arm);drawHand(k[0],k[1]);}},
+  const top=[hand[0],hand[1]-hand[2]*.06],el=[(sh[0]+top[0])/2+(sh[0]<top[0]?6:-6),(sh[1]+top[1])/2-8];limb(sh[0],sh[1],el[0],el[1],FOES[foe].aw*FS2,FOES[foe].arm);
+  const objs=[{y:ai.y,f:()=>{const k=mallet(ai,true);limb(el[0],el[1],k[0],k[1]-3,FOES[foe].aw*FS2-1,FOES[foe].arm);drawHand(k[0],k[1]);}},
     {y:pk.y,f:()=>{if(pk.y>-RK*1.4&&pk.y<TL+RK*1.4){const v=Math.hypot(pk.vx,pk.vy);
       if(v>1.1)for(let i=3;i>=1;i--){const q=P(pk.x-pk.vx*i*.022,pk.y-pk.vy*i*.022),rx=RK*q[2];ell(q[0],q[1],rx*(1-i*.15),rx*.55/dep(pk.y)*(1-i*.15),i>1?'l':'q',1);} // scia quando va forte
       cyl(pk.x,pk.y,RK,.012,'k','m');}}},{y:me.y,f:()=>mallet(me,false)}];
   objs.sort((a,b)=>b.y-a.y).forEach(o=>o.f());
   for(const s of sparks){g.fillStyle='#000';g.fillRect(s.x-1,s.y-1,3,3);}
-  if(flash>0){g.font='bold 40px Geneva, Verdana, sans-serif';g.textAlign='center';g.lineWidth=7;g.strokeStyle='#fff';const y=210-(1.2-flash)*20;
+  if(flash>0){g.font='bold 40px Geneva, Verdana, sans-serif';g.textAlign='center';g.lineWidth=7;g.strokeStyle='#fff';const y=FAR+60-(1.2-flash)*20;
     g.strokeText(t('goal'),CX,y);g.fillStyle='#000';g.fillText(t('goal'),CX,y);g.textAlign='left';g.lineWidth=1.5;g.strokeStyle='#000';}
   else if(serveT>0&&!over){g.font='bold 14px Geneva, Verdana, sans-serif';g.textAlign='center';g.fillStyle='#fff';const w=g.measureText(t('ready')).width+16;
-    g.fillRect(CX-w/2,200,w,20);g.strokeRect(CX-w/2+.5,200.5,w-1,19);g.fillStyle='#000';g.fillText(t('ready'),CX,215);g.textAlign='left';}
+    g.fillRect(CX-w/2,FAR+50,w,20);g.strokeRect(CX-w/2+.5,(FAR+50|0)+.5,w-1,19);g.fillStyle='#000';g.fillText(t('ready'),CX,FAR+65);g.textAlign='left';}
   drawBubble();
 }
 
