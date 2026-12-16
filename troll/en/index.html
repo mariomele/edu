@@ -688,7 +688,7 @@ const TRUCE=[[PUP,'I was scared there’d be no room left to play ball.'],[ME,'T
 console.assert(EXP.length===6&&EXP.every(t=>LAB[t.id]&&REAL[t.id]&&ART[LAB[t.id][2][2]])&&TWIN.every(x=>by[x[2]]&&new Set([x[0],x[3][0],x[4][0]]).size===3)&&DUO.every(d=>new Set(d[4]).size===6&&d[4].every(x=>by[x]))&&BOSS.every(b=>by[b[2]]&&b[3].length===3),'livelli 2 e 3');
 
 /* ---------- stato ---------- */
-const KEY='troll1';const blank=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss});let S=blank(),fresh='';
+const KEY='troll1';const blank=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss,r:{...s?.r},rev:{...s?.rev}});let S=blank(),fresh='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const pass=i=>(S.quiz[i]||0)>=4;
 const full=i=>P[i].t.every(id=>S.got[id]);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Acchiappatroll</title>
 <meta name="claude:search" content="Gioco educativo per bambini e ragazzi sulle fallacie logiche nei commenti social: uomo di paglia, ad personam, ad hominem, falso dilemma, china scivolosa e altre. Si trova il trucco in un commento, si impara il nome vero, si sceglie la risposta che lo smonta; poi in officina se ne costruisce uno e nella prova finale si smascherano intere conversazioni. Grafica da album di adesivi rosa e lime.">
-<meta name="description" content="Un album di figurine per imparare a riconoscere e smontare i trucchi logici nei commenti: uomo di paglia, ad personam, falso dilemma e altri sedici. Per ragazzi dagli 8 ai 13 anni.">
+<meta name="description" content="Un album di figurine per imparare a riconoscere e smontare i trucchi logici nei commenti: uomo di paglia, ad personam, falso dilemma e altri sedici. Per la primaria, con un percorso per medie e superiori e una modalità per la classe.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/troll/">
@@ -218,6 +218,24 @@ footer a{text-underline-offset:.2em;font-weight:700}
 .levels .lv1{background:var(--color-band-ink)}.levels .lv2{background:var(--color-accent-2)}.levels .lv3{background:var(--color-accent);color:var(--color-accent-ink)}
 .levels [aria-current]{rotate:-2deg;outline:3px solid var(--color-ink);outline-offset:2px}
 .levels [aria-current]:focus-visible{outline:5px solid var(--color-focus)}
+
+/* percorso ragazzi: lo stesso album, su vinile scuro */
+:root[data-lv="r"]{color-scheme:dark}
+.who{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-bottom:var(--space-lg)}
+.who a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--space-md);border-radius:var(--radius-pill);box-shadow:inset 0 0 0 2px var(--color-rule);font-weight:700;text-decoration:none}
+.who a:hover{background:var(--color-paper-2)}.who a[aria-current]{background:var(--color-ink);color:var(--color-paper);box-shadow:none}
+.swap .plain.plain{background:var(--color-paper-2);color:var(--color-ink)}
+
+/* ripasso, lezione in classe, mazzo da stampare */
+.page.wide{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:center;justify-content:space-between}.page.wide .stack{gap:var(--space-2xs)}
+.intro{margin-bottom:var(--space-xl)}.notes+.intro{margin-top:var(--space-2xl)}.intro .row{gap:var(--space-lg)}
+ul.opts{list-style:none;margin:0;padding:0}li.opt{cursor:default;display:flex;align-items:center}li.opt:hover{translate:none}
+.lim .say{font-size:var(--text-section);line-height:1.25}.lim .opt{font-size:var(--text-lg)}
+.score{margin:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm)}.score div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-sm);padding:var(--space-xs) var(--space-md);border-radius:var(--radius-card);background:var(--color-accent);color:var(--color-accent-ink);font-weight:700}.score div+div{background:var(--color-accent-2);color:var(--color-art)}.score dd{margin:0;font-family:var(--font-display);font-size:var(--text-section);font-weight:400}
+.team{width:auto;min-width:8em;text-align:center}
+.deck{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:var(--space-md)}
+.deck li{display:grid;gap:var(--space-xs);align-content:start;justify-items:center;text-align:center;padding:var(--space-md);border:var(--rule-bar) dashed var(--color-rule);border-radius:var(--radius-card);background:var(--color-card);break-inside:avoid;min-width:0}.deck svg{width:110px}.deck p{font-size:var(--text-sm);line-height:1.35}.deck h3{font-size:var(--text-sm);line-height:1.2}
+@media print{:root[data-lv]{color-scheme:light}body{background:none}.top,footer,.noprint{display:none!important}.wrap{padding:0;max-width:none}.deck{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.deck li{border-radius:0;border-style:solid;padding:var(--space-sm)}.deck svg{width:88px}}
 
 /* raggi dietro le figurine, occhi che seguono il dito */
 .open{isolation:isolate}.levels,.album{position:relative;z-index:1}
@@ -688,12 +706,12 @@ const TRUCE=[[PUP,'Avevo paura di non avere più spazio per giocare a palla.'],[
 console.assert(EXP.length===6&&EXP.every(t=>LAB[t.id]&&REAL[t.id]&&ART[LAB[t.id][2][2]])&&TWIN.every(x=>by[x[2]]&&new Set([x[0],x[3][0],x[4][0]]).size===3)&&DUO.every(d=>new Set(d[4]).size===6&&d[4].every(x=>by[x]))&&BOSS.every(b=>by[b[2]]&&b[3].length===3),'livelli 2 e 3');
 
 /* ---------- stato ---------- */
-const KEY='troll1';const blank=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss});let S=blank(),fresh='';
+const KEY='troll1';const blank=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss,r:{...s?.r},rev:{...s?.rev}});let S=blank(),fresh='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const pass=i=>(S.quiz[i]||0)>=4;
 const full=i=>P[i].t.every(id=>S.got[id]);
 const LVN=['','Cacciatore','Esperto','Maestro'];
-let L=1;const home=(l=L)=>l>1?'livello-'+l:'album';
+let L=1;const home=(l=L)=>l==='r'?'ragazzi':l>1?'livello-'+l:'album';
 const isExp=id=>EXP.some(t=>t.id===id);
 const basic=P.slice(0,4);
 const allPass=()=>basic.every((_,i)=>pass(i));
@@ -754,12 +772,12 @@ function album(){
  3:()=>`<section class="page trial"><div class="duet" aria-hidden="true">${st('nessuno')}${st('linguaccia')}</div><div class="stack"><h2>Gemelli</h2><p>Due risposte quasi uguali: una è onesta, l’altra è un trucco.</p><a class="btn" href="#gemelli">${S.twin==null?'Gioca':`Rigioca, ${S.twin} su 8`}</a></div></section>
  <section class="page trial"><div class="duet over" aria-hidden="true">${st('gallo')}${st('aringa')}</div><div class="stack"><h2>Doppio trucco</h2><p>Un commento solo, due troll dentro. Trovali tutti e due.</p><a class="btn" href="#doppi">${S.duo==null?'Gioca':`Rigioca, ${S.duo} su 12`}</a></div></section>
  <section class="page exam duelcard"><div class="stack"><h2>Il duello</h2><p>Il Trollone cambia trucco a ogni messaggio. Smontali uno per uno e scopri chi c’è sotto.</p>${duelOpen()?`<a class="btn ${S.boss==null?'go':''}" href="#duello">${S.boss==null?'Sfida il Trollone':'Rifai il duello'}</a>`:'<p class="soft">Si apre dopo Gemelli e Doppio trucco.</p>'}${S.boss==null?'':'<a class="btn" href="#maestro">Diploma da Maestro</a>'}</div><div class="scene solo ${S.boss==null?'':'free'}" aria-hidden="true"><span class="st">${bossArt()}</span></div></section>`};
- main.innerHTML=`<div class="wrap">
+ main.innerHTML=`<div class="wrap">${who()}
  <nav class="levels" aria-label="Livelli">${[1,2,3].map(l=>{const[a,b]=count(l);return `<a class="lv${l}" href="#${home(l)}" ${l===L?'aria-current="page"':''}><b>${l}</b><span>${LVN[l]}<small>${a} su ${b}</small></span></a>`}).join('')}</nav>
  <section class="open"><div class="stack"><h1>${h}</h1><p class="big">${p}</p><a class="btn go" href="#${nx.h}">${nx.t}</a>
   ${L===1&&n?`<p class="soft">Hai attaccato ${n} figurin${n>1?'e':'a'} su 12.</p>`:''}</div>
   <div class="scene ${L===3?'solo':''}" aria-hidden="true">${L===3?`<span class="st">${bossArt()}</span>`:trio.map(x=>st(x)).join('')}<div class="say hot">${yell}</div></div></section>
- <div class="album">${body[L]()}</div></div>`;
+ <div class="album">${ripassoCard()}${body[L]()}</div></div>`;
  cards();
  const nw=$('.slot.new')||(fresh&&$('.last'));fresh='';
  if(nw){nw.scrollIntoView({block:'center'});setTimeout(party,450)}else scrollTo(0,0);
@@ -780,6 +798,7 @@ const names=(id,n)=>shuffle([id,...shuffle(T.filter(t=>t.id!==id&&t.id!=='sapien
 // pulsante appena comparso: azione, fuoco e bene in vista
 const tap=(b,f)=>{b.onclick=f;b.focus({preventScroll:true});b.scrollIntoView({block:'nearest'})};
 
+const mark=n=>$$('.steps li').forEach((l,i)=>{l.className=i<n?'ok':i===n?'on':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
 /* ---------- caccia: trova, smonta, attacca ---------- */
 function hunt(id){
  const t=by[id],[pw,pt]=t.post;
@@ -789,8 +808,7 @@ function hunt(id){
   <div id="more" class="chat" aria-live="polite"></div>
   <div class="heat"><span>Litigiometro</span><i aria-hidden="true"></i><span aria-live="polite"></span></div></section>
  <section class="side"><div class="stack" id="side"></div></section></div></div>`;
- const side=$('#side'),more=$('#more'),H=$('.heat'),steps=$$('.steps li');
- const step=n=>steps.forEach((l,i)=>{l.className=i<n?'ok':i===n?'on':'';i===n?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
+ const side=$('#side'),more=$('#more'),H=$('.heat'),step=mark;
  heat(H,2);step(0);
  side.innerHTML=`<h1 style="font-size:var(--text-section)">Dove scatta il trucco?</h1><p>${t.who} ha scritto tre frasi. Due sono oneste. Tocca quella dove si nasconde il troll.</p><p class="hint" id="hint" aria-live="polite"></p>`;
  $$('.seg').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;
@@ -807,9 +825,9 @@ function hunt(id){
   $$('.opt',side).forEach(b=>b.onclick=()=>verdict(+b.dataset.r));focusOn($('h2',side),true)};
  const verdict=i=>{const[txt,k,why,w2,t2]=order[i],ok=k==='ok',me=id==='sapientone'?'Tu':pw;
   more.innerHTML=msg(me,txt,ok?'cool':'',0)+msg(w2,t2,k==='fuoco'?'hot':'',1);heat(H,ok?1:k==='fuoco'?3:2);
-  if(ok){step(2);S.got[id]=1;save();
+  if(ok){step(2);S.got[id]=1;seen(id,1);
    side.innerHTML=`<div class="torn">${st(id)}${st(id)}</div><h2>Troll smontato!</h2><p>${why}</p><p class="ready">Frase pronta, da tenere in tasca <q>${t.say}</q></p><div id="name" class="stack" style="width:100%"><h3>Scrivi l’etichetta: qual è il suo nome vero?</h3><div class="opts">${names(id,3)}</div></div>`;
-   $$('#name .opt').forEach(b=>b.onclick=()=>{if(b.dataset.o!==id){b.disabled=true;b.classList.add('no');return}
+   $$('#name .opt').forEach(b=>b.onclick=()=>{if(b.dataset.o!==id){b.disabled=true;b.classList.add('no');seen(id,0);return}
     $('#name').innerHTML=`<p><strong>${REAL[id]}.</strong> Etichetta giusta!</p><button type="button" class="btn go">Attacca la figurina</button>`;tap($('#name .btn'),()=>{fresh=id;location.hash=home()})})}
   else{bad.add(i);
    side.innerHTML=`<h2>${k==='fuoco'?'La chat prende fuoco.':'Il troll se la ride.'}</h2><p>${why}</p><button type="button" class="btn go">Prova un’altra risposta</button>`;
@@ -830,19 +848,19 @@ function finish(box,ok,n,win,h,p,ids,again){
 
 /* ---------- sfida: cinque commenti, anche onesti ---------- */
 function quiz(p){
- const D=P[p];let k=0,ok=0;
+ const D=P[p];let k=0,ok=0,vuoto=0;
  main.innerHTML=`<div class="wrap"><div id="q"></div></div>`;const box=$('#q');
  const ask=()=>{const[w1,a,w2,b,ans,why,op]=D.q[k],o=op||[...D.t,'nessuno'];
   box.innerHTML=`<div class="hunt"><section class="chat" aria-label="Chat"><p class="where">Sfida ${D.n}, commento ${k+1} di 5</p>${msg(w1,a,'',0)}${msg(w2,b,'',1)}</section>
   <section class="side"><div class="stack"><h1 style="font-size:var(--text-section)">Che troll c’è nel commento di ${w2}?</h1><p>Attenzione: a volte non c’è nessun troll.</p>
   <div class="opts quad">${o.map(x=>`<button type="button" class="opt" data-o="${x}">${art(x)}<span>${x==='nessuno'?'Nessun troll':by[x].n+`<small>${REAL[x]}</small>`}</span></button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div></div></section></div>`;
-  $$('.opt',box).forEach(b=>b.onclick=()=>{const good=b.dataset.o===ans;ok+=good;
+  $$('.opt',box).forEach(b=>b.onclick=()=>{const good=b.dataset.o===ans;ok+=good;if(ans==='nessuno')vuoto+=!good;else seen(ans,good);
    $$('.opt',box).forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add('yes')});if(!good)b.classList.add('no');
    $('#why').innerHTML=`<p><strong>${good?'Giusto!':ans==='nessuno'?'Qui non c’era nessun troll.':'Era '+by[ans].a+', cioè '+REAL[ans].toLowerCase()+'.'}</strong> ${why}</p><button type="button" class="btn go">${k<4?'Prossimo commento':'Vedi il risultato'}</button>`;
    const n=$('#why .btn');n.onclick=()=>{k++;k<5?ask():end()};n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})});
   scrollTo(0,0);focusOn($('h1',box))};
  const end=()=>{S.quiz[p]=Math.max(S.quiz[p]||0,ok);save();
-  finish(box,ok,5,ok>=4,ok>=4?'Sfida superata!':'Ci sei quasi.',ok>=4?'Hai riconosciuto i trucchi, e anche chi parlava onestamente.':'Servono 4 risposte giuste. Guarda di nuovo le figurine, poi riprova.',D.t,()=>quiz(p))};
+  finish(box,ok,5,ok>=4,ok>=4?'Sfida superata!':'Ci sei quasi.',vuoto?'Hai accusato un messaggio onesto. Prima di dire «troll», cerca se c’è un motivo vero.'+(ok>=4?'':' Servono 4 risposte giuste.'):ok>=4?'Hai riconosciuto i trucchi, e anche chi parlava onestamente.':'Servono 4 risposte giuste. Guarda di nuovo le figurine, poi riprova.',D.t,()=>quiz(p))};
  ask();return $('h1',box);
 }
 
@@ -873,7 +891,7 @@ function lab(p){
 
 /* ---------- prova finale: trova, nomina, rispondi ---------- */
 function talk(c){
- const D=TALK[c],R={t:4,n:0,r:0,miss:[]};let left=4;
+ const D=TALK[c],R={t:4,n:0,r:0,miss:[]};let left=4,vuoto=0;
  main.innerHTML=`<div class="wrap"><div class="hunt"><section class="chat" aria-label="Chat"><p class="where">${D.n}. Tocca i quattro messaggi con un trucco.</p>${D.m.map(([w,t],i)=>msg(w,`<button type="button" class="seg" data-m="${i}">${t}</button>`)).join('')}</section><section class="side stay"><div class="stack" id="side"></div></section></div></div>`;
  const side=$('#side'),small=()=>innerWidth<=860;
  const look=n=>{side.innerHTML=`<h1 style="font-size:var(--text-section)">${left===4?'Quattro trucchi, quattro messaggi onesti':left>1?`Ancora ${left} trucchi`:'Ancora un trucco'}</h1><p>Tocca un messaggio dove si nasconde un trucco.</p><p class="hint" aria-live="polite">${n||''}</p>`};
@@ -881,10 +899,10 @@ function talk(c){
  const show=()=>{focusOn($('h2',side));if(small())glide(side.closest('.side'))};
  const note=(b,t)=>{b.insertAdjacentHTML('afterend','<p class="note"></p>');b.nextElementSibling.textContent=t};
  $$('.seg').forEach(b=>b.onclick=()=>{const m=D.m[b.dataset.m];b.dataset.done=1;
-  if(!m[3]){R.t=Math.max(0,R.t-1);b.disabled=true;b.classList.add('fine');note(b,'Onesto. '+m[2]);look('Quel messaggio era onesto. Cerca ancora.');return}
+  if(!m[3]){vuoto++;R.t=Math.max(0,R.t-1);b.disabled=true;b.classList.add('fine');note(b,'Onesto. '+m[2]);look('Quel messaggio era onesto. Cerca ancora.');return}
   b.classList.add('trick');lock(true);name(b,m)});
  const name=(b,m)=>{const id=m[2];side.innerHTML=`<h2>Trovato! Qual è il nome vero?</h2><p>«${m[1]}»</p><div class="opts">${names(id,4)}</div><div id="why" class="stack" aria-live="polite"></div>`;
-  $$('.opt',side).forEach(o=>o.onclick=()=>{const good=o.dataset.o===id;R.n+=good;if(!good)R.miss.push(id);
+  $$('.opt',side).forEach(o=>o.onclick=()=>{const good=o.dataset.o===id;R.n+=good;seen(id,good);if(!good)R.miss.push(id);
    $$('.opt',side).forEach(x=>{x.disabled=true;if(x.dataset.o===id)x.classList.add('yes')});if(!good)o.classList.add('no');
    $('#why').innerHTML=`<p><strong>${good?'Giusto!':'Era '+REAL[id].toLowerCase()+'.'}</strong> ${by[id].why}</p><button type="button" class="btn go">Adesso rispondi</button>`;tap($('#why .btn'),()=>answer(b,m))});show()};
  const answer=(b,m)=>{const id=m[2],good=m[3][0];side.innerHTML=`<h2>Che cosa rispondi a ${m[0]}?</h2><p>«${m[1]}»</p><div class="opts">${shuffle(m[3]).map(t=>`<button type="button" class="opt">${t}</button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div>`;
@@ -893,7 +911,7 @@ function talk(c){
    $('#why').innerHTML=`<p><strong>${ok?'Smontato!':'Meglio quella in verde.'}</strong> ${by[id].move}</p><button type="button" class="btn go">${left?'Cerca il prossimo':'Vedi il risultato'}</button>`;
    tap($('#why .btn'),()=>{if(!left)return end();lock(false);look();if(small())scrollTo(0,0);focusOn($('h1',side))})});show()};
  const end=()=>{const old=S.talk[c],sum=x=>x.t+x.n+x.r;if(!old||sum(R)>=sum(old))S.talk[c]=R;save();const nx=next();
-  main.innerHTML=`<div class="wrap stack"><h1>Conversazione smascherata</h1><p class="big">${D.n}: ecco com’è andata.</p>${skills(R,4)}${review(R.miss)}<div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><button type="button" class="btn" id="again">Rigioca questa</button></div></div>`;
+  main.innerHTML=`<div class="wrap stack"><h1>Conversazione smascherata</h1><p class="big">${D.n}: ecco com’è andata.</p>${skills(R,4)}<p>${vuoto?`Messaggi onesti accusati: <strong>${vuoto} su 4</strong>. Ogni accusa a vuoto toglie un punto a «Trovare».`:'Nessun messaggio onesto accusato.'}</p>${review(R.miss)}<div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><button type="button" class="btn" id="again">Rigioca questa</button></div></div>`;
   $('#again').onclick=()=>talk(c);cards();scrollTo(0,0);focusOn($('h1',main))};
  look();scrollTo(0,0);return $('h1',side);
 }
@@ -915,7 +933,7 @@ function twins(){
  const ask=()=>{const[w,post,id,trick,fair,why]=TWIN[k];
   box.innerHTML=`<div class="stack"><p class="where">Gemelli, coppia ${k+1} di ${n}</p><h1 style="font-size:var(--text-section)">Quale risposta è il trucco?</h1><div class="chat">${msg(w,post)}</div>
   <div class="pair">${shuffle([[...trick,1],[...fair,0]]).map(([w,t,bad],i)=>msg(w,`<button type="button" class="seg" data-bad="${bad}">${t}</button>`,'',i)).join('')}</div><div id="why" class="stack" aria-live="polite"></div></div>`;
-  $$('.seg',box).forEach(b=>b.onclick=()=>{const good=b.dataset.bad==='1';ok+=good;
+  $$('.seg',box).forEach(b=>b.onclick=()=>{const good=b.dataset.bad==='1';ok+=good;seen(id,good);
    $$('.seg',box).forEach(x=>{x.disabled=true;const bad=x.dataset.bad==='1';x.classList.add(bad?'trick':'true');if(bad)x.closest('.say').insertAdjacentHTML('beforeend',`<span class="peek">${st(id)}</span>`)});
    $('#why').innerHTML=`<p class="big"><strong>${good?'Giusto!':'Quella era onesta.'}</strong> Il trucco è: ${REAL[id].toLowerCase()}. ${why}</p><button type="button" class="btn go">${k<n-1?'Prossima coppia':'Vedi il risultato'}</button>`;
    tap($('#why .btn'),()=>{k++;k<n?ask():end()})});
@@ -936,7 +954,7 @@ function duos(){
    const on=all.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.dataset.o);
    $('#left').textContent=on.length?'Ne manca uno. Per cambiare idea, toccalo di nuovo.':'Scegline due.';
    if(on.length<2)return;
-   const hit=on.filter(x=>right.includes(x)).length;ok+=hit;$('#left').textContent='';
+   const hit=on.filter(x=>right.includes(x)).length;ok+=hit;right.forEach(x=>seen(x,on.includes(x)));$('#left').textContent='';
    all.forEach(x=>{x.disabled=true;if(right.includes(x.dataset.o))x.classList.add('yes');else if(on.includes(x.dataset.o))x.classList.add('no')});
    $('#why').innerHTML=`<p><strong>${['Erano altri due.','Uno su due.','Tutti e due!'][hit]}</strong> ${why}</p><button type="button" class="btn go">${k<n-1?'Prossimo commento':'Vedi il risultato'}</button>`;
    tap($('#why .btn'),()=>{k++;k<n?ask():end()})});
@@ -985,6 +1003,279 @@ function master(){
  if(ok)party();scrollTo(0,0);return $('h1',main);
 }
 
+/* ---------- percorso ragazzi (medie e superiori): trova, spiega, riscrivi ---------- */
+/* CASI: idea = che cosa fa il trucco; segs = frasi del commento; no = perché le altre frasi sono oneste; why = [spiegazione, replica], la prima è giusta; fair = riscrittura onesta */
+const CASI={
+linguaccia:{idea:'Colpisce chi parla invece di quello che dice.',where:'Commenti sotto il video di una partita',
+ post:['Giada','Tre giornate di squalifica sono giuste: il fallo era da dietro e la palla era lontana.'],who:'Elia',
+ segs:['Ho rivisto l’azione due volte.','Il contatto c’è, su questo hai ragione.','La palla però era a un metro, non così lontana.','E comunque da come ne parli si capisce che una partita vera non l’hai mai giocata.','Per falli così di solito danno una giornata, quindi tre mi sembrano troppe.'],bad:3,
+ no:['Dice come si è fatto un’idea. Nessun trucco.','Qui le dà ragione su un punto. È il contrario di un trucco.','Contesta un fatto, e basta rivedere il video per controllare.','','Non è d’accordo, ma porta un confronto che si può verificare.'],
+ why:[['Anche chi non ha mai giocato può vedere se un fallo è da dietro. La frase non dice niente sull’azione.','Esatto. Se togli quella frase, sulla squalifica non si perde nessuna informazione.'],
+  ['È una frase maleducata, e chi è maleducato ha torto.','Il tono non decide chi ha ragione: si può essere sgarbati e avere ragione. Il difetto è un altro.'],
+  ['Elia non può sapere se Giada ha mai giocato.','E se lo sapesse? Anche se fosse vero, il fallo resterebbe uguale. Cerca un difetto che vale comunque.']],
+ fair:'Il contatto c’è, ma la palla era vicina e per falli così di solito danno una giornata. Per questo tre mi sembrano troppe.',
+ ask:'La tua versione parla solo dell’azione, e tiene il motivo più forte di Elia?',say:'Mettiamo che non abbia mai giocato. Il fallo era da dietro o no?'},
+specchio:{idea:'Usa quello che hai fatto tu per scartare quello che proponi.',where:'Gruppo di classe',
+ post:['Samir','Nel gruppo dei compiti basta audio, per favore. Ogni volta ci metto dieci minuti a trovare una pagina.'],who:'Zoe',
+ segs:['Capisco, succede anche a me.','Alcuni audio però servono, per esempio quando si spiega un esercizio.','Il più lungo della settimana, quattro minuti, è tuo.','Finché li mandi anche tu, questa proposta non sta in piedi.','Al limite scriviamo il numero di pagina sotto ogni audio.'],bad:3,
+ no:['Riconosce il problema. Nessun trucco.','Fa un’obiezione sulla proposta, con un esempio.','Ci sei vicino, ma questo è solo un fatto e può essere vero. Il salto arriva quando diventa un motivo per dire no.','','È una controproposta, e anche utile.'],
+ why:[['Se la proposta è buona, resta buona anche se Samir è il primo a non seguirla.','Esatto. Samir può essere incoerente e avere ragione nello stesso momento.'],
+  ['Non è vero che l’audio più lungo è di Samir.','Potrebbe essere verissimo. Il problema è che cosa Zoe ne ricava.'],
+  ['Non si può mai parlare di chi fa una proposta.','A volte si può: se chi consiglia un prodotto è pagato per farlo, saperlo conta. Qui invece l’audio di Samir non rende la regola peggiore.']],
+ fair:'Gli audio che spiegano un esercizio servono. Teniamoli, ma scriviamo sotto il numero di pagina, così si ritrova tutto.',
+ ask:'La tua versione giudica la proposta, senza usare l’audio di Samir?',say:'Hai ragione, l’ho fatto anch’io. La proposta in sé ti convince?'},
+paglia:{idea:'Cambia la tua frase in una più facile da attaccare.',where:'Commenti sul giornalino della scuola',
+ post:['Amina','Durante le verifiche i telefoni dovrebbero stare spenti, nello zaino.'],who:'Leo',
+ segs:['Sono d’accordo che chi copia rovina il lavoro di tutti.','C’è chi lo tiene acceso perché aspetta una chiamata da casa.','E poi non capisco perché la scuola debba vietare la tecnologia, quando fuori la usano tutti.','L’anno scorso un mio compagno ha dovuto spiegare i suoi motivi davanti alla classe.','Metterli sulla cattedra in silenzioso secondo me basterebbe.'],bad:2,
+ no:['Parte da un punto in comune. Nessun trucco.','È un caso concreto, e riguarda proprio i telefoni spenti.','','È un esempio di un effetto della regola. Uno solo, ma pertinente.','È un’alternativa precisa, che si può discutere.'],
+ why:[['Amina parla di telefoni e di verifiche. Il divieto di tecnologia lo ha aggiunto Leo, ed è più facile da criticare.','Esatto. Per accorgertene rileggi sempre la frase di partenza.'],
+  ['Non è vero che fuori la tecnologia la usano tutti.','Attenzione: se discuti su quel «tutti» stai già difendendo una cosa che Amina non ha detto. Il fantoccio funziona così.'],
+  ['È un’esagerazione, ed esagerare è sempre scorretto.','Per scherzo si può, se si capisce che è uno scherzo. Qui l’esagerazione prende il posto della frase vera.']],
+ fair:'Lontani sì, spenti no: chi aspetta una chiamata da casa deve poterla ricevere. Li mettiamo in silenzioso sulla cattedra?',
+ ask:'La tua versione risponde a quello che Amina ha scritto davvero?',say:'Non ho detto questo. Ho detto: durante le verifiche.'}};
+const TRE=Object.keys(CASI);
+/* MISTI: [chi, post, chi, commento, trucco o 'nessuno', perché] */
+const MISTI=[
+ ['Nina','La seconda stagione è peggio: i personaggi cambiano carattere senza motivo.','Teo','Lo dici perché ti piace fare quella a cui non va mai bene niente.','linguaccia','Spiega il giudizio di Nina con il suo carattere. Sui personaggi non dice niente.'],
+ ['Leo','Questi auricolari sono i migliori sotto i cinquanta euro, prendeteli.','Amina','Nel video c’è scritto che ti hanno pagato per provarli. Hai un confronto con altri modelli?','nessuno','Parla di Leo, ma è pertinente: chi è pagato può avere un motivo per esagerare. E Amina chiede una prova, non scarta il consiglio.'],
+ ['Zoe','In mensa vorrei un giorno a settimana senza carne.','Samir','Decidere che cosa devono mangiare gli altri per tutta la vita non mi sembra giusto.','paglia','Un giorno in mensa è diventato «tutta la vita».'],
+ ['Giada','Stare sui video fino all’una rovina il sonno.','Elia','Detto da una che ieri alle due era online.','specchio','Può essere vero, ma il sonno si rovina lo stesso, anche a Giada.'],
+ ['Samir','Ho fatto il conto: la gita costa 40 euro a testa.','Nina','È sbagliato, hai contato il pullman due volte. Rileggi prima di mandare.','nessuno','È una risposta secca, ma dice dov’è l’errore. Brusco non vuol dire scorretto.'],
+ ['Teo','Il capitano dovremmo votarlo noi, non sceglierlo l’allenatore.','Zoe','Quindi per te l’allenatore è inutile. Complimenti per il rispetto.','paglia','Teo parla di una decisione sola. Che l’allenatore sia inutile lo ha scritto Zoe.'],
+ ['Amina','Quella notizia è falsa: la foto è di dieci anni fa.','Leo','L’anno scorso hai condiviso una bufala anche tu, e adesso ci fai lezione?','specchio','La bufala di un anno fa non cambia la data di questa foto.'],
+ ['Elia','Il pezzo nuovo è copiato da una canzone degli anni Ottanta.','Giada','Le ho ascoltate di fila: il ritmo è quasi uguale, la melodia no. «Copiato» per me è troppo.','nessuno','Contesta l’accusa con un confronto che chiunque può rifare.'],
+ ['Nina','Per me la protagonista non doveva perdonarlo.','Samir','Si vede che non hai mai avuto una storia.','linguaccia','La vita di Nina non c’entra con la scelta della protagonista.'],
+ ['Zoe','Ho tolto gli zuccheri e mi è passato il mal di testa: fatelo tutti.','Leo','Sono contento per te, ma è un caso solo. Prima di consigliarlo a tutti sentirei un medico.','nessuno','Riconosce quello che è successo a Zoe e indica il limite: un caso solo.']];
+/* PARTI: [scelta, commenti che ti danno ragione [chi, testo, trucco o '', perché], l'argomento migliore degli altri (il primo è giusto)] */
+const PARTI=[
+ ['Toglierli',[
+  ['Nina','Il weekend serve a recuperare: se dormo di più, il lunedì seguo meglio.','','È un motivo, e si può controllare.'],
+  ['Samir','La prof dice che servono, ma poi le verifiche ce le riporta dopo tre settimane.','specchio','Il ritardo della prof è un problema, però non dice se i compiti servono.'],
+  ['Leo','Chi li vuole tenere è gente che il sabato non sa che cosa fare.','linguaccia','Descrive chi la pensa in un altro modo, non i compiti.'],
+  ['Giada','Chi ha le gare la domenica si ritrova sempre con più lavoro degli altri.','','Indica un effetto preciso, su persone precise.'],
+  ['Amina','In pratica ci vogliono sui libri ventiquattro ore su ventiquattro.','paglia','Nessuno ha chiesto questo. È solo più facile dire di no.']],
+  ['Rivedere le cose dopo un giorno o due aiuta a ricordarle.','Si sono sempre dati.','Chi non li vuole è pigro.']],
+ ['Tenerli',[
+  ['Elia','Rivedere le cose dopo un giorno o due aiuta a ricordarle.','','È un motivo, e si può controllare.'],
+  ['Zoe','Chi li vuole togliere ha solo voglia di stare sul divano.','linguaccia','Descrive chi la pensa in un altro modo, non i compiti.'],
+  ['Samir','Nel weekend scelgo io quando farli. Durante la settimana non posso.','','È un vantaggio concreto, anche se non vale per tutti.'],
+  ['Teo','Senza compiti tanto vale dire che studiare non serve più.','paglia','Toglierli nel weekend è diventato «studiare non serve».'],
+  ['Leo','Nina si lamenta che sono troppi, e poi passa il sabato a guardare serie.','specchio','Il sabato di Nina non dice se i compiti sono troppi.']],
+  ['Chi la domenica ha una gara o aiuta in casa si ritrova con più lavoro degli altri.','I compiti non piacciono a nessuno.','I prof li danno per dispetto.']]];
+console.assert(TRE.every(id=>{const c=CASI[id];return by[id]&&c.segs.length===c.no.length&&c.no.every((x,i)=>!x===(i===c.bad))&&c.why.length===3})&&MISTI.every(m=>m[4]==='nessuno'||CASI[m[4]])&&PARTI.every(p=>p[1].length===5&&p[1].every(m=>!m[2]||CASI[m[2]])&&p[1].filter(m=>!m[2]).length===2),'percorso ragazzi');
+
+const who=()=>`<nav class="who" aria-label="Percorso"><a href="#album" ${L==='r'?'':'aria-current="page"'}>Primaria</a><a href="#ragazzi" ${L==='r'?'aria-current="page"':''}>Medie e superiori</a></nav>`;
+const rnext=()=>{const id=TRE.find(id=>!S.r[id]);
+ return id?{h:'ragazzi-'+id,t:(id===TRE[0]?'Comincia: ':'Prossimo: ')+REAL[id].toLowerCase()}:!S.r.misti?{h:'ragazzi-misti',t:'Prova a distinguerli'}:S.r.parte==null?{h:'ragazzi-parte',t:'Adesso tocca alla tua parte'}:{h:'ragazzi',t:'Torna all’inizio'}};
+function teens(){
+ const nx=rnext();
+ main.innerHTML=`<div class="wrap">${who()}
+ <section class="open"><div class="stack"><h1>Ti convince o ti sta fregando?</h1><p class="big">Tre trucchi che trovi in quasi ogni discussione online. Impara a vederli, a spiegare perché non reggono e a non usarli.</p>${nx.h==='ragazzi'?'<a class="btn go" href="#ragazzi-misti">Rigioca la prova</a>':`<a class="btn go" href="#${nx.h}">${nx.t}</a>`}</div>
+ <div class="scene" aria-hidden="true">${TRE.map(id=>st(id)).join('')}<div class="say hot">Si vede che non hai mai giocato.</div></div></section>
+ <div class="album">${ripassoCard()}${TRE.map(id=>`<section class="page trial">${st(id)}<div class="stack"><h2>${REAL[id]}</h2><p>${CASI[id].idea}</p><a class="btn" href="#ragazzi-${id}">${S.r[id]?'Rifai il caso':'Apri il caso'}</a></div></section>`).join('')}
+ <section class="page trial"><div class="duet" aria-hidden="true">${st('nessuno')}${st('paglia')}</div><div class="stack"><h2>Trucco o critica?</h2><p>Dieci commenti. Alcuni sono duri ma corretti: accusarli a vuoto è un errore.</p><a class="btn" href="#ragazzi-misti">${S.r.misti?'Rigioca':'Gioca'}</a></div></section>
+ <section class="page exam"><div class="stack"><h2>I trucchi della tua parte</h2><p>Quelli degli altri si vedono subito. Qui tutti ti danno ragione: quali motivi reggono davvero?</p></div><div class="stack"><a class="btn" href="#ragazzi-parte">${S.r.parte==null?'Scegli da che parte stai':`Rigioca, ${S.r.parte} su 5`}</a></div></section></div></div>`;
+ scrollTo(0,0);return $('h1',main);
+}
+function caso(id){
+ const c=CASI[id];
+ main.innerHTML=`<div class="wrap"><ol class="steps" aria-label="Passi del caso"><li>Trova</li><li>Spiega</li><li>Riscrivi</li></ol>
+ <div class="hunt"><section class="chat" aria-label="Chat"><p class="where">${c.where}</p>${msg(...c.post)}
+ ${msg(c.who,`<div class="segs">${c.segs.map((s,i)=>`<button type="button" class="seg" data-s="${i}">${s}</button>`).join('')}</div>`)}</section>
+ <section class="side stay"><div class="stack" id="side"></div></section></div></div>`;
+ const side=$('#side');mark(0);
+ side.innerHTML=`<h1 style="font-size:var(--text-section)">${REAL[id]}</h1><p class="big">${c.idea}</p><p>Nel commento di ${c.who} una frase sola lo fa. Toccala.</p><p class="hint" id="hint" aria-live="polite"></p>`;
+ $$('.seg').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;
+  if(i!==c.bad){b.disabled=true;b.classList.add('fine');const h=$('#hint');h.textContent=c.no[i];h.scrollIntoView({block:'nearest'});return}
+  $$('.seg').forEach(x=>x.disabled=true);b.classList.add('trick');b.closest('.say').insertAdjacentHTML('beforeend',`<span class="peek">${st(id)}</span>`);explain()});
+ const explain=()=>{mark(1);
+  side.innerHTML=`<h2>Trovata. Perché non regge?</h2><div class="opts">${shuffle([0,1,2]).map(i=>`<button type="button" class="opt" data-w="${i}">${c.why[i][0]}</button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div>`;
+  $$('.opt',side).forEach(b=>b.onclick=()=>{const w=+b.dataset.w;b.disabled=true;
+   if(w){b.classList.add('no');$('#why').innerHTML=`<p>${c.why[w][1]}</p>`;$('#why').scrollIntoView({block:'nearest'});return}
+   $$('.opt',side).forEach(x=>x.disabled=true);b.classList.add('yes');
+   $('#why').innerHTML=`<p>${c.why[0][1]}</p><button type="button" class="btn go">Riscrivi il commento</button>`;tap($('#why .btn'),()=>write(''))});
+  focusOn($('h2',side),true)};
+ const write=v=>{mark(2);
+  side.innerHTML=`<h2>Ora difendi ${c.who}</h2><p>Senza il trucco, ${c.who} ha ancora qualcosa da dire. Scrivi la versione più forte, ma onesta.</p><form class="stack" style="width:100%"><label for="mine">Il commento, senza trucco</label><textarea id="mine" name="mine" rows="4" maxlength="300" autocomplete="off" aria-describedby="err"></textarea><p class="hint" id="err" aria-live="polite"></p><button class="btn go">Confronta</button></form>`;
+  const a=$('#mine');a.value=v;
+  $('form',side).onsubmit=e=>{e.preventDefault();const t=a.value.trim();if(t.length<20){$('#err').textContent='Serve almeno una frase intera, con un motivo.';a.focus();return}compare(t)};focusOn($('h2',side),true)};
+ // shortcut: come in officina, la riscrittura la giudica chi gioca; per un giudizio automatico serve un modello linguistico
+ const compare=v=>{side.innerHTML=`<h2>Il trucco è sparito?</h2><dl class="swap"><div><dt>La tua versione</dt><dd id="own"></dd></div><div class="plain"><dt>Una versione possibile</dt><dd>${c.fair}</dd></div></dl><p>${c.ask}</p><p class="ready">E se lo fanno a te <q>${c.say}</q></p><div class="row"><button type="button" class="btn go">Sì, regge</button><button type="button" class="btn" id="redo">La riscrivo</button></div>`;
+  $('#own').textContent=v;$('#redo').onclick=()=>write(v);$('.btn.go',side).onclick=()=>{S.r[id]=1;seen(id,1);location.hash=rnext().h};focusOn($('h2',side),true)};
+ scrollTo(0,0);return $('h1',side);
+}
+// dieci commenti mescolati: contano i trucchi visti, i nomi giusti e le accuse a vuoto
+function misti(){
+ const n=MISTI.filter(x=>x[4]!=='nessuno').length,f=MISTI.length-n;
+ return serie(shuffle(MISTI),TRE,(R,box)=>{const old=S.r.misti,sum=x=>x.v+x.n+x.o,win=R.o>=f-1&&R.v>=n-1;if(!old||sum(R)>=sum(old))S.r.misti=R;save();const nx=rnext();
+  const[h,p]=win?['Sai distinguere','Vedi i trucchi e lasci in pace chi critica in modo corretto. È la parte più difficile.']:R.o<f-1?['Vedi trucchi anche dove non ci sono','Succede a chi li ha appena imparati. Prima di accusare chiediti: questa frase parla dell’argomento?']:['Qualcuno ti è passato sotto il naso','Rileggi la frase di partenza e chiediti se il commento risponde proprio a quella.'];
+  box.innerHTML=`<div class="stack"><h1>${h}</h1><p class="big">${p}</p>${conti(R,n,f)}<div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><button type="button" class="btn" id="again">Rigioca</button></div></div>`;
+  $('#again').onclick=()=>focusOn(misti());if(win)party();scrollTo(0,0);focusOn($('h1',box))});
+}
+// scegli da che parte stai, poi cerca i trucchi in chi ti dà ragione
+function parte(){
+ main.innerHTML=`<div class="wrap stack" id="q"><h1>Compiti nel weekend: toglierli o tenerli?</h1><p class="big">Scegli quello che pensi davvero. Nessuno lo vede.</p><div class="row">${PARTI.map((p,i)=>`<button type="button" class="btn" data-p="${i}">${p[0]}</button>`).join('')}</div></div>`;
+ const box=$('#q');
+ const play=([scelta,D,best])=>{let k=0,ok=0,missed=0;box.className='wrap';
+  const frame=(chat,side)=>{box.innerHTML=`<div class="hunt"><section class="chat" aria-label="Chat"><p class="where">La tua parte: ${scelta.toLowerCase()}</p>${chat}</section><section class="side"><div class="stack">${side}<div id="why" class="stack" aria-live="polite"></div></div></section></div>`;scrollTo(0,0);focusOn($('h1',box))};
+  const ask=()=>{const[w,t,id,why]=D[k];
+   frame(msg(w,t,'',0),`<p class="where">Motivo ${k+1} di ${D.length}</p><h1 style="font-size:var(--text-section)">${w} ti dà ragione. Il motivo regge?</h1><div class="opts"><button type="button" class="opt" data-o="">Sì, è un motivo</button><button type="button" class="opt" data-o="1">No, è un trucco</button></div>`);
+   $$('.opt',box).forEach(b=>b.onclick=()=>{const right=x=>!!x.dataset.o===!!id,good=right(b);ok+=good;if(!good&&id)missed++;if(id)seen(id,good);
+    $$('.opt',box).forEach(x=>{x.disabled=true;if(right(x))x.classList.add('yes')});if(!good)b.classList.add('no');
+    $('#why').innerHTML=`<p><strong>${good?'Giusto.':id?'È passato, forse perché ti dava ragione.':'Questo regge.'}</strong> ${id?REAL[id]+'. ':''}${why}</p><button type="button" class="btn go">${k<D.length-1?'Prossimo motivo':'Ascolta gli altri'}</button>`;
+    tap($('#why .btn'),()=>{k++;k<D.length?ask():other()})})};
+  const other=()=>{frame('<p class="big">Conosci bene un’idea quando sai dire anche il motivo migliore di chi non è d’accordo.</p>',`<h1 style="font-size:var(--text-section)">Qual è il motivo migliore dell’altra parte?</h1><div class="opts">${shuffle(best).map(t=>`<button type="button" class="opt">${t}</button>`).join('')}</div>`);
+   $$('.opt',box).forEach(b=>b.onclick=()=>{b.disabled=true;
+    if(b.textContent!==best[0]){b.classList.add('no');$('#why').innerHTML='<p>Questo è facile da battere, e proprio per questo fa comodo. Cerca quello che mette in difficoltà te.</p>';return}
+    $$('.opt',box).forEach(x=>x.disabled=true);b.classList.add('yes');
+    $('#why').innerHTML='<p><strong>Esatto.</strong> È a questo che devi rispondere. Puoi restare della tua idea, oppure cambiarla un po’.</p><button type="button" class="btn go">Vedi com’è andata</button>';tap($('#why .btn'),end)})};
+  const end=()=>{S.r.parte=Math.max(S.r.parte||0,ok);save();const nx=rnext();
+   box.className='wrap stack';box.innerHTML=`<h1>${!missed?'Nessuno sconto ai tuoi':missed===1?'Un trucco amico è passato':missed+' trucchi amici sono passati'}</h1><p class="big">${missed?'Capita a tutti: controlliamo meno chi ci dà ragione. Saperlo è già metà del lavoro.':'Hai controllato chi ti dà ragione con la stessa attenzione che usi con gli altri.'}</p>
+   <div class="stack"><h2>Prova fuori di qui</h2><p>Apri i commenti di un post con cui sei già d’accordo e cerca un trucco usato da chi la pensa come te. Non serve rispondere: basta vederlo.</p></div><div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><button type="button" class="btn" id="again">Rigioca</button></div>`;
+   $('#again').onclick=()=>focusOn(parte());if(!missed)party();scrollTo(0,0);focusOn($('h1',box))};
+  ask()};
+ $$('[data-p]',box).forEach(b=>b.onclick=()=>play(PARTI[b.dataset.p]));
+ scrollTo(0,0);return $('h1',box);
+}
+
+/* ---------- ripasso e lezione in classe. Ogni messaggio: [chi, post, chi, commento, trucco o 'nessuno', perché] ---------- */
+const BANCA=[
+ ['Elia','Secondo me piove fra poco.','Zoe','E che ne sai tu, che sei il più basso della classe?','linguaccia','L’altezza di Elia non c’entra con la pioggia.'],
+ ['Giada','Il mio libro preferito parla di balene.','Teo','Per forza, con quei capelli da alga!','linguaccia','I capelli di Giada non dicono niente del libro.'],
+ ['Leo','Non correte in corridoio, si scivola.','Nina','Ieri correvi anche tu, quindi si può.','specchio','Se ieri correva anche Leo, il pavimento scivola lo stesso.'],
+ ['Samir','Chiudi il rubinetto mentre ti lavi i denti.','Giada','Tu fai docce lunghissime, quindi non puoi dirlo.','specchio','Anche chi spreca acqua può dare un buon consiglio.'],
+ ['Teo','Oggi non ho voglia di giocare a nascondino.','Amina','Quindi non vuoi più giocare con noi!','paglia','Teo ha detto «oggi», e ha detto «nascondino».'],
+ ['Zoe','Mettiamo un po’ d’ordine nell’armadietto?','Leo','Ah, vuoi buttare via tutte le mie cose!','paglia','Mettere in ordine non è buttare via. Quello lo ha aggiunto Leo.'],
+ ['Nina','Non ho ancora scelto il gusto del gelato.','Elia','O cioccolato, o non ti piace il gelato.','bivio','Di gusti ce ne sono molti di più.'],
+ ['Amina','Posso finire il disegno domani?','Teo','O lo finisci adesso, o non sarai mai brava.','bivio','Fra «adesso» e «mai» c’è anche domani.'],
+ ['Samir','Ho assaggiato un kiwi: era aspro.','Zoe','Allora i kiwi sono tutti aspri.','timbro','Un kiwi solo non racconta tutti i kiwi.'],
+ ['Giada','Il treno di stamattina era pieno.','Leo','I treni sono sempre pieni, a ogni ora.','timbro','Da un treno a tutti i treni: un salto troppo lungo.'],
+ ['Elia','Ho aperto l’ombrello e ha smesso di piovere.','Nina','Il tuo ombrello ferma la pioggia!','gallo','Ha smesso dopo, non grazie all’ombrello.'],
+ ['Zoe','Ho messo la maglia gialla e la maestra era allegra.','Samir','È stata la maglia! Mettila sempre.','gallo','Prima la maglia, poi l’allegria. Forse la maestra era allegra per conto suo.'],
+ ['Leo','Si possono mangiare le bacche di quel cespuglio?','Amina','Le mangiano tutti, quindi si può.','gregge','Il numero di persone non dice se sono sicure. Meglio chiedere a un adulto.'],
+ ['Nina','Perché vuoi proprio quelle scarpe?','Giada','Le ha tutta la scuola: sono le migliori.','gregge','Dice quanti le hanno, non perché sono buone.'],
+ ['Teo','Quante ore bisogna dormire?','Elia','Quattro: lo dice il mio cantante preferito.','famoso','Canta bene, ma di sonno non è un esperto.'],
+ ['Amina','Che cosa mangiano i criceti?','Leo','Patatine. L’ha detto un attore famosissimo!','famoso','Per i criceti è meglio chiedere a un veterinario.'],
+ ['Giada','È il mio turno sull’altalena.','Samir','Se scendo sarò triste fino a domenica.','coccodrillo','Ci dispiace per Samir, ma il turno resta di Giada.'],
+ ['Elia','Non posso darti il mio panino, ho fame anch’io.','Zoe','Si vede che non ti importa niente di me.','coccodrillo','Zoe punta sul senso di colpa. Elia invece ha dato un motivo.'],
+ ['Nina','Chi ha lasciato la porta aperta?','Teo','Lo sapete che i polpi hanno tre cuori?','aringa','È vero, ed è anche interessante. Ma la porta è ancora aperta.'],
+ ['Samir','Hai dato da mangiare al pesce?','Amina','Guarda che bella la mia penna nuova!','aringa','Amina non ha risposto, e il pesce aspetta.'],
+ ['Leo','Posso accendere la tele dieci minuti?','Giada','Prima dieci minuti, poi dieci ore, poi non uscirai mai più di casa!','scivolone','Fra dieci minuti e «mai più» mancano tutte le spiegazioni.'],
+ ['Zoe','Ho dimenticato la matita.','Elia','Oggi la matita, domani i libri, e un giorno dimenticherai come ti chiami!','scivolone','Una matita dimenticata non porta fino a lì.'],
+ ['Amina','Davvero il tuo gatto capisce il francese?','Nina','Prova a dimostrare che non lo capisce!','fantasma','La prova deve portarla Nina, che lo ha detto.'],
+ ['Teo','Come fai a sapere che il 13 porta male?','Zoe','Tu puoi provare che non porta male? No? Ecco.','fantasma','Non riuscire a smentirlo non lo fa diventare vero.'],
+ ['Giada','Come vanno le tue verifiche?','Leo','Benissimo: guarda questo otto! Le altre lasciale stare.','ciliegina','Un voto solo, scelto apposta.'],
+ ['Samir','È bello quel campeggio?','Zoe','Guarda la foto dell’unico giorno di sole: bellissimo!','ciliegina','Mancano tutti gli altri giorni.'],
+ ['Nina','Ho fatto tre giri di campo, come avevi detto. Entro in squadra?','Samir','Adesso ne servono dieci.','porta','Nina ha fatto quello che serviva, e la richiesta è cambiata.'],
+ ['Elia','Ecco il libro che volevi. Adesso mi presti il tuo?','Giada','Prima devi portarmi anche gli altri due.','porta','Lo scambio era un libro per un libro.'],
+ ['Teo','Durante il film ho parlato un secondo.','Amina','È come spegnere la luce in tutto il cinema!','bilancia','Danno fastidio tutte e due le cose, ma non allo stesso modo.'],
+ ['Zoe','Ho preso la tua gomma senza chiedere.','Leo','Sei uguale a chi rapina una banca!','bilancia','Era meglio chiedere, ma una gomma non è una banca.'],
+ ['Giada','Perché questa regola è giusta?','Elia','Perché è una regola giusta.','girotondo','Il motivo è la stessa frase, ripetuta.'],
+ ['Leo','Perché Zoe è simpatica?','Nina','Perché è una che sta simpatica.','girotondo','Dice due volte la stessa cosa. Un motivo sarebbe: mi fa ridere.'],
+ ['Samir','Posso avere un foglio?','Teo','Perché perdi sempre tutto?','uncino','Qualunque cosa risponda, sembra che Samir perda sempre tutto.'],
+ ['Zoe','Ho finito di leggere il capitolo.','Amina','E quante pagine hai saltato?','uncino','La domanda dà per scontato che Zoe abbia saltato delle pagine.'],
+ ['Nina','E se facessimo la recita all’aperto?','Leo','La recita si fa in palestra da vent’anni.','dinosauro','Vent’anni non sono un motivo. «Potrebbe piovere» lo sarebbe.'],
+ ['Elia','Proviamo a cambiare un ingrediente della torta?','Samir','La ricetta è sempre stata questa.','dinosauro','Può essere buonissima, ma «sempre» non spiega perché non provare.'],
+ ['Amina','Ecco il mio tema!','Zoe','Ci sono tre errori nella prima riga.','nessuno','È una critica, ma parla del tema e si può controllare.'],
+ ['Elia','Vado in bici senza luci.','Giada','Al buio le macchine non ti vedono.','nessuno','Fa un po’ paura, però spiega un pericolo vero.'],
+ ['Leo','Quale libro prendo per la ricerca sui vulcani?','Samir','Quello che consiglia la prof di scienze.','nessuno','La prof di scienze i vulcani li conosce: è l’esperta giusta.'],
+ ['Nina','Perché non vieni alla festa?','Teo','Mi dispiace, sabato è il compleanno di mia nonna.','nessuno','C’è un motivo chiaro, detto con gentilezza.'],
+ ['Zoe','Giochiamo a palla in classe?','Elia','L’ultima volta si è rotto un vetro. Meglio in cortile.','nessuno','Ricorda un fatto e propone un’alternativa.'],
+ ['Samir','Secondo me i cani sono più intelligenti dei gatti.','Amina','Non sono d’accordo. Come l’hai scoperto?','nessuno','Dire di no va benissimo, e chiedere le prove è ancora meglio.'],
+ ['Giada','Alla fine la maglietta è blu o verde?','Nina','Abbiamo votato: diciotto per il blu, quattro per il verde.','nessuno','Quando si decide insieme, contare i voti è il modo giusto.'],
+ ['Teo','Portiamo il gelato in gita?','Leo','Senza frigo si scioglie in mezz’ora.','nessuno','È una conseguenza vera, e si può controllare.'],
+ ['Elia','La porta della palestra si apre tirando?','Zoe','Sì, ho provato stamattina.','nessuno','Ha controllato di persona.'],
+ ['Amina','Posso usare le tue tempere?','Giada','Oggi no, mi servono per il cartellone.','nessuno','Anche un no può essere onesto: il motivo c’è.']];
+const BANCAR=[
+ ['Samir','Il finale del libro secondo me è scritto male.','Zoe','Sei troppo superficiale per capirlo.','linguaccia','Dà un’etichetta a Samir, e del finale non parla.'],
+ ['Giada','Il prezzo del biglietto è troppo alto.','Leo','Sei la solita tirchia.','linguaccia','«Tirchia» è un’etichetta. Il prezzo è ancora lì, da discutere.'],
+ ['Elia','Il rigore non c’era.','Nina','Commento tipico di uno che vive per lamentarsi.','linguaccia','Descrive Elia, non l’azione.'],
+ ['Amina','Il tema della festa non mi convince.','Teo','Ovvio, tu e il divertimento non vi siete mai incontrati.','linguaccia','È una battuta su Amina. Sul tema, nessun motivo.'],
+ ['Zoe','Dovremmo differenziare meglio i rifiuti.','Samir','Con tutti i pacchi che ordini online? Evita.','specchio','Gli acquisti di Zoe non rendono inutile la raccolta differenziata.'],
+ ['Leo','Andare in monopattino senza casco è pericoloso.','Giada','Infatti sabato ti ho visto, senza.','specchio','Leo è incoerente. Il pericolo resta.'],
+ ['Nina','I messaggi degli altri non si leggono.','Elia','Tu hai letto i miei l’anno scorso, quindi siamo pari.','specchio','Due torti non diventano una regola.'],
+ ['Teo','Studiare all’ultimo momento non funziona.','Amina','Senti chi parla: ieri ripassavi sull’autobus.','specchio','Magari Teo lo dice proprio perché ci è passato.'],
+ ['Giada','Nei video corti è difficile spiegare bene le cose.','Leo','Quindi chi fa video corti è un ignorante. Ho capito.','paglia','Giada parla del formato. L’offesa alle persone l’ha aggiunta Leo.'],
+ ['Amina','Per il lavoro di gruppo vorrei scadenze più chiare.','Samir','Scusa se non siamo delle macchine.','paglia','Chiedere una data non è pretendere delle macchine.'],
+ ['Elia','Non tutte le canzoni di quel disco mi piacciono.','Zoe','Ci vuole coraggio a dire che fa schifo.','paglia','«Non tutte» è diventato «fa schifo».'],
+ ['Teo','I professori dovrebbero spiegare come mettono i voti.','Nina','Non è che i voti possiamo deciderli noi.','paglia','Teo chiede una spiegazione, non di decidere.'],
+ ['Samir','Il mio video ha cinquemila visualizzazioni: l’argomento interessa.','Giada','Forse, o forse incuriosisce il titolo. Quanti lo hanno visto fino alla fine?','nessuno','Propone un’altra spiegazione e chiede il dato che serve.'],
+ ['Nina','Questa crema è la migliore, lo dice un esperto.','Teo','È il proprietario del marchio. Mi fiderei di più di un test indipendente.','nessuno','Parla di chi lo dice, ma qui l’interesse economico conta.'],
+ ['Leo','La ricerca l’ho fatta bene.','Zoe','No: tre fonti su quattro sono lo stesso articolo copiato.','nessuno','È un giudizio duro, con un motivo che si può controllare.'],
+ ['Elia','La gita a maggio non va bene.','Amina','La vorresti in un altro mese, o non la vorresti fare?','nessuno','Invece di mettere parole in bocca a Elia, chiede che cosa intende.'],
+ ['Giada','Bisognerebbe abolire i voti.','Samir','E per le borse di studio, come si sceglierebbe?','nessuno','Prende la frase com’è e ne mette alla prova una conseguenza.'],
+ ['Zoe','Il nuovo regolamento è ingiusto.','Nina','Non sono d’accordo. Quale regola, per esempio?','nessuno','Dice di no e chiede un caso preciso.']];
+console.assert([...MAIN,...EXP].every(t=>BANCA.filter(m=>m[4]===t.id).length===2)&&TRE.every(id=>BANCAR.filter(m=>m[4]===id).length===4)&&[...BANCA,...BANCAR].every(m=>m.length===6&&(m[4]==='nessuno'||by[m[4]])),'ripasso');
+
+// memoria del ripasso, separata per percorso. Per ogni trucco: m = volte sbagliato, t = ultima volta, i = prossimo messaggio
+const memo=()=>L==='r'?S.r.rev??={}:S.rev??={};
+const seen=(id,ok)=>{const o=memo()[id]??={m:0,i:0};o.m=Math.max(0,o.m+(ok?-1:1));o.t=Date.now();save()};
+const known=()=>L==='r'?TRE.filter(id=>S.r[id]):T.filter(t=>t.id!=='sapientone'&&S.got[t.id]).map(t=>t.id);
+const oldies=()=>known().filter(id=>{const o=memo()[id];return !o||Date.now()-o.t>(o.m?1:4)*864e5}).length;
+const ripassoCard=()=>known().length<3?'':`<section class="page wide"><div class="stack"><h2>Ripasso</h2><p>${oldies()>2?'È passato qualche giorno: vediamo che cosa ti ricordi.':'Cinque messaggi, con i trucchi che ti sfuggono di più.'}</p></div><a class="btn" href="#${L==='r'?'ragazzi-ripasso':'ripasso'}">Ripassa</a></section>`;
+// nomi fra cui scegliere, sempre con la possibilità che il trucco non ci sia
+const scelte=(ans,pool)=>{if(pool.length<5)return[...pool,'nessuno'];const o=shuffle(pool.filter(x=>x!==ans)).slice(0,ans==='nessuno'?4:3);if(ans!=='nessuno')o.push(ans);return[...shuffle(o),'nessuno']};
+const onesto=()=>L==='r'?'Corretto, nessun trucco':'Nessun troll';
+
+// una serie di commenti: conta i trucchi visti (v), i nomi giusti (n) e gli onesti riconosciuti (o)
+function serie(D,pool,end){
+ const R={v:0,n:0,o:0};let k=0;main.innerHTML='<div class="wrap" id="q"></div>';const box=$('#q');
+ const ask=()=>{const[w1,a,w2,b,ans,why]=D[k];
+  box.innerHTML=`<div class="hunt"><section class="chat" aria-label="Chat"><p class="where">Commento ${k+1} di ${D.length}</p>${msg(w1,a,'',0)}${msg(w2,b,'',1)}</section>
+  <section class="side"><div class="stack"><h1 style="font-size:var(--text-section)">Com’è il commento di ${w2}?</h1><div class="opts">${scelte(ans,pool).map(x=>`<button type="button" class="opt" data-o="${x}">${x==='nessuno'?onesto():REAL[x]}</button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div></div></section></div>`;
+  $$('.opt',box).forEach(b=>b.onclick=()=>{const o=b.dataset.o,good=o===ans,fair=ans==='nessuno';
+   if(fair)R.o+=good;else{R.v+=o!=='nessuno';R.n+=good;seen(ans,good)}
+   $$('.opt',box).forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add('yes')});if(!good)b.classList.add('no');
+   $('#why').innerHTML=`<p><strong>${good?'Giusto.':fair?'Accusa a vuoto: era onesto.':o==='nessuno'?`Ti è sfuggito: ${REAL[ans].toLowerCase()}.`:`Il trucco c’è, ma è ${REAL[ans].toLowerCase()}.`}</strong> ${why}</p><button type="button" class="btn go">${k<D.length-1?'Prossimo':'Vedi il risultato'}</button>`;
+   tap($('#why .btn'),()=>{k++;k<D.length?ask():end(R,box)})});
+  scrollTo(0,0);focusOn($('h1',box))};
+ ask();return $('h1',box);
+}
+const conti=(R,n,f)=>`<dl class="skills"><div><dt>Trucchi visti</dt><dd>${R.v} su ${n}</dd></div><div><dt>Nomi giusti</dt><dd>${R.n} su ${n}</dd></div><div><dt>Onesti lasciati in pace</dt><dd>${R.o} su ${f}</dd></div></dl>`;
+// tre trucchi, prima quelli sbagliati e poi quelli non visti da più tempo, e due messaggi onesti
+function ripasso(){
+ const M=memo(),bank=L==='r'?BANCAR:BANCA,k=known(),val=id=>M[id]||{m:0,t:0};
+ const take=id=>{const o=M[id]??={m:0,i:0,t:0},l=bank.filter(x=>x[4]===id);return l[o.i++%l.length]};
+ const ids=[...k].sort((a,b)=>val(b).m-val(a).m||val(a).t-val(b).t).slice(0,3);
+ const D=shuffle([...ids,'nessuno','nessuno'].map(take)),pool=[...new Set([...k,...(L==='r'?TRE:MAIN.map(t=>t.id))])].slice(0,Math.max(k.length,4));save();
+ return serie(D,pool,(R,box)=>{const win=R.n===3&&R.o===2;
+  box.innerHTML=`<div class="stack"><h1>${win?'Te li ricordi tutti':R.o<2?'Occhio alle accuse a vuoto':'Qualcuno è da rivedere'}</h1><p class="big">${win?'Torna fra qualche giorno: i trucchi si dimenticano in fretta.':R.o<2?'Prima di accusare un messaggio, cerca se c’è un motivo vero.':'I trucchi che hai sbagliato torneranno per primi nel prossimo ripasso.'}</p>${conti(R,3,2)}<div class="row"><a class="btn go" href="#${home()}">${L==='r'?'Torna all’inizio':'Torna all’album'}</a><button type="button" class="btn" id="again">Altri cinque</button></div></div>`;
+  $('#again').onclick=()=>focusOn(ripasso());if(win)party();scrollTo(0,0);focusOn($('h1',box))});
+}
+
+/* ---------- in classe: due squadre, un messaggio alla volta sulla lavagna ---------- */
+function classe(){
+ const mazzo=[...MAIN,...EXP];
+ main.innerHTML=`<div class="wrap"><div class="noprint"><section class="stack intro"><h1>Due squadre e una lavagna</h1><p class="big">Proietta un messaggio alla volta. Le squadre discutono e alzano la figurina giusta.</p><div class="row"><a class="btn go" href="#classe-primaria">Gioca con la primaria</a><a class="btn go" href="#classe-ragazzi">Gioca con medie e superiori</a></div></section>
+ <ol class="moves"><li><h2>Prepara</h2><p>Stampa un mazzo per squadra. Alla primaria servono le prime dodici figurine, a medie e superiori le prime tre. In più, per tutti, «nessun trucco».</p></li><li><h2>Gioca</h2><p>Otto messaggi, trenta secondi per discuterne. Le figurine si alzano tutte insieme, poi la squadra spiega la sua scelta.</p></li><li><h2>Parlatene</h2><p>Alcuni messaggi sono onesti. Quando una squadra accusa a vuoto, fermatevi: è il momento che insegna di più.</p></li></ol>
+ <div class="notes"><div class="stack"><h2>Una traccia da 50 minuti</h2><p><strong>10 minuti.</strong> Aprite due figurine insieme e inventate un esempio per ciascuna.</p><p><strong>25 minuti.</strong> Giocate gli otto messaggi a squadre.</p><p><strong>15 minuti.</strong> Scegliete una domanda da discutere. A casa ognuno cerca un trucco in un video o in una pubblicità.</p></div>
+ <div class="stack"><h2>Domande per discutere</h2><p>Quale di questi trucchi scappa ogni tanto anche a te?</p><p>Si può dire una cosa vera usando un trucco?</p><p>Perché è più difficile vedere i trucchi di chi ci dà ragione?</p><p>Quando è giusto parlare di chi scrive, e non solo di quello che scrive?</p></div>
+ <div class="stack"><h2>Una regola</h2><p>Si accusa il trucco, mai il compagno. Non usate messaggi veri delle chat di classe: qualcuno finirebbe sotto processo.</p></div>
+ <div class="stack"><h2>Dove sta nel programma</h2><p>Può entrare nelle ore di educazione civica, nel nucleo della cittadinanza digitale, oppure in italiano con il testo argomentativo.</p></div></div>
+ <div class="stack intro"><h2>Le figurine da stampare</h2><button type="button" class="btn" id="print">Stampa il mazzo</button></div></div>
+ <ul class="deck">${mazzo.map(t=>`<li>${art(t.id)}<h3>${REAL[t.id]}</h3><p><strong>${t.n}.</strong> ${t.tell}</p></li>`).join('')}<li>${art('nessuno')}<h3>Nessun trucco</h3><p>C’è un motivo che si può controllare, anche se il tono è secco.</p></li></ul></div>`;
+ $('#print').onclick=()=>print();scrollTo(0,0);return $('h1',main);
+}
+function squadre(){
+ const bank=L==='r'?BANCAR:BANCA,ids=L==='r'?TRE:MAIN.map(t=>t.id),P2=[0,0],nomi=['Rosa','Lime'];let k=0;
+ const one=id=>shuffle(bank.filter(m=>m[4]===id));
+ const D=shuffle([...(L==='r'?shuffle(ids.flatMap(id=>one(id).slice(0,2))).slice(0,5):shuffle(ids).slice(0,5).map(id=>one(id)[0])),...one('nessuno').slice(0,3)]);
+ main.innerHTML='<div class="wrap" id="q"></div>';const box=$('#q');
+ const punti=()=>`<dl class="score">${nomi.map((n,i)=>`<div><dt>${n}</dt><dd>${P2[i]}</dd></div>`).join('')}</dl>`;
+ const ask=()=>{const[w1,a,w2,b,ans,why]=D[k];
+  box.innerHTML=`<div class="hunt lim"><section class="chat" aria-label="Chat"><p class="where">Messaggio ${k+1} di ${D.length}</p>${msg(w1,a,'',0)}${msg(w2,b,'',1)}</section>
+  <section class="side"><div class="stack">${punti()}<h1 style="font-size:var(--text-section)">Che figurina alzate?</h1><ul class="opts">${scelte(ans,ids).map(x=>`<li class="opt" data-o="${x}">${x==='nessuno'?onesto():REAL[x]}</li>`).join('')}</ul><div id="why" class="stack" aria-live="polite"><button type="button" class="btn go">Mostra la risposta</button></div></div></section></div>`;
+  $('#why .btn').onclick=()=>{$(`.opt[data-o="${ans}"]`,box).classList.add('yes');
+   $('#why').innerHTML=`<p class="big">${why}</p><p>Chi ha alzato la figurina giusta?</p><div class="row">${nomi.map((n,i)=>`<button type="button" class="opt team" aria-pressed="false" data-t="${i}">${n}</button>`).join('')}</div><button type="button" class="btn go">${k<D.length-1?'Prossimo messaggio':'Chi ha vinto?'}</button>`;
+   $$('.team',box).forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+   tap($('#why .go'),()=>{$$('.team[aria-pressed=true]',box).forEach(b=>P2[b.dataset.t]++);k++;k<D.length?ask():end()})};
+  scrollTo(0,0);focusOn($('h1',box))};
+ const end=()=>{const[a,b]=P2;
+  box.innerHTML=`<div class="stack"><h1>${a===b?'Parità':`Vince la squadra ${nomi[a>b?0:1]}`}</h1>${punti()}<p class="big">Ultima sfida, tutti insieme: scegliete il messaggio che vi ha fatto litigare di più e riscrivetelo senza trucco.</p><div class="row"><button type="button" class="btn go" id="again">Altri otto messaggi</button><a class="btn" href="#classe">Torna alla scheda</a></div></div>`;
+  $('#again').onclick=()=>focusOn(squadre());party();scrollTo(0,0);focusOn($('h1',box))};
+ ask();return $('h1',box);
+}
+
 /* ---------- le mosse ---------- */
 const table=list=>`<table><thead><tr><th scope="col">Nome vero</th><th scope="col">Come lo riconosci</th><th scope="col">Che cosa puoi dire</th></tr></thead><tbody>${list.map(t=>`<tr><th scope="row">${art(t.id)}<span>${REAL[t.id]}<small>${t.n}</small></span></th><td>${t.tell}</td><td>«${t.say}»</td></tr>`).join('')}</tbody></table>`;
 function moves(){
@@ -1005,7 +1296,7 @@ let first=true;
 function route(){
  if(dlg.open)dlg.close();
  const h=location.hash.slice(1),[v,a]=h.split(/-(.+)/);let el;
- L=v==='livello'?(a==='3'?3:2):v==='caccia'&&isExp(a)||/^(sfida|officina)$/.test(v)&&a>4?2:/^(gemelli|doppi|duello|maestro)$/.test(v)?3:v==='mosse'?L:1;
+ L=v==='ragazzi'||h==='classe-ragazzi'?'r':v==='livello'?(a==='3'?3:2):v==='caccia'&&isExp(a)||/^(sfida|officina)$/.test(v)&&a>4?2:/^(gemelli|doppi|duello|maestro)$/.test(v)?3:v==='mosse'?L:1;
  document.documentElement.dataset.lv=L;
  if(v==='caccia'&&by[a]&&(a!=='sapientone'||allPass()||S.got.sapientone))el=hunt(a);
  else if(v==='sfida'&&P[a-1]&&full(a-1))el=quiz(a-1);
@@ -1016,6 +1307,9 @@ function route(){
  else if(v==='doppi')el=duos();
  else if(v==='duello'&&duelOpen())el=duel();
  else if(v==='maestro'&&duelOpen()&&S.boss!=null)el=master();
+ else if(v==='ragazzi')el=CASI[a]?caso(a):a==='misti'?misti():a==='parte'?parte():a==='ripasso'&&known().length>2?ripasso():teens();
+ else if(v==='ripasso'&&known().length>2)el=ripasso();
+ else if(v==='classe')el=a?squadre():classe();
  else if(v==='mosse')el=moves();
  else el=album();
  $$('.top nav a').forEach(x=>x.hash==='#'+(!v||v==='livello'?'album':v)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
