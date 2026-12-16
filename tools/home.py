@@ -4,6 +4,18 @@ import pathlib, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
+# the M of mariomele.com wearing Mario's own glasses: the hero, the favicon and the social image
+EMME = 'M 222 792 C186,790 157,782 130,769 C112,760 100,751 85,736 C71,722 65,714 55,698 C27,651 9,575 2,473 C-0,445 0,370 2,340 C11,219 29,150 67,99 C75,88 97,66 109,58 C121,49 141,39 155,35 C181,26 215,22 248,22 C278,23 299,27 323,36 C340,42 363,55 373,64 L 377 67 L 382 62 C392,51 409,40 427,32 C464,17 509,7 560,2 C580,-0 631,0 652,2 C708,8 755,21 783,40 C793,47 809,62 817,72 C841,104 854,147 859,208 C860,215 860,225 861,229 L 861 236 L 864 224 C883,117 938,49 1022,29 C1039,24 1051,23 1073,22 C1109,21 1146,26 1173,37 C1243,63 1289,128 1307,230 C1330,361 1326,523 1297,626 C1278,690 1253,730 1212,757 C1177,781 1135,792 1082,792 C1072,792 1058,792 1052,791 C980,783 926,747 896,686 C872,639 857,574 850,496 C848,470 847,418 848,400 C848,392 848,386 848,386 C847,386 846,391 844,396 C834,435 814,469 793,487 C785,493 772,500 762,503 C710,519 639,497 558,439 C531,421 504,398 485,379 L 474 368 L 474 414 C474,495 467,559 452,616 C434,687 406,731 362,760 C325,784 275,795 222,792 Z'
+
+def emme():
+    lente = lambda x: (f'<circle cx="{x}" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/>'
+                       f'<path d="M{x-144} 404A178 178 0 0 0 {x+144} 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="{x+34}" cy="300" r="80" fill="#17113f"/>')
+    return (f'<path fill="#4a3fe0" d="{EMME}"/><path d="M226 262 30 222M1096 262l196-40" stroke="#c9202f" stroke-width="62" stroke-linecap="round"/>'
+            '<path d="M604 270q57-46 114 0" fill="none" stroke="#178a7a" stroke-width="62"/>' + lente(426) + lente(896))
+
+def icona(r):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 1460"><rect width="1460" height="1460" rx="{r}" fill="#f2a900"/><g transform="translate(69 334)">{emme()}</g></svg>'
+
 def cover_lettere(t):
     # ox head -> aleph -> A, the journey in three tiles
     tile = lambda x, c, body: f'<g transform="translate({x} 112)"><rect width="96" height="96" rx="22" fill="#fff7e8" stroke="{c}" stroke-width="5"/>{body}</g>'
@@ -169,9 +181,9 @@ def cover_scacchi(t):
             '<g transform="translate(232 112) scale(4.2)" stroke="#000" stroke-width=".6" stroke-linejoin="round"><path d="M9 28h15v-3h-2l-1-6 3-3-1-6-4-4-2 2-5 4-2 4 2 2 4-2-3 7h-2v2H9z" fill="#fff"/><path d="M17 9h2v2h-2z" fill="#000"/></g>'
             '<text x="58" y="250" font-family="Geneva,Verdana,sans-serif" font-weight="700" font-size="34" fill="#000" stroke="#fff" stroke-width="6" paint-order="stroke">SBAM!</text></svg>')
 
-T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc='Piccoli progetti per bambini e curiosi, da esplorare con le mani. Di Mario Mele.',
+T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', desc='Giochi per bambini e curiosi: scienza, trucchi della mente, numeri e robot. Si impara con le mani.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
-   cap='«Insegnare giocando», motto latino', h1='Imparare giocando', lead='Piccoli progetti per bambini e curiosi, da esplorare con le mani.',
+   cap='«Insegnare giocando», motto latino', h1='I giochi di Mario Mele', lead='Per bambini e curiosi: si impara con le mani.',
    lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', bi='Luna Park', nash=['Condividi', 'Arraffa'], tr='«Quindi vuoi vietare tutto!»', pw=['Il Gazzettino', 'Due auto si sono'], chess='Sala Giochi 1-bit',
    nav='Scaffali', by='Un progetto di',
    S=[('scienza', 'Scienza e storia', ['elementi', 'particelle', 'alphabet']), ('mente', 'Trucchi della mente', ['bias', 'ariely', 'linguaggio', 'troll']),
@@ -189,9 +201,9 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
       ('elementi/', 'Il Gioco degli Elementi', 'Tutti i 118 elementi come personaggi, con gli atomi in 3D.', cover_elementi),
       ('particelle/', 'Lo zoo delle particelle', '17 particelle e quattro forze, lungo un sentiero di diciassette missioni.', cover_particelle),
       ('mac/', 'Sala Giochi 1-bit', 'Scacchi che combattono, air hockey al bar e una fuga con la spada.', cover_scacchi)]),
- 'en': dict(lang='en', title='edu · Learning by playing · Mario Mele', desc='Small projects for kids and curious minds, to explore hands-on. By Mario Mele.',
+ 'en': dict(lang='en', title='Mario Mele Edu · Games by Mario Mele', desc='Games for kids and curious minds: science, tricks of the mind, numbers and robots. You learn hands-on.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
-   cap='“Teaching by playing”, a Latin motto', h1='Learning by playing', lead='Small projects for kids and curious minds, to explore hands-on.',
+   cap='“Teaching by playing”, a Latin motto', h1='Games by Mario Mele', lead='For kids and curious minds: you learn hands-on.',
    lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', bi='Funfair', nash=['Share', 'Grab'], tr='“So you want to ban it all!”', pw=['The Gazette', 'Two cars'], chess='1-bit Game Room',
    nav='Shelves', by='A project by',
    S=[('science', 'Science and history', ['elementi', 'particelle', 'alphabet']), ('mind', 'Tricks of the mind', ['bias', 'ariely', 'linguaggio', 'troll']),
@@ -213,52 +225,62 @@ T = { 'it': dict(lang='it', title='edu · Imparare giocando · Mario Mele', desc
 
 ZOOM = "if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no';['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false})}"
 
-CSS = """/* Hallmark · v2.0.0 · redesign: full · genre: playful · theme: brand (edu: warm paper, umber ink, Fredoka + Nunito) · shape: index on shelves · hero: Banner · nav: edge-aligned · footer: mast · signature: the games stand like boxes on wooden shelves */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, thirteen covers shout together; grouped on four shelves, one line each */
-/* waive 80 · the covers are the games' own box art, kept from the page */
+CSS = """/* Hallmark · v2.0.0 · redesign: full · genre: playful · theme: brand (mariomele.com: deep violet, indigo, saffron, warm paper, Geist) · shape: index on shelves · hero: Banner · nav: edge-aligned · footer: mast · signature: Mario's M wearing Mario's glasses, its eyes follow you */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, thirteen covers shout together; grouped on four shelves, one line each */
+/* waive 80 · the covers are the games' own box art, the M is the owner's logo */
 /* waive 44c 58 · an index: the first shelf belongs on the first screen, the list is the reason to come */
-:root{--ink:#3b2716;--soft:#6b5240;--paper:#f7efe0;--glow:#fbecc6;--card:#fffdf8;--line:#ead9bd;--chip:#f5e6c8;--acc:#8a4b12;--focus:#2f6fe0;--wood:#c58a4c;--wood-lt:#dba768;--wood-dk:#94602c;--shade:#3b271633;--shade-lt:#3b271600;--display:Fredoka,sans-serif;--text:Nunito,system-ui,sans-serif}
+:root{--night:#241b63;--ink:#17113f;--soft:#5b5677;--paper:#f4eee0;--line:#dcd3bf;--saffron:#f2a900;--saffron-lt:#ffc93c;--saffron-dk:#b97700;--dim:#d5cfee;--edge:#8f86d6;--focus:#4a3fe0;--shade:#17113f33;--display:Geist,system-ui,sans-serif;--text:Geist,system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip}
-body{margin:0;background:radial-gradient(80% 700px at 50% 0%,var(--glow),var(--paper) 100%);color:var(--ink);font:18px/1.45 var(--text);min-height:100svh}
-main,.bar,footer{width:min(100% - 40px,1160px);margin-inline:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--text);min-height:100svh;-webkit-font-smoothing:antialiased}
+.in{width:min(100% - 40px,1160px);margin-inline:auto}
 :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px}
-.logo{display:flex;align-items:center;gap:12px;font:700 24px/1 var(--display)}.logo img{width:40px;height:40px}
-.pill{font-weight:800;font-size:16px;color:var(--ink);text-decoration:none;background:var(--chip);border-radius:99px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;transition:background-color .15s}
-.pill:hover{background:var(--line)}.pill:active{background:var(--wood-lt)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 48px;align-items:end;padding:24px 0 56px}
-h1{font:700 clamp(48px,7.4vw,96px)/1 var(--display);margin:0;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-.lead{margin:16px 0 0;color:var(--soft);font-size:20px;text-wrap:balance}
-.jump{display:grid;grid-template-columns:auto auto;gap:8px}
+.top,footer{background:var(--night);color:var(--paper);--focus:var(--saffron-lt)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:80px}
+.logo{display:flex;align-items:center;gap:12px;font:600 22px/1 var(--display);letter-spacing:-.02em;white-space:nowrap}.logo img{width:44px;height:44px}.logo b{font-weight:600;color:var(--saffron)}
+.pill{font-weight:600;font-size:16px;color:var(--paper);text-decoration:none;border:2px solid var(--edge);border-radius:99px;padding:8px 16px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;transition:background-color .15s,color .15s}
+.pill:hover{background:var(--saffron);border-color:var(--saffron);color:var(--ink)}.pill:active{background:var(--saffron-lt)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;align-items:center;padding:16px 0 56px}
+h1{font:600 clamp(48px,7.6vw,100px)/.96 var(--display);margin:0;letter-spacing:-.05em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.lead{margin:20px 0 28px;color:var(--dim);font-size:21px;text-wrap:balance}
+.jump{display:flex;flex-wrap:wrap;gap:8px;max-width:400px}
+.emme{display:block;width:100%;height:auto;overflow:visible}.pup{transition:transform .12s ease-out}
+main{padding-top:56px}
 .shelf{scroll-margin-top:24px;padding-bottom:72px}
-h2{font:700 clamp(28px,3.4vw,40px)/1.1 var(--display);margin:0 0 24px;text-wrap:balance}
+h2{font:600 clamp(28px,3.4vw,42px)/1.05 var(--display);letter-spacing:-.035em;margin:0 0 24px;text-wrap:balance}
 .row{--n:3;list-style:none;margin:0;padding:0 24px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 32px;position:relative}
 .row.four{--n:4;gap:0 24px}
 /* the plank: it sits under the boxes, whose height follows their width */
 .game{position:relative;display:grid;grid-template-rows:auto 1fr}
 .box{position:relative;z-index:1;display:block;border-radius:12px 12px 4px 4px;overflow:hidden;box-shadow:0 0 0 1px var(--shade),8px 0 12px -4px var(--shade);transform-origin:50% 100%;transition:transform .22s cubic-bezier(.2,.8,.3,1)}
 .box svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
-.game::before{content:"";position:absolute;grid-row:2;top:0;left:-24px;right:-24px;height:20px;background:linear-gradient(var(--wood-lt) 0 5px,var(--wood) 5px 17px,var(--wood-dk) 17px);box-shadow:0 12px 16px -8px var(--shade)}
+.game::before{content:"";position:absolute;grid-row:2;top:0;left:-24px;right:-24px;height:20px;background:linear-gradient(var(--saffron-lt) 0 5px,var(--saffron) 5px 17px,var(--saffron-dk) 17px);box-shadow:0 12px 16px -8px var(--shade)}
 .txt{padding:36px 0 0}
-h3{font:700 22px/1.15 var(--display);margin:0 0 4px;text-wrap:balance}
+h3{font:600 21px/1.15 var(--display);letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
 h3 a{color:inherit;text-decoration:none}h3 a::after{content:"";position:absolute;inset:0;z-index:2;border-radius:12px}
 h3 a:focus-visible{outline:none}h3 a:focus-visible::after{outline:3px solid var(--focus);outline-offset:6px}
 .txt p{margin:0;color:var(--soft);font-size:17px;max-width:34ch;text-wrap:pretty}
-.it-only{font:600 16px var(--text);color:var(--soft)}
+.it-only{font:500 16px var(--text);color:var(--soft)}
 @media(hover:hover){.game:hover .box{transform:translateY(-8px) rotate(-1.2deg)}.game:hover h3 a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}}
 .game:active .box{transform:none}
-footer{border-top:2px solid var(--line);padding:40px 0 48px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end;color:var(--soft)}
-footer p{margin:0}footer .by{font:700 clamp(24px,3vw,36px)/1.15 var(--display);color:var(--ink)}
-footer a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}footer .by a{color:var(--acc)}footer a:hover{text-decoration-thickness:4px}
+footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px 48px;align-items:center}
+footer p{margin:0;color:var(--dim)}footer .by{font:600 clamp(36px,5vw,64px)/1 var(--display);letter-spacing:-.045em;color:var(--paper);margin-bottom:24px}
+footer a{color:inherit;text-underline-offset:.14em;text-decoration-thickness:3px}footer .by a{color:var(--saffron)}footer a:hover{text-decoration-thickness:5px}
+footer img{display:block;width:100%;height:auto;margin-top:40px}
 @media(max-width:860px){
-.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:16px 0 40px}.jump{grid-template-columns:repeat(2,minmax(0,1fr))}.jump .pill{justify-content:center;padding:8px 4px;font-size:clamp(13px,4.2vw,16px)}
-.shelf{padding-bottom:48px}h2{margin-bottom:16px}
+.hero{gap:24px;padding:8px 0 40px}
+.shelf{padding-bottom:48px}h2{margin-bottom:16px}main{padding-top:40px}
 .row,.row.four{--n:2;padding:0 8px;gap:32px 24px}.game::before{left:-16px;right:-16px}}
-@media(max-width:600px){main,.bar,footer{width:min(100% - 32px,1160px)}
+@media(max-width:600px){.in{width:min(100% - 32px,1160px)}
+.hero{grid-template-columns:minmax(0,1fr)}.emme{width:74%;order:-1}.lead{margin:12px 0 20px}.pill{font-size:15px;padding:8px 12px}
 .row,.row.four{--n:1;gap:0;padding:0}
 .game{grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto;gap:16px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}.game::before{display:none}
-.box{border-radius:12px}.txt{padding:0}h3{font-size:20px}.txt p{font-size:16px;line-height:1.35}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,.pill{transition:none}.game:hover .box{transform:none}}"""
+.box{border-radius:12px}.txt{padding:0}h3{font-size:19px}.txt p{font-size:16px;line-height:1.35}
+footer .in{grid-template-columns:minmax(0,1fr);padding-top:48px}footer img{margin-top:0}}
+@media(max-width:360px){.logo{gap:8px;font-size:18px}.logo img{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,.pill,.pup{transition:none}.game:hover .box{transform:none}}"""
+
+# the pupils look at the pointer (or at the last touch)
+OCCHI = "if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const m=document.querySelector('.emme'),p=[...m.querySelectorAll('.pup')];addEventListener('pointermove',e=>{const r=m.getBoundingClientRect(),k=1322/r.width;p.forEach(c=>{const x=(e.clientX-r.x)*k-(+c.getAttribute('cx')-34),y=(e.clientY-r.y)*k-300,d=Math.hypot(x,y)||1,q=Math.min(60,d/6);c.style.transform=`translate(${x/d*q-34}px,${y/d*q}px)`})},{passive:true})}"
 
 def page(t):
     b = t['base']
@@ -281,46 +303,47 @@ def page(t):
 <link rel="icon" href="{b}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{b}apple-touch-icon.png">
 <link rel="canonical" href="{t['url']}">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/"><link rel="alternate" hreflang="en" href="https://mariomele.github.io/edu/en/">
-<meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:type" content="website"><meta property="og:url" content="{t['url']}"><meta property="og:image" content="https://mariomele.github.io/edu/{t['og']}?v=3"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:type" content="website"><meta property="og:url" content="{t['url']}"><meta property="og:image" content="https://mariomele.github.io/edu/{t['og']}?v=4"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Geist:wght@400..700&family=Nunito:wght@800&display=swap" rel="stylesheet">
 <style>
 {CSS}
 </style>
 </head>
 <body>
-<header class="bar"><span class="logo"><img src="{b}favicon.svg" alt="" width="40" height="40">edu</span><a class="pill" href="{t['other']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_lab']}</a></header>
-<main>
-<div class="hero"><div><h1>{t['h1']}</h1>
-<p class="lead">{t['lead']}</p></div>
+<div class="top"><header class="bar in"><span class="logo"><img src="{b}favicon.svg" alt="" width="44" height="44"><span>Mario Mele <b>Edu</b></span></span><a class="pill" href="{t['other']}" hreflang="{t['other_lang']}" lang="{t['other_lang']}">{t['other_lab']}</a></header>
+<div class="hero in"><div><h1>{t['h1']}</h1>
+<p class="lead">{t['lead']}</p>
 <nav class="jump" aria-label="{t['nav']}">{jump}</nav></div>
+<svg class="emme" viewBox="0 0 1322 794" aria-hidden="true">{emme()}</svg></div></div>
+<main class="in">
 {shelves}</main>
-<footer><p class="by">{t['by']} <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><p><span lang="la">Ludendo docere</span><br>{t['cap']}</p></footer>
+<footer><div class="in"><div><p class="by">{t['by']} <a href="https://mariomele.com/" rel="author">Mario&nbsp;Mele</a></p><p><span lang="la">Ludendo docere</span><br>{t['cap']}</p></div><img src="{b}mario.webp" alt="Mario Mele" width="1000" height="777" loading="lazy"></div></footer>
 <script>
 // installed as an app: no pinch or double-tap zoom
 {ZOOM}
+{OCCHI}
 </script>
 </body>
 </html>
 '''
 
 def og(t):
-    # all the boxes on two shelves: a new game enters by itself
-    covers = [f'<div class="c">{cov(t)}</div>' for *_, cov in t['P']]
-    n = (len(covers) + 1) // 2
-    rows = ''.join(f'<div class="r">{"".join(r)}</div>' for r in (covers[:n], covers[n:]))
-    return f'''<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;700;800&display=block" rel="stylesheet"><style>
-*{{box-sizing:border-box}}html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}body{{background:radial-gradient(80% 70% at 50% 0%,#fbecc6,#f7efe0 80%);color:#3b2716;position:relative}}
-.t{{position:absolute;left:48px;top:34px;font:700 108px/1 Fredoka;letter-spacing:-.02em;white-space:nowrap}}
-.s{{position:absolute;left:52px;top:152px;font:700 29px/1.3 Nunito;color:#6b5240}}
-.g{{position:absolute;left:0;right:0;top:218px}}
-.r{{display:flex;gap:16px;justify-content:center;align-items:end;height:140px;margin-bottom:34px;position:relative}}.r::after{{content:"";position:absolute;left:24px;right:24px;top:100%;height:18px;background:linear-gradient(#dba768 0 5px,#c58a4c 5px 15px,#94602c 15px);box-shadow:0 10px 14px -6px #3b271655}}
-.c{{width:146px;border-radius:9px 9px 3px 3px;overflow:hidden;box-shadow:0 0 0 1px #3b271633,6px 0 10px -3px #3b271655}}.c svg{{display:block;width:100%;height:auto}}
-</style></head><body><div class="t">{t['h1']}</div><div class="s">{t['lead']}</div><div class="g">{rows}</div></body></html>'''
+    # Mario's name and his M, then one box from each shelf in turn, on a plank that runs off the edge
+    cov = {g[0].split('/')[0]: g[3] for g in t['P']}
+    covers = ''.join(f'<div class="c">{cov[k](t)}</div>' for r in zip(*(ks for *_, ks in t['S'])) for k in r)
+    return f'''<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Geist:wght@400..700&family=Nunito:wght@800&display=block" rel="stylesheet"><style>
+*{{box-sizing:border-box}}html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}body{{background:#241b63;color:#f4eee0;position:relative}}
+.t{{position:absolute;left:48px;top:44px;width:680px;font:600 112px/.94 Geist;letter-spacing:-.05em}}.s{{position:absolute;left:54px;top:286px;font:500 29px/1.3 Geist;color:#d5cfee}}
+.m{{position:absolute;right:56px;top:52px;width:410px;overflow:visible}}
+.r{{position:absolute;left:48px;top:402px;display:flex;gap:18px}}.p{{position:absolute;left:0;right:0;top:552px;height:30px;background:linear-gradient(#ffc93c 0 6px,#f2a900 6px 24px,#b97700 24px)}}
+.c{{flex:none;width:200px;border-radius:10px 10px 3px 3px;overflow:hidden}}.c svg{{display:block;width:100%;height:auto}}
+</style></head><body><div class="t">{t['h1']}</div><div class="s">{t['lead']}</div><svg class="m" viewBox="0 0 1322 794">{emme()}</svg><div class="r">{covers}</div><div class="p"></div></body></html>'''
 
 if __name__ == '__main__':
     # every game is on one shelf, in both languages
     for t in T.values():
         assert sorted(k for *_, ks in t['S'] for k in ks) == sorted(g[0].split('/')[0] for g in t['P'])
     (ROOT / 'en').mkdir(exist_ok=True)
+    (ROOT / 'favicon.svg').write_text(icona(340))
     (ROOT / 'index.html').write_text(page(T['it']))
     (ROOT / 'en/index.html').write_text(page(T['en']))

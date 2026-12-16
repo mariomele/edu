@@ -20,10 +20,10 @@ Li mettono gli script, non si scrivono a mano. Il pezzo fra `<!--edu-->` e `<!--
 4. `tools/home.py`: copertina e scheda in `P`, e un posto su uno scaffale in `S`, in italiano e in inglese.
 5. Lanciare `python3 tools/home.py`, `python3 tools/og.py`, `python3 tools/firma.py`.
 
-La home non si modifica a mano: la scrive `tools/home.py`.
+La home non si modifica a mano: la scrive `tools/home.py`. Si chiama «Mario Mele Edu», con i colori e il carattere di mariomele.com; il segno è la M del sito con gli occhiali di Mario (`emme()`): da lì escono testata, favicon, icona per il telefono e immagine social. `python3 tools/og.py home` rifà solo le immagini della home.
 
 ## Immagine social cambiata
-`python3 tools/og.py <app>`, poi alzare `OGV` in `tools/firma.py` e rilanciarlo (per la home, il `?v=` in `tools/home.py`).
+`python3 tools/og.py <app>`, poi alzare `OGV` in `tools/firma.py` e rilanciarlo (per la home: `python3 tools/og.py home` e il `?v=` in `tools/home.py`).
 
 ## Prima di salvare
 `python3 tools/firma.py --check` dice che cosa manca. Lo fa anche il pre-commit, che blocca il commit: correggere, mai saltarlo con `--no-verify`. In una copia nuova della repo: `git config core.hooksPath tools/hooks`.
