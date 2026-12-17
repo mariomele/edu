@@ -257,6 +257,57 @@ footer{padding:16px max(3vw,16px) 24px;color:var(--soft);font-size:14px;text-ali
 .rxc input:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:9px}
 .rxe{background:var(--pan2);border-radius:20px;padding:18px}.rxe h2{margin-bottom:6px}
 @media(max-width:760px){.fz,.rcr{grid-template-columns:minmax(0,1fr)}}
+/* il viaggio: mappa a tappe, barra dei giochi, guida che parla. Ogni mondo ha il suo cielo */
+body[data-w]:not([data-w=""]){background:var(--w1) linear-gradient(var(--w1),var(--w2)) fixed;--soft:#e9e5ff;--pan2:#00000040}
+body[data-w=a]{--w1:#3b2478;--w2:#8a3566}body[data-w=b]{--w1:#0b3f66;--w2:#0a6b76}body[data-w=c]{--w1:#1a1050;--w2:#55217a}body[data-w=d]{--w1:#54203f;--w2:#a0442e}body[data-w=e]{--w1:#26409a;--w2:#4b5fc9}
+body[data-w]:not([data-w=""]) .lpc{background:none;box-shadow:none;padding:0;margin-top:0}
+body[data-w]:not([data-w=""]) footer{color:var(--soft)}
+.gbar{max-width:1160px;margin:0 auto 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.gbar .sp{flex:1}.gbn{font:700 22px Fredoka,sans-serif}.gbar a.btn::first-letter{letter-spacing:4px}
+.stl{font-style:normal;color:var(--gold);letter-spacing:1px}.stl s{text-decoration:none;color:#ffffff45}
+.gio{background:var(--gold);color:var(--dk);box-shadow:0 4px 0 #a97c00}.gio:active{box-shadow:0 2px 0 #a97c00}.gbar .gio{animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{50%{transform:scale(1.05)}}
+#gi{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.mp{position:relative;container-type:inline-size}.mp>svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;width:15cqw;margin:0;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-4.3cqw);display:flex;flex-direction:column;align-items:center;gap:.5cqw;transition:transform .18s var(--eo)}
+.nd:hover{transform:translate(-50%,-4.9cqw)}.nd.on{z-index:2}
+.mp .ch{width:8.2cqw;border-radius:2.2cqw;padding:1.2cqw .5cqw .4cqw;animation:none;box-shadow:0 .5cqw 0 #16122e,0 0 0 .38cqw #16122e}.mp .ch span{font-size:3.3cqw}.mp .ch b{display:none}
+.mp .ch.q{background:#4a4287;box-shadow:0 .5cqw 0 #16122e,0 0 0 .38cqw #16122e}
+.nd.nx .ch{background:var(--gold);color:var(--dk);animation:pulsa 1.3s ease-in-out infinite}.nd.on .ch{outline:.45cqw solid #fff;outline-offset:.5cqw}
+.nd b{font:700 max(12px,1.7cqw)/1.1 Fredoka,sans-serif;background:#16122e;color:#fff;border-radius:99px;padding:.45cqw 1.1cqw .5cqw;margin-top:.5cqw;white-space:nowrap}.nd .ch b{display:none}
+.nd .stl{font-size:max(13px,2cqw);line-height:1;background:#16122e;border-radius:99px;padding:.2cqw .9cqw .35cqw;margin-top:-.7cqw}
+#ped{position:absolute;transform:translate(1.6cqw,-8cqw);z-index:3;pointer-events:none;transition:left .2s linear,top .2s linear}#ped .ch{width:5cqw;padding-top:.8cqw;border-radius:1.5cqw}#ped .ch span{font-size:2.1cqw}#ped .hop{animation:salto .22s var(--eo)}
+@keyframes salto{50%{transform:translateY(-3.4cqw) scale(1.1,.95)}}
+.onda{animation:onda var(--d) ease-in-out infinite alternate}@keyframes onda{to{transform:translateX(18px)}}
+.luc{animation:luc var(--d) ease-in-out infinite}@keyframes luc{50%{opacity:.15}}
+.su{animation:luc var(--d) ease-in-out infinite}.vap{animation:vap 4s ease-in-out infinite alternate}@keyframes vap{to{transform:translate(10px,-8px)}}
+.mpc{display:grid;gap:14px;position:sticky;top:12px}.grd,#tc{background:var(--pan);border-radius:24px;padding:18px}.grd h2{font-size:30px;margin-bottom:10px}.grd>p:last-child{color:var(--soft);font-weight:800;font-size:15px}.grd b{color:var(--ink)}
+#tc{display:grid;justify-items:center;text-align:center;gap:12px}#tc h2{font-size:28px;margin-bottom:4px}#tc .stl{font-size:30px}.tcd{margin:6px 0}.tcr{color:var(--soft);font-size:14px;font-weight:800}#tc .btn{width:100%;font-size:22px;min-height:58px}
+.fest{position:fixed;left:50%;top:14px;z-index:70;transform:translate(-50%,-160%);visibility:hidden;transition:transform .5s var(--ep),visibility .5s;display:flex;gap:18px;align-items:center;background:#fff;color:#16122e;border-radius:28px;padding:14px 28px 14px 16px;box-shadow:0 8px 0 #16122e,0 24px 60px #000a;pointer-events:none;width:max-content;max-width:calc(100% - 24px)}
+.fest.on{transform:translate(-50%,0);visibility:visible}.fest .ch{width:84px}.fest .ch span{font-size:34px}.fest h2{font-size:clamp(22px,3vw,32px)}.fest .stl{font-size:36px;line-height:1.1;color:#f2a900}.fest .stl s{color:#d9d4ea}.fest.on .ch{animation:bob .5s ease-in-out infinite}
+/* il foglio chiaro accanto al gioco */
+body[data-w] .fp{--ink:#1d1740;--soft:#5b5488;--pan2:#ebe7ff;--pan:#fff;--line:#a9a0d8;--gold:#8a5f00;background:#fff;color:var(--ink);border-radius:26px;padding:20px 22px;box-shadow:0 7px 0 #00000045}
+.fp .btn{background:#ff6b5a;color:#16122e;box-shadow:0 4px 0 #b5382a}.fp .btn.alt{background:var(--pan2);color:var(--ink);box-shadow:0 4px 0 #c5bcec}.fp .stl s{color:#d3cdea}.fp .mms{color:#ffe3ea}.fp .mms.nt{color:var(--ink)}
+.fp .pr{color:#c2321f}.fp .ch{--ink:#f5f3ff}
+.gui{display:flex;gap:16px;align-items:flex-end;margin:0 0 14px}.gui .ft{margin:0;background:var(--pan2);border-radius:20px;padding:12px 16px;position:relative;flex:1;font-size:17px;line-height:1.42}.gui .ft::before{content:'';position:absolute;left:-9px;bottom:22px;border:9px solid transparent;border-left:0;border-right-color:var(--pan2)}
+.gui .ch{width:66px;padding:11px 5px 4px;border-radius:16px;animation:parla .5s var(--eo)}.gui .ch span{font-size:27px}.gui .ch b{font-size:11px;top:5px;left:7px}@keyframes parla{30%{transform:translateY(-9px) scale(1.04,.96)}60%{transform:none}80%{transform:translateY(-4px)}}
+.evviva .gui .ey,.evviva .gui .pu{display:none}.evviva .gui .hp{display:block}.evviva .gui .ch{animation:bob .5s ease-in-out infinite}
+.fcw{position:relative}.mano{position:absolute;left:var(--x);top:var(--y);pointer-events:none;z-index:4;margin:-4px 0 0 -18px;filter:drop-shadow(0 4px 0 #0006)}.mano.tap{animation:tocca 1.2s ease-in-out infinite}.mano.dra{animation:porta 2.2s ease-in-out infinite}
+@keyframes tocca{50%{transform:translate(8px,14px) scale(1.12)}}@keyframes porta{0%,12%{left:var(--x);top:var(--y);opacity:1}72%,88%{left:var(--u);top:var(--v);opacity:1}100%{left:var(--u);top:var(--v);opacity:0}}
+/* simboli lampo: palloncini */
+.cielo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;justify-items:center;padding:34px 0 60px}
+.pal{--pw:150px;position:relative;width:min(100%,var(--pw));aspect-ratio:.86;border:0;border-radius:50% 50% 48% 48%/46% 46% 54% 54%;background:radial-gradient(circle at 32% 24%,#ffffff90 0 9%,transparent 10%),var(--k);color:var(--dk);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 clamp(17px,2vw,24px)/1.05 Fredoka,sans-serif;padding:0 4px;animation:sale .5s var(--eo) backwards,vola var(--d) ease-in-out infinite alternate;animation-delay:calc(var(--i)*60ms),0s}
+.pal::before{content:'';position:absolute;top:99%;left:calc(50% - 7px);border:7px solid transparent;border-bottom-color:var(--k);border-top:0}.pal::after{content:'';position:absolute;top:calc(99% + 7px);left:50%;height:46px;width:2px;background:#ffffffa0}
+.pal svg{width:44%;overflow:visible}.pal .ey ellipse{fill:#fff}.pal .hp{display:none}.toast:not(.on){visibility:hidden}.pal.sy{font-size:40px}.pal small{position:absolute;bottom:9%;font:800 13px Nunito,sans-serif;opacity:.75}
+@keyframes sale{from{opacity:0;translate:0 160px}}@keyframes vola{from{transform:translate(-9px,12px) rotate(-3deg)}to{transform:translate(9px,-14px) rotate(3deg)}}
+.pal.ok{animation:scappa .38s ease-in forwards;box-shadow:0 0 0 6px #fff}@keyframes scappa{to{transform:translateY(-190px) scale(1.15)}}.pal.ko{filter:grayscale(1);animation:shake .4s}.pal.si{box-shadow:0 0 0 6px var(--ok)}
+.prv{font-size:22px}.lph .ser{color:var(--gold)}
+@media(max-width:1000px){#gi{grid-template-columns:minmax(0,1fr) 250px;gap:12px}}
+@media(max-width:760px){#gi{grid-template-columns:minmax(0,1fr)}.mpc{display:contents}.grd{order:-1;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;padding:12px 16px}.grd .kick{display:none}.grd h2{font-size:22px;margin:0}.grd .pgb{margin:0}.grd>p:last-child{grid-column:1/3}
+ #tc{position:sticky;bottom:8px;z-index:5;grid-template-columns:auto minmax(0,1fr) auto;text-align:left;justify-items:start;align-items:center;gap:10px;padding:12px;box-shadow:0 0 0 3px var(--bg),0 8px 30px #000c}#tc .ch{display:none}.tct{grid-column:1/3}#tc h2{font-size:20px}#tc .kick,.tcr{display:none}#tc .stl{font-size:18px}.tcd{font-size:14px;line-height:1.3;margin:2px 0 0}#tc .btn{width:auto;font-size:18px;min-height:52px}
+ .nd{width:42cqw;transform:translate(-50%,-9cqw)}.nd:hover{transform:translate(-50%,-9.5cqw)}.mp .ch{width:15cqw;border-radius:4.200cqw;padding:2.200cqw 1cqw .8cqw}.mp .ch span{font-size:6cqw}.nd b{padding:3px 10px;font-size:14px}.nd .stl{font-size:15px;padding:0 8px 2px;margin-top:-3px}
+ #ped{transform:translate(4cqw,-15cqw)}#ped .ch{width:10cqw;padding-top:1.600cqw;border-radius:3cqw}#ped .ch span{font-size:4.200cqw}
+ .gbn{font-size:18px}.gbar{gap:8px}body[data-w]:not([data-w=""]) nav,[data-leggi] span{display:none}.gbar .gio{order:9;flex:1 1 100%;animation:none}body[data-w] .rxh{background:var(--w1)}#lpc .lpi:has(+.cielo) .ch,#lpc .lpi:has(+.cielo) h2{display:none}.gbar .btn{padding:8px 11px;font-size:15px}body[data-w] .fp{padding:16px}.gui{gap:12px}.gui .ch{width:52px}.gui .ch span{font-size:21px}.gui .ch b{display:none}
+ .cielo{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 10px;padding-top:18px}.pal{--pw:126px}.pal small{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 <!--edu--><meta name="author" content="Mario Mele"><style>.casa-edu{display:flex;align-items:center;gap:10px;min-width:0}
@@ -273,17 +324,14 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
   <!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/" aria-label="Torna a Mario Mele Edu, tutti i giochi" title="Torna a Mario Mele Edu, tutti i giochi"><svg viewBox="0 0 1322 794" width="36" height="22" aria-hidden="true"><path fill="#4a3fe0" d="M 222 792 C186,790 157,782 130,769 C112,760 100,751 85,736 C71,722 65,714 55,698 C27,651 9,575 2,473 C-0,445 0,370 2,340 C11,219 29,150 67,99 C75,88 97,66 109,58 C121,49 141,39 155,35 C181,26 215,22 248,22 C278,23 299,27 323,36 C340,42 363,55 373,64 L 377 67 L 382 62 C392,51 409,40 427,32 C464,17 509,7 560,2 C580,-0 631,0 652,2 C708,8 755,21 783,40 C793,47 809,62 817,72 C841,104 854,147 859,208 C860,215 860,225 861,229 L 861 236 L 864 224 C883,117 938,49 1022,29 C1039,24 1051,23 1073,22 C1109,21 1146,26 1173,37 C1243,63 1289,128 1307,230 C1330,361 1326,523 1297,626 C1278,690 1253,730 1212,757 C1177,781 1135,792 1082,792 C1072,792 1058,792 1052,791 C980,783 926,747 896,686 C872,639 857,574 850,496 C848,470 847,418 848,400 C848,392 848,386 848,386 C847,386 846,391 844,396 C834,435 814,469 793,487 C785,493 772,500 762,503 C710,519 639,497 558,439 C531,421 504,398 485,379 L 474 368 L 474 414 C474,495 467,559 452,616 C434,687 406,731 362,760 C325,784 275,795 222,792 Z"/><path d="M226 262l-196 -40M1096 262l196 -40" stroke="#c9202f" stroke-width="62" stroke-linecap="round"/><path d="M604 270q57-46 114 0" fill="none" stroke="#178a7a" stroke-width="62"/><circle cx="426" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M282 404A178 178 0 0 0 570 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="460" cy="300" r="80" fill="#17113f"/><circle cx="896" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M752 404A178 178 0 0 0 1040 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="930" cy="300" r="80" fill="#17113f"/></svg><span>Edu</span></a><!--/edu--><a class="logo" href="#esplora"><svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="3"><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#3cc7f5"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#ff74c4" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#ffd84d" transform="rotate(-60 24 24)"/></g><circle cx="24" cy="24" r="5" fill="#ff6b5a"/></svg><h1>Il Gioco degli Elementi</h1></a><!--edu--></span><!--/edu-->
   <nav>
     <a href="#esplora" data-m="esplora">Esplora</a>
-    <a href="#caccia" data-m="caccia">Caccia <small id="cnt">0/118</small></a>
-    <a href="#lampo" data-m="lampo">Simboli lampo</a>
-    <a href="#nucleo" data-m="nucleo">Nucleo</a>
-    <a href="#molecole" data-m="molecole">Molecole</a>
-    <a href="#legami" data-m="legami">Legami</a>
-    <a href="#incertezza" data-m="incertezza">Incertezza</a>
+    <a href="#gioca" data-m="gioca">Gioca <small id="cnt"></small></a>
   </nav>
   <a class="lang" href="en/" lang="en" hreflang="en" aria-label="English">EN</a>
   <button class="snd" id="snd" aria-pressed="true" aria-label="Suono"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="sl" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </header>
 <main>
+  <div class="gbar" id="gb" hidden></div>
+  <section id="gi" hidden></section>
   <section class="stage" id="stage">
     <div class="bar" id="bar">
       <div class="seg" role="group" aria-label="Lente"><button data-l="fam">Famiglie</button><button data-l="stato">Stato</button><button data-l="anno">Scoperta</button></div>
@@ -306,6 +354,7 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
 <footer>Temperature a pressione normale. Per gli elementi più pesanti alcuni valori sono stime e molti non sono mai stati misurati.<!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
 <dialog id="dlg" aria-label="Scheda dell'elemento"></dialog>
 <div class="toast" id="toast" role="status"></div>
+<div class="fest" id="festa" role="status"></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -476,9 +525,9 @@ const tv=v=>Math.round(6000*(v/1000)**2.2),vt=T=>Math.round(1000*(T/6000)**(1/2.
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
 const KEY='elementi1';
-const S={mode:'esplora',lens:'fam',T:298,Y:2026,fam:'',found:{},tgt:0,ph:'ask',hint:0,wrong:0,msg:'',last:0,best:0,snd:true,hov:0,sel:1,mol:{},star:{},bon:{},fb:{},chn:0,rx:{},inc:{}};
+const S={mode:'esplora',lens:'fam',T:298,Y:2026,fam:'',found:{},tgt:0,ph:'ask',hint:0,wrong:0,msg:'',last:0,best:0,snd:true,hov:0,sel:1,mol:{},star:{},bon:{},fb:{},chn:0,rx:{},inc:{},md:0,run:0,tk:0};
 let st0=0;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}};
+const save=()=>{conta();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}};
 const saveSoon=()=>{clearTimeout(st0);st0=setTimeout(save,300)};
 
 let ac;
@@ -497,7 +546,8 @@ const wide=matchMedia('(min-width:1100px)');
 function place(){if(wide.matches){if(hud.parentNode!==pt)pt.prepend(hud);hud.classList.add('in')}else{if(hud.parentNode!==stage)sc.before(hud);hud.classList.remove('in')}}
 wide.addEventListener('change',place);
 
-const ch=(e,o={})=>`<div class="ch${o.q?' q':''}${o.joy?' joy':''}${o.big?' big':''}" style="--k:var(--${e?e.c:'g'})">${o.q||!e?'':`<b>${e.z}</b>`}<svg viewBox="0 0 40 16" aria-hidden="true"><g class="ey"><ellipse cx="10" cy="8" rx="5.5" ry="6.5"/><ellipse cx="30" cy="8" rx="5.5" ry="6.5"/></g><g class="pu"><circle cx="11" cy="9" r="2.8"/><circle cx="31" cy="9" r="2.8"/></g><path class="hp" d="M5 10Q10 3 15 10M25 10Q30 3 35 10"/></svg><span>${o.q||!e?'?':e.s}</span></div>`;
+const OCC='<svg viewBox="0 0 40 16" aria-hidden="true"><g class="ey"><ellipse cx="10" cy="8" rx="5.5" ry="6.5"/><ellipse cx="30" cy="8" rx="5.5" ry="6.5"/></g><g class="pu"><circle cx="11" cy="9" r="2.8"/><circle cx="31" cy="9" r="2.8"/></g><path class="hp" d="M5 10Q10 3 15 10M25 10Q30 3 35 10"/></svg>';
+const ch=(e,o={})=>`<div class="ch${o.q?' q':''}${o.joy?' joy':''}${o.big?' big':''}" style="--k:var(--${e?e.c:'g'})">${o.q||!e?'':`<b>${e.z}</b>`}${OCC}<span>${o.q||!e?'?':e.s}</span></div>`;
 
 function paint(){
  const cm=S.mode==='caccia',T=cm&&S.tgt?E[S.tgt-1]:null;
@@ -542,14 +592,14 @@ function guess(z){
   if(n>=118){say('Collezione completa: tutti i 118 elementi!');setTimeout(sWin,250)}
   else if(E.filter(x=>x.c===T.c).every(x=>S.found[x.z])){say(`Famiglia completa: ${FAM[T.c][0]}!`);setTimeout(sWin,250)}}
  else{S.wrong++;sKo();const w=E[z-1];
-  if(S.wrong>=3){S.ph='lost';S.msg=''}else S.msg=`No: hai toccato ${w.n} (${w.s}). Riprova!`}
+  if(S.wrong>=3){S.ph='lost';S.msg=''}else {const d=Math.hypot(w.col-T.col,w.row-T.row);S.msg=`${d<2.3?'Fuoco! Vicinissimo':d<5?'Fuochino, ci sei quasi':'Acqua, sei lontano'}: quello è ${w.n} (${w.s}).`}}
  paint();drawHud();legend();count();save();
  if(z!==T.z&&S.ph==='ask'){const el=tiles[z];el.classList.add('no');setTimeout(()=>el.classList.remove('no'),450)}
 }
 function burst(el){if(RM||!el)return;const r=el.getBoundingClientRect(),cs=['a','t','m','p','s','n','g','l'];for(let i=0;i<20;i++){const p=document.createElement('i'),a=Math.random()*6.283,d=40+Math.random()*80;p.className='cf';p.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;background:var(--${cs[i%8]})`;document.body.append(p);setTimeout(()=>p.remove(),900)}}
 let tt=0;function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),3400)}
 
-function count(){const n=Object.keys(S.found).length,s=Object.values(S.found).reduce((a,b)=>a+b,0);$('#cnt').textContent=`${n}/118`;$('#pgn').textContent=n;$('#pgs').textContent=s;$('#pgw').textContent=s===1?'stella':'stelle';$('#pgi').style.width=(n/1.18).toFixed(2)+'%'}
+function count(){const n=Object.keys(S.found).length,s=Object.values(S.found).reduce((a,b)=>a+b,0);$('#pgn').textContent=n;$('#pgs').textContent=s;$('#pgw').textContent=s===1?'stella':'stelle';$('#pgi').style.width=(n/1.18).toFixed(2)+'%'}
 
 function legend(){let h='';
  if(S.mode==='caccia')h=Object.keys(FAM).map(k=>{const all=E.filter(e=>e.c===k),f=all.filter(e=>S.found[e.z]).length;return`<span class="lg${f===all.length?' done':''}" style="--k:var(--${k})"><i></i>${FAM[k][0]} <b>${f}/${all.length}</b></span>`}).join('');
@@ -667,15 +717,15 @@ function open(z){const e=E[z-1],p=E[(z+116)%118],nx=E[z%118];S.sel=z;
  if(!dlg.open)dlg.showModal();a3Start(e)}
 
 const L={on:0,sc:0,sr:0,end:0,q:null,miss:[],lock:0,iv:0};
-function lIntro(){L.on=0;clearInterval(L.iv);lpc.innerHTML=`<div class="lpi">${ch(null,{q:1,big:1})}<div><h2>Simboli lampo</h2><p>Hai 60 secondi per abbinare più nomi e simboli che puoi. Occhio ai tranelli: il simbolo dell'oro non è «Or» e quello del ferro non è «F».</p><p class="kick">Record: ${S.best} punti · tasti 1–4 per rispondere</p><div class="row"><button class="btn" data-a="go">Via!</button></div></div></div>`}
+function lIntro(){L.on=0;clearInterval(L.iv);lpc.innerHTML=`<div class="lpi">${ch(null,{q:1,big:1})}<div><h2>Simboli lampo</h2><p>Scoppia il palloncino giusto! Hai 60 secondi, e ogni 5 risposte giuste di fila ne guadagni 3.</p><p class="kick">Record: ${S.best} punti · tasti 1–4 per rispondere</p><p class="prv"><b>Prova subito: qual è il simbolo dell'oro?</b></p></div></div><div class="cielo">${['Or','Au','Os','Og'].map((s,i)=>`<button class="pal sy" data-pr="${s}" style="--k:var(--${['a','m','s','l'][i]});--i:${i};--d:${1.8+i*.2}s">${OCC}${s}</button>`).join('')}</div>`}
 function lGo(){Object.assign(L,{on:1,sc:0,sr:0,miss:[],lock:0,end:performance.now()+60000});lNext();clearInterval(L.iv);L.iv=setInterval(lTick,100)}
-function lTick(){const r=Math.max(0,L.end-performance.now()),b=$('#tb'),t=$('#lpt');if(b)b.style.width=(r/600).toFixed(1)+'%';if(t)t.textContent=Math.ceil(r/1000);if(r<=0)lEnd()}
+function lTick(){const r=Math.max(0,L.end-performance.now()),b=$('#tb'),t=$('#lpt');if(b)b.style.width=Math.min(100,r/600).toFixed(1)+'%';if(t)t.textContent=Math.ceil(r/1000);if(r<=0)lEnd()}
 function lNext(){const lv=L.sc<8?1:L.sc<18?2:3,pool=E.filter(e=>e.f<=lv),e=pool[Math.random()*pool.length|0],dir=Math.random()<.5;
  const o=[e,...shuf(E.filter(x=>x!==e&&(x.s[0]===e.s[0]||x.n[0]===e.n[0]))).slice(0,3)];while(o.length<4){const r=E[Math.random()*118|0];if(!o.includes(r))o.push(r)}
  L.q={e,dir,o:shuf(o)};L.lock=0;
- lpc.innerHTML=`<div class="lph"><span>Punti <b id="lps">${L.sc}</b></span><span>Serie <b>${L.sr}</b></span><span class="tm" id="lpt">60</span></div><div class="tbar"><i id="tb"></i></div><div class="lq">${dir?ch(e,{q:1}):ch(e)}<div><p class="kick">${dir?'Qual è il simbolo di':'Come si chiama'}</p><h2>${dir?e.n:e.s+'?'}</h2></div></div><div class="opts">${L.q.o.map((x,i)=>`<button class="op" data-i="${i}"><small>${i+1}</small>${dir?x.s:x.n}</button>`).join('')}</div>`;lTick()}
+ lpc.innerHTML=`<div class="lph"><span>Punti <b id="lps">${L.sc}</b></span><span class="ser">${L.sr&&L.sr%5===0?'+3 secondi!':`Serie ${'●'.repeat(L.sr%5)}${'○'.repeat(5-L.sr%5)}`}</span><span class="tm" id="lpt">60</span></div><div class="tbar"><i id="tb"></i></div><div class="lq">${dir?ch(e,{q:1}):ch(e)}<div><p class="kick">${dir?'Qual è il simbolo di':'Come si chiama'}</p><h2>${dir?e.n:e.s+'?'}</h2></div></div><div class="cielo">${L.q.o.map((x,i)=>`<button class="op pal${dir?' sy':''}" data-i="${i}" style="--k:var(--${['a','m','s','l'][i]});--i:${i};--d:${Math.max(.7,1.9-L.sc*.05+i*.17).toFixed(2)}s">${OCC}${dir?x.s:x.n}<small>${i+1}</small></button>`).join('')}</div>`;lTick()}
 function lAns(i){if(!L.on||L.lock||!L.q)return;L.lock=1;const {e,o}=L.q,ok=o[i]===e,bs=lpc.querySelectorAll('.op');bs[i].classList.add(ok?'ok':'ko');
- if(ok){L.sc++;L.sr++;sOk()}else{bs[o.indexOf(e)].classList.add('ok');if(!L.miss.includes(e))L.miss.push(e);L.sr=0;sKo()}
+ if(ok){L.sc++;L.sr++;if(L.sr%5===0)L.end+=3000;sOk();burst(bs[i])}else{bs[o.indexOf(e)].classList.add('si');if(!L.miss.includes(e))L.miss.push(e);L.sr=0;sKo()}
  const s=$('#lps');if(s)s.textContent=L.sc;setTimeout(()=>{if(L.on)lNext()},ok?380:1100)}
 function lEnd(){if(!L.on)return;L.on=0;clearInterval(L.iv);const rec=L.sc>S.best;if(rec){S.best=L.sc;save();sWin()}
  lpc.innerHTML=`<div class="lpi">${ch(E[78],{joy:1,big:1})}<div><h2>Tempo! ${L.sc} punti</h2><p>${rec?'Nuovo record!':`Il tuo record è ${S.best} punti.`}</p>${L.miss.length?`<p class="kick">Da ripassare</p><div class="miss">${L.miss.map(e=>`<span><b>${e.s}</b>${e.n}</span>`).join('')}</div>`:''}<div class="row"><button class="btn" data-a="go">Gioca ancora</button></div></div></div>`}
@@ -713,15 +763,15 @@ const STAR={r:{n:'Nana rossa',m:'un decimo del Sole',v:'migliaia di miliardi di 
  s:{n:'Come il Sole',m:'una volta il Sole',v:'circa 10 miliardi di anni',c:'#ffd84d',R:20,e:'Nana bianca',mx:3,go:['O',4],q:.4,deg:15},
  g:{n:'Gigante',m:'venti volte il Sole',v:'circa 10 milioni di anni',c:'#8fc7ff',R:44,e:'Supernova',mx:5,go:['Fe',2],q:.65,deg:35}};
 const sun=k=>{const q=STAR[k];return`<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><circle cx="48" cy="48" r="${q.R+3}" fill="${q.c}" opacity=".35"/><circle cx="48" cy="48" r="${q.R}" fill="${q.c}"/></svg>`};
-function fPick(){N.g='fp';cancelAnimationFrame(N.raf);const k=Object.keys(S.star).length;
+function fPick(){qui('');N.g='fp';cancelAnimationFrame(N.raf);const k=Object.keys(S.star).length;
  nuc().innerHTML=`<p class="kick">Cuore di stella · ${k} finali su 3</p><h2 class="hb">Quanto la fai grande?</h2>
  <div class="nug">${Object.entries(STAR).map(([k,q])=>`<div class="ncard stc">${sun(k)}<h3>${q.n}</h3><p>Pesa ${q.m} e vive ${q.v}.<br><b>${S.star[k]?`Finale: ${q.e} ✓`:'Finale da scoprire'}</b>${S.fb[k]?`<br>Il tuo record: ${S.fb[k]} nuclei`:''}</p><button class="btn" data-n="st${k}">Accendi</button></div>`).join('')}</div>
- ${S.star.g?`<div class="row"><button class="btn alt" data-n="film">Guarda il film: Sei fatto di stelle</button></div>`:''}<div class="row"><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div>`}
+ ${S.star.g?`<div class="row"><button class="btn alt" data-n="film">Guarda il film: Sei fatto di stelle</button></div>`:''}<div class="row"><button class="btn sm alt" data-n="home">Perché fondere dà energia?</button></div>`}
 const N={g:'',F:null,R:null,raf:0};
 const nuc=()=>$('#nuc');
 const tkIco=()=>`<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><g fill="none"><circle cx="38" cy="38" r="23" stroke="#a3aade" stroke-width="21"/><circle cx="38" cy="38" r="23" stroke="#1a1440" stroke-width="16"/><circle cx="38" cy="38" r="23" stroke="#ff74c4" stroke-width="8"/><circle cx="38" cy="38" r="23" stroke="#fff0c8" stroke-width="3"/></g>${[0,1,2,3,4,5].map(i=>`<rect x="34" y="1" width="8" height="12" rx="3" fill="#7d84c9" transform="rotate(${i*60} 38 38)"/>`).join('')}</svg>`;
 const ceIco='<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><path d="M8 68c8-16 6-28 3-40h26c-3 12-5 24 3 40z" fill="#cfc9f2"/><path d="M14 24c-4-10 8-14 12-10 4-8 16-4 12 4 4 2 2 8-2 8z" fill="#fff"/><path d="M44 68V44h26v24z" fill="#8d86c2"/><path d="M50 50h5v5h-5zM59 50h5v5h-5zM50 59h5v5h-5zM59 59h5v5h-5z" fill="#ffe27a"/></svg>';
-function nIntro(){N.g='';cancelAnimationFrame(N.raf);const ks=Object.keys(S.star).length,c=(i,h,p,b,a,d)=>`<div class="ncard">${i}<h3>${h}</h3><p>${p}${d?`<br><b class="gd">${d}</b>`:''}</p><button class="btn" data-n="${a}">${b}</button></div>`;
+function nIntro(){qui('');N.g='';cancelAnimationFrame(N.raf);const ks=Object.keys(S.star).length,c=(i,h,p,b,a,d)=>`<div class="ncard">${i}<h3>${h}</h3><p>${p}${d?`<br><b class="gd">${d}</b>`:''}</p><button class="btn" data-n="${a}">${b}</button></div>`;
  nuc().innerHTML=`<div class="lpi">${ch(bySym('Fe'),{big:1,joy:1})}<div><h2>Nucleo</h2><p>Al centro di ogni atomo c'è un nucleo fatto di <b class="pr">protoni</b> e <b class="ne">neutroni</b>. Puoi <b>unire</b> nuclei piccoli o <b>spezzare</b> quelli grandi: tutte e due le cose liberano un'energia enorme.</p></div></div>
  <div class="nug n4">${c(nuk('He',76),'Cuore di stella','Fai cadere i nuclei nel cuore di una stella, fondili a catena e arriva fino alla supernova.','Accendi una stella','fu',`${ks} finali su 3`)}
  ${c(nuk('U',76),'Reazione a catena','Hai un solo neutrone. Scegli dove lanciarlo e guarda quanti nuclei di uranio si spezzano.','Lancia il neutrone','fi',S.chn?`Livello ${S.chn} su ${CH.length} superato`:'')}
@@ -736,7 +786,7 @@ const RC={H:'#5cc8f5',He:'#ffd84d',C:'#a59fce',Ne:'#ff74c4',O:'#5d86ff',Si:'#35d
 const nb=s=>`<span class="nb" style="--c:${RC[s]}">${s}</span>`,nr=s=>10*Math.cbrt(ISO[s][0])+10,dec=v=>v.toFixed(1).replace('.',',');
 const deg=m=>m>=1000?`${dec(m/1000)} miliardi di °C`:`${Math.round(m)} milioni di °C`;
 const fNext=F=>F.n.He||F.k==='g'?Math.random()<STAR[F.k].q?'He':'H':'H';
-function fStart(k){cancelAnimationFrame(N.raf);N.g='fu';const F=N.F={k,st:STAR[k].c,ph:'ask',ps:[],fz:[],n:{},mev:0,use:0,a:-1.57,cd:0,sq:1,cb:0,cbt:0,best:0,ov:0,rings:[],t:0,wv:[],em:[],tx:[],news:'',last:0,aim:0};F.nx=[fNext(F),fNext(F)];
+function fStart(k){qui({r:'nana',s:'sole',g:'gigante'}[k]);cancelAnimationFrame(N.raf);N.g='fu';const F=N.F={k,st:STAR[k].c,ph:'ask',ps:[],fz:[],n:{},mev:0,use:0,a:-1.57,cd:0,sq:1,cb:0,cbt:0,best:0,ov:0,rings:[],t:0,wv:[],em:[],tx:[],news:'',last:0,aim:0};F.nx=[fNext(F),fNext(F)];
  nuc().innerHTML=`<div class="fz"><div class="fcw"><canvas id="fc" tabindex="0" role="application" aria-label="Cuore della stella. Frecce per girare attorno, spazio per far cadere il nucleo."></canvas></div><div class="fp" id="fpp"></div></div>`;
  fBind($('#fc'));fPanel();N.raf=requestAnimationFrame(fLoop)}
 const fAdd=(F,s,x,y,o)=>{const p={s,x,y,px:x,py:y,r:PR[s],g:0,age:0,f:null,...o};F.ps.push(p);return p};
@@ -772,7 +822,7 @@ function fStep(F,dt){F.t+=dt;F.wv=F.wv.filter(w=>(w.t+=dt*1.5)<1);F.em=F.em.filt
  if(F.ph==='full'){if((F.end-=dt)<=0)F.k==='g'?fNova(F):fFin(F);return}
  fMatch(F);F.out=F.ps.some(p=>!p.f&&p.age>1.3&&Math.hypot(p.x-FX,p.y-FY)+p.r>LIM+24);F.ov=F.out?F.ov+dt:0;if(F.ov>2)fBlow(F)}
 function fCount(F){const set=(q,t)=>{const e=$(q);if(e&&e.textContent!==t)e.textContent=t},[s,n]=STAR[F.k].go;set('#fgo',`${Math.min(n,F.n[s]||0)} su ${n}`);set('#fus',String(F.use));set('#fme',`${dec(F.mev)} MeV`);set('#fbe',F.best?`×${F.best}`:'–')}
-function fPanel(){const F=N.F,P=$('#fpp'),Q=STAR[F.k];if(!P)return;const home='<button class="btn sm alt" data-n="home">Torna al Nucleo</button>';
+function fPanel(){const F=N.F,P=$('#fpp'),Q=STAR[F.k];if(!P)return;const home='';
  if(F.ph==='ask'||F.ph==='full'){const rec=FX_.slice(0,Q.mx).map(L=>`<li class="${F.n[L.out]?'on':''}">${(L.w?[L.in,L.w]:Array(L.n).fill(L.in)).map(nb).join('')}<i>→</i>${nb(L.out)}<b>${bySym(L.out).n}</b></li>`).join('');
   P.innerHTML=`<p class="kick">${Q.n}</p><h2>Crea ${Q.go[1]} nuclei di ${bySym(Q.go[0]).n.toLowerCase()} <span class="fo" id="fgo"></span></h2>
   <p class="ft" aria-live="polite">${F.news||'Tocca la stella per far cadere un nucleo. Quando si toccano i compagni giusti, <b>si fondono</b>. Metti vicini quelli uguali, e non superare la linea tratteggiata.'}</p>
@@ -911,22 +961,22 @@ function dPlanet(x,t){const R=98;x.save();x.beginPath();x.arc(FX,FY,R,0,6.283);x
 
 // --- il film che si sblocca con la supernova
 function fFilm(){N.g='mv';cancelAnimationFrame(N.raf);
- nuc().innerHTML=`<p class="kick">Il film · un minuto</p><h2 class="hb">Sei fatto di stelle</h2><video class="flm" src="film.mp4" poster="film.jpg" controls autoplay playsinline></video><div class="row"><button class="btn" data-n="fu">Accendi un'altra stella</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div>`}
+ nuc().innerHTML=`<p class="kick">Il film · un minuto</p><h2 class="hb">Sei fatto di stelle</h2><video class="flm" src="film.mp4" poster="film.jpg" controls autoplay playsinline></video><div class="row"><button class="btn" data-n="fu">Accendi un'altra stella</button></div>`}
 
 // --- tokamak: la fusione sulla Terra. Ciambella vista dall'alto, 10 magneti da toccare quando il plasma si gonfia ---
 const TK={n:10,ok:150,win:25,ro:232,ri:84};
-function kIntro(){N.g='tk';N.K=null;cancelAnimationFrame(N.raf);
+function kIntro(){qui('tokamak');N.g='tk';N.K=null;cancelAnimationFrame(N.raf);
  nuc().innerHTML=`<div class="rx"><div><p class="kick">Fusione sulla Terra</p><h2>Una stella in una ciambella</h2></div>
  <p class="ft">Il Sole ha una gravità enorme che stringe i nuclei. Noi no, quindi dobbiamo scaldarli molto di più: <b>150 milioni di gradi</b>, dieci volte il cuore del Sole. Nessun materiale resiste a quel calore, così il gas rovente, il <b>plasma</b>, viene tenuto sospeso da potenti magneti dentro una macchina a ciambella: il <b>tokamak</b>.</p>
  <div class="dt"><span>${nuk('D',40)}<b>deuterio</b><small>si ricava dall'acqua</small></span><i>+</i><span>${nuk('T',46)}<b>trizio</b><small>si ricava dal litio</small></span><i>→</i><span>${nuk('He',52)}<b>elio</b><small>innocuo, come nei palloncini</small></span><i>+</i><span>${nuk('n',24)}<b>neutrone</b><small>porta via l'energia</small></span></div>
- <div class="row"><button class="btn" data-n="tkgo">Accendi il tokamak</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div></div>`}
+ <div class="row"><button class="btn" data-n="tkgo">Accendi il tokamak</button></div></div>`}
 function kStart(){N.g='tk';cancelAnimationFrame(N.raf);N.K={t:0,T:5,ok:0,s:Array.from({length:TK.n},()=>({b:0,on:0,z:0})),nx:1.5,fx:[],ph:'run',hit:0,sel:-1,last:0,msg:'',mt:0};
  nuc().innerHTML=`<div class="fz"><div class="fcw"><canvas id="kc" class="cvx" tabindex="0" role="application" aria-label="Tokamak visto dall'alto. Frecce per scegliere un magnete, spazio per attivarlo."></canvas></div>
  <div class="fp"><p class="kick">Fusione sulla Terra</p><h2 id="kh">Scalda il plasma</h2><p class="ft">Quando il plasma si gonfia verso la parete, <b>tocca il magnete</b> più vicino per spingerlo indietro. Più scaldi, più il plasma si agita.</p>
  <div class="fst"><span>Temperatura del plasma<b id="kt"></b></span><span>Serve almeno<b>${TK.ok} milioni di °C</b></span></div>
  <div class="rxc"><label for="kr">Riscaldamento<small>microonde e fasci di particelle</small></label><input type="range" id="kr" min="0" max="100" value="30" aria-label="Potenza del riscaldamento, in percentuale"></div>
  <div class="pg"><div class="pgb"><i id="kp"></i></div><p>Fusione accesa: <b id="kk">0</b> su ${TK.win} secondi</p></div><p class="mms" id="km" role="status" hidden></p>
- <div class="row"><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div></div></div>`;
+ <div class="row"></div></div></div>`;
  const cv=$('#kc'),pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*FW/r.width-FX,(e.clientY-r.top)*FH/r.height-FY]};
  cv.addEventListener('pointerdown',e=>{const [x,y]=pos(e),r=Math.hypot(x,y);N.K.sel=-1;if(r>50)kFire(Math.floor(((Math.atan2(y,x)+6.2832)%6.2832)/6.2832*TK.n+.5)%TK.n)});
  cv.addEventListener('keydown',e=>{const K=N.K;if(e.key==='ArrowRight'||e.key==='ArrowDown')K.sel=(K.sel+1)%TK.n;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')K.sel=(Math.max(K.sel,0)+TK.n-1)%TK.n;else if(e.key===' '||e.key==='Enter'){K.sel=Math.max(K.sel,0);kFire(K.sel)}else return;e.preventDefault()});
@@ -935,12 +985,12 @@ function kFire(i){const K=N.K,s=K.s[i];if(K.ph!=='run')return;s.z=1;if(s.on){s.o
 function kStep(K,dt,heat){K.t+=dt;K.T+=(5+heat*225-K.T)*.28*dt;K.hit=Math.max(0,K.hit-dt);K.nx-=dt*(.35+K.T/110);
  if(K.nx<=0){K.nx=1.5+Math.random()*.7;const f=K.s.filter(s=>!s.on&&s.b<.05);if(f.length)f[Math.random()*f.length|0].on=1}
  for(const s of K.s){s.z=Math.max(0,s.z-dt*2.5);s.b=s.on?s.b+dt*(.2+K.T/900):Math.max(0,s.b-dt*3);
-  if(s.b>=1){s.on=0;s.b=.9;K.T*=.55;K.hit=1;K.s.forEach(q=>q.on=0);K.msg='Il plasma ha toccato la parete e si è raffreddato di colpo. Niente esplosione: la fusione si spegne da sola. Riscalda e riprova.';sKo()}}
+  if(s.b>=1){s.on=0;s.b=.9;K.T*=.55;K.hit=1;K.urti=(K.urti||0)+1;K.s.forEach(q=>q.on=0);K.msg='Il plasma ha toccato la parete e si è raffreddato di colpo. Niente esplosione: la fusione si spegne da sola. Riscalda e riprova.';sKo()}}
  if(K.T>=TK.ok){K.ok+=dt;K.msg='';if(Math.random()<dt*9){const a=Math.random()*6.283;K.fx.push({a,t:0})}}K.fx=K.fx.filter(f=>(f.t+=dt)<.9)}
 function kLoop(now){const K=N.K,cv=$('#kc');if(!K||!cv||S.mode!=='nucleo'||K.ph!=='run'){N.raf=0;return}const dt=Math.min(.05,Math.max(0,(now-(K.last||now))/1000));K.last=now;kStep(K,dt,+$('#kr').value/100);kDraw(cvFit(cv,FW,FH),K);
  const set=(q,t)=>{const e=$(q);if(e.textContent!==t)e.textContent=t};set('#kt',deg(K.T));set('#kk',String(Math.floor(K.ok)));$('#kp').style.width=Math.min(100,K.ok/TK.win*100)+'%';
  set('#kh',K.T>=TK.ok?'Fusione accesa!':K.T>100?'Ci sei quasi: ancora calore':'Scalda il plasma');const m=$('#km');m.hidden=!K.msg;set('#km',K.msg);
- if(K.ok>=TK.win){K.ph='won';sWin();const P=nuc().querySelector('.fp');P.innerHTML=`<p class="kick">Fusione sulla Terra</p><h2>Hai acceso una stella!</h2><p class="ft">Per ${TK.win} secondi deuterio e trizio si sono fusi in elio. Nel 2025 il tokamak francese WEST ha tenuto il plasma per più di 22 minuti.</p><p class="ft">Oggi queste macchine consumano ancora più energia di quanta ne danno. Per fare il passo avanti, decine di paesi stanno costruendo insieme <b>ITER</b>, in Francia: alcuni dei suoi magneti giganti sono stati fatti in Italia.</p><div class="row"><button class="btn" data-n="tkgo">Gioca ancora</button><button class="btn alt" data-n="fi">Prova la fissione</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div>`;burst($('#kc'));return}
+ if(K.ok>=TK.win){K.ph='won';S.tk=Math.max(S.tk,3-Math.min(2,K.urti||0));save();sWin();const P=nuc().querySelector('.fp');P.innerHTML=`<p class="kick">Fusione sulla Terra</p><h2>Hai acceso una stella!</h2><p class="ft">Per ${TK.win} secondi deuterio e trizio si sono fusi in elio. Nel 2025 il tokamak francese WEST ha tenuto il plasma per più di 22 minuti.</p><p class="ft">Oggi queste macchine consumano ancora più energia di quanta ne danno. Per fare il passo avanti, decine di paesi stanno costruendo insieme <b>ITER</b>, in Francia: alcuni dei suoi magneti giganti sono stati fatti in Italia.</p><div class="row"><button class="btn" data-n="tkgo">Gioca ancora</button><button class="btn alt" data-n="fi">Prova la fissione</button></div>`;burst($('#kc'));return}
  N.raf=requestAnimationFrame(kLoop)}
 function kDraw(x,K){x.fillStyle='#0d1030';x.fillRect(0,0,FW,FH);x.save();x.translate(FX,FY);const {ro,ri,n}=TK,h=Math.min(1,K.T/TK.ok),rm=(ro+ri)/2;
  // magneti: bobine che abbracciano la ciambella
@@ -960,19 +1010,19 @@ function kDraw(x,K){x.fillStyle='#0d1030';x.fillRect(0,0,FW,FH);x.save();x.trans
  disc(x,0,0,ri-18,'#4a4f86');disc(x,0,0,ri-28,'#2a2459');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='700 30px Fredoka';x.fillText(String(Math.round(K.T)),0,-6);x.font='700 14px Fredoka';x.fillText('milioni °C',0,18);x.restore()}
 
 // --- fissione ---
-function xDemo(){N.g='fi';cancelAnimationFrame(N.raf);
+function xDemo(){qui('catena');N.g='fi';cancelAnimationFrame(N.raf);
  nuc().innerHTML=`<div class="fz"><div class="chm fis"><div class="xd" id="xd"><i class="nn" id="xn"></i><div class="xu" id="xu">${nuk('U',150)}<b>${iso('U')}</b></div></div></div>
  <div class="fp"><p class="kick">Fissione · primo colpo</p><h2>Spezza l'uranio</h2><p class="ft" id="xt">Questo è un nucleo di uranio-235: 92 protoni e 143 neutroni, quasi troppi per stare insieme. Lancia un neutrone e guarda cosa succede.</p>
- <div class="row" id="xb"><button class="btn" data-n="shot">Lancia un neutrone</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div></div></div>`}
+ <div class="row" id="xb"><button class="btn" data-n="shot">Lancia un neutrone</button></div></div></div>`}
 function xShot(){const n=$('#xn'),u=$('#xu');if(!n||n.classList.contains('go'))return;n.classList.add('go');beep(600,.15,'sine',.04);
  setTimeout(()=>{beep(120,.5,'sawtooth',.06);u.outerHTML=`<div class="xf a">${nuk('Ba',112)}<b>${iso('Ba')}</b></div><div class="xf b">${nuk('Kr',94)}<b>${iso('Kr')}</b></div>${[0,1,2].map(i=>`<i class="nn out o${i}"></i>`).join('')}`;n.remove();burst($('#xd'));
   $('#xt').innerHTML='Il neutrone ha reso l\'uranio instabile: si è spezzato in <b>bario</b> e <b>kripton</b> e ha lanciato <b>3 neutroni</b> nuovi. Ogni fissione libera circa 200 MeV, decine di milioni di volte più di una reazione chimica: un grammo di uranio dà l\'energia di circa 3 tonnellate di carbone. E quei 3 neutroni possono spezzare altri nuclei: quanto va lontano la catena?';
-  $('#xb').innerHTML='<button class="btn" data-n="ch0">Fai partire la catena</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button>'},650)}
+  $('#xb').innerHTML='<button class="btn" data-n="ch0">Fai partire la catena</button>'},650)}
 // --- reazione a catena: un neutrone solo. Con pochi nuclei i neutroni scappano, con tanti la reazione si mantiene da sola ---
 const CH=[{n:16,go:5,h:'Pochi nuclei',t:'Tocca il punto da cui lanciare il neutrone. Ogni nucleo spezzato ne libera altri tre: cerca la zona più affollata.'},
  {n:22,go:15,h:'Più uranio',t:'Adesso i nuclei sono più vicini. Meno neutroni scappano fuori e la catena va più lontano.'},
  {n:36,go:32,h:'La massa critica',t:'Con abbastanza uranio insieme, quasi ogni neutrone trova un bersaglio. Guarda la velocità!'}];
-function cStart(lv){N.g='fi';N.R=N.Q=null;cancelAnimationFrame(N.raf);const L=CH[lv],C=N.C={lv,us:[],ne:[],fl:[],fr:[],n:0,w:0,ph:'ask',t:0,last:0,log:[],x:300,y:280,key:0};
+function cStart(lv){qui('catena');N.g='fi';N.R=N.Q=null;cancelAnimationFrame(N.raf);const L=CH[lv],C=N.C={lv,us:[],ne:[],fl:[],fr:[],n:0,w:0,ph:'ask',t:0,last:0,log:[],x:300,y:280,key:0};
  for(let i=0,k=0;i<L.n&&k<9000;k++){const a=Math.random()*6.283,r=245*Math.sqrt(Math.random())*(i%3?.8:1),x=300+r*Math.cos(a),y=280+r*Math.sin(a);if(C.us.every(u=>Math.hypot(u.x-x,u.y-y)>46-k/900)){C.us.push({x,y,z:0});i++}}
  nuc().innerHTML=`<div class="fz"><div class="fcw"><canvas id="cc" class="cvx" tabindex="0" role="application" aria-label="Nuclei di uranio. Frecce per spostare il mirino, spazio per lanciare il neutrone."></canvas></div><div class="fp" id="ccp" aria-live="polite"></div></div>`;
  const cv=$('#cc'),pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*FW/r.width,(e.clientY-r.top)*FH/r.height]};
@@ -983,7 +1033,7 @@ function cPanel(){const C=N.C,L=CH[C.lv],P=$('#ccp'),ok=C.n>=L.go,end=C.ph==='en
  P.innerHTML=`<p class="kick">Reazione a catena · livello ${C.lv+1} di ${CH.length}</p><h2>${end?ok?`${C.n} nuclei spezzati!`:`Solo ${C.n}: si è spenta`:L.h}</h2>
  <p class="ft">${!end?L.t:ok?['Con pochi nuclei quasi tutti i neutroni scappano fuori e la catena si ferma presto.','Più i nuclei sono vicini, più la catena dura. Conta quanto uranio c\'è e quanto è ammassato.','Questa è la <b>massa critica</b>: la reazione corre da sola, sempre più veloce. In una centrale le barre di controllo assorbono i neutroni di troppo, così ogni fissione ne accende solo un\'altra.'][C.lv]:'Troppi neutroni sono usciti senza incontrare nessuno. Prova da un punto con più vicini.'}</p>
  <div class="fst"><span>Obiettivo<b>${L.go} nuclei</b></span><span>Spezzati<b id="cnn">${C.n}</b></span><span>Neutroni scappati<b id="cnw">${C.w}</b></span></div>
- <div class="row">${end?ok?C.lv<CH.length-1?`<button class="btn" data-n="ch${C.lv+1}">Livello ${C.lv+2}</button><button class="btn alt" data-n="ch${C.lv}">Ancora</button>`:'<button class="btn" data-n="run">Ora tienila a bada: la centrale</button><button class="btn alt" data-n="mod">Prova a rallentare i neutroni</button>':`<button class="btn" data-n="ch${C.lv}">Riprova</button>`:''}<button class="btn sm alt" data-n="home">Torna al Nucleo</button></div>`}
+ <div class="row">${end?ok?C.lv<CH.length-1?`<button class="btn" data-n="ch${C.lv+1}">Livello ${C.lv+2}</button><button class="btn alt" data-n="ch${C.lv}">Ancora</button>`:'<button class="btn" data-n="run">Ora tienila a bada: la centrale</button><button class="btn alt" data-n="mod">Prova a rallentare i neutroni</button>':`<button class="btn" data-n="ch${C.lv}">Riprova</button>`:''}</div>`}
 function cFire(){const C=N.C;if(C.ph!=='ask')return;C.ph='go';C.key=0;const u=C.us.reduce((b,q)=>Math.hypot(q.x-C.x,q.y-C.y)<Math.hypot(b.x-C.x,b.y-C.y)?q:b),a=Math.atan2(u.y-C.y,u.x-C.x);C.ne.push({x:C.x,y:C.y,a,v:300});beep(700,.12,'sine',.05)}
 function cStep(C,dt){C.t+=dt;C.fl=C.fl.filter(f=>(f.t+=dt)<.7);C.fr=C.fr.filter(f=>(f.t+=dt)<1);C.shk=Math.max(0,(C.shk||0)-dt*5);const nw=[];
  C.ne=C.ne.filter(n=>{for(let k=0;k<4;k++){n.x+=Math.cos(n.a)*n.v*dt/4;n.y+=Math.sin(n.a)*n.v*dt/4;const u=C.us.find(u=>!u.z&&Math.hypot(u.x-n.x,u.y-n.y)<19);if(u){u.z=.16;return false}}if(n.x<-10||n.y<-10||n.x>610||n.y>570){C.w++;return false}return true});
@@ -1000,10 +1050,10 @@ function cLoop(now){const C=N.C,cv=$('#cc');if(!C||!cv||S.mode!=='nucleo'){N.raf
  if(C.ph!=='ask'){x.font='700 46px Fredoka';x.textAlign='left';x.textBaseline='top';x.fillStyle='#fff';x.fillText(String(C.n),18,14)}x.restore();N.raf=requestAnimationFrame(cLoop)}
 // moderatore: i neutroni lenti spezzano l'uranio-235 molto più facilmente. l = velocità che resta dopo un urto, d = strada tra due urti
 const MT={no:{n:'Niente',c:'#0000',r:0},pb:{n:'Piombo',c:'#8d88b5',r:15,l:.985,d:24},h2o:{n:'Acqua',c:'#5cc8f5',r:6,l:.52,d:22},c:{n:'Grafite',c:'#6b6496',r:10,l:.74,d:17}};
-function xMod(){N.g='fi';N.R=null;cancelAnimationFrame(N.raf);N.Q={m:'no',ne:[],q:0,hit:0,out:0,wait:0,res:{},fl:[],t:0,last:0};
+function xMod(){qui('freno');N.g='fi';N.R=null;cancelAnimationFrame(N.raf);N.Q={m:'no',ne:[],q:0,hit:0,out:0,wait:0,res:{},fl:[],t:0,last:0};
  nuc().innerHTML=`<div class="fz"><div class="fcw"><canvas id="xmc" class="cvx mdc" role="img" aria-label="Neutroni che attraversano un materiale e arrivano sull'uranio"></canvas></div><div class="fp"><p class="kick">Fissione · la prova del moderatore</p><h2>Rallenta i neutroni</h2>
  <p class="ft">I neutroni escono dall'uranio a 20.000 chilometri al secondo: così veloci che di solito attraversano gli altri nuclei senza spezzarli. Che cosa metti in mezzo per frenarli? <b>Trova i due materiali che funzionano.</b></p>
- <div class="row mts" id="xmm"></div><div class="row"><button class="btn" data-n="mgo" id="xmg">Lancia 10 neutroni</button></div><p class="mms" id="xms" role="status" hidden></p><div class="row" id="xme"><button class="btn sm alt" data-n="run">Vai in sala di controllo</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div></div></div>`;
+ <div class="row mts" id="xmm"></div><div class="row"><button class="btn" data-n="mgo" id="xmg">Lancia 10 neutroni</button></div><p class="mms" id="xms" role="status" hidden></p><div class="row" id="xme"><button class="btn sm alt" data-n="run">Vai in sala di controllo</button></div></div></div>`;
  xMat('no');N.raf=requestAnimationFrame(xLoop)}
 function xMat(k){const Q=N.Q;if(Q.q||Q.ne.length)return;Q.m=k;Q.at=[];const m=MT[k];if(m.r)for(let i=0;i<(k==='h2o'?150:k==='c'?90:44);i++)Q.at.push([178+Math.random()*224,24+Math.random()*272,0]);
  $('#xmm').innerHTML=Object.entries(MT).map(([q,v])=>`<button class="chip${q===k?' on':''}" data-n="mt-${q}" aria-pressed="${q===k}">${v.n}${q in Q.res?` · ${Q.res[q]} su 10`:''}</button>`).join('')}
@@ -1015,7 +1065,7 @@ function xStep(Q,dt){Q.t+=dt;const m=MT[Q.m];Q.wait-=dt;if(Q.q&&Q.wait<=0){Q.wai
   if(!n.k&&n.x>=505){n.k=1;if(Math.random()<(n.v<130?.9:.08)){Q.hit++;Q.fl.push({x:n.x,y:n.y,t:0});beep(140,.25,'sawtooth',.04);return false}}return n.x<620});
  if(had&&!Q.ne.length&&!Q.q){Q.res[Q.m]=Q.hit;const ok=Q.res.h2o!=null&&Q.res.c!=null,M=$('#xms');M.hidden=false;
   M.innerHTML=`<b>${Q.hit} nuclei spezzati su 10.</b> `+{no:'Troppo veloci: passano quasi tutti senza fare niente.',pb:'Il piombo è pesantissimo: il neutrone ci rimbalza come una biglia contro una palla da bowling, e resta veloce.',h2o:'L\'idrogeno dell\'acqua pesa quanto un neutrone: a ogni urto gli porta via in media metà dell\'energia, come tra due biglie uguali.',c:'Il carbonio della grafite frena meno a ogni urto, ma di urti ne fa tanti. Il primo reattore della storia, quello di Enrico Fermi nel 1942, era fatto così.'}[Q.m];
-  (Q.hit>5?sOk:sKo)();xMat(Q.m);$('#xmg').disabled=false;if(ok&&!Q.won){Q.won=1;sWin();burst($('#xmc'));$('#xme').innerHTML='<p class="ft"><b>Trovati tutti e due!</b> Si chiamano <b>moderatori</b>. Nella tua centrale il moderatore è l\'acqua, che porta via anche il calore.</p><button class="btn" data-n="run">Vai in sala di controllo</button><button class="btn sm alt" data-n="home">Torna al Nucleo</button>'}}}
+  (Q.hit>5?sOk:sKo)();xMat(Q.m);$('#xmg').disabled=false;if(ok&&!Q.won){Q.won=1;S.md=Math.max(S.md,5-Object.keys(Q.res).length);save();sWin();burst($('#xmc'));$('#xme').innerHTML='<p class="ft"><b>Trovati tutti e due!</b> Si chiamano <b>moderatori</b>. Nella tua centrale il moderatore è l\'acqua, che porta via anche il calore.</p><button class="btn" data-n="run">Vai in sala di controllo</button>'}}}
 function xLoop(now){const Q=N.Q,cv=$('#xmc');if(!cv||S.mode!=='nucleo'){N.raf=0;return}const dt=Math.min(.04,Math.max(0,(now-(Q.last||now))/1000));Q.last=now;xStep(Q,dt);
  const x=cvFit(cv,600,320),m=MT[Q.m];x.fillStyle='#0b1533';x.fillRect(0,0,600,320);
  if(m.r){x.fillStyle=rgba(m.c,.2);x.beginPath();x.roundRect(172,8,236,304,18);x.fill();for(const a of Q.at)disc(x,a[0],a[1],m.r+a[2]*3,a[2]?'#fff3c4':rgba(m.c,.75))}else{x.setLineDash([6,8]);x.strokeStyle='#ffffff40';x.lineWidth=2;x.beginPath();x.roundRect(172,8,236,304,18);x.stroke();x.setLineDash([])}
@@ -1038,7 +1088,7 @@ const REV=[
 const hhmm=h=>`${String(Math.floor(h)%24).padStart(2,'0')}:${String(Math.floor(h%1*6)*10).padStart(2,'0')}`;
 const rDem=(R,h)=>{let v=10;for(let i=1;i<DEM.length;i++)if(h<=DEM[i][0]){const [a,b]=DEM[i-1],[c,d]=DEM[i];v=b+(d-b)*es((h-a)/(c-a));break}return v-(h<R.dn?3.5:0)};
 function rSay(h,j){const b=$('#rbb');if(b){b.innerHTML=h;b.closest('.boss').classList.toggle('al',!!j)}}
-function rStart(){N.g='fi';cancelAnimationFrame(N.raf);
+function rStart(){qui('centrale');N.g='fi';cancelAnimationFrame(N.raf);
  nuc().innerHTML=`<div class="rx"><div class="rxh"><div><p class="kick">Sala di controllo · ore <b id="rhr">06:00</b></p><h2 id="rxs">Alza le barre per avviare la reazione</h2></div>
  <div class="gg" role="meter" aria-label="Potenza elettrica in megawatt" aria-valuemin="0" aria-valuemax="${RG.max*RG.mw}" id="gg"><div class="gz" id="ggz"></div><i id="ggn"></i><em style="left:40%">1.000</em><em style="left:68%">1.700</em><em style="right:0">MW</em><span class="ggt"><b id="ggv">0</b> MW</span><span>La città chiede <b id="ggd">550</b> MW</span></div></div>
  <div class="boss">${ch(bySym('U'))}<div id="rbb" aria-live="polite"><b>Buongiorno, capo!</b> Oggi la centrale è nelle tue mani. Alza le barre finché la lancetta entra nella zona verde: è la corrente che serve alla città.</div></div>
@@ -1051,7 +1101,7 @@ function rStart(){N.g='fi';cancelAnimationFrame(N.raf);
  <button class="btn scr" data-n="scram">SCRAM<small>spegni tutto subito</small></button></div></div>
  <div class="pg"><div class="pgb"><i id="rxp"></i></div><p>Il tuo turno finisce alle 06:00 di domani</p></div>
  <p class="ft">Le fissioni scaldano l'acqua, il vapore fa girare la turbina e la turbina produce corrente. Di tre megawatt di calore solo uno diventa elettricità: il resto va nell'aria o nell'acqua. Dalla torre esce solo vapore acqueo. Le barre si muovono piano: gioca d'anticipo.</p>
- <div class="row"><button class="btn sm alt" data-n="home">Torna al Nucleo</button></div></div>`;
+ <div class="row"></div></div>`;
  const w=800,h=400,cols=8,rows=5,sites=[];for(let c=0;c<cols;c++)for(let r=0;r<rows;r++)sites.push({x:(c+.5)/cols*w,y:(r+.5)/rows*h,cd:0});
  const rods=[];for(let b=1;b<cols;b++)rods.push(b/cols*w);
  const ev=shuf(REV.slice(1)).slice(0,2);ev.splice(Math.random()*3|0,0,REV[0]);
@@ -1112,7 +1162,7 @@ function rLoop(now){const R=N.R,cv=$('#rxc');if(!R||!cv||S.mode!=='nucleo'||R.ph
  if(R.hot>1.5){R.ph='scram';rEnd(0);return}if(R.hr>=30){R.ph='won';rEnd(1);return}
  N.raf=requestAnimationFrame(rLoop)}
 // come = 1 turno finito, 0 spegnimento automatico, 2 spegnimento deciso dal giocatore
-function rEnd(how){const R=N.R,b=nuc().querySelector('.rx'),pc=Math.round(R.ok/(R.tot||1)*100),st=1+(pc>=45)+(pc>=65&&R.good===R.done);(how===1?sWin:sKo)();
+function rEnd(how){const R=N.R,b=nuc().querySelector('.rx'),pc=Math.round(R.ok/(R.tot||1)*100),st=1+(pc>=45)+(pc>=65&&R.good===R.done);(how===1?sWin:sKo)();if(how===1){S.run=Math.max(S.run,st);save()}
  const box=document.createElement('div');box.className='rxe';box.innerHTML=how===1?`<p class="kick">Ore 06:00 · fine del turno</p><h2>Turno finito, capo! <span class="stl" role="img" aria-label="${st} su 3">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></h2><p>La città ha avuto la corrente giusta per il ${pc}% del tempo, e hai preso ${R.good} decisioni giuste su ${R.done}.</p><div class="fst pw"><span>Energia prodotta<b>${nf(R.mwh/1000,1)} GWh</b></span><span>Potenza media<b>${mwr(R.mwh/24/RG.mw)} MW</b></span><span>Uranio-235 spezzato<b>${nf(R.mwh*3/24000,1)} kg</b></span><span>Carbone risparmiato<b>${nf(Math.round(R.mwh*3/24000*30)*100)} t</b></span></div><p> Una centrale così non produce quasi anidride carbonica, ma lascia scorie da custodire a lungo.</p>`
  :how===2?`<h2>SCRAM premuto</h2><p>Le barre sono cadute e la reazione si è fermata. In una centrale vera chi ha un dubbio sulla sicurezza spegne, e nessuno lo rimprovera. L'acqua però deve continuare a girare: il nocciolo resta caldo a lungo.</p>`
  :`<h2>SCRAM!</h2><p>La potenza è salita troppo: le barre sono cadute tutte di colpo e il reattore si è spento da solo. È un sistema di sicurezza. Riprova abbassando le barre un attimo prima che la potenza salga.</p>`;
@@ -1167,11 +1217,11 @@ const M={g:'',i:0,at:[],bd:[],ph:'',t:0,raf:0,drag:null,sel:-1,pick:-1,msg:'',la
 const mop=()=>$('#mop');
 const ICO={n2:'<path d="M16 8h32l-3 6 3 42H16l3-42z" fill="#ff6b5a"/><path d="M16 8h32l-3 6H19z" fill="#ffd84d"/><ellipse cx="28" cy="34" rx="9" ry="6" fill="#ffd84d"/><ellipse cx="38" cy="42" rx="9" ry="6" fill="#ffb04d"/>',c2h4:'<path d="M14 14c2 24 14 38 38 36l2-6C36 44 26 32 20 12z" fill="#ffd84d"/><path d="M14 14l6-2-1-6h-5z" fill="#8a6a3c"/><path d="M20 22c6 18 16 26 30 27" stroke="#e0a93a" stroke-width="2.500" fill="none"/>',form:'<g fill="#b5563c"><circle cx="16" cy="34" r="8"/><ellipse cx="30" cy="34" rx="7" ry="6"/><ellipse cx="48" cy="33" rx="12" ry="9"/></g><path d="M26 39l-6 12M31 40v12M35 39l7 12M13 27L8 17M19 27l3-11" stroke="#b5563c" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="32" r="2.500" fill="#fff"/>',urea:'<path d="M24 8h16v14l12 28a6 6 0 0 1-6 8H18a6 6 0 0 1-6-8l12-28z" fill="#cfe9ff"/><path d="M19 38h26l6 14a4 4 0 0 1-4 5H17a4 4 0 0 1-4-5z" fill="#ffd84d"/><rect x="21" y="6" width="22" height="5" rx="2" fill="#f5f3ff"/>',gly:'<path d="M60 6L28 26l10 12z" fill="#5cc8f5" opacity=".6"/><path d="M54 22L30 34l8 8z" fill="#cfe9ff" opacity=".7"/><circle cx="24" cy="42" r="15" fill="#a59fce"/><circle cx="19" cy="38" r="4" fill="#7d76ad"/><circle cx="29" cy="48" r="3" fill="#7d76ad"/>',gluc:'<path d="M12 26l20-10 20 10v20L32 56 12 46z" fill="#fff"/><path d="M12 26l20 10 20-10-20-10z" fill="#f5f3ff"/><path d="M32 36v20l20-10V26z" fill="#cfc9f2"/><circle cx="22" cy="40" r="1.500" fill="#a59fce"/><circle cx="26" cy="47" r="1.500" fill="#a59fce"/><circle cx="18" cy="46" r="1.500" fill="#a59fce"/>',van:'<g fill="#fff3c4"><ellipse cx="32" cy="14" rx="7" ry="11"/><ellipse cx="15" cy="27" rx="11" ry="7"/><ellipse cx="49" cy="27" rx="11" ry="7"/><ellipse cx="22" cy="43" rx="7" ry="10"/><ellipse cx="42" cy="43" rx="7" ry="10"/></g><circle cx="32" cy="29" r="8" fill="#ffb04d"/><path d="M10 58c14-2 30-2 44-6" stroke="#6b4a2f" stroke-width="5" stroke-linecap="round"/>',asp:'<circle cx="32" cy="34" r="22" fill="#cfc9f2"/><circle cx="32" cy="31" r="22" fill="#fff"/><path d="M14 31h36" stroke="#cfc9f2" stroke-width="3.500"/>',rocket:'<path d="M32 4c10 8 12 20 10 34H22C20 24 22 12 32 4z" fill="#f5f3ff"/><circle cx="32" cy="22" r="5" fill="#3c9df5"/><path d="M22 28l-8 12 8 1zM42 28l8 12-8 1z" fill="#ff6b5a"/><path d="M25 41h14c0 8-4 14-7 19-3-5-7-11-7-19z" fill="#ffd84d"/>',wheat:'<path d="M32 60V22" stroke="#e0a93a" stroke-width="4"/><g fill="#ffd84d"><ellipse cx="32" cy="12" rx="5" ry="9"/><ellipse cx="23" cy="24" rx="5" ry="9" transform="rotate(-35 23 24)"/><ellipse cx="41" cy="24" rx="5" ry="9" transform="rotate(35 41 24)"/><ellipse cx="23" cy="39" rx="5" ry="9" transform="rotate(-35 23 39)"/><ellipse cx="41" cy="39" rx="5" ry="9" transform="rotate(35 41 39)"/></g>',sun:'<circle cx="46" cy="16" r="10" fill="#ffd84d"/><path d="M8 50l8-24h28l8 24z" fill="#3c6fd8"/><path d="M12 38h36M23 26l-3 24M37 26l3 24" stroke="#cfe9ff" stroke-width="2.500"/><path d="M30 50v9M20 59h20" stroke="#a59fce" stroke-width="4"/>',h2o:'<path d="M14 10h36l-5 44H19z" fill="#cfe9ff"/><path d="M16.500 26h31l-3.300 26H19.800z" fill="#3c9df5"/>',ch4:'<path d="M32 8c3 12 14 16 14 28a14 14 0 0 1-28 0c0-9 10-13 14-28z" fill="#3c9df5"/><path d="M32 28c2 6 6 8 6 13a6 6 0 0 1-12 0c0-5 4-7 6-13z" fill="#cfe9ff"/><rect x="12" y="52" width="40" height="5" rx="2.500" fill="#f5f3ff"/>',o2:'<path d="M31 8h2v20c0 6 4 4 9 10 7 8 8 18 1 18-8 0-10-6-10-18h-2c0 12-2 18-10 18-7 0-6-10 1-18 5-6 9-4 9-10z" fill="#ff8f9e"/>',co2:'<path d="M18 8h28l-3 48H21z" fill="#ff8a4d"/><circle cx="27" cy="44" r="3" fill="#fff"/><circle cx="36" cy="34" r="4" fill="#fff"/><circle cx="29" cy="24" r="2.500" fill="#fff"/><circle cx="38" cy="18" r="2" fill="#fff"/>',nacl:'<path d="M22 20h20l5 36H17z" fill="#cfe9ff"/><path d="M20 36h24l3 20H17z" fill="#fff"/><path d="M22 20a10 10 0 0 1 20 0z" fill="#a59fce"/><circle cx="28" cy="15" r="1.500" fill="#16122e"/><circle cx="36" cy="15" r="1.500" fill="#16122e"/>',nh3:'<path d="M20 30h24v24a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z" fill="#35d6a6"/><path d="M27 20h10v10H27zM18 10h24v10H24l-6 5z" fill="#f5f3ff"/><path d="M46 12l6-3M46 16h7" stroke="#cfe9ff" stroke-width="2.500"/>',h2o2:'<rect x="20" y="20" width="24" height="38" rx="5" fill="#f5f3ff"/><rect x="25" y="8" width="14" height="12" rx="2" fill="#ff6b5a"/><path d="M29 31h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#ff6b5a"/>',etoh:'<rect x="18" y="26" width="28" height="32" rx="6" fill="#5cc8f5"/><path d="M28 26V16h-8v-5h18v5h-4v10z" fill="#f5f3ff"/><path d="M32 33c3 5 6 7 6 11a6 6 0 0 1-12 0c0-4 3-6 6-11z" fill="#fff"/>',acet:'<path d="M28 8h8v12c0 5 9 8 9 18v16a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4V38c0-10 9-13 9-18z" fill="#a8483f"/><rect x="27" y="6" width="10" height="7" rx="2" fill="#ffd84d"/><rect x="22" y="38" width="20" height="11" fill="#fff3d9"/>',acetone:'<rect x="18" y="32" width="28" height="26" rx="7" fill="#ff74c4"/><rect x="26" y="6" width="12" height="26" rx="3" fill="#f5f3ff"/><path d="M24 38v12" stroke="#ffc3e6" stroke-width="3" stroke-linecap="round"/>',benz:'<rect x="14" y="10" width="24" height="48" rx="4" fill="#ffd84d"/><rect x="19" y="16" width="14" height="12" rx="2" fill="#16122e"/><path d="M38 34h5v14a4 4 0 0 0 8 0V24l-7-7" fill="none" stroke="#f5f3ff" stroke-width="3.500"/>'};
 const mIco=(id,p)=>`<svg viewBox="0 0 64 64" width="${p}" height="${p}" aria-hidden="true">${ICO[id]}</svg>`;
-function mIntro(){M.g='';cancelAnimationFrame(M.raf);M.raf=0;const hand=s=>{const k=VAL[s],r=15;return`<svg viewBox="-30 -30 60 60" width="62" height="62" aria-hidden="true">${Array.from({length:k},(_,i)=>{const a=i/k*6.283-1.571,c=Math.cos(a),d=Math.sin(a);return`<path d="M${c*r} ${d*r}L${c*23} ${d*23}" stroke="${MC[s]}" stroke-width="5"/><circle cx="${c*24}" cy="${d*24}" r="4.500" fill="#ffd84d"/>`}).join('')}<circle r="16" fill="${MC[s]}"/><text y="6" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="${s==='C'?'#fff':'#16122e'}">${s}</text></svg>`};
+function mIntro(){const lv={mol1:1,mol2:2,rx:3}[cur];M.g='';cancelAnimationFrame(M.raf);M.raf=0;const hand=s=>{const k=VAL[s],r=15;return`<svg viewBox="-30 -30 60 60" width="62" height="62" aria-hidden="true">${Array.from({length:k},(_,i)=>{const a=i/k*6.283-1.571,c=Math.cos(a),d=Math.sin(a);return`<path d="M${c*r} ${d*r}L${c*23} ${d*23}" stroke="${MC[s]}" stroke-width="5"/><circle cx="${c*24}" cy="${d*24}" r="4.500" fill="#ffd84d"/>`}).join('')}<circle r="16" fill="${MC[s]}"/><text y="6" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="${s==='C'?'#fff':'#16122e'}">${s}</text></svg>`};
  mop().innerHTML=`<div class="mh"><h2>Molecole</h2><p>Gli atomi si uniscono tenendosi per mano. Ogni mano è un elettrone da condividere, e due mani unite fanno un <b>legame</b>. Una molecola è pronta quando nessuna mano resta libera.</p></div>
- <div class="mha">${[['H','una mano'],['O','due mani'],['N','tre mani'],['C','quattro mani']].map(([s,t])=>`<span>${hand(s)}<b>${bySym(s).n}</b>${t}</span>`).join('')}</div>
- ${[[1,'Livello 1 · Atomo per atomo','Le molecole di casa.'],[2,'Livello 2 · A pezzi, come i chimici','Molecole più grandi: attacca i gruppi già pronti al posto giusto.']].map(([l,h,s])=>`<section class="mlv"><h3>${h} <small>${MOL.filter(m=>(m.lv||1)===l&&S.mol[m.id]).length} su ${MOL.filter(m=>(m.lv||1)===l).length}</small></h3><p>${s}</p><div class="mgr">${MOL.map((m,i)=>(m.lv||1)!==l?'':`<button class="mc${S.mol[m.id]?' ok':''}" data-k="${i}">${mIco(m.id,54)}<b>${m.n}</b><span>${sub(m.f)}</span>${S.mol[m.id]?'<i aria-label="fatta">✓</i>':''}</button>`).join('')}</div></section>`).join('')}
- <section class="mlv"><h3>Livello 3 · Reazioni <small>${RX.reduce((s,q)=>s+mSt(q.id),0)} stelle su ${RX.length*3}</small></h3><p>Rompi i legami, ricomponi gli atomi e segui l'energia che sale e scende.</p><div class="mgr rxg">${RX.map((m,i)=>`<button class="mc${S.rx[m.id]?' ok':''}" data-r="${i}">${mIco(m.ic,54)}<b>${m.n}</b><span>${sub(m.f)}</span><em class="stl" aria-label="${mSt(m.id)} stelle su 3">${'★'.repeat(mSt(m.id))}${'☆'.repeat(3-mSt(m.id))}</em></button>`).join('')}</div></section>`}
+ ${lv>1?'':`<div class="mha">${[['H','una mano'],['O','due mani'],['N','tre mani'],['C','quattro mani']].map(([s,t])=>`<span>${hand(s)}<b>${bySym(s).n}</b>${t}</span>`).join('')}</div>`}
+ ${[[1,'Livello 1 · Atomo per atomo','Le molecole di casa.'],[2,'Livello 2 · A pezzi, come i chimici','Molecole più grandi: attacca i gruppi già pronti al posto giusto.']].filter(q=>!lv||q[0]===lv).map(([l,h,s])=>`<section class="mlv"><h3>${h} <small>${MOL.filter(m=>(m.lv||1)===l&&S.mol[m.id]).length} su ${MOL.filter(m=>(m.lv||1)===l).length}</small></h3><p>${s}</p><div class="mgr">${MOL.map((m,i)=>(m.lv||1)!==l?'':`<button class="mc${S.mol[m.id]?' ok':''}" data-k="${i}">${mIco(m.id,54)}<b>${m.n}</b><span>${sub(m.f)}</span>${S.mol[m.id]?'<i aria-label="fatta">✓</i>':''}</button>`).join('')}</div></section>`).join('')}
+ ${lv&&lv<3?'':`<section class="mlv"><h3>Livello 3 · Reazioni <small>${RX.reduce((s,q)=>s+mSt(q.id),0)} stelle su ${RX.length*3}</small></h3><p>Rompi i legami, ricomponi gli atomi e segui l'energia che sale e scende.</p><div class="mgr rxg">${RX.map((m,i)=>`<button class="mc${S.rx[m.id]?' ok':''}" data-r="${i}">${mIco(m.ic,54)}<b>${m.n}</b><span>${sub(m.f)}</span><em class="stl" aria-label="${mSt(m.id)} stelle su 3">${'★'.repeat(mSt(m.id))}${'☆'.repeat(3-mSt(m.id))}</em></button>`).join('')}</div></section>`}`}
 const mFree=i=>VAL[M.at[i].s]-M.bd.reduce((t,b)=>t+(b.i===i||b.j===i?b.o:0),0);
 const mBond=(i,j)=>M.bd.find(b=>b.i===i&&b.j===j||b.i===j&&b.j===i);
 const mLen=(a,b)=>MR[a.s]+MR[b.s]+30;
@@ -1182,7 +1232,7 @@ function mLay(ids,bd,r){const P={},dir={},nb=i=>bd.filter(b=>b[0]===i||b[1]===i)
  if(r){const R=48/Math.sin(Math.PI/r);for(let i=0;i<r;i++){const a=i/r*6.283-1.571;P[i]=[R*Math.cos(a),R*Math.sin(a)];dir[i]=a;q.push(i)}}else{P[ids[0]]=[0,0];q.push(ids[0])}
  for(let k=0;k<q.length;k++){const i=q[k],c=nb(i).filter(j=>!P[j]).sort((a,b)=>MR[M.at[b].s]-MR[M.at[a].s]),n=c.length;c.forEach((j,z)=>{const a=dir[i]==null?z/n*6.283+.4:dir[i]+(n>1?(z-(n-1)/2)*(n>2?1.15:1.7):r&&i<r?0:k%2?.8:-.8),l=mLen(M.at[i],M.at[j]);P[j]=[P[i][0]+l*Math.cos(a),P[i][1]+l*Math.sin(a)];dir[j]=a;q.push(j)})}
  const cx=ids.reduce((s,i)=>s+P[i][0],0)/ids.length,cy=ids.reduce((s,i)=>s+P[i][1],0)/ids.length;for(const i of ids){P[i][0]-=cx;P[i][1]-=cy}return P}
-function mStart(i,rx){const m=(rx?RX:MOL)[i],f=rx?m.from.reduce((F,q)=>{const g=mFull(q),o=F.a.length;return{a:[...F.a,...g.a],b:[...F.b,...g.b.map(([p,c,k])=>[p+o,c+o,k])]}},{a:[],b:[]}):mFull(m),n=f.a.length;
+function mStart(i,rx){qui(rx?'rx':'mol'+(MOL[i].lv||1));const m=(rx?RX:MOL)[i],f=rx?m.from.reduce((F,q)=>{const g=mFull(q),o=F.a.length;return{a:[...F.a,...g.a],b:[...F.b,...g.b.map(([p,c,k])=>[p+o,c+o,k])]}},{a:[],b:[]}):mFull(m),n=f.a.length;
  Object.assign(M,{g:'b',m,rx:!!rx,i,ph:'b',bd:[],drag:null,sel:-1,pick:-1,msg:'',hint:null,D:null,last:0,yaw:.5,pit:.35,en:0,eh:[0],z:rx?1.2:n>14?1.5:m.cut?1.15:1});
  const nh=m.pre?m.h.length:n,ord=shuf([...Array(nh).keys()]);
  M.at=f.a.map((s,k)=>{const q=ord.indexOf(k),o=k>=nh?null:(nh>7&&q%2?.5:1),a=q/nh*6.283+.3;return{s,x:o?300+205*o*Math.cos(a):0,y:o?280+190*o*Math.sin(a):0,vx:0,vy:0,h:[],c:0,bl:Math.random()*5}});
@@ -1534,18 +1584,96 @@ function iAtDraw(x){x.fillStyle='#0b0822';x.fillRect(0,0,FW,FH);const a=I.a,R=a*
 function iClick(ev){const k=ev.target.closest('[data-i]')?.dataset.i;if(!k)return;if(k==='all')iIntro();else if(/^\d$/.test(k))iStart(+k);else if(k.startsWith('g-')){I.gs=k[2];I.ph='lab';I.w=.45;iPanel()}else if(k.startsWith('k-')){if(I.ph!=='go'){I.k=k[2];I.hs=[];I.ph='ask';I.n=I.hit=0;iPanel()}}
  else if(k==='fire'&&I.ph!=='go'){I.ph='go';I.hs=[];I.n=I.hit=0;I.q=10;I.wt=0;const W=I.w;iPanel();I.w=W}}
 
-const MODES=['esplora','caccia','lampo','nucleo','molecole','legami','incertezza'];
-function setMode(m){S.mode=m;document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.m===m;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
- stage.hidden=m!=='esplora'&&m!=='caccia';lp.hidden=m!=='lampo';$('#nu').hidden=m!=='nucleo';$('#mo').hidden=m!=='molecole';$('#gm0').hidden=m!=='legami';$('#in0').hidden=m!=='incertezza';
+// ===== Il viaggio: tutti i giochi sono tappe di una mappa =====
+// s = stelle della tappa, calcolate dai progressi già salvati; go = che cosa si apre toccando Gioca
+let cur='',ST=null;
+const gi=$('#gi'),gb=$('#gb'),fes=$('#festa');
+const sg=(v,...t)=>t.filter(q=>v>=q).length,ks=o=>Object.keys(o).length,nMol=l=>MOL.filter(m=>(m.lv||1)===l&&S.mol[m.id]).length;
+const sF=(k,a,b)=>!S.star[k]?0:S.fb[k]<=a?3:S.fb[k]<=b?2:1;
+const apri=(n,f,avvia,tutti)=>{const i=n.findIndex(f);i<0?tutti():avvia(i)};
+const MOND={a:'Città degli elementi',b:'Laguna delle molecole',c:'Cielo delle stelle',d:'Isola dell\'energia',e:'Regno delle nuvole'};
+const TP=[
+ {id:'caccia',w:'a',m:'caccia',e:'Au',n:'Caccia all\'elemento',d:'Qualcuno si nasconde nella tavola e ti dà un indizio. Lo trovi?',r:'Trova 5, 40 e 118 elementi',s:()=>sg(ks(S.found),5,40,118)},
+ {id:'lampo',w:'a',m:'lampo',e:'Hg',n:'Simboli lampo',d:'Palloncini in volo e 60 secondi: scoppia quello giusto!',r:'Fai 5, 12 e 20 punti',s:()=>sg(S.best,5,12,20)},
+ {id:'mol1',w:'b',m:'molecole',e:'O',n:'Prime molecole',d:'Gli atomi vogliono darsi la mano. Costruisci acqua, sale e altre cose di casa.',r:'Costruiscine 1, 6 e tutte',s:()=>sg(nMol(1),1,6,MOL.filter(m=>(m.lv||1)===1).length),
+  go:()=>apri(MOL,m=>(m.lv||1)===1&&!S.mol[m.id],mStart,mIntro)},
+ {id:'mol2',w:'b',m:'molecole',e:'N',n:'Molecole a pezzi',d:'Adesso si fa sul serio: attacca i pezzi già pronti al posto giusto.',r:'Costruiscine 1, 4 e tutte',s:()=>sg(nMol(2),1,4,MOL.filter(m=>m.lv===2).length),
+  go:()=>apri(MOL,m=>m.lv===2&&!S.mol[m.id],mStart,mIntro)},
+ {id:'rx',w:'b',m:'molecole',e:'P',n:'Reazioni',d:'Rompi, mescola, ricomponi. E tieni bassa la collina dell\'energia!',r:'Raccogli 2, 8 e tutte le stelle delle reazioni',s:()=>sg(RX.reduce((t,q)=>t+mSt(q.id),0),2,8,RX.length*3),
+  go:()=>apri(RX,q=>mSt(q.id)<(RX.every(z=>mSt(z.id))?3:1),i=>mStart(i,1),mIntro)},
+ {id:'nana',w:'c',m:'nucleo',e:'He',n:'Nana rossa',d:'Accendi la tua prima stella: piccola, tranquilla e quasi eterna.',r:'Scopri il finale, poi usa al massimo 32 e 27 nuclei',s:()=>sF('r',27,32),go:()=>fStart('r')},
+ {id:'sole',w:'c',m:'nucleo',e:'C',n:'Come il Sole',d:'Una stella come la nostra. Che cosa diventerà quando finisce?',r:'Scopri il finale, poi usa al massimo 48 e 38 nuclei',s:()=>sF('s',38,48),go:()=>fStart('s')},
+ {id:'gigante',w:'c',m:'nucleo',e:'Fe',n:'Supernova',d:'Una stella enorme, fino al ferro. Poi… BUM!',r:'Scopri il finale, poi usa al massimo 95 e 70 nuclei',s:()=>sF('g',70,95),go:()=>fStart('g')},
+ {id:'catena',w:'d',m:'nucleo',e:'U',n:'Reazione a catena',d:'Hai un solo neutrone. Quanti nuclei riesci a spezzare?',r:'Supera 1, 2 e 3 livelli',s:()=>Math.min(3,S.chn),go:()=>S.chn?cStart(Math.min(S.chn,2)):xDemo()},
+ {id:'freno',w:'d',m:'nucleo',e:'Fm',n:'Frena i neutroni',d:'Corrono troppo! Trova i due materiali che li rallentano.',r:'Trovali con poche prove',s:()=>S.md,go:xMod},
+ {id:'centrale',w:'d',m:'nucleo',e:'B',n:'La centrale',d:'Oggi il capo sei tu: dai luce a una città intera.',r:'Finisci il turno con la lancetta nel verde',s:()=>S.run,go:rStart},
+ {id:'tokamak',w:'d',m:'nucleo',e:'W',n:'Il tokamak',d:'Una stella in una ciambella. Non farle toccare le pareti!',r:'Accendila toccando poco la parete',s:()=>S.tk,go:kIntro},
+ {id:'legami',w:'e',m:'legami',e:'Cl',n:'Nuvole che si legano',d:'Avvicina due atomi e guarda le loro nuvole: che cosa succede?',r:'Scopri 1, 3 e 5 legami',s:()=>sg(ks(S.bon),1,3,5),go:()=>apri(GB,b=>!S.bon[b.id],gStart,gIntro)},
+ {id:'incertezza',w:'e',m:'incertezza',e:'Bh',n:'L\'elettrone dispettoso',d:'Più lo stringi, più scappa di lato. Riesci a fare gol?',r:'Supera 1, 4 e 6 prove',s:()=>sg(ks(S.inc),1,4,6),go:()=>apri(IL,(_,i)=>!S.inc[i],iStart,iIntro)}];
+const GRD=[[0,'Scintilla'],[3,'Atomo'],[8,'Molecola'],[15,'Cristallo'],[24,'Pianeta'],[33,'Stella'],[42,'Galassia']];
+const V={i:-1,won:0,t:0},stre=n=>`<em class="stl" role="img" aria-label="${n} stelle su 3">${'★'.repeat(n)}<s>${'★'.repeat(3-n)}</s></em>`;
+const tot=a=>a.reduce((x,y)=>x+y,0),grado=n=>GRD.findLastIndex(g=>n>=g[0]);
+// la prossima da fare dopo quella in cui sei; finite tutte, la prima senza tre stelle
+const pross=()=>{for(const f of [t=>!t.s(),t=>t.s()<3]){const a=TP.map((t,i)=>f(t)?i:-1).filter(i=>i>=0);if(a.length)return a.find(i=>i>=V.i)??a[0]}return 0};
+const stretto=matchMedia('(max-width:760px)');
+
+// --- il disegno: cinque isole, larghe sul computer e una sotto l'altra sul telefono ---
+const ISO_={a:[0,0,300,205],b:[312,0,488,205],c:[312,217,488,205],d:[0,217,300,423],e:[312,434,488,206]};
+const POS=[[80,112],[220,100],[385,112],[545,96],[705,110],[700,326],[548,312],[395,328],[222,312],[78,350],[84,470],[212,552],[440,542],[655,530]];
+function carta(){if(!stretto.matches)return{W:800,H:640,is:ISO_,p:POS};const is={},p=[];let y=0,k=0;for(const w in MOND){const n=TP.filter(t=>t.w===w).length,h=n*92+46;is[w]=[0,y,360,h];for(let i=0;i<n;i++)p.push([k++%2?262:98,y+86+i*92]);y+=h+8}return{W:360,H:y-8,is,p}}
+const nube=(x,y,k,c='#fff',o=.9)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${c}" opacity="${o}"><ellipse cx="0" cy="0" rx="40" ry="14"/><circle cx="-14" cy="-9" r="14"/><circle cx="10" cy="-14" r="18"/></g>`;
+const SCN={
+ a:(x,y,W,H)=>{const c=['a','t','m','p','s','n','h','g','l'];let o=`<circle cx="${x+W*.5}" cy="${y+H*.48}" r="34" fill="#ffe27a"/>`;for(let i=0;i*25<W;i++){const n=1+(i*7+3)%4+(i%5===2);for(let j=0;j<n;j++)o+=`<rect x="${x+i*25+2}" y="${y+H-(j+1)*19}" width="22" height="17" rx="4" fill="var(--${c[(i+j*2)%9]})" opacity="${.42+.1*(j%3)}"/><circle cx="${x+i*25+9}" cy="${y+H-(j+1)*19+8}" r="1.8" fill="#16122e"/><circle cx="${x+i*25+17}" cy="${y+H-(j+1)*19+8}" r="1.8" fill="#16122e"/>`}return o},
+ b:(x,y,W,H)=>{let o='';for(let i=0;i<4;i++){const Y=y+H*(.45+i*.16);let d=`M${x-20} ${Y}`;for(let q=0;q*60<W+60;q++)d+=`q15 -12 30 0t30 0`;o+=`<path d="${d}V${y+H+9}H${x-20}z" fill="${['#1fb5b0','#17a0a6','#118a97','#0c7487'][i]}" class="onda" style="--d:${5+i}s"/>`}
+  for(const [a,b,r] of [[.18,.3,1],[.5,.82,.8],[.86,.28,.9]])o+=`<g class="su" style="--d:${4+r*2}s" opacity=".85" transform="translate(${x+W*a} ${y+H*b}) scale(${r*.8})"><circle r="11" fill="#ff8f80"/><circle cx="-11" cy="9" r="7" fill="#fff"/><circle cx="11" cy="9" r="7" fill="#fff"/></g>`;return o},
+ c:(x,y,W,H)=>{let o='';for(let i=0;i<46;i++)o+=`<circle cx="${x+(i*83.7)%W}" cy="${y+(i*47.3)%H}" r="${.8+(i%4)*.5}" fill="#fff" class="${i%3?'':'luc'}" style="--d:${2+i%5}s"/>`;
+  return o+`<g transform="translate(${x+W*.8} ${y+H*.3})"><circle r="19" fill="#ff9a5c"/><path d="M-17 -8a19 19 0 0 1 12 -10" stroke="#ffd0a8" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse rx="33" ry="8" fill="none" stroke="#ffd84d" stroke-width="4" transform="rotate(-18)"/></g><g fill="none" stroke="#c9a8ff" stroke-width="5" stroke-linecap="round" opacity=".5" transform="translate(${x+W*.35} ${y+H*.8})"><path d="M0 0c12 -10 34 -4 36 12"/><path d="M0 0c-12 10 -34 4 -36 -12"/><circle r="4" fill="#fff" stroke="none"/></g>`},
+ d:(x,y,W,H)=>{const t=(a,b,k)=>`<g transform="translate(${x+a} ${y+b}) scale(${k})"><g class="vap">${nube(34,-18,.55,'#fff',.8)}</g><path d="M0 92c12 -28 10 -56 5 -84h54c-5 28 -7 56 5 84z" fill="#ffe9d6"/><path d="M40 8h19c-5 28 -7 56 5 84H42c4 -30 2 -58 -2 -84z" fill="#e9b999"/><path d="M6 20h52v9H7z" fill="#ff5c4d"/></g>`,b=y+H;
+  return`<path d="M${x} ${b-76}q${W*.3} -52 ${W*.55} -18t${W*.5} -10V${b}H${x}z" fill="#a93c3a"/>`+t(W*.42,H-212,.9)+t(W*.64,H-190,.66)+`<path d="M${x} ${b-40}q${W*.4} -34 ${W} -6V${b}H${x}z" fill="#7d2a3a"/><g stroke="#ffd9b0" stroke-width="2.500" fill="none" opacity=".8">${[.08,.3].map(a=>`<path d="M${x+W*a} ${b-30}l9 -62 9 62M${x+W*a-8} ${b-76}h34M${x+W*a+3} ${b-50}h12"/>`).join('')}<path d="M${x+W*.08+26} ${b-76}q22 14 ${W*.22-34} 0"/></g>`},
+ e:(x,y,W,H)=>{const lo=(a,b,k,r)=>`<g transform="translate(${x+W*a} ${y+H*b}) rotate(${r}) scale(${k})" opacity=".8" class="gir"><ellipse cy="-20" rx="14" ry="20" fill="#ff86b8"/><ellipse cy="20" rx="14" ry="20" fill="#b79bff"/><circle r="5" fill="#fff"/></g>`;
+  return nube(x+W*.12,y+H*.34,1.1)+nube(x+W*.56,y+H*.26,.8)+nube(x+W*.9,y+H*.42,1)+lo(.43,.62,.9,24)+lo(.94,.78,.7,-30)+`<g fill="#fff" opacity=".95">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${x+i*W/7}" cy="${y+H+4}" r="${26+i%3*9}"/>`).join('')}</g>`}};
+const CIE={a:['#ff9f5a','#ff6f91'],b:['#7fe0e6','#2bb9bd'],c:['#2a1670','#6b2a8f'],d:['#ffb45e','#e2584b'],e:['#5d86ff','#a9c4ff']};
+const curva=(p,si)=>p.map((q,i)=>{if(!i||si&&!si(i-1))return'';const a=p[i-1],z=p[i-2]||a,b=p[i+1]||q;return`M${a}C${a[0]+(q[0]-z[0])/6} ${a[1]+(q[1]-z[1])/6} ${q[0]-(b[0]-a[0])/6} ${q[1]-(b[1]-a[1])/6} ${q}`}).join('');
+function mappa(){const C=carta(),nx=pross(),n=tot(TP.map(t=>t.s())),g=grado(n),su=GRD[g+1];if(V.i<0)V.i=nx;V.c=C;clearTimeout(V.t);
+ gi.innerHTML=`<div class="mp" style="aspect-ratio:${C.W}/${C.H}"><svg viewBox="0 0 ${C.W} ${C.H}" aria-hidden="true"><defs>${Object.entries(CIE).map(([w,c])=>`<linearGradient id="ci${w}" x2="0" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient><clipPath id="cp${w}"><rect x="${C.is[w][0]}" y="${C.is[w][1]}" width="${C.is[w][2]}" height="${C.is[w][3]}" rx="26"/></clipPath>`).join('')}</defs>
+ ${Object.entries(C.is).map(([w,r])=>`<g clip-path="url(#cp${w})"><rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="url(#ci${w})"/>${SCN[w](...r)}</g>`).join('')}
+ <g fill="none" stroke-linecap="round"><path d="${curva(C.p)}" stroke="#16122e" stroke-width="17"/><path d="${curva(C.p)}" stroke="#fff" stroke-width="11"/><path d="${curva(C.p,i=>TP[i].s())}" stroke="#ffd84d" stroke-width="11"/><path d="${curva(C.p)}" stroke="#16122e" stroke-width="2.500" stroke-dasharray="1 11" opacity=".55"/></g>${Object.entries(C.is).map(([w,r])=>`<g font-family="Fredoka" font-weight="700" font-size="15"><rect x="${r[0]+12}" y="${r[1]+10}" width="${MOND[w].length*6.9+24}" height="26" rx="13" fill="#16122e"/><text x="${r[0]+23}" y="${r[1]+28}" fill="#fff">${MOND[w]}</text></g>`).join('')}</svg>
+ ${TP.map((t,i)=>{const s=t.s();return`<button class="nd${i===nx?' nx':''}" data-i="${i}" style="left:${C.p[i][0]/C.W*100}%;top:${C.p[i][1]/C.H*100}%" aria-label="Tappa ${i+1}: ${t.n}, ${s} stelle su 3">${ch(bySym(t.e),s?{joy:1}:{q:1})}<b>${t.n}</b>${stre(s)}</button>`}).join('')}<div id="ped" aria-hidden="true">${ch(bySym('H'))}</div></div>
+ <aside class="mpc"><div class="grd"><p class="kick">Il tuo grado</p><h2>${GRD[g][1]}</h2><div class="pgb"><i style="width:${su?(n-GRD[g][0])/(su[0]-GRD[g][0])*100:100}%"></i></div><p>${su?`★ ${n} · a ${su[0]} diventi <b>${su[1]}</b>`:`★ ${n} · le hai prese tutte!`}</p></div><div id="tc" aria-live="polite"></div></aside>`;
+ ped(V.i);if(V.won&&nx!==V.i)V.t=setTimeout(()=>tappa(nx),700);V.won=0}
+function ped(i){const e=$('#ped'),p=V.c.p[i],t=TP[i],s=t.s();e.style.left=p[0]/V.c.W*100+'%';e.style.top=p[1]/V.c.H*100+'%';V.i=i;if(stretto.matches)gi.querySelectorAll('.nd')[i].scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});gi.querySelectorAll('.nd').forEach((b,k)=>b.classList.toggle('on',k===i));
+ $('#tc').innerHTML=`${ch(bySym(t.e),s?{joy:1,big:1}:{q:1,big:1})}<div class="tct"><p class="kick">Tappa ${i+1} di ${TP.length}</p><h2>${t.n}</h2>${stre(s)}<p class="tcd">${t.d}</p><p class="tcr">${t.r}</p></div><button class="btn gio" data-go="${i}">${s?'Gioca ancora':'Gioca'}</button>`}
+// il pedone salta da una tappa all'altra
+function tappa(i){clearTimeout(V.t);const passo=()=>{if(S.mode!=='gioca'||V.i===i)return;const k=V.i+Math.sign(i-V.i);ped(k);const c=$('#ped .ch');c.classList.remove('hop');void c.offsetWidth;c.classList.add('hop');beep(420+k*32,.1,'triangle',.05);V.t=setTimeout(passo,RM?0:230)};passo()}
+function gioca(i){const t=TP[i];V.i=i;cur=t.id;sOk();fes.classList.remove('on');if(location.hash!=='#'+t.m)history.pushState(null,'','#'+t.m);setMode(t.m);t.go?.();qui(t.id);scrollTo({top:0})}
+const qui=id=>{cur=id;barra()};
+// --- barra dentro i giochi: torna alla mappa, ascolta, prossima tappa ---
+function barra(){const t=TP.find(q=>q.id===cur),g=S.mode!=='esplora'&&S.mode!=='gioca';gb.hidden=!g;document.body.dataset.w=g?t?.w||{nucleo:'c',molecole:'b'}[S.mode]||'a':'';if(!g)return;const k=pross(),n=TP[k];
+ gb.innerHTML=`<a class="btn sm alt" href="#gioca">‹ Mappa</a>${t?`<b class="gbn">${t.n}</b>${stre(t.s())}`:''}<span class="sp"></span>${'speechSynthesis' in window?'<button class="btn sm alt" data-leggi aria-label="Leggi per me"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5h18v12h-9l-5 4v-4H3z" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linejoin="round"/><path d="M8 9v4M12 8v6M16 9v4" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg><span>Leggi per me</span></button>':''}${t&&t.s()&&n!==t?`<button class="btn sm gio" data-go="${k}">Avanti: ${n.n}</button>`:''}`}
+function leggi(){const y=speechSynthesis;if(y.speaking){y.cancel();return}const r=document.querySelector('main>section:not([hidden])'),u=new SpeechSynthesisUtterance([...r.querySelectorAll('h2,h3,.ft,.clue,.mms,.gck li,.mh p,.lpi p:not(.kick)')].filter(e=>e.offsetParent).map(e=>e.innerText).join('. '));u.lang=document.documentElement.lang;u.rate=.95;y.speak(u)}
+// ogni salvataggio confronta le stelle: se una tappa ne ha guadagnata una, si festeggia
+function conta(){const s=TP.map(t=>t.s()),a=ST;ST=s;$('#cnt').textContent='★ '+tot(s);if(!a)return;const i=s.findIndex((v,k)=>v>a[k]);if(i<0)return;const g=grado(tot(s));V.won=1;V.i=i;
+ fes.innerHTML=`${ch(bySym(TP[i].e),{joy:1})}<div><h2>${a[i]?'Un\'altra stella!':'Tappa superata!'}</h2>${stre(s[i])}${g>grado(tot(a))?`<p>Adesso sei: <b>${GRD[g][1]}</b></p>`:`<p>${TP[i].n}</p>`}</div>`;
+ fes.classList.add('on');document.body.classList.add('evviva');clearTimeout(V.f);V.f=setTimeout(()=>{fes.classList.remove('on');document.body.classList.remove('evviva')},4200);setTimeout(()=>burst(fes),250);barra()}
+// il personaggio della tappa dice la spiegazione; la prima volta una mano mostra il gesto
+const MAN={nana:['t',76,30],catena:['t',48,46],tokamak:['t',80,34],legami:['d',72,50,54,50]};
+const manina=()=>`<svg viewBox="0 0 48 56" width="58" aria-hidden="true"><path d="M17 4c4 0 6 3 6 6v15l14 4c4 1 6 4 5 8l-3 12c-1 4-3 5-7 5H20c-3 0-5-1-7-4L5 37c-2-3 2-7 5-5l2 2V10c0-3 1-6 5-6z" fill="#fff" stroke="#16122e" stroke-width="3" stroke-linejoin="round"/></svg>`;
+function guida(){const t=TP.find(q=>q.id===cur);if(!t)return;
+ for(const p of document.querySelectorAll('main .fp,main .rx')){const f=p.querySelector('.ft');if(!f||f.closest('.gui,.mdn'))continue;const g=document.createElement('div');g.className='gui';f.before(g);g.innerHTML=ch(bySym(t.e));g.append(f)}
+ for(const p of document.querySelectorAll('main .fcw:not([data-v])')){p.dataset.v=1;let m=MAN[t.id];if(t.s())continue;if(t.id==='mol1'&&M.m.id==='h2o'){const [o,h]=M.at;m=['d',h.x/mW()*100,h.y/mH()*100,o.x/mW()*100,o.y/mH()*100]}if(!m)continue;
+  const e=document.createElement('div');e.className='mano '+(m[0]==='t'?'tap':'dra');e.style.cssText=`--x:${m[1]}%;--y:${m[2]}%;--u:${m[3]}%;--v:${m[4]}%`;e.innerHTML=manina();(p.querySelector('.gst')||p).append(e)}}
+
+const MODES=['esplora','gioca','caccia','lampo','nucleo','molecole','legami','incertezza'];
+function setMode(m){S.mode=m;document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.m===(m==='esplora'?m:'gioca');a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ gi.hidden=m!=='gioca';if('speechSynthesis' in window)speechSynthesis.cancel();stage.hidden=m!=='esplora'&&m!=='caccia';lp.hidden=m!=='lampo';$('#nu').hidden=m!=='nucleo';$('#mo').hidden=m!=='molecole';$('#gm0').hidden=m!=='legami';$('#in0').hidden=m!=='incertezza';
  if(m==='incertezza'){if(!I.g)iIntro();else{cancelAnimationFrame(I.raf);I.last=0;I.raf=requestAnimationFrame(iLoop)}}
  if(m==='legami'){if(!G.g)gIntro();else{cancelAnimationFrame(G.raf);G.last=0;G.raf=requestAnimationFrame(gLoop)}}
- const nv=$('nav'),on=$('nav a.on');nv.scrollLeft=on.offsetLeft-nv.offsetLeft-60;
  if(m==='molecole'){if(!M.g)mIntro();else{cancelAnimationFrame(M.raf);M.last=0;M.raf=requestAnimationFrame(mLoop)}}
  if(m==='nucleo'){if(!N.g)nIntro();else if(N.g==='fu'&&$('#fc')){cancelAnimationFrame(N.raf);N.F.last=0;N.raf=requestAnimationFrame(fLoop)}}else{cancelAnimationFrame(N.raf);N.raf=0;if(N.g==='fi'||N.g==='tk'||N.g==='mv')nIntro()}
  if(m!=='lampo'){L.on=0;clearInterval(L.iv)}else if(!L.on)lIntro();
  if(m!=='esplora')stopPlay();
  if(m==='caccia'&&!S.tgt)pick();
- S.hov=0;drawBar();paint();drawHud();legend();count();save()}
+ S.hov=0;drawBar();paint();drawHud();legend();count();if(m!=='nucleo'&&!(m==='molecole'&&/^(mol|rx)/.test(cur)))cur=m==='molecole'?'':m;save();barra();if(m==='gioca')mappa()}
 const route=()=>{const h=location.hash.slice(1);setMode(MODES.includes(h)?h:'esplora')};
 
 function bind(){
@@ -1565,8 +1693,13 @@ function bind(){
  ctl.addEventListener('click',ev=>{const c=ev.target.closest('[data-t]');if(c){S.T=+c.dataset.t;$('#rT').value=vt(S.T);upd()}if(ev.target.closest('#play'))tPlay()});
  leg.addEventListener('click',ev=>{const f=ev.target.closest('[data-f]')?.dataset.f;if(!f)return;S.fam=S.fam===f?'':f;S.hov=0;paint();legend();hudE();save()});
  let armed=0;$('#rs').addEventListener('click',ev=>{const b=ev.currentTarget;if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='Ricomincia'},3000);b.textContent='Sicuro? Tocca ancora';return}clearTimeout(armed);armed=0;b.textContent='Ricomincia';S.found={};S.tgt=0;S.last=0;pick();paint();drawHud();legend();count();save()});
+ gi.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]'),n=ev.target.closest('.nd');if(g)gioca(+g.dataset.go);else if(n)+n.dataset.i===V.i?gioca(V.i):tappa(+n.dataset.i)});
+ gb.addEventListener('click',ev=>{const g=ev.target.closest('[data-go]');if(g)gioca(+g.dataset.go);else if(ev.target.closest('[data-leggi]'))leggi()});
+ stretto.addEventListener('change',()=>{if(S.mode==='gioca')mappa()});
+ new MutationObserver(guida).observe($('main'),{childList:true,subtree:true});
+ for(const k of ['pointerdown','keydown'])addEventListener(k,()=>$('.mano')?.remove(),true);
  $('#nuc').addEventListener('click',nClick);$('#mop').addEventListener('click',mClick);$('#gop').addEventListener('click',gClick);$('#iop').addEventListener('click',iClick);
- lpc.addEventListener('click',ev=>{if(ev.target.closest('[data-a="go"]'))lGo();const o=ev.target.closest('.op');if(o)lAns(+o.dataset.i)});
+ lpc.addEventListener('click',ev=>{const pr=ev.target.closest('[data-pr]');if(pr&&!L.on){if(pr.dataset.pr==='Au'){pr.classList.add('ok');sOk();burst(pr);setTimeout(()=>{if(S.mode==='lampo'&&!L.on)lGo()},500)}else{pr.classList.add('ko');sKo()}return}if(ev.target.closest('[data-a="go"]'))lGo();const o=ev.target.closest('.op');if(o)lAns(+o.dataset.i)});
  dlg.addEventListener('click',ev=>{if(ev.target===dlg){dlg.close();return}const d=ev.target.closest('[data-d]')?.dataset.d;if(d==='x')dlg.close();if(d==='p')open(S.sel>1?S.sel-1:118);if(d==='n')open(S.sel<118?S.sel+1:1);const v=ev.target.closest('[data-v]')?.dataset.v;if(v&&v!==A3.view){A3.view=v;open(S.sel)}const o=ev.target.closest('[data-o]');if(o)a3Focus(+o.dataset.o);if(ev.target.closest('[data-a3]'))a3Play()});
  const snd=$('#snd');const sl=()=>{snd.classList.toggle('off',!S.snd);snd.setAttribute('aria-pressed',S.snd)};sl();
  snd.addEventListener('click',()=>{S.snd=!S.snd;sl();save();if(S.snd)sOk()});
