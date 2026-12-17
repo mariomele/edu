@@ -14,22 +14,53 @@
 html,body{margin:0;height:100%;height:100dvh;overflow:hidden}
 body{display:flex;align-items:center;justify-content:center;background:#fff repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/2px 2px;font:bold 15px Geneva,Verdana,sans-serif;user-select:none;-webkit-user-select:none}
 canvas{display:block;width:min(calc(100vw - 8px),calc((100dvh - 44px)*1.497));aspect-ratio:1.497;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges;border:2px solid #000;box-shadow:4px 4px 0 #000}
-#pad{display:none;position:fixed;left:0;right:0;bottom:44px;padding:0 10px;justify-content:space-between;pointer-events:none}
-#pad div{display:grid;gap:6px;pointer-events:auto}
-#pad .l{grid-template:'. u .' 'a d b'/52px 52px 52px}
-#pad .r{grid-template:'s x'/64px 64px;align-self:end}
-#pad button{width:52px;height:52px;font:inherit;font-size:20px;background:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;border-radius:8px;color:#000;touch-action:none;padding:0}
-#pad .r button{width:64px;height:64px;font-size:13px}
+#pad,#say,#foglio{display:none}
+#pad button{font:inherit;font-size:13px;background:#fff;border:2px solid #000;box-shadow:2px 2px 0 #000;border-radius:12px;color:#000;padding:0;min-width:0;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#pad button b{display:block;font-size:24px;line-height:1.1;pointer-events:none}#pad button span{pointer-events:none}
 #pad button.on{background:#000;color:#fff}
-@media (pointer:coarse){#pad{display:flex}}
-@media (pointer:coarse) and (orientation:landscape){canvas{width:min(calc(100vw - 364px),calc((100dvh - 44px)*1.497))}}
+#pad [data-k=hit].via{color:#777;border-color:#777;box-shadow:none}
+#pad .l{display:grid;grid-template-columns:1fr 1fr;gap:6px}#pad .l b{font-size:34px}
+#pad .r{display:grid;gap:8px}
+#skip{display:none}
+.scena #pad>div{display:none}.scena #pad #skip{display:block;margin:auto;padding:16px 28px;font-size:18px}
+#foglio{position:fixed;inset:0;z-index:6;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;background:rgba(0,0,0,.45)}
+#foglio>div{box-sizing:border-box;width:100%;max-width:520px;max-height:100%;overflow:auto;background:#fff;border:2px solid #000;outline:2px solid #fff;box-shadow:4px 4px 0 2px #000;padding:14px;font:15px/1.4 Geneva,Verdana,sans-serif;color:#000}
+#foglio p{margin:0 0 8px}#foglio h2{font-size:17px;margin:0 0 10px}#foglio .due{display:grid;grid-template-columns:76px 1fr;gap:8px}#foglio .due b{overflow-wrap:anywhere;font-size:14px}
+#foglio .fa{font-size:26px;font-weight:bold;text-align:end}
+#foglio button{display:block;width:100%;min-height:46px;font:bold 16px Geneva,Verdana,sans-serif;background:#fff;color:#000;border:2px solid #000;border-radius:10px;margin-top:8px;padding:4px 12px;touch-action:manipulation}
+#foglio .menu button{border-width:0 0 1px;border-radius:0;margin:0;text-align:start}
+#foglio button:active,#foglio .si{background:#000;color:#fff}
+#foglio .fine{position:sticky;bottom:-14px;background:#fff;padding:2px 0 14px;margin-bottom:-14px;display:flex;gap:8px}
+@media (pointer:coarse){#pad{display:flex;touch-action:none}canvas{border:0;box-shadow:none}#foglio.su{display:flex}}
+@media (pointer:coarse) and (orientation:portrait){
+ body{flex-direction:column;justify-content:flex-start}
+ canvas{flex:none;width:min(100vw,calc((100dvh - 290px)*1.497))}
+ #say{display:flex;flex:none;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;height:54px;margin:0;padding:2px 12px;background:#000;color:#fff;font-size:16px;line-height:1.25}
+ #pad{flex:1;min-height:0;width:100%;box-sizing:border-box;padding:12px 12px 14px;gap:14px;align-items:flex-end;max-width:620px}
+ #pad .l,#pad .r{flex:1;height:100%;max-height:240px}#pad .r{grid-template:'d s' 2fr 'x u' 3fr/1fr 1fr}
+ #foglio{bottom:36px}#foglio.sotto{align-items:flex-end;background:none;padding:0}#foglio.sotto>div{outline:0;box-shadow:none;border-width:2px 0 0;max-width:none}
+}
+@media (pointer:coarse) and (orientation:landscape){
+ html body{padding:0;--cw:min(calc(100vw - max(200px,28vw)),calc(100dvh*1.497))}
+ canvas{width:var(--cw)}
+ #pad{position:fixed;inset:36px 0 0;justify-content:space-between;align-items:flex-end;pointer-events:none}#pad>div,#pad #skip{pointer-events:auto}
+ #pad .l,#pad .r{width:calc((100vw - var(--cw))/2);max-width:190px;box-sizing:border-box;padding:6px 8px 12px}
+ #pad .l{height:min(62%,190px)}#pad .r{height:min(100%,290px);grid-template:'d s' 3fr 'x x' 4fr 'u u' 5fr/1fr 1fr}
+ #pad .r button{font-size:11px}#pad .r [data-k=down],#pad .r [data-k=step]{font-size:10px;letter-spacing:-.3px}
+ #foglio .menu{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#foglio .menu button{font-size:14px;min-height:38px}#pad .r b{font-size:20px}
+ .scena #pad #skip{margin:0 8px 12px auto;padding:14px 6px;font-size:13px;width:calc((100vw - var(--cw))/2 - 16px);max-width:174px}
+ html body .striscia{top:0;bottom:auto;height:34px;background:none;border:0;pointer-events:none}
+ html body .striscia a{pointer-events:auto;background:#fff;font-size:12px;padding:0 6px;border:solid #000;border-width:0 2px 2px 0}html body .striscia a+a{border-width:0 0 2px 2px}
+}
 </style><!--edu--><link rel="apple-touch-icon" href="https://mariomele.github.io/edu/mac/rocca/apple-touch-icon.png"><!--/edu--><!--edu--><meta name="author" content="Mario Mele"><style>body{padding-bottom:36px;box-sizing:border-box}
 .striscia{position:fixed;z-index:5;left:0;right:0;bottom:0;height:36px;box-sizing:border-box;display:flex;justify-content:space-between;background:#fff;border-top:2px solid #000;font:bold 14px/1 Geneva,Verdana,sans-serif}
 .striscia a{display:flex;align-items:center;gap:6px;padding:0 14px;color:#000;text-decoration:none;touch-action:manipulation}
 .striscia a:hover,.striscia a:focus-visible{background:#000;color:#fff;outline:none}</style><!--/edu--></head><body>
 <canvas id="c" width="1024" height="684"></canvas>
-<div id="pad"><div class="l"><button data-k="up" style="grid-area:u">▲</button><button data-k="left" style="grid-area:a">◀</button><button data-k="down" style="grid-area:d">▼</button><button data-k="right" style="grid-area:b">▶</button></div>
-<div class="r"><button data-k="step" style="grid-area:s" id="bs">PASSO</button><button data-k="hit" style="grid-area:x" id="bx">SPADA</button></div></div>
+<p id="say" aria-live="polite"></p>
+<div id="pad"><div class="l"><button data-k="left" aria-label="◀"><b>◀</b></button><button data-k="right" aria-label="▶"><b>▶</b></button></div>
+<div class="r"><button data-k="down" style="grid-area:d"><b>▼</b><span></span></button><button data-k="step" style="grid-area:s"><span></span></button><button data-k="hit" style="grid-area:x"><span></span></button><button data-k="up" style="grid-area:u"><b>▲</b><span></span></button></div><button id="skip"></button></div>
+<div id="foglio" role="dialog" aria-modal="true"></div>
 <script>
 const W=512,H=342,Z=2,cv=document.getElementById('c');let g=cv.getContext('2d',{willReadFrequently:true}); // Z: pixel veri per ogni punto del disegno
 const PREF=JSON.parse(localStorage.getItem('roccaFuga')||'{}');
@@ -37,11 +68,11 @@ const qlang=new URLSearchParams(location.search).get('lang');
 let lang=PREF.lang==='fa'?'fa':['en','it','fa'].includes(qlang)?qlang:PREF.lang||(navigator.language.match(/^(it|fa)/i)||['en'])[0].toLowerCase();
 let sound=PREF.sound??true,music=PREF.music??true,best=PREF.best9||0,colour=!!PREF.colour,limit=PREF.limit??true,eggs=PREF.eggs||0,reached=PREF.reached8??Math.min(4,PREF.reached5||0);
 const savePref=()=>localStorage.setItem('roccaFuga',JSON.stringify({lang,sound,music,best9:best,limit,colour,reached8:reached,eggs}));
-const touch=matchMedia('(pointer:coarse)').matches;
+const touch=matchMedia('(pointer:coarse)').matches,dritto=()=>touch&&innerHeight>innerWidth; // telefono in verticale: testi più grandi, riga sotto il gioco
 
 // ===== Testi =====
 const TXT={
- it:{title:'Princess of Persia',fal:'Fal di Hafez…',falT:'Fāl-e Hāfez',falN:n=>'ghazal '+n,yalda:'Shab-e Yaldā mobārak!',more3:'Un altro fal',eggs:'Segreti',eggH:'I nove segreti: inchinati (↓) dove qualcosa brilla',eggAll:'Tutti e nove! Damet garm: parti con un cuore in più.',about:'Comandi e storia…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',level:'Livello',sound:'Suono',music:'Musica',colour:'A colori',sand:'Clessidra (45 minuti)',sandLow:n=>n>1?`Restano ${n} minuti di sabbia!`:'Resta un minuto di sabbia!',sandOut:['La sabbia è finita: Zahhak tiene il trono.','Riprova questo livello: la clessidra si riempie di nuovo.','Si può togliere dal menu Partita.'],skip:'salta ▸',cbtn:'Colori',bbtn:'B/N',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',go:'Avanti',step:'PASSO',hitb:'SPADA',
+ it:{title:'Princess of Persia',fal:'Fal di Hafez…',falT:'Fāl-e Hāfez',falN:n=>'ghazal '+n,yalda:'Shab-e Yaldā mobārak!',more3:'Un altro fal',eggs:'Segreti',eggH:'I nove segreti: inchinati (↓) dove qualcosa brilla',eggAll:'Tutti e nove! Damet garm: parti con un cuore in più.',about:'Comandi e storia…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',level:'Livello',sound:'Suono',music:'Musica',colour:'A colori',sand:'Clessidra (45 minuti)',sandLow:n=>n>1?`Restano ${n} minuti di sabbia!`:'Resta un minuto di sabbia!',sandOut:['La sabbia è finita: Zahhak tiene il trono.','Riprova questo livello: la clessidra si riempie di nuovo.','Si può togliere dal menu Partita.'],skip:'salta ▸',cbtn:'Colori',bbtn:'B/N',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',go:'Avanti',step:'PASSO',hitb:'SPADA',jmp:'SALTA',par:'PARA',dwn:'GIÙ',rol:'ROTOLA',cls:'Chiudi',
   levels:['Le segrete di Alamut','Il palazzo di Susa','I giardini di Pasargade','La grotta del Damavand','Le torri del vento di Yazd','Le vetrate di Shiraz','Persepoli','Babilonia, la Porta di Ishtar','I tetti di Isfahan'],
   rooms:[['La cella','Il corridoio','Le punte','Il cancello','La porta'],['La scala nascosta','Il salone di Dario','La piastra','Le lame','L’anticamera'],['Il roseto','La fontana','Il labirinto','Il pergolato','Il padiglione di Ciro'],['I soffioni','Il ponte che crolla','Le ossa','Il pozzo','La tana del Div'],['La porta del deserto','La torre del vento','Il canale asciutto','La cisterna','Il tempio del fuoco'],['La sala rosa','La luce a colori','Il giardino di Hafez','Il chiostro','Il bazar'],['La scalinata','La Porta di tutte le Genti','La sala delle cento colonne','Il tesoro','Il palazzo di Serse'],['La Via delle Processioni','La Porta di Ishtar','Le mura blu','La porta dei draghi','Il palazzo di Baldassar'],['I tetti','Il minareto','Le cupole','Il cancello della luna','La sala del trono']],
   foes:[['Gholam','Arzhang'],['Farrokh','Garsivaz'],['Bahram','Afrasiab'],['Houshang','Div-e Sepid'],['Kamran','Doodool Tala'],['Parviz','Pahlavan Pashmak'],['Immortale','Akvan Div'],['Ardavan','Baldassar'],['Shabgard','Zahhak II']],
@@ -62,7 +93,7 @@ const TXT={
   died:{fall:'Shahrzad è caduta troppo in basso.',spike:'Shahrzad è finita sulle punte.',pit:'Shahrzad è caduta nel vuoto.',sword:'Shahrzad ha perso il duello.',rock:'Un masso ha colpito Shahrzad.',chop:'La lama ha colpito Shahrzad.',jet:'Un getto di fuoco ha colpito Shahrzad.',lava:'Shahrzad è caduta nel fuoco.'},
   cuts:[['Yeki bud, yeki nabud: c’era e non c’era un re serpente…','Shahrzad lotta, ma le guardie la trascinano via.','«Hai tempo finché scende la sabbia, principessa!»','Nelle segrete di Alamut. Ma una sbarra è arrugginita…'],['Fuori dalle segrete!','Una scala nascosta porta al palazzo di Susa.'],['«È scappata?! E con i capelli al vento?!»','Oltre il muro, i giardini di Pasargade.'],['Il padiglione di Ciro sembra tranquillo…','Una botola! Sotto c’è la grotta del monte Damavand.'],['Di nuovo all’aria aperta!','Davanti a te Yazd, la città delle torri del vento.'],['Un cammello! Addio, Doodool Tala!','Attraverso il deserto, fino a Shiraz, la città delle rose.'],['Kaveh il fabbro: anche lui vuole cacciare Zahhak.','Chi passa per primo? È il taarof: può durare ore.'],['Il Faravahar di Persepoli: tre file di penne, tre regole.','Arriva il Simorgh! In volo fino a Babilonia.'],['Nel palazzo di Baldassar c’era un tappeto… che vola!','A Isfahan i serpenti di Zahhak divorano cervelli: usa il tuo!'],['Zahhak II cade: lo aspettano le catene sul Damavand.','Il trono torna a Shahrzad. E si balla!'],['«Mai più re!», dicevano. E il trono passa di padre in figlio.','Nessuno lo ha mai visto. Al suo posto, un cartone.']],
   win:t=>['Zahhak II è sconfitto: il trono torna a Shahrzad,','principessa di Persia!','Primo decreto: le donne cantano, ballano e si vestono','come vogliono. Secondo: ogni voto si conta davvero.','Terzo: chi è in esilio può tornare a casa.','',`Tempo: ${t}`],best:t=>`Record: ${t}`,locked:'La porta è chiusa: prima vinci il duello.'},
- en:{title:'Princess of Persia',fal:'Fal of Hafez…',falT:'Fāl-e Hāfez',falN:n=>'ghazal '+n,yalda:'Shab-e Yaldā mobārak!',more3:'Another fal',eggs:'Secrets',eggH:'The nine secrets: bow (↓) where something glints',eggAll:'All nine! Damet garm: you start with an extra heart.',about:'Controls and story…',hall:'◂ Game room',game:'Game',newg:'Restart',level:'Level',sound:'Sound',music:'Music',colour:'In colour',sand:'Hourglass (45 minutes)',sandLow:n=>n>1?`${n} minutes of sand left!`:'One minute of sand left!',sandOut:['The sand has run out: Zahhak keeps the throne.','Try this level again: the hourglass fills up once more.','You can switch it off in the Game menu.'],skip:'skip ▸',cbtn:'Colour',bbtn:'B/W',lang:'Language',play:'Play',again:'Try again',more:'Play again',go:'Go on',step:'STEP',hitb:'SWORD',
+ en:{title:'Princess of Persia',fal:'Fal of Hafez…',falT:'Fāl-e Hāfez',falN:n=>'ghazal '+n,yalda:'Shab-e Yaldā mobārak!',more3:'Another fal',eggs:'Secrets',eggH:'The nine secrets: bow (↓) where something glints',eggAll:'All nine! Damet garm: you start with an extra heart.',about:'Controls and story…',hall:'◂ Game room',game:'Game',newg:'Restart',level:'Level',sound:'Sound',music:'Music',colour:'In colour',sand:'Hourglass (45 minutes)',sandLow:n=>n>1?`${n} minutes of sand left!`:'One minute of sand left!',sandOut:['The sand has run out: Zahhak keeps the throne.','Try this level again: the hourglass fills up once more.','You can switch it off in the Game menu.'],skip:'skip ▸',cbtn:'Colour',bbtn:'B/W',lang:'Language',play:'Play',again:'Try again',more:'Play again',go:'Go on',step:'STEP',hitb:'SWORD',jmp:'JUMP',par:'PARRY',dwn:'DOWN',rol:'ROLL',cls:'Close',
   levels:['The dungeons of Alamut','The palace of Susa','The gardens of Pasargadae','The cave of Damavand','The wind towers of Yazd','The stained glass of Shiraz','Persepolis','Babylon, the Ishtar Gate','The rooftops of Isfahan'],
   rooms:[['The cell','The corridor','The spikes','The gate','The door'],['The hidden stair','The hall of Darius','The plate','The blades','The antechamber'],['The rose garden','The fountain','The maze','The pergola','The pavilion of Cyrus'],['The fire vents','The falling bridge','The bones','The well','The Div’s lair'],['The desert gate','The wind tower','The dry channel','The cistern','The fire temple'],['The pink hall','The coloured light','The garden of Hafez','The cloister','The bazaar'],['The great stairway','The Gate of All Nations','The hundred-column hall','The treasury','The palace of Xerxes'],['The Processional Way','The Ishtar Gate','The blue walls','The gate of the dragons','The palace of Belshazzar'],['The rooftops','The minaret','The domes','The moon gate','The throne room']],
   foes:[['Gholam','Arzhang'],['Farrokh','Garsivaz'],['Bahram','Afrasiab'],['Houshang','Div-e Sepid'],['Kamran','Doodool Tala'],['Parviz','Pahlavan Pashmak'],['Immortal','Akvan Div'],['Ardavan','Belshazzar'],['Shabgard','Zahhak II']],
@@ -83,7 +114,7 @@ const TXT={
   died:{fall:'Shahrzad fell too far.',spike:'Shahrzad landed on the spikes.',pit:'Shahrzad fell into the void.',sword:'Shahrzad lost the duel.',rock:'A falling stone hit Shahrzad.',chop:'The blade hit Shahrzad.',jet:'A jet of fire hit Shahrzad.',lava:'Shahrzad fell into the fire.'},
   cuts:[['Yeki bud, yeki nabud: there was, and was not, a serpent king…','Shahrzad fights, but the guards drag her away.','“You have until the sand runs out, princess!”','In the dungeons of Alamut. But one bar is rusty…'],['Out of the dungeons!','A hidden stair leads to the palace of Susa.'],['“She got away?! With her hair in the wind?!”','Beyond the wall, the gardens of Pasargadae.'],['The pavilion looks quiet…','A trapdoor! Below lies the cave of Mount Damavand.'],['Out in the open again!','Ahead lies Yazd, the city of wind towers.'],['A camel! Goodbye, Doodool Tala!','Across the desert to Shiraz, the city of roses.'],['Kaveh the blacksmith: he wants Zahhak gone too.','Who goes first? It’s taarof: this may take hours.'],['The Faravahar of Persepolis: three rows of feathers, three rules.','Here comes the Simorgh! Next stop, Babylon.'],['In Belshazzar’s palace there was a carpet… and it flies!','In Isfahan Zahhak’s serpents feed on brains: use yours!'],['Zahhak II falls: chains await him on Mount Damavand.','The throne is Shahrzad’s again. Time to dance!'],['“No more kings!” they said. And the throne goes to the son.','Nobody has ever seen him. In his place, a cardboard cutout.']],
   win:t=>['Zahhak II is beaten: the throne returns to Shahrzad,','Princess of Persia!','First decree: women sing, dance and dress as they','like. Second: every vote is really counted.','Third: those in exile may come home.','',`Time: ${t}`],best:t=>`Record: ${t}`,locked:'The door is locked: win the duel first.'},
- fa:{title:'Princess of Persia',fal:'فال حافظ…',falT:'فال حافظ',falN:n=>'غزل '+n,yalda:'شب یلدا مبارک!',more3:'یک فال دیگر',eggs:'رازها',eggH:'نُه راز: هر جا چیزی برق زد، تعظیم کن (↓)',eggAll:'هر نُه تا! دمت گرم: با یک قلب بیشتر شروع می‌کنی.',about:'راهنما و داستان…',hall:'▸ سالن بازی',game:'بازی',newg:'از اول',level:'مرحله',sound:'صدا',music:'موسیقی',colour:'رنگی',sand:'ساعت شنی (۴۵ دقیقه)',sandLow:n=>n>1?`فقط ${n} دقیقه شن مانده!`:'فقط یک دقیقه شن مانده!',sandOut:['شن تمام شد: تخت دست ضحاک ماند.','این مرحله را دوباره بازی کن: ساعت شنی از نو پر می‌شود.','می‌توانی از منوی «بازی» خاموشش کنی.'],skip:'رد کن ◂',cbtn:'رنگی',bbtn:'سیاه‌سفید',lang:'زبان',play:'شروع',again:'دوباره',more:'یک دست دیگر',go:'ادامه',step:'آهسته',hitb:'شمشیر',zah:'ضحاک دوم',skel:'اسکلت',
+ fa:{title:'Princess of Persia',fal:'فال حافظ…',falT:'فال حافظ',falN:n=>'غزل '+n,yalda:'شب یلدا مبارک!',more3:'یک فال دیگر',eggs:'رازها',eggH:'نُه راز: هر جا چیزی برق زد، تعظیم کن (↓)',eggAll:'هر نُه تا! دمت گرم: با یک قلب بیشتر شروع می‌کنی.',about:'راهنما و داستان…',hall:'▸ سالن بازی',game:'بازی',newg:'از اول',level:'مرحله',sound:'صدا',music:'موسیقی',colour:'رنگی',sand:'ساعت شنی (۴۵ دقیقه)',sandLow:n=>n>1?`فقط ${n} دقیقه شن مانده!`:'فقط یک دقیقه شن مانده!',sandOut:['شن تمام شد: تخت دست ضحاک ماند.','این مرحله را دوباره بازی کن: ساعت شنی از نو پر می‌شود.','می‌توانی از منوی «بازی» خاموشش کنی.'],skip:'رد کن ◂',cbtn:'رنگی',bbtn:'سیاه‌سفید',lang:'زبان',play:'شروع',again:'دوباره',more:'یک دست دیگر',go:'ادامه',step:'آهسته',hitb:'شمشیر',jmp:'پرش',par:'دفاع',dwn:'پایین',rol:'غلت',cls:'بستن',zah:'ضحاک دوم',skel:'اسکلت',
   levels:['سیاه‌چال‌های الموت','کاخ شوش','باغ‌های پاسارگاد','غار دماوند','بادگیرهای یزد','شیشه‌های رنگی شیراز','تخت جمشید','بابل، دروازه‌ی ایشتار','بام‌های اصفهان'],
   rooms:[['سلول','راهرو','نیزه‌ها','دروازه','در'],['پلکان پنهان','تالار داریوش','سنگ فشاری','تیغه‌ها','پیش‌تالار'],['گلستان','فواره','هزارتو','داربست گل','کوشک کوروش'],['فواره‌های آتش','پل لرزان','استخوان‌ها','چاه','لانه‌ی دیو'],['دروازه‌ی کویر','بادگیر','قنات خشک','آب‌انبار','آتشکده'],['تالار صورتی','نور رنگی','باغ حافظ','ایوان','بازار'],['پلکان بزرگ','دروازه‌ی همه‌ی ملت‌ها','تالار صدستون','خزانه','کاخ خشایارشا'],['راه آیینی','دروازه‌ی ایشتار','دیوارهای آبی','دروازه‌ی اژدهاها','کاخ بلشصر'],['بام‌ها','مناره','گنبدها','دروازه‌ی ماه','تالار تخت']],
   foes:[['غلام','ارژنگ'],['فرخ','گرسیوز'],['بهرام','افراسیاب'],['هوشنگ','دیو سپید'],['کامران','دودول‌طلا'],['پرویز','پهلوان پشمک'],['جاویدان','اکوان دیو'],['اردوان','بلشصر'],['شبگرد','ضحاک دوم']],
@@ -662,11 +693,12 @@ function drawEgg(){const[c,r,k,col]=EGG[lvl];if(cut||egg===2||Math.floor(c/10)!=
   if(k==='tape'){rect(x-11,y-14,22,14,'Q|#3a3040');rect(x-8,y-12,16,5,'w|'+col);for(const d of[-4,4])ell(x+d,y-4.5,2,2,'w|#fff');}
   if(k==='gaz'){rect(x-11,y-8,22,8,'M|#c4264e');rect(x-11,y-11,22,4,'w|#f6ecd0');ell(x,y-13,5,3,'w|#fffaf0');ell(x+1,y-14,1.2,1,'k|#6aa84a',1);}
   const q=(time*.5)%1;if(!egg&&q<.25){const z=Math.sin(q*4*Math.PI)*7;g.lineWidth=1.6;g.strokeStyle=tint('k|#fff6c0');g.beginPath();g.moveTo(x+12-z,y-22);g.lineTo(x+12+z,y-22);g.moveTo(x+12,y-22-z);g.lineTo(x+12,y-22+z);g.stroke();g.lineWidth=1.1;g.strokeStyle=ink();}}
+const riga=()=>cut?t('cuts')[cut.i][[].concat(CUTS[cut.i].at||.5).filter(a=>cut.t>=cut.dur*a).length]:msg?msg.t:foeNear()?foeName(foeNear()):t('rooms')[lvl][room];
 // fumetto: persiano, trascrizione, alla lettera
-function balloon(){if(!bub||alertBox)return;const{e,l,at}=bub,V=view[0],bx=((at?X0+at[0]:sx(e.x))-view[1])*V,by=(Y0+(at?at[1]:e.y-(e.kind==='zah'?84:74))-view[2])*V-62;if(!cut&&Math.floor(e.x/RW)!==room)return;const L=rtl()?[l[0]]:[l[0],l[1],l[2][lang]],h=rtl()?28:54,ft=['bold 17px '+AF,'bold 11px Geneva,Verdana,sans-serif','11px Geneva,Verdana,sans-serif'];
+function balloon(){if(!bub||alertBox)return;const{e,l,at}=bub,V=view[0],bx=((at?X0+at[0]:sx(e.x))-view[1])*V,by=(Y0+(at?at[1]:e.y-(e.kind==='zah'?84:74))-view[2])*V-62;if(!cut&&Math.floor(e.x/RW)!==room)return;const L=rtl()?[l[0]]:[l[0],l[1],l[2][lang]],P=dritto(),h=P?rtl()?36:70:rtl()?28:54,ft=[`bold ${P?23:17}px `+AF,`bold ${P?15:11}px Geneva,Verdana,sans-serif`,`${P?15:11}px Geneva,Verdana,sans-serif`];
   let w=0;L.forEach((q,i)=>{g.font=ft[i];w=Math.max(w,g.measureText(q).width);});w+=18;const x=Math.max(X0+4,Math.min(X0+RW-4-w,bx-w/2)),y=Math.max(cut?58:44,Math.min(250,by)+54-h),a=Math.max(x+14,Math.min(x+w-14,bx));
   g.lineWidth=1.2;g.strokeStyle='#000';g.fillStyle='#fffdf4';g.beginPath();g.roundRect(x,y,w,h,7);g.fill();g.stroke();g.beginPath();g.moveTo(a-6,y+h-.5);g.lineTo(a,y+h+8);g.lineTo(a+6,y+h-.5);g.fill();g.beginPath();g.moveTo(a-6,y+h);g.lineTo(a,y+h+8);g.lineTo(a+6,y+h);g.stroke();
-  g.fillStyle='#000';g.textAlign='center';L.forEach((q,i)=>{g.font=ft[i];g.direction=i?'ltr':'rtl';g.fillText(q,x+w/2,y+[19,34,47][i]);});g.direction=rtl()?'rtl':'ltr';g.textAlign='left';}
+  g.fillStyle='#000';g.textAlign='center';L.forEach((q,i)=>{g.font=ft[i];g.direction=i?'ltr':'rtl';g.fillText(q,x+w/2,y+(P?[25,44,61]:[19,34,47])[i]);});g.direction=rtl()?'rtl':'ltr';g.textAlign='left';}
 function pomegranate(x,y,z,open){ell(x,y-z,z,z*.95,'M|#c4264e');poly([x-z*.3,y-z*1.85,x-z*.45,y-z*2.4,x,y-z*2.05,x+z*.45,y-z*2.4,x+z*.3,y-z*1.85],'M|#a01c40');if(open){ell(x,y-z,z*.74,z*.7,'w|#fbe6c0');for(let i=0;i<14;i++)ell(x+Math.cos(i*2.4)*z*.16*Math.sqrt(i),y-z+Math.sin(i*2.4)*z*.15*Math.sqrt(i),z*.12,z*.14,'k|#d8183c',1);}}
 // la notte di Yalda: la neve alla finestra, il korsi, la melagrana, l'anguria, le candele e il libro di Hafez
 function drawFal(){const A=alertBox,[n,f1,f2,tr]=A.fal,[a,b]=tr[lang]||['',''],fa=rtl();g.save();g.lineWidth=1.1;g.strokeStyle=ink();g.beginPath();g.rect(1,39,W-2,H-40);g.clip();
@@ -685,7 +717,7 @@ function drawFal(){const A=alertBox,[n,f1,f2,tr]=A.fal,[a,b]=tr[lang]||['',''],f
   g.beginPath();g.moveTo(408,268);g.lineTo(482,268);g.arc(445,268,37,0,Math.PI);g.closePath();fs('M|#2f8a4a');g.fill();g.stroke();g.beginPath();g.arc(445,268,31,0,Math.PI);g.closePath();fs('w|#ff5a68');g.fill();g.stroke();for(let i=0;i<7;i++)ell(424+i*7,276+(i%2)*8,1.3,2,'k|#1a1020',1);
   g.restore();g.lineWidth=1;g.strokeStyle='#000';g.font=FONT;g.textAlign='center';
   const L=A.fal===BASTA?[[A.btn,'b']]:[[t('more3'),'b2'],[A.btn,'b']],ws=L.map(q=>g.measureText(q[0]).width+30);let x=256-(ws.reduce((p,q)=>p+q,0)+(L.length-1)*14)/2;A.b2=null;
-  L.forEach(([s,k],i)=>{const w=ws[i],y=304;g.fillStyle='#fff';g.lineWidth=k==='b'?3:1.4;g.beginPath();g.roundRect(x,y,w,22,8);g.fill();g.stroke();g.fillStyle='#000';g.fillText(s,x+w/2,y+15);A[k]=[x,y,w,22];x+=w+14;});g.textAlign='left';g.lineWidth=1;}
+  if(!suFoglio())L.forEach(([s,k],i)=>{const w=ws[i],y=304;g.fillStyle='#fff';g.lineWidth=k==='b'?3:1.4;g.beginPath();g.roundRect(x,y,w,22,8);g.fill();g.stroke();g.fillStyle='#000';g.fillText(s,x+w/2,y+15);A[k]=[x,y,w,22];x+=w+14;});g.textAlign='left';g.lineWidth=1;}
 // davanti ai personaggi: cancello
 function drawGate(c,r){const o=gateOpen(c,r),x=sx(c*CW),top=Y0+r*CH,fy=Y0+floorY(r),bot=fy-(fy-top)*o;g.lineWidth=1.1;g.strokeStyle=ink();
   g.save();g.beginPath();g.rect(x,top,CW,fy-top+1);g.clip();const dy=bot-fy;
@@ -694,9 +726,9 @@ function drawGate(c,r){const o=gateOpen(c,r),x=sx(c*CW),top=Y0+r*CH,fy=Y0+floorY
 function plateDown(c,r){return(lia.r===r&&cellX(lia.x)===c&&onGround(lia))||guards.some(q=>q.alive&&q.r===r&&cellX(q.x)===c);}
 const foeName=q=>q.kind==='zah'?t('zah')||'Zahhak II':q.kind==='skel'?t('skel')||'Eskelet':t('foes')[lvl][q.kind==='cap'?1:0];
 function drawHUD(){const y=H-22;fs('w|#1c1420');g.fillRect(1,y,W-2,21);g.fillStyle=ink();g.fillRect(0,y,W,1);g.font='bold 12px Geneva, Verdana, sans-serif';g.lineWidth=1.1;const tx='k|#ffe9c0';
-  if(cut){fs('k|#07060f');g.fillRect(0,39,W,16);fs(tx);g.textAlign='center';g.fillText(t('cuts')[cut.i][[].concat(CUTS[cut.i].at||.5).filter(a=>cut.t>=cut.dur*a).length],W/2-24,y+15);g.textAlign='right';if(!alertBox)g.fillText(t('skip'),W-8,y+15);g.textAlign='left';return;}
+  if(cut){fs('k|#07060f');g.fillRect(0,39,W,16);fs(tx);g.textAlign='center';if(!dritto())g.fillText(riga(),W/2-(touch?0:24),y+15);g.textAlign='right';if(!alertBox&&!touch)g.fillText(t('skip'),W-8,y+15);g.textAlign='left';return;}
   for(let i=0;i<lia.max;i++){g.beginPath();const x=14+i*16;g.moveTo(x,y+16);g.lineTo(x-6,y+9);g.arc(x-3,y+8,3,Math.PI,0);g.arc(x+3,y+8,3,Math.PI,0);g.closePath();fs(i<lia.hp?'k|#f03a5a':'w|#4a3440');g.fill();g.stroke();}
-  fs(tx);g.textAlign='center';g.fillText(msg?msg.t:foeNear()?foeName(foeNear()):t('rooms')[lvl][room],W/2,y+15);g.textAlign='right';const sl=Math.max(0,sandLeft());g.fillText(clock(limit?Math.ceil(sl):elapsed),W-10,y+15);if(limit)glass(W-58,y+19,16,sl/(SAND*LEVELS.length),!alertBox);fs(tx);
+  fs(tx);g.textAlign='center';if(!dritto())g.fillText(riga(),W/2,y+15);g.textAlign='right';const sl=Math.max(0,sandLeft());g.fillText(clock(limit?Math.ceil(sl):elapsed),W-10,y+15);if(limit)glass(W-58,y+19,16,sl/(SAND*LEVELS.length),!alertBox);fs(tx);
   const q=foeNear();if(q){for(let i=0;i<q.max;i++)rect(W-84-i*11,y+6,8,9,i<q.hp?'k|#f2a03a':'w|#4a3440');}
   g.textAlign='left';}
 // i personaggi stanno su un foglio a parte: in bianco e nero prendono un alone bianco che li stacca dal muro
@@ -1038,11 +1070,15 @@ const MENUS=()=>[
   {t:t('lang'),items:[['Italiano',()=>setLang('it'),()=>lang==='it'],['English',()=>setLang('en'),()=>lang==='en'],['فارسی',()=>setLang('fa'),()=>lang==='fa']]}];
 let menus;
 function flip(){colour=!colour;savePref();}
-const CB=[W-70,22,62,15]; // pulsante dei colori nella barra del titolo
-function setLang(l){lang=l;savePref();document.documentElement.lang=l;document.title=t('title');menus=MENUS();document.getElementById('bs').textContent=t('step');document.getElementById('bx').textContent=t('hitb');if(alertBox&&alertBox.info)showInfo();}
+const CB=touch?[W-92,6,82,27]:[W-70,22,62,15]; // pulsante dei colori nella barra del titolo
+function setLang(l){lang=l;savePref();document.documentElement.lang=l;document.title=t('title');menus=MENUS();if(alertBox&&alertBox.info)showInfo();}
 function showInfo(){alertBox={info:true,lines:t('info'),btn:t('play'),fn:()=>{alertBox=null;if(first){first=false;const go=()=>play(0,()=>reset());isYalda()?fal(go):go();}}};}
 let first=true;
 function ui(){const c=g,R=rtl();c.direction=R?'rtl':'ltr';c.font=FONT;c.lineWidth=1;c.strokeStyle='#000';
+  if(touch){c.fillStyle='#fff';c.fillRect(0,0,W,39);c.fillStyle='#000';c.fillRect(0,38,W,1);c.font='bold 19px Geneva, Verdana, sans-serif';let x=R?CB[0]-4:2;
+    menus.forEach((m,i)=>{m.w=c.measureText(m.t).width+(i?22:30);if(R)x-=m.w;m.x=x;c.textAlign='center';c.fillText(m.t,x+m.w/2,26);if(!R)x+=m.w;});
+    c.lineWidth=1.5;c.beginPath();c.roundRect(...CB,7);c.stroke();c.font='bold 15px Geneva, Verdana, sans-serif';c.fillText(t(colour?'bbtn':'cbtn'),CB[0]+CB[2]/2,CB[1]+19);c.textAlign='left';c.font=FONT;c.lineWidth=1;
+  }else{
   c.fillStyle='#fff';c.fillRect(0,20,W,19);c.fillStyle='#000';c.fillRect(0,38,W,1);c.fillRect(0,20,1,H-20);c.fillRect(W-1,20,1,H-20);c.fillRect(0,H-1,W,1);
   for(let y=24;y<=34;y+=2)c.fillRect(2,y,W-4,1);
   c.fillStyle='#fff';c.fillRect(8,22,15,15);c.strokeRect(9.5,23.5,12,12);
@@ -1052,12 +1088,13 @@ function ui(){const c=g,R=rtl();c.direction=R?'rtl':'ltr';c.font=FONT;c.lineWidt
   c.fillStyle='#fff';c.fillRect(0,0,W,19);c.fillStyle='#000';c.fillRect(0,19,W,1);c.textAlign='left';
   let x=R?W-8:8;menus.forEach((m,i)=>{m.w=c.measureText(m.t).width+16;if(R)x-=m.w;m.x=x;if(open===i){c.fillStyle='#000';c.fillRect(x,0,m.w,19);c.fillStyle='#fff';}else c.fillStyle='#000';c.fillText(m.t,x+8,14);if(!R)x+=m.w;});
   c.fillStyle='#000';c.textAlign=R?'left':'right';c.fillText(num(new Date().toLocaleTimeString(lang==='en'?'en-GB':'it-IT',{hour:'2-digit',minute:'2-digit'})),R?10:W-10,14);c.textAlign='left';
-  if(open>=0){const m=menus[open],iw=Math.max(...m.items.map(it=>c.measureText(it[0]).width))+36,ih=m.items.length*16+4,mx=R?m.x+m.w-iw:m.x;m.box=[mx,20,iw,ih];
+  }
+  if(open>=0&&!touch){const m=menus[open],iw=Math.max(...m.items.map(it=>c.measureText(it[0]).width))+36,ih=m.items.length*16+4,mx=R?m.x+m.w-iw:m.x;m.box=[mx,20,iw,ih];
     c.fillStyle='#000';c.fillRect(mx+2,22,iw,ih);c.fillStyle='#fff';c.fillRect(mx,20,iw,ih);c.strokeRect(mx+.5,20.5,iw-1,ih-1);
     m.items.forEach((it,j)=>{const y=22+j*16;if(it[0]==='-'){c.fillStyle='#000';for(let xx=mx+2;xx<mx+iw-2;xx+=2)c.fillRect(xx,y+8,1,1);return;}
       const hv=hover===j;if(hv){c.fillStyle='#000';c.fillRect(mx+1,y,iw-2,16);}c.fillStyle=hv?'#fff':'#000';c.textAlign=R?'right':'left';if(it[2]&&it[2]())c.fillText('✓',R?mx+iw-6:mx+6,y+12);c.fillText(it[0],R?mx+iw-20:mx+20,y+12);c.textAlign='left';});}
   if(alertBox&&alertBox.fal)drawFal();
-  else if(alertBox){const w=420,h=56+alertBox.lines.length*16,x=(W-w)/2|0,y=(H-h)/2|0;
+  else if(alertBox&&!touch){const w=420,h=56+alertBox.lines.length*16,x=(W-w)/2|0,y=(H-h)/2|0;
     c.fillStyle='#000';c.fillRect(x+3,y+3,w,h);c.fillStyle='#fff';c.fillRect(x,y,w,h);c.strokeRect(x+.5,y+.5,w-1,h-1);c.lineWidth=2;c.strokeRect(x+4,y+4,w-8,h-8);
     c.fillStyle='#000';c.textAlign=R?'right':'left';alertBox.lines.forEach((l,i)=>l.split('\t').forEach((q,k)=>c.fillText(q,R?x+w-16-k*64:x+16+k*76,y+26+i*16)));c.textAlign='left'; // dopo la tabulazione: seconda colonna
     if(alertBox.fa&&!R){c.font='bold 22px '+AF;c.textAlign='left';c.direction='rtl';c.textAlign='right';c.fillText(alertBox.fa,x+16+c.measureText(alertBox.fa).width,y+h-16);c.direction='ltr';c.textAlign='left';c.font=FONT;}
@@ -1119,15 +1156,48 @@ addEventListener('keydown',e=>{if(e.code==='KeyC'&&!e.metaKey&&!e.ctrlKey&&!e.re
   if(!K[k])pressed[k]=true;K[k]=true;});
 addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)K[k]=false;});
 addEventListener('blur',()=>{for(const k in K)K[k]=false;});
-document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;
-  b.addEventListener('pointerdown',e=>{e.preventDefault();if(k==='step'){K.step=!K.step;b.classList.toggle('on',K.step);return;}if(!K[k])pressed[k]=true;K[k]=true;b.classList.add('on');});
-  const up=()=>{if(k==='step')return;K[k]=false;b.classList.remove('on');};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up);});
+// comandi sul telefono: il dito può scivolare da un tasto all'altro senza staccarsi
+const $=q=>document.querySelector(q),PAD=$('#pad'),tasti={},dita=new Map();document.querySelectorAll('#pad [data-k]').forEach(b=>tasti[b.dataset.k]=b);
+function dito(id,k,sx){const o=(dita.get(id)||{}).k;if(o===k)return;if(k)dita.set(id,{k,sx});else dita.delete(id);
+  if(o&&![...dita.values()].some(d=>d.k===o)){K[o]=false;tasti[o].classList.remove('on');}
+  if(k){if(!K[k])pressed[k]=true;K[k]=true;tasti[k].classList.add('on');}}
+const lato=(e,o)=>{const q=$('#pad .l').getBoundingClientRect(),d=e.clientX-q.left-q.width/2;return o&&Math.abs(d)<8?o:d<0?'left':'right';};
+PAD.addEventListener('pointerdown',e=>{e.preventDefault();if(e.target.closest('.l')){dito(e.pointerId,lato(e),true);return;}const b=e.target.closest('[data-k]');if(!b)return;if(b===tasti.step)K.step=!K.step;else dito(e.pointerId,b.dataset.k);});
+addEventListener('pointermove',e=>{const d=dita.get(e.pointerId);if(!d)return;if(d.sx){dito(e.pointerId,lato(e,d.k),true);return;}const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('#pad .r [data-k]');if(b&&b!==tasti.step)dito(e.pointerId,b.dataset.k);});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>dito(e.pointerId));
+addEventListener('contextmenu',e=>{if(touch)e.preventDefault();});
+const molla=()=>{for(const id of[...dita.keys()])dito(id);};addEventListener('blur',molla);
+$('#skip').addEventListener('click',()=>{if(cut&&!alertBox&&cut.t>.7)endCut();});
+// menu e cartelli diventano un foglio vero, con testo e tasti grandi; il libro di Hafez in orizzontale resta nel disegno
+const FG=$('#foglio'),suFoglio=()=>touch&&(open>=0||!!alertBox&&(!alertBox.fal||dritto()));
+const nodo=(n,x,c)=>{const e=document.createElement(n);if(x)e.textContent=x;if(c)e.className=c;return e;};
+// le righe dei cartelli sono spezzate a mano per il disegno: qui si ricuciono in paragrafi
+function paragrafi(A){g.save();g.font=FONT;const M=x=>g.measureText(x).width,L=A.lines,max=Math.max(...L.map(x=>x.includes('\t')?0:M(x))),o=[];let p='';
+  L.forEach((l,i)=>{const u=o[o.length-1];if(l.includes('\t')){const[a,b]=l.split('\t');if(a||!u)o.push([a,b]);else u[1]+=' '+b;p='';return;}
+    if(p&&l&&!(i===1&&A.fa)&&!/^[\d۰-۹]+\./.test(l)&&M(p+' '+l.split(' ')[0])>max*.97)u[0]+=' '+l;else if(l)o.push([l]);p=l;});
+  g.restore();return o;}
+let fgSt=[],nato=0;
+function foglio(){const st=suFoglio()?[open,alertBox,lang,dritto()]:[];if(st.length===fgSt.length&&st.every((v,i)=>v===fgSt[i]))return;fgSt=st;FG.className=st.length?'su':'';FG.replaceChildren();if(!st.length)return;
+  molla();nato=performance.now();const D=nodo('div');D.dir=rtl()?'rtl':'ltr';FG.append(D);
+  const tasto=(x,f,c,box=D)=>{const b=nodo('button',x,c);b.onclick=()=>{if(performance.now()-nato<350)return;SFX.click();f();};box.append(b);return b;};
+  if(open>=0){const m=menus[open];D.append(nodo('h2',open?m.t:t('title')));const q=nodo('div','','menu');D.append(q);for(const it of m.items)if(it[0]!=='-')tasto((it[2]&&it[2]()?'✓ ':'')+it[0],()=>{open=-1;it[1]();},'',q);tasto(t('cls'),()=>{open=-1;},'',D.appendChild(nodo('div','','fine')));return;}
+  const A=alertBox,fine=nodo('div','','fine');
+  if(A.fal){FG.classList.add('sotto');const v=A.fal[3][lang];if(v)D.append(nodo('p',v.join(' ')));tasto(t('more3'),()=>A.next(),'',fine);}
+  else paragrafi(A).forEach((p,i)=>{if(p.length>1){const q=nodo('div','','due');q.append(nodo('b',p[0]),nodo('p',p[1]));D.append(q);}else D.append(nodo(!i&&(A.fa||A.lines[1]==='')?'h2':'p',p[0]));});
+  if(A.fa&&!rtl()){const q=nodo('div',A.fa,'fa');q.dir='rtl';D.append(q);}
+  tasto(A.btn,()=>A.fn(),'si',fine);D.append(fine);}
+let padSt='';
+function mobile(){const d=!cut&&!!foeNear(),run=lia.st==='run',st=[lang,d,run,!!cut,!!K.step].join();$('#say').dir=rtl()?'rtl':'ltr';const r=riga();if($('#say').textContent!==r)$('#say').textContent=r;foglio();if(st===padSt)return;padSt=st;
+  if(cut)molla();document.body.classList.toggle('scena',!!cut);$('#skip').textContent=t('skip');
+  for(const[k,x]of[['up',d?'par':'jmp'],['down',d||run?'rol':'dwn'],['hit','hitb'],['step','step']])tasti[k].querySelector('span').textContent=t(x);
+  tasti.hit.classList.toggle('via',!d);tasti.step.classList.toggle('on',!!K.step);tasti.step.setAttribute('aria-pressed',!!K.step);}
 const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left-cv.clientLeft)*W/cv.clientWidth,(e.clientY-r.top-cv.clientTop)*H/cv.clientHeight];};
 cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e);
+  if(touch&&y<48){if(x>=CB[0]-4){flip();SFX.click();return;}const i=menus.findIndex(m=>x>=m.x&&x<m.x+m.w);open=i===open?-1:i;return;}
   if(y<20){const i=menus.findIndex(m=>x>=m.x&&x<m.x+m.w);open=i===open?-1:i;hover=-1;return;}
   if(open>=0){const m=menus[open],[bx,by,bw,bh]=m.box;open=-1;if(x>=bx&&x<bx+bw&&y>=by&&y<by+bh){const it=m.items[Math.floor((y-22)/16)];if(it&&it[0]!=='-'){it[1]();SFX.click();}}return;}
   if(x>=CB[0]-6&&y<CB[1]+CB[3]+3&&y>=20){flip();SFX.click();return;}
-  if(cut&&!alertBox){if(cut.t>.7)endCut();return;}
+  if(cut&&!alertBox){if(!touch&&cut.t>.7)endCut();return;}
   if(alertBox){const n=alertBox.b2;if(n&&x>=n[0]-5&&x<n[0]+n[2]+5&&y>=n[1]-8&&y<n[1]+n[3]+8){alertBox.next();return;}const[bx,by,bw,bh]=alertBox.b||[0,0,0,0];if(touch||(x>=bx-10&&x<bx+bw+10&&y>=by-6&&y<by+bh+6)){SFX.click();alertBox.fn();}}});
 cv.addEventListener('pointermove',e=>{const[x,y]=pos(e);cv.style.cursor=y<20||alertBox||(x>=CB[0]&&y<39)?'pointer':'default';if(open<0)return;
   if(y<20){const i=menus.findIndex(m=>x>=m.x&&x<m.x+m.w);if(i>=0)open=i;hover=-1;return;}
@@ -1192,7 +1262,7 @@ function score(){const A=music&&AC&&sound?AC:null;if(spin()||!A||over||cut&&cut.
     else if(n<32||cut){if(i===0)fm(MN(rt-12),e*8,.045,dl,1,.9,.03);const m=TUNES[lvl][bar][i];if(m!==null){oud(MN(rt+deg(m)),e*3,.065,dl);if(i===0)ney(MN(rt+deg(m)-12),e*5,.03,dl);}if(i===4)nz(.05,.05,420,dl,1);}
     rNext+=e;rStep++;}}
 function tick(dt){score();time+=dt;if(!alertBox&&open<0&&!cut)step(dt);else if(cut&&!alertBox&&open<0){startT+=dt;stepCut(dt);}else{pressed={};if(!over)startT+=dt;}}
-function frame(ts){const dt=Math.max(0,Math.min(.04,(ts-lastT)/1000||0));lastT=ts;tick(dt);scene();ui();colour?soft(g):crush();requestAnimationFrame(frame);}
+function frame(ts){const dt=Math.max(0,Math.min(.04,(ts-lastT)/1000||0));lastT=ts;tick(dt);if(touch)mobile();scene();ui();colour?soft(g):crush();requestAnimationFrame(frame);}
 // a schermo più piccolo del disegno i pixel si mediano, altrimenti sparirebbero righe
 const fit=()=>cv.style.imageRendering=cv.clientWidth*devicePixelRatio<W*Z?'auto':'';addEventListener('resize',fit);fit();
 menus=MENUS();reset();setLang(lang);room=0;showInfo();requestAnimationFrame(frame);
