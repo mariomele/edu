@@ -19,8 +19,8 @@ ICONE = {
     'ariely': ('#1f7a66', '<circle cx="32" cy="38" r="21" fill="#17211f"/><path d="M16 60q16-14 32 0v6H16z" fill="#fff"/><path d="M17 8h30v10H17z" fill="#ffc93c"/><path d="M14 16h36v6H14z" fill="#e0447c"/>', 34,
                '<path d="M25 43h14l-7 13z" fill="#ffb02e"/>'),
     # una testa, due menti: a punte quella veloce, tonda quella lenta
-    'bias': ('#17110d', '<path d="M32 6l-7 8-9-5 0 10-11 1 6 9-9 6 9 5-5 10 11-1 1 10 9-5 5 5z" fill="#ff7a00"/><path d="M32 6a26 26 0 0 1 0 53z" fill="#00a3bd"/>', 31,
-             '<path d="M24 46q8 6 16 0" fill="none" stroke="#17110d" stroke-width="3.5" stroke-linecap="round"/>'),
+    'bias': ('#34102c', '<path d="M32 6l-7 8-9-5 0 10-11 1 6 9-9 6 9 5-5 10 11-1 1 10 9-5 5 5z" fill="#ff7a2b"/><path d="M32 6a26 26 0 0 1 0 53z" fill="#1fb2cc"/>', 31,
+             '<path d="M24 46q8 6 16 0" fill="none" stroke="#34102c" stroke-width="3.5" stroke-linecap="round"/>'),
     'bit': ('#2b6fd0', f'<path d="M32 16V8" {N}/><circle cx="32" cy="8" r="4.5" fill="#ffc93c" {N}/><rect x="4" y="28" width="56" height="16" rx="6" fill="#ff5a4e" {N}/><rect x="10" y="15" width="44" height="42" rx="13" fill="#eef1ff" {N}/>', 33,
             f'<path d="M25 49q7 5 14 0" fill="none" {N}/>'),
     'candor': ('#14161a', '<rect x="8" y="8" width="48" height="48" rx="15" fill="#ffd21f"/>', 28,

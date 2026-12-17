@@ -1,371 +1,283 @@
-/* Il Luna Park della Mente: il motore del gioco, uguale per le due lingue. I testi sono in T, dentro ogni pagina. */
+/* Due in testa: il motore del gioco, uguale per le due lingue. I testi sono in T, dentro ogni pagina. */
 {
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const wait=ms=>new Promise(r=>setTimeout(r,RM.matches?Math.min(ms,40):ms));
 const fmt=(n,d=2)=>Number(n).toLocaleString(T.loc,{maximumFractionDigits:d});
-const pct=x=>(x>=0?'+':'−')+fmt(Math.abs(x)*100,0)+'%';
-const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
-const med=a=>{a=[...a].sort((x,y)=>x-y);return a[a.length>>1]};
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-// numeri scritti a mano: in italiano il punto separa le migliaia, in inglese la virgola
-const num=s=>{s=String(s).replace(/\s/g,'');s=T.loc==='it-IT'?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');const v=parseFloat(s);return isFinite(v)?v:NaN};
-// la serie più lunga di lanci uguali: [inizio, lunghezza]
-const run=a=>{let b=[0,0],s=0;a.forEach((x,i)=>{if(x!==a[s])s=i;if(i-s+1>b[1])b=[s,i-s+1]});return b};
-console.assert(run([1,1,0,0,0,1]).join()==='2,3'&&run([1]).join()==='0,1','run');
+const eur=n=>Number(n).toLocaleString(T.loc,{style:'currency',currency:T.cur,maximumFractionDigits:0});
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const U=T.ui,R=T.r;
 
 /* ---------- disegni ---------- */
-const lampo=(c='')=>`<svg viewBox="0 0 200 200" aria-hidden="true"><g class="${c}"><path class="lk" d="M78 160l-14 26h-18M122 160l10 24h18"/><path class="f" d="M104 6l18 34 36-22-6 42 42 4-30 30 34 24-42 8 12 42-40-18-18 36-20-34-38 22 6-42L14 124l34-24L20 70l42-4-8-40 36 18Z"/><path class="lk" d="M166 112l26-18M34 114L8 100"/><circle class="e" cx="80" cy="84" r="19"/><circle class="e" cx="124" cy="82" r="22"/><circle class="o" cx="86" cy="84" r="8"/><circle class="o" cx="132" cy="82" r="9"/><path class="o" d="M72 114q32 12 64-4-4 34-32 34-26 0-32-30Z"/></g></svg>`;
-const flemma=(sveglia,c='')=>`<svg viewBox="0 0 200 200" aria-hidden="true"><g class="${c}"><path class="s" d="M30 196Q22 118 52 78 66 24 102 24t50 54q30 40 22 118Z"/><path class="e" d="M102 44q-42 0-44 40 2 40 44 40t44-40q-2-40-44-40Z"/><path class="o" d="M62 82q4-18 28-10 4 18-12 24-14 0-16-14ZM142 82q-4-18-28-10-4 18 12 24 14 0 16-14Z"/>${sveglia?'<circle class="e" cx="79" cy="83" r="8"/><circle class="e" cx="125" cy="83" r="8"/><circle class="o" cx="80" cy="83" r="4"/><circle class="o" cx="126" cy="83" r="4"/>':'<path d="M70 85q8 6 16 0M118 85q8 6 16 0" fill="none" stroke="var(--color-eye)" stroke-width="4" stroke-linecap="round"/>'}<ellipse class="o" cx="102" cy="98" rx="9" ry="6"/><path class="lo" d="M88 108q14 9 28 0"/><path class="ls" d="M44 120q-20 24 12 44M160 120q20 24-12 44"/><path class="lo" d="M58 158l14 2M58 168l14 4M146 158l-14 2M146 168l-14 4"/></g>${sveglia?'':'<text class="k" x="158" y="44" font-size="30">Z</text><text class="k" x="182" y="20" font-size="20">Z</text>'}</svg>`;
-const PROFG=`<path class="k" d="M50 170h14v50H50zM76 170h14v50H76zM36 216h30v10H36zM74 216h30v10H74z"/><path class="k" d="M34 118q36-16 72 0l8 62q-44 12-88 0Z"/><path class="e" d="M70 112l-13 36 13 30 13-30Z"/><path class="f" d="M56 110l14 7-14 8zM84 110l-14 7 14 8z"/><path d="M36 124Q18 110 14 88M106 124q20 12 16 36" fill="none" stroke="var(--color-ink)" stroke-width="13" stroke-linecap="round"/><circle class="e" cx="14" cy="84" r="8"/><circle class="e" cx="122" cy="162" r="8"/><circle class="e" cx="70" cy="78" r="30" stroke="var(--color-on)" stroke-width="3"/><circle class="o" cx="60" cy="75" r="4"/><circle class="o" cx="81" cy="74" r="4"/><circle cx="81" cy="74" r="10" fill="none" stroke="var(--color-on)" stroke-width="3"/><path class="o" d="M70 92c-9-6-21-4-25 3-3 6-10 4-9-3 4 7 15 6 22 4 6-1 10 0 12 0 2 0 6-1 12 0 7 2 18 3 22-4 1 7-6 9-9 3-4-7-16-9-25-3Z"/><path class="k" d="M44 8h52v42H44z"/><path class="f" d="M44 36h52v9H44z"/><path class="k" d="M28 46h84v9H28z"/>`;
-const bust=`<svg viewBox="22 2 98 124" aria-hidden="true">${PROFG}</svg>`;
-const duck=(x,y,c)=>`<g class="dk" transform="translate(${x} ${y})"><path class="${c}" d="M-34-6q4 26 32 26 34 0 34-30 4-24-16-24-16 0-16 18-20 6-34 10Z"/><path class="k" d="M30-22l18 6-18 6z"/><circle class="o" cx="18" cy="-22" r="4"/></g>`;
-const ART={
- biglietto:`<svg viewBox="0 0 160 110"><path class="k" d="M8 26h92v14H8zM8 62h14v14H8z"/><text class="k" x="30" y="77" font-size="18">?</text></svg>`,
- palloncini:`<svg viewBox="0 0 160 110"><circle class="k" cx="52" cy="46" r="40"/><circle class="p" cx="52" cy="46" r="27"/><circle class="k" cx="52" cy="46" r="13"/><path class="lk" d="M140 46H100M114 28L96 46l18 18M52 86v20"/></svg>`,
- specchi:`<svg viewBox="0 0 160 110"><path class="lk" d="M30 32h100M48 14L30 32l18 18M112 14l18 18-18 18M30 84h100M14 68l16 16-16 16M146 68l-16 16 16 16"/></svg>`,
- papere:`<svg viewBox="0 0 160 110"><g transform="translate(76 52) scale(1.5)"><path class="k" d="M-34-6q4 26 32 26 34 0 34-30 4-24-16-24-16 0-16 18-20 6-34 10ZM30-22l18 6-18 6z"/><circle class="p" cx="18" cy="-22" r="4"/></g><path class="lk" d="M6 100q18-12 37 0t37 0 37 0 37 0"/></svg>`,
- ruota:`<svg viewBox="0 0 160 110"><path class="k" d="M6 14h148v82H6z"/><g class="p"><path d="M16 26h38v58H16zM61 26h38v58H61zM106 26h38v58h-38z"/></g><g class="k" font-size="42" text-anchor="middle"><text x="35" y="70">1</text><text x="80" y="70">4</text><text x="125" y="70">0</text></g></svg>`,
- vetrine:`<svg viewBox="0 0 160 110"><path class="lk" d="M9 13h66v84H9zM89 13h66v84H89z"/><path class="k" d="M12 37h60v57H12zM92 73h60v21H92z"/></svg>`,
- treno:`<svg viewBox="0 0 160 110"><path class="k" d="M36 106V52q0-46 44-46t44 46v54l-15-14-14 14-15-14-15 14-14-14Z"/><circle class="p" cx="64" cy="48" r="10"/><circle class="p" cx="96" cy="48" r="10"/><ellipse class="p" cx="80" cy="74" rx="9" ry="12"/></svg>`,
- veggente:`<svg viewBox="0 0 160 110"><circle class="k" cx="80" cy="46" r="42"/><path class="k" d="M44 88h72l12 18H32z"/><path class="p" d="M48 46q32-30 64 0-32 30-64 0Z"/><circle class="k" cx="80" cy="46" r="11"/></svg>`,
- moneta:`<svg viewBox="0 0 160 110"><ellipse class="k" cx="54" cy="56" rx="46" ry="48"/><circle class="p" cx="54" cy="56" r="33"/><text class="k" x="54" y="71" font-size="42" text-anchor="middle">?</text><ellipse class="k" cx="130" cy="56" rx="12" ry="48"/></svg>`,
- gru:`<svg viewBox="0 0 160 110"><path class="lk" d="M80 0v22M66 34Q34 52 56 84M94 34q32 18 10 50"/><path class="k" d="M60 20h40v16H60z"/><path class="k" d="M60 104V82l10 8 10-14 10 14 10-8v22z"/></svg>`,
- notte:`<svg viewBox="0 0 140 230">${PROFG}</svg>`};
-// i fantasmi sulle due porte del treno
-const GH=[ART.treno,`<svg viewBox="0 0 160 110"><path class="k" d="M20 106Q10 30 62 26q10-22 30 0 56 4 46 80-10-18-20 0-12-18-24 0-12-18-24 0-14-18-26 0-12-18-24 0Z"/><path class="p" d="M48 52l24 10-24 8zM112 52l-24 10 24 8zM56 84h48l-8 10-8-8-8 8-8-8-8 8z"/></svg>`];
-// la testa di profilo, con i due inquilini che si sovrappongono
-const SCENE=`<svg class="scene" viewBox="0 0 520 470" role="img" aria-label="${T.home.alt}"><path d="M250 8C118 2 58 88 62 178c2 28-10 44-40 84-10 14-2 22 34 28-4 20-2 30 6 36-6 8-4 16 6 22-8 40 12 54 92 46l10 76h230c-14-60 8-96 40-140C500 222 440 18 250 8Z" fill="var(--color-sheet)"/><g class="mul"><g transform="translate(204 92) scale(1.36)">${flemma(0).replace(/<\/?svg[^>]*>/g,'').replace('class=""','class="yawn"')}</g></g><g class="mul"><g transform="translate(66 50) scale(1.16)">${lampo('zip').replace(/<\/?svg[^>]*>/g,'')}</g></g></svg>`;
+const svg=(b,v='0 0 100 100',c='')=>`<svg viewBox="${v}" class="${c}" aria-hidden="true">${b}</svg>`;
+// umore di Lampo: '' contento, 'o' sorpreso, 'u' offeso
+const LAMPO=(u='')=>`<g class="zip"><path class="bordo" d="M104 6l18 34 36-22-6 42 42 4-30 30 34 24-42 8 12 42-40-18-18 36-20-34-38 22 6-42L14 124l34-24L20 70l42-4-8-40 36 18Z"/><path class="l" d="M78 160l-14 26h-18M122 160l10 24h18M166 112l26-18M34 114L8 100"/><path class="r j" d="M104 6l18 34 36-22-6 42 42 4-30 30 34 24-42 8 12 42-40-18-18 36-20-34-38 22 6-42L14 124l34-24L20 70l42-4-8-40 36 18Z"/><circle class="p" cx="58" cy="112" r="10"/><circle class="p" cx="148" cy="108" r="10"/><circle class="w" cx="80" cy="84" r="20"/><circle class="w" cx="124" cy="82" r="23"/><g class="pup"><circle class="i" cx="86" cy="84" r="9"/><circle class="i" cx="132" cy="82" r="10"/><circle class="w" cx="89" cy="80" r="3"/><circle class="w" cx="136" cy="78" r="3.5"/></g>${u==='o'?'<ellipse class="i" cx="103" cy="130" rx="13" ry="16"/>':u==='u'?'<path class="l" d="M82 136q22-18 44 0"/>':'<path class="i" d="M72 114q32 12 64-4-4 34-32 34-26 0-32-30Z"/><path class="p" d="M88 138q14-12 34-4-8 10-18 10-10 0-16-6Z"/>'}</g>`;
+const FLEMMA=s=>`<g class="yawn"><path class="bordo" d="M26 198Q18 118 50 78 64 22 102 22t52 56q32 40 24 120ZM44 118q-24 26 10 48M160 118q24 26-10 48"/><path class="t" d="M26 198Q18 118 50 78 64 22 102 22t52 56q32 40 24 120Z"/><path class="t2" d="M44 118q-24 26 10 48M160 118q24 26-10 48"/><path class="w" d="M102 44q-44 0-46 40 2 42 46 42t46-42q-2-40-46-40Z"/><path class="i" d="M60 82q4-20 30-10 4 18-12 26-16 0-18-16ZM144 82q-4-20-30-10-4 18 12 26 16 0 18-16Z"/>${s?'<circle class="w" cx="78" cy="83" r="9"/><circle class="w" cx="126" cy="83" r="9"/><g class="pup"><circle class="i" cx="80" cy="84" r="5"/><circle class="i" cx="128" cy="84" r="5"/></g>':'<path class="lw" d="M68 85q9 7 18 0M118 85q9 7 18 0"/>'}<ellipse class="i" cx="102" cy="99" rx="10" ry="7"/><path class="l s4" d="M86 110q16 ${s?12:8} 32 0"/><circle class="p" cx="64" cy="106" r="7"/><circle class="p" cx="140" cy="106" r="7"/><path class="l s4" d="M56 158l14 2M56 168l14 4M148 158l-14 2M148 168l-14 4"/></g>${s?'':'<g class="zz i"><text x="158" y="46" font-size="34">Z</text><text x="184" y="20" font-size="22">Z</text></g>'}`;
+const GATTO='<path class="v" d="M28 98Q18 52 34 38L30 12l20 14h16L86 12l-4 26q16 14 6 60Z"/><circle class="y" cx="46" cy="46" r="9"/><circle class="y" cx="72" cy="46" r="9"/><circle class="i" cx="47" cy="47" r="4.5"/><circle class="i" cx="71" cy="47" r="4.5"/><path class="p" d="M55 57h8l-4 5z"/><path class="l s3" d="M59 62q-6 8-12 2M59 62q6 8 12 2M28 58l-16-3M28 64l-15 4M90 58l14-3M90 64l13 4"/>';
+const PAPERO='<path class="y" d="M10 58q4 32 42 32 40 0 42-38 2-26-18-26-18 0-18 20-28 4-48 12Z"/><path class="r" d="M88 36l12 6-14 7z"/><circle class="i" cx="78" cy="38" r="4"/><path class="o2" d="M30 62q14-12 28 2-10 16-28-2Z"/>';
+const uccello=(a,b)=>`<path class="${b}" d="M4 62l26-14-4 24z"/><path class="${a}" d="M22 60q2 28 34 28 30 0 32-34 0-26-20-26-16 0-18 18-16 2-28 14Z"/><path class="y" d="M86 44l14 8-16 6z"/><circle class="w" cx="74" cy="46" r="7"/><circle class="i" cx="76" cy="46" r="3.5"/><path class="${b}" d="M36 60q18-8 26 6-14 14-26-6ZM62 30l-6-18 12 10 2-18 8 18 10-8-6 20z"/>`;
+const PICCIONE='<path class="q" d="M6 66l26-12-2 18z"/><path class="q" d="M24 62q4 24 32 24 28 0 28-32 0-20-16-20-14 0-14 16-18 2-30 12Z"/><path class="i" d="M82 48l10 5-11 4z"/><circle class="i" cx="71" cy="46" r="3"/>';
+const TAZZA=c=>`<path class="l s10 ${c}s" d="M70 42q26 0 22 22t-26 18"/><path class="${c}" d="M14 32h58v46q0 16-16 16H30q-16 0-16-16Z"/><path class="w" d="M26 52q8-10 17 2 9-12 17-2 4 12-17 26-21-14-17-26Z"/><path class="l s4 fumo" d="M30 24q-6-8 0-16M46 24q-6-8 0-16M62 24q-6-8 0-16"/>`;
+const gente=(capelli,vest,extra,pelle='k1')=>`<path class="${vest}" d="M30 200q-6-74 70-76 76 2 70 76Z"/><path class="${pelle}" d="M86 100h28v34q-14 12-28 0Z"/>${capelli[0]}<circle class="${pelle}" cx="100" cy="72" r="40"/>${capelli[1]}<circle class="i" cx="86" cy="74" r="4.5"/><circle class="i" cx="116" cy="74" r="4.5"/><path class="l s4" d="M88 92q12 9 24 0"/>${extra}`;
+const VISI=[gente(['','<path class="i" d="M60 66q2-38 40-38t40 38q-14-18-40-18T60 66Z"/>'],'g','<circle class="l s4" cx="86" cy="74" r="13"/><circle class="l s4" cx="116" cy="74" r="13"/><path class="r" d="M92 130h16l6 44-14 14-14-14z"/><path class="w" d="M34 160h44v40H34z"/><path class="l s4" d="M42 172h28M42 184h20"/>'),
+ gente(['<path class="o" d="M100 10q-62 0-62 60 0 40 18 56h88q18-16 18-56 0-60-62-60Z"/>','<path class="o" d="M58 70q6-40 42-40t42 40q-18-20-42-22-24 2-42 22Z"/>'],'p','<path class="l s6" d="M160 200V120"/><path class="y" d="M128 76h64v48h-64z"/><path class="g" d="M160 84q18 10 0 32-18-22 0-32Z"/>','k2')];
+const O={
+occhio:'<ellipse class="v" cx="50" cy="49" rx="40" ry="46"/><ellipse class="b" cx="50" cy="49" rx="31" ry="37"/><path class="w" d="M22 49q28-30 56 0-28 30-56 0Z"/><circle class="t" cx="50" cy="49" r="14"/><circle class="i" cx="50" cy="49" r="8"/><circle class="w" cx="54" cy="45" r="3"/>',
+zaino:'<path class="l s6" d="M36 24q0-18 14-18t14 18"/><rect class="r" x="16" y="18" width="68" height="78" rx="24"/><path class="o2" d="M16 44q34 16 68 0v10q-34 16-68 0z"/><rect class="y" x="28" y="60" width="44" height="28" rx="8"/><path class="l s4" d="M28 70h44M50 70v8"/>',
+finestra:'<rect class="w" x="8" y="6" width="84" height="82" rx="8"/><rect class="b" x="17" y="15" width="66" height="64"/><g transform="translate(22 20) scale(.56)">'+uccello('p','g')+'</g><path class="l s4 ws" d="M50 15v64M17 47h66" opacity=".55"/><rect class="y" x="3" y="86" width="94" height="10" rx="5"/>',
+porta:'<path class="w" d="M14 98V42q0-38 36-38t36 38v56z"/><path class="g" d="M22 98V44q0-32 28-32t28 32v54z"/><circle class="y" cx="68" cy="60" r="5"/><circle class="w" cx="50" cy="38" r="9"/><circle class="i" cx="50" cy="38" r="4"/>',
+papero:'<ellipse class="b" cx="50" cy="82" rx="48" ry="15"/><ellipse class="w" cx="50" cy="82" rx="30" ry="9"/><ellipse class="r" cx="50" cy="82" rx="16" ry="5"/><g transform="translate(14 4) scale(.74)">'+PAPERO+'</g>',
+ruota:'<path class="l s8" d="M50 60L32 96M50 60l18 36"/><circle class="w" cx="50" cy="48" r="44"/><g><path class="r" d="M50 48V10a38 38 0 0 1 33 19z"/><path class="t" d="M50 48l33 19a38 38 0 0 1-33 19z"/><path class="p" d="M50 48L17 67a38 38 0 0 1 0-38z"/></g><circle class="i" cx="50" cy="48" r="6"/><path class="y" d="M50 14L42 0h16z"/>',
+moneta:'<circle class="o2" cx="54" cy="53" r="43"/><circle class="y" cx="48" cy="49" r="43"/><circle class="l s4 os" cx="48" cy="49" r="32"/><path class="i" d="M48 25l7 16 17 2-13 12 4 17-15-9-15 9 4-17-13-12 17-2Z"/>',
+tazza:TAZZA('p'),
+tv:'<path class="l s4" d="M50 22L32 4M50 22L70 2"/><rect class="v" x="4" y="20" width="92" height="66" rx="14"/><rect class="b" x="13" y="29" width="58" height="48" rx="8"/><path class="w" d="M20 66h44v6H20zM22 36h20v20H22zM48 38h16v5H48zM48 49h12v5H48z"/><circle class="y" cx="84" cy="40" r="6"/><circle class="r" cx="84" cy="58" r="6"/><path class="l s6" d="M26 86l-6 10M74 86l6 10"/>',
+vasca:'<path class="l s6" d="M84 46V20q0-12-12-12T60 18"/><path class="b" d="M10 48q10-14 22-4 10-12 22-2 12-10 34 6z"/><path class="w" d="M4 46h92v8q0 32-30 32H34Q4 86 4 54Z"/><path class="y" d="M24 84h12l-4 12h-8zM64 84h12v12h-8z"/><path class="l s4 ts" d="M36 14v20M27 19l18 10M45 19L27 29"/>',
+notte:'<path class="y" d="M62 6a40 40 0 1 0 30 60A34 34 0 0 1 62 6Z"/><path class="w" d="M78 14l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>'};
+// le cose da mettere nello zaino, nell'ordine di R.zaino.c
+const COSE=['<rect class="t" x="14" y="10" width="72" height="80" rx="6"/><path class="w" d="M34 26h42v18H34z"/><path class="l s4" d="M24 10v80"/>','<rect class="p" x="4" y="34" width="92" height="34" rx="17"/><path class="l s4" d="M14 50h66"/><circle class="y" cx="82" cy="50" r="6"/>','<path class="r" d="M50 30q-14-12-30 0-14 20 6 48 12 16 24 8 12 8 24-8 20-28 6-48-16-12-30 0Z"/><path class="l s4" d="M50 30q0-14 10-22"/><path class="g" d="M56 18q8-14 24-8-6 14-24 8Z"/>','<rect class="b" x="30" y="24" width="40" height="72" rx="12"/><rect class="i" x="36" y="6" width="28" height="18" rx="5"/><path class="w" d="M30 46h40v16H30z"/>','<path class="y" d="M6 64L72 8l22 24-66 58z"/><path class="l s4" d="M26 56l8 10M42 42l8 10M58 28l8 10"/>','<circle class="l s8 os" cx="30" cy="34" r="20"/><path class="l s8 os" d="M44 48l42 40M70 72l12-12M58 62l10-10"/>','<path class="v" d="M32 10h36l28 22-12 18-12-8v50H28V42l-12 8L4 32z"/><path class="w" d="M38 10q12 16 24 0z"/>','<path class="w" d="M12 26h76v52H12z"/><path class="o2" d="M12 26h76L50 56z"/><path class="l s4" d="M12 26l38 30 38-30"/>'];
+const SCARPA='<path class="t" d="M6 78V40h30q8 22 34 24 24 2 24 14z"/><path class="w" d="M6 78h88v12H6z"/><path class="l s4" d="M36 46l14-8M44 56l14-8M54 62l12-9"/>';
+const PING='<path class="i" d="M50 6q28 0 28 46 0 42-28 42T22 52Q22 6 50 6Z"/><path class="w" d="M50 34q18 0 18 28 0 26-18 26T32 62q0-28 18-28Z"/><circle class="w" cx="41" cy="26" r="6"/><circle class="w" cx="59" cy="26" r="6"/><circle class="i" cx="42" cy="27" r="3"/><circle class="i" cx="58" cy="27" r="3"/><path class="r" d="M43 35h14l-7 9zM32 90h16v7H28zM52 90h16l4 7H52z"/>';
+const TART='<ellipse class="g" cx="46" cy="54" rx="38" ry="28"/><path class="l s4" d="M46 28v52M18 44l56 20M74 44L18 64"/><path class="y" d="M80 46q18-8 18 6t-18 10zM14 74l-10 14 20-6zM72 76l14 12-22-6z"/><circle class="i" cx="90" cy="50" r="2.5"/>';
+const BURG='<path class="o" d="M8 44Q10 12 50 12t42 32z"/><path class="g" d="M4 46h92l-8 12-12-6-12 8-14-8-14 8-12-8-12 6z"/><path class="i" d="M8 60h84v14H8z"/><path class="o" d="M8 76h84q0 16-16 16H24Q8 92 8 76Z"/><path class="l s4 ws" d="M34 26l6 2M52 21l6 2M66 29l6 2"/>';
+const MANO='<path class="k1" d="M30 100V58Q16 48 20 40q6-6 16 4V16q0-8 7-8t7 8v22l2-26q0-7 7-7t7 8l-1 26 5-18q2-7 8-5t5 9l-8 40q-2 18-10 35Z"/>';
+const OCCHIONE='<ellipse class="v" cx="200" cy="150" rx="186" ry="146"/><ellipse class="b" cx="200" cy="150" rx="168" ry="130"/><path class="w" d="M50 158q150-150 300 0-150 130-300 0Z"/><circle class="t" cx="200" cy="152" r="62"/><circle class="t3" cx="200" cy="152" r="54"/><g class="pupilla"><circle class="i" cx="200" cy="152" r="18"/></g><circle class="w" cx="224" cy="126" r="9"/><path class="l s8" d="M50 158q150-150 300 0M92 110l-16-20M140 82l-9-24M200 72V46M260 82l9-24M308 110l16-20"/>';
+const occhietto=(r,x='')=>svg(`<circle class="w" cx="50" cy="50" r="48"/><circle class="t" cx="50" cy="50" r="38"/><circle class="i" cx="50" cy="50" r="${r}"/><circle class="w" cx="62" cy="36" r="6"/>`)+x;
+const LAGO='<ellipse class="b" cx="200" cy="210" rx="196" ry="84"/><ellipse class="w" cx="200" cy="210" rx="150" ry="62"/><ellipse class="r" cx="200" cy="210" rx="108" ry="44"/><ellipse class="w" cx="200" cy="210" rx="66" ry="27"/><ellipse class="r" cx="200" cy="210" rx="28" ry="12"/>';
+const OMINO='<circle cx="50" cy="24" r="20"/><path d="M14 100q-2-50 36-50t36 50z"/>';
+
+/* la testa è una casa in sezione: [stanza, x, y, larghezza, altezza, spostamento del disegno] */
+const PIANTA=[['occhio',160,44,116,126,14],['zaino',282,44,116,126,0],['finestra',404,44,116,126,-24],['porta',94,176,118,124,4],['papero',218,176,118,124,0],['ruota',342,176,118,124,0],['moneta',466,176,118,124,-6],['tazza',100,306,155,124,0],['tv',261,306,155,124,0],['vasca',422,306,155,124,-4],['notte',214,436,334,106,0]];
+const TESTA='M330 20C150 10 70 120 74 250C76 290 56 312 22 366C8 390 20 402 66 410C60 440 64 452 74 460C64 472 68 484 80 492C68 548 96 566 200 556L212 720H500C484 640 516 590 556 520C640 330 560 36 330 20Z';
+const stella=(x,y)=>`<path class="y" transform="translate(${x} ${y})" d="M0-13l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>`;
+// acc: stanze accese [{k,q}]; ora: la prossima; link: se si può cliccare (no nelle immagini social)
+const CASA=(acc,ora,link=1)=>{const n=acc.filter(a=>a.k!=='notte').length;
+ return `<svg class="casa" viewBox="-70 -76 730 798" role="${link?'group':'img'}" aria-label="${T.home.alt}"><defs><clipPath id="cr"><path d="${TESTA}" transform="translate(19 14) scale(.94)"/></clipPath></defs><g transform="translate(400 -84) scale(.92) rotate(12 100 100)">${FLEMMA(n>9)}</g><path class="i" d="${TESTA}"/><g clip-path="url(#cr)">${PIANTA.map(([k,x,y,w,h,d])=>{
+ const nt=k==='notte',on=acc.find(a=>a.k===k),c=nt?.86:.7,lock=nt&&n<5&&!on;
+ const g=`<rect class="muro" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><rect class="pav" x="${x}" y="${y+h-34}" width="${w}" height="34"/><g class="ob" transform="translate(${nt?x+20:x+w/2-35+d} ${y+(nt?8:14)}) scale(${c})">${O[k]}</g>${nt?`<text class="nt" x="${x+112}" y="${y+50}">${R.notte.t}</text><text class="nh" x="${x+112}" y="${y+78}">${lock?U.lock(5-n):R.notte.h}</text>`:`<text class="hh" x="${x+w/2+d}" y="${y+h-10}" text-anchor="middle">${R[k].h}</text>`}${on&&on.q?stella(nt||k==='occhio'?x+w-20:x+18,y+22):''}<rect class="orlo" x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" rx="6"/>`;
+ const cl=`st ${on?'on':'off'} ${ora===k?'ora':''} s-${k}`;
+ return link&&!lock?`<a class="${cl}" href="#${k}" aria-label="${R[k].h}, ${R[k].t}. ${on?U.lit:U.dark}">${g}</a>`:`<g class="${cl}">${g}</g>`}).join('')}</g><g transform="translate(-66 92) scale(.8) rotate(-8 100 100)">${LAMPO()}</g></svg>`};
+
+/* ---------- suoni ---------- */
+let ac,muto=false;
+const nota=(f,t=0,d=.12,w='triangle',v=.16,f2)=>{if(muto)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=w;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}};
+const sfx={pop:()=>nota(420,0,.09,'sine',.2,720),tic:()=>nota(900,0,.04,'square',.04),si:()=>{nota(523);nota(784,.09,.2)},no:()=>nota(220,0,.28,'sawtooth',.08,110),boing:()=>nota(180,0,.3,'sine',.25,620),luce:()=>[523,659,784,1047].forEach((f,i)=>nota(f,i*.09,.3)),freddo:()=>nota(1400,0,.25,'sine',.03,1700)};
 
 /* ---------- stato ---------- */
-const ORD=['biglietto','palloncini','specchi','papere','ruota','vetrine','treno','veggente','moneta','gru','notte'];
-const LV={1:ORD.slice(1,4),2:ORD.slice(4,10),3:['notte']};
-let S={res:{}},fresh='',turn=0;
-const save=()=>{try{localStorage.setItem('bias2',JSON.stringify(S))}catch(e){}};
-const mark=(k,c)=>{S.res[k]=c?'c':'r';fresh=k;save()};
-const next=k=>ORD.slice(ORD.indexOf(k)+1).find(x=>!S.res[x])||ORD.find(x=>!S.res[x])||'svelato';
-const main=$('#main'),html=h=>{main.innerHTML=h};
-const U=T.ui,B=T.b;
+const ORD=PIANTA.map(p=>p[0]),DIECI=ORD.slice(0,10);
+let S={res:{},best:0},giro=0;
+try{S={...S,...JSON.parse(localStorage.getItem('due'))};muto=!!S.muto}catch(e){}
+const salva=()=>{try{localStorage.setItem('due',JSON.stringify(S))}catch(e){}};
+const fatte=()=>DIECI.filter(k=>S.res[k]).length;
+const prossima=()=>DIECI.find(x=>!S.res[x])||(S.res.notte?'':'notte');
+const main=$('#main');
 
-/* ---------- pezzi comuni ---------- */
-const said=(t,w='p')=>`<div class="said ${w}">${w==='f'?lampo():w==='s'?flemma(1):bust}<p aria-live="polite">${t}</p></div>`;
-const bars=(rows,max,u='')=>`<div class="bars">${rows.map(([l,v,c])=>`<div class="bar"><span>${l}</span><span><i class="${c||''}" style="--w:${Math.max(3,v/max*100)}%"></i></span><span class="num">${fmt(v)}${u}</span></div>`).join('')}</div>`;
-const booth=(k,dark)=>html(`<div class="band"><div class="wrap"><h1 tabindex="-1">${B[k].t}</h1><p class="big">${B[k].lead}</p></div></div><div class="wrap" id="zona"><div class="play"><div class="stage ${dark||''}" id="stage"></div><div class="card" id="card" tabindex="-1"></div></div></div>`);
-const stage=h=>{$('#stage').innerHTML=h};
-// riscrive la scheda senza perdere il fuoco di chi gioca da tastiera
-const card=h=>{const c=$('#card'),had=c.contains(document.activeElement);c.innerHTML=h;if(had)c.focus({preventScroll:true})};
-const pick=(sel,fn,root=$('#card'))=>$$(sel,root).forEach(b=>b.onclick=()=>fn(b.dataset.v,b));
-const step=(i,n)=>`<p class="step">${U.step(i,n)}</p>`;
-const intro=(t,rule,go,fn)=>{card(said(t)+(rule?`<p class="big">${rule}</p>`:'')+`<div class="row"><button class="btn go" id="go">${go}</button></div>`);$('#go').onclick=fn};
-const up=()=>scrollTo({top:0,behavior:'instant'});
+/* ---------- palco e voce ----------
+   Ogni stanza è una funzione async. Se si cambia pagina, `giro` sale e le attese in corso non finiscono mai: la stanza vecchia si ferma lì. */
+const sl=ms=>{const g=giro;return new Promise(k=>setTimeout(()=>{if(g===giro)k()},ms))};
+const box=h=>{const b=$('#box');b.className='';b.removeAttribute('style');b.innerHTML=h;return b};
+const passo=p=>$('#passo').style.setProperty('--p',p);
+const DORME='0 -10 220 210',Q2='0 0 200 200';
+const FACCE={l:()=>svg(LAMPO(),Q2),lo:()=>svg(LAMPO('o'),Q2),lu:()=>svg(LAMPO('u'),Q2),f:()=>svg(FLEMMA(1),Q2),z:()=>svg(FLEMMA(0),DORME),g:()=>svg(GATTO,'0 0 116 100')};
+// riscrive il fumetto senza perdere il fuoco di chi gioca da tastiera
+const voce=(w,h,x='')=>{const t=$('#talk'),had=t.contains(document.activeElement);
+ t.className=`talk di-${w[0]}`;t.innerHTML=`<div class="chi">${FACCE[w]()}</div><div class="dice" aria-live="polite">${h}</div><div class="acts">${x}</div>`;if(had)t.focus({preventScroll:true});return t};
+const premi=(sel,f=x=>+x.dataset.i)=>new Promise(k=>$$(sel,$('#talk')).forEach(b=>b.onclick=()=>{sfx.pop();k(f(b))}));
+const di=(w,h,...b)=>{voce(w,`<p>${h}</p>`,b.map((t,i)=>`<button class="btn ${i?'':'go'}" data-i="${i}">${t}</button>`).join(''));return premi('.btn')};
+const scegli=(w,h,o)=>{voce(w,`<p>${h}</p>`,o.map((t,i)=>`<button class="btn opt" data-i="${i}">${t}</button>`).join(''));return premi('.opt')};
+const quanto=(w,h,{min=0,max=100,v=50,u=x=>x,go=U.ok,ends}={})=>{const t=voce(w,`<p>${h}</p>`,`<div class="quanto"><output id="q">${u(v)}</output><input type="range" id="sl" aria-label="${h.replace(/<[^>]+>/g,'')}" aria-valuetext="${u(v)}" min="${min}" max="${max}" value="${v}">${ends?`<div class="ends"><span>${ends[0]}</span><span>${ends[1]}</span></div>`:''}</div><button class="btn go">${go}</button>`),s=$('#sl',t);s.oninput=()=>{const x=u(+s.value);$('#q',t).textContent=x;s.setAttribute('aria-valuetext',x);sfx.tic()};return premi('.btn',()=>+s.value)};
+const barre=(rows,u=x=>fmt(x),max=Math.max(...rows.map(r=>r[1])))=>`<div class="barre">${rows.map(([l,v,c],i)=>`<div class="bar"><span>${l}</span><b>${u(v)}</b><i class="${c}" style="--w:${Math.max(.03,v/max)};--d:${i*.25}s"></i></div>`).join('')}</div>`;
+const foglio=(t,h)=>`<div class="foglio">${t?`<h2>${t}</h2>`:''}${h}</div>`;
 
-/* la fine di ogni bancarella: chi ha risposto, le tue mosse, e solo dopo il nome del trucco */
-function verdict(k,c,line,data){
- mark(k,c);$('.band').classList.add(c?'c':'r');
- const b=B[k],n=next(k);
- $('#zona').innerHTML=`<div class="res"><div class="who ${c?'c':'r'}">${c?lampo():flemma(1)}<div class="stack"><h2 tabindex="-1" id="vh">${c?b.c||U.c:b.r||U.r}</h2><p class="big">${line}</p></div></div><div class="data">${data}</div></div>
- <div class="row"><button class="btn go" id="why">${U.why}</button><button class="btn" id="again">${U.again}</button></div>
- <section id="sv" hidden><div class="ticket"><div class="t1"><small>${U.name}</small><h2 tabindex="-1">${b.n}</h2><p>${b.w}</p></div><div class="t2"><small>${U.move}</small><h3>${b.m}</h3><p>${b.mt}</p></div></div>
- <div class="lab"><div class="stack"><h3>${U.exp}</h3><p>${b.s[0]}</p>${b.s[1]?bars(...b.s[1]):''}</div><div class="stack"><h3>${U.life}</h3><p>${b.e}</p></div></div>
- <div class="row"><a class="btn go" href="#${n}">${n==='svelato'?U.secrets:U.next+' '+B[n].t}</a><a class="btn" href="#inizio">${U.map}</a></div></section>`;
- $('#why').onclick=e=>{e.target.parentNode.hidden=true;$('#sv').hidden=false;$('#sv h2').focus({preventScroll:true});$('#sv').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})};
- $('#again').onclick=()=>{turn++;GAMES[k]();up()};
- up();$('#vh').focus({preventScroll:true});
+/* dopo ogni prova: che cosa è successo, il nome, lo studio, la prova del nove, la luce */
+async function svela(k,{f,own,x}){
+ const d=R[k];passo(.55);
+ box(own);sfx[f?'si':'boing']();
+ await di(f?'f':'l',`<b class="chi-ha">${f?U.wf:U.wl}</b>${x}`,U.why);
+ passo(.65);box(`<div class="nome"><div class="ogg">${svg(O[k])}</div><p>${U.name}</p><h2>${d.n}</h2></div>`);sfx.luce();
+ await di('f',d.w,U.exp);
+ passo(.75);box(foglio(d.st,STUDIO[k]()));
+ await di('f',d.s,U.nove);
+ passo(.88);box(`<div class="scena"><div class="fumetto"><p>${d.q.x}</p></div></div>`);
+ const ord=shuffle([0,1]),i=await scegli('z',d.q.a||U.which,ord.map(j=>d.q.o[j])),ok=ord[i]===0;
+ S.res[k]={w:f?'f':'l',q:ok||!!(S.res[k]&&S.res[k].q)};salva();sfx[ok?'si':'no']();
+ await di(ok?'f':'lu',`<b class="chi-ha">${ok?U.right:U.wrong}</b>${d.q.e}`,U.lamp);
+ passo(1);sfx.luce();
+ box(`<div class="luce">${'<i></i>'.repeat(12)}<div class="ogg">${svg(O[k])}</div></div>`);
+ const p=prossima(),n=fatte();
+ voce('f',`<p class="mossa">${U.move}</p><h2>${d.m}</h2><p>${U.conta(n)}${n===5?' '+U.unlock:''}</p>`,`<a class="btn go" href="#${p||'quaderno'}">${p?U.next+' '+R[p].t:U.book}</a><a class="btn" href="#casa">${U.home}</a>`);
+}
+const perc=x=>fmt(x)+'%';
+const STUDIO={
+ occhio:()=>`<div class="pupille">${[3,4,5,6,7].map((n,i)=>`<span>${occhietto(12+i*4.5)}<b>${n}</b></span>`).join('')}</div><p class="nota">${R.occhio.nota}</p>`,
+ zaino:()=>barre([[R.zaino.b[0],2,'t'],[R.zaino.b[1],8,'r']],U.anni),
+ finestra:()=>`<div class="nomi">${R.finestra.b.map((n,i)=>`<span class="${i%2?'':'big'}">${n}</span>`).join('')}</div><p class="nota">${R.finestra.nota}</p>`,
+ porta:()=>barre([[R.porta.b[0],85,'r'],[R.porta.b[1],15,'t']],perc,100),
+ // duemila voli a caso, con un maestro che sgrida sotto il 6 e loda dal 6 in su
+ papero:()=>{const s=[0,0],l=[0,0];for(let i=0,a=rnd(1,10),b;i<2000;i++,a=b){b=rnd(1,10);a<6?(s[1]++,b>a&&s[0]++):(l[1]++,b<a&&l[0]++)}return barre([[R.papero.b[0],Math.round(s[0]/s[1]*100),'r'],[R.papero.b[1],Math.round(l[0]/l[1]*100),'t']],perc,100)+`<p class="nota">${R.papero.nota}</p>`},
+ ruota:()=>barre([[R.ruota.b[0],25,'t'],[R.ruota.b[1],45,'r']],perc,60),
+ moneta:()=>barre([[R.moneta.b[0],1,'t'],[R.moneta.b[1],2.25,'r']]),
+ tazza:()=>barre([[R.tazza.b[0],7.12,'r'],[R.tazza.b[1],2.87,'t']],x=>'$ '+x.toLocaleString(T.loc,{minimumFractionDigits:2})),
+ tv:()=>barre([[R.tv.b[0],72,'t'],[R.tv.b[1],22,'r']],perc,100),
+ vasca:()=>barre([[R.vasca.b[0],22,'r'],[R.vasca.b[1],10,'t']],x=>U.su(x,32),32)};
+
+/* ---------- le stanze: ognuna finisce con {f: ha risposto Flemma?, x: la frase, own: i dati di chi ha giocato} ---------- */
+const G={
+async occhio(){
+ const d=R.occhio,b=box(`<div class="specchio">${svg(OCCHIONE,'0 0 400 300')}<div class="cifra" id="cifra"></div></div>`),pup=x=>b.style.setProperty('--pup',x),ris=[];
+ const tasti=(n,h)=>new Promise(fine=>{let s='';const t=voce('f',`<p>${h}</p>`,`<div class="slot" aria-live="polite">${'<span></span>'.repeat(n)}</div><div class="tasti">${[1,2,3,4,5,6,7,8,9,0].map(x=>`<button class="tasto" data-n="${x}">${x}</button>`).join('')}</div>`);
+  const giu=x=>{if(s.length>=n)return;s+=x;sfx.tic();$$('.slot span',t)[s.length-1].textContent=x;pup(1+.22*(n-s.length));if(s.length===n){document.onkeydown=null;fine(s)}};
+  $$('.tasto',t).forEach(e=>e.onclick=()=>giu(e.dataset.n));document.onkeydown=e=>{if(/^\d$/.test(e.key))giu(e.key)}});
+ await di('l',d.i,U.start);
+ for(const [j,[n,piu]] of [[3,0],[5,0],[4,1]].entries()){passo(.1+j*.14);
+  if(j)await di(piu?'z':'l',d.say[j-1],U.ready);
+  voce('l',`<p>${piu?d.piu:d.hold}</p>`);const a=[],c=$('#cifra');
+  for(let i=0;i<n;i++){let x;do x=rnd(1,piu?8:9);while(x===a[i-1]);a.push(x);await sl(i?260:500);c.textContent=x;sfx.tic();pup(1+.22*(i+1)*(piu?1.25:1));await sl(piu?1100:850);c.textContent=''}
+  const ok=await tasti(n,piu?d.ask1:d.ask)===a.map(x=>x+piu).join('');ris.push(ok);sfx[ok?'si':'no']();pup(1);
+  await di(ok?'l':'lo',ok?d.ok[j]:d.no(a.map(x=>x+piu).join(' ')),U.avanti)}
+ return{f:ris[2],x:ris[2]?d.f:d.c,own:foglio(d.own,`<div class="pupille tre">${[18,23,28].map((r,i)=>`<span>${occhietto(r)}<b>${d.l[i]}</b><em class="${ris[i]?'si':'no'}">${ris[i]?U.si:U.no}</em></span>`).join('')}</div>`)}},
+
+async zaino(){
+ const d=R.zaino,pos=[[3,4],[40,1],[77,5],[1,40],[79,38],[6,74],[75,72],[25,22]];
+ const st=x=>box(`<div class="cam">${COSE.map((c,i)=>`<button class="cosa" style="left:${pos[i][0]}%;top:${pos[i][1]}%" data-c="${i}" aria-label="${d.c[i]}"${x?'':' disabled'}>${svg(c)}</button>`).join('')}<div class="sacco">${svg(O.zaino)}</div></div>`);
+ st(0);const stima=await quanto('l',d.i,{min:5,max:60,v:20,u:U.sec,go:d.go});
+ const b=st(1),t0=performance.now();
+ const tocca=i=>new Promise(k=>$$('.cosa',b).forEach(e=>e.onclick=()=>{if(+e.dataset.c===i){sfx.pop();e.classList.add('via');e.disabled=true;k()}else{sfx.no();e.classList.remove('scuoti');void e.offsetWidth;e.classList.add('scuoti')}}));
+ const intoppo=(h,n,art)=>new Promise(k=>{sfx.boing();voce('lo',`<p>${h}</p>`);const e=document.createElement('button');e.className='intoppo';e.setAttribute('aria-label',d.tap);e.innerHTML=art+`<b>${n}</b>`;b.append(e);e.focus({preventScroll:true});e.onclick=()=>{sfx.tic();n--;$('b',e).textContent=n;if(!n){e.remove();k()}}});
+ for(const [j,i] of shuffle(COSE.map((_,i)=>i)).entries()){passo(.05+j*.05);voce('l',`<p>${d.put}</p><h2>${d.c[i]}</h2>`);await tocca(i);if(j===2)await intoppo(d.gatto,5,svg(GATTO,'0 0 116 100'));if(j===5)await intoppo(d.zip,6,svg(O.zaino))}
+ await intoppo(d.scarpe,4,svg(SCARPA));
+ const vero=Math.round((performance.now()-t0)/1000),f=vero<=stima*1.1;
+ return{f,x:f?d.f:d.x(vero-stima),own:foglio(d.own,barre([[d.b1,stima,'t'],[d.b2,vero,'r']],U.sec))}},
+
+async finestra(){
+ const d=R.finestra,A=7,B=9;
+ box('<div class="vetro"><div class="collina"></div><div class="telaio"></div></div>');await di('l',d.i,U.start);voce('l',`<p>${d.look}</p>`);
+ const v=$('.collina');
+ for(const [i,x] of shuffle([...Array(A).fill(1),...Array(B).fill(0)]).entries()){passo(.1+i*.02);const e=document.createElement('div');e.className='vola '+(x?'pap':'pic');e.style.top=(x?rnd(6,34):rnd(34,64))+'%';e.innerHTML=svg(x?uccello(...[['p','g'],['r','y'],['t','p']][i%3]):PICCIONE)+(x?`<b>${d.cra}</b>`:'');v.append(e);if(x)nota(900+i*20,0,.16,'square',.05,500);await sl(x?1000:420)}
+ await sl(2200);
+ const r=await scegli('l',d.ask,d.o);
+ return{f:r===1,x:r===1?d.f:r?d.eq:d.x,own:foglio(d.own,`<div class="conta"><div>${svg(uccello('p','g')).repeat(A)}</div><b>${A}</b><div>${svg(PICCIONE).repeat(B)}</div><b>${B}</b></div>`)}},
+
+async porta(){
+ const d=R.porta,own=[];
+ for(const [j,q] of d.v.entries()){passo(.1+j*.2);
+  box(`<div class="uscio"><div class="ospite">${svg(VISI[j],Q2)}</div><div class="zerbino"></div></div>`);sfx.si();
+  const i=await scegli('l',`<b>${q.who}</b> ${q.x} ${d.ask}`,q.o),ok=i!==q.bad;
+  box(foglio('',`<div class="folla">${shuffle(Array.from({length:q.n},(_,z)=>z<q.k?'r':'t')).map(c=>svg(OMINO,'0 0 100 100','om '+c)).join('')}</div><p class="leg"><i class="r"></i>${q.leg[0]}</p><p class="leg"><i class="t"></i>${q.leg[1]}</p>`));sfx[ok?'si':'no']();
+  own.push([q.who,ok]);
+  await di(ok?'f':'lo',q.e,U.avanti)}
+ const male=own.filter(x=>!x[1]).length;
+ return{f:!male,x:male?d.x(male):d.f,own:foglio(d.own,`<ul class="esiti">${own.map(([n,ok],i)=>`<li>${svg(VISI[i],Q2)}<span><b>${n}</b><em class="${ok?'si':'no'}">${ok?d.yes:d.nope}</em></span></li>`).join('')}</ul>`)}},
+
+async papero(){
+ const d=R.papero,v=[],f=[];
+ box(`<div class="lago">${svg(LAGO,'0 0 400 300')}<div class="volo" id="volo">${svg(PAPERO)}</div><div class="voti" id="voti"></div></div>`);
+ await di('l',d.i,U.start);
+ const vola=async()=>{const x=rnd(1,10),e=$('#volo');v.push(x);e.className='volo';void e.offsetWidth;e.style.setProperty('--x',rnd(0,1)*2-1);e.style.setProperty('--m',10-x);e.classList.add('va');sfx.boing();await sl(RM.matches?200:1100);$('#voti').insertAdjacentHTML('beforeend',`<span class="${x>5?'t':'r'}">${x}</span>`);sfx[x>5?'si':'no']();return x};
+ voce('l',`<p>${d.go}</p>`);let x=await vola();
+ for(let j=0;j<7;j++){passo(.05+j*.06);f.push(await scegli('l',d.land(x),d.o));$('#volo').classList.add(f[j]?'giu':'su');voce('l',`<p>${f[j]?d.shout:d.praise}</p>`);await sl(600);x=await vola()}
+ const idea=await scegli('l',d.land(x)+' '+d.ask,d.a),c=f.map((g,i)=>[g,v[i+1]-v[i]]),pr=c.filter(z=>!z[0]),sg=c.filter(z=>z[0]);
+ return{f:idea===2,x:idea===2?d.f:d.x,own:foglio(d.own,`<div class="voli">${v.map(n=>`<span class="${n>5?'t':'r'}" style="--h:${n/10}"><i></i><b>${n}</b></span>`).join('')}</div><p class="nota">${pr.length?d.p(pr.filter(z=>z[1]<0).length,pr.length):''} ${sg.length?d.s2(sg.filter(z=>z[1]>0).length,sg.length):''}</p>`)}},
+
+async ruota(){
+ // dodici spicchi, ma si ferma solo sul 10 e sul 65, come quella di Kahneman e Tversky
+ const d=R.ruota,N=[65,10,65,10],num=[10,80,35,65,5,90,25,50,70,15,95,40],a=[];let ang=0;
+ box(`<div class="giostra"><div class="disco" id="disco">${svg(num.map((n,i)=>`<g transform="rotate(${i*30} 100 100)"><path class="${['r','w','t','y'][i%4]}" d="M100 100L75 7a96 96 0 0 1 50 0z"/><text x="100" y="34" text-anchor="middle" font-size="20" class="i">${n}</text></g>`).join('')+'<circle class="i" cx="100" cy="100" r="14"/><circle class="y" cx="100" cy="100" r="6"/>',Q2)}</div><div class="punta">${svg('<path class="i" d="M50 96L14 10h72z"/>')}</div></div>`);
+ for(const [j,q] of d.qq.entries()){passo(.05+j*.12);
+  await di('l',j?d.again[j-1]:d.i,d.go);
+  voce('l',`<p>${d.spin}</p>`);ang+=1440+((360-num.indexOf(N[j])*30)-ang%360+360)%360;$('#disco').style.transform=`rotate(${ang}deg)`;for(let z=0;z<9;z++)nota(700,z*z*.028,.03,'square',.04);await sl(RM.matches?300:2700);sfx.si();
+  await scegli('l',d.more(N[j],q[0]),d.o);
+  a.push(await quanto('l',d.now(q[0]),{u:perc}))}
+ // quanto è più alta la stima dopo il 65 rispetto a dopo il 10, tolta la risposta vera
+ const e=a.map((x,i)=>x-d.qq[i][1]),f=(e[0]+e[2]-e[1]-e[3])/2<5;
+ return{f,x:f?d.f:d.x,own:foglio(d.own,`<div class="scale">${d.qq.map((q,i)=>`<div><span>${q[2]}</span><div class="scala"><i class="vero" style="left:${q[1]}%"></i><i class="anc" style="left:${N[i]}%"></i><i class="tu ${N[i]>50?'r':'t'}" style="left:${a[i]}%"></i></div></div>`).join('')}</div><p class="nota">${d.key}</p>`)}},
+
+async moneta(){
+ const d=R.moneta,X=[10,12,15,20,25,30,40];let ok=-1;
+ const tavolo=x=>box(`<div class="tavolo"><div class="pila r"><b>−10</b>${'<i></i>'.repeat(5)}<span>${d.side[0]}</span></div><div class="lancio" id="lancio">${svg(O.moneta)}</div><div class="pila t"><b>+${x}</b>${'<i></i>'.repeat(Math.round(x/2))}<span>${d.side[1]}</span></div></div>`);
+ tavolo(10);await di('l',d.i,U.start);
+ for(const [j,x] of X.entries()){passo(.08+j*.06);tavolo(x);if(await scegli('l',j?d.up(x):d.first(x),d.o)===0){ok=j;break}}
+ if(ok>=0){voce('lo',`<p>${d.fly}</p>`);$('#lancio').classList.add('va');sfx.boing();await sl(RM.matches?300:1700);const w=Math.random()<.5;sfx[w?'luce':'no']();$('#lancio').classList.remove('va');$(`.pila.${w?'t':'r'}`).classList.add('salta');await di(w?'l':'lu',w?d.win(X[ok]):d.lose,U.avanti)}
+ const x=ok<0?45:X[ok],f=x<15;
+ return{f,x:f?d.f(x):d.x(ok<0?d.over:x),own:foglio(d.own,barre([[d.b1,10,'r'],[ok<0?d.b3:d.b2,x,'t']],v=>v===45?'40+':fmt(v))+`<p class="nota">${d.sim}</p>`)}},
+
+async tazza(){
+ const d=R.tazza,banco=(c,g)=>box(`<div class="banco"><div class="tenda"></div>${g?`<div class="micio">${svg(GATTO,'0 0 116 100')}</div>`:''}<div class="merce">${svg(TAZZA(c))}</div><div class="asse"></div></div>`);
+ banco('p');await di('l',d.i,d.take);
+ $('.merce').classList.add('mia');sfx.luce();await di('l',d.yours,U.avanti);
+ passo(.2);banco('p',1);const v=await quanto('g',d.sell,{max:30,v:15,u:eur});
+ await di('g',d.hmm,U.avanti);
+ passo(.35);banco('t');const c=await quanto('l',d.buy,{max:30,v:15,u:eur}),f=v<=c*1.1;
+ return{f,x:f?d.f:d.x(eur(v),eur(c)),own:foglio(d.own,barre([[d.b1,v,'r'],[d.b2,c,'t']],eur,Math.max(v,c,1)))}},
+
+async tv(){
+ const d=R.tv,a=[];
+ const tele=(i,s)=>box(`<div class="tele"><div class="schermo"><div class="img">${svg(i)}</div><p>${s}</p></div><div class="manop"><i></i><i></i></div></div>`);
+ tele(PING,d.sig);await di('l',d.i,d.on);
+ for(const [j,q] of d.qq.entries()){passo(.08+j*.1);tele([PING,BURG,TART,BURG][j],q.s);sfx.tic();
+  a[j]=q.o?await scegli('l',q.x,q.o):await quanto('l',q.x,{min:1,max:10,v:5,u:x=>U.su(x,10),ends:d.ends})}
+ const m=[a[0]!==a[2],a[1]!==a[3]],n=m.filter(Boolean).length;
+ return{f:!n,x:n?d.x(n):d.f,own:foglio(d.own,`<div class="coppie">${[[0,2],[1,3]].map((p,i)=>`<div class="${m[i]?'no':'si'}">${p.map(z=>`<span><b>${d.qq[z].s}</b>${d.qq[z].o?d.plan[a[z]]:U.su(a[z],10)}</span>`).join('')}<p>${d.eq[i]}</p></div>`).join('')}</div>`)}},
+
+async vasca(){
+ const d=R.vasca,CORTA=7000,CODA=4000,ord=shuffle([0,1]);// 1 = quella lunga, con la coda meno fredda
+ const tieni=lunga=>new Promise(k=>{const tot=CORTA+(lunga?CODA:0),b=box(`<div class="bagno"><div class="term" aria-hidden="true"><i id="mer"></i></div><b id="gradi">14°</b><div class="mano">${svg(MANO)}</div><div class="acqua"></div></div>`);
+  const t=voce('l',`<p>${d.hold}</p>`,`<button class="btn go tieni" id="tieni"><i></i><span>${d.press}</span></button>`),e=$('#tieni',t),g=giro;let fatto=0,giu=0,p=0,brr=0;
+  const su=()=>{giu=0;b.classList.remove('freddo')},gi=x=>{x.preventDefault();if(!giu){giu=1;b.classList.add('freddo');p=performance.now();requestAnimationFrame(f)}};
+  const f=n=>{if(g!==giro||!giu)return;fatto+=Math.max(0,n-p);p=n;const coda=fatto>CORTA;b.classList.toggle('tiepido',coda);$('#gradi').textContent=coda?'15°':'14°';$('#mer').style.setProperty('--t',coda?.6:.3);e.style.setProperty('--p',Math.min(1,fatto/tot));if(n-brr>420){brr=n;if(!coda)sfx.freddo()}if(fatto>=tot){su();e.disabled=true;window.onpointerup=null;sfx.si();k()}else requestAnimationFrame(f)};
+  e.onpointerdown=gi;window.onpointerup=window.onpointercancel=su;e.oncontextmenu=x=>x.preventDefault();e.onkeydown=x=>{if((x.key===' '||x.key==='Enter')&&!x.repeat)gi(x)};e.onkeyup=su;e.onblur=su});
+ box(`<div class="bagno"><div class="mano">${svg(MANO)}</div><div class="acqua"></div></div>`);
+ await di('l',d.i,U.start);await tieni(ord[0]);passo(.2);await di('lo',d.one,U.ready);await tieni(ord[1]);passo(.4);
+ const lunga=ord[await scegli('l',d.ask,d.o)]===1;
+ const graf=l=>`<div class="graf"><span>${l?d.b2:d.b1}</span><div><i class="r" style="width:${CORTA/110}%"></i>${l?`<i class="o2" style="width:${CODA/110}%;height:60%"></i>`:''}</div></div>`;
+ return{f:!lunga,x:lunga?d.x:d.f,own:foglio(d.own,graf(0)+graf(1)+`<p class="nota">${d.key}</p>`)}}
+};
+
+/* la notte: decidere a chi dare retta, con sette risvegli per sei trappole */
+async function notte(){
+ const d=R.notte,N=12,tr=[0,0],fi=[0,0];let en=7,ok=0;
+ const letto=()=>box(`<div class="letto"><div class="luna">${svg(O.notte)}</div><div class="dorme" id="dorme">${svg(FLEMMA(0),DORME)}</div><div class="coperta"></div><div class="ener"><span>${d.en}</span><div role="img" aria-label="${d.enl(en)}">${Array.from({length:7},(_,i)=>`<i class="${i<en?'on':''}"></i>`).join('')}</div></div><div class="carta" id="carta"></div></div>`);
+ letto();$('#carta').hidden=true;const calma=await scegli('l',d.i,d.mode)===1;
+ const carte=shuffle([...shuffle(d.trap).slice(0,N/2).map(c=>[...c,1]),...shuffle(d.ok).slice(0,N/2).map(c=>[...c,0])]);
+ for(const [j,[x,l,e,t]] of carte.entries()){passo(j/N);letto();const c=$('#carta');c.innerHTML=`<p>${x}</p>`;sfx.pop();
+  voce('l',`<p class="cont">${U.di(j+1,N)}</p><p class="grida">${l}</p>`,`<div class="duello"><button class="btn lam" data-i="0">${d.trust}</button><button class="btn fle" data-i="1"${en?'':' disabled'}>${en?d.wake:d.out}</button></div>${calma?'':'<div class="miccia"><i></i></div>'}`);
+  // 0 mi fido, 1 sveglio Flemma, 2 tempo scaduto: allora decide Lampo
+  const s=await new Promise(k=>{const g=giro,fine=z=>{clearTimeout(to);document.onkeydown=null;sfx.pop();k(z)},to=calma?0:setTimeout(()=>g===giro&&fine(2),16000);let x0=null;
+   $$('.duello .btn').forEach(b=>b.onclick=()=>fine(+b.dataset.i));
+   document.onkeydown=e=>{if(e.key==='ArrowLeft')fine(0);if(e.key==='ArrowRight'&&en)fine(1)};
+   c.onpointerdown=e=>{x0=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(x0!==null)c.style.transform=`translateX(${e.clientX-x0}px) rotate(${(e.clientX-x0)/14}deg)`};
+   c.onpointerup=c.onpointercancel=e=>{const m=x0===null?0:e.clientX-x0;x0=null;if(m<-70)return fine(0);if(m>70&&en)return fine(1);c.style.transform=''}});
+  c.onpointerdown=c.onpointermove=c.onpointerup=null;
+  const w=s===1,g=w===!!t,r=t?tr:fi;if(w)en--;r[1]++;if(g){ok++;r[0]++}
+  c.style.transform='';c.classList.add(g?'bene':'male');sfx[g?'si':'no']();if(w)$('#dorme').innerHTML=svg(FLEMMA(1),DORME);
+  await di(w?'f':g?'l':'lu',`<b class="chi-ha">${s===2?d.late+' ':''}${t?(g?d.r[0]:d.r[1]):(g?d.r[2]:d.r[3])}</b>${e}`,j<N-1?U.avanti:d.end)}
+ passo(1);const g=ok>=10?0:ok>=7?1:2;S.best=Math.max(S.best||0,ok);S.res.notte={w:g<2?'f':'l',q:ok>=10||!!(S.res.notte&&S.res.notte.q)};salva();sfx.luce();
+ box(foglio(U.su(ok,N),barre([[d.sk[0],tr[0],'t'],[d.sk[1],fi[0],'r']],x=>U.su(x,N/2),N/2)+`<div class="coppia">${svg(LAMPO(g>1?'u':''),Q2)}${svg(FLEMMA(g<2),DORME)}</div>`));
+ voce(g>1?'lu':'f',`<h2>${d.rank[g][0]}</h2><p>${d.rank[g][1]}</p>`,`<button class="btn go" id="anc">${U.again}</button><a class="btn" href="#quaderno">${U.book}</a>`);$('#anc').onclick=vai;
 }
 
-/* ---------- la mappa ---------- */
-function home(){
- const nx=next('inizio'),started=S.res.biglietto;
- const bill=k=>{const r=S.res[k],b=B[k];return `<li><a class="bill ${r||''} ${k===nx?'next':''} ${k===fresh?'new':''}" href="#${k}"><span class="ic">${ART[k].replace('<svg','<svg aria-hidden="true"')}</span><h3>${b.t}</h3><p>${r?`<b>${b.n}</b>${b.m}`:b.d}</p></a></li>`};
- const head=i=>`<header><span class="num">${i}</span><div><h2>${T.lv[i-1][0]}</h2><p>${T.lv[i-1][1]}</p></div></header>`;
- html(`<div class="wrap"><div class="open"><div class="stack"><h1 tabindex="-1">${T.home.h}</h1><p class="big">${T.home.p}</p><div class="row"><a class="btn go" href="#${started?nx:'biglietto'}">${started?(nx==='svelato'?U.secrets:U.go+' '+B[nx].t):T.home.go}</a></div></div>${SCENE}</div>
- <section class="lv">${head(1)}<ul class="bills">${LV[1].map(bill).join('')}</ul></section>
- <section class="lv">${head(2)}<ul class="bills">${LV[2].map(bill).join('')}</ul><ul class="legend"><li><i></i>${T.home.lf}</li><li><i></i>${T.home.ls}</li></ul></section>
- <section class="lv">${head(3)}<div class="finale"><div class="stack"><h3>${B.notte.t}</h3><p class="big">${S.fin?T.notte.best(...S.fin):B.notte.d}</p><a class="btn" href="#notte">${T.home.fin}</a></div>${ART.notte}</div></section></div>`);
- fresh='';
-}
-
-/* ---------- il biglietto ---------- */
-function biglietto(){
- const t=T.biglietto;booth('biglietto');
- stage(`<div class="stack" style="width:100%"><p class="q">${t.q}</p>${flemma(0)}</div>`);$('#stage svg').style.width='min(230px,60%)';
- card(said(t.p)+`<form novalidate><label for="in">${t.l}</label><div class="row"><input id="in" inputmode="decimal" autocomplete="off" placeholder="${t.ph}" aria-describedby="er"><b>${t.cur}</b><button class="btn go">${t.go}</button></div><p class="err" id="er" aria-live="polite"></p></form>`);
- $('form').onsubmit=e=>{
-  e.preventDefault();
-  const s=$('#in').value.trim();let n=parseFloat(s.replace(/[^\d.,]/g,'').replace(',','.'));
-  if(!isFinite(n)){$('#er').textContent=t.er;return}
-  if(n>=1&&!/[.,]/.test(s))n/=100; // ha scritto i centesimi
-  const c=Math.abs(n-.05)>.001,bar=(a,b,g)=>`<svg viewBox="0 0 440 84" role="img" aria-label="${g}"><path class="s" d="M0 0h${a}v36H0z"/><path class="f" d="M${a} 0h${b}v36H${a}z"/><path class="f" d="M0 46h${b}v36H0z"/><text class="o" x="12" y="25" font-size="18">${t.one}</text></svg>`;
-  verdict('biglietto',c,Math.abs(n-.1)<.001?t.ten:c?t.other(fmt(n)):t.ok,`<h3>${t.check}</h3><p>${t.no}</p>${bar(320,60,t.no)}<p>${t.yes}</p>${bar(320,30,t.yes)}`);
- };
-}
-
-/* ---------- 1. il tirassegno ---------- */
-function palloncini(){
- const t=T.palloncini,id=turn;booth('palloncini','dark');
- const rest=()=>stage(`<div class="range"><div></div><div></div></div>`);rest();
- const R=[[],[]],E=[0,0];
- async function round(r){
-  // primo giro: parola e posto d'accordo; secondo giro: quasi mai
-  const list=shuffle(r?[1,1,1,1,1,1,1,1,0,0]:[0,0,0,0,0,0,0,0]).map(x=>{const w=Math.random()<.5?0:1;return{w,at:x?1-w:w}});
-  card(`<p class="big">${t.rule}</p><div class="two"><button class="btn fast" data-v="0">${t.side[0]}</button><button class="btn slow" data-v="1">${t.side[1]}</button></div><p class="soft kb">${t.keys}</p>`);
-  let hit=null;
-  pick('[data-v]',v=>hit&&hit(+v));
-  onkeydown=e=>{const v={ArrowLeft:0,ArrowRight:1}[e.key];if(v!==undefined&&hit){e.preventDefault();hit(v)}};
-  for(const q of list){
-   rest();await new Promise(r=>setTimeout(r,380+Math.random()*420));if(id!==turn)return;
-   $$('.range div')[q.at].innerHTML=`<span class="ball ${q.at?'alt':''}">${t.side[q.w]}</span>`;
-   const t0=performance.now(),v=await new Promise(r=>hit=r);hit=null;if(id!==turn)return;
-   if(v===q.w){if(q.at!==q.w||!r)R[r].push(performance.now()-t0)}
-   else{E[r]++;const s=$('#stage');s.classList.remove('miss');void s.offsetWidth;s.classList.add('miss')}
-  }
-  onkeydown=null;rest();
-  if(!r)return intro(t.mid,'',t.go2,()=>round(1));
-  const a=R[0].length?med(R[0]):0,b=R[1].length?med(R[1]):0,c=b-a>30||E[1]>E[0];
-  verdict('palloncini',c,c?t.c(Math.round(b-a),E[1]):t.r,`<h3>${t.h}</h3>`+bars([[t.b1,Math.round(a)],[t.b2,Math.round(b),'hi']],Math.max(a,b,1),' ms')+`<p>${t.er(E[0],E[1])}</p><p>${t.note}</p>`);
- }
- intro(t.p,t.rule,t.go,()=>round(0));
-}
-
-/* ---------- 2. gli specchi ---------- */
-function specchi(){
- const t=T.specchi,L=260,err=[];booth('specchi');
- const fin=(x,y,d)=>`M${x+d*30} ${y-26}L${x} ${y}l${d*30} 26`;
- const line=(x,y,l,out)=>`<path class="lk" d="M${x} ${y}h${l}"/><path class="lk fins" d="${fin(x,y,out?-1:1)}${fin(x+l,y,out?1:-1)}"/>`;
- const draw=(i,v)=>`<svg class="lines" viewBox="0 0 480 250" role="img" aria-label="${t.alt}">${line(140,70,L,i)}${line(86,180,v,!i)}</svg>`;
- const show=i=>{
-  let v=i?190:350;stage(draw(i,v));
-  card((i?step(2,2):said(t.p)+step(1,2))+`<p class="q">${t.q}</p><form><label for="sl">${t.l}</label><input type="range" id="sl" min="170" max="370" value="${v}"><button class="btn go">${t.go}</button></form>`);
-  $('#sl').oninput=e=>{v=+e.target.value;stage(draw(i,v))};
-  $('form').onsubmit=e=>{e.preventDefault();err.push(i?(v-L)/L:(L-v)/L);V.push(v);i?end():show(1)};
- };
- const V=[];
- const end=()=>{
-  const m=avg(err),c=m>.03;
-  const row=(i,y)=>`<g class="fins">${line(60,y,L,i)}${line(60,y+64,V[i],!i)}</g><path class="lk" d="M60 ${y}h${L}M60 ${y+64}h${V[i]}"/>`;
-  verdict('specchi',c,c?t.c(fmt(m*100,0)):t.r,`<h3>${t.h}</h3><svg class="lines ruled" viewBox="0 0 480 300" role="img" aria-label="${t.h}"><path class="f mul" d="M60 10h${L}v280H60z"/>${row(0,40)}${row(1,190)}</svg><p>${t.note}</p>`);
- };
- show(0);
-}
-
-/* ---------- 3. le papere ---------- */
-function papere(){
- const t=T.papere,id=turn;booth('papere');
- const N=9+(Math.random()*4|0),LEN=15.5;
- const list=shuffle([...Array(N).fill('f'),...Array(20-N).fill('s')]).map((c,i)=>({c,lane:i%2,at:(i>>1)*1.08+(i%2)*.5}));
- const pond=again=>`<svg class="pond ${again?'again':''}" viewBox="0 0 600 380" role="img" aria-label="${t.alt}"><path class="k" d="M0 0h600v10H0z"/><path class="f hl" d="M0 20h600v190H0z"/><g id="prof"><g transform="scale(.86)">${PROFG}</g></g><path d="M0 250q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0v130H0z" fill="var(--color-paper-2)"/>${list.map(d=>duck(-90,0,d.c)).join('')}</svg>`;
- stage(pond());$('#prof').setAttribute('transform','translate(-200 0)');
- const roll=again=>new Promise(done=>{
-  stage(pond(again));const dk=$$('.dk'),pr=$('#prof'),t0=performance.now();
-  // il Professore passa fra 4,5 e 11 secondi: il movimento qui è il gioco, quindi resta anche con le animazioni ridotte
-  const f=now=>{
-   if(id!==turn||!pr.isConnected)return;
-   const s=(now-t0)/1000;
-   list.forEach((d,i)=>{const x=(s-d.at)*(d.lane?165:150);dk[i].setAttribute('transform',d.lane?`translate(${660-x} ${330+Math.sin(s*5+i)*5}) scale(-1.05 1.05)`:`translate(${x-60} ${262+Math.sin(s*4+i)*5})`)});
-   pr.setAttribute('transform',`translate(${640-(s-4.5)*115} ${22+Math.abs(Math.sin(s*6))*-8})`);
-   s<LEN?requestAnimationFrame(f):done();
-  };
-  requestAnimationFrame(f);
- });
- intro(t.p,t.rule,t.go,async()=>{
-  card(`<p class="q">${t.rule}</p><p class="soft">${t.now}</p>`);if(innerWidth<861)$('#stage').scrollIntoView({block:'center'});
-  await roll();
-  card(said(t.ask)+`<div class="five" style="grid-template-columns:repeat(4,1fr)">${[-3,-2,-1,0,1,2,3,4].map(d=>`<button class="btn" data-v="${N+d}">${N+d}</button>`).join('')}</div>`);
-  pick('[data-v]',g=>{
-   card(`<p class="q">${t.else}</p><div class="opts">${t.o.map((o,i)=>`<button class="opt" data-v="${i}">${o}</button>`).join('')}</div>`);
-   pick('[data-v]',v=>{
-    const c=+v!==2;
-    verdict('papere',c,c?t.c:t.r,`<h3>${+g===N?t.right(N):t.wrong(N,g)}</h3><div class="stage" id="stage">${pond(1)}</div><div class="row"><button class="btn" id="re">${t.re}</button></div>`);
-    $('#prof').setAttribute('transform','translate(250 22)');
-    $('#re').onclick=()=>roll(1);
-   });
-  });
- });
-}
-
-/* ---------- 4. il contanumeri ---------- */
-function ruota(){
- const t=T.ruota,Q=t.q,hi=shuffle([1,1,0,0]),ans=[],id=turn;booth('ruota','dark');
- const reels=(n,spin)=>{const d=n==null?'':String(n);stage(`<div><div class="reels num ${spin?'spin':''}" aria-live="${spin?'off':'polite'}">${[...d.padStart(5,' ')].map(c=>`<span class="reel ${c===' '?'off':''}">${c}</span>`).join('')}</div><p class="unit" id="un"></p></div>`)};
- const a=i=>Q[i].a[hi[i]];
- const spin=i=>{
-  reels(null);card(step(i+1,4)+said(t.say[i])+`<div class="row"><button class="btn go" id="go">${t.go}</button></div>`);
-  $('#go').onclick=async()=>{
-   $('#go').disabled=true;for(let j=0;j<14;j++){reels(Math.random()*89999+10000|0,1);await wait(75);if(id!==turn)return}
-   reels(a(i));$('#un').textContent=Q[i].u;
-   card(step(i+1,4)+`<p class="q">${Q[i].c(fmt(a(i)))}</p><div class="two">${Q[i].o.map(o=>`<button class="btn" data-v="">${o}</button>`).join('')}</div>`);
-   pick('[data-v]',()=>{
-    card(step(i+1,4)+said(t.est)+`<form novalidate><label for="in">${Q[i].q}</label><div class="row"><input id="in" inputmode="numeric" autocomplete="off" aria-describedby="er"><b>${Q[i].u}</b><button class="btn go">${t.ok}</button></div><p class="err" id="er" aria-live="polite"></p></form>`);
-    $('#in').focus();
-    $('form').onsubmit=e=>{e.preventDefault();const v=num($('#in').value);if(!(v>0)){$('#er').textContent=t.er;return}ans.push(v);i<3?spin(i+1):end()};
-   });
-  };
- };
- const end=()=>{
-  const r=Q.map((q,i)=>({q,n:a(i),hi:hi[i],v:ans[i],r:Math.log(ans[i]/q.t)})),mh=avg(r.filter(x=>x.hi).map(x=>x.r)),ml=avg(r.filter(x=>!x.hi).map(x=>x.r)),c=mh-ml>Math.log(1.15);
-  verdict('ruota',c,c?t.c(pct(Math.exp(mh)-1),pct(Math.exp(ml)-1)):t.r,`<h3>${t.h}</h3><p class="soft">${t.key}</p>${r.map(x=>{const w=Math.min(Math.abs(x.r)/Math.log(6),1)*50,p=pct(Math.exp(x.r)-1);return `<div><p><b>${x.q.s}</b><br>${t.row(fmt(x.n),fmt(x.v),fmt(x.q.t)+' '+x.q.u)} <b>${p}</b></p><div class="trk" role="img" aria-label="${p}"><i class="${x.hi?'hi':''}" style="left:${x.r>=0?50:50-w}%;width:${Math.max(w,1)}%"></i></div></div>`}).join('')}`);
- };
- spin(0);
-}
-
-/* ---------- 5. le vetrine ---------- */
-function vetrine(){
- const t=T.vetrine,a={};booth('vetrine');
- const K=Object.fromEntries(t.s.map(x=>[x.k,x]));
- const show=i=>{
-  const it=t.s[i];
-  stage(`<div class="poster ${i%2?'alt':''}"><span class="small">${it.sh}</span><b>${it.cl}</b></div>`);
-  card(step(i+1,6)+(i?'':said(t.p))+`<p class="q">${it.x}</p>`+(it.o?`<div class="opts">${it.o.map((o,j)=>`<button class="opt" data-v="${j}">${o}</button>`).join('')}</div>`
-   :`<div class="five">${[1,2,3,4,5].map(j=>`<button class="btn" data-v="${j}" aria-label="${t.of5(j)}">${j}</button>`).join('')}</div><div class="ends"><span>${t.ends[0]}</span><span>${t.ends[1]}</span></div>`));
-  pick('[data-v]',v=>{a[it.k]=+v;i<5?show(i+1):end()});
- };
- const end=()=>{
-  const P=[['bo','po',a.bo!==a.po],['hr','hv',a.hr>a.hv],['rb','nl',a.rb>a.nl]],n=P.filter(p=>p[2]).length;
-  const cell=k=>`<div><b>${K[k].cl}</b>${K[k].sh}<br>${U.you}: ${K[k].o?t.plan[a[k]]:t.of5(a[k])}</div>`;
-  verdict('vetrine',n>0,n?t.c(n):t.r,`<h3>${t.h}</h3><div class="pairs">${P.map((p,i)=>`<div class="pair ${p[2]?'c':'r'}">${cell(p[0])}${cell(p[1])}<p>${t.eq[i]} ${p[2]?t.bad:t.good}</p></div>`).join('')}</div>`);
- };
- show(0);
-}
-
-/* ---------- 6. il treno ---------- */
-function treno(){
- const t=T.treno,a=[],Q=shuffle(t.q).map(q=>Math.random()<.5?q:[q[1],q[0],q[2]]);booth('treno','dark');
- const show=i=>{
-  const q=Q[i];
-  stage(`<div class="doors">${[0,1].map(j=>`<button class="door" data-v="${j}">${GH[(i+j)%2]}<span>${q[j][0]}</span></button>`).join('')}</div>`);
-  card((i?'':said(t.p))+step(i+1,Q.length)+`<p class="q">${t.ask}</p><p class="soft">${t.how}</p>`);
-  pick('[data-v]',v=>{a.push(+v);i<Q.length-1?show(i+1):end()},$('#stage'));
- };
- const end=()=>{
-  const bad=Q.map((q,i)=>q[a[i]][1]<q[1-a[i]][1]),n=bad.filter(Boolean).length;
-  verdict('treno',n>0,n?t.c(n):t.r,`<h3>${t.h}</h3><div class="pairs">${Q.map((q,i)=>`<div class="pair ${bad[i]?'c':'r'}">${[0,1].map(j=>`<div><b>${q[j][0]}</b><span class="num">${t.n(fmt(q[j][1]))}</span>${j===a[i]?`<br>${t.yours}`:''}</div>`).join('')}<p>${q[2]}</p></div>`).join('')}</div><p class="soft">${t.src}</p>`);
- };
- show(0);
-}
-
-/* ---------- 7. la veggente ---------- */
-function veggente(){
- const t=T.veggente,a=[];booth('veggente');
- const show=i=>{
-  const q=t.q[i];
-  stage(`<div class="poster ${i%2?'alt':''}"><span style="width:110px">${ART.veggente.replace('<svg','<svg aria-hidden="true" style="--color-ink:var(--color-on)"')}</span><b>${q.who}</b><p>${q.x}</p></div>`);
-  card(step(i+1,3)+(i?'':said(t.p))+`<p class="q">${t.ask}</p><div class="opts">${q.o.map((o,j)=>`<button class="opt" data-v="${j}">${o}</button>`).join('')}</div>`);
-  pick('[data-v]',v=>{a.push(+v);i<2?show(i+1):end()});
- };
- const end=()=>{
-  const bad=t.q.map((q,i)=>a[i]===q.bad),n=bad.filter(Boolean).length;
-  const circ=q=>`<svg viewBox="0 0 440 170" role="img" aria-label="${q.big}; ${q.small}" style="isolation:isolate;max-width:440px"><circle class="s mul" cx="85" cy="85" r="82"/><circle class="f mul" cx="${q.in?112:190}" cy="${q.in?104:140}" r="${q.in?26:18}"/><path class="lk" d="M130 36H210M${q.in?138:206} ${q.in?112:140}H232" style="stroke-width:3"/><foreignObject x="216" y="12" width="224" height="60"><p class="small">${q.big}</p></foreignObject><foreignObject x="238" y="92" width="202" height="78"><p class="small">${q.small}</p></foreignObject></svg>`;
-  verdict('veggente',n>0,n?t.c(n):t.r,`<h3>${t.h}</h3>${t.q.map((q,i)=>`<div class="stack">${circ(q)}<p><b>${bad[i]?U.bad:U.good}</b> ${q.e}</p></div>`).join('')}`);
- };
- show(0);
-}
-
-/* ---------- 8. la moneta ---------- */
-function moneta(){
- const t=T.moneta,me=[],N=20,id=turn;booth('moneta','top0');
- const tape=(a,mark)=>{const r=run(a);return `<div class="tape" role="img" aria-label="${a.map(x=>t.s[x]).join(' ')}">${Array.from({length:N},(_,i)=>`<i class="${i<a.length?(a[i]?'t':'h'):''} ${mark&&i>=r[0]&&i<r[0]+r[1]?'run':''}">${i<a.length?t.s[a[i]]:''}</i>`).join('')}</div>`};
- const show=()=>stage(`<div class="flips"><div><b>${t.mine}</b>${tape(me)}</div></div>`);show();
- card(said(t.p)+`<p class="q">${t.q}</p><div class="two"><button class="btn fast" data-v="0">${t.o[0]}</button><button class="btn slow" data-v="1">${t.o[1]}</button></div><p class="step" id="left" aria-live="polite">${t.left(N)}</p>`);
- pick('[data-v]',async v=>{
-  if(me.length>=N)return;me.push(+v);show();$('#left').textContent=t.left(N-me.length);
-  if(me.length<N)return;
-  card(said(t.wait));
-  const real=[[],[],[]];
-  for(let i=0;i<N;i++){real.forEach(r=>r.push(Math.random()<.5?0:1));stage(`<div class="flips"><div><b>${t.mine}</b>${tape(me)}</div>${real.map((r,j)=>`<div><b>${t.real(j+1)}</b>${tape(r)}</div>`).join('')}</div>`);await wait(95);if(id!==turn)return}
-  const m=run(me)[1],c=m<4;
-  verdict('moneta',c,c?t.c(m):t.r(m),`<h3>${t.h}</h3><div class="flips"><div><b>${t.mine}: ${m}</b>${tape(me,1)}</div>${real.map((r,j)=>`<div><b>${t.real(j+1)}: ${run(r)[1]}</b>${tape(r,1)}</div>`).join('')}</div><p>${t.note}</p>`);
- });
-}
-
-/* ---------- 9. la gru ---------- */
-function gru(){
- const t=T.gru,id=turn,HOME=52,SURE=8,WIN=1/40,G={coins:20,lim:0,spent:0,won:0,dx:200,said:0};booth('gru');
- stage(`<svg class="crane" viewBox="0 0 300 380" role="img" aria-label="${t.alt}"><path class="k" d="M0 0h300v380H0z"/><path d="M14 56h272v222H14z" fill="var(--color-eye)"/><path class="o" d="M18 206h68v72H18z"/>
- <g class="mul"><circle class="f" cx="108" cy="260" r="20"/><circle class="s" cx="146" cy="262" r="20"/><circle class="f" cx="236" cy="262" r="19"/><circle class="s" cx="268" cy="258" r="18"/><circle class="s" cx="122" cy="240" r="16"/><circle class="f" cx="254" cy="240" r="15"/></g>
- <g id="dr" class="mv" style="transform:translate(200px,224px)"><path class="o" d="M-24-12l6-18 7 14 6-18 7 18 6-16 6 20z"/><path class="s" d="M-44-12q14 2 18 10 4-20 32-18 2-12 16-12 16 0 14 18-2 10-10 12 2 24-28 24-26 0-27-20-13-2-15-14Z"/><circle class="o" cx="24" cy="-18" r="3.5"/></g>
- <g id="cl" class="mv open" style="transform:translate(${HOME}px,80px)"><path class="lo" d="M0-160V0"/><path class="o" d="M-16-4h32v15h-32z"/><path id="pl" class="pr lo" d="M-8 11q-14 14-4 31"/><path id="pr" class="pr lo" d="M8 11q14 14 4 31"/></g>
- <path class="f" d="M0 0h300v48H0z"/><text class="o" x="150" y="33" text-anchor="middle" font-size="24">${t.sign}</text><path class="p" d="M104 296h176v34H104zM20 296h62v60H20z"/><text class="k print" x="192" y="319" text-anchor="middle" font-size="17">${t.odds}</text></svg>`);
- const cl=$('#cl'),dr=$('#dr'),at=(el,x,y,d)=>{el.style.transitionDuration=(RM.matches?0:d)+'ms';el.style.transform=`translate(${x}px,${y}px)`;return wait(d+40)};
- card(said(t.p)+`<p>${t.rule}</p><p class="q">${t.q}</p><div class="five" style="grid-template-columns:repeat(4,1fr)">${[3,5,8,12].map(n=>`<button class="btn" data-v="${n}">${n}</button>`).join('')}</div>`);
- pick('[data-v]',v=>{G.lim=+v;play(t.set(v))});
- const play=say=>{
-  card(said(say)+`<dl class="meter"><div><dt>${t.m[0]}</dt><dd class="num">${G.coins}</dd></div><div class="${G.spent>G.lim?'over':''}"><dt>${t.m[1]}</dt><dd class="num">${G.spent}</dd></div><div><dt>${t.m[2]}</dt><dd class="num">${G.lim}</dd></div></dl><div class="two"><button class="btn fast" id="try">${t.try}</button><button class="btn slow" id="stop">${t.stop}</button></div>`);
-  $('#try').onclick=pull;$('#stop').onclick=ask;
- };
- const pull=async()=>{
-  G.coins--;G.spent++;$('#try').disabled=$('#stop').disabled=true;
-  const win=Math.random()<WIN,dead=()=>id!==turn;
-  await at(cl,G.dx,80,600);await at(cl,G.dx,178,400);cl.classList.remove('open');await wait(200);
-  at(dr,G.dx,136,500);await at(cl,G.dx,90,500);if(dead())return;
-  if(win){at(dr,HOME,136,700);await at(cl,HOME,90,700);cl.classList.add('open');await at(dr,HOME,360,450);G.won=1;if(!dead())ask();return}
-  const x=108+Math.random()*16;at(dr,x,136,600);await at(cl,x,90,600);cl.classList.add('open');G.dx=x;await at(dr,x,224,300);at(cl,HOME,80,400);if(dead())return;
-  if(!G.coins){play(t.none);$('#try').disabled=true;return}
-  if(G.coins<SURE&&!G.said){G.said=1;return play(t.nosure)}
-  play(G.spent<G.lim?t.near[G.spent%t.near.length]:G.spent===G.lim?t.limit(G.lim):t.sunk[(G.spent-G.lim-1)%t.sunk.length]);
- };
- const ask=()=>{
-  card(said(G.won?t.won:G.coins>=SURE?t.can(G.coins):t.cant(G.coins))+`<p class="q">${t.tix}</p><div class="opts">${t.o.map((o,i)=>`<button class="opt" data-v="${i}">${o}</button>`).join('')}</div>`);
-  pick('[data-v]',v=>{
-   const over=Math.max(0,G.spent-G.lim),ct=+v===0,c=over>0||ct;
-   verdict('gru',c,over&&ct?t.c2:over?t.c(over):ct?t.ct:t.r,`<h3>${t.h(G.spent,G.lim)}</h3><div class="coins" role="img" aria-label="${t.h(G.spent,G.lim)}">${Array.from({length:Math.max(G.spent,G.lim)},(_,i)=>`<i class="${i>=G.spent?'e':i>=G.lim?'x':''}"></i>`).join('')}</div><p>${t.drop}</p><p>${t.tixe}</p>`);
-  });
- };
-}
-
-/* ---------- la notte del Professore ---------- */
-function notte(){
- const t=T.notte,id=turn;
- const Q=shuffle([...shuffle(t.trap).slice(0,5).map(q=>({...q,bad:1})),...shuffle(t.ok).slice(0,5)]);
- const F={en:6,up:0,trap:0,ok:0,first:0};
- html(`<div class="band"><div class="wrap"><h1 tabindex="-1">${B.notte.t}</h1><p class="big">${B.notte.lead}</p></div></div><div class="wrap" id="zona"><div class="night"><div class="tower"><svg viewBox="0 0 120 470" role="img" aria-label="${t.tower}"><path class="k" d="M48 60h24v390H48zM20 446h80v14H20z"/><circle class="f" cx="60" cy="34" r="30"/><circle class="o" cx="60" cy="34" r="9"/><path d="M30 78h60M30 116h60M30 154h60M30 192h60M30 230h60M30 268h60M30 306h60M30 344h60M30 382h60M30 420h60" stroke="var(--color-muted)" stroke-width="3"/><path class="puck s" id="puck" d="M26 424h68v22H26z"/></svg></div><div class="card" id="card" tabindex="-1"></div></div></div>`);
- const lift=()=>{$('#puck').style.transform=`translateY(${-F.up*36.5}px)`};
- const en=()=>`<div class="energy" role="img" aria-label="${t.en}: ${F.en}"><span>${t.en}</span>${Array.from({length:6},(_,i)=>`<i class="${i<F.en?'':'off'}"></i>`).join('')}</div>`;
- const cont=(i,h)=>{lift();card(step(i+1,10)+h+`<div class="row"><button class="btn go" id="go">${i<9?t.nx:t.end}</button></div>`);$('#go').onclick=()=>i<9?show(i+1):end()};
- const show=i=>{
-  const q=Q[i],head=step(i+1,10)+`<p class="q">${q.x}</p>`;
-  card(head+said(q.l,'f')+`<div class="two"><button class="btn fast" id="tr">${t.trust}</button><button class="btn slow" id="wk" ${F.en?'':'disabled'}>${F.en?t.wake:t.asleep}</button></div>`+en());
-  $('#tr').onclick=()=>{if(q.bad)return cont(i,said(t.gotcha)+`<p class="big">${q.e}</p><p><b>${U.move}:</b> ${B[q.m[0]].m}</p>`);F.ok++;F.up++;cont(i,said(t.fine,'f')+`<p class="big">${q.e}</p>`)};
-  $('#wk').onclick=()=>{
-   F.en--;
-   if(!q.bad)return cont(i,said(t.waste,'s')+`<p class="big">${q.e}</p>`);
-   F.trap++;F.up++;lift();let tries=0;
-   card(head+said(t.awake,'s')+`<div class="opts">${shuffle(q.m).map(m=>`<button class="opt" data-v="${m}">${B[m].m}</button>`).join('')}</div>`);
-   pick('[data-v]',(m,b)=>{if(m!==q.m[0]){tries++;b.disabled=true;$('.said p').textContent=t.retry;return}if(!tries)F.first++;cont(i,said(q.e,'s')+`<p><b>${B[m].n}.</b> ${t.beat}</p>`)});
-  };
- };
- const end=()=>{
-  const win=F.trap>=4&&F.ok>=4,s=[F.trap,F.ok,F.first];mark('notte',!win);$('.band').classList.add(win?'r':'c');
-  if(!S.fin||s[0]+s[1]>S.fin[0]+S.fin[1])S.fin=s;save();
-  $('#zona').innerHTML=`<div class="res"><div class="who ${win?'r':'c'}">${win?flemma(1):lampo()}<div class="stack"><h2 tabindex="-1" id="vh">${win?t.win:t.lose}</h2><p class="big">${win?t.wint:F.trap<4?t.loset:t.losew}</p></div></div><div class="data"><dl class="skills">${t.sk.map((k,i)=>`<div><dt>${k}</dt><dd class="num">${s[i]}/5</dd></div>`).join('')}</dl>${said(win?t.bye:t.more)}<div class="row">${win?`<a class="btn go" href="#svelato">${U.secrets}</a><button class="btn" id="re">${U.again}</button>`:`<button class="btn go" id="re">${U.again}</button><a class="btn" href="#inizio">${U.map}</a>`}</div></div></div>`;
-  $('#re').onclick=()=>{notte();up()};up();$('#vh').focus({preventScroll:true});
- };
- card(said(t.p)+`<p class="big">${t.rule}</p>`+en()+`<div class="row"><button class="btn go" id="go">${t.go}</button></div>`);
- $('#go').onclick=()=>show(0);
-}
-
-/* ---------- i segreti ---------- */
-function svelato(){
- const t=T.svelato;
- html(`<div class="wrap"><div class="stack"><h1 tabindex="-1">${t.h}</h1><p class="big">${t.p}</p></div>
- <div class="minds"><div>${lampo()}<h2>${t.f[0]}</h2><p>${t.f[1]}</p></div><div>${flemma(1)}<h2>${t.s[0]}</h2><p>${t.s[1]}</p></div></div>
- <div class="lab"><div class="stack"><h3>${t.when[0]}</h3><p>${t.when[1]}</p></div><div class="stack"><h3>${t.when[2]}</h3><p>${t.when[3]}</p></div></div>
- <h2>${t.th}</h2><table><thead><tr>${t.cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${ORD.slice(0,10).map(k=>`<tr><th scope="row"><a href="#${k}">${B[k].t}</a></th><td>${S.res[k]?B[k].n:t.hid}</td><td>${S.res[k]?`<b>${B[k].m}.</b> ${B[k].mt}`:''}</td></tr>`).join('')}</tbody></table>
- <h2>${t.kh}</h2><div class="story">${t.ev.map(([y,x])=>`<div class="ev"><span class="num">${y}</span><p>${x}</p></div>`).join('')}</div>
- <div class="lab"><div class="stack"><h3>${t.doubt[0]}</h3><p>${t.doubt[1]}</p></div><div class="stack"><h3>${t.ar[0]}</h3><p>${t.ar[1]}</p><a class="btn" href="${t.ar[3]}">${t.ar[2]}</a></div></div></div>`);
-}
-
-/* ---------- avvio ---------- */
-const GAMES={inizio:home,biglietto,palloncini,specchi,papere,ruota,vetrine,treno,veggente,moneta,gru,notte,svelato};
-function route(){
- const v=location.hash.slice(1),k=GAMES[v]?v:'inizio';
- turn++;onkeydown=null;
- document.documentElement.dataset.lv=k==='notte'?3:LV[2].includes(k)?2:1;
+/* ---------- pagine ---------- */
+function casa(){
+ const n=fatte(),p=prossima();
+ main.innerHTML=`<section class="hero"><div class="wrap"><div class="testo"><h1 tabindex="-1">${T.home.h}</h1><p>${n?U.conta(n):T.home.p}</p><a class="btn go" href="#${p||'notte'}">${!p?T.home.again:n?U.next+' '+R[p].t:T.home.go}</a></div><div class="figura">${CASA(ORD.filter(k=>S.res[k]).map(k=>({k,q:S.res[k].q})),p)}</div></div></section>`}
+function quaderno(){
+ const q=T.q;main.innerHTML=`<section class="libro"><div class="wrap"><h1 tabindex="-1">${q.h}</h1><p class="intro">${q.p}</p>
+ <div class="due">${q.chi.map((c,i)=>`<div class="${i?'fb':'lb'}">${svg(i?FLEMMA(1):LAMPO(),Q2)}<h2>${c[0]}</h2><p>${c[1]}</p><p><b>${c[2]}</b> ${c[3]}</p></div>`).join('')}</div>
+ <h2>${q.t}</h2><ul class="mosse">${DIECI.map(k=>`<li><a class="${S.res[k]?'on':'off'} s-${k}" href="#${k}"><span class="ogg">${svg(O[k])}</span><span><b>${S.res[k]?R[k].n:R[k].t}</b>${S.res[k]?R[k].m:U.todo}</span></a></li>`).join('')}</ul>
+ <h2>${q.kt}</h2><dl class="vita">${q.ev.map(([y,t])=>`<dt>${y}</dt><dd>${t}</dd>`).join('')}</dl>
+ <div class="due piane"><div><h2>${q.du[0]}</h2><p>${q.du[1]}</p></div><div><h2>${q.ar[0]}</h2><p>${q.ar[1]}</p><a class="btn" href="${q.ar[3]}">${q.ar[2]}</a></div></div>
+ <details><summary>${q.ft}</summary><ul class="fonti">${q.f.map(x=>`<li>${x}</li>`).join('')}</ul></details></div></section>`}
+async function vai(){
+ giro++;document.onkeydown=null;window.onpointerup=null;
+ let k=location.hash.slice(1);if(k==='notte'&&fatte()<5&&!S.res.notte)k='casa';
+ const st=R[k],g=giro;document.documentElement.dataset.k=st?k:'casa';
  $$('.top nav a').forEach(a=>a.getAttribute('href')==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- GAMES[k]();up();
- if(route.on)$('h1').focus({preventScroll:true});route.on=1;
+ document.title=(st?st.t+' – ':'')+T.title;
+ if(st)main.innerHTML=`<section class="stanza s-${k}"><div class="wrap"><div class="targa"><h1 tabindex="-1"><span>${st.h}</span> ${st.t}</h1><a class="esci" href="#casa">${U.esci}</a></div><div class="passo" id="passo"><i></i></div><div class="gioco"><div class="palco"><div id="box"></div></div><div class="talk" id="talk" tabindex="-1"></div></div></div></section>`;
+ else k==='quaderno'?quaderno():casa();
+ if(g>1){scrollTo(0,0);$('h1',main).focus({preventScroll:true})}
+ if(k==='notte')notte();else if(st){const r=await G[k]();if(g===giro)svela(k,r)}
 }
-$('#reset').onclick=()=>{if(!confirm(U.sure))return;S={res:{}};save();location.hash==='#inizio'?route():location.hash='inizio'};
-try{S=JSON.parse(localStorage.getItem('bias2'))||S}catch(e){}
-S.res=S.res||{};
-addEventListener('hashchange',route);route();
+const sb=$('#suoni'),sd=()=>{sb.setAttribute('aria-pressed',!muto);sb.title=muto?U.son[1]:U.son[0]};sb.onclick=()=>{muto=!muto;S.muto=muto;salva();sd();sfx.si()};sd();
+$('#reset').onclick=()=>{if(confirm(U.sure)){S={res:{},best:0,muto};salva();location.hash==='#casa'||!location.hash?vai():location.hash='#casa'}};
+addEventListener('hashchange',vai);vai();
 }

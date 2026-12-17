@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Immagini social di bias/ (it, en), fatte con lo stile e i disegni del gioco. Uso: python3 tools/bias_og.py, poi tools/og.py bias"""
+"""Immagini social di bias/ (it, en), fatte con lo stile, i disegni e i testi del gioco. Uso: python3 tools/bias_og.py, poi tools/og.py bias"""
+import re
+
 from og import ROOT, scatta
 
 css = (ROOT / 'bias/gioco.css').read_text()
 js = (ROOT / 'bias/gioco.js').read_text()
-art = js[js.index('const lampo='):js.index('const PROFG=')]
-head = js[js.index('const SCENE='):js.index('/* ---------- stato')]
-CSS = '''body{display:block;position:relative;width:1200px;height:630px;min-height:0;overflow:hidden;background:linear-gradient(100deg,var(--color-fast) 0 59%,var(--color-mix) 0 62%,var(--color-slow) 0)}
-h1{position:absolute;left:56px;top:84px;width:600px;font-size:76px;line-height:1}p{position:absolute;left:58px;top:430px;width:500px;font-size:38px;line-height:1.2;font-weight:600}
-.scene{position:absolute;left:610px;top:34px;width:610px;max-width:none}.zip,.yawn{animation:none}'''
-for lang, title, sub in [('', 'Il Luna Park della Mente', 'Nella tua testa siete in due. Chi risponde?'),
-                         ('en/', 'The Mind’s Funfair', 'There are two of you in your head. Who answers?')]:
-    scatta(f'''<!doctype html><html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,900&family=Archivo:wght@400;600&display=block" rel="stylesheet">
-<style>{css}{CSS}</style><body><h1>{title}</h1><p>{sub}</p><div id="s"></div><script>const T={{home:{{alt:''}}}};{art}{head}document.querySelector('#s').innerHTML=SCENE</script>''', ROOT / 'bias' / lang / 'og.png')
+art = js[js.index('const svg='):js.index('/* ---------- suoni')]
+CSS = '''body{display:block;position:relative;width:1200px;height:630px;min-height:0;overflow:hidden;background:linear-gradient(101deg,var(--rosso) 0 50%,var(--celeste) 50.1%)}
+h1{position:absolute;left:56px;top:78px;width:520px;font-size:118px;line-height:.92}p{position:absolute;left:60px;top:338px;width:420px;font-size:37px;line-height:1.22;font-weight:700}
+.casa{position:absolute;left:470px;top:-2px;width:700px;height:auto;max-width:none;min-height:0}*{animation:none!important}'''
+for lang, sub in [('', 'Uno risponde subito, l’altra dorme. Chi decide?'), ('en/', 'One answers at once, the other sleeps. Who decides?')]:
+    page = (ROOT / 'bias' / lang / 'index.html').read_text()
+    T = re.search(r'const T=\{.*?\n\};', page, re.S)[0]
+    scatta(f'''<!doctype html><html><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@500;700&display=block" rel="stylesheet">
+<style>{css}{CSS}</style><body><h1></h1><p>{sub}</p><div id="s"></div><script>{T}const U=T.ui,R=T.r;{art}
+document.querySelector('h1').textContent=T.title;document.querySelector('#s').innerHTML=CASA(PIANTA.map(p=>({{k:p[0]}})),'',0)</script>''', ROOT / 'bias' / lang / 'og.png')
     print('ok', lang or 'it')
