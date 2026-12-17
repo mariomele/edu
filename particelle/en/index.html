@@ -791,7 +791,7 @@ async function calamita(){const carica=(c,k,x,y,r=.09)=>{cir(c,x,y,r,k==='+'?C.c
   disegna(c){cir(c,.5,1.5,.78,'#3bb3e6');bb(c,'te',.5,.92,.3);calam(c,.5*S,(ma-.02)*S,.2*S);c.save();const y=.72+(ma+.14-.72)*liscia(chiodo);c.translate(S*.5,S*y);c.strokeStyle='#6a7390';c.lineWidth=S*.016;c.beginPath();c.roundRect(-S*.13,-S*.04,S*.26,S*.08,S*.04);c.stroke();c.beginPath();c.roundRect(-S*.09,-S*.02,S*.19,S*.04,S*.02);c.stroke();c.restore()},
   qui:()=>fatto?[.5,.5,1]:null,tocca(x,y){z.muovi(x,y,1)},muovi(x,y,p){if(p&&fatto)ma=Math.max(.12,Math.min(.5,y-.02))},freccia(a,b){if(fatto)ma=Math.min(.5,ma+(b||a)*.05)}};
  sc=z;di('The <b>whole Earth</b> pulls down. A small magnet pulls up. Who wins? <b>Lower the magnet!</b>');ctl.replaceChildren();await new Promise(r=>fatto=r);
- di('The <b>magnet</b> wins, against a whole planet! This giant is much stronger than gravity.');await avanti('Meet the giant');await scopri('ge')}
+ di('The <b>magnet</b> wins, against a whole planet! This giant is much stronger than gravity.');await avanti('Who feels it?');await chiSente('ge');await scopri('ge')}
 
 /* il nome del gigante: si spara a caso, poi si scopre che è facilissimo. Nessuna risposta conta come errore */
 const BUFFI={forte:['Galactic Megaforce','Cosmic Superglue','Dinosaur Force','Space Muscles','Turbo Gorilla','Atomic Hug','Quantum Grandma','Smash-it-all Force','Captain Squid','Never-let-go Force','Ultra Mega Super','Spinach Force'],debole:['Lazybones Force','Pudding Force','Meh Force','Nap Force','Soggy Noodle','Holey Sock','Jellyfish Force','Five More Minutes','Melted Ice Cream','Snail Force','Not-Today Force','Gnat’s Sneeze']};
@@ -816,7 +816,7 @@ async function testardi(){let d=.34,fase=0,fatto=null,N=['p','p'],nuovo=null,t=0
   else{nuovo={q:0};suona.no();di('<b>Boing!</b> Another + pushes everyone away. You need someone with <b>no charge</b>.')}}
  await avanti();let op=[['As far as the Moon','l','btn alt'],['Across the room','s','btn alt'],['Only inside the nucleus','n','btn alt']];di('It is the strongest of all, yet you never feel it. <b>How far does it reach</b>, do you think?');
  for(;;){s.scelta=op.findIndex(o=>o[1]==='n');const r=await scegli(op);if(r==='n')break;op=op.filter(o=>o[1]!==r);suona.no();di('Then everything would stick together! <b>Think smaller.</b>')}
- s.scelta=null;pallini(4,4);suona.si();di('Right! It is super strong, but it has <b>very short arms</b>.');await avanti('Meet the giant');await scopri('gf')}
+ s.scelta=null;pallini(4,4);suona.si();di('Right! It is super strong, but it has <b>very short arms</b>.');await avanti('Who feels it?');await chiSente('gf');await scopri('gf')}
 
 /* ---- gigante 3: il trasformista ---- */
 async function trasformista(){let Q=['u','d','d'],fase=0,fatto=null,tw=9,q=0,urti=0,acceso=0;
@@ -841,7 +841,7 @@ async function trasformista(){let Q=['u','d','d'],fase=0,fatto=null,tw=9,q=0,urt
  s.scelta=null;suona.si();pallini(2,3);await nome('A <b>proton</b>! It was changed by a giant much weaker than the strong one. What do you think <b>it is called?</b>','Weak force',BUFFI.debole,'It’s called… the <b>weak force</b>! Weak + force: you know the trick by now.');di('It is the only one that turns one quark into another. And without it, <b>no Sun</b>!');await avanti('Enter the Sun');
  fase=1;di('Here protons crash and <b>bounce off</b>. <b>Hold down</b> and wait for the shape-shifter!');await new Promise(r=>{fatto=r;pulsante('Hold and bump them')});
  di('There it is! One proton has become a <b>neutron</b>, and now they stick together.');await att(1.6);await avanti('And then?');acceso=.01;pallini(3,3);suona.si();
- di('That is how the <b>Sun</b> lights up! It is rare: on average a proton waits <b>billions of years</b>.');await avanti('Meet the giant');await scopri('gd')}
+ di('That is how the <b>Sun</b> lights up! It is rare: on average a proton waits <b>billions of years</b>.');await avanti('Who feels it?');await chiSente('gd');await scopri('gd')}
 
 /* ---- gigante 4: il cannone di Newton. La palla segue davvero la legge di gravità ---- */
 const TERRA=[.5,.47,.17],MONTE=.235,VC=.5;/* centro e raggio della Terra, distanza della cima, velocità dell'orbita rotonda */
@@ -867,7 +867,7 @@ async function cannone(){let fase=0,cad=0,p=0,verso=1,tiro=null,k=0,fatto=null,s
  fase=3;luna=.01;di('That is just what the <b>Moon</b> does! The giant is <b>gravity</b>. But who is its messenger?');
  let op=[['The photon','y','btn alt'],['The gluon','g','btn alt'],['Nobody knows','n','btn alt']];
  for(;;){s.scelta=op.findIndex(o=>o[1]==='n');const r=await scegli(op);if(r==='n')break;op=op.filter(o=>o[1]!==r);suona.no();di(r==='y'?'The photon already works for the electromagnetic force. <b>Who, then?</b>':'The gluon already works for the strong force. <b>Who, then?</b>')}
- s.scelta=null;pallini(3,3);suona.gloria();di('Exactly: <b>it is still a mystery</b>! It already has a name, graviton, but nobody has ever found it.');await avanti('Meet the giant');await scopri('gg')}
+ s.scelta=null;pallini(3,3);suona.gloria();di('Exactly: <b>it is still a mystery</b>! It already has a name, graviton, but nobody has ever found it.');await avanti('Who feels it?');await chiSente('gg');await scopri('gg')}
 
 /* ---- la sfida: i quattro giganti insieme sollevano lo zoo. Cade un guaio, si chiama il gigante giusto ---- */
 const MANO={ge:'<b>The electromagnetic force</b> looks after charges, magnets and light.',gf:'<b>The strong force</b> holds quarks and nuclei tight.',gd:'<b>The weak force</b> turns one particle into another.',gg:'<b>Gravity</b> pulls things down and keeps moons and planets going round.'};
@@ -979,14 +979,7 @@ async function oro(){
      c.globalAlpha=1;if(d>0){c.globalAlpha=d;tondo(c,m,m,np*.47,'#fffaf0',C.n,3);c.globalAlpha=1;if(d>.4)tre(c,m,m,np*.22,np*.3*d,'udu')}}}
    if(z>.1&&z<fine)scritta(c,'Magnified '+(z<3?Math.round(10**z)+' times':z<6?'thousands of times':z<9?'millions of times':z<12?'billions of times':'trillions of times'),m,S*.95,px(.034),{fondo:'#ffffff'})}};
  const TX=['What is a gold ring made of? <b>Hold down</b> and go inside!','Still smooth gold. Keep going!','Here are the <b>atoms</b>: little balls, all the same.','Inside an atom there is lots of empty space. The whirling dots are <b>electrons</b>.','In the middle is the <b>nucleus</b>: orange protons and lilac neutrons.','Inside a proton there are three creatures: the [[qua|quarks]]!'];
- di(TX[0]);sc=s;await new Promise(r=>{s.ok=r;pulsante('Press and hold')});motore(null);suona.si();await avanti('Take a closer look');
- await new Promise(r=>{const su=new Set(),O=[[.27,.28],[.73,.31],[.47,.73]],pos=(i,j)=>{const a=-TAU/4+j*TAU/3+(fermo?0:giro*(i%2?-.55:.45));return[O[i][0]+.115*Math.cos(a),O[i][1]+.115*Math.sin(a)]},T=[0,1,2].flatMap(i=>[0,1,2].map(j=>[i,j]));
-  const t={bg:'#fff4cf',disegna(c){O.forEach(([x,y],i)=>{cir(c,x,y,.225,'#ffffff');for(let j=0;j<3;j++)mol(c,pos(i,j),pos(i,(j+1)%3),.012)});T.forEach(([i,j],n)=>{const[x,y]=pos(i,j),si=su.has(n);if(si)sco(c,x,y,.1,11,C.g);bb(c,j===1?'d':'u',x,y,si?.17:.15)})},
-   qui(){const n=T.findIndex(([,j],n)=>j!==1&&!su.has(n));return n<0?null:[...pos(...T[n]),!su.size]},
-   tocca(x,y){const n=vicino(T.map(q=>pos(...q)),x,y,.1);if(n>=0)t.prendi(n)},
-   prendi(n){if(su.has(n)||su.size===6)return;if(T[n][1]===1){suona.no();return di('This one points down: it is a <b>down</b>. Look for the ones pointing up!')}su.add(n);nota(400+su.size*90,.16);pallini(su.size,6);if(su.size===6){suona.si();setTimeout(()=>sc===t&&r(),600)}}};
-  sc=t;pallini(0,6);di('Every proton has three quarks inside. The <b>ups</b> point up: <b>tap them all!</b>');ctl.replaceChildren(tastiera('Catch an up',()=>t.prendi(T.findIndex(([,j],n)=>j!==1&&!su.has(n)))))});
- di('Six ups in three protons: <b>two each</b>. They are in everything you touch.');await avanti('Meet up');await scopri('u')}
+ di(TX[0]);sc=s;await new Promise(r=>{s.ok=r;pulsante('Press and hold')});motore(null);suona.si();await avanti('Become an up');await corsa('u');await scopri('u')}
 
 /* 2, down: la ricetta. I quark piovono e si prendono con la pentola */
 async function ricetta(){
@@ -1002,7 +995,7 @@ async function ricetta(){
  const dopo=['A <b>proton</b>! Physicists say it has charge +1.','A <b>neutron</b>! This one has zero charge.'],R=['uud','ddu'],dom=['Follow the recipe at the top: <b>two ups and one down</b>.','Now the <b>neutron</b>. The recipe changes: <b>two downs and one up</b>.'];
  for(let i=0;i<2;i++){pallini(i,2);ric=[...R[i]].map(k=>({k}));G=[];prox=0;s.piatto=null;sc=s;di(dom[i]);ctl.replaceChildren();await new Promise(r=>fatto=r);await att(.5);pallini(i+1,2);s.piatto=['p','nn'][i];di(dopo[i]);await avanti(i?'And then?':'The next dish')}
  let n=0;sc={bg:'#ffe9d0',vai(dt){const p=n|0;n=Math.min(118,n+dt*55);if((n|0)>p&&(n|0)%4===0)nota(260+n*6,.07,{v:.05})},disegna(c){const q=S/19;for(let Z=1;Z<=118;Z++){const[x,y]=posto(Z);barra(c,q*(x-.45),S*.32+q*(y-1)+(y>7?q*.4:0),q*.88,q*.88,Z<=n?[C.co,C.t,C.v,C.a][(x+y)%4]:'#f0d2ac',q*.2)}scritta(c,String(n|0),S/2,S*.17,S*.17,{f:FD})}};
- di('Protons, neutrons and electrons: they make <b>all 118 elements</b>, from gold to oxygen.');await avanti('Meet down');await scopri('d')}
+ di('Protons, neutrons and electrons: they make <b>all 118 elements</b>, from gold to oxygen.');await avanti('Meet down');await corsa('d');await scopri('d')}
 const pentola=(c,x,y,k)=>{bar(c,x-.17*k,y-.03*k,.34*k,.035*k,C.n);bar(c,x-.125*k,y-.045*k,.25*k,.15*k,C.co,.045*k);bar(c,x-.14*k,y-.055*k,.28*k,.03*k,C.n);cir(c,x-.035*k,y+.03*k,.014*k,C.n);cir(c,x+.035*k,y+.03*k,.014*k,C.n)};
 
 /* 3, elettrone: il tubo di Thomson. Il raggio finisce dove sta il dito */
@@ -1021,13 +1014,13 @@ async function thomson(){
    if(B!=null){scoppio(c,F*S,B*S,S*(.075+(fermo?0:.01*Math.sin(giro*6))),5,C.g);tondo(c,F*S,B*S,S*.022,su?C.co:C.ve)}},
   muovi(x,q,g){if(g)mira=Math.max(.16,Math.min(.84,q))},tocca(x,q){s.muovi(x,q,1)},freccia(q,w){mira=Math.max(.16,Math.min(.84,mira+(w||q)*.04))},qui:()=>su?[F-.02,B,n===0]:null};
  sc=s;const giri=[.26,.72,.36,.8];
- for(;n<4;n++){pallini(n,4);B=giri[n];st=cerca=0;di(n?'Another star!':'<b>Drag your finger up and down:</b> bring the ray to the star.');ctl.replaceChildren();await new Promise(r=>su=r)}
- pallini(4,4);B=null;mira=.24;di('The ray always runs towards the <b>+</b>. Opposites attract: so what sign does the ray have?');
+ for(;n<3;n++){pallini(n,3);B=giri[n];st=cerca=0;di(n?'Another star!':'<b>Drag your finger up and down:</b> bring the ray to the star.');ctl.replaceChildren();await new Promise(r=>su=r)}
+ pallini(3,3);B=null;mira=.24;di('The ray always runs towards the <b>+</b>. Opposites attract: so what sign does the ray have?');
  let op=[['+','p','btn alt'],['−','n','btn alt']];
  for(;;){s.scelta=op.findIndex(o=>o[1]==='n');const r=await scegli(op);if(r==='n')break;op=op.filter(o=>o[1]!==r);suona.no();di('Two + signs repel: it would run away. <b>So what sign does it have?</b>')}
  s.chi=1;suona.gloria();di('Right, <b>minus</b>! Look who is in the ray: lots and lots of <b>electrons</b>.');await avanti('How small are they?');
  let k=0;sc={bg:'#dff8f4',vai(dt){const p=k|0;k=Math.min(1836,k+dt*620);if((k|0)>p&&(k/90|0)>(p/90|0))nota(300+k/4,.06,{v:.05})},disegna(c){const q=S*.9/46;c.fillStyle=C.t2;for(let i=0;i<(k|0);i++){c.beginPath();c.arc(S*.05+q*(i%46+.5),S*.25+q*((i/46|0)+.5)*.9,q*.38,0,TAU);c.fill()}scritta(c,NUM(k),S/2,S*.13,S*.13,{f:FD})}};
- di('It takes about <b>1,836 electrons</b> to weigh as much as a single proton!');await avanti('Meet the electron');await scopri('e')}
+ di('It takes about <b>1,836 electrons</b> to weigh as much as a single proton!');await avanti('Meet the electron');await corsa('e');await scopri('e')}
 
 
 /* 4, fotone: materia e antimateria */
@@ -1039,7 +1032,7 @@ async function ada(){
  di('They are super fast. Watch in slow motion…');ctl.replaceChildren();let t=0,bo=0;
  sc={bg:C.n,vai(dt){t+=dt;if(t>1.7&&!bo){bo=1;scossa=.7;suona.botto(scontro(['f','f']))}},disegna(c){const m=S/2,q=Math.min(1,t/1.7),d=S*.42*(1-q*q)+S*.03;if(t<1.75){for(const g of[-1,1])linea(c,[[m+g*S*.5,m],[m+g*d,m]],g<0?C.t:C.co,S*.02);bestia(c,'e',m-d,m,S*.24);bestia(c,'ep',m+d,m,S*.24,{specchio:1})}
   else{const u=t-1.75,l=Math.min(1,u*.9)*S*.34;scoppio(c,m,m,S*Math.max(0,.36-u*.3),13,C.g);for(const g of[-1,1]){const P=[];for(let i=0;i<=40;i++){const k=i/40*l;P.push([m+g*(k*.45)+Math.sin(k*.14-giro*14)*S*.018,m-g*k])}linea(c,P,'#ffe08a',S*.014);bestia(c,'y',m+g*l*.47,m-g*l*1.08,S*.22,{gira:fermo?0:giro*.6})}}}};
- await att(3.2);di('Gone! They have turned into light: <b>two photons</b>. Physicists say they have [[ann|annihilated]].');await avanti('Meet the photon');await scopri('y')}
+ await att(3.2);di('Gone! They have turned into light: <b>two photons</b>. Physicists say they have [[ann|annihilated]].');await avanti('Meet the photon');await corsa('y');await scopri('y')}
 
 /* 5, gluone: prima la molla, poi lo spruzzo, poi i tre getti */
 async function gluone(){
@@ -1070,7 +1063,7 @@ async function getti(){let ev,sel=[],dir=null,t=0,nomi=null,chiede=0,sb=0;/* chi
   const gl=[...ev].sort((a,b)=>a.p-b.p)[0];chiede=2;sb=0;sel=[];di(i===1?'<b>Three jets?!</b> There is an intruder, and it is usually the weakest. <b>Tap the shortest column.</b>':'Three again! <b>Tap the shortest column.</b>');
   await new Promise(r=>{s.gl=o=>{if(o===gl)r();else{suona.no();if(++sb>1)aiuta();di('Not this one: look for the <b>shortest</b> orange column.')}};kb()});
   chiede=1;suona.si();dir=null;s.gl=null;sel=[gl];nomi=ev.map(o=>o===gl?'g':o===ev.find(q=>q!==gl)?'u':'ad');di(i<2?'There it is: the <b>gluon</b>! It is the spring from before, the quarks’ glue.':'Got it! The three jets were the <b>first direct proof</b> that the gluon exists.');await avanti(i<2?'Next collision':'Meet the gluon')}
- pallini(3,3);await scopri('g');
+ pallini(3,3);await corsa('g');await scopri('g');
 }
 
 /* 6, muone: la gara attraverso i muri, poi chi c'è sotto il lenzuolo */
@@ -1093,7 +1086,7 @@ async function gara(){
  for(let i=0;i<3;i++){const g=giri[i];pallini(i,3);for(let no=[];;){R=[{k:g,x:.08,y:.5}];ctl.replaceChildren();di('Who is under the sheet? Watch <b>where it stops</b>.');va=1;await new Promise(f=>fine=f);const K=Object.keys(FIRME).filter(q=>!no.includes(q));s.scelta=K.indexOf(g);di(g==='f'?'No footprints, and it stopped in the yellow. <b>Who is it?</b>':g==='m'?'It made it to the purple! <b>Who is it?</b>':g==='e'?'It left footprints and stopped in the yellow. <b>Who is it?</b>':'It stopped in the orange. <b>Who is it?</b>');
    const r=await scegli(K.map(q=>[crea(FIRME[q][1])+FIRME[q][0],q,'chi']));s.scelta=null;if(r===g)break;no.push(r);suona.no();di(`<b>${FIRME[r][0]}?</b> No! ${FIRME[r][3]}`);await avanti('Watch it again')}
   R[0].vis=1;suona.si();pallini(i+1,3);di(`<b>${FIRME[g][0]}!</b> ${FIRME[g][3]}`);await avanti(i<2?'Next one':'Done')}
- di('Muons rain from the sky: one goes through your hand <b>about every second</b>. And you feel nothing!');await avanti('Meet the muon');await scopri('m')}
+ di('Muons rain from the sky: one goes through your hand <b>about every second</b>. And you feel nothing!');await avanti('Meet the muon');await corsa('m');await scopri('m')}
 const muri=c=>MURI.forEach(([a,b,f])=>bar(c,a,.06,b-a,.88,f,.03));
 
 /* 7, strange: la punta della V */
@@ -1108,7 +1101,7 @@ async function nebbiaV(){const R=(a,b,n=22)=>Array.from({length:n},(_,i)=>[a[0]+
   tocca(x,y){if(!s.ok||fatto)return;if(Math.hypot(x-F.v[0]/600,y-F.v[1]/600)<.11){fatto=.01;cur=null;suona.gloria();s.ok()}else{segno=[x,y];suona.no();if(++sb>1)aiuta();di('Not here. The long lines don’t count: look where <b>two trails start together</b>.')}}};
  for(let i=0;i<3;i++){pallini(i,3);F=nebbia([0,2,4][i]);G=gocce([...F.due,...F.altre]);segno=cur=null;fatto=sb=0;s.primo=i===0;s.F=F;sc=s;di(i?'Now there are ordinary trails too. <b>Where is the tip of the V?</b>':'<b>Tap the tip of the V</b>, where the two trails start.');
   const p=new Promise(r=>s.ok=r);ctl.replaceChildren(tastiera('Check the point',()=>cur?s.tocca(...cur):cur=[.5,.5]));await p;pallini(i+1,3);di(['<b>Found it!</b> Something invisible was coming, and there it broke in two.','Again! One trail bends up and the other down: they have <b>opposite charges</b>.','Three out of three! It lives for an instant, but <b>much longer than expected</b>.'][i]);await avanti(i<2?'Another photo':'But who was it?')}
- await storia('#ffe3f0',[['“How <b>strange</b>!” said the physicists. A new quark was hiding inside. Guess its name: <b>strange</b>!',(c,t)=>{bb(c,'s',.5,.5,.6,{sal:.1});etic(c,'Weird!',.24,.16,{f:FD,d:.06});etic(c,'Strange!',.74,.9,{f:FD,d:.06})},'Meet the strange quark']]);await scopri('s')}
+ await storia('#ffe3f0',[['“How <b>strange</b>!” said the physicists. A new quark was hiding inside. Guess its name: <b>strange</b>!',(c,t)=>{bb(c,'s',.5,.5,.6,{sal:.1});etic(c,'Weird!',.24,.16,{f:FD,d:.06});etic(c,'Strange!',.74,.9,{f:FD,d:.06})},'Meet the strange quark']]);await corsa('s');await scopri('s')}
 
 /* 8, neutrino elettronico: i due lampi */
 async function reattore(){
@@ -1129,7 +1122,7 @@ async function reattore(){
   di(i?'More flashes! <b>Where are the double ones?</b>':'<b>Tap the spot with two flashes:</b> first yellow, then blue.');
   await new Promise(r=>{si=r;ctl.replaceChildren(...P.map((p,j)=>tastiera('Spot '+(j+1),()=>s.prendi(p))))});pallini(i+1,3);
   di(['<b>You caught a ghost!</b> The crash made a <b>neutron</b> and a <b>positron</b>.','Another one! The yellow flash comes from the positron, the blue one from the neutron.','Three out of three! In the real experiment they saw only <b>about three an hour</b>.'][i]);await avanti(i<2?'Next one':'Meet the neutrino')}
- await scopri('ne')}
+ await corsa('ne');await scopri('ne')}
 
 /* 9, neutrino muonico: il muro di ferro e la camera a scintille */
 async function muro(){
@@ -1154,7 +1147,7 @@ async function muro(){
   prendi(){if(!sp||sp.ok||!f2)return;sp.ok=sp.t;presi.push(1);nota(500+presi.length*110,.2);pallini(presi.length,5);if(presi.length===5){const f=f2;setTimeout(()=>sc===k2&&f(),900)}}};
  sc=k2;pallini(0,5);di('Now and then a ghost hits something and makes a row of sparks. <b>Tap it before it fades!</b>');ctl.replaceChildren(tastiera('Catch the spark',()=>k2.prendi()));await new Promise(r=>f2=r);f2=null;suona.si();
  await storia('#1d1440',[['Always <b>muons</b>, never electrons! So this is not the same ghost as before: there are <b>different kinds</b> of ghost.',(c,t)=>{[['ne','e',.3],['nm','m',.7]].forEach(([a,b,y])=>{bb(c,a,.24,y,.28,{sal:.05});ret(c,[[.42,y],[.56,y]],C.g,.02);c.fillStyle=C.g;punta(c,.58*S,y*S,0,.04*S);bb(c,b,.76,y,.28,{sal:.05})})},'Meet the second one']]);
- await scopri('nm')}
+ await corsa('nm');await scopri('nm')}
 
 /* 10, tau: trova la foto giusta */
 async function trova(K,giri,{dom,dopo,ok,da=0,su=giri.length}){
@@ -1169,7 +1162,7 @@ async function tau(){
  await storia('#ffd9bd',[['The tau breaks into smaller pieces at once. To find it, you look for <b>the pieces</b> in the photos.',(c,t)=>{const p=ciclo(t,3);if(p<.4)bb(c,'ta',.5,.5,.5+.03*Math.sin(t*30));else{const u=(p-.4)*1.5;if(u<.25)sco(c,.5,.5,.3*(1-u*2),13,C.g);bb(c,'e',.5-.4*u,.5+.12*u,.24);bb(c,'nt',.5+.35*u,.5-.35*u,.22,{al:.7});bb(c,'ne',.5+.3*u,.5+.35*u,.22,{al:.7})}}],
   ['This is a photo seen from the front. A <b>short line</b> with an orange spot is an <b>electron</b>.',solo1('e')],['A <b>long line</b>, reaching all the way to the purple, is a <b>muon</b>.',solo1('m',.5),'Got it']]);
  await trova(CACCE.ta,[2,4,4],{dom:['Find the photo with <b>one short line and one long line</b>.'],dopo:['There it is! An electron and a muon, and nothing else.','Got it! At CERN a computer picks the photos to save just like this: it is the [[tri|trigger]].','Three out of three! Sharp eyes.']});
- await storia('#ffd9bd',[['Guess who was behind it? <b>Two taus!</b> One became an electron, the other a muon.',(c,t)=>{[['ta','e',.3],['ata','am',.7]].forEach(([a,b,y])=>{bb(c,a,.25,y,.32,{sal:.05});ret(c,[[.44,y],[.58,y]],C.n,.02);c.fillStyle=C.n;punta(c,.6*S,y*S,0,.04*S);bb(c,b,.78,y,.28,{sal:.08})})},'Meet the tau']]);await scopri('ta')}
+ await storia('#ffd9bd',[['Guess who was behind it? <b>Two taus!</b> One became an electron, the other a muon.',(c,t)=>{[['ta','e',.3],['ata','am',.7]].forEach(([a,b,y])=>{bb(c,a,.25,y,.32,{sal:.05});ret(c,[[.44,y],[.58,y]],C.n,.02);c.fillStyle=C.n;punta(c,.6*S,y*S,0,.04*S);bb(c,b,.78,y,.28,{sal:.08})})},'Meet the tau']]);await corsa('ta');await scopri('ta')}
 
 /* 11, neutrino tauonico: la lente e il gomito */
 async function lente(){
@@ -1182,7 +1175,7 @@ async function lente(){
   prova(){if(!fatto||ok)return;if(Math.hypot(cur[0]-D.g[0],cur[1]-D.g[1])<.11){ok=1;suona.gloria();const f=fatto;fatto=null;f()}else{nota(260,.1,{v:.08});if(++sb>3){suona.no();sb=1;aiuta()}di('The lines are straight here. Look for the one that <b>bends</b>.')}}};
  for(let i=0;i<3;i++){pallini(i,3);D=gomito([2,3,5][i]);ok=sb=0;cur=[.75,.2];sc=s;di(i?'More lines, only one elbow. <b>Put the lens over it.</b>':'It’s dark: you need the lens. <b>Drag it</b> and look for the line that bends sharply.');ctl.replaceChildren(tastiera('Look here',()=>s.prova()));await new Promise(r=>fatto=r);pallini(i+1,3);
   di(['<b>Found it!</b> That is where the tau broke.','Another one! The line suddenly changes direction.','Three out of three! In the first real data, in 2000, they found <b>only four</b>.'][i]);await avanti(i<2?'The next plate':'Meet the third one')}
- await scopri('nt')}
+ await corsa('nt');await scopri('nt')}
 
 /* 12, W: il tiro alla fune con chi non si vede */
 async function fune(){
@@ -1197,19 +1190,19 @@ async function fune(){
  const G=[[['e'],'ne','The electron pulls and the ring slides towards it. <b>Put the ghost</b> on the other side!'],[['m'],'nm','Now a muon is pulling. <b>Where is its ghost?</b>'],[['e','j'],'ne','Two of them are pulling! <b>Where does the ghost go</b> to keep the ring in the centre?']];s.primo=1;
  for(let i=0;i<3;i++){pallini(i,3);ev=scontro(G[i][0],1);K=G[i][1];nu=ev.find(o=>o.k==='n');dir=nu.a+pick([1,-1])*rnd(1.3,2.2);ok=sb=0;at=1;sc=s;suona.botto(ev);di(G[i][2]);await new Promise(r=>{fatto=r;ctl.replaceChildren(tastiera('Put it here',()=>s.prova()))});pallini(i+1,3);
   di(['<b>It’s a draw!</b> You can’t see it, but you know it’s there.','<b>It’s a draw!</b> Every creature has its own ghost.','<b>It’s a draw!</b> Physicists call it [[mis|missing energy]]. That is how they found the W in 1983.'][i]);await avanti(i<2?'Another W':'Meet the W')}
- await scopri('W')}
+ await corsa('W');await scopri('W')}
 
 /* 13, Z: il memory dei gemelli */
 async function gemelli(){
  await storia('#d9f59a',[['The <b>Z</b> has zero charge. When it breaks, the pieces must still make <b>zero</b>: one + and one −.',(c,t)=>{const p=ciclo(t,3);if(p<.4)bb(c,'Z',.5,.5,.46);else{const u=(p-.4)/.6;if(u<.3)sco(c,.5,.5,.3*(1-u*2),13,C.co);bb(c,'e',.5-.28*u,.5,.3);bb(c,'ep',.5+.28*u,.5,.3);if(u>.6){etic(c,'−1',.22,.76,{d:.08});etic(c,'+1',.78,.76,{d:.08})}}}],
   ['So the pieces are always <b>twins</b>: a particle and its [[ant|antiparticle]]. Same shape, different colour.',c=>[['m','am',.28],['u','au',.7]].forEach(([a,b,y])=>{bb(c,a,.3,y,.3,{sal:.06});bb(c,b,.7,y,.3,{sal:.06})}),'Play memory']]);
- const CO=[['e','ep'],['m','am'],['ta','ata'],['u','au'],['d','ad'],['s','as']],M=mescola(CO.flatMap((p,i)=>p.map(k=>({k,i,a:0})))),O=M.map((_,j)=>[.14+j%4*.24,.19+(j/4|0)*.31]);let ap=[],fermo2=1,sb=0,cur=-1,n=0,fatto=null;
+ const CO=[['e','ep'],['m','am'],['ta','ata'],['u','au']],M=mescola(CO.flatMap((p,i)=>p.map(k=>({k,i,a:0})))),O=M.map((_,j)=>[.14+j%4*.24,.33+(j/4|0)*.34]);let ap=[],fermo2=1,sb=0,cur=-1,n=0,fatto=null;
  const s={bg:'#b4e34a',vai(dt){for(const q of M)q.a+=((q.su||q.ok?1:0)-q.a)*Math.min(1,dt*12)},disegna(c){M.forEach((q,j)=>{const[x,y]=O[j],w=Math.max(.02,Math.abs(q.a*2-1)),f=q.a>.5;c.save();c.translate(x*S,y*S);c.scale(w,1);barra(c,-S*.107,-S*.14,S*.214,S*.28,f?q.ok?C.g:'#ffffff':C.v,S*.03);if(f)bestia(c,q.k,0,0,S*.2,{sal:q.ok?.06:0});else bestia(c,'Z',0,0,S*.13);c.restore();if(j===cur)c.strokeStyle=C.n,c.lineWidth=5,c.beginPath(),c.roundRect((x-.115)*S,(y-.148)*S,.23*S,.296*S,S*.035),c.stroke()})},
-  qui(){if(!fatto||fermo2)return null;const j=ap.length?M.findIndex((q,j)=>!q.ok&&j!==ap[0]&&q.i===M[ap[0]].i):M.findIndex(q=>!q.ok);return j<0?null:O[j]},freccia(a,b){cur=cur<0?0:Math.max(0,Math.min(11,cur+a+b*4))},
+  qui(){if(!fatto||fermo2)return null;const j=ap.length?M.findIndex((q,j)=>!q.ok&&j!==ap[0]&&q.i===M[ap[0]].i):M.findIndex(q=>!q.ok);return j<0?null:O[j]},freccia(a,b){cur=cur<0?0:Math.max(0,Math.min(7,cur+a+b*4))},
   tocca(x,y){const j=vicino(O,x,y,.17);if(j>=0)s.gira(j)},gira(j){const q=M[j];if(!fatto||fermo2||!q||q.ok||q.su)return;q.su=1;nota(480,.08);ap.push(j);if(ap.length<2)return;const[A,B]=ap.map(i=>M[i]);fermo2=1;
-   setTimeout(()=>{if(sc!==s)return;ap=[];fermo2=0;if(A.i===B.i){A.ok=B.ok=1;n++;suona.si();pallini(n,6);di(n<6?['<b>Twins!</b> One plus, one minus: that makes zero.','Another pair! Same shape, opposite colour.'][n%2]:'All paired up!');if(n===6){suona.gloria();setTimeout(()=>sc===s&&fatto(),700)}}else{A.su=B.su=0;if(++sb%5===0){suona.no();aiuta()}else nota(230,.15,{v:.1})}},850)}};
- sc=s;pallini(0,6);M.forEach(q=>q.su=1);di('Look carefully where they are…');ctl.replaceChildren();await att(3);M.forEach(q=>q.su=0);fermo2=0;di('<b>Flip two cards</b> and find the twins.');ctl.replaceChildren(tastiera('Flip the card',()=>s.gira(Math.max(0,cur))));await new Promise(r=>fatto=r);
- di('In 1983, at CERN, the first Z seen by UA1 had broken into exactly that: an <b>electron and a positron</b>.');await avanti('Meet the Z');await scopri('Z')}
+   setTimeout(()=>{if(sc!==s)return;ap=[];fermo2=0;if(A.i===B.i){A.ok=B.ok=1;n++;suona.si();pallini(n,4);di(n<4?['<b>Twins!</b> One plus, one minus: that makes zero.','Another pair! Same shape, opposite colour.'][n%2]:'All paired up!');if(n===4){suona.gloria();setTimeout(()=>sc===s&&fatto(),700)}}else{A.su=B.su=0;if(++sb%5===0){suona.no();aiuta()}else nota(230,.15,{v:.1})}},850)}};
+ sc=s;pallini(0,4);M.forEach(q=>q.su=1);di('Look carefully where they are…');ctl.replaceChildren();await att(3);M.forEach(q=>q.su=0);fermo2=0;di('<b>Flip two cards</b> and find the twins.');ctl.replaceChildren(tastiera('Flip the card',()=>s.gira(Math.max(0,cur))));await new Promise(r=>fatto=r);
+ di('In 1983, at CERN, the first Z seen by UA1 had broken into exactly that: an <b>electron and a positron</b>.');await avanti('Meet the Z');await corsa('Z');await scopri('Z')}
 
 /* 14, charm: acqua, fuochino, fuoco */
 async function manopola(){
@@ -1224,7 +1217,7 @@ async function manopola(){
   qui:()=>fatto?[X(M),.815,0]:null,tocca(x,y){s.muovi(x,y,1);if(fatto&&++mos>4&&Math.abs(mira-M)>.06){aiuta();suona.no();mos=0}},muovi(x,y,g){if(g&&!ok)mira=Math.max(2,Math.min(4,2+(x-.1)/.4))},freccia(a){mira=Math.max(2,Math.min(4,mira+a*.025))}};
  s.M=()=>M;sc=s;for(let i=0;i<2;i++){pallini(i,2);M=[3.1,3.69][i];ok=liv=tm=mos=0;mira=[2.15,3.3][i];s.q=0;di(i?'Ten days later they found another one. <b>Look for it!</b>':'<b>Drag the purple dot</b> and look for the right energy. Just like playing “hot and cold”!');ctl.replaceChildren();await new Promise(r=>fatto=r);pallini(i+1,2);
   di(i?'Found that one too! They are two pairs of <b>charm</b> and anticharm, one more jittery than the other.':'<b>Hot!</b> At 3.1 a pair is born: a new quark, <b>charm</b>, with its antitwin.');await avanti(i?'What a day!':'Is there another one?')}
- await storia('#ffd0e6',[['On 11 November 1974 <b>two labs</b> far apart announced it together. Each had given it a name: today it is called J/ψ.',c=>{bb(c,'c',.5,.36,.36,{sal:.08});bar(c,.08,.62,.36,.2,C.co,.04);bar(c,.56,.62,.36,.2,C.v,.04);scritta(c,'J',.26*S,.72*S,S*.13,{f:FD,col:'#ffffff'});scritta(c,'ψ',.74*S,.72*S,S*.13,{f:FN,w:900,col:'#ffffff'})},'Meet charm']]);await scopri('c')}
+ await storia('#ffd0e6',[['On 11 November 1974 <b>two labs</b> far apart announced it together. Each had given it a name: today it is called J/ψ.',c=>{bb(c,'c',.5,.36,.36,{sal:.08});bar(c,.08,.62,.36,.2,C.co,.04);bar(c,.56,.62,.36,.2,C.v,.04);scritta(c,'J',.26*S,.72*S,S*.13,{f:FD,col:'#ffffff'});scritta(c,'ψ',.74*S,.72*S,S*.13,{f:FN,w:900,col:'#ffffff'})},'Meet charm']]);await corsa('c');await scopri('c')}
 
 /* 15, bottom: i mattoni. Prima a mano, poi a raffica */
 async function mattoni(){
@@ -1238,7 +1231,7 @@ async function mattoni(){
   metti(j){if(!fatto||col>=0||i>6)return;if(j+6!==Q[i]){suona.no();if(++sb>1)aiuta();return di(`The brick says <b>${Q[i]}</b>. Find column ${Q[i]}.`)}sb=0;col=j;cad=0}};
  sc=s;pallini(0,7);di('Read the number on the red brick and <b>tap its column</b>.');await new Promise(r=>{fatto=r;ctl.replaceChildren(...Q.slice(0,7).map((_,j)=>tastiera('Column '+(6+j),()=>s.metti(j))))});
  suona.si();di('The <b>9</b> tower is the tallest! But with seven bricks it could be just luck.');await avanti('We need more collisions');
- pallini(0,0);di('Let’s switch on the fast machine. <b>Hold down</b>: when a little hill pops up, tap it!');await picchi(BOTTOM(),{bg:'#e2c9ff',tipo:['mm'],tacche:[7,8,9,10,11,12,13],testi:{b:'This is the <b>bottom</b> quark, paired with its antitwin.'}});await scopri('b')}
+ pallini(0,0);di('Let’s switch on the fast machine. <b>Hold down</b>: when a little hill pops up, tap it!');await picchi(BOTTOM(),{bg:'#e2c9ff',tipo:['mm'],tacche:[7,8,9,10,11,12,13],testi:{b:'This is the <b>bottom</b> quark, paired with its antitwin.'}});await corsa('b');await scopri('b')}
 
 /* 16, top: la bilancia */
 async function bilancia(){
@@ -1257,7 +1250,7 @@ async function bilancia(){
  const bott=()=>{const f=fuoco();ctl.replaceChildren(...[0,1,2,3].map(i=>{const b=tasto('Remove '+(i+1),'btn'+(via===i?'':' alt'),()=>s.togli(i));b.setAttribute('aria-pressed',via===i);return b}));rimetti(f)};
  for(let i=0;i<3;i++){pallini(i,3);D=coppiaTop();s.D=D;via=null;fat=sb=0;gioca=1;sc=s;di(i?'Four more pieces. <b>Which one is the intruder?</b>':'The top is on the left, the pieces on the right: they weigh too much! <b>Remove the intruder</b> to balance the scales.');bott();await new Promise(r=>s.ok=r);gioca=0;pallini(i+1,3);
   di(['<b>Balanced!</b> Three right pieces and the top is whole again.','Another one! On its own it weighs almost as much as a <b>gold atom</b>.','Three out of three! In 1995 <b>a few dozen</b> tops were enough to announce the discovery.'][i]);await avanti(i<2?'Next one':'Meet the top')}
- await scopri('t')}
+ await corsa('t');await scopri('t')}
 const sacco=(c,x,y,r,f,n)=>{cir(c,x,y,r,f,C.n,.008);ret(c,[[x-r*.4,y-r*.95],[x+r*.4,y-r*.95]],C.n,r*.3);scritta(c,String(n),x*S,(y+r*.1)*S,r*S*1.15,{f:FD,col:'#ffffff'})};
 
 /* 17, Higgs: la neve, poi i cinque passi */
@@ -1271,105 +1264,275 @@ async function higgs(){const neve=Array.from({length:90},()=>[Math.random(),rnd(
  await storia('#dff0fd',[['The flake melts at once. Sometimes it becomes <b>two photons</b>: two orange spots, with no lines.',(()=>{const ev=daSigla(['ff']);return c=>rivela(c,S/2,S/2,S*.485,ev,1,{nomi:1})})(),'Find them']]);
  const g=HIGGS();await trova(CACCE.H,[4,4],{dom:['<b>4. Look for clues.</b> Which photo has <b>only two spots</b>, with no lines?'],dopo:['Two photons! One brick for our tower.','Another one! But two photons can also appear by chance. We need lots of collisions.'],ok:()=>g.aggiungi(1),da:3,su:5});
  pallini(4,5);di('<b>5. Find the Higgs!</b> Hold down. When a little hill grows, <b>tap it</b>.');
- await picchi(g,{bg:'#dff0fd',tipo:['ff'],tacche:[100,110,120,130,140,150,160],testi:{H:'It is the <b>Higgs boson</b>! Physicists waited 48 years for it.'}});pallini(5,5);await scopri('H')}
-/* ================= IL CANTIERE DEL MONDO: si mettono i pezzi sul banco, si preme Unisci e si guarda che cosa nasce ================= */
+ await picchi(g,{bg:'#dff0fd',tipo:['ff'],tacche:[100,110,120,130,140,150,160],testi:{H:'It is the <b>Higgs boson</b>! Physicists waited 48 years for it.'}});pallini(5,5);await corsa('H');await scopri('H')}
+/* ================= COSTRUISCI IL MONDO: sei tappe d'azione in fila, dai quark a te. In ognuna si guida la forza che tiene insieme i pezzi ================= */
 const atomo=(sy,c,o,k=1)=>()=>sc1(k,0,`<circle r="80" fill="none" stroke="${o}" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>`+corpo(tondone,c,o)+occhi(0,-14,12)+bocca(0,4,9,'ride')+`<text y="42" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="30" fill="${C.n}">${sy}</text>`),
 /* nuclei con il numero giusto di palline: n protoni e m neutroni */
 grappolo=(n,m=n)=>()=>Array.from({length:n+m},(_,i)=>{const j=n+m-1-i,r=72/Math.sqrt(n+m),q=r*.92*Math.sqrt(j+.4),a=j*2.39996,p=j%2&&j<2*n;return`<circle cx="${(q*Math.cos(a)).toFixed(1)}" cy="${(q*Math.sin(a)).toFixed(1)}" r="${r.toFixed(1)}" fill="${p?'#d9401f':'#7b68a6'}"/><circle cx="${(q*Math.cos(a)-3).toFixed(1)}" cy="${(q*Math.sin(a)-3).toFixed(1)}" r="${(r*.82).toFixed(1)}" fill="${p?'#ff6a3d':'#a595cf'}"/>`}).join('')+occhi(0,-6,14)+bocca(0,18,11,'ride');
-Object.assign(ZOO,{aH:atomo('H','#cfe9ff','#86b6de',.82),aHe:atomo('He','#ffd75e','#e09a00',.9),aC:atomo('C','#a99bc0','#75648f'),aO:atomo('O','#ff7d8c','#d93b52'),aNa:atomo('Na','#c79bff','#8a55d6',1.08),aCl:atomo('Cl','#8fe07c','#4aa83f',1.05),aSi:atomo('Si','#f0c08a','#c98a45',1.05),nC:grappolo(6),nO:grappolo(8),
+Object.assign(ZOO,{aH:atomo('H','#cfe9ff','#86b6de',.82),aHe:atomo('He','#ffd75e','#e09a00',.9),aC:atomo('C','#a99bc0','#75648f'),aO:atomo('O','#ff7d8c','#d93b52'),aNa:atomo('Na','#c79bff','#8a55d6',1.08),aCl:atomo('Cl','#8fe07c','#4aa83f',1.05),aSi:atomo('Si','#f0c08a','#c98a45',1.05),aFe:atomo('Fe','#c3cbe0','#7d89a8',1.1),nC:grappolo(6),nO:grappolo(8),
  acq:()=>goccia,
  sal:()=>corpo('M-34 -30H34L46 62Q0 78 -46 62Z','#ffffff','#bcdcf5')+`<path d="M-36 -30C-36 -84 36 -84 36 -30Z" fill="#8f7fa8"/>`+[[-14,-50],[0,-58],[14,-50],[0,-44]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="${C.n}"/>`).join('')+occhi(0,4,13)+bocca(0,28,11,'ride'),
  sab:()=>corpo('M-84 62C-56 50 -38 -34 0 -40S58 50 84 62Q0 78 -84 62Z','#ffd98a','#d9a441')+[[-40,48],[-22,20],[30,16],[48,48],[4,56],[-4,-24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#b98228"/>`).join('')+occhi(0,14,12)+bocca(0,36,10,'ride'),
  bol:()=>[[-40,32,34],[44,40,26],[36,-46,20],[-34,-50,13]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#bfeaff" stroke="#4cb8ea" stroke-width="5"/><circle cx="${x-r*.35}" cy="${y-r*.4}" r="${r*.2}" fill="#fff"/>`).join('')+'<circle r="42" fill="#d8f3ff" stroke="#4cb8ea" stroke-width="5"/>'+occhi(0,-6,12)+bocca(0,14,10,'ride'),
  oss:()=>corpo('M-56 34C-90 30 -84 -14 -52 -12C-50 -52 4 -60 18 -28C52 -46 82 -12 62 8C92 14 82 40 56 38Z','#ffffff','#a9d4f2')+occhi(-2,-2,12)+bocca(-2,18,9,'oh'),
- ozo:()=>corpo('M0 -78L62 -54V0C62 46 26 68 0 82C-26 68 -62 46 -62 0V-54Z','#7fb4ff','#3f74d6')+occhi(0,-12,14)+`<path d="M-30 -34l20 7M30 -34l-20 7" stroke="${C.n}" stroke-width="6" stroke-linecap="round"/>`+bocca(0,18,13),
  met:()=>corpo('M0 -84C18 -46 56 -20 50 26C46 62 22 74 0 74S-46 62 -50 26C-54 0 -34 -14 -30 -36C-18 -28 -8 -42 0 -84Z','#4cb0ff','#1f6fd0')+`<path d="M0 8C20 26 28 62 0 68C-28 62 -20 26 0 8Z" fill="#ffcb2e"/>`+occhi(0,4,13)+bocca(0,28,9,'ride'),
  mar:()=>corpo('M-86 66V8C-66 -50 -14 -66 22 -42C42 -28 40 -4 18 -6C30 22 60 14 86 20V66Z','#3cbcf5','#1b7fb8')+`<path d="M-70 -4C-50 -44 -10 -56 18 -38" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>`+occhi(-22,10,13)+bocca(-22,34,11,'ride'),
  cas:()=>corpo('M-76 66V-20H-62V-34H-48V-20H-34V-8H-24V-58H-10V-72H10V-58H24V-8H34V-20H48V-34H62V-20H76V66Z','#ffd98a','#d9a441')+`<path d="M0 -70V-92" stroke="${C.n}" stroke-width="5"/><path d="M2 -93l26 8l-26 8z" fill="${C.co}"/><path d="M-14 66V52a14 14 0 0 1 28 0V66Z" fill="#a8701f"/>`+occhi(0,-2,12)+bocca(0,18,10,'ride'),
  bib:()=>`<path d="M14 -30L34 -88H56" fill="none" stroke="${C.co}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`+corpo('M-46 -48H46L34 70Q0 80 -34 70Z','#ffb15c','#e07a12')+`<path d="M-46 -48H46L44 -30H-44Z" fill="#fff" opacity=".75"/>`+[[-22,44],[18,52],[24,20],[-28,-14],[30,-12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff" opacity=".8"/>`).join('')+occhi(0,2,12)+bocca(0,24,11,'ride'),
  fio:()=>`<path d="M0 10V84M0 62C-20 40 -38 46 -42 58C-28 74 -12 72 0 66M0 56C20 34 38 40 42 52C28 68 12 66 0 60" fill="${C.ve}" stroke="${C.ve2}" stroke-width="8" stroke-linejoin="round"/>`+Array.from({length:8},(_,i)=>{const a=i*TAU/8;return`<circle cx="${(42*Math.cos(a)).toFixed(1)}" cy="${(-30+42*Math.sin(a)).toFixed(1)}" r="20" fill="${i%2?'#ff6fb1':'#ff93c6'}"/>`}).join('')+`<circle cy="-30" r="34" fill="${C.g}"/>`+occhi(0,-36,11)+bocca(0,-17,10,'ride'),
  gat:()=>`<path d="M48 52C88 48 84 6 66 -4" fill="none" stroke="#d9752a" stroke-width="16" stroke-linecap="round"/>`+corpo('M-46 -30L-52 -80L-20 -58H20L52 -80L46 -30C62 10 60 70 0 72S-62 10 -46 -30Z','#ff9d4a','#d9752a')+`<path d="M-8 -54h16l-8 22z" fill="#d9752a"/>`+occhi(0,-16,14)+`<path d="M-6 4h12l-6 7z" fill="${C.co}"/>`+bocca(0,14,10)+`<path d="M-28 6l-34 -6M-28 13l-34 5M28 6l34 -6M28 13l34 5" stroke="${C.n}" stroke-width="4" stroke-linecap="round"/>`});
-const NOC={u:'Up',d:'Down',p:'Proton',nn:'Neutron',e:'Electron',he:'Helium',nC:'Carbon',nO:'Oxygen',aH:'Hydrogen',aHe:'Helium',aC:'Carbon',aO:'Oxygen',aNa:'Sodium',aCl:'Chlorine',aSi:'Silicon',acq:'Water',sal:'Salt',sab:'Sand',bol:'Bubbles',oss:'Air',ozo:'Ozone',met:'Methane',y:'Light',mar:'Sea',cas:'Castle',bib:'Fizzy drink',fio:'Flower',gat:'Cat',bi:'You'};
-/* che cosa nasce: gli ingredienti e la frase */
-const RIC={p:['u u d','A <b>proton</b>! The <b>gluons</b> keep the three quarks glued together.'],nn:['u d d','A <b>neutron</b>! With protons it will make the heart of atoms.'],
- aH:['p e','A <b>hydrogen</b> atom, the simplest! The electric force keeps the electron close to the proton.'],aHe:['p p nn nn e e','A <b>helium</b> atom, the gas in floating balloons!'],
- nC:['he he he','Three helium nuclei make <b>carbon</b>! It happens inside old stars.'],nO:['nC he','Here is <b>oxygen</b>, the one you breathe. It is born in stars too!'],
- acq:['aH aH aO','<b>Water!</b> A drop is made of billions of billions of these little trios.'],sal:['aNa aCl','<b>Salt!</b> On its own sodium explodes in water, and chlorine is poisonous. Together they season your chips!'],sab:['aSi aO aO','<b>Sand!</b> One silicon and two oxygens make quartz, the most common grain.'],bol:['aC aO aO','<b>Bubbles!</b> It is carbon dioxide: it is in fizzy drinks, and you blow it out when you breathe.'],
- oss:['aO aO','<b>Oxygen to breathe!</b> In the air, oxygens go around in pairs.'],ozo:['aO aO aO','Surprise, <b>ozone</b>! High in the sky it shields us from the Sun’s strongest rays.'],met:['aC aH aH aH aH','Surprise, <b>methane</b>! It is the gas that burns in many cookers.'],
- mar:['acq sal','The <b>sea</b>! One litre holds about six teaspoons of salt.'],cas:['acq sab','A <b>sandcastle</b>! Dry sand would collapse: it is water that holds the grains together.'],bib:['acq bol','A <b>fizzy drink</b>! The bubbles dissolve in the water and then escape.'],fio:['acq bol y','A <b>flower</b>! Plants grow with water, carbon dioxide and light.']};
-const ricetta2=k=>RIC[k][0].split(' '),unione=(K,da)=>{const n=[...K].sort().join();return da.find(k=>ricetta2(k).sort().join()===n)};
-/* i cinque banchi: ingredienti, cose da trovare, sorprese, ricetta in vista o da scoprire */
-const BAN=[
- {n:'Quarks',bg:'#fff4cf',i:['u','d'],r:['p','nn'],g:1,d:['We start with the smallest pieces: the <b>quarks</b>. Put them on the bench as in the recipe, then press <b>Join!</b>','The recipe changes: this time you need <b>two downs</b>.']},
- {n:'Atoms',bg:'#ffe6f0',i:['p','nn','e'],r:['aH','aHe'],g:1,d:['Now an <b>atom</b>: the smallest one has only two pieces.','A bigger one! <b>Two protons, two neutrons and two electrons.</b>']},
- {n:'Star',bg:'#ffd9a0',i:['he','nC'],r:['nC','nO'],g:1,d:['You are inside a <b>star</b>, super hot. Here helium nuclei get squashed together: <b>try it!</b>','Now add <b>one more helium</b> to the carbon.']},
- {n:'Molecules',bg:'#dff3fe',i:['aH','aO','aC','aNa','aCl','aSi'],r:['acq','sal','sab','bol'],b:['oss','ozo','met'],d:['No recipe: <b>mix and discover!</b> There are four surprises to find at the top.']},
- {n:'World',bg:'#e3f7e0',i:['acq','sal','sab','bol','y'],r:['mar','cas','bib','fio'],d:['Last bench: with these you can make a piece of <b>world</b>. What will appear?']}];
-const COSE=['mar','cas','fio','bib','gat','bi','acq','sal','ozo','met'];
-const costruito=k=>{if(!sv.mo.includes(k)){sv.mo.push(k);salva()}};
+const NOC={u:'Up',d:'Down',p:'Protone',nn:'Neutron',e:'Elettrone',he:'Helium',nC:'Carbon',nO:'Oxygen',aH:'Hydrogen',aHe:'Helium',aC:'Carbon',aO:'Oxygen',aNa:'Sodio',aCl:'Cloro',aSi:'Silicio',acq:'Acqua',sal:'Sale',sab:'Sabbia',bol:'Bollicine',oss:'Aria',met:'Metano',y:'Luce',mar:'Mare',cas:'Castello',bib:'Bibita',fio:'Fiore',gat:'Gatto',bi:'You'};
+const COSE=['mar','cas','fio','bib','gat','bi','acq','sal','oss','met'];
+const costruito=(...K)=>{for(const k of K)if(!sv.mo.includes(k))sv.mo.push(k);salva()};
+const orol=t=>(t/60|0)+':'+String(t%60|0).padStart(2,'0');
+/* le sei tappe: gioco, icona, che cosa resta nel mondo, e la scena che spiega (pezzi, risultato, gigante, quando, frase) */
+const TAPPE=[
+ {n:'Quarks',f:colla,i:'p',r:['p','nn'],v:[['u','u','d'],'p','gf','A split second after the Big Bang','Three quarks make a <b>proton</b> or a <b>neutron</b>. The <b>strong force</b> holds them together, with its gluons.','#ffe9d0']},
+ {n:'Nuclei',f:fionda,i:'he',r:['he'],v:[['p','nn','p','nn'],'he','gf','In the first minutes','Here is the <b>helium</b> nucleus! Protons push each other away, but up close the <b>strong force</b> wins and glues them.','#ffe6f0']},
+ {n:'Atoms',f:giostra,i:'aHe',r:['aH','aHe'],v:[['he','e','e'],'aHe','ge','380,000 years later','Nucleus plus electrons: that is an <b>atom</b>! The <b>electric force</b> holds them together: plus attracts minus.','#e6dcfa']},
+ {n:'Stars',f:fornace,i:'st',r:['nC','nO'],v:[['he','he','he'],'nC','gg','More than 100 million years later','<b>Gravity</b> lights the stars. Inside, three helium nuclei make <b>carbon</b>, and then come oxygen and iron.','#ffd9a0']},
+ {n:'Molecules',f:mani,i:'acq',r:['acq','sal','oss','bol','met'],v:[['aH','aO','aH'],'acq','ge','In space and on Earth','Atoms holding on tight: these are <b>molecules</b>. The <b>electric force</b> is at work here too.','#dff3fe']},
+ {n:'Earth',f:vita,i:'te',r:['mar','fio','cas','bib','gat','bi']}];
+/* scintille, orologio e fila delle tappe: uguali in tutti i giochi */
+let SCI=[];
+const botti=(x,y,col,n=16)=>{if(!fermo)for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(.15,.6);SCI.push({x,y,a:v*Math.cos(a),b:v*Math.sin(a),t:1,col,r:rnd(.006,.016)})}};
+const ecco6=(c,q)=>{bar(c,.02,.015,.96,.1,'#ffffff',.05);TAPPE.forEach((t,i)=>{const x=.085+i*.118,si=i<q;if(i)ret(c,[[x-.075,.065],[x-.045,.065]],si||i===q?C.v:'#d9d0e6',.008);if(i===q)cir(c,x,.065,.046,C.g);bb(c,t.i,x,.065,i===q?.085:.075,{al:si?1:i===q?.9:.28})})};
+function via6(J,s){const v=s.vai,d=s.disegna;SCI=[];
+ s.vai=dt=>{J.t+=dt;for(const p of SCI){p.x+=p.a*dt;p.y+=p.b*dt;p.t-=dt*1.6}SCI=SCI.filter(p=>p.t>0);v(dt)};
+ s.disegna=c=>{d(c);for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col);ecco6(c,J.i);scritta(c,orol(J.t),.885*S,.067*S,px(.045),{f:FD})};sc=s}
 async function squadra(){
- const finito=b=>b.r.every(k=>sv.mo.includes(k));let da=BAN.findIndex(b=>!finito(b)),rifa=0;
- if(da<0){rifa=1;sc={bg:'#e3f7e0',disegna(c){['fio','cas','mar','gat'].forEach((k,i)=>bb(c,k,.28+.44*(i%2),.28+.44*(i>>1),.38,{sal:.05}))}};di('You have already built everything! <b>Which bench do you want to start from?</b>');da=await scegli(BAN.map((b,i)=>[b.n,i,'btn alt']))}
- for(let i=da;i<BAN.length;i++){await banco(BAN[i],rifa?[]:BAN[i].r.filter(k=>sv.mo.includes(k)));
-  if(i===2)await storia(C.n,[['When a big star <b>explodes</b>, it scatters its atoms into space. Others too, like sodium and silicon.',(c,t)=>{const q=fermo?.75:Math.min(1,(t%4)/1.8);for(let j=0;j<40;j++)cir(c,(j*.755)%1,(j*.57+.1)%1,.004,'#ffffff');sco(c,.5,.5,.16+.3*q,14,C.a);sco(c,.5,.5,.1+.16*q,14,C.g);BAN[3].i.forEach((k,j)=>{const a=j*TAU/6+.4;bb(c,k,.5+.4*q*Math.cos(a),.5+.4*q*Math.sin(a),.17)})},'Collect the atoms']])}
- await storia('#e3f7e0',[['What about a <b>cat</b>? It is mostly oxygen, carbon and hydrogen: the same atoms as water and flowers!',(c,t)=>{bb(c,'gat',.5,.56,.6,{sal:.04});['aO','aC','aH'].forEach((k,i)=>{const a=(fermo?0:t*.5)+i*TAU/3;bb(c,k,.5+.39*Math.cos(a),.5+.39*Math.sin(a),.17)})},'Meow!'],
-  ['And <b>you</b> too! More than half of your body is water. You are made of quarks, electrons and stardust.',(c,t)=>{sco(c,.5,.5,.47,16,C.g);bb(c,'bi',.5,.53,.62,{sal:.04})},'See your world']]);
- costruito('gat');costruito('bi')}
-async function banco(B,trovate){
- const tr=new Set(trovate),N=B.i.length,fila=N<4,px0=.5,py0=.41,R=.22,posto2=i=>fila?[.5+(i-(N-1)/2)*(N>2?.31:.36),.79]:[.18+.32*(i%3),.725+.155*(i/3|0)],lato=fila?.17:.115,
- cerchio=(i,n)=>n===1?[px0,py0]:[px0+R*.58*Math.cos(-TAU/4+i*TAU/n),py0+R*.58*Math.sin(-TAU/4+i*TAU/n)];
- let P=[],mano=null,fus=0,nato=null,via=0,sug=null,sba=0,su=null,primo=1;
- const manca=()=>B.r.find(k=>!tr.has(k)),
- s={bg:B.bg,vai(dt){for(const[i,q]of P.entries()){if(q===mano)continue;const[x,y]=fus||via?via?[px0+(q.x-px0)*1.5,py0+(q.y-py0)*1.5]:[px0,py0]:cerchio(i,P.length),v=Math.min(1,dt*(via?3:fus?7:11));q.x+=(x-q.x)*v;q.y+=(y-q.y)*v}
-   if(fus&&(fus-=dt)<=0){fus=0;P=[];nato=s.esce;scossa=.35;suona.si();su?.(nato)}
-   if(via&&(via-=dt)<=0){via=0;P=[]}
-   if(!B.g&&!sug&&!nato&&ozio>14)s.aiuto()},
-  disegna(c){/* in alto la ricetta, oppure le ombre delle cose da trovare */
-   bar(c,.04,.02,.92,.15,'#ffffff',.06);const k=B.g?s.oggi:sug;
-   if(k&&!nato){const I=ricetta2(k),d=Math.min(.14,.6/I.length),x0=.5-(I.length*d+.2)/2+d/2,ho=P.map(q=>q.k);I.forEach((q,i)=>{const j=ho.indexOf(q);if(j>=0)ho.splice(j,1);bb(c,q,x0+i*d,.095,d*.98,{al:j>=0?1:.32})});scritta(c,'=',(x0+(I.length-.5)*d+.04)*S,.095*S,px(.07),{f:FD});bb(c,k,x0+(I.length-.5)*d+.15,.095,.14)}
-   else B.r.forEach((q,i)=>{const x=.5+(i-(B.r.length-1)/2)*.2;if(tr.has(q))bb(c,q,x,.095,.14);else{cir(c,x,.095,.058,'#e6dff0');scritta(c,'?',x*S,.095*S,px(.07),{f:FD,col:C.gr})}});
-   if(B.n==='Star'){sco(c,px0,py0,.28+(fermo?0:.008*Math.sin(giro*3)),18,'#ffb84d');sco(c,px0,py0,.25,18,C.g)}
-   cir(c,px0,py0,R,'#ffffff',preme&&mano?C.t:'#e6dff0',.012);
-   if(!P.length&&!nato&&!mano)for(let i=0;i<3;i++){const[x,y]=cerchio(i,3);c.setLineDash([S*.015,S*.02]);cir(c,x,y,.05,null,'#c9bddb',.007);c.setLineDash([])}
-   bar(c,.02,.665,.96,.325,'#ffffff',.06);B.i.forEach((q,i)=>{const[x,y]=posto2(i);if(q==='nC'&&!tr.has('nC')){cir(c,x,y,.07,'#e6dff0');scritta(c,'?',x*S,y*S,px(.07),{f:FD,col:C.gr});return}bb(c,q,x,y,lato);if(fila)scritta(c,NOC[q],x*S,(y+.135)*S,px(.04));else scritta(c,NOC[q],x*S,(y+.078)*S,px(.036))});
-   for(const q of P)if(q!==mano)bb(c,q.k,q.x,q.y,P.length>4?.145:.17,{al:via?Math.min(1,via*2):1,gira:via?giro*5:0});
-   if(fus)for(let i=0;i<8;i++){const a=i*TAU/8+giro*4,r=.1+fus*.2;cir(c,px0+r*Math.cos(a),py0+r*Math.sin(a),.012,C.g)}
-   if(nato){sco(c,px0,py0,.23+(fermo?0:.012*Math.sin(giro*3)),16,C.g);bb(c,nato,px0,py0,.36,{sal:.05});if(nato==='p'||nato==='nn')bb(c,'g',.83,.42,.2,{sal:.06})}
-   if(mano)bb(c,mano.k,mano.x,mano.y,.19)},
-  metti(k,x,y){if(fus||via||nato||k==='nC'&&!tr.has('nC'))return null;if(P.length>=6){suona.no();di('The bench is full! Press <b>Join!</b> or tap a piece to take it away.');return null}const q={k,x,y};P.push(q);nota(300+P.length*70,.12);return q},
-  togli(q){P=P.filter(o=>o!==q);suona.tic()},
-  tocca(x,y){mano=null;if(fus||via||nato)return;const j=vicino(P.map(q=>[q.x,q.y]),x,y,.085);if(j>=0&&y<.65){mano=P[j];mano.su=1;mano.x0=x;mano.y0=y;return}
-   if(y<.66)return;const i=B.i.map((_,i)=>posto2(i)).findIndex(([a,b])=>fila?Math.abs(x-a)<.15:Math.abs(x-a)<.16&&Math.abs(y-b-.02)<.078);if(i<0)return;mano=s.metti(B.i[i],...posto2(i));if(mano){mano.x0=x;mano.y0=y}},
-  muovi(x,y,g){if(g&&mano){mano.x=x;mano.y=y;if(Math.hypot(x-mano.x0,y-mano.y0)>.04)mano.mosso=1}},
-  /* un tocco sullo scaffale manda il pezzo sul banco, un tocco sul banco lo rimette via. Chi trascina lo lascia dove vuole */
-  lascia(x,y){const q=mano;mano=null;if(!q)return;if(q.su?!q.mosso||y>.65:q.mosso&&y>.65)s.togli(q);q.su=q.mosso=0},
-  aiuto(){if(!B.g&&!nato)sug=manca()},
-  get scelta(){const k=B.g?s.oggi:sug;return k&&unione(P.map(q=>q.k),[k])?0:null},
-  qui(){const k=B.g?s.oggi:sug;if(!k||fus||via||nato||mano)return null;const I=ricetta2(k);for(const q of P){const j=I.indexOf(q.k);if(j<0)return[q.x,q.y,true];I.splice(j,1)}if(!I.length)return null;const[x,y]=posto2(B.i.indexOf(I[0]));return[x,y,B.g&&primo]},
-  unisci(){if(fus||via||nato)return;if(P.length<2){suona.no();return di('Put at least <b>two pieces</b> on the bench. Tap them, or drag them.')}
-   const K=P.map(q=>q.k),k=unione(K,B.g?[s.oggi]:[...B.r,...B.b||[]]);if(k){s.esce=k;fus=.55;return}
-   via=.6;suona.no();scossa=.3;sba++;if(B.g)return di('<b>Boing!</b> Look at the recipe at the top and try again.');if(sba>2)sug=manca();
-   di(sug?'<b>Boing!</b> Here is a clue: look at the recipe at the top.':sba%2?'<b>Boing!</b> These don’t want to stick together. Try another mix!':'<b>Poof!</b> Nothing happened. Change a piece and try again.')}};
- for(let giro2=0;;giro2++){const k=manca();if(!k)break;s.oggi=k;P=[];nato=sug=null;mano=null;sc=s;pallini(tr.size,B.r.length);if(B.g)di(B.d[B.r.indexOf(k)]);else di(giro2?`${B.r.length-tr.size===1?'<b>One</b>':`<b>${B.r.length-tr.size}</b>`} more to find. What else can you make?`:B.d[0]);
-  ctl.replaceChildren(tasto('Join!','btn',()=>s.unisci()),...B.i.map(q=>tastiera('Add: '+NOC[q],()=>s.metti(q,px0,.6))));
-  const n=await new Promise(r=>su=r);su=null;primo=0;const gia=tr.has(n);costruito(n);if(B.r.includes(n)){tr.add(n);sba=0}pallini(tr.size,B.r.length);di(gia?`<b>${NOC[n]}</b> again! You already have this one. Try changing a piece.`:RIC[n][1]);await avanti(manca()?'One more!':'Next')}
-}
+ const J={t:0,i:0};let da=sv.mo.includes('bi')?-1:TAPPE.findIndex(t=>!t.r.every(k=>sv.mo.includes(k)));const tutta=da<1;
+ if(da<0){sc={bg:'#e3f7e0',disegna(c){['fio','cas','mar','gat'].forEach((k,i)=>bb(c,k,.28+.44*(i%2),.28+.44*(i>>1),.38,{sal:.05}))}};di('You have already built the world! '+(sv.mr?`The record is <b>${orol(sv.mr)}</b>: can you beat it?`:'Do it again <b>against the clock</b>, or pick a stage.'));
+  da=await scegli([['Beat the clock',-1],...TAPPE.map((t,i)=>[t.n,i,'btn alt'])]);if(da>=0){J.i=da;await TAPPE[da].f(J);if(TAPPE[da].v)await spiega(J,'Done!');return}da=0}
+ for(J.i=da;J.i<6;J.i++){const T=TAPPE[J.i];ctl.replaceChildren();await T.f(J);costruito(...T.r);if(T.v)await spiega(J,['Make a nucleus','Make an atom','Light a star','Join the atoms','Make the Earth'][J.i])}
+ const rec=tutta&&(!sv.mr||J.t<sv.mr);if(rec){sv.mr=J.t;salva()}suona.gloria();
+ await storia('#e3f7e0',[[`And here <b>you</b> are! Inside you are water, atoms, nuclei and quarks: <b>everything you built</b>.${tutta?` Time: <b>${orol(J.t)}</b>${rec?', that is your record!':'.'}`:''}`,
+  (c,t)=>{sco(c,.5,.5,.3,16,C.g);bb(c,'bi',.5,.5,.46,{sal:.04});['u','p','nC','aC','acq','fio'].forEach((k,i)=>{const a=(fermo?0:t*.35)+i*TAU/6-TAU/4;bb(c,k,.5+.39*Math.cos(a),.5+.39*Math.sin(a),.17)})},'See your world']])}
+/* dopo ogni gioco: i pezzi volano al centro e diventano la cosa nuova, con accanto il gigante che li tiene insieme */
+async function spiega(J,b){const[P,k,g,w,t,bg]=TAPPE[J.i].v;suona.gloria();
+ await storia(bg,[[t,(c,u)=>{const q=fermo?9:u%3.6,m=Math.min(1,Math.max(0,q-.5)/.7),r=.23*(1-m*m);if(q>1.2||fermo){sco(c,.36,.52,.27+(fermo?0:.01*Math.sin(giro*4)),16,C.g);bb(c,k,.36,.52,.42,{sal:.03});scritta(c,NOC[k],.36*S,.8*S,px(.06),{f:FD})}else P.forEach((p,i)=>{const a=i*TAU/P.length-TAU/4;bb(c,p,.36+r*Math.cos(a),.52+r*Math.sin(a),.2)});
+  bb(c,g,.83,.6,.27,{sal:.04});etic(c,{gf:'Strong force',ge:'Electric force',gg:'Gravity'}[g],.8,.77);etic(c,w,.5,.91,{d:.042});ecco6(c,J.i+1)},b]])}
+const rimb=(q,g=.07)=>{if(q.x<g||q.x>1-g){q.vx=Math.abs(q.vx)*(q.x<g?1:-1);q.x=Math.max(g,Math.min(1-g,q.x))}if(q.y<.3||q.y>1-g){q.vy=Math.abs(q.vy)*(q.y<.3?1:-1);q.y=Math.max(.3,Math.min(1-g,q.y))}},
+corri=(q,dt)=>{q.x+=q.vx*dt;q.y+=q.vy*dt;rimb(q)},lancio=(v,a=rnd(0,TAU))=>({vx:v*Math.cos(a),vy:v*Math.sin(a)}),
+lampo=(c,q)=>{const a=Math.atan2(q.vy,q.vx),l=Math.hypot(q.vx,q.vy)*.22;ret(c,[[q.x-l*Math.cos(a),q.y-l*Math.sin(a)],[q.x,q.y]],'#fff2a8',.03);sco(c,q.x,q.y,.052,9,C.g);sco(c,q.x,q.y,.028,9,'#ffffff')};
+
+/* 1. sei un gluone, la colla: acchiappa i tre quark giusti, i lampi di calore li staccano */
+async function colla(J){
+ const R=['uudp','uddn','uudp','uddn'].map(r=>[[...r.slice(0,3)],r[3]==='p'?'p':'nn']);let x=.5,y=.62,mx=x,my=y,H=[],n=0,sal=0,su=null,bo=0;
+ const manca=k=>R[n]?R[n][0].filter(q=>q===k).length>H.filter(q=>q===k).length:false,
+ Q=Array.from({length:8},(_,i)=>({k:'ud'[i%2],x:rnd(.1,.9),y:i%4<2?.34:.9,...lancio(.2)})),L=Array.from({length:3},(_,i)=>({x:.12+i*.38,y:.31,...lancio(.34,rnd(.6,2.5))})),FAT=[];
+ const s={get bg(){return['#ff9b70','#ffb58a','#ffcfa8','#ffe2c6','#ffe9d0'][n]},vai(dt){x+=(mx-x)*Math.min(1,dt*10);y+=(my-y)*Math.min(1,dt*10);sal-=dt;bo-=dt;if(!su)return;
+   for(const q of Q){corri(q,dt);const dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy);if(manca(q.k)){if(d<.17){q.x+=dx*dt*4;q.y+=dy*dt*4}if(d<.1){H.push(q.k);nota(330+H.length*130,.16);botti(q.x,q.y,q.k==='u'?C.co:C.t,9);q.x=x<.5?.9:.1;q.y=rnd(.35,.9)}}
+    else if(d<.12){const v=Math.hypot(q.vx,q.vy);q.vx=-dx/(d||1)*v;q.vy=-dy/(d||1)*v;q.x=x-dx/(d||1)*.125;q.y=y-dy/(d||1)*.125;if(bo<0){bo=.5;nota(240,.1,{a:170})}}}
+   if(H.length===3){FAT.push(R[n][1]);n++;H=[];sal=1.3;L.length=3-(n>>1);L.forEach(l=>{l.vx*=.85;l.vy*=.85});suona.si();scossa=.25;botti(x,y,C.g,26);pallini(n,4);di(['','A <b>proton</b>! It is cooling: the flashes slow down. Now make a <b>neutron</b>, one up and two downs.','A <b>neutron</b>! One more <b>proton</b>, faster!','Almost there: the last <b>neutron</b>.','Four pieces ready!'][n]);if(n===4){const f=su;su=null;f()}return}
+   for(const l of L){corri(l,dt);if(H.length&&sal<0&&Math.hypot(l.x-x,l.y-y)<.1){const k=H.pop();sal=1.3;scossa=.4;nota(900,.25,{a:200,t:'square',v:.07});botti(x,y,'#ffffff',14);const q=Q.find(q=>q.k===k);q.x=x;q.y=Math.max(.32,y-.16);di('<b>Zap!</b> A flash of heat knocked a quark off. <b>Dodge the flashes!</b>')}}},
+  disegna(c){bar(c,.2,.135,.6,.125,'#ffffff',.06);const ho=[...H];R[Math.min(n,3)][0].forEach((k,i)=>{const j=ho.indexOf(k);if(j>=0)ho.splice(j,1);bb(c,k,.29+i*.115,.197,.11,{al:j>=0||n>3?1:.3})});scritta(c,'=',.61*S,.197*S,px(.06),{f:FD});bb(c,R[Math.min(n,3)][1],.71,.197,.115);
+   FAT.forEach((k,i)=>bb(c,k,.07+i*.085,.95,.09));for(const q of Q)bb(c,q.k,q.x,q.y,manca(q.k)?.145:.11,{al:manca(q.k)?1:.55});L.forEach(l=>lampo(c,l));
+   cir(c,x,y,.105,sal>0&&(giro*8|0)%2?'#ffffffaa':'#ffffff66',C.ve2,.007);const p=H.map((_,i)=>{const a=(fermo?0:giro*2.2)+i*TAU/3;return[x+.075*Math.cos(a),y+.075*Math.sin(a)]});p.forEach(a=>mol(c,[x,y],a,.012));bb(c,'g',x,y,.1);H.forEach((k,i)=>bb(c,k,...p[i],.11))},
+  tocca(a,b){s.muovi(a,b)},muovi(a,b){mx=Math.max(.07,Math.min(.93,a));my=Math.max(.3,Math.min(.93,b))},freccia(a,b){s.muovi(mx+a*.13,my+b*.13)},
+  qui(){const q=su&&Q.filter(q=>manca(q.k)).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0];return q?[q.x,q.y,!n&&!H.length]:null}};
+ pallini(0,4);di('You are a <b>gluon</b>, the glue of quarks! <b>Move</b> and catch two ups and a down. Dodge the flashes!');via6(J,s);await new Promise(r=>su=r);await att(.9)}
+
+/* 2. la fionda: i protoni si respingono, per incollarli bisogna tirarli fortissimo */
+async function fionda(J){
+ let n=0,N=['p'],po=0,car=0,ax=.5,ay=.3,V=null,t=0,su=null,deb=0,ok=0;const F=['nn','p','nn'],bx=()=>ok?.5:.5+.27*Math.sin(t*(n<3?1.05:1.6)),BY=.4,k=()=>F[n%3],
+ spara=q=>{if(!su||V||ok)return;const a=Math.atan2(ay-.86,ax-.5),v=.45+1.15*q;V={x:.5,y:.86,q,k:k(),vx:v*Math.cos(a),vy:v*Math.sin(a)};nota(260,.25,{a:300+q*600,v:.16})},
+ s={bg:'#ffe6f0',vai(dt){t+=dt*(aiu>0?.5:1);if(ok>0&&(ok-=dt)<=0){ok=0;N=['p']}if(car&&!V)po=Math.min(1,po+dt*1.5);if(!V)return;V.x+=V.vx*dt;V.y+=V.vy*dt;const dx=V.x-bx(),dy=V.y-BY,d=Math.hypot(dx,dy);
+   if(V.k==='p'&&V.q<.6&&d<.23&&!V.via){V.via=1;const v=.7;V.vx=dx/d*v;V.vy=dy/d*v;deb++;nota(420,.3,{a:140,v:.14});di('<b>Boing!</b> Two protons push each other away. <b>Hold for longer</b> and launch really hard!')}
+   else if(d<.125&&!V.via){N.push(V.k);V=null;n++;scossa=.3;nota(300+n*80,.2);botti(bx(),BY,C.g,20);pallini(n,6);if(n%3===0){suona.si();ok=1.1;if(n===6){ok=9;const f=su;su=null;f()}else di('A <b>helium</b> nucleus! Now another one, but it moves faster.')}else di(k()==='p'?'Now a <b>proton</b>: they push apart! Hold until the bar is <b>green</b>, then let go.':'<b>Glued!</b> The strong force won. Now another <b>neutron</b>.')}
+   else if(V.x<-.1||V.x>1.1||V.y<-.1||V.y>1.15){if(!V.via)nota(200,.12);V=null}},
+  disegna(c){const x=bx(),r=N.length>3?.09:N.length>1?.062:0;cir(c,x,BY,.16,'#ffffff','#f5b8d2',.008);if(N.length===4&&ok){sco(c,x,BY,.19,14,C.g);bb(c,'he',x,BY,.28)}else N.forEach((q,i)=>{const a=i*TAU/N.length+(fermo?0:t);bb(c,q,x+r*Math.cos(a),BY+r*Math.sin(a),.16)});
+   if(!ok&&k()==='p')for(let i=0;i<3;i++){const q=fermo?i/3:(t*.7+i/3)%1;c.globalAlpha=1-q;cir(c,x,BY,.16+q*.09,null,C.co,.008);c.globalAlpha=1}
+   if(V)bb(c,V.k,V.x,V.y,.15,{gira:V.via?giro*8:0});else if(!ok&&su){const a=Math.atan2(ay-.86,ax-.5);ret(c,[[.5,.86],[.5+.36*Math.cos(a),.86+.36*Math.sin(a)]],C.v,.009,[.004,.028]);const z=.05*po;ret(c,[[.39,.83],[.5-z*Math.cos(a)*1.4,.86-z*Math.sin(a)*1.4],[.61,.83]],C.n,.016);bb(c,k(),.5-z*Math.cos(a)*1.4,.86-z*Math.sin(a)*1.4,.16)}
+   bar(c,.72,.9,.22,.045,'#ffffff');bar(c,.72,.9,.22*Math.max(.02,po),.045,po>=.6?C.ve:C.co);scritta(c,'Power',.83*S,.865*S,px(.04));etic(c,NOC[k()],.17,.92)},
+  tocca(a,b){if(V||!su)return;car=1;po=0;s.muovi(a,b,1)},muovi(a,b,g){if(!g&&car)return;ax=a;ay=Math.min(b,.74)},lascia(){if(!car)return;car=0;spara(deb>1?Math.max(po,.75):po);po=0},freccia(a){ax=Math.max(.05,Math.min(.95,ax+a*.07));ay=BY},
+  qui:()=>su&&!V&&!ok&&!car?[bx(),BY,!n]:null,carica:()=>po,mira2(){const q=t;t+=.42*(aiu>0?.5:1);const x=bx();t=q;return[x,BY]}};
+ pallini(0,6);di('The proton wants friends. <b>Press and hold</b> towards it to load the slingshot, then <b>let go</b>!');ctl.replaceChildren(tastiera('Launch',()=>spara(1)));via6(J,s);await new Promise(r=>su=r);await att(1)}
+
+/* 3. la giostra: si fa girare l'elettrone attorno al nucleo finché resta agganciato */
+async function giostra(J){
+ const G=[['p',1,'aH'],['p',1,'aH'],['he',2,'aHe']],cx=.5,cy=.62;let g=0,H=0,x=.82,y=.4,mx=x,my=y,an=0,su=null,sal=0,ok=0,vw=0;
+ const L=[0,1,2].map(i=>({x:.1+i*.4,y:.95,...lancio(.36,rnd(3.6,5.8))})),GIRI=1.5*TAU,tot=()=>g+(g>2?1:H),nuovo=()=>{x=mx=g%2?.15:.85;y=my=.4;an=0};
+ const s={bg:'#e6dcfa',vai(dt){sal-=dt;if(ok>0&&(ok-=dt)<=0){ok=0;g++;H=0;if(g>2){const f=su;su=null;return f()}nuovo();di(g>1?'Now helium: it needs <b>two electrons</b>.':'Come on, spin the next <b>electron</b>!')}for(const l of L)corri(l,dt*(g>1?.75:1));if(ok||!su)return;
+   const a0=Math.atan2(y-cy,x-cx);x+=(mx-x)*Math.min(1,dt*12);y+=(my-y)*Math.min(1,dt*12);const r=Math.hypot(x-cx,y-cy);if(r>.07&&r<.45){const a1=Math.atan2(y-cy,x-cx),d=Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0));if(Math.sign(d)!==Math.sign(an)&&Math.abs(d)>.01)an*=.97;an+=d;vw=d}
+   if(Math.abs(an)>=GIRI){H++;nota(500+tot()*110,.25);botti(x,y,C.t,18);pallini(Math.min(4,tot()),4);if(H===G[g][1]){ok=2;suona.si();scossa=.25;di(['<b>Hydrogen</b>, the simplest atom! Now the flashes go right past it.','Another! Almost all atoms in the universe are <b>hydrogen</b>.','<b>Helium!</b> Now light is free to run.'][g]);}else{nuovo();di('One is hooked. <b>One more!</b>')}return}
+   if(sal<0)for(const l of L)if(Math.hypot(l.x-x,l.y-y)<.085){sal=1.2;scossa=.35;an*=.4;nota(900,.25,{a:200,t:'square',v:.07});botti(x,y,'#ffffff',14);di('<b>Zap!</b> A flash scared it off. Keep spinning and <b>dodge them</b>!');break}},
+  disegna(c){const[k,m,f]=G[Math.min(g,2)];cir(c,cx,cy,.26,'#ffffff99');ret(c,Array.from({length:49},(_,i)=>[cx+.26*Math.cos(i*TAU/48),cy+.26*Math.sin(i*TAU/48)]),'#b59cf0',.01,[.004,.03]);
+   const q=Math.min(1,Math.abs(an)/GIRI);if(q>.02&&!ok){const a=Math.atan2(y-cy,x-cx),d=Math.sign(an);ret(c,Array.from({length:40},(_,i)=>{const b=a-d*i/39*q*TAU*.98;return[cx+.26*Math.cos(b),cy+.26*Math.sin(b)]}),C.t,.026)}
+   if(ok){sco(c,cx,cy,.3,16,C.g);bb(c,f,cx,cy,.5,{sal:.03})}else{bb(c,k,cx,cy,.2,{sal:.02});for(let i=0;i<H;i++){const a=giro*3+i*Math.PI;bb(c,'e',cx+.17*Math.cos(a),cy+.17*Math.sin(a),.11)}if(su){ret(c,[[cx,cy],[x,y]],'#ffcb2e',.006,[.003,.02]);c.globalAlpha=sal>0&&(giro*8|0)%2?.5:1;bb(c,'e',x,y,.15);c.globalAlpha=1}}
+   for(const l of L)lampo(c,l);etic(c,`${H} of ${m}`,.5,.2)},
+  tocca(a,b){s.muovi(a,b)},muovi(a,b){mx=Math.max(.06,Math.min(.94,a));my=Math.max(.2,Math.min(.95,b))},freccia(a,b){const t=Math.atan2(my-cy,mx-cx)+(a||b)*.6;s.muovi(cx+.26*Math.cos(t),cy+.26*Math.sin(t))},
+  qui(){if(ok||!su)return null;const a=Math.atan2(y-cy,x-cx)+(an<0?-.9:.9);return[cx+.26*Math.cos(a),cy+.26*Math.sin(a),!g&&Math.abs(an)<GIRI*.6]}};
+ pallini(0,4);di('It is cooler now. <b>Spin the electron</b> around the proton, like a merry-go-round, until it hooks on!');ctl.replaceChildren();via6(J,s);await new Promise(r=>su=r)}
+
+/* 4. la stella: la gravità raduna il gas, poi si tiene la stella nella fascia verde, poi crolla ed esplode */
+async function fornace(J){
+ const GAS=Array.from({length:60},()=>({x:rnd(.04,.96),y:rnd(.2,.96),vx:rnd(-.04,.04),vy:rnd(-.04,.04)}));let gx=.5,gy=.58,m=0,su=null;
+ const a={bg:'#2a1046',vai(dt){for(const p of GAS){if(p.si)continue;const dx=gx-p.x,dy=gy-p.y,d=Math.hypot(dx,dy)+.02;if(preme&&su){const f=(.5+m*.012)/Math.max(.25,d);p.vx+=dx/d*f*dt;p.vy+=dy/d*f*dt;if(d<.05+m*.0015){p.si=1;m++;if(m%4===0)nota(160+m*7,.1,{v:.09})}}p.vx*=1-dt*1.2;p.vy*=1-dt*1.2;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<.03||p.x>.97)p.vx*=-1;if(p.y<.14||p.y>.97)p.vy*=-1}
+   motore(preme&&su?60+m*2:null,.04);if(m>=48&&su){const f=su;su=null;motore(null);f()}},
+  disegna(c){for(const p of GAS)if(!p.si)cir(c,p.x,p.y,.011,'#ffb3dc');if(preme)for(let i=0;i<3;i++){const q=fermo?i/3:1-(giro*.9+i/3)%1;c.globalAlpha=.5*(1-q);cir(c,gx,gy,.08+q*.35,null,'#9fb0ff',.008);c.globalAlpha=1}cir(c,gx,gy,.03+m*.0025,['#8f3f9a','#c4508f','#f07a5a','#ffab3d'][Math.min(3,m/13|0)]);bb(c,'gg',gx,gy,.14)},
+  tocca(x,y){a.muovi(x,y,1)},muovi(x,y,g){if(g){gx=Math.max(.2,Math.min(.8,x));gy=Math.max(.35,Math.min(.78,y))}},qui:()=>su&&!preme?[gx,gy,m<4]:null};
+ pallini(0,5);di('Dark, and gas everywhere. Now you are <b>gravity</b>: <b>press and hold</b> to gather the gas!');via6(J,a);await new Promise(r=>{su=r;pulsante('Press and hold')});
+ suona.gloria();scossa=.7;pallini(1,5);let r=.3,v=0,n=0,co=0,t=0;const Z=[[.23,.31],[.17,.25],[.12,.19]],E=['nC','nO','aFe'],O=[.5,.58];
+ const b={bg:'#2a1046',vai(dt){t+=dt;v+=(preme?-.62:.46)*dt;v*=1-dt*1.6;r+=v*dt;if(r<.1){r=.1;v=.02}if(r>.37){r=.37;v=-.02}if(n>2||!su)return;const si=r>Z[n][0]&&r<Z[n][1];b.si=si;if(si){co+=dt/(aiu>0?1.3:2);if((co*8|0)>((co-dt/2)*8|0))nota(300+co*400+n*80,.07,{v:.06})}motore(si?120+co*140:60,.03);
+   if(co>=1){co=0;suona.si();botti(...O,C.g,26);scossa=.3;n++;pallini(1+n,5);if(n>2){motore(null);const f=su;su=null;f()}else di(n===1?'<b>Carbon!</b> Oxygen needs even more heat: <b>squeeze harder</b>.':'<b>Oxygen!</b> One last effort: <b>iron</b>. Squeeze really hard!')}},
+  disegna(c){const q=Z[Math.min(n,2)],e=Math.sin(giro*9)*.004*(fermo?0:1);sco(c,...O,r+.05+e,18,'#ff9d2e');cir(c,...O,r+e,r<.19?'#fff6cf':r<.25?'#ffe14d':'#ffc02e');cir(c,...O,(q[0]+q[1])/2,null,b.si?'#3fd46a':'#3fd46a88',q[1]-q[0]);
+   bb(c,E[Math.min(n,2)],...O,.2,{al:.35+.65*Math.min(1,co)});bar(c,.2,.135,.6,.05,'#ffffff44');bar(c,.2,.135,.6*Math.max(.04,co),.05,C.ve);E.forEach((k,i)=>{if(i<n)bb(c,k,.14,.4+i*.17,.13)});etic(c,preme?'Gravity squeezes':'Heat pushes back',.5,.95)},
+  muovi(){},tocca(){},giusto:()=>r>(Z[n]?.[0]+Z[n]?.[1])/2};
+ di('It lights up! <b>Press</b> to squeeze, <b>let go</b> to swell. Keep the star’s edge in the <b>green band</b>!');via6(J,b);await new Promise(f=>{su=f;pulsante('Squeeze')});
+ let k=0,bu=0,fl=0;const V=['aC','aO','aNa','aCl','aFe','aSi','aC','aO'];
+ const z={bg:'#2a1046',vai(dt){if(bu){bu+=dt;fl=Math.max(0,fl-dt*2)}if(bu>2.4&&su){const f=su;su=null;f()}},colpo(){if(bu||!su)return;k++;scossa=.25;nota(200-k*14,.14,{a:70,v:.2});if(k>6){bu=.01;fl=1;scossa=1;fruscio(1.2,6000,70,.6);nota(120,.9,{a:28,t:'sine',v:.6});botti(...O,C.g,40);botti(...O,C.co,40);pallini(5,5);di('<b>BOOM!</b> The star explodes and scatters its atoms through space.');ctl.replaceChildren()}},
+  disegna(c){if(!bu){const q=.16-k*.016;sco(c,...O,q+.05,18,'#ff6a3d');cir(c,...O,q,'#fff6cf');bb(c,'aFe',...O,q*1.5);return}const q=1-Math.exp(-bu*1.6);c.globalAlpha=Math.max(.15,1-bu*.4);sco(c,...O,.1+.6*q,22,'#ff6a3d');sco(c,...O,.1+.42*q,22,C.g);c.globalAlpha=1;V.forEach((a,i)=>{const t=i*TAU/8+.3;bb(c,a,O[0]+.38*q*Math.cos(t),O[1]+.34*q*Math.sin(t),.17,{gira:fermo?0:bu*(i%2?1:-1)*.5})});if(fl&&!fermo){c.globalAlpha=fl;c.fillStyle='#ffffff';c.fillRect(0,0,S,S);c.globalAlpha=1}},
+  tocca(){z.colpo()},qui:()=>bu||!su?null:[...O,true]};
+ preme=false;di('With iron the fire goes out and gravity wins. <b>Tap, tap, tap</b>: the star collapses!');via6(J,z);await new Promise(f=>{su=f;ctl.replaceChildren(tasto('Crush!','btn',()=>z.colpo()))});await att(.6)}
+
+/* 5. le mani degli atomi: quello al centro gira, si lancia l'altro quando una mano libera è in basso */
+const MANI=[{k:'acq',c:'aO',a:'aH',s:[0,104.5],w:1.5,t:'<b>Water!</b> Two hydrogens holding hands with an oxygen.'},{k:'sal',c:'aCl',a:'aNa',s:[0],w:-1.8,t:'<b>Salt!</b> Sodium gives chlorine an electron, and they attract.'},{k:'oss',c:'aO',a:'aO',s:[0],d:1,w:2,t:'<b>Oxygen to breathe!</b> They hold both hands.'},{k:'bol',c:'aC',a:'aO',s:[0,180],d:1,w:-1.9,t:'<b>Bubbles!</b> It is the carbon dioxide in fizzy drinks.'},{k:'met',c:'aC',a:'aH',s:[0,90,180,270],w:1.9,t:'<b>Methane!</b> Carbon has four whole hands.'}];
+async function mani(J){
+ let n=0,M=MANI[0],P=[],an=1,V=null,su=null,ok=0,fer=0;const CX=.5,CY=.47,D=.21,giu=TAU/4,br=(c,x,y,a,r0,r1,d,col)=>{for(const o of d?[-.022,.022]:[0]){const X=-Math.sin(a)*o,Y=Math.cos(a)*o;ret(c,[[x+r0*Math.cos(a)+X,y+r0*Math.sin(a)+Y],[x+r1*Math.cos(a)+X,y+r1*Math.sin(a)+Y]],col,.018);cir(c,x+r1*Math.cos(a)+X,y+r1*Math.sin(a)+Y,.019,C.g,C.n,.005)}},
+ ang=i=>an+M.s[i]*Math.PI/180,libera2=m=>M.s.findIndex((_,i)=>!P.includes(i)&&gap(((ang(i)%TAU)+TAU)%TAU,giu)<m),
+ s={get bg(){return'#dff3fe'},vai(dt){fer=Math.max(0,fer-dt);an+=M.w*dt*(aiu>0?.45:1)*(ok?.4:fer?0:1);if(ok>0&&(ok-=dt)<=0){ok=0;n++;if(n>4){const f=su;su=null;f();return}M=MANI[n];P=[];an=n;di('Now '+['','<b>salt</b>: just one hand.','the <b>oxygen in the air</b>: double hands!','<b>bubbles</b>: double hands, twice.','<b>methane</b>: four hands to fill!'][n])}
+   if(!V)return;V.x+=V.vx*dt;V.y+=V.vy*dt;if(V.via){V.vy+=dt*1.6;if(V.y>1.15||V.x<-.15||V.x>1.15)V=null;return}
+   if(V.y<=CY+D){const i=libera2(.52);if(i<0){V.via=1;V.vx=rnd(.5,.9)*(Math.random()<.5?-1:1);V.vy=.3;scossa=.15;nota(300,.22,{a:130,v:.15});di('<b>Boing!</b> No free hand there. Wait until one is <b>at the bottom</b>.');return}
+    P.push(i);V=null;fer=.12;nota(440+P.length*120,.18);botti(CX,CY+D,C.g,14);scossa=.12;if(P.length===M.s.length){ok=2;costruito(M.k);suona.si();botti(CX,CY,C.v,26);pallini(n+1,5);di(M.t)}}},
+  lancia(){if(ok||V||!su)return;V={x:CX,y:.86,vx:0,vy:-1.7};nota(380,.12,{a:700,v:.12})},
+  disegna(c){if(ok&&ok<1.55){sco(c,CX,.52,.33,16,C.g);bb(c,M.k,CX,.52,.52,{sal:.04});return}cir(c,CX,CY,.31,'#ffffff');const f=giu;ret(c,Array.from({length:13},(_,i)=>{const a=f-.52+i*1.04/12;return[CX+.31*Math.cos(a),CY+.31*Math.sin(a)]}),libera2(.52)>=0?C.ve:'#b9dcee',.024);
+   M.s.forEach((_,i)=>{const a=ang(i);if(P.includes(i)){br(c,CX,CY,a,.06,.13,M.d,C.n);bb(c,M.a,CX+D*Math.cos(a),CY+D*Math.sin(a),.2)}else br(c,CX,CY,a,.06,.17,M.d,C.n)});bb(c,M.c,CX,CY,.27);
+   const q=V||{x:CX,y:.88};if(!ok){if(!V?.via)br(c,q.x,q.y,-giu,.05,.105,M.d,C.n);bb(c,M.a,q.x,q.y,.2,{gira:V?.via?giro*7:0})}etic(c,NOC[M.k],.17,.2)},
+  tocca(){s.lancia()},ora:()=>{const t=(.86-CY-D)/1.7,o=an;an+=M.w*t*(aiu>0?.45:1);const i=libera2(.36);an=o;return i>=0&&!V&&!ok}};
+ pallini(0,5);di('Atoms have <b>hands</b>! <b>Tap</b> to launch the hydrogen when one of oxygen’s hands reaches the bottom.');via6(J,s);await new Promise(r=>{su=r;ctl.replaceChildren(tasto('Launch!','btn',()=>s.lancia()))})}
+
+/* 6. la Terra: pioggia, fiori, e poi arrivano gli altri */
+async function vita(J){
+ let nx=.3,mx=.3,ac2=0,fase=0,t=0,su=null;const G=[],F=[],PO=[[.12,.62],[.3,.56],[.7,.57],[.88,.63],[.1,.84],[.9,.86]],RA=[];
+ const s={get bg(){return fase?'#9fe0ff':'#c3cfe0'},vai(dt){t+=dt;nx+=(mx-nx)*Math.min(1,dt*9);if(!fase&&preme&&su){if(Math.random()<dt*34)G.push({x:nx+rnd(-.1,.1),y:.36});ac2=Math.min(1,ac2+dt*.21);if(Math.random()<dt*9)nota(rnd(700,1100),.06,{v:.05});if(ac2>=1){fase=1;t=0;suona.si();pallini(1,3);ctl.replaceChildren(tastiera('A flower',()=>s.fiore(.5,.6)));di('Here is the <b>sea</b>! Water, air and sunlight: <b>tap the land</b> and make flowers grow.')}}
+   for(const g of G)g.y+=dt*1.1;while(G[0]?.y>.8)G.shift();for(const f of F)f.t=Math.min(1,f.t+dt*2.4);
+   if(fase===2&&t>3.4&&su){const f=su;su=null;f()}},
+  fiore(x,y){if(fase!==1)return;const L=PO.filter(p=>!F.some(f=>f.p===p)),i=vicino(L,x,y,9);if(i<0)return;F.push({p:L[i],t:0});nota(440+F.length*90,.2);botti(...L[i],'#ff93c6',14);if(F.length===6){fase=2;t=0;pallini(3,3);suona.gloria();ctl.replaceChildren();di('Someone is here! The <b>cat</b> is made of the same atoms too: oxygen, carbon, hydrogen.')}else if(F.length===3)pallini(2,3)},
+  disegna(c){if(fase){sco(c,.85,.24,.1+(fermo?0:.005*Math.sin(giro*3)),14,C.g);if(fase===1&&F.length)for(const f of F)if(f.t<1)ret(c,[[.85,.24],f.p],'#fff2a8',.012)}
+   c.fillStyle=fase?'#63d471':'#b08d68';c.beginPath();c.ellipse(S*.5,S*1.02,S*.85,S*.52,0,0,TAU);c.fill();c.fillStyle=fase?'#ffd98a':'#94714f';c.beginPath();c.ellipse(S*.5,S*.8,S*.34,S*.145,0,0,TAU);c.fill();
+   if(ac2>.02){c.fillStyle='#3cbcf5';c.beginPath();c.ellipse(S*.5,S*(.8+.06*(1-ac2)),S*.3*Math.sqrt(ac2),S*.12*Math.sqrt(ac2),0,0,TAU);c.fill();for(let i=0;i<3;i++)ret(c,[0,1,2,3,4].map(j=>[.4+i*.07+j*.018,.77+i*.03+.006*Math.sin(j*1.6+(fermo?0:giro*4))]),'#bfeaff',.007)}
+   for(const g of G)ret(c,[[g.x,g.y],[g.x,g.y+.025]],'#1f8fd0',.01);
+   if(!fase){for(const[a,b,r]of[[-.1,.02,.06],[0,-.02,.085],[.1,.02,.06],[0,.04,.07]])cir(c,nx+a,.29+b,r,preme?'#7c8bb0':'#ffffff');bb(c,'acq',nx,.3,.12);bar(c,.2,.93,.6,.04,'#ffffff88');bar(c,.2,.93,.6*Math.max(.04,ac2),.04,'#3cbcf5')}
+   for(const f of F)bb(c,'fio',f.p[0],f.p[1]+.06*(1-f.t),.17*f.t+.01,{sal:.03});
+   if(fase===2){const q=(a,d)=>Math.min(1,Math.max(0,(t-a)/d));const e=q(0,.6);bb(c,'cas',.74,.74,.17*e+.005);const g=q(.5,1.1);bb(c,'gat',-.15+.47*g,.72,.24,{sal:g<1?.14:.04});const u=q(1.6,.6);if(u)bb(c,'bi',.53,.72-.25*Math.sin(u*Math.PI),.28*Math.min(1,u*2),{sal:.04});if(t>2.3)bb(c,'bib',.65,.82,.11)}},
+  tocca(x,y){if(fase)s.fiore(x,y);else s.muovi(x,y)},muovi(x){if(!fase)mx=Math.max(.2,Math.min(.8,x))},freccia(a){s.muovi(mx+a*.1)},
+  qui(){if(!su||fase>1)return null;if(!fase)return preme?null:[nx,.34,true];const p=PO.find(p=>!F.some(f=>f.p===p));return p?[...p,F.length<1]:null}};
+ preme=false;pallini(0,3);di('The <b>Earth</b> was born from stardust, but it is dry. <b>Press and hold</b> to make it rain!');via6(J,s);await new Promise(r=>{su=r;pulsante('Make it rain')})}
 
 /* ---- la pagina: il paesaggio si riempie con quello che si costruisce, e ogni cosa si apre fino ai quark ---- */
-const DOVE={ozo:[17,20,13],acq:[39,17,10],mar:[84,58,24],fio:[11,60,14],cas:[60,74,19],gat:[30,72,18],bi:[45,78,17],bib:[76,83,13],sal:[91,85,11],met:[14,87,10]};
+const DOVE={oss:[17,20,13],acq:[39,17,10],mar:[84,58,24],fio:[11,60,14],cas:[60,74,19],gat:[30,72,18],bi:[45,78,17],bib:[76,83,13],sal:[91,85,11],met:[14,87,10]};
 const DEN={gat:['acq','A cat','It is warm, it purrs and it is mostly made of water.'],bi:['acq','You','More than half of your body is water.'],fio:['acq','A flower','Petals, leaves and roots are full of water.'],mar:['acq','The sea','Lots and lots of water, with a little salt.'],bib:['acq','A fizzy drink','Water and bubbles of carbon dioxide.'],cas:['sab','A sandcastle','Grains of sand held together by a little water.'],
- acq:['aO','Water','Two hydrogen atoms and one oxygen atom.'],sab:['aO','A grain of sand','One silicon atom for every two oxygen atoms.'],ozo:['aO','Ozone','Three oxygen atoms.'],sal:['aNa','Salt','One sodium atom for every chlorine atom.'],met:['aC','Methane','One carbon atom and four hydrogen atoms.'],
+ acq:['aO','Water','Two hydrogen atoms and one oxygen atom.'],sab:['aO','A grain of sand','One silicon atom for every two oxygen atoms.'],oss:['aO','Air to breathe','Two oxygen atoms holding hands.'],sal:['aNa','Salt','One sodium atom for every chlorine atom.'],met:['aC','Methane','One carbon atom and four hydrogen atoms.'],
  aO:['nO','An oxygen atom','The electrons are on the outside, the nucleus is in the middle.'],aC:['nC','A carbon atom','The electrons are on the outside, the nucleus is in the middle.'],aNa:['nuc','A sodium atom','The electrons are on the outside, the nucleus is in the middle.'],
  nO:['p','The nucleus','Eight protons and eight neutrons, packed tight.'],nC:['p','The nucleus','Six protons and six neutrons, packed tight.'],nuc:['p','The nucleus','Eleven protons and twelve neutrons, packed tight.'],
  p:['u','A proton','Two up quarks and a down, glued by gluons.'],u:[null,'An up quark','The journey ends here: as far as we know, there is nothing else inside.']};
 ZOO.nuc=grappolo(11,12);
-function costruisci(){const n=COSE.filter(k=>sv.mo.includes(k)).length,tutto=BAN.every(b=>b.r.every(k=>sv.mo.includes(k)));
- $('#sqv').textContent=tutto?'Build again':sv.mo.length?'Keep building':'Start building';$('#sqn').textContent=n?`Your world has ${n} things out of ${COSE.length}. Tap them and look inside!`:'Your world is still empty. Start with the quarks and fill it up!';
+function costruisci(){const n=COSE.filter(k=>sv.mo.includes(k)).length,tutto=sv.mo.includes('bi');
+ $('#sqv').textContent=tutto?'Build again':sv.mo.length?'Keep building':'Start building';$('#sqn').innerHTML=n?`Your world has ${n} things out of ${COSE.length}. Tap them and look inside!`+(sv.mr?` Your record: <b>${orol(sv.mr)}</b>`:''):'Your world is still empty. Start with the quarks and fill it up!';
  $('#dentro').hidden=true;
  $('#mondo').replaceChildren(...Object.entries(DOVE).map(([k,[x,y,l]])=>{const si=sv.mo.includes(k),b=el('button',si?'':'ombra',crea(k)+`<b>${si?NOC[k]:'?'}</b>`);b.type='button';b.style.cssText=`--x:${x};--y:${y};--l:${l}`;b.setAttribute('aria-label',si?`${NOC[k]}: look inside`:`${NOC[k]}, still to build`);b.onclick=()=>si?apri([k]):location.hash='squadra';return b}))}
 function apri(V){const k=V.at(-1),[giu,t,d]=DEN[k],D=$('#dentro');suona.tic();nota(620-V.length*60,.2);
  D.innerHTML=`<div class="zum">${crea(k)}</div><div><h2 tabindex="-1">${t}</h2><p>${d}</p><ol>${V.map(q=>`<li>${crea(q)}</li>`).join('')}</ol></div>`;
  const r=el('div','riga');if(giu)r.append(tasto('Look inside','btn',()=>apri([...V,giu])));r.append(tasto('Close','btn alt',()=>{D.hidden=true;$('#mondo').children[Object.keys(DOVE).indexOf(V[0])].focus()}));D.lastChild.append(r);D.hidden=false;D.querySelector('h2').focus({preventScroll:true});D.scrollIntoView({block:'nearest',behavior:fermo?'auto':'smooth'})}
+/* ================= DIVENTA LA CREATURA: la stessa pista per tutte e 17. Cambia solo chi corre, e le sue proprietà cambiano tutto ================= */
+/* q carica, r prontezza (le leggere scattano, le pesanti no), n quanto resta della velocità nel campo di Higgs, f sente la forza forte, p passa i muri, so il compagno che un quark ha sempre attaccato */
+const INDOLE={u:{q:2/3,r:11,n:.9,f:1,so:'ad'},d:{q:-1/3,r:11,n:.88,f:1,so:'au'},e:{q:-1,r:13,n:.94},y:{q:0,r:14,n:1},g:{q:0,r:14,n:1,f:1,so:'g'},m:{q:-1,r:8,n:.76,p:1},s:{q:-1/3,r:8.5,n:.78,f:1,so:'au'},
+ ne:{q:0,r:12,n:.99,p:1},nm:{q:0,r:12,n:.99,p:1},nt:{q:0,r:12,n:.99,p:1},ta:{q:-1,r:6,n:.58},c:{q:2/3,r:6,n:.62,f:1,so:'ad'},b:{q:-1/3,r:5,n:.52,f:1,so:'au'},W:{q:-1,r:3.6,n:.36},Z:{q:0,r:3.5,n:.35},H:{q:0,r:3.2,n:.32},t:{q:2/3,r:3,n:.28,f:1}};
+/* la pista di ogni creatura: prove in fila. Al bivio si sceglie la strada giusta, sopra o sotto */
+const PISTA={u:['cam','rete','neve',['rete','cam']],d:['cam','rete','anti',['cam','rete']],e:['cam','rete','muro',['rete','muro']],y:['cam','neve','muro',['muro','cam']],g:['rete','cam','neve',['cam','rete']],m:['cam','vita','muro',['anti','muro']],s:['cam','rete','dec:u',['rete','cam']],ne:['cam','muro','ber:e',['muro','cam']],
+ nm:['rete','muro','ber:m',['rete','muro']],ta:['neve','cam','dec:m','muro',['anti','muro']],nt:['muro','rete','ber:ta',['muro','rete']],W:['neve','cam','dec:e','muro',['rete','muro']],Z:['cam','neve','dec:m','muro',['muro','anti']],c:['neve','cam','dec:s','rete',['cam','rete']],b:['neve','cam','dec:c','rete',['rete','cam']],t:['neve','dec:b','cam','rete',['cam','rete']],H:['neve','cam','dec:y','muro',['cam','muro']]};
+/* che cosa vola via quando una creatura si trasforma */
+const FIGLI={s:['e','ne'],ta:['nm','nt'],W:['ne'],Z:['am'],c:['e','ne'],b:['m','nm'],t:['W'],H:['y']};
+const puoP=(k,t)=>{const i=INDOLE[k];return t==='muro'?!!i.p:t==='rete'?!i.f:t==='cam'};
+const CAR={u:'+2/3',c:'+2/3',t:'+2/3',d:'−1/3',s:'−1/3',b:'−1/3',e:'−1',m:'−1',ta:'−1',W:'−1'};
+/* il cartello di ogni prova: titolo, riga corta, che cosa resta scritto in alto */
+function cartello(k,t,to){const i=INDOLE[k],q=CAR[k];switch(t){
+ case'cam':return q?['Magnet!',`Your charge is ${q}: it pushes you. Steer back!`,['Charge',q]]:['Magnet?','It does nothing to you: zero charge.',['Charge','Zero']];
+ case'muro':return i.p?['Lead wall!','You go straight through it. Go in!',['Walls','Goes through']]:['Lead wall!','It stops you: use the gap.',['Walls','Stopped']];
+ case'rete':return i.f?['Strong force net!','It glues you: use the gap.',['Strong force','Feels it']]:['Strong force net!','It can’t see you: go right through!',['Strong force','Ignores it']];
+ case'neve':return['Higgs field!',i.n===1?'It can’t slow you: you have no mass.':i.n>.7?'It slows you a little: you are light.':i.n>.45?'It slows you a lot: you are heavy.':'It slows you hugely: you weigh a ton.',['Mass',i.n===1?'Zero':i.n>.7?'Light':i.n>.45?'Heavy':'Huge']];
+ case'anti':return['Antimatter!','Dodge it: if you touch, you both vanish.',['Touching it','Turns to light']];
+ case'vita':return['You are short of time!','Grab the arrows: runners live longer.',['Lifetime','An instant']];
+ case'dec':return['Transformation!',`Now you are ${NOR[to]}!`,['Lifetime','An instant']];
+ case'ber':return['Hit an atom!','You almost always slip right through.',['Hits','Very rare']];
+ default:return['Fork!','Which way is right for you?',null]}}
+const NOR={u:'an up',d:'a down',s:'a strange',c:'a charm',b:'a bottom',t:'a top',e:'an electron',m:'a muon',ta:'a tau',y:'light',g:'a gluon',W:'a W',Z:'a Z',H:'a Higgs',ne:'a neutrino',nm:'a neutrino',nt:'a neutrino'};
+const FINE={u:'Charge +2/3, light, and it feels the strong force. That is why it is always <b>glued to other quarks</b>, inside protons and neutrons.',d:'Charge −1/3. Two downs and an up make <b>zero</b>: that is why the neutron is neutral!',e:'Charge −1, very light, and the strong force can’t see it. That is why it stays <b>outside the nucleus</b>.',y:'No mass and no charge: magnets can’t bend it and it runs <b>always at top speed</b>. Nobody can overtake it!',
+ g:'No mass, like light. But it feels the strong force, which it carries itself: so it <b>can never escape</b> alone.',m:'It is a <b>heavier electron</b>. It goes through walls and lives two millionths of a second: running very fast, it lasts longer!',s:'It is a <b>heavier down</b>. After an instant it transforms, and only the weak force can do that.',ne:'No charge, no strong force: it goes through everything. On the rare times it hits, it can make an <b>electron</b>.',
+ nm:'Another ghost! But when it hits, it makes a <b>muon</b>. That is how physicists know who it is.',ta:'It is the electron’s big brother: almost <b>3,500 times heavier</b>. After an instant it transforms.',nt:'It is the tau’s ghost: when it hits, it makes a <b>tau</b>, which vanishes at once. So it is really hard to see!',W:'It weighs as much as <b>86 protons</b> and has charge. It is the one that turns a quark into another. Then it vanishes.',
+ Z:'It weighs as much as <b>97 protons</b> and has zero charge. So it breaks into pairs: a plus and a minus together.',c:'It is an <b>up almost 600 times heavier</b>. It lasts an instant, then usually becomes a strange.',b:'It is a <b>down almost 900 times heavier</b>. It lasts an instant, then usually becomes a charm.',t:'It weighs as much as <b>184 protons</b>! It vanishes so fast that it runs alone: other quarks have no time to stick to it.',H:'It weighs as much as <b>133 protons</b> and has zero charge. It lasts an instant, and sometimes becomes two flashes of light.'};
+const LU={cam:2.2,muro:1.45,rete:1.45,neve:1.6,anti:2.2,vita:2.6,dec:.75,ber:1.9,bivio:1.3};
+async function corsa(k){const io=k,liv=MIS.findIndex(m=>m[2]===k),bg='#33195c';
+ await storia(MIS[liv][3],[[`Now <b>you become ${NOR[k]}</b>! Move your finger <b>up and down</b>, grab the gems and find out what you can do.`,(c,t)=>{bar(c,.05,.2,.9,.6,bg,.08);const y=.5+.17*Math.sin(t*2);for(let i=0;i<4;i++)gemma(c,.5+i*.13,.5+.17*Math.sin(t*2+(i+1)*.5));cir(c,.27,y,.12,'#ffffff22');bb(c,k,.27,y,.24)},'Run!']]);
+ let px0=0,y=.55,my=.55,vy=0,len=0,inv=0,sb=0,fl=0,turbo=0,vita=1,su=null,xs=.75,sh=0,colpo=0,et=null;const LB=[],VOLA=[],SEG=[],GE=[],AN=[],FR=[],v0=.5+.012*liv,bu=.135-.002*liv,SP=[],libero3=k[0]==='n';
+ for(const p of PISTA[k]){const biv=Array.isArray(p),[t,to]=biv?['bivio']:p.split(':');SEG.push({t,to,biv,a:xs,b:xs+LU[t],f:rnd(0,6)});xs+=LU[t]+.28}
+ const fineP=xs+.2,chi=x=>{let q=io;for(const s of SEG)if(s.t==='dec'&&x>s.a+.4)q=s.to;return q},buco=(s,j=0)=>.55+.2*Math.sin(giro*(1+liv*.04)+s.f+j*2.2);
+ for(const s of SEG){const n=s.t==='cam'?10:s.t==='neve'?7:s.t==='anti'?6:0,c0=chi(s.a+.01),via2=x=>.55+.22*Math.sin(s.f+(x-s.a)*(3.6+liv*.06));for(let i=0;i<n;i++){const x=s.a+.2+i*(s.b-s.a-.3)/n;GE.push({x,y:via2(x)})}if(!libero3&&(s.t==='cam'||s.t==='neve'))for(let x=s.a+.5;x<s.b-.15;x+=.36){const g=via2(x),su=g>.55;SP.push({x,su,y:su?g-.19:g+.19})}
+  if((s.t==='muro'||s.t==='rete')&&puoP(c0,s.t))for(let i=0;i<6;i++)GE.push({x:s.a+.36+i*.15,y:.55+.2*Math.sin(s.f+i*.9)});
+  if(s.t==='anti')for(let i=0;i<7;i++)AN.push({x:s.a+.35+i*.27,f:i*2.1+s.f,k:{e:'ep',m:'am',d:'ad',u:'au',s:'as',ta:'ata'}[c0]||'ep'});
+  if(s.t==='vita')for(let i=0;i<7;i++)FR.push({x:s.a+.25+i*.34,y:i%2?rnd(.3,.42):rnd(.68,.8)});
+  if(s.t==='ber')for(let i=0;i<5;i++)AN.push({x:s.a+.4+i*.3,f:i*1.9+s.f,k:'aO',ato:1});
+  if(s.biv)s.p=PISTA[io].find(Array.isArray)}
+ const tot=GE.length;let prese=0;const seg=x=>SEG.find(s=>x>s.a-.08&&x<s.b),X=x=>x-px0+.24,ind=()=>INDOLE[k];
+ const boing=(d,t)=>{if(inv>0)return;inv=1.3;sh=d;colpo++;scossa=.4;suona.no();botti(.24,y,'#ffffff',14);et=t;di(t)},
+ forza=s=>s?.t==='cam'&&px0>s.a&&px0<s.b?ind().q*(ind().r+4)/17*.32*(px0<(s.a+s.b)/2?-1:1):0;
+ const s={bg,vai(dt){for(const p of SCI){p.x+=p.a*dt;p.y+=p.b*dt;p.t-=dt*1.6}SCI=SCI.filter(p=>p.t>0);if(!su)return;len-=dt;inv-=dt;fl=Math.max(0,fl-dt*2);turbo-=dt;const q=seg(px0),i=ind(),T=len>0?dt*.16:dt;
+   if(q&&!q.vi&&(q.t!=='dec'||q.fatto)){q.vi=1;len=2.1;const[a,b,c]=cartello(k,q.t,q.to);q.ca=[a,b];di(`<b>${a}</b> ${b}`);if(c&&q.t!=='dec'&&!LB.some(l=>l[0]===c[0]))LB.push(c);if(LB.length>3)LB.shift();nota(560,.2);nota(840,.25,{q:.08})}
+   if(sh>0){const z=Math.min(sh,dt*1.4);sh-=z;px0-=z}else px0+=v0*T*(q?.t==='neve'?i.n:1)*(turbo>0?1.5:1);
+   const mira=Math.max(.2,Math.min(.9,my+forza(q)));y+=(mira-y)*Math.min(1,T*i.r*(len>0?3:1));
+   for(const g of GE)if(!g.si&&Math.hypot(X(g.x)-.24,g.y-y)<.085){g.si=1;prese++;nota(620+prese%8*70,.09,{v:.12});botti(.24,g.y,C.g,5)}
+   if(q&&sh<=0){const A=q.a+.3,di2=px0+.045;
+    if(q.t==='cam'&&i.q&&(y<.235||y>.865)&&inv<0)boing(.12,'<b>Ouch!</b> The magnet pushed you into the edge. Steer the opposite way!');
+    if((q.t==='muro'||q.t==='rete')&&!puoP(k,q.t))for(const[j,B]of[A,A+.62].entries())if(di2>B&&px0-.04<B+.13&&Math.abs(y-buco(q,j))>bu-.03)boing(di2-B+.22,q.t==='muro'?'<b>Bang!</b> Lead stops you. Wait for the gap and slip in.':'<b>Stuck!</b> The strong force grips quarks and gluons. Look for the gap.');
+    for(const p of SP)if(Math.abs(X(p.x)-.24)<.055&&(p.su?y<p.y+.03:y>p.y-.03)&&inv<0)boing(.2,q.t==='cam'&&i.q?'<b>Ouch!</b> The magnet took you onto the spikes. Keep to the opposite side!':i.r<7?'<b>Ouch!</b> Heavy ones turn slowly: <b>move sooner</b>!':'<b>Ouch!</b> Spikes! Follow the <b>gems</b>.');
+    if(q.biv){if(px0>q.a+.2)y=my<.55?Math.min(y,.45):Math.max(y,.65);const L=y<.55?0:1,t=q.p[L];if(di2>q.a+.5&&!q.ok){if(puoP(k,t)){q.ok=1;suona.si();botti(.24,y,C.ve,26);et=null;di(libero3?'<b>Both were fine!</b> A neutrino gets through almost anything.':`<b>Right way!</b> ${{muro:'Lead can’t stop you.',rete:'The strong force can’t see you.',cam:'The magnet lets you through.'}[t]}`)}else boing(di2-q.a+.12,`<b>Not this way!</b> ${t==='muro'?'Lead stops you.':t==='rete'?'The strong force glues you.':'Antimatter would make you vanish.'} Try the other way.`);if((q.no=(q.no||0)+1)>2&&inv>1.2)aiuta()}}
+    if(q.t==='dec'&&px0>q.a+.4&&!q.fatto){q.fatto=1;for(const[j,f]of FIGLI[k].entries())VOLA.push({k:f,x:.24,y,a:rnd(.2,.5),b:j%2?-.6:.6});k=q.to;fl=1;scossa=.5;suona.si();fruscio(.4,5000,200,.3);botti(.24,y,C.g,30);LB.length=0;LB.push(['Now you are',PZ[k].n])}
+    if(q.t==='vita'){vita-=T*(turbo>0?.05:.2);if(vita<=0){vita=.7;boing(.2,'<b>Time’s up!</b> The muon has transformed. Try again: grab more <b>arrows</b>!')}for(const f of FR)if(!f.si&&Math.hypot(X(f.x)-.24,f.y-y)<.1){f.si=1;turbo=1.1;vita=Math.min(1,vita+.12);nota(500,.3,{a:1200,v:.16})}}
+    if(q.t==='ber'&&!q.fatto&&px0>q.b-.2){q.giri=(q.giri||0)+1;if(q.giri>2)q.largo=1;px0=q.a+.05;di('<b>Straight through!</b> That is what usually happens. Try again: aim for the <b>centre</b> of the atom.')}}
+   for(const a of AN)if(!a.si){a.y=.55+.26*Math.sin(giro*(a.ato?.8:1.3)+a.f);const d=Math.hypot(X(a.x)-.24,a.y-y);if(a.ato){if(q&&!q.fatto&&d<(q.largo?.13:.065)){q.fatto=a.si=1;fl=1;scossa=.6;suona.gloria();botti(.24,y,C.g,36);VOLA.push({k:q.to,x:.24,y,a:.28,b:-.12,g:1});di(`<b>Hit!</b> The crash made ${NOR[q.to]}: it is this neutrino’s signature.`);len=1.6;for(const o of AN)if(o.ato)o.si=1}}else if(d<.085&&inv<0){fl=1;boing(.18,'<b>Flash!</b> Matter and antimatter touch and turn into <b>light</b>. Dodge them!')}}
+   for(const f of VOLA){f.x+=f.a*dt;f.y+=f.b*dt}
+   if(px0>fineP){const f=su;su=null;f()}},
+  disegna(c){for(let i=0;i<14;i++){const x=1-((px0*(.6+i%3*.3)+i*.377)%1.1);ret(c,[[x,.2+i*.053],[x+.05,.2+i*.053]],'#5a3b8c',.005)}bar(c,-.1,.165,1.2,.02,'#8b6cc4',0);bar(c,-.1,.925,1.2,.02,'#8b6cc4',0);
+   for(const q of SEG){const a=X(q.a),b=X(q.b),n=chi(q.a+.01);if(b<-.1||a>1.1)continue;
+    if(q.t==='cam'){const m=(a+b)/2;for(const[x0,x1,d]of[[a,m,1],[m,b,-1]].map(([a,b,d])=>[a,b,INDOLE[n].q>0?-d:d])){c.fillStyle=d>0?'#ff5d7333':'#3cbcf533';c.fillRect(x0*S,.185*S,(x1-x0)*S,.74*S);for(let j=0;j<4;j++)for(let l=0;l<3;l++){const x=x0+.1+j*(x1-x0-.1)/4,z=fermo?0:(giro*.35)%1,w=.28+((l+(d>0?z:1-z))%3)*.21,u=.03*d;ret(c,[[x-.025,w-u*.4],[x,w+u*.6],[x+.025,w-u*.4]],d>0?'#ff93a2':'#8fd9f7',.009)}}if(INDOLE[n].q)for(let x=a;x<b;x+=.06)for(const[w,u]of[[.185,1],[.925,-1]]){c.fillStyle=C.g;c.beginPath();c.moveTo(x*S,w*S);c.lineTo((x+.03)*S,(w+u*.04)*S);c.lineTo((x+.06)*S,w*S);c.fill()}}
+    if(q.t==='neve'){c.fillStyle='#cfeeff44';c.fillRect(a*S,.185*S,(b-a)*S,.74*S);for(let j=0;j<40;j++){const x=a+(j*.377%1)*(b-a),w=.2+((j*.613+giro*.06)%1)*.7;cir(c,x,w,.005+j%4*.003,'#ffffff')}}
+    if(q.t==='muro'||q.t==='rete'){if(puoP(n,q.t))ostacolo(c,q.t,X(q.a+.3),.94,[[.185,.925]]);else for(const j of[0,1])ostacolo(c,q.t,X(q.a+.3+j*.62),.13,[[.185,buco(q,j)-bu],[buco(q,j)+bu,.925]])}
+    if(q.biv){bar(c,X(q.a+.2),.535,q.b-q.a-.2,.03,'#8b6cc4');q.p.forEach((t,j)=>{const w=j?[.565,.925]:[.185,.535],x=X(q.a+.5);if(t==='cam'){c.fillStyle='#ff5d7355';c.fillRect(x*S,w[0]*S,.4*S,(w[1]-w[0])*S);for(let j=0;j<6;j++){const z=x+.04+j*.065,e=(w[0]+w[1])/2;ret(c,[[z-.02,e-.012],[z,e+.016],[z+.02,e-.012]],'#ff93a2',.009)}}else if(t==='anti')for(let j=0;j<6;j++)bb(c,'am',x+.06+j%3*.13,w[0]+.1+(j/3|0)*.15,.13,{sal:.05});else ostacolo(c,t,x,.4,[w]);etic(c,{cam:'Magnet',muro:'Lead',rete:'Strong net',anti:'Antimatter'}[t],x+.2,(w[0]+w[1])/2,{d:.048})})}}
+   for(const p of SP){const x=X(p.x);if(x<-.1||x>1.1)continue;c.fillStyle='#ff8a3d';c.beginPath();c.moveTo((x-.05)*S,(p.su?.185:.925)*S);c.lineTo(x*S,p.y*S);c.lineTo((x+.05)*S,(p.su?.185:.925)*S);c.fill();c.fillStyle='#ffb27a';c.beginPath();c.moveTo((x-.05)*S,(p.su?.185:.925)*S);c.lineTo(x*S,p.y*S);c.lineTo((x-.005)*S,(p.su?.185:.925)*S);c.fill()}
+   for(const g of GE)if(!g.si&&X(g.x)<1.1&&X(g.x)>-.1)gemma(c,X(g.x),g.y);for(const f of FR)if(!f.si)for(const d of[0,.03])ret(c,[[X(f.x)-.025+d,f.y-.035],[X(f.x)+.01+d,f.y],[X(f.x)-.025+d,f.y+.035]],C.ve,.014);
+   for(const a of AN)if(!a.si&&a.y){const x=X(a.x);if(a.ato){cir(c,x,a.y,.1,'#ffffff18','#cfc2e6',.005);cir(c,x,a.y,seg(px0)?.largo?.05:.026,C.co);for(let j=0;j<3;j++)cir(c,x+.1*Math.cos(giro*2+j*2.1),a.y+.1*Math.sin(giro*2+j*2.1),.009,C.t)}else{cir(c,x,a.y,.066,'#ffffff55');bb(c,a.k,x,a.y,.13,{sal:.05})}}
+   for(const f of VOLA)bb(c,f.k,f.x,f.y,.14);const i=ind(),q=seg(px0),pes=1-i.n;
+   if(q?.t==='neve'&&px0>q.a&&pes>.2)for(let j=0;j<9;j++)cir(c,.24-.02+Math.cos(j*.7)*.09,y+Math.sin(j*.7)*.09,.012+pes*.028,'#ffffff');
+   if(i.so){const w=y+.05*Math.sin(giro*5);mol(c,[.24,y],[.115,w],.012);bb(c,i.so,.11,w,.1)}if(turbo>0||i.n>.9)for(let j=0;j<3;j++)ret(c,[[.16-j*.02,y-.04+j*.04],[.1-j*.02-(turbo>0?.06:0),y-.04+j*.04]],'#ffffffaa',.007);
+   if(!(inv>0&&(giro*9|0)%2)){cir(c,.24,y,.078,'#ffffff44');bb(c,k,.24,y,.13+.05*pes)}if(q?.t==='vita'){c.strokeStyle=vita>.3?C.ve:C.co;c.lineWidth=S*.014;c.beginPath();c.arc(.24*S,y*S,.1*S,-TAU/4,-TAU/4+TAU*vita);c.stroke()}
+   for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col);if(fl>0&&!fermo){c.globalAlpha=fl*.7;c.fillStyle='#ffffff';c.fillRect(0,0,S,S);c.globalAlpha=1}
+   LB.forEach(([a,b],j)=>targhetta(c,a,b,.17+j*.33,.085));if(len>0&&q?.ca){const z=y>.55?.2:.7;bar(c,.03,z,.94,.2,'#ffffff',.05);scritta(c,q.ca[0],S/2,(z+.055)*S,px(.052),{f:FD,col:C.v});scritta(c,q.ca[1],S/2,(z+.135)*S,px(.043))}},
+  tocca(a,b){my=Math.max(.2,Math.min(.9,b))},muovi(a,b){s.tocca(a,b)},freccia(a,b){s.tocca(0,my+b*.1)},
+  /* dove conviene andare adesso: serve alla manina */
+  meta(){const q=SEG.find(s=>px0<s.b-.05),i=ind();if(!q)return .55;const ga=GE.find(g=>!g.si&&g.x>px0+.02);if(q.biv)return puoP(chi(q.a),q.p[0])?.36:.74;if((q.t==='muro'||q.t==='rete')&&!puoP(k,q.t)&&px0>q.a-.2)return buco(q,px0>q.a+.46?1:0);const sp=SP.find(p=>p.x>px0-.06&&p.x<px0+.3);if(sp)return Math.max(.2,Math.min(.9,sp.y+(sp.su?.17:-.17)-forza(q)));if(q.t==='ber'||q.t==='anti'){const a=AN.find(a=>!a.si&&a.x>px0-.04);if(a&&a.y)return a.ato?a.y:a.x-px0<.3?(a.y<.55?.8:.3):.55}if(q.t==='vita'){const f=FR.find(f=>!f.si&&f.x>px0);if(f)return f.y}return ga&&ga.x<px0+.6?Math.max(.22,Math.min(.88,ga.y-forza(q))):.55},
+  qui:()=>su&&(len<0||aiu>0)?[.24,s.meta(),px0<.5]:null};
+ pallini(0,0);SCI=[];di('Move your finger <b>up and down</b> the track.');ctl.replaceChildren();sc=s;await new Promise(r=>su=r);
+ const V=new Map();{let c=io;for(const s of SEG){if(s.t==='dec'||s.t==='bivio'){if(s.t==='dec')V.set('Lifetime','An instant')}else if(c===io){const[a,b]=cartello(io,s.t)[2];V.set(a,b)}if(s.t==='dec')c=s.to}}
+ suona.gloria();await storia(MIS[liv][3],[[FINE[io],(c,t)=>{sco(c,.5,.4,.31+(fermo?0:.01*Math.sin(giro*3)),18,C.g);bb(c,io,.5,.4,.46,{sal:.04});[...V].slice(0,3).forEach(([a,b],j,A)=>targhetta(c,a,b,.5+(j-(A.length-1)/2)*.325,.83));etic(c,`Gems: ${prese} of ${tot}`,.5,.06,{fondo:C.n,col:'#ffffff'})},'Bring it to the zoo']])}
+const gemma=(c,x,y)=>{c.fillStyle='#ffe14d';c.beginPath();for(const[a,b]of[[0,-.034],[.026,0],[0,.034],[-.026,0]])c.lineTo((x+a)*S,(y+b)*S);c.fill();c.fillStyle='#fff8c9';c.beginPath();for(const[a,b]of[[0,-.034],[.026,0],[0,0]])c.lineTo((x+a)*S,(y+b)*S);c.fill()},
+targhetta=(c,a,b,x,y)=>{bar(c,x-.155,y-.06,.31,.12,'#ffffff',.035);scritta(c,a,x*S,(y-.026)*S,px(.034),{col:C.gr});scritta(c,b,x*S,(y+.026)*S,px(.042),{col:C.v})},
+ostacolo=(c,t,x,w,P)=>{for(const[a,b]of P){if(b-a<.02)continue;if(t==='muro'){bar(c,x,a,w,b-a,'#8d97ad',.02);bar(c,x+.012,a+.01,w-.024,b-a-.02,'#a9b3c8',.015);for(let y=a+.06;y<b-.02;y+=.1)for(let q=x+.04;q<x+w-.02;q+=.07)cir(c,q,y,.007,'#76819a')}else{c.save();c.beginPath();c.roundRect(x*S,a*S,w*S,(b-a)*S,S*.02);c.fillStyle='#63d47144';c.fill();c.clip();for(let q=-1;q<(w+1)/.06;q++){ret(c,[[x+q*.06,a],[x+q*.06+.75,a+.75]],C.ve,.008);ret(c,[[x+q*.06,a],[x+q*.06-.75,a+.75]],C.ve,.008)}c.restore()}}};
+
+/* chi sente questo gigante? Le creature cadono: si toccano solo quelle che gli danno retta */
+const SENTE={ge:k=>!!(CAR[k]),gf:k=>!!INDOLE[k].f,gd:k=>k!=='y'&&k!=='g',gg:()=>true};
+async function chiSente(f){const si=SENTE[f],nomeC=k=>PZ[k].n,K=Object.keys(INDOLE),Y=K.filter(si),N=K.filter(k=>!si(k)),META=f==='gg'?12:10;
+ const T={ge:['<b>Who feels the electric force?</b> Tap only those with a <b>charge</b>. Let the others fall!',k=>`<b>${nomeC(k)}</b>: zero charge, can’t feel me.`,k=>`Missed! <b>${nomeC(k)}</b> has charge ${CAR[k]}: it feels me all right.`,'The electric force only talks to things with a <b>charge</b>. Photons and neutrinos don’t feel it!'],
+  gf:['<b>Who feels the strong force?</b> Tap only <b>quarks and gluons</b>. Let the others fall!',k=>`<b>${nomeC(k)}</b>: not a quark, can’t feel me.`,k=>`Missed! <b>${nomeC(k)}</b> feels me all right.`,'The strong force only talks to <b>quarks and gluons</b>. Electrons and neutrinos go right past it.'],
+  gd:['<b>Who feels the weak force?</b> Almost everyone! Tap them all, except <b>light and gluons</b>.',k=>`<b>${nomeC(k)}</b>: doesn’t talk to me.`,k=>`Missed! <b>${nomeC(k)}</b> feels me.`,'<b>All quarks and all leptons</b> feel it, even neutrinos. For them it is almost the only one!'],
+  gg:['<b>Who feels gravity?</b> Tap fast… and see if anyone gets away!',k=>'',k=>`Missed! <b>${nomeC(k)}</b> falls too.`,'<b>Everyone</b> feels gravity, even light! But between such tiny particles it is extremely weak.']}[f];
+ let L=[],prox=.3,n=0,su=null,ul='',t=0,far=0;const s={bg:FM.find(m=>m[2]===f)[3],vai(dt){t+=dt;for(const p of SCI){p.x+=p.a*dt;p.y+=p.b*dt;p.t-=dt*1.6}SCI=SCI.filter(p=>p.t>0);far=Math.max(0,far-dt);if(!su)return;if((prox-=dt)<=0){prox=Math.max(.62,1.15-n*.05);let k;do k=pick(N.length&&Math.random()<.42?N:Y);while(k===ul);ul=k;let x;do x=rnd(.12,.88);while(L.some(q=>q.y<.35&&Math.abs(q.x-x)<.2));L.push({k,x,y:.1,v:.17+n*.011})}
+   for(const q of L){if(q.su){q.x+=(.5-q.x)*dt*6;q.y+=(.95-q.y)*dt*6;q.su-=dt;continue}q.y+=q.v*dt*(aiu>0?.5:1);if(q.y>.8){q.via=1;if(si(q.k)){suona.no();di(T[2](q.k))}}}
+   L=L.filter(q=>!q.via&&!(q.su<=0))},
+  disegna(c){bb(c,f,.5,.94,.3+(far?.04:0));for(const q of L){cir(c,q.x,q.y,.085,'#ffffffcc',q.su?C.ve:null,.01);bb(c,q.k,q.x,q.y,q.su?.1:.15)}for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col);},
+  tocca(x,y){if(!su)return;const V=L.filter(q=>!q.su),j=vicino(V.map(q=>[q.x,q.y]),x,y,.12);if(j<0)return;const q=V[j];if(si(q.k)){q.su=.5;n++;far=.3;nota(400+n*60,.16);botti(q.x,q.y,C.g,14);pallini(n,META);if(n===META){const g=su;su=null;g()}}else{q.via=1;scossa=.25;suona.no();botti(q.x,q.y,C.gr,10);L=L.filter(o=>o!==q);di(T[1](q.k))}},
+  qui(){const q=su&&L.filter(q=>!q.su&&si(q.k)).sort((a,b)=>b.y-a.y)[0];return q?[q.x,q.y,!n]:null}};
+ pallini(0,META);SCI=[];di(T[0]);sc=s;await new Promise(r=>{su=r;ctl.replaceChildren(tastiera('Catch the lowest one',()=>{const q=L.filter(q=>!q.su).sort((a,b)=>b.y-a.y)[0];if(q)s.tocca(q.x,q.y)}))});suona.gloria();di(T[3]);await att(.5);await avanti('Meet the giant')}
 /* ================= DA STAMPARE: schede, carte e poster. Tutto in unità --u: un millimetro sulla carta, una frazione della larghezza nell'anteprima ================= */
 /* il QR del gioco, 33 righe di 33 moduli in esadecimale (fatto con CoreImage); la versione inglese ha il suo */
 const QR='1fcf9f27f1043f8441175abda5d17527135d17562c25d105875c411fd55557f001d24c0017c1e957c1f8f5326d06d235496130750d9c055406bb8152af1a470cf082cde139e93eec1ed44a7b90d884f26f0ced795f6023c9f33f1dc151dbb108ba4345174dbdcc21221648bd17ff2c5fb001917b151fc6f4b54105ca3f1e175d069fa1754f9f9d17500ad641049d7cdc1fd04a322',
@@ -1577,7 +1740,7 @@ async function libero(){const s=scenaScontro();sc=s;let E=200;di('Choose the ene
  ctl.replaceChildren(lab,tasto('Collide','btn',()=>{const p=LIBERI.filter(l=>l[0]<=E),l=pick(p.slice(-4));s.mostra(daSigla(l[1]),l[2]);const io=s.ev;di('…');att(2.2).then(()=>{if(s.ev===io){s.nomi=s.nu=1;di(NATA[l[2]])}})}))}
 const GIOCA={m1:oro,m2:ricetta,m3:thomson,m4:ada,m5:gluone,m6:gara,m7:nebbiaV,m8:reattore,m9:muro,m10:tau,m11:lente,m12:fune,m13:gemelli,m14:manopola,m15:mattoni,m16:bilancia,m17:higgs,f1:calamita,f2:testardi,f3:trasformista,f4:cannone,f5:sfida,libero,squadra,bigbang:film,cern:visita},
 /* i giochi fuori dal sentiero: titolo, luogo, colori, dove porta la X */
-EXTRA={libero:['Free collisions','You choose the energy','','#c3aaf3','#9a76e0','fine'],squadra:['The world workshop','From quarks to a cat','','#ffe694','#ffcb2e','costruisci'],bigbang:['The story of the universe','From the Big Bang to you','','#b59cf0','#8f6ce0','origini'],cern:['A visit to CERN','One hundred metres underground','','#9adcf8','#63bfe8','laboratorio']};
+EXTRA={libero:['Free collisions','You choose the energy','','#c3aaf3','#9a76e0','fine'],squadra:['Build the world','From quarks to the cat','','#ffe694','#ffcb2e','costruisci'],bigbang:['The story of the universe','From the Big Bang to you','','#b59cf0','#8f6ce0','origini'],cern:['A visit to CERN','One hundred metres underground','','#9adcf8','#63bfe8','laboratorio']};
 
 /* ================= LO ZOO ================= */
 function conteggio(){$('#conto').textContent=sv.f.length+' of 17'}
@@ -1623,7 +1786,7 @@ async function strada(){const h=location.hash.slice(1),n=Object.hasOwn(GIOCA,h),
   sc={disegna(){}};if(!corre){corre=1;prec=performance.now();requestAnimationFrame(passo)}
   if(h==='libero')return libero();const primaFinito=!prossima();errori=0;await GIOCA[h]();if(io!==vivo)return;
   /* stelle: fino a un errore tre, fino a quattro due, poi una */
-  if(g){const s=errori<2?3:errori<5?2:1;sv.st[h]=Math.max(sv.st[h]||0,s);salva();esito={t:M[0],n:s};location.hash=!primaFinito&&!prossima()?'fine':'missioni'}else location.hash=h==='squadra'?'costruisci':''}
+  if(g){const s=errori<4?3:errori<9?2:1;sv.st[h]=Math.max(sv.st[h]||0,s);salva();esito={t:M[0],n:s};location.hash=!primaFinito&&!prossima()?'fine':'missioni'}else location.hash=h==='squadra'?'costruisci':''}
  else if(pag){MOSTRA[h]();$('#'+pag[0]).querySelector('h1').focus({preventScroll:true})}else{casa();if(h==='tabella')$('#ms').scrollIntoView()}}/* #tabella era una pagina: i vecchi link portano ancora lì */
 $('#leg').onclick=()=>{sv.leg=!sv.leg;salva();suoni();zitto();leggi($('#msg').innerHTML)};
 $('#snd').onclick=()=>{sv.snd=!sv.snd;if(!sv.snd&&ac)motore(null);salva();suoni()};

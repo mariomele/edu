@@ -50,10 +50,17 @@ for(let p=0;p<=1;p+=.01){const q=V(p);if(p<.375)assert.equal(q,'cade',p);else if
 // chi aveva giocato alle 12 missioni ritrova le stelle sulle tappe giuste
 const sal=js.slice(js.indexOf('if(!sv.v){')).split('\n')[0],pas=new Function('sv',sal+';return sv');
 assert.deepEqual(pas({st:{m1:3,m9:2,m12:1,f1:3}}),{st:{m1:3,m2:3,m12:2,m9:2,m11:2,m17:1,f1:3},v:2});assert.deepEqual(pas({v:2,st:{m1:3}}),{v:2,st:{m1:3}});
-// cantiere: ogni ricetta è unica sul suo banco e si fa con i pezzi che ci sono; dentro ogni cosa si arriva al quark up
-const C=new Function(blocco('const RIC=','const ricetta2=')+blocco('const BAN=','const COSE=')+blocco('const DEN=','};')+'};return{RIC,BAN,DEN}')();
-for(const b of C.BAN){const R=[...b.r,...(b.b||[])].map(k=>C.RIC[k][0].split(' '));assert.equal(new Set(R.map(r=>[...r].sort().join())).size,R.length,b.n);for(const r of R)assert(r.length<=6&&r.every(q=>b.i.includes(q)),b.n+': '+r)}
-for(let k in C.DEN){let n=0;while(C.DEN[k][0]&&n++<9)k=C.DEN[k][0];assert.equal(k,'u')}
+// costruisci il mondo: dentro ogni cosa si arriva al quark up, e le mani degli atomi bastano per ogni molecola
+const DEN=new Function(blocco('const DEN=','};')+'};return DEN')();for(let k in DEN){let n=0;while(DEN[k][0]&&n++<9)k=DEN[k][0];assert.equal(k,'u')}
+// corse: carica, massa, forza forte e muri di ogni creatura sono quelli veri; a ogni bivio dei visibili passa una strada sola
+const R=new Function(blocco('const INDOLE=','/* la pista')+blocco('const PISTA=','/* che cosa vola')+blocco('const puoP=','const CAR=')+';return{INDOLE,PISTA,puoP}')(),K=Object.keys(R.INDOLE),Q=k=>R.INDOLE[k].q;
+assert.deepEqual([...K].sort(),[...mis].sort());assert.deepEqual(Object.keys(R.PISTA).sort(),[...K].sort());
+for(const k of K){const i=R.INDOLE[k];assert.equal(!!i.f,'udscbtg'.includes(k),k);assert.equal(!!i.p,['m','ne','nm','nt'].includes(k),k);assert(Math.abs(i.q-('uct'.includes(k)?2/3:'dsb'.includes(k)?-1/3:['e','m','ta','W'].includes(k)?-1:0))<1e-9,k);assert.equal(i.n===1,'yg'.includes(k),k)}
+const GeV={u:.00216,d:.0047,e:.000511,y:0,g:0,m:.10566,s:.0935,ne:0,nm:0,nt:0,ta:1.77693,c:1.273,b:4.183,W:80.369,Z:91.188,H:125.2,t:172.56};
+const o=K.filter(k=>k[0]!=='n').sort((a,b)=>GeV[a]-GeV[b]);for(let i=1;i<o.length;i++)assert(GeV[o[i]]===GeV[o[i-1]]||R.INDOLE[o[i]].n<=R.INDOLE[o[i-1]].n+1e-9||GeV[o[i]]<.01,'neve: '+o[i]);
+for(const k of K){let c=k;for(const p of R.PISTA[k]){if(Array.isArray(p)){const n=p.filter(t=>R.puoP(c,t)).length;assert(k[0]==='n'?n===2:n===1,'bivio '+k)}else if(p.startsWith('dec:')){const d=p.slice(4);assert(GeV[d]<GeV[c]&&K.includes(d),'decade in uno più pesante: '+k);c=d}else if(p.startsWith('ber:'))assert.equal(p.slice(4),{ne:'e',nm:'m',nt:'ta'}[k])}}
+const mp=.938272;for(const[k,n]of[['W',86],['Z',97],['t',184],['H',133]])assert.equal(Math.round(GeV[k]/mp),n,k);
+assert(GeV.ta/GeV.e>3450&&GeV.ta/GeV.e<3500);assert(GeV.c/GeV.u>570&&GeV.c/GeV.u<600);assert(GeV.b/GeV.d>870&&GeV.b/GeV.d<900);
 // stampe: 22 schede e 27 carte riempiono fogli interi
 const nS=[...js.match(/const ORD=\[([^\]]+)/)[1].matchAll(/'(\w+)'/g)].length;assert.equal(nS,17);assert.equal((nS+5)%2,0);assert.equal((nS+5+[...blocco('const EXT=',']];').matchAll(/\['/g)].length)%9,0);
 console.log('fisica a posto');

@@ -1952,24 +1952,6 @@ Each one is 15 metres long, longer than a bus. In the game you switch them on, i
 'Dentro un protone ci sono tre creature: i [[qua|quark]]!'
 'Inside a proton there are three creatures: the [[qua|quarks]]!'
 
-'Guardali da vicino'
-'Take a closer look'
-
-'Questo ha la punta in giù: è un <b>down</b>. Cerca le punte in su!'
-'This one points down: it is a <b>down</b>. Look for the ones pointing up!'
-
-'Ogni protone ha dentro tre quark. Gli <b>up</b> hanno la punta in su: <b>toccali tutti!</b>'
-'Every proton has three quarks inside. The <b>ups</b> point up: <b>tap them all!</b>'
-
-'Prendi un up'
-'Catch an up'
-
-'Sei up in tre protoni: <b>due per ciascuno</b>. Ce ne sono in tutto quello che tocchi.'
-'Six ups in three protons: <b>two each</b>. They are in everything you touch.'
-
-'Conosci up'
-'Meet up'
-
 'Con due soli quark si cucina il cuore di ogni atomo. <b>Up</b> ha la punta in su, <b>down</b> in giù.'
 'With just two quarks you can cook the heart of every atom. <b>Up</b> points up, <b>down</b> points down.'
 
@@ -2597,9 +2579,6 @@ m:['Muon','m'
 1fc017a7f104d34841175a71e5d175b24b5d17567945d105e46f411fd55557f001017e0017c2cb77c11b0db26d18f1f9496158c9c19c04e553fb80193a4947034ef1cde1225e0eec06c2a87b91a36c7a6f094cb59f6063593f3f0e6a449bb1b8af174515e80ecc21416d78bf13f64e5f9001bdf3151fc7b87541059af31e175213dfa17532cb9d175bb9d64104764cdc1fd968322
 1fcf9f27f1043f8441175abda5d17527135d17562c25d105875c411fd55557f001d24c0017c1e957c1f8f5326d06d235496130750d9c055406bb8152af1a470cf082cde139e93eec1ed44a7b90d884f26f0ced795f6023c9f33f1dc151dbb108ba4345174dbdcc21221648bd17ff2c5fb001917b151fc6f4b54105ca3f1e175d069fa1754f9f9d17500ad641049d7cdc1fd04a322
 
-const NOC={u:'Up',d:'Down',p:'Protone',nn:'Neutrone',e:'Elettrone',he:'Elio',nC:'Carbonio',nO:'Ossigeno',aH:'Idrogeno',aHe:'Elio',aC:'Carbonio',aO:'Ossigeno',aNa:'Sodio',aCl:'Cloro',aSi:'Silicio',acq:'Acqua',sal:'Sale',sab:'Sabbia',bol:'Bollicine',oss:'Aria',ozo:'Ozono',met:'Metano',y:'Luce',mar:'Mare',cas:'Castello',bib:'Bibita',fio:'Fiore',gat:'Gatto',bi:'Tu'};
-const NOC={u:'Up',d:'Down',p:'Proton',nn:'Neutron',e:'Electron',he:'Helium',nC:'Carbon',nO:'Oxygen',aH:'Hydrogen',aHe:'Helium',aC:'Carbon',aO:'Oxygen',aNa:'Sodium',aCl:'Chlorine',aSi:'Silicon',acq:'Water',sal:'Salt',sab:'Sand',bol:'Bubbles',oss:'Air',ozo:'Ozone',met:'Methane',y:'Light',mar:'Sea',cas:'Castle',bib:'Fizzy drink',fio:'Flower',gat:'Cat',bi:'You'};
-
 Da stampare, per la classe
 To print, for the classroom
 
@@ -2645,149 +2624,8 @@ Build again
 Continua a costruire
 Keep building
 
-Un <b>protone</b>! I <b>gluoni</b> tengono incollati i tre quark.
-A <b>proton</b>! The <b>gluons</b> keep the three quarks glued together.
-
-Un <b>neutrone</b>! Con i protoni farà il cuore degli atomi.
-A <b>neutron</b>! With protons it will make the heart of atoms.
-
-Un atomo di <b>idrogeno</b>, il più semplice! La forza elettrica tiene l’elettrone vicino al protone.
-A <b>hydrogen</b> atom, the simplest! The electric force keeps the electron close to the proton.
-
-Un atomo di <b>elio</b>, il gas dei palloncini che volano!
-A <b>helium</b> atom, the gas in floating balloons!
-
-Tre nuclei di elio fanno il <b>carbonio</b>! Succede dentro le stelle vecchie.
-Three helium nuclei make <b>carbon</b>! It happens inside old stars.
-
-Ecco l’<b>ossigeno</b>, quello che respiri. Anche lui nasce nelle stelle!
-Here is <b>oxygen</b>, the one you breathe. It is born in stars too!
-
-<b>Acqua!</b> Una goccia è fatta di miliardi di miliardi di questi terzetti.
-<b>Water!</b> A drop is made of billions of billions of these little trios.
-
-<b>Sale!</b> Il sodio da solo scoppia nell’acqua, il cloro è velenoso. Insieme condiscono la pasta!
-<b>Salt!</b> On its own sodium explodes in water, and chlorine is poisonous. Together they season your chips!
-
-<b>Sabbia!</b> Un silicio e due ossigeni fanno il quarzo, il granello più comune.
-<b>Sand!</b> One silicon and two oxygens make quartz, the most common grain.
-
-<b>Bollicine!</b> È l’anidride carbonica: sta nelle bibite, e la soffi fuori quando respiri.
-<b>Bubbles!</b> It is carbon dioxide: it is in fizzy drinks, and you blow it out when you breathe.
-
-<b>Ossigeno da respirare!</b> Nell’aria gli ossigeni vanno in giro a coppie.
-<b>Oxygen to breathe!</b> In the air, oxygens go around in pairs.
-
-Sorpresa, <b>ozono</b>! Lassù in cielo ci ripara dai raggi del Sole più forti.
-Surprise, <b>ozone</b>! High in the sky it shields us from the Sun’s strongest rays.
-
-Sorpresa, <b>metano</b>! È il gas che brucia in tanti fornelli.
-Surprise, <b>methane</b>! It is the gas that burns in many cookers.
-
-Il <b>mare</b>! In un litro ci sono circa sei cucchiaini di sale.
-The <b>sea</b>! One litre holds about six teaspoons of salt.
-
-Un <b>castello di sabbia</b>! Con la sabbia asciutta crollerebbe: è l’acqua che tiene vicini i granelli.
-A <b>sandcastle</b>! Dry sand would collapse: it is water that holds the grains together.
-
-Una <b>bibita frizzante</b>! Le bollicine si sciolgono nell’acqua e poi scappano fuori.
-A <b>fizzy drink</b>! The bubbles dissolve in the water and then escape.
-
-Un <b>fiore</b>! Le piante crescono con acqua, anidride carbonica e luce.
-A <b>flower</b>! Plants grow with water, carbon dioxide and light.
-
-{n:'Quark',bg
-{n:'Quarks',bg
-
-{n:'Atomi',bg
-{n:'Atoms',bg
-
-{n:'Stella',bg
-{n:'Star',bg
-
-B.n==='Stella'
-B.n==='Star'
-
-{n:'Molecole',bg
-{n:'Molecules',bg
-
-{n:'Mondo',bg
-{n:'World',bg
-
-Si comincia dai pezzi più piccoli: i <b>quark</b>. Mettili sul banco come nella ricetta, poi premi <b>Unisci!</b>
-We start with the smallest pieces: the <b>quarks</b>. Put them on the bench as in the recipe, then press <b>Join!</b>
-
-Cambia la ricetta: questa volta ci vogliono <b>due down</b>.
-The recipe changes: this time you need <b>two downs</b>.
-
-Ora un <b>atomo</b>: il più piccolo ha solo due pezzi.
-Now an <b>atom</b>: the smallest one has only two pieces.
-
-Uno più grande! <b>Due protoni, due neutroni e due elettroni.</b>
-A bigger one! <b>Two protons, two neutrons and two electrons.</b>
-
-Sei dentro una <b>stella</b>, caldissima. Qui i nuclei di elio si schiacciano insieme: <b>provaci!</b>
-You are inside a <b>star</b>, super hot. Here helium nuclei get squashed together: <b>try it!</b>
-
-Adesso al carbonio aggiungi <b>un altro elio</b>.
-Now add <b>one more helium</b> to the carbon.
-
-Ultimo banco: con queste cose si fa un pezzo di <b>mondo</b>. Che cosa nasce?
-Last bench: with these you can make a piece of <b>world</b>. What will appear?
-
-Hai già costruito tutto! <b>Da quale banco vuoi ripartire?</b>
-You have already built everything! <b>Which bench do you want to start from?</b>
-
-Quando una stella grande <b>esplode</b>, sparge i suoi atomi nello spazio. Anche altri, come il sodio e il silicio.
-When a big star <b>explodes</b>, it scatters its atoms into space. Others too, like sodium and silicon.
-
-Raccogli gli atomi
-Collect the atoms
-
-E un <b>gatto</b>? È fatto soprattutto di ossigeno, carbonio e idrogeno: gli stessi atomi dell’acqua e dei fiori!
-What about a <b>cat</b>? It is mostly oxygen, carbon and hydrogen: the same atoms as water and flowers!
-
-'Miao!'
-'Meow!'
-
-E anche <b>tu</b>! Più di metà del tuo corpo è acqua. Sei fatto di quark, elettroni e polvere di stelle.
-And <b>you</b> too! More than half of your body is water. You are made of quarks, electrons and stardust.
-
 Guarda il tuo mondo
 See your world
-
-Il banco è pieno! Premi <b>Unisci!</b> oppure tocca un pezzo per toglierlo.
-The bench is full! Press <b>Join!</b> or tap a piece to take it away.
-
-Metti almeno <b>due pezzi</b> sul banco. Toccali, oppure trascinali.
-Put at least <b>two pieces</b> on the bench. Tap them, or drag them.
-
-<b>Boing!</b> Guarda la ricetta in alto e riprova.
-<b>Boing!</b> Look at the recipe at the top and try again.
-
-<b>Boing!</b> Ti do un indizio: guarda la ricetta in alto.
-<b>Boing!</b> Here is a clue: look at the recipe at the top.
-
-<b>Boing!</b> Questi non vogliono stare insieme. Prova un’altra mescolanza!
-<b>Boing!</b> These don’t want to stick together. Try another mix!
-
-<b>Puf!</b> Niente di fatto. Cambia un pezzo e riprova.
-<b>Poof!</b> Nothing happened. Change a piece and try again.
-
-`Ne ${B.r.length-tr.size===1?'manca <b>una</b>':`mancano <b>${B.r.length-tr.size}</b>`}. Che cos’altro puoi fare?`
-`${B.r.length-tr.size===1?'<b>One</b>':`<b>${B.r.length-tr.size}</b>`} more to find. What else can you make?`
-
-tasto('Unisci!'
-tasto('Join!'
-
-'Metti: '
-'Add: '
-
-Ancora <b>${NOC[n].toLowerCase()}</b>! Questa l’hai già. Prova a cambiare un pezzo.
-<b>${NOC[n]}</b> again! You already have this one. Try changing a piece.
-
-manca()?'Ancora!':'Avanti'
-manca()?'One more!':'Next'
 
 'Un gatto','È caldo, fa le fusa ed è fatto in gran parte di acqua.'
 'A cat','It is warm, it purrs and it is mostly made of water.'
@@ -2812,9 +2650,6 @@ manca()?'One more!':'Next'
 
 'Un granello di sabbia','Un atomo di silicio ogni due di ossigeno.'
 'A grain of sand','One silicon atom for every two oxygen atoms.'
-
-'Ozono','Tre atomi di ossigeno.'
-'Ozone','Three oxygen atoms.'
 
 'Sale','Un atomo di sodio per ogni atomo di cloro.'
 'Salt','One sodium atom for every chlorine atom.'
@@ -2966,11 +2801,557 @@ All the creatures at a glance, with the four forces at the bottom and the code t
 tasto('Stampa: '
 tasto('Print: '
 
-'Il cantiere del mondo','Dai quark al gatto'
-'The world workshop','From quarks to a cat'
+Una frazione di secondo dopo il Big Bang
+A split second after the Big Bang
 
-Niente ricetta: <b>mescola e scopri!</b> In alto ci sono quattro sorprese da trovare.
-No recipe: <b>mix and discover!</b> There are four surprises to find at the top.
+Tre quark fanno un <b>protone</b> o un <b>neutrone</b>. Li tiene insieme la <b>forza forte</b>, con i suoi gluoni.
+Three quarks make a <b>proton</b> or a <b>neutron</b>. The <b>strong force</b> holds them together, with its gluons.
+
+Ecco il nucleo dell’<b>elio</b>! I protoni si respingono, ma da vicinissimo la <b>forza forte</b> vince e li incolla.
+Here is the <b>helium</b> nucleus! Protons push each other away, but up close the <b>strong force</b> wins and glues them.
+
+'Nei primi minuti'
+'In the first minutes'
+
+Nucleo più elettroni: ecco un <b>atomo</b>! Li tiene insieme la <b>forza elettrica</b>: il più attira il meno.
+Nucleus plus electrons: that is an <b>atom</b>! The <b>electric force</b> holds them together: plus attracts minus.
+
+Più di 100 milioni di anni dopo
+More than 100 million years later
+
+La <b>gravità</b> accende le stelle. Lì dentro tre nuclei di elio fanno il <b>carbonio</b>, e poi nascono ossigeno e ferro.
+<b>Gravity</b> lights the stars. Inside, three helium nuclei make <b>carbon</b>, and then come oxygen and iron.
+
+Nello spazio e sulla Terra
+In space and on Earth
+
+Atomi che si tengono stretti: sono le <b>molecole</b>. Anche qui lavora la <b>forza elettrica</b>.
+Atoms holding on tight: these are <b>molecules</b>. The <b>electric force</b> is at work here too.
+
+Hai già costruito il mondo! 
+You have already built the world! 
+
+Il record è <b>${orol(sv.mr)}</b>: riesci a batterlo?
+The record is <b>${orol(sv.mr)}</b>: can you beat it?
+
+Rifallo <b>a tempo</b>, oppure scegli una tappa.
+Do it again <b>against the clock</b>, or pick a stage.
+
+Contro il tempo
+Beat the clock
+
+'Fatto!');return
+'Done!');return
+
+Fai un nucleo
+Make a nucleus
+
+Fai un atomo
+Make an atom
+
+Accendi una stella
+Light a star
+
+Unisci gli atomi
+Join the atoms
+
+Fai la Terra
+Make the Earth
+
+Ed ecco <b>tu</b>! Dentro hai acqua, atomi, nuclei e quark: <b>tutto quello che hai costruito</b>.
+And here <b>you</b> are! Inside you are water, atoms, nuclei and quarks: <b>everything you built</b>.
+
+ Tempo: <b>
+ Time: <b>
+
+, è il tuo record!
+, that is your record!
+
+Il tuo record: <b>
+Your record: <b>
+
+Un <b>protone</b>! Si raffredda: i lampi rallentano. Ora serve un <b>neutrone</b>, un up e due down.
+A <b>proton</b>! It is cooling: the flashes slow down. Now make a <b>neutron</b>, one up and two downs.
+
+Un <b>neutrone</b>! Ancora un <b>protone</b>, più veloce!
+A <b>neutron</b>! One more <b>proton</b>, faster!
+
+Ci sei quasi: l’ultimo <b>neutrone</b>.
+Almost there: the last <b>neutron</b>.
+
+Quattro pezzi pronti!
+Four pieces ready!
+
+<b>Zap!</b> Un lampo di calore ha staccato un quark. <b>Schiva i lampi!</b>
+<b>Zap!</b> A flash of heat knocked a quark off. <b>Dodge the flashes!</b>
+
+Sei un <b>gluone</b>, la colla dei quark! <b>Muoviti</b> e prendi due up e un down. Schiva i lampi!
+You are a <b>gluon</b>, the glue of quarks! <b>Move</b> and catch two ups and a down. Dodge the flashes!
+
+<b>Boing!</b> Due protoni si respingono. <b>Tieni premuto più a lungo</b> e lancia fortissimo!
+<b>Boing!</b> Two protons push each other away. <b>Hold for longer</b> and launch really hard!
+
+Un nucleo di <b>elio</b>! Adesso un altro, ma si muove più veloce.
+A <b>helium</b> nucleus! Now another one, but it moves faster.
+
+Ora un <b>protone</b>: si respingono! Tieni premuto finché la barra è <b>verde</b>, poi lascia.
+Now a <b>proton</b>: they push apart! Hold until the bar is <b>green</b>, then let go.
+
+<b>Incollato!</b> La forza forte ha vinto. Ora un altro <b>neutrone</b>.
+<b>Glued!</b> The strong force won. Now another <b>neutron</b>.
+
+scritta(c,'Forza',
+scritta(c,'Power',
+
+Il protone cerca amici. <b>Tieni premuto</b> verso di lui per caricare la fionda, poi <b>lascia</b>!
+The proton wants friends. <b>Press and hold</b> towards it to load the slingshot, then <b>let go</b>!
+
+tastiera('Lancia',
+tastiera('Launch',
+
+Adesso l’elio: gli servono <b>due elettroni</b>.
+Now helium: it needs <b>two electrons</b>.
+
+Forza, fai girare il prossimo <b>elettrone</b>!
+Come on, spin the next <b>electron</b>!
+
+<b>Idrogeno</b>, l’atomo più semplice! Adesso i lampi gli passano accanto.
+<b>Hydrogen</b>, the simplest atom! Now the flashes go right past it.
+
+Un altro! Quasi tutti gli atomi dell’universo sono di <b>idrogeno</b>.
+Another! Almost all atoms in the universe are <b>hydrogen</b>.
+
+<b>Elio!</b> Ora la luce è libera di correre.
+<b>Helium!</b> Now light is free to run.
+
+Uno è agganciato. <b>Ancora uno!</b>
+One is hooked. <b>One more!</b>
+
+<b>Zap!</b> Un lampo lo ha fatto scappare. Continua a girare e <b>schivali</b>!
+<b>Zap!</b> A flash scared it off. Keep spinning and <b>dodge them</b>!
+
+`${H} su ${m}`
+`${H} of ${m}`
+
+Ora fa più fresco. <b>Fai girare l’elettrone</b> attorno al protone, come su una giostra, finché si aggancia!
+It is cooler now. <b>Spin the electron</b> around the proton, like a merry-go-round, until it hooks on!
+
+Buio e gas dappertutto. Ora sei la <b>gravità</b>: <b>tieni premuto</b> e raduna il gas!
+Dark, and gas everywhere. Now you are <b>gravity</b>: <b>press and hold</b> to gather the gas!
+
+<b>Carbonio!</b> Per l’ossigeno serve ancora più caldo: <b>stringi di più</b>.
+<b>Carbon!</b> Oxygen needs even more heat: <b>squeeze harder</b>.
+
+<b>Ossigeno!</b> Ultimo sforzo: il <b>ferro</b>. Stringi fortissimo!
+<b>Oxygen!</b> One last effort: <b>iron</b>. Squeeze really hard!
+
+La gravità stringe
+Gravity squeezes
+
+Il calore spinge
+Heat pushes back
+
+Si accende! <b>Premi</b> per stringere, <b>lascia</b> per allargare. Tieni il bordo della stella nella <b>fascia verde</b>!
+It lights up! <b>Press</b> to squeeze, <b>let go</b> to swell. Keep the star’s edge in the <b>green band</b>!
+
+pulsante('Stringi')
+pulsante('Squeeze')
+
+<b>BUM!</b> La stella esplode e sparge i suoi atomi nello spazio.
+<b>BOOM!</b> The star explodes and scatters its atoms through space.
+
+Con il ferro il fuoco si spegne e la gravità vince. <b>Tocca, tocca, tocca</b>: la stella crolla!
+With iron the fire goes out and gravity wins. <b>Tap, tap, tap</b>: the star collapses!
+
+Schiaccia!
+Crush!
+
+<b>Acqua!</b> Due idrogeni per mano a un ossigeno.
+<b>Water!</b> Two hydrogens holding hands with an oxygen.
+
+<b>Sale!</b> Il sodio regala un elettrone al cloro, e si attirano.
+<b>Salt!</b> Sodium gives chlorine an electron, and they attract.
+
+<b>Ossigeno da respirare!</b> Si danno tutte e due le mani.
+<b>Oxygen to breathe!</b> They hold both hands.
+
+<b>Bollicine!</b> È l’anidride carbonica delle bibite.
+<b>Bubbles!</b> It is the carbon dioxide in fizzy drinks.
+
+<b>Metano!</b> Il carbonio ha ben quattro mani.
+<b>Methane!</b> Carbon has four whole hands.
+
+di('Ora '+['','il <b>sale</b>: una mano sola.'
+di('Now '+['','<b>salt</b>: just one hand.'
+
+l’<b>ossigeno dell’aria</b>: mani doppie!
+the <b>oxygen in the air</b>: double hands!
+
+le <b>bollicine</b>: due volte mani doppie.
+<b>bubbles</b>: double hands, twice.
+
+il <b>metano</b>: quattro mani da riempire!
+<b>methane</b>: four hands to fill!
+
+<b>Boing!</b> Lì non c’è una mano libera. Aspetta che arrivi <b>in basso</b>.
+<b>Boing!</b> No free hand there. Wait until one is <b>at the bottom</b>.
+
+Gli atomi hanno le <b>mani</b>! <b>Tocca</b> per lanciare l’idrogeno quando una mano dell’ossigeno arriva in basso.
+Atoms have <b>hands</b>! <b>Tap</b> to launch the hydrogen when one of oxygen’s hands reaches the bottom.
+
+tasto('Lancia!'
+tasto('Launch!'
+
+tastiera('Un fiore'
+tastiera('A flower'
+
+Ecco il <b>mare</b>! Acqua, aria e luce del Sole: <b>tocca la terra</b> e fai spuntare i fiori.
+Here is the <b>sea</b>! Water, air and sunlight: <b>tap the land</b> and make flowers grow.
+
+È arrivato qualcuno! Anche il <b>gatto</b> è fatto degli stessi atomi: ossigeno, carbonio, idrogeno.
+Someone is here! The <b>cat</b> is made of the same atoms too: oxygen, carbon, hydrogen.
+
+Dalla polvere di stelle è nata la <b>Terra</b>, ma è asciutta. <b>Tieni premuto</b> e falle piovere addosso!
+The <b>Earth</b> was born from stardust, but it is dry. <b>Press and hold</b> to make it rain!
+
+Fai piovere
+Make it rain
+
+Aria da respirare
+Air to breathe
+
+Due atomi di ossigeno che si tengono per mano.
+Two oxygen atoms holding hands.
+
+Costruisci il mondo
+Build the world
+
+Magnete!
+Magnet!
+
+La tua carica è ${q}: ti spinge. Correggi!
+Your charge is ${q}: it pushes you. Steer back!
+
+Magnete?
+Magnet?
+
+Non ti fa niente: hai carica zero.
+It does nothing to you: zero charge.
+
+['Carica',
+['Charge',
+
+Muro di piombo!
+Lead wall!
+
+Tu ci passi attraverso. Entra!
+You go straight through it. Go in!
+
+Ti ferma: passa dal buco.
+It stops you: use the gap.
+
+['Muri','Li attraversa']
+['Walls','Goes through']
+
+['Muri','Lo fermano']
+['Walls','Stopped']
+
+Rete della forza forte!
+Strong force net!
+
+Ti incolla: passa dal buco.
+It glues you: use the gap.
+
+['Forza forte','La sente']
+['Strong force','Feels it']
+
+Non ti vede: passaci in mezzo!
+It can’t see you: go right through!
+
+['Forza forte','Non la sente']
+['Strong force','Ignores it']
+
+Campo di Higgs!
+Higgs field!
+
+Non ti frena: non hai massa.
+It can’t slow you: you have no mass.
+
+Ti frena poco: sei leggero.
+It slows you a little: you are light.
+
+Ti frena tanto: sei pesante.
+It slows you a lot: you are heavy.
+
+Ti frena tantissimo: pesi un’enormità.
+It slows you hugely: you weigh a ton.
+
+['Massa',i.n===1?'Zero':i.n>.7?'Leggera':i.n>.45?'Pesante':'Enorme']
+['Mass',i.n===1?'Zero':i.n>.7?'Light':i.n>.45?'Heavy':'Huge']
+
+Antimateria!
+Antimatter!
+
+Schivala: se vi toccate, sparite.
+Dodge it: if you touch, you both vanish.
+
+['Se la tocca','Diventa luce']
+['Touching it','Turns to light']
+
+Hai poco tempo!
+You are short of time!
+
+Prendi le frecce: chi corre vive di più.
+Grab the arrows: runners live longer.
+
+['Vita','Un attimo']
+['Lifetime','An instant']
+
+V.set('Vita','Un attimo')
+V.set('Lifetime','An instant')
+
+Trasformazione!
+Transformation!
+
+Ora sei ${NOR[to]}!
+Now you are ${NOR[to]}!
+
+Colpisci un atomo!
+Hit an atom!
+
+Quasi sempre ci passi in mezzo.
+You almost always slip right through.
+
+['Urti','Rarissimi']
+['Hits','Very rare']
+
+Bivio!
+Fork!
+
+Quale strada fa per te?
+Which way is right for you?
+
+u:'un up',d:'un down',s:'uno strange',c:'un charm',b:'un bottom',t:'un top',e:'un elettrone',m:'un muone',ta:'un tau',y:'luce',g:'un gluone',W:'un W',Z:'uno Z',H:'un Higgs',ne:'un neutrino',nm:'un neutrino',nt:'un neutrino'
+u:'an up',d:'a down',s:'a strange',c:'a charm',b:'a bottom',t:'a top',e:'an electron',m:'a muon',ta:'a tau',y:'light',g:'a gluon',W:'a W',Z:'a Z',H:'a Higgs',ne:'a neutrino',nm:'a neutrino',nt:'a neutrino'
+
+Carica +2/3, leggero, e sente la forza forte. Per questo sta sempre <b>incollato ad altri quark</b>, dentro protoni e neutroni.
+Charge +2/3, light, and it feels the strong force. That is why it is always <b>glued to other quarks</b>, inside protons and neutrons.
+
+Carica −1/3. Due down e un up fanno <b>zero</b>: ecco perché il neutrone è neutro!
+Charge −1/3. Two downs and an up make <b>zero</b>: that is why the neutron is neutral!
+
+Carica −1, leggerissimo, e la forza forte non lo vede. Per questo sta <b>fuori dal nucleo</b>, e non dentro.
+Charge −1, very light, and the strong force can’t see it. That is why it stays <b>outside the nucleus</b>.
+
+Niente massa e niente carica: i magneti non lo piegano e corre <b>sempre al massimo</b>. Nessuno può superarlo!
+No mass and no charge: magnets can’t bend it and it runs <b>always at top speed</b>. Nobody can overtake it!
+
+Niente massa, come la luce. Ma sente la forza forte, che porta lui stesso: per questo <b>non può mai scappare</b> da solo.
+No mass, like light. But it feels the strong force, which it carries itself: so it <b>can never escape</b> alone.
+
+È un <b>elettrone più pesante</b>. Attraversa i muri e vive due milionesimi di secondo: correndo fortissimo, dura di più!
+It is a <b>heavier electron</b>. It goes through walls and lives two millionths of a second: running very fast, it lasts longer!
+
+È un <b>down più pesante</b>. Dopo un attimo si trasforma, e solo la forza debole sa farlo.
+It is a <b>heavier down</b>. After an instant it transforms, and only the weak force can do that.
+
+Niente carica, niente forza forte: attraversa tutto. Le rare volte che urta può far nascere un <b>elettrone</b>.
+No charge, no strong force: it goes through everything. On the rare times it hits, it can make an <b>electron</b>.
+
+Un altro fantasma! Però quando urta fa nascere un <b>muone</b>. Così i fisici capiscono chi è.
+Another ghost! But when it hits, it makes a <b>muon</b>. That is how physicists know who it is.
+
+È il fratellone dell’elettrone: pesa quasi <b>3.500 volte di più</b>. Dopo un attimo si trasforma.
+It is the electron’s big brother: almost <b>3,500 times heavier</b>. After an instant it transforms.
+
+È il fantasma del tau: quando urta fa nascere un <b>tau</b>, che sparisce subito. Ecco perché è così difficile da vedere!
+It is the tau’s ghost: when it hits, it makes a <b>tau</b>, which vanishes at once. So it is really hard to see!
+
+Pesa come <b>86 protoni</b> e ha carica. È lui che trasforma un quark in un altro. Poi sparisce subito.
+It weighs as much as <b>86 protons</b> and has charge. It is the one that turns a quark into another. Then it vanishes.
+
+Pesa come <b>97 protoni</b> e ha carica zero. Perciò si rompe in coppie: un più e un meno insieme.
+It weighs as much as <b>97 protons</b> and has zero charge. So it breaks into pairs: a plus and a minus together.
+
+È un <b>up quasi 600 volte più pesante</b>. Dura un attimo, poi di solito diventa uno strange.
+It is an <b>up almost 600 times heavier</b>. It lasts an instant, then usually becomes a strange.
+
+È un <b>down quasi 900 volte più pesante</b>. Dura un attimo, poi di solito diventa un charm.
+It is a <b>down almost 900 times heavier</b>. It lasts an instant, then usually becomes a charm.
+
+Pesa come <b>184 protoni</b>! Sparisce così in fretta che corre da solo: gli altri quark non fanno in tempo ad attaccarsi.
+It weighs as much as <b>184 protons</b>! It vanishes so fast that it runs alone: other quarks have no time to stick to it.
+
+Pesa come <b>133 protoni</b> e ha carica zero. Dura un attimo, e qualche volta diventa due lampi di luce.
+It weighs as much as <b>133 protons</b> and has zero charge. It lasts an instant, and sometimes becomes two flashes of light.
+
+Ora <b>diventi ${NOR[k]}</b>! Muovi il dito <b>su e giù</b>, prendi le gemme e scopri che cosa sai fare.
+Now <b>you become ${NOR[k]}</b>! Move your finger <b>up and down</b>, grab the gems and find out what you can do.
+
+'Corri!'
+'Run!'
+
+Muovi il dito <b>su e giù</b> sulla pista.
+Move your finger <b>up and down</b> the track.
+
+<b>Ahi!</b> Il magnete ti ha spinto sul bordo. Vai dalla parte opposta!
+<b>Ouch!</b> The magnet pushed you into the edge. Steer the opposite way!
+
+<b>Sbam!</b> Il piombo ti ferma. Aspetta il buco e infilati.
+<b>Bang!</b> Lead stops you. Wait for the gap and slip in.
+
+<b>Appiccicato!</b> La forza forte tiene stretti i quark e i gluoni. Cerca il buco.
+<b>Stuck!</b> The strong force grips quarks and gluons. Look for the gap.
+
+<b>Ahi!</b> Il magnete ti ha portato sulle spine. Tieniti dalla parte opposta!
+<b>Ouch!</b> The magnet took you onto the spikes. Keep to the opposite side!
+
+<b>Ahi!</b> Chi pesa tanto gira piano: <b>muoviti prima</b>!
+<b>Ouch!</b> Heavy ones turn slowly: <b>move sooner</b>!
+
+<b>Ahi!</b> Spine! Segui le <b>gemme</b>.
+<b>Ouch!</b> Spikes! Follow the <b>gems</b>.
+
+<b>Andavano bene tutte e due!</b> Un neutrino passa quasi dappertutto.
+<b>Both were fine!</b> A neutrino gets through almost anything.
+
+<b>Strada giusta!</b> 
+<b>Right way!</b> 
+
+Il piombo non ti ferma.
+Lead can’t stop you.
+
+La forza forte non ti vede.
+The strong force can’t see you.
+
+Il magnete ti lascia passare.
+The magnet lets you through.
+
+<b>Da qui no!</b> 
+<b>Not this way!</b> 
+
+'Il piombo ti ferma.'
+'Lead stops you.'
+
+La forza forte ti incolla.
+The strong force glues you.
+
+L’antimateria ti farebbe sparire.
+Antimatter would make you vanish.
+
+ Prova l’altra strada.
+ Try the other way.
+
+['Ora sei',
+['Now you are',
+
+<b>Tempo scaduto!</b> Il muone si è trasformato. Riprova: prendi più <b>frecce</b>!
+<b>Time’s up!</b> The muon has transformed. Try again: grab more <b>arrows</b>!
+
+<b>Attraversato tutto!</b> Succede quasi sempre. Riprova: punta al <b>centro</b> dell’atomo.
+<b>Straight through!</b> That is what usually happens. Try again: aim for the <b>centre</b> of the atom.
+
+<b>Colpito!</b> Dall’urto è nato ${NOR[q.to]}: è la firma di questo neutrino.
+<b>Hit!</b> The crash made ${NOR[q.to]}: it is this neutrino’s signature.
+
+<b>Lampo!</b> Materia e antimateria si toccano e diventano <b>luce</b>. Schivale!
+<b>Flash!</b> Matter and antimatter touch and turn into <b>light</b>. Dodge them!
+
+{cam:'Magnete',muro:'Piombo',rete:'Rete forte',anti:'Antimateria'}
+{cam:'Magnet',muro:'Lead',rete:'Strong net',anti:'Antimatter'}
+
+Gemme: ${prese} su ${tot}
+Gems: ${prese} of ${tot}
+
+Portala allo zoo
+Bring it to the zoo
+
+<b>Chi sente la forza elettrica?</b> Tocca solo chi ha una <b>carica</b>. Lascia cadere gli altri!
+<b>Who feels the electric force?</b> Tap only those with a <b>charge</b>. Let the others fall!
+
+</b>: carica zero, non mi sente.
+</b>: zero charge, can’t feel me.
+
+`Scappato! <b>${nomeC(k)}</b> ha carica ${CAR[k]}: mi sente eccome.`
+`Missed! <b>${nomeC(k)}</b> has charge ${CAR[k]}: it feels me all right.`
+
+La forza elettrica parla solo con chi ha una <b>carica</b>. Fotoni e neutrini non la sentono!
+The electric force only talks to things with a <b>charge</b>. Photons and neutrinos don’t feel it!
+
+<b>Chi sente la forza forte?</b> Tocca solo <b>quark e gluoni</b>. Lascia cadere gli altri!
+<b>Who feels the strong force?</b> Tap only <b>quarks and gluons</b>. Let the others fall!
+
+</b>: non è un quark, non mi sente.
+</b>: not a quark, can’t feel me.
+
+`Scappato! <b>${nomeC(k)}</b> mi sente eccome.`
+`Missed! <b>${nomeC(k)}</b> feels me all right.`
+
+La forza forte parla solo con <b>quark e gluoni</b>. Elettroni e neutrini le passano accanto.
+The strong force only talks to <b>quarks and gluons</b>. Electrons and neutrinos go right past it.
+
+<b>Chi sente la forza debole?</b> Quasi tutti! Tocca tutti, tranne <b>luce e gluoni</b>.
+<b>Who feels the weak force?</b> Almost everyone! Tap them all, except <b>light and gluons</b>.
+
+</b>: con me non parla.
+</b>: doesn’t talk to me.
+
+`Scappato! <b>${nomeC(k)}</b> mi sente.`
+`Missed! <b>${nomeC(k)}</b> feels me.`
+
+La sentono <b>tutti i quark e tutti i leptoni</b>, perfino i neutrini. Per loro è quasi l’unica!
+<b>All quarks and all leptons</b> feel it, even neutrinos. For them it is almost the only one!
+
+<b>Chi sente la gravità?</b> Tocca in fretta… e guarda se qualcuno si salva!
+<b>Who feels gravity?</b> Tap fast… and see if anyone gets away!
+
+`Scappato! Anche <b>${nomeC(k)}</b> cade.`
+`Missed! <b>${nomeC(k)}</b> falls too.`
+
+La gravità la sentono <b>tutti</b>, anche la luce! Ma tra particelle così piccole è debolissima.
+<b>Everyone</b> feels gravity, even light! But between such tiny particles it is extremely weak.
+
+Prendi il più basso
+Catch the lowest one
+
+'Chi lo sente?'
+'Who feels it?'
+
+Diventa un up
+Become an up
+
+'Ecco il nucleo dell’<b>elio</b>! I protoni si respingono, ma da vicinissimo la <b>forza forte</b> vince e li incolla.'
+'Here is the <b>helium</b> nucleus! Protons push each other away, but up close the <b>strong force</b> wins and glues them.'
+
+'Gravità'
+'Gravity'
+
+'Tieni premuto'
+'Press and hold'
+
+'380.000 anni dopo'
+'380,000 years later'
+
+'Dai quark al gatto'
+'From quarks to the cat'
+
+{gf:'Forza forte',ge:'Forza elettrica',
+{gf:'Strong force',ge:'Electric force',
+
+{n:'Quark',f
+{n:'Quarks',f
+
+{n:'Atomi',f
+{n:'Atoms',f
+
+{n:'Stelle',f
+{n:'Stars',f
+
+{n:'Molecole',f
+{n:'Molecules',f
+
+{n:'Terra',f
+{n:'Earth',f
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
