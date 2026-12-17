@@ -88,19 +88,15 @@ def cover_bias(t):
             '<g transform="translate(66 50) scale(1.16)"><g><path fill="none" stroke="#17110d" stroke-width="6" stroke-linecap="square" d="M78 160l-14 26h-18M122 160l10 24h18"/><path fill="#ff7a00" d="M104 6l18 34 36-22-6 42 42 4-30 30 34 24-42 8 12 42-40-18-18 36-20-34-38 22 6-42L14 124l34-24L20 70l42-4-8-40 36 18Z"/><path fill="none" stroke="#17110d" stroke-width="6" stroke-linecap="square" d="M166 112l26-18M34 114L8 100"/><circle fill="#f7f4ec" cx="80" cy="84" r="19"/><circle fill="#f7f4ec" cx="124" cy="82" r="22"/><circle fill="#17110d" cx="86" cy="84" r="8"/><circle fill="#17110d" cx="132" cy="82" r="9"/><path fill="#17110d" d="M72 114q32 12 64-4-4 34-32 34-26 0-32-30Z"/></g></g></g></svg>')
 
 def cover_parole(t):
-    # the evening paper's front page with the green parrot editor perched on top
-    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#1b1a17"/>'
-            '<g transform="rotate(-3 180 170)"><rect x="34" y="56" width="270" height="222" fill="#fffdf7"/>'
-            f'<text x="48" y="92" font-family="Fredoka" font-weight="700" font-size="24" fill="#1b1a17">{html.escape(t["pw"][0])}</text>'
-            '<path d="M44 102h250M44 107h250" stroke="#1b1a17" stroke-width="2.5"/>'
-            f'<text x="48" y="138" font-family="Fredoka" font-weight="700" font-size="19" fill="#1b1a17">{html.escape(t["pw"][1])}</text>'
-            '<rect x="48" y="148" width="112" height="22" fill="#ffe14d"/><text x="104" y="165" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="17" fill="#1b1a17">???</text>'
-            '<rect x="48" y="182" width="236" height="78" fill="#e9e2d2"/><rect x="48" y="210" width="236" height="20" fill="#9a9aa3"/><rect x="150" y="182" width="26" height="78" fill="#9a9aa3"/>'
-            '<rect x="112" y="212" width="34" height="15" rx="4" fill="#d8342c"/><rect x="156" y="190" width="14" height="32" rx="4" fill="#2b59c3"/></g>'
-            '<g transform="translate(250 20)"><path d="M54 150l-8 26h14zM76 150l-4 26h14z" fill="#1a8a48"/><ellipse cx="62" cy="122" rx="38" ry="50" fill="#2fbf6a"/><ellipse cx="70" cy="134" rx="21" ry="33" fill="#a8e66e"/>'
-            '<path d="M28 104q-10 36 12 64 16-18 12-56z" fill="#1a8a48"/><circle cx="74" cy="64" r="32" fill="#2fbf6a"/><ellipse cx="86" cy="62" rx="13" ry="14" fill="#fff"/><circle cx="88" cy="62" r="5.5" fill="#1b1a17"/>'
-            '<path d="M98 64q24-2 20 26-8-10-20-8z" fill="#f2b632"/><path d="M40 52q34-24 70-6l-4 8q-32-14-62 6z" fill="#2b59c3"/><path d="M54 40q36-18 72 0-14 10-24 6-22-10-44 0z" fill="#2b59c3"/>'
-            '<g transform="rotate(-30 92 136)"><rect x="64" y="132" width="52" height="8" rx="2" fill="#d8342c"/></g></g></svg>')
+    # the town of crooked letter-houses, with Cocorito the parrot on the hill
+    casa = lambda x, y, c, l, i: (f'<g transform="translate({x} {y}) rotate({(-9, 7, -5, 9, -8, 6, 8)[i % 7]})"><path d="{("M-26-26L0-52 26-26z", "M-26-26Q0-56 26-26z", "M-26-26v-18l13 9v-9l13 9v-9l13 9v-9l13 18z")[i % 3]}" fill="#1f1a5e"/>'
+                                  f'<rect x="-21" y="-27" width="42" height="58" rx="4" fill="{c}"/><text y="10" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="38" fill="#1f1a5e">{l}</text><path d="M-6 31V22q6-9 12 0v9z" fill="#1f1a5e"/></g>')
+    riga = lambda w, y, n: ''.join(casa(200 + (i - (len(w) - 1) / 2) * 52, y, ('#ff7a59', '#6ec6ff', '#ff9ecb', '#3ddc97')[(i + n) // 3], l, i + n) for i, l in enumerate(w))
+    a, b = t['pw']
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#ffd23f"/><path d="M0 170Q200 100 400 170V300H0z" fill="#c4e86b"/><path d="M0 285Q200 205 400 285V300H0z" fill="#86c93f"/>'
+            '<g transform="translate(292 2) scale(.68)"><path d="M38 96q-14 18-10 32l16-12 8 14 8-28z" fill="#ff7a59"/><path d="M26 62q0-46 38-46t38 44q0 46-40 48Q26 108 26 62z" fill="#17a566"/><path d="M34 74q-20 4-22 28 22 8 38-14z" fill="#0f7a4f"/>'
+            '<path d="M52 46q-4-18 18-22 24 0 28 24 0 22-22 26-20-2-24-28z" fill="#fff8e6"/><circle cx="68" cy="46" r="6" fill="#1f1a5e"/><circle cx="88" cy="46" r="6" fill="#1f1a5e"/><path d="M72 58q10-8 20 0l-9 14z" fill="#ff8a00"/></g>'
+            + riga(a, 146, 0) + riga(b, 244, len(a)) + '</svg>')
 
 def cover_troll(t):
     # three sticker trolls above the Scarecrow's comment
@@ -154,7 +150,7 @@ def cover_sala(t):
 T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', desc='Giochi gratuiti da aprire nel browser, per bambini e adulti curiosi: scienza, trucchi della mente, numeri e robot.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
    cap='Si gioca gratis nel browser, senza registrarsi.', h1='I giochi di Mario Mele', scopo='Giochi gratuiti per capire idee di scienza, logica e pensiero critico. Prima si gioca, poi si scopre che cosa c’è dietro.', lead='Un robot che fa calzini, uno zoo di particelle, un luna park che ti frega. Scegli e gioca.',
-   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', bi='Luna Park', tr='«Quindi vuoi vietare tutto!»', pw=['Il Gazzettino', 'Due auto si sono'],
+   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', bi='Luna Park', tr='«Quindi vuoi vietare tutto!»', pw=['PAROLE', 'STORTE'],
    nav='Scaffali', by='Un progetto di',
    S=[('scienza', 'Scienza e storia', ['elementi', 'particelle', 'alphabet']), ('mente', 'Trucchi della mente', ['bias', 'ariely', 'linguaggio', 'troll']),
       ('scelte', 'Numeri e scelte', ['mathgames', 'nash', 'cipolla']), ('macchine', 'Robot e computer', ['bit', 'candor', 'mac'])], it_only='',
@@ -174,7 +170,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
  'en': dict(lang='en', title='Mario Mele Edu · Games by Mario Mele', desc='Free games that open in your browser, for kids and curious adults: science, tricks of the mind, numbers and robots.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='Free to play in your browser, no sign-up.', h1='Games by Mario Mele', scopo='Free games to understand ideas in science, logic and critical thinking. First you play, then you find out what is behind it.', lead='A robot that makes socks, a zoo of particles, a funfair that fools you. Pick one and play.',
-   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', bi='Funfair', tr='“So you want to ban it all!”', pw=['The Gazette', 'Two cars'],
+   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', bi='Funfair', tr='“So you want to ban it all!”', pw=['TWISTED', 'WORDS'],
    nav='Shelves', by='A project by',
    S=[('science', 'Science and history', ['elementi', 'particelle', 'alphabet']), ('mind', 'Tricks of the mind', ['bias', 'ariely', 'linguaggio', 'troll']),
       ('choices', 'Numbers and choices', ['mathgames', 'nash', 'cipolla']), ('machines', 'Robots and computers', ['bit', 'candor', 'mac'])], it_only=' <span class="it-only">(in Italian)</span>',
@@ -205,7 +201,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('ariely', 'Gilda la Gazza ti venderà di tutto. Riesci a uscire dal negozio senza farti fregare?'),
    ('elementi', 'I 118 elementi hanno gli occhi e ti parlano. Costruisci molecole e fai esplodere una stella.'),
    ('mac', 'Tre giochi in bianco e nero, come sui computer di una volta: scacchi, air hockey e una fuga.'),
-   ('linguaggio', 'Il Direttor Cocorito ti ha assunto al giornale. Scopri come una parola cambia una notizia.'),
+   ('linguaggio', 'In questo paese le case sono lettere storte. Cambia una parola e guarda cento persone cambiare idea.'),
    ('cipolla', 'Un villaggio, sette giorni e un mulino da costruire. Ma chi combina pasticci, e chi ti frega?'),
    ('candor', 'Accendi la fotocamera e rispondi alle domande. Candor prova a indovinare se è vero. Può anche sbagliare!')]),
  'en': dict(gioca='Play', altro='Another game', G=[
@@ -219,7 +215,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('ariely', 'Gilda the Magpie will sell you anything. Can you leave the store without being fooled?'),
    ('elementi', 'The 118 elements have eyes and talk to you. Build molecules and make a star explode.'),
    ('mac', 'Three black-and-white games, like on old computers: chess, air hockey and an escape.'),
-   ('linguaggio', 'A parrot has hired you at his newspaper. Find out how one word changes a story.'),
+   ('linguaggio', 'In this town the houses are crooked letters. Change one word and watch a hundred people change their minds.'),
    ('cipolla', 'A village, seven days and a windmill to build. But who makes a mess, and who is cheating you?'),
    ('candor', 'Turn on your camera and answer the questions. Candor tries to guess if it is true. It can be wrong!')])}
 
@@ -230,7 +226,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
    'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?', 'Storia della scrittura'),
    'bias': ('Nella testa siete in due: uno risponde subito, l’altro dorme. Chi decide davvero?', 'Come sbaglia il pensiero'),
    'ariely': ('Sei piani, sei trucchi e una gazza che vende di tutto. Prima ci caschi tu, poi il negozio è tuo.', 'Comprare con la testa'),
-   'linguaggio': ('Un pappagallo dirige un giornale e ti ha assunto. Cambia una parola sola e la notizia diventa un’altra!', 'Leggere con spirito critico'),
+   'linguaggio': ('Cambi una parola e cento persone corrono dall’altra parte. Riesci a prevedere quante?', 'Leggere con spirito critico'),
    'troll': ('I troll si nascondono nei commenti. Scopri i loro trucchi, riempi l’album e sfida il Trollone!', 'Discutere bene'),
    'mathgames': ('L’hotel infinito è pieno. C’è posto anche per te? Scoprilo, poi sfida un amico o il computer.', 'Logica e probabilità'),
    'nash': ('Dodici furbacchioni al tavolo verde. Attento: anche loro pensano a che cosa farai tu.', 'Teoria dei giochi'),
@@ -244,7 +240,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
    'alphabet': ('The A was once an ox head. What about the first letter of your name?', 'The history of writing'),
    'bias': ('There are two of you in your head: one answers at once, the other is asleep. Who really decides?', 'How thinking goes wrong'),
    'ariely': ('Six floors, six tricks and a magpie who sells everything. First you fall for it, then the shop is yours.', 'Shopping with a clear head'),
-   'linguaggio': ('A parrot runs a newspaper and has hired you. Change just one word and the story becomes another!', 'Critical reading'),
+   'linguaggio': ('Change one word and a hundred people run to the other side. Can you guess how many?', 'Critical reading'),
    'troll': ('Trolls are hiding in the comments. Spot their tricks, fill the album and face the Megatroll!', 'Arguing well'),
    'mathgames': ('The infinite hotel is full. Is there room for you too? Find out, then challenge a friend or the computer.', 'Logic and probability'),
    'nash': ('Twelve sly players at the green table. Careful: they are wondering what you will do, too.', 'Game theory'),
@@ -260,7 +256,7 @@ FATTI = {'elementi': ('1', 2, '118', 'scienza memoria causa', ''),
    'alphabet': ('1', 1, '10–15', 'storia scrittura memoria', 'voce'),
    'bias': ('1', 3, '10', 'critico scelte calma', ''),
    'ariely': ('1', 3, '6', 'critico scelte soldi', ''),
-   'linguaggio': ('1', 3, '5', 'critico parole memoria', ''),
+   'linguaggio': ('1', 3, '12', 'critico parole memoria', ''),
    'troll': ('1c', 3, '3', 'critico dialogo calma', 'stampa'),
    'mathgames': ('12', 2, '3–20', 'numeri strategia critico', ''),
    'nash': ('1', 2, '12', 'strategia scelte insieme', 'voce'),
@@ -288,7 +284,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    'alphabet': ('minuti', 'Si sceglie una lettera e la si ridisegna epoca dopo epoca, dalla testa di bue egizia alla nostra A. Poi si decifrano messaggi in fenicio e si confrontano cinque alfabeti.', 'Che l’alfabeto è un’invenzione, passata e cambiata da un popolo all’altro.', 'Se dovessi inventare tu una lettera, da quale oggetto partiresti?', 'Le tavole di Matt Baker (UsefulCharts) e altre, elencate nel gioco in «Note e fonti». Alcune origini sono ancora discusse.'),
    'bias': ('bancarelle', 'Dieci bancarelle truccate e una sfida finale con Lampo, il pensiero veloce, e Flemma, quello lento. Prima ci si casca, poi si scoprono il nome del trucco e la contromossa.', 'Quando fidarsi dell’istinto e quando fermarsi a pensare. La mente prende scorciatoie e sbaglia in modi prevedibili: conoscerli aiuta.', 'Ti è mai capitato di finire una cosa noiosa solo perché l’avevi già iniziata?', '«Pensieri lenti e veloci» di Daniel Kahneman (2011), gli studi con Amos Tversky e gli esperimenti citati in ogni bancarella.'),
    'ariely': ('piani', 'Si fanno acquisti in un grande magazzino di sei piani, uno per ogni trucco di vendita. Poi il negozio passa a chi gioca: scommette su cosa faranno cento clienti e li guarda scegliere.', 'Come un prezzo, un’offerta o la parola «gratis» ci fanno scegliere cose che non volevamo.', 'L’ultima cosa che hai voluto comprare ti serviva, o era solo in offerta?', 'Dan Ariely, «Prevedibilmente irrazionale» (2008). Il gioco racconta anche gli studi ritirati o messi in dubbio.'),
-   'linguaggio': ('pagine', 'Si lavora nel giornale di un pappagallo. Due filmati di incidenti, e la domanda cambia una parola sola: le auto «si sono toccate» o «si sono schiantate»?', 'Che le parole scelte da chi racconta cambiano quello che capiamo, e perfino quello che ricordiamo.', 'Prendiamo un titolo di oggi: con quali altre parole si poteva scrivere?', 'L’esperimento di Elizabeth Loftus e John Palmer (1974) e altri studi sul linguaggio, citati nel gioco con le loro repliche.'),
+   'linguaggio': ('case', 'Un paese di dodici case storte, una prova in ogni casa. In molte si cambia una parola in una frase, si prevede quanti cambieranno idea e cento omini si spostano secondo i numeri degli esperimenti.', 'Che le parole cambiano quello che ricordiamo, immaginiamo e scegliamo, e come accorgersi di quella che spinge.', 'Prendiamo un titolo di oggi: quale parola spinge? E con quale altra si poteva scrivere?', 'Gli studi di Elizabeth Loftus, Robert Cialdini e Lera Boroditsky e le idee di George Lakoff, citati nel gioco. Dove le conferme sono deboli, è scritto.'),
    'troll': ('livelli', 'Si leggono commenti come quelli dei social e si tocca il pezzo col trucco. Ogni troll smascherato diventa una figurina. C’è anche un percorso per i più grandi, con casi e album suoi.', 'A riconoscere diciannove ragionamenti che sembrano giusti e non lo sono, e a rispondere con calma.', 'L’ultima volta che abbiamo litigato, qualcuno ha usato uno di questi trucchi? Anch’io?', 'Le fallacie classiche della logica, con i loro nomi veri: ad personam, fantoccio, falso dilemma. Messaggi e personaggi sono inventati.'),
    'mathgames': ('minuti', 'Tredici giochi di strategia, contro un amico o il computer, e sei enigmi da soli: ninfee che raddoppiano, grafici bugiardi, un hotel infinito.', 'A pensare alla mossa dopo, e a non fidarsi sempre dell’intuito quando ci sono di mezzo i numeri.', 'Un hotel infinito è tutto pieno. Come fai a trovare posto per me?', 'Problemi classici della matematica, come l’hotel di David Hilbert (1924) e le stime di Enrico Fermi. Ogni gioco spiega la sua idea.'),
    'nash': ('partite', 'Si sfidano dodici animali in partite brevi: rigori a un polpo che impara le tue abitudini, gemme da dividere con un leone, un robot da programmare per un torneo. Ogni animale battuto svela un’idea.', 'Che la scelta migliore dipende anche dagli altri e che, con chi si incontra di nuovo, collaborare conviene.', 'Se puoi imbrogliare una volta sola o giocare insieme tante volte, che cosa scegli?', 'John von Neumann (1928), John Nash e il dilemma del prigioniero (1950), il torneo di Robert Axelrod (1980).'),
@@ -304,7 +300,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    'alphabet': ('minutes', 'They pick a letter and redraw it age after age, from the Egyptian ox head to our A. Then they decipher messages in Phoenician and compare five alphabets.', 'That the alphabet is an invention, handed on and changed from one people to another.', 'If you had to invent a letter, which object would you start from?', 'The charts by Matt Baker (UsefulCharts) and others, listed at the end of the game. Some origins are still debated.'),
    'bias': ('booths', 'Ten rigged booths and a final challenge with Zip, fast thinking, and Ponder, slow thinking. First they fall for it, then they discover the name of the trick and the countermove.', 'When to trust instinct and when to stop and think. The mind takes shortcuts and goes wrong in predictable ways: knowing them helps.', 'Have you ever finished something boring just because you had already started it?', '“Thinking, Fast and Slow” by Daniel Kahneman (2011), his studies with Amos Tversky and the experiments named at each booth.'),
    'ariely': ('floors', 'They shop in a six-floor department store, one floor for each sales trick. Then the shop is theirs: they bet on what a hundred customers will do and watch them choose.', 'How a price, an offer or the word “free” makes us choose things we did not want.', 'The last thing you wanted to buy: did you need it, or was it just on offer?', 'Dan Ariely, “Predictably Irrational” (2008). The game also covers the studies that were retracted or questioned.'),
-   'linguaggio': ('pages', 'They work at a parrot’s newspaper. Two films of car crashes, and a single verb in the question changes the answer: how fast were the cars going?', 'That the words a storyteller picks change what we understand, and even what we remember.', 'Let’s take a headline from today: what other words could they have used?', 'The experiment by Elizabeth Loftus and John Palmer (1974) and other language studies, quoted in the game with their replications.'),
+   'linguaggio': ('houses', 'A town of twelve crooked houses, with a challenge in each. In many of them they change one word in a sentence, guess how many people will change their minds, and a hundred little people move by the numbers of the experiments.', 'That words change what we remember, picture and choose, and how to notice the one that pushes.', 'Let’s take a headline from today: which word is pushing? What other word could they have used?', 'Studies by Elizabeth Loftus, Robert Cialdini and Lera Boroditsky and the ideas of George Lakoff, quoted in the game. Where the evidence is weak, it says so.'),
    'troll': ('levels', 'They read comments like those on social media and tap the part with the trick. Every troll they unmask becomes a sticker in the album.', 'How to spot nineteen kinds of reasoning that look right and are not, and how to answer calmly.', 'Last time we argued, did anyone use one of these tricks? Did I?', 'The classic fallacies of logic, with their real names, such as straw man and false dilemma. Messages and characters are made up.'),
    'mathgames': ('minutes', 'Thirteen strategy games, against a friend or the computer, and six puzzles to play alone: doubling lilies, lying charts, an infinite hotel.', 'To think one move ahead, and not to trust intuition every time numbers are involved.', 'An infinite hotel is completely full. How would you find a room for me?', 'Classic maths problems, like David Hilbert’s hotel (1924) and Enrico Fermi’s estimates. Each game explains its idea.'),
    'nash': ('games', 'They face twelve animals in short games: penalties against an octopus who learns their habits, gems to split with a lion, a robot to program for a tournament. Each animal they beat reveals an idea.', 'That the best choice also depends on others and that, with people you meet again, cooperating pays.', 'If you could cheat once or play together many times, which would you choose?', 'John von Neumann (1928), John Nash and the prisoner’s dilemma (1950), Robert Axelrod’s tournament (1980).'),

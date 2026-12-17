@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parole Storte</title>
-<meta name="claude:search" content="Gioco educativo sui bias cognitivi del linguaggio: come le parole cambiano quello che ricordiamo, giudichiamo e scegliamo. Il Direttor Cocorito, un pappagallo col paraocchi verde che dirige un giornale della sera, mette il praticante davanti a cinque pagine: un incidente da raccontare (Loftus e Palmer), un'intervista con domande guida, titoli ripetuti e proverbi in rima (verità illusoria), parole cariche, eufemismi e negazioni, e l'effetto Stroop. Prima ti frega, poi ti mostra con le tue risposte come ci è riuscito. Carta di giornale, inchiostro, matita rossa ed evidenziatore.">
-<meta name="description" content="Cinque pagine di giornale che ti fregano con le parole e poi ti spiegano come: falsi ricordi, domande guida, verità illusoria, rima, eufemismi, negazioni ed effetto Stroop, con le ricerche vere.">
+<meta name="claude:search" content="Gioco educativo su come le parole ci cambiano la testa, con gli studi di Elizabeth Loftus, George Lakoff, Robert Cialdini e Lera Boroditsky. Un paese di dodici case-lettera storte: falsi ricordi, domande guidate, cornici, metafore, riprova sociale, scarsità, la parola perché, tempo e colori nelle altre lingue. In piazza cento omini corrono secondo i numeri veri degli esperimenti.">
+<meta name="description" content="Cambia una parola e cento persone cambiano idea. Dodici case storte da raddrizzare, con gli esperimenti veri di Loftus, Lakoff, Cialdini e Boroditsky.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/linguaggio/">
@@ -13,136 +13,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Imparare giocando">
 <meta property="og:title" content="Parole Storte">
-<meta property="og:description" content="Il Direttor Cocorito ti frega con le parole, poi ti mostra come: falsi ricordi, domande guida, verità illusoria, eufemismi ed effetto Stroop.">
+<meta property="og:description" content="Cambia una parola e cento persone cambiano idea. Dodici case storte da raddrizzare.">
 <meta property="og:url" content="https://mariomele.github.io/edu/linguaggio/">
-<meta property="og:image" content="https://mariomele.github.io/edu/linguaggio/og.png?v=5">
+<meta property="og:image" content="https://mariomele.github.io/edu/linguaggio/og.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La prima pagina del Gazzettino della Sera con il pappagallo Cocorito appollaiato sopra, accanto alla scritta Parole Storte.">
+<meta property="og:image:alt" content="Un paese di case storte: ogni facciata è una lettera e insieme formano Parole Storte. Accanto, il pappagallo Cocorito.">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: un direttore di giornale pappagallo, cinico e allegro; le spiegazioni sono quelle vere degli esperimenti
-   IDEA: una redazione della sera: ogni bias del linguaggio è una pagina da chiudere, ogni pagina ha un trucco
-   PICTURE: la prima pagina del Gazzettino della Sera con Cocorito appollaiato sopra; dentro, il materiale di ogni pagina
-   COLOUR and TYPE: carta di giornale e inchiostro, verde pappagallo, matita rossa per chi ci casca, inchiostro blu per chi resiste; Fredoka + Nunito come gli altri giochi edu */
-:root{color-scheme:light dark;--bg:light-dark(#efe7d6,#121626);--rule:light-dark(#00000010,#ffffff0c);--band:light-dark(#1b1a17,#0a0d18);--panel:light-dark(#fffdf7,#1d2236);--ink:light-dark(#1b1a17,#f1ede4);--soft:light-dark(#5d584d,#b4b0c4);--line:light-dark(#ddd3bf,#363c58);--tint:light-dark(#f5eee0,#272d46);--on:#0b2416;--g:#2fbf6a;--g-d:#1a8a48;--hl:#ffe14d;--red:#d8342c;--redi:light-dark(#b8231c,#ff8a80);--bl:#2b59c3;--bli:light-dark(#2449a8,#93b3ff);--shade:light-dark(#0000002a,#00000066);--ease-out:cubic-bezier(.2,.8,.2,1);--ease-pop:cubic-bezier(.3,1.7,.5,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{overflow-x:clip}
-body{margin:0;background:repeating-linear-gradient(90deg,transparent 0 219px,var(--rule) 219px 221px);background-color:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
-h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .35em}
-h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px}h4{font-size:18px}
-p{margin:0 0 .7em}
-.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px);background:var(--band);color:#fff}
-.logo{display:flex;gap:10px;align-items:center;font:700 22px/1.3 Fredoka,sans-serif;color:#fff;text-decoration:none}.logo svg{width:44px;height:44px}
-nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-nav a{color:#fff;text-decoration:none;font:800 16px Nunito,sans-serif;padding:8px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.lang{color:#fff;text-decoration:none;font:800 16px Nunito,sans-serif;padding:8px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;opacity:.8}.lang:hover{background:#ffffff26}
-nav a.on{background:var(--g);color:var(--on)}nav a:not(.on):hover{background:#ffffff26}
-@media(max-width:900px){nav{flex-basis:100%;order:3}.lang{margin-left:auto}nav a{padding:8px 10px;font-size:15px}}
-main{flex:1}
-.wrap{width:min(100% - 32px,1100px);margin:0 auto;padding:18px 0 40px}
-.lead{font-size:18px;max-width:64ch;color:var(--soft)}
-.kick2{display:inline-block;font:700 15px/1 Fredoka,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;margin:0 0 12px}
-.panel{background:var(--panel);border-radius:22px;padding:clamp(16px,2.4vw,28px);box-shadow:0 8px 0 var(--shade);margin-top:18px}
-.play{max-width:780px}
-.btn{--sh:var(--g-d);font:700 18px/1.3 Fredoka,sans-serif;border:0;border-radius:14px;padding:12px 20px;min-height:50px;background:var(--g);color:var(--on);box-shadow:0 5px 0 var(--sh);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .16s var(--ease-out)}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
-.btn:disabled{cursor:default;transform:none;opacity:.5}
-.btn.alt{--sh:var(--line);background:var(--panel);color:var(--ink);border:2px solid var(--line)}
-.btn.hl{--sh:#c9a800;background:var(--hl);color:#1b1a17}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.cta .btn{flex:1 1 auto}
-:focus-visible{outline:3px solid var(--bl);outline-offset:3px}
-.kick{color:var(--soft);font-weight:800;font-size:15px;margin:0 0 4px}
-.note{background:light-dark(#fff6c2,#3a3417);border-radius:14px;padding:12px 16px;font-size:16px}
-.msg{font-weight:800;min-height:1.5em;margin:8px 0 0;color:var(--redi)}
-.opts{display:grid;gap:10px;margin:12px 0}.opts .btn{justify-content:flex-start;text-align:left;font:600 17px/1.35 Nunito,sans-serif}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input{font:700 22px/1.3 Fredoka,sans-serif;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--tint);color:var(--ink);width:9em;min-height:52px}
-input.wide{width:min(100%,16em)}
-input:focus{border-color:var(--g);outline:0}
-label{font-weight:800;display:block;margin-bottom:6px}
-.pill{display:inline-block;padding:6px 13px;border-radius:999px;font-weight:800;font-size:14px;background:var(--tint)}
-.pill.c{background:var(--red);color:#fff}.pill.r{background:var(--bl);color:#fff}
-.tbl mark{white-space:nowrap}
-mark{background:var(--hl);color:#1b1a17;padding:0 .15em;border-radius:3px}
-/* il direttore che parla */
-.coco{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:end;margin-bottom:14px}
-.coco svg{width:76px;height:108px}
-.bub{background:var(--tint);border-radius:20px 20px 20px 4px;padding:12px 16px;font-weight:700;margin:0}
-.stamp{display:inline-block;font:700 clamp(28px,5vw,44px)/1 Fredoka,sans-serif;color:var(--redi);border:5px solid currentColor;border-radius:14px;padding:8px 18px;transform:rotate(-4deg);margin:6px 0 16px;animation:pop .5s var(--ease-pop)}
-.stamp.ok{color:var(--bli)}
-/* home */
-.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.front{width:100%;height:auto;display:block}
-.front a{cursor:pointer}.front a:hover .bo,.front a:focus .bo{fill:#fff6c2}.bo{transition:fill .2s}
-.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
-@media(max-width:1000px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.levels{grid-template-columns:minmax(0,1fr)}}
-.lv{background:var(--panel);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink);box-shadow:0 6px 0 var(--shade);display:flex;flex-direction:column;gap:6px;transition:transform .16s var(--ease-out);border-top:6px solid var(--ink)}
-.lv:hover{transform:translateY(-4px) rotate(-.6deg)}
-.lv .no{font:700 15px/1 Fredoka,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.lv h3{font-size:21px;margin:0}
-.lv .who{font-size:15px;color:var(--bli);font-weight:800}
-.lv span:not(.pill):not(.no):not(.who){font-size:15px}
-.q{font-size:20px;font-weight:700}
-/* carte delle domande */
-.card{background:var(--tint);border-radius:16px;padding:18px 20px;margin:10px 0;border-left:6px solid var(--ink)}
-.card .q{margin:0}
-.cnt{font-weight:800;color:var(--soft);font-size:14px;margin:0 0 6px}
-.rate{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
-.rate .btn{padding:10px 0;font-size:22px}
-.ends{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:800;color:var(--soft);margin-top:6px}
-.ends span:last-child{text-align:right}
-.yn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-/* filmati della cronaca */
-.clip{width:100%;max-width:560px;height:auto;display:block;border-radius:16px;margin:6px auto 0;border:4px solid var(--ink)}
-.scene{width:100%;max-width:640px;height:auto;display:block;border-radius:16px;margin:6px auto 0;border:4px solid var(--ink)}
-.timer{font:700 22px Fredoka,sans-serif;text-align:center;margin:8px 0 0}
-/* tipografia: Stroop */
-.proof{background:#fffdf7;border-radius:16px;min-height:150px;display:grid;place-items:center;border:4px solid #1b1a17;margin:8px 0 12px}
-.proof b{font:700 clamp(40px,9vw,64px)/1 Fredoka,sans-serif;letter-spacing:.04em}
-.inks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.inks .btn{font-size:17px;padding:10px 4px;flex-direction:column;gap:4px}
-.inks i{width:26px;height:26px;border-radius:50%;display:block;border:2px solid #1b1a17}
-@media(max-width:480px){.inks{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* risultati */
-.rev h3{margin-top:18px}
-.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 14px}
-.big2 div{background:var(--tint);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px}
-.big2 b{display:block;font:700 clamp(30px,5vw,44px)/1.05 Fredoka,sans-serif}
-.big2 .hi b{color:var(--redi)}.big2 .lo b{color:var(--bli)}
-.studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
-.study{background:var(--tint);border-radius:16px;padding:14px 16px}
-.study p{font-size:15px}
-.study .rep{font-size:14px;color:var(--soft);font-weight:800;margin:6px 0 0}
-.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:800;margin-top:6px}
-.bar i{display:block;height:20px;border-radius:6px;width:var(--w);background:var(--soft)}
-.bar i.hi{background:var(--red)}.bar i.lo{background:var(--bl)}
-.bar b{font:700 17px Fredoka,sans-serif;white-space:nowrap}
-.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
-.tbl td,.tbl th{padding:7px 8px;border-bottom:2px solid var(--line);text-align:left;vertical-align:top}
-.tbl th{font-size:13px;color:var(--soft)}
-.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
-.defend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:light-dark(#e6ecfb,#1d2a52);border-radius:16px;padding:14px 18px;margin-top:16px}
-.defend b.k{font:700 34px/1 Fredoka,sans-serif;color:var(--bli)}
-.defend p{margin:0}
-.surp{border:4px dashed var(--red)}
-/* svelato */
-.tally{display:grid;gap:10px;margin:12px 0}
-.tl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--tint);border-radius:14px;padding:12px 16px}
-.tl-row b{font-family:Fredoka,sans-serif;font-size:19px}
-.doubt{border-left:6px solid var(--hl)}
-footer{padding:18px max(4vw,16px);font-size:14px;color:var(--soft)}
-footer a{color:inherit}
-.pop{animation:pop .45s var(--ease-pop)}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.fade{animation:fade .35s var(--ease-out)}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gioco.css">
 <!--edu--><meta name="author" content="Mario Mele"><style>.casa-edu{display:flex;align-items:center;gap:10px;min-width:0}
 a.edu.edu.edu{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 14px 0 10px;border:0;border-radius:99px;background:#f2a900;color:#17113f;font:700 16px/1 Geist,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 0 2px #17113f}
 a.edu.edu.edu svg{width:36px;height:22px;transform:none;overflow:visible}
@@ -153,627 +35,123 @@ p.firma.firma{display:block;margin:0;padding:12px 16px;text-align:center;font-we
 p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){a.edu.edu.edu{padding:0 4px}a.edu.edu.edu span{display:none}.casa-edu{flex:1 1 calc(100% - 160px)}.casa-edu~nav{order:3}}</style><!--/edu--></head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="coco" viewBox="0 0 140 200">
-  <ellipse cx="70" cy="194" rx="50" ry="6" fill="#00000033"/>
-  <rect x="18" y="170" width="106" height="22" rx="3" fill="#f3ecdc" stroke="#1b1a17" stroke-width="3"/>
-  <path d="M28 178 H114 M28 185 H96" stroke="#1b1a17" stroke-width="2.5"/>
-  <path d="M60 150 L52 176 L66 176 Z M82 150 L78 176 L92 176 Z" fill="#1a8a48"/>
-  <path d="M58 168 Q66 186 76 196 L88 196 Q84 180 82 166 Z" fill="#2b59c3"/>
-  <ellipse cx="68" cy="122" rx="38" ry="50" fill="#2fbf6a"/>
-  <ellipse cx="76" cy="134" rx="21" ry="33" fill="#a8e66e"/>
-  <path d="M34 104 Q24 140 46 168 Q62 150 58 112 Z" fill="#1a8a48"/>
-  <path d="M38 122 Q46 132 50 150 M44 112 Q52 124 54 140" stroke="#2fbf6a" stroke-width="3" fill="none"/>
-  <g transform="rotate(-30 98 136)"><rect x="70" y="132" width="52" height="8" rx="2" fill="#d8342c"/><path d="M122 132 L132 136 L122 140 Z" fill="#f3d2a0"/><path d="M128 134.5 L132 136 L128 137.5 Z" fill="#1b1a17"/></g>
-  <path d="M100 150 Q112 148 108 136" stroke="#f2b632" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <circle cx="80" cy="64" r="32" fill="#2fbf6a"/>
-  <ellipse cx="92" cy="62" rx="13" ry="14" fill="#fff"/>
-  <circle cx="94" cy="62" r="5.5" fill="#1b1a17"/><circle cx="96" cy="60" r="1.8" fill="#fff"/>
-  <path d="M104 64 Q128 62 124 90 Q116 80 104 82 Z" fill="#f2b632"/>
-  <path d="M104 82 Q112 82 114 90 Q106 92 102 86 Z" fill="#1b1a17"/>
-  <path d="M46 52 Q80 28 116 46 L112 54 Q80 40 50 60 Z" fill="#2b59c3"/>
-  <path d="M60 40 Q96 22 132 40 Q118 50 108 46 Q86 36 64 46 Z" fill="#2b59c3" opacity=".85"/>
-  <path d="M60 40 Q96 22 132 40" stroke="#1b1a17" stroke-width="2.5" fill="none"/>
- </symbol>
-</svg>
-<header class="top">
-  <!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/" aria-label="Torna a Mario Mele Edu, tutti i giochi" title="Torna a Mario Mele Edu, tutti i giochi"><svg viewBox="0 0 1322 794" width="36" height="22" aria-hidden="true"><path fill="#4a3fe0" d="M 222 792 C186,790 157,782 130,769 C112,760 100,751 85,736 C71,722 65,714 55,698 C27,651 9,575 2,473 C-0,445 0,370 2,340 C11,219 29,150 67,99 C75,88 97,66 109,58 C121,49 141,39 155,35 C181,26 215,22 248,22 C278,23 299,27 323,36 C340,42 363,55 373,64 L 377 67 L 382 62 C392,51 409,40 427,32 C464,17 509,7 560,2 C580,-0 631,0 652,2 C708,8 755,21 783,40 C793,47 809,62 817,72 C841,104 854,147 859,208 C860,215 860,225 861,229 L 861 236 L 864 224 C883,117 938,49 1022,29 C1039,24 1051,23 1073,22 C1109,21 1146,26 1173,37 C1243,63 1289,128 1307,230 C1330,361 1326,523 1297,626 C1278,690 1253,730 1212,757 C1177,781 1135,792 1082,792 C1072,792 1058,792 1052,791 C980,783 926,747 896,686 C872,639 857,574 850,496 C848,470 847,418 848,400 C848,392 848,386 848,386 C847,386 846,391 844,396 C834,435 814,469 793,487 C785,493 772,500 762,503 C710,519 639,497 558,439 C531,421 504,398 485,379 L 474 368 L 474 414 C474,495 467,559 452,616 C434,687 406,731 362,760 C325,784 275,795 222,792 Z"/><path d="M226 262l-196 -40M1096 262l196 -40" stroke="#c9202f" stroke-width="62" stroke-linecap="round"/><path d="M604 270q57-46 114 0" fill="none" stroke="#178a7a" stroke-width="62"/><circle cx="426" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M282 404A178 178 0 0 0 570 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="460" cy="300" r="80" fill="#17113f"/><circle cx="896" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M752 404A178 178 0 0 0 1040 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="930" cy="300" r="80" fill="#17113f"/></svg><span>Edu</span></a><!--/edu--><a class="logo" href="#inizio"><svg viewBox="0 0 140 200" aria-hidden="true"><use href="#coco"/></svg>Parole Storte</a><!--edu--></span><!--/edu-->
-  <nav id="nav" aria-label="Pagine del giornale"></nav>
-  <a class="lang" href="en/" lang="en" hreflang="en" aria-label="English">EN</a>
-</header>
-<main>
-
-<section class="view" id="v-inizio">
- <div class="wrap">
-  <div class="hero">
-   <div>
-    <h1>Il Direttor Cocorito ti ha assunto. E vuole fregarti.</h1>
-    <p class="lead">Dirige il Gazzettino della Sera e ha cinque pagine da chiudere. Ti farà raccontare un incidente, intervistare un testimone, scegliere titoli e parole. Ogni pagina nasconde un trucco del linguaggio: alla fine ti mostra come ci è riuscito, con le tue risposte sotto gli occhi. Sono trucchi studiati davvero, in laboratorio, da Elizabeth Loftus e da molti altri.</p>
-    <div class="cta"><button class="btn" id="go-co">Fai il colloquio</button><a class="btn alt" href="#svelato">Come finisce</a></div>
-   </div>
-   <svg class="front" viewBox="0 0 800 540" role="img" aria-label="La prima pagina del Gazzettino della Sera, con il Direttor Cocorito appollaiato sopra. Cinque riquadri portano alle pagine del gioco: Cronaca, Intervista, Titoli, Vocabolario e Tipografia.">
-    <g transform="rotate(-1.5 400 290)">
-     <rect x="46" y="66" width="650" height="460" fill="#00000030" rx="4"/>
-     <rect x="36" y="56" width="650" height="460" fill="#fffdf7" stroke="#1b1a17" stroke-width="3" rx="4"/>
-     <text x="60" y="112" font-family="Fredoka, sans-serif" font-weight="700" font-size="44" fill="#1b1a17">Il Gazzettino della Sera</text>
-     <path d="M56 126 H666 M56 133 H666" stroke="#1b1a17" stroke-width="3"/>
-     <text x="60" y="154" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#5d584d">Edizione della notte · Direttore: Cocorito · Prezzo: la tua attenzione</text>
-     <a href="#cronaca" aria-label="Pagina 1: Cronaca">
-      <rect class="bo" x="56" y="170" width="380" height="160" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
-      <text x="70" y="196" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">1 · CRONACA</text>
-      <text x="70" y="226" font-family="Fredoka, sans-serif" font-weight="700" font-size="26" fill="#1b1a17">Due auto si sono</text>
-      <rect x="276" y="206" width="140" height="26" fill="#ffe14d"/><text x="346" y="226" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1b1a17">???</text>
-      <rect x="70" y="244" width="350" height="72" fill="#e9e2d2"/>
-      <rect x="70" y="270" width="350" height="22" fill="#9a9aa3"/>
-      <rect x="196" y="244" width="32" height="72" fill="#9a9aa3"/>
-      <rect x="150" y="273" width="42" height="17" rx="5" fill="#d8342c"/><rect x="204" y="252" width="17" height="38" rx="5" fill="#2b59c3"/>
-     </a>
-     <a href="#intervista" aria-label="Pagina 2: Intervista">
-      <rect class="bo" x="450" y="170" width="216" height="160" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
-      <text x="464" y="196" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">2 · INTERVISTA</text>
-      <text x="464" y="226" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1b1a17">«Ha visto il…?»</text>
-      <rect x="540" y="242" width="36" height="50" rx="18" fill="#1b1a17"/><path d="M528 276 Q528 306 558 306 Q588 306 588 276" stroke="#1b1a17" stroke-width="5" fill="none"/><rect x="555" y="304" width="6" height="16" fill="#1b1a17"/>
-     </a>
-     <a href="#titoli" aria-label="Pagina 3: Titoli">
-      <rect class="bo" x="56" y="344" width="196" height="156" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
-      <text x="70" y="370" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">3 · TITOLI</text>
-      <text x="70" y="400" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#1b1a17">Ripeti, ripeti…</text>
-      <text x="70" y="428" font-family="Fredoka, sans-serif" font-weight="700" font-size="20" fill="#1b1a17">…e diventa</text>
-      <rect x="70" y="440" width="70" height="30" fill="#ffe14d"/><text x="105" y="463" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1b1a17">vero</text>
-     </a>
-     <a href="#vocabolario" aria-label="Pagina 4: Vocabolario">
-      <rect class="bo" x="264" y="344" width="196" height="156" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
-      <text x="278" y="370" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">4 · VOCABOLARIO</text>
-      <text x="278" y="404" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1b1a17">licenziati</text>
-      <path d="M276 398 H380" stroke="#d8342c" stroke-width="4"/>
-      <text x="278" y="438" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#2b59c3">esuberi</text>
-      <text x="278" y="476" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#5d584d">«Non sono un bugiardo»</text>
-     </a>
-     <a href="#tipografia" aria-label="Pagina 5: Tipografia">
-      <rect class="bo" x="472" y="344" width="194" height="156" fill="#fffdf7" stroke="#1b1a17" stroke-width="2"/>
-      <text x="486" y="370" font-family="Nunito, sans-serif" font-weight="800" font-size="14" fill="#d8342c">5 · TIPOGRAFIA</text>
-      <text x="486" y="410" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#2b59c3">ROSSO</text>
-      <text x="486" y="448" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#12813f">BLU</text>
-      <text x="486" y="484" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#d8342c">VERDE</text>
-     </a>
-    </g>
-    <use href="#coco" x="604" y="-14" width="150" height="214"/>
-   </svg>
-  </div>
-
-  <div class="panel play" id="colloquio">
-   <p class="kick">Il colloquio d'assunzione</p>
-   <div id="co-play"></div>
-  </div>
-
-  <h2 style="margin-top:28px">Le cinque pagine</h2>
-  <div class="levels" id="levels"></div>
- </div>
-</section>
-
-<section class="view" id="v-cronaca" hidden>
- <div class="wrap">
-  <h1>Due incidenti, due testimoni: tu.</h1>
-  <p class="lead">Guarda due filmati della telecamera all'incrocio e di' a che velocità andavano le auto. Il Direttore vuole numeri, non chiacchiere.</p>
-  <div class="sp"></div>
-  <div class="panel play" id="c-play"></div>
-  <div class="panel rev" id="c-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-intervista" hidden>
- <div class="wrap">
-  <h1>Il testimone sei tu. L'intervistatore è lui.</h1>
-  <p class="lead">Guarda la foto della piazza per dieci secondi. Poi il Direttore ti fa qualche domanda. Domande normalissime, assicura.</p>
-  <div class="sp"></div>
-  <div class="panel play" id="i-play"></div>
-  <div class="panel rev" id="i-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-titoli" hidden>
- <div class="wrap">
-  <h1>Vero o falso? Il giornale va in stampa.</h1>
-  <p class="lead">Dodici notizie da verificare e sei proverbi per la rubrica «Saggezza della sera». Di' quanto ti sembrano veri. Non devi cercare niente: conta la tua impressione.</p>
-  <div class="sp"></div>
-  <div class="panel play" id="t-play"></div>
-  <div class="panel rev" id="t-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-vocabolario" hidden>
- <div class="wrap">
-  <h1>Una parola sola. Cambia tutto?</h1>
-  <p class="lead">Sei notizie brevi del giorno. Per ognuna di' quanto ti sembra accettabile, o quanto ti fidi. D'istinto, senza pensarci troppo.</p>
-  <div class="sp"></div>
-  <div class="panel play" id="w-play"></div>
-  <div class="panel rev" id="w-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-tipografia" hidden>
- <div class="wrap">
-  <h1>Il tipografo ha sbagliato gli inchiostri.</h1>
-  <p class="lead">Venti parole stampate a colori. Tocca il colore dell'<b>inchiostro</b>, non quello scritto. Più veloce che puoi: il cronometro corre.</p>
-  <div class="sp"></div>
-  <div class="panel play" id="p-play"></div>
-  <div class="panel rev" id="p-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-svelato" hidden>
- <div class="wrap">
-  <h1>Svelato: come ti ha fregato il Direttore.</h1>
-  <div class="sp"></div>
-  <div class="panel" id="sv"></div>
- </div>
-</section>
-
-</main>
-<footer>Un gioco della serie «Imparare giocando». Le ricerche citate sono vere: dove una replica non ha funzionato, lo diciamo. <button class="btn alt" id="reset" style="min-height:44px;padding:6px 14px;font-size:15px;margin-left:8px">Ricomincia da capo</button><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
-
+<header class="top"><!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/" aria-label="Torna a Mario Mele Edu, tutti i giochi" title="Torna a Mario Mele Edu, tutti i giochi"><svg viewBox="0 0 1322 794" width="36" height="22" aria-hidden="true"><path fill="#4a3fe0" d="M 222 792 C186,790 157,782 130,769 C112,760 100,751 85,736 C71,722 65,714 55,698 C27,651 9,575 2,473 C-0,445 0,370 2,340 C11,219 29,150 67,99 C75,88 97,66 109,58 C121,49 141,39 155,35 C181,26 215,22 248,22 C278,23 299,27 323,36 C340,42 363,55 373,64 L 377 67 L 382 62 C392,51 409,40 427,32 C464,17 509,7 560,2 C580,-0 631,0 652,2 C708,8 755,21 783,40 C793,47 809,62 817,72 C841,104 854,147 859,208 C860,215 860,225 861,229 L 861 236 L 864 224 C883,117 938,49 1022,29 C1039,24 1051,23 1073,22 C1109,21 1146,26 1173,37 C1243,63 1289,128 1307,230 C1330,361 1326,523 1297,626 C1278,690 1253,730 1212,757 C1177,781 1135,792 1082,792 C1072,792 1058,792 1052,791 C980,783 926,747 896,686 C872,639 857,574 850,496 C848,470 847,418 848,400 C848,392 848,386 848,386 C847,386 846,391 844,396 C834,435 814,469 793,487 C785,493 772,500 762,503 C710,519 639,497 558,439 C531,421 504,398 485,379 L 474 368 L 474 414 C474,495 467,559 452,616 C434,687 406,731 362,760 C325,784 275,795 222,792 Z"/><path d="M226 262l-196 -40M1096 262l196 -40" stroke="#c9202f" stroke-width="62" stroke-linecap="round"/><path d="M604 270q57-46 114 0" fill="none" stroke="#178a7a" stroke-width="62"/><circle cx="426" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M282 404A178 178 0 0 0 570 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="460" cy="300" r="80" fill="#17113f"/><circle cx="896" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M752 404A178 178 0 0 0 1040 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="930" cy="300" r="80" fill="#17113f"/></svg><span>Edu</span></a><!--/edu--><a class="logo" href="#">Parole<i>Storte</i></a><!--edu--></span><!--/edu--><nav><a href="#mosse">Le mosse</a><a href="en/" lang="en" hreflang="en" aria-label="English">EN</a></nav></header>
+<main></main>
+<footer><p>I numeri della piazza vengono da esperimenti veri. Il gioco salva le stelle solo su questo dispositivo.</p><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
 <script>
-{
-const $=s=>document.querySelector(s);
-const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const fmt=(n,d=1)=>Number(n).toLocaleString('it-IT',{maximumFractionDigits:d});
-const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
-const med=a=>{const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length?(b.length%2?b[m]:(b[m-1]+b[m])/2):0};
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const COCO='<svg viewBox="0 0 140 200" aria-hidden="true"><use href="#coco"/></svg>';
-const coco=t=>`<div class="coco">${COCO}<p class="bub fade" aria-live="polite">${t}</p></div>`;
-const stamp=c=>c?'<p class="stamp">Ci sei cascato!</p>':'<p class="stamp ok">Hai resistito!</p>';
-const bars=(rows,max,u='')=>rows.map(([l,v,c])=>`<div class="bar"><span>${l}</span><span><i class="${c||''}" style="--w:${Math.max(3,v/max*100)}%"></i></span><b>${fmt(v)}${u}</b></div>`).join('');
-const study=(h,p,rep)=>`<div class="study"><h4>${h}</h4><p>${p}</p>${rep?`<p class="rep">${rep}</p>`:''}</div>`;
-const defend=t=>`<div class="defend"><b class="k">!</b><p>${t}</p></div>`;
-const num=s=>{const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:NaN};
-const scale=(lo,hi)=>`<div class="rate">${[1,2,3,4,5,6].map(n=>`<button class="btn alt" data-v="${n}">${n}</button>`).join('')}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div>`;
-// mostra un pezzo di gioco e aspetta un pulsante con data-v
-const ask=(el,html)=>new Promise(res=>{el.innerHTML=html;el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>res(b.dataset.v));el.querySelector('[data-v]')?.focus({preventScroll:true})});
-// come ask, ma con un numero scritto in un modulo
-const askNum=(el,html,lo,hi,err)=>new Promise(res=>{el.innerHTML=html;const f=el.querySelector('form'),i=f.querySelector('input'),m=f.querySelector('.msg');i.focus({preventScroll:true});
- f.onsubmit=e=>{e.preventDefault();const v=num(i.value);if(!(v>=lo&&v<=hi)){m.textContent=err;return}res(v)}});
-
-let S={res:{}};
-const KEY='parole1';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const mark=(k,c)=>{S.res[k]=c?'c':'r';save();nav()};
-
-const ST=[
- {k:'cronaca',t:'Cronaca',b:'Il verbo che accelera',d:'Due filmati di incidenti da raccontare. Basta dire quanto andavano veloci.'},
- {k:'intervista',t:'Intervista',b:'Domande guida',d:'Dieci secondi per guardare una piazza, poi qualche domanda innocente.'},
- {k:'titoli',t:'Titoli',b:'Verità illusoria e rima',d:'Notizie e proverbi da giudicare: veri o falsi? Decidi tu.'},
- {k:'vocabolario',t:'Vocabolario',b:'Parole cariche e negazioni',d:'Sei notizie del giorno. Quanto ti sembrano accettabili?'},
- {k:'tipografia',t:'Tipografia',b:'Effetto Stroop',d:'Parole colorate e un cronometro. Tocca il colore, non la parola.'}];
-const NAMES={colloquio:['Il colloquio','L\'illusione di Mosè'],cronaca:['Cronaca','Il verbo che accelera'],intervista:['Intervista','Domande guida'],titoli:['Titoli','Verità illusoria e rima'],vocabolario:['Vocabolario','Parole cariche e negazioni'],tipografia:['Tipografia','Effetto Stroop']};
-const VIEWS=['inizio','cronaca','intervista','titoli','vocabolario','tipografia','svelato'];
-const badge=k=>S.res[k]?`<span class="pill ${S.res[k]}">${S.res[k]==='c'?'Ci sei cascato':'Hai resistito'}</span>`:'';
-const started={};
-
-function nav(){
- const cur=location.hash.slice(1)||'inizio';
- $('#nav').innerHTML=[['inizio','Ingresso'],...ST.map((s,i)=>[s.k,(i+1)+' '+s.t]),['svelato','Svelato']].map(([k,t])=>`<a href="#${k}" class="${k===cur?'on':''}"${k===cur?' aria-current="page"':''}>${t}${S.res[k]?' ✓':''}</a>`).join('');
- $('#levels').innerHTML=ST.map((s,i)=>`<a class="lv" href="#${s.k}"><span class="no">Pagina ${i+1}</span><h3>${s.t}</h3><span class="who">${s.b}</span><span>${s.d}</span>${badge(s.k)}</a>`).join('');
-}
-function route(){
- let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inizio';
- VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);nav();scrollTo(0,0);
- document.querySelectorAll('.sp').forEach(e=>e.innerHTML='');
- if(v!=='inizio'&&v!=='cronaca')surprise($('#v-'+v+' .sp'));
- if(v==='inizio'&&!started.co)coStart();
- if(v==='cronaca')started.cr?S.cr?.est?.length===2&&crRev():crStart(); // i vetri possono arrivare dopo
- if(v==='intervista'&&!started.iv)ivStart();
- if(v==='titoli'&&!started.ti)tiStart();
- if(v==='vocabolario'&&!started.vo)voStart();
- if(v==='tipografia'&&!started.ty)tyStart();
- if(v==='svelato')svelato();
-}
-
-/* ---------- IL COLLOQUIO: Mosè e la rassegna stampa ---------- */
-// notizie per la verità illusoria: metà vere, metà false; ne vedi 6 nella rassegna
-const FACTS=[
- {t:'I polpi hanno tre cuori.',v:1},
- {t:'Roma è più a nord di New York.',v:1},
- {t:'L\'Australia è più larga del diametro della Luna.',v:1},
- {t:'Venere gira su se stessa nel verso opposto a quello della Terra.',v:1},
- {t:'Gli squali esistevano già prima dei primi alberi.',v:1},
- {t:'La Sicilia è la regione più grande d\'Italia.',v:1},
- {t:'La Grande Muraglia cinese si vede a occhio nudo dalla Luna.',v:0},
- {t:'Gli struzzi nascondono la testa sotto la sabbia quando hanno paura.',v:0},
- {t:'Napoleone era molto più basso della media dei francesi del suo tempo.',v:0},
- {t:'I pesci rossi ricordano le cose solo per tre secondi.',v:0},
- {t:'Il Vesuvio è il vulcano più alto d\'Europa.',v:0},
- {t:'Le giraffe dormono più di dieci ore per notte.',v:0}];
-function coStart(){
- started.co=1;const el=$('#co-play');
- if(S.moses==null)return coMoses(el);
- if(!S.ex)return coRassegna(el);
- coDone(el);
-}
-async function coMoses(el){
- const v=await new Promise(res=>{
-  el.innerHTML=coco('Benvenuto in redazione. Prima un test di cultura generale, rispondi in fretta: chi esita non fa il giornalista.')+
-  `<form id="m-f"><label for="m-in" class="q">Quanti animali di ogni specie portò Mosè sull'arca?</label><div class="row"><input id="m-in" class="wide" autocomplete="off" placeholder="Scrivi qui"><button class="btn">Rispondi</button></div><p class="msg" id="m-msg"></p></form>`;
-  const f=$('#m-f');f.onsubmit=e=>{e.preventDefault();const s=$('#m-in').value.trim();if(!s){$('#m-msg').textContent='Scrivi una risposta, anche una parola sola.';return}res(s)};
- });
- const s=v.toLowerCase();
- // ha resistito solo chi si accorge del nome sbagliato
- const ok=/no[eèé]|noah|nessun|zero|non (era|fu|è) mos|sbagli|trucc|mosè non/.test(s);
- S.moses=v;mark('colloquio',!ok);
- const two=/\b2\b|\bdue\b|coppi|paio/.test(s);
- el.innerHTML=stamp(!ok)+coco(ok?'Squawk! Te ne sei accorto: sull\'arca c\'era Noè, non Mosè. Sei il primo praticante che non ci casca da mesi.':two?`«${esc(v)}», hai scritto. Due, vero? Lo dicono quasi tutti. Ma sull'arca non c'era Mosè: c'era Noè.`:`«${esc(v)}», hai scritto. Ma sull'arca non c'era Mosè: c'era Noè. Mosè non ha portato nessun animale.`)+
- `<p>Si chiama <b>illusione di Mosè</b>. La domanda «suona» giusta: Mosè e Noè sono due nomi biblici, di due sillabe, con la stessa vocale finale. La mente controlla il senso generale della frase e salta il dettaglio, anche quando sa benissimo chi ha costruito l'arca.</p>
- <p class="note">Thomas Erickson e Mark Mattson (1981) hanno fatto questa domanda a studenti che sapevano bene la storia di Noè. La maggior parte ha risposto «due» senza accorgersi dello scambio, anche dopo essere stata avvisata che alcune domande potevano contenere un errore.</p>
- <div class="cta"><button class="btn" id="m-go">Avanti: la rassegna stampa</button></div>`;
- $('#m-go').onclick=()=>coRassegna(el);
-}
-async function coRassegna(el){
- if(!S.ex){const T=shuffle(FACTS.map((f,i)=>i).filter(i=>FACTS[i].v)),F=shuffle(FACTS.map((f,i)=>i).filter(i=>!FACTS[i].v));S.ex=shuffle([...T.slice(0,3),...F.slice(0,3)]);S.exDone=0;save()}
- for(let i=S.exDone||0;i<S.ex.length;i++){
-  await ask(el,coco(i?'Avanti il prossimo. Veloce, la rotativa aspetta!':'Primo compito: la rassegna stampa. Sono lanci d\'agenzia, non controllarli: dimmi solo se li metteresti in pagina.')+
-   `<p class="cnt">Lancio ${i+1} di ${S.ex.length}</p><div class="card"><p class="q">${FACTS[S.ex[i]].t}</p></div><div class="row"><button class="btn" data-v="1">In pagina</button><button class="btn alt" data-v="0">Nel cestino</button></div>`);
-  S.exDone=i+1;save();
- }
- coDone(el);
-}
-function coDone(el){
- el.innerHTML=(S.res.colloquio?stamp(S.res.colloquio==='c'):'')+coco('Assunto! Hai cinque pagine da chiudere. Comincia dalla Cronaca, o da dove vuoi: l\'ordine lo decidi tu.')+
- `<p>Hai già risposto alla domanda su Mosè (${S.moses?`«${esc(S.moses)}»`:'—'}) e letto i lanci della rassegna stampa. Tienili a mente… o forse no.</p><div class="cta"><a class="btn" href="#cronaca">Pagina 1: Cronaca</a></div>`;
-}
-$('#go-co').onclick=()=>{$('#colloquio').scrollIntoView({behavior:RM.matches?'auto':'smooth'});$('#co-play').querySelector('input,button,a')?.focus({preventScroll:true})};
-
-/* ---------- 1. CRONACA (Loftus e Palmer) ---------- */
-const VERB={s:'si sono schiantate',t:'si sono toccate'};
-const CLIP=['dell\'auto rossa e dell\'auto blu, di giorno','del furgone verde e dell\'auto gialla, di sera'];
-function clipSVG(k){
- const day=!k;
- const car=(id,c,w,h)=>`<g id="${id}"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="6" fill="${c}" stroke="#1b1a17" stroke-width="2"/>${w>h?`<rect x="${w/2-17}" y="${-h/2+4}" width="9" height="${h-8}" rx="2" fill="#cfe6ff"/>`:`<rect x="${-w/2+4}" y="${-h/2+8}" width="${w-8}" height="9" rx="2" fill="#cfe6ff"/>`}</g>`;
- return `<svg class="clip" viewBox="0 0 400 240" role="img" aria-label="Filmato dall'alto di un incrocio: due veicoli arrivano da direzioni diverse e si urtano al centro.">
-  <rect width="400" height="240" fill="${day?'#a7d68f':'#22301f'}"/>
-  <rect y="96" width="400" height="60" fill="${day?'#8a8a92':'#44495a'}"/><rect x="197" width="60" height="240" fill="${day?'#8a8a92':'#44495a'}"/>
-  <path d="M0 126 H190 M264 126 H400 M227 0 V90 M227 162 V240" stroke="#fff" stroke-width="3" stroke-dasharray="14 12" opacity=".8"/>
-  ${day?'<circle cx="60" cy="40" r="22" fill="#6fb35c"/><circle cx="340" cy="200" r="26" fill="#6fb35c"/><rect x="300" y="20" width="60" height="44" fill="#e8d9b8" stroke="#1b1a17" stroke-width="2"/>':'<circle cx="160" cy="80" r="30" fill="#ffe14d" opacity=".18"/><circle cx="160" cy="80" r="5" fill="#ffe14d"/><circle cx="300" cy="176" r="30" fill="#ffe14d" opacity=".18"/><circle cx="300" cy="176" r="5" fill="#ffe14d"/><rect x="40" y="190" width="70" height="40" fill="#3b3352" stroke="#000" stroke-width="2"/>'}
-  <g ${k?'transform="translate(400 0) scale(-1 1)"':''}>${car('ca'+k,day?'#d8342c':'#2fbf6a',day?46:58,24)}${car('cb'+k,day?'#2b59c3':'#ffd21f',24,46)}</g>
-  <text x="10" y="232" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="${day?'#1b1a17':'#f1ede4'}">CAM ${k?'7':'3'} · ${day?'14:02':'21:47'}</text>
- </svg>`;
-}
-// stesso moto, stessa durata, per tutti e due i filmati
-function play(k){
- const a=$('#ca'+k),b=$('#cb'+k),D=1100,E=450,o={fill:'forwards'};
- const t=(x,y,r=0)=>({transform:`translate(${x}px,${y}px) rotate(${r}deg)`});
- const wa=k?29:23; // il furgone è più lungo: si ferma allo stesso punto d'urto
- a.animate([t(-40,138),t(214-wa,138),t(222-wa,142,14)],{duration:D+E,easing:'linear',...o,offset:undefined});
- b.animate([t(227,300),t(227,138),t(240,130,22)],{duration:D+E,easing:'linear',...o});
- return wait(D+E+250);
-}
-function crStart(){
- started.cr=1;const el=$('#c-play');
- if(!S.cr||S.cr.est?.length<2)return crPlay(el);
- el.innerHTML=coco('Pezzo consegnato. Il Direttore è soddisfatto: gli piacciono i numeri grossi.');crRev();
-}
-async function crPlay(el){
- if(!S.cr||!S.cr.v){S.cr={v:shuffle(['s','t']),est:[]};save()}
- for(let k=S.cr.est.length;k<2;k++){
-  el.innerHTML=coco(k?'Secondo filmato, telecamera 7. Stessa domanda.':'Telecamera 3, incrocio di via Roma. Guarda bene: lo puoi rivedere.')+clipSVG(k)+`<div class="cta"><button class="btn hl" id="c-pl">▶ Guarda il filmato</button></div><div id="c-q"></div>`;
-  // macchine ferme all'inizio
-  $('#ca'+k).style.transform='translate(-40px,138px)';$('#cb'+k).style.transform='translate(227px,300px)';
-  await new Promise(res=>{$('#c-pl').onclick=async()=>{$('#c-pl').disabled=true;await play(k);$('#c-pl').disabled=false;$('#c-pl').textContent='↺ Rivedi';res()}});
-  const q=$('#c-q');
-  const v=await askNum(q,`<form><label class="q" for="c-in">A che velocità andavano, più o meno, quando ${VERB[S.cr.v[k]]}?</label><div class="row"><input id="c-in" inputmode="decimal" autocomplete="off"> <b>km/h</b> <button class="btn">Consegna</button></div><p class="msg"></p></form>`,1,300,'Scrivi un numero tra 1 e 300.');
-  S.cr.est[k]=v;save();
- }
- crMark();
- el.innerHTML=coco('Pezzo consegnato. Il Direttore è soddisfatto: gli piacciono i numeri grossi.');crRev();
-}
-function crMark(){
- const c=S.cr,iS=c.v.indexOf('s'),iT=c.v.indexOf('t');
- mark('cronaca',c.est[iS]>c.est[iT]||(c.glass&&c.glass[iS]==='y'));
-}
-function crRev(){
- const c=S.cr,iS=c.v.indexOf('s'),iT=c.v.indexOf('t'),eS=c.est[iS],eT=c.est[iT],casc=S.res.cronaca==='c';
- const g=c.glass,gl=g?`<h3>I vetri rotti</h3><p>Più tardi ti ho chiesto se c'erano vetri rotti per terra. Nel filmato in cui le auto «si sono schiantate» hai detto <b>${GL[g[iS]]}</b>; in quello in cui «si sono toccate» hai detto <b>${GL[g[iT]]}</b>. In nessuno dei due filmati c'era un solo pezzo di vetro.</p>`:`<p class="note">Ti farò un'ultima domanda su questi filmati più avanti, in un'altra pagina. Non tornare a rivederli!</p>`;
- const box=$('#c-rev');box.hidden=false;
- box.innerHTML=stamp(casc)+coco(eS>eT?`Con «schiantate» hai visto le auto andare a ${fmt(eS)} km/h, con «toccate» a ${fmt(eT)}. Ma i due filmati sono identici!`:eS<eT?'Con «schiantate» hai detto meno che con «toccate». Hai occhi da vigile urbano. O hai avuto fortuna?':'Stessa velocità per tutti e due. Precisione da autovelox!')+
- `<p>I due filmati hanno <b>lo stesso movimento, la stessa durata, lo stesso punto d'urto</b>: cambiano solo i colori e l'ora. Il computer ha deciso a caso quale dei due chiamare «schiantate» e quale «toccate».</p>
- <div class="big2"><div class="hi">Quando «si sono schiantate»<b>${fmt(eS)} km/h</b></div><div class="lo">Quando «si sono toccate»<b>${fmt(eT)} km/h</b></div></div>
- ${gl}
- <h3>Come ci è riuscito</h3>
- <p>Il ricordo di un fatto non è un filmato registrato. Quando lo richiami, la mente lo ricostruisce, e usa tutto quello che trova: anche le parole di chi ti fa la domanda. «Schiantate» porta con sé l'idea di un urto violento, e il ricordo si adegua.</p>
- <div class="studies">
-  ${study('Elizabeth Loftus e John Palmer, 1974','Hanno mostrato filmati di incidenti stradali a studenti universitari e chiesto la velocità cambiando un solo verbo. La stima media cambiava col verbo:',`${bars([['schiantate',65.7,'hi'],['scontrate',63.2],['urtate',61.3],['colpite',54.7],['toccate',51.2,'lo']],70,' km/h')}<p class="rep">Valori originali in miglia orarie (40,8 contro 31,8), convertiti in km/h.</p>`)}
-  ${study('Lo stesso studio, una settimana dopo','A un secondo gruppo hanno chiesto: «Hai visto vetri rotti?». Nel filmato non ce n\'erano. Ha detto sì il 32% di chi aveva sentito «schiantate», il 14% di chi aveva sentito «colpite» e il 12% di chi non aveva sentito nessuna domanda sulla velocità.','Gli esperimenti successivi di Loftus sulla «disinformazione dopo l\'evento» hanno confermato molte volte che le informazioni ricevute dopo un fatto entrano nel ricordo. Lo studio del singolo verbo, invece, non ha ancora avuto una grande replica diretta: l\'originale aveva 45 persone. E c\'è chi sostiene (McCloskey e Zaragoza, 1985) che le domande cambino più le risposte che il ricordo vero e proprio.')}
- </div>
- ${defend('Quando ricordi un fatto, chiediti da dove arriva ogni dettaglio: l\'hai visto tu o l\'hai sentito dopo, nella domanda di qualcuno? E quando fai tu le domande, usa parole neutre: «cos\'è successo?» invece di «quanto andavano forte quando si sono schiantate?».')}
- <div class="cta"><a class="btn" href="#intervista">Pagina 2: Intervista</a></div>`;
-}
-// la domanda a sorpresa sui vetri, in un'altra pagina
-const GL={y:'sì',n:'no',d:'non ricordo'};
-async function surprise(el){
- const c=S.cr;if(!el||!c||c.est?.length<2||c.glass)return;
- const box=document.createElement('div');box.className='panel play surp';el.append(box);
- const g=[];
- for(let k=0;k<2;k++){
-  g[k]=await ask(box,`${coco(k?'E nell\'altro?':'Ferma tutto! Una domanda veloce sulla Cronaca, a memoria, senza tornare indietro.')}<div class="card"><p class="q">Nel filmato ${CLIP[k]}, c'erano vetri rotti per terra?</p></div><div class="yn"><button class="btn alt" data-v="y">Sì</button><button class="btn alt" data-v="n">No</button><button class="btn alt" data-v="d">Non ricordo</button></div>`);
- }
- c.glass=g;save();crMark();
- box.innerHTML=coco('Segnato. Scoprirai perché te l\'ho chiesto nella Cronaca, o nello Svelato.')+'<div class="cta"><a class="btn alt" href="#cronaca">Vai alla Cronaca</a></div>';
- if(location.hash==='#svelato')svelato();
-}
-
-/* ---------- 2. INTERVISTA (domande guida) ---------- */
-const ABS=[{d:'il cane',i:'un cane'},{d:'il semaforo',i:'un semaforo'},{d:'il gatto',i:'un gatto'},{d:'la fontana',i:'una fontana'}];
-const PRES=[{q:'la panchina',k:'panchina'},{q:'una bicicletta',k:'bici'}];
-function sceneSVG(){
- const tree=x=>`<rect x="${x-7}" y="150" width="14" height="86" fill="#7a4e2d"/><circle cx="${x}" cy="128" r="42" fill="#3f9a4a"/><circle cx="${x-16}" cy="118" r="10" fill="#57b062"/>`;
- return `<svg class="scene" viewBox="0 0 600 340" role="img" aria-label="Una piazza di giorno: due alberi uguali ai lati, una panchina, una cassetta delle lettere rossa, un uomo con l'ombrello blu, una bicicletta, la fermata dell'autobus e un lampione.">
-  <rect width="600" height="340" fill="#cfe8ff"/>
-  <rect x="150" y="70" width="120" height="166" fill="#e8c9a0" stroke="#1b1a17" stroke-width="2"/><rect x="270" y="100" width="110" height="136" fill="#d7a17c" stroke="#1b1a17" stroke-width="2"/><rect x="380" y="60" width="90" height="176" fill="#efe0b8" stroke="#1b1a17" stroke-width="2"/>
-  <g fill="#9fc7e8" stroke="#1b1a17" stroke-width="1.5"><rect x="170" y="90" width="24" height="30"/><rect x="226" y="90" width="24" height="30"/><rect x="170" y="140" width="24" height="30"/><rect x="226" y="140" width="24" height="30"/><rect x="290" y="120" width="22" height="28"/><rect x="340" y="120" width="22" height="28"/><rect x="398" y="80" width="20" height="28"/><rect x="434" y="80" width="20" height="28"/><rect x="398" y="130" width="20" height="28"/><rect x="434" y="130" width="20" height="28"/></g>
-  <rect y="236" width="600" height="40" fill="#d9cfbd"/><rect y="276" width="600" height="64" fill="#6b6b73"/><path d="M0 308 H600" stroke="#fff" stroke-width="4" stroke-dasharray="26 18"/>
-  ${tree(70)}${tree(530)}
-  <rect x="176" y="196" width="24" height="40" rx="4" fill="#d8342c" stroke="#1b1a17" stroke-width="2"/><rect x="181" y="204" width="14" height="4" fill="#1b1a17"/>
-  <g stroke="#5b3a2e" stroke-width="6"><path d="M214 222 H290"/><path d="M220 222 V236 M284 222 V236"/></g><path d="M214 210 H290" stroke="#5b3a2e" stroke-width="5"/>
-  <circle cx="318" cy="170" r="10" fill="#f3c9a3"/><rect x="309" y="180" width="18" height="34" rx="6" fill="#1b1a17"/><path d="M312 214 V236 M324 214 V236" stroke="#1b1a17" stroke-width="5"/><path d="M296 160 Q318 132 340 160 Z" fill="#2b59c3"/><path d="M318 150 V176" stroke="#1b1a17" stroke-width="2"/>
-  <g fill="none" stroke="#1b1a17" stroke-width="3"><circle cx="372" cy="222" r="14"/><circle cx="412" cy="222" r="14"/><path d="M372 222 L388 204 L406 204 L412 222 M388 204 L392 222 L406 204 M384 198 H394 M406 204 L404 196"/></g>
-  <path d="M470 236 V168" stroke="#1b1a17" stroke-width="4"/><rect x="452" y="150" width="36" height="24" rx="3" fill="#2b59c3"/><text x="470" y="167" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="13" fill="#fff">BUS</text>
-  <path d="M584 236 V120 Q584 108 572 108" stroke="#1b1a17" stroke-width="4" fill="none"/><path d="M562 108 H582 L578 116 H566 Z" fill="#1b1a17"/>
- </svg>`;
-}
-function ivStart(){
- started.iv=1;const el=$('#i-play');
- if(S.iv?.done){el.innerHTML=coco('Intervista chiusa. Che testimone preciso!');return ivRev()}
- ivPlay(el);
-}
-async function ivPlay(el){
- // a caso: quali oggetti assenti hanno l'articolo determinativo, quale albero è «alto»
- const def=shuffle([0,1,2,3]).slice(0,2);
- S.iv={def,alto:Math.random()<.5?'s':'d',a:{},h:{}};save();
- await ask(el,coco('Ecco la foto della piazza. Hai dieci secondi: poi la tolgo e ti intervisto.')+'<div class="cta"><button class="btn hl" data-v="1">Mostra la foto</button></div>');
- el.innerHTML=sceneSVG()+'<p class="timer" id="i-t" aria-live="off">10</p>';
- for(let s=10;s>0;s--){$('#i-t').textContent=s+' secondi';await wait(1000)}
- const Q=shuffle([...ABS.map((o,i)=>({k:'a'+i,q:def.includes(i)?o.d:o.i,def:def.includes(i)})),...PRES.map(p=>({k:p.k,q:p.q}))]);
- const side=S.iv.alto==='s'?['sinistra','destra']:['destra','sinistra'];
- for(let n=0;n<Q.length;n++){
-  const v=await ask(el,coco(n?'Prossima domanda.':'Foto tolta. Allora, testimone, mi dica:')+`<p class="cnt">Domanda ${n+1} di ${Q.length+2}</p><div class="card"><p class="q">Hai visto ${Q[n].q}?</p></div><div class="yn"><button class="btn alt" data-v="y">Sì</button><button class="btn alt" data-v="n">No</button><button class="btn alt" data-v="d">Non so</button></div>`);
-  S.iv.a[Q[n].k]=v;save();
- }
- S.iv.h.alto=await askNum(el,coco('Ultime due, a occhio.')+`<p class="cnt">Domanda ${Q.length+1} di ${Q.length+2}</p><form><label class="q" for="i-in">Quanto era alto l'albero a ${side[0]}?</label><div class="row"><input id="i-in" inputmode="decimal" autocomplete="off"> <b>metri</b> <button class="btn">Avanti</button></div><p class="msg"></p></form>`,.5,100,'Scrivi un numero di metri, per esempio 6.');
- S.iv.h.basso=await askNum(el,coco('E l\'altro?')+`<p class="cnt">Domanda ${Q.length+2} di ${Q.length+2}</p><form><label class="q" for="i-in2">Quanto era basso l'albero a ${side[1]}?</label><div class="row"><input id="i-in2" inputmode="decimal" autocomplete="off"> <b>metri</b> <button class="btn">Consegna</button></div><p class="msg"></p></form>`,.5,100,'Scrivi un numero di metri, per esempio 6.');
- S.iv.done=1;
- const y=k=>S.iv.a[k]==='y',yD=S.iv.def.filter(i=>y('a'+i)).length,yI=[0,1,2,3].filter(i=>!S.iv.def.includes(i)&&y('a'+i)).length;
- mark('intervista',yD>yI||S.iv.h.alto>S.iv.h.basso);
- el.innerHTML=coco('Intervista chiusa. Che testimone preciso!');ivRev();
-}
-function ivRev(){
- const I=S.iv,A=I.a,lab={y:'Sì',n:'No',d:'Non so'},side=I.alto==='s'?['sinistra','destra']:['destra','sinistra'];
- const D=I.def,N=[0,1,2,3].filter(i=>!D.includes(i));
- const yD=D.filter(i=>A['a'+i]==='y').length,yI=N.filter(i=>A['a'+i]==='y').length,dk=k=>A[k]==='d';
- const row=(q,k,there)=>`<tr><td>Hai visto <b>${q}</b>?</td><td>${there?'c\'era':'<span class="hi-c" style="color:var(--redi);font-weight:800">non c\'era</span>'}</td><td>${lab[A[k]]||'—'}</td></tr>`;
- const box=$('#i-rev');box.hidden=false;
- box.innerHTML=stamp(S.res.intervista==='c')+coco(yD>yI?'Con «il» hai visto cose che non c\'erano. Con «un» molto meno. Squawk!':I.h.alto>I.h.basso?'Due alberi identici, e quello «alto» ti è venuto più alto di quello «basso». Che strano!':'Non ti ho fregato con gli articoli né con gli alberi. Intervistatore battuto!')+
- `<p>Nella piazza <b>non c'erano</b> né un cane, né un gatto, né un semaforo, né una fontana. Due li ho chiesti con l'articolo <b>determinativo</b> («il cane»: come se ci fosse di sicuro), due con l'<b>indeterminativo</b> («un cane»: forse sì, forse no). Il computer ha deciso a caso quali.</p>
- <table class="tbl"><tr><th>Domanda</th><th>Nella foto</th><th>Hai detto</th></tr>
- ${D.map(i=>row(ABS[i].d,'a'+i,0)).join('')}${N.map(i=>row(ABS[i].i,'a'+i,0)).join('')}${row(PRES[0].q,'panchina',1)}${row(PRES[1].q,'bici',1)}</table>
- <div class="big2"><div class="hi">«Sì» a cose assenti chieste con «il/la»<b>${yD} su 2</b></div><div class="lo">«Sì» a cose assenti chieste con «un/una»<b>${yI} su 2</b></div></div>
- <p>E i due alberi? <b>Erano identici</b>, stessa altezza al pixel. A quello «alto» (a ${side[0]}) hai dato <b>${fmt(I.h.alto)} m</b>, a quello «basso» (a ${side[1]}) <b>${fmt(I.h.basso)} m</b>.</p>
- <h3>Come ci è riuscito</h3>
- <p>Una domanda non chiede soltanto: <b>suggerisce</b>. «Hai visto il cane?» dà per scontato che un cane ci fosse; tu devi solo dire se l'hai notato. «Quanto era basso?» suggerisce che fosse basso. Chi risponde raccoglie l'indizio senza accorgersene.${D.some(i=>dk('a'+i))||N.some(i=>dk('a'+i))?` Guarda anche i tuoi «Non so»: con l'articolo indeterminativo è più facile ammettere di non sapere.`:''}</p>
- <div class="studies">
-  ${study('Elizabeth Loftus e Guido Zanni, 1975','Dopo un breve filmato di un incidente, hanno chiesto «Hai visto <i>il</i> faro rotto?» oppure «Hai visto <i>un</i> faro rotto?». Il faro rotto non c\'era. Con «il» le persone dicevano sì più spesso, e rispondevano «non so» molto meno.')}
-  ${study('Richard Harris, 1973','Ha chiesto «Quanto era alto il giocatore di basket?» oppure «Quanto era basso?». Con «alto» le stime medie erano di circa 25 centimetri più alte. Stessa persona, un aggettivo diverso.')}
- </div>
- ${defend('Quando ti fanno una domanda, chiediti cosa dà per scontato. «Hai visto il…?» presuppone che ci fosse. Rispondere «non lo so» non è una figuraccia: è la risposta più onesta. Poliziotti e medici imparano a fare domande aperte proprio per questo.')}
- <div class="cta"><a class="btn" href="#titoli">Pagina 3: Titoli</a></div>`;
-}
-
-/* ---------- 3. TITOLI (verità illusoria e rima) ---------- */
-const PROV=[
- {r:'Promessa urlata, promessa scordata.',n:'Promessa urlata, promessa persa.'},
- {r:'Lite in famiglia, nessuno la sbroglia.',n:'Lite in famiglia, nessuno la risolve.'},
- {r:'Chi chiede scusa presto, sistema tutto il resto.',n:'Chi chiede scusa presto, sistema ogni altra cosa.'},
- {r:'A pancia piena, si ragiona appena.',n:'A pancia piena, si ragiona poco.'},
- {r:'Chi aspetta il vento, perde il momento.',n:'Chi aspetta il vento, perde l\'occasione.'},
- {r:'Chi dorme sui guai, non si sveglia mai.',n:'Chi dorme sui guai, non si sveglia più.'}];
-function tiStart(){
- started.ti=1;const el=$('#t-play');
- if(S.ti?.done){el.innerHTML=coco('Pagina chiusa e in stampa.');return tiRev()}
- if(!S.ex||(S.exDone||0)<6){started.ti=0;el.innerHTML=coco('Alt! Prima devi fare la rassegna stampa del colloquio, all\'Ingresso. Senza rassegna non si scrivono titoli.')+'<div class="cta"><a class="btn" href="#inizio">Vai al colloquio</a></div>';return}
- tiPlay(el);
-}
-async function tiPlay(el){
- const rh=shuffle([1,1,1,0,0,0]);
- S.ti={f:{},p:{},rh};save();
- const order=shuffle(FACTS.map((f,i)=>i));
- for(let n=0;n<order.length;n++){
-  const i=order[n];
-  S.ti.f[i]=+await ask(el,coco(n?'Avanti, la rotativa scalda.':'Queste notizie vanno controllate. Non cercare niente: dimmi solo quanto ti sembrano vere.')+`<p class="cnt">Notizia ${n+1} di 12</p><div class="card"><p class="q">${FACTS[i].t}</p></div>${scale('Di sicuro falsa','Di sicuro vera')}`);save();
- }
- const po=shuffle([0,1,2,3,4,5]);
- for(let n=0;n<6;n++){
-  const i=po[n];
-  S.ti.p[i]=+await ask(el,coco(n?'Il prossimo.':'Ora la rubrica «Saggezza della sera». Questi proverbi dicono una cosa vera sulla vita?')+`<p class="cnt">Proverbio ${n+1} di 6</p><div class="card"><p class="q">«${rh[i]?PROV[i].r:PROV[i].n}»</p></div>${scale('Per niente vero','Verissimo')}`);save();
- }
- S.ti.done=1;
- const t=tiCalc();mark('titoli',t.dR>0||t.dP>0);
- el.innerHTML=coco('Pagina chiusa e in stampa.');tiRev();
-}
-function tiCalc(){
- const T=S.ti,seen=FACTS.map((f,i)=>i).filter(i=>S.ex.includes(i)),fresh=FACTS.map((f,i)=>i).filter(i=>!S.ex.includes(i));
- const aS=avg(seen.map(i=>T.f[i])),aN=avg(fresh.map(i=>T.f[i]));
- const R=[0,1,2,3,4,5].filter(i=>T.rh[i]),U=[0,1,2,3,4,5].filter(i=>!T.rh[i]);
- const pR=avg(R.map(i=>T.p[i])),pU=avg(U.map(i=>T.p[i]));
- return {seen,fresh,aS,aN,dR:aS-aN,pR,pU,dP:pR-pU,R,U};
-}
-function tiRev(){
- const T=S.ti,c=tiCalc(),casc=S.res.titoli==='c';
- const row=i=>`<tr><td>${FACTS[i].t}</td><td>${FACTS[i].v?'vera':'<b style="color:var(--redi)">falsa</b>'}</td><td>${S.ex.includes(i)?'<mark>già letta</mark>':'nuova'}</td><td>${T.f[i]}</td></tr>`;
- const box=$('#t-rev');box.hidden=false;
- box.innerHTML=stamp(casc)+coco(c.dR>0?'Le notizie che avevi già letto nella rassegna ti sono sembrate più vere. Te le avevo fatte leggere apposta, squawk!':c.dP>0?'Le notizie non ti hanno fregato, ma i proverbi in rima sì!':'Né la ripetizione né la rima ti hanno smosso. Sei un verificatore di ferro.')+
- `<p>Sei di queste dodici notizie le avevi già lette nella <b>rassegna stampa</b> del colloquio, dove ti avevo detto di non controllarle. Non c'entra se sono vere: metà delle «già lette» erano false.</p>
- <div class="big2"><div class="hi">Notizie già lette: quanto vere, in media<b>${fmt(c.aS,2)} su 6</b></div><div class="lo">Notizie nuove: quanto vere, in media<b>${fmt(c.aN,2)} su 6</b></div></div>
- <table class="tbl"><tr><th>Notizia</th><th>In realtà</th><th>Rassegna</th><th>Tuo voto</th></tr>${[...c.seen,...c.fresh].map(row).join('')}</table>
- <h3>I proverbi</h3>
- <p>Ogni proverbio esisteva in due versioni con lo stesso significato, una in rima e una no. Il computer ha scelto a caso quale mostrarti.</p>
- <div class="big2"><div class="hi">Proverbi in rima<b>${fmt(c.pR,2)} su 6</b></div><div class="lo">Proverbi senza rima<b>${fmt(c.pU,2)} su 6</b></div></div>
- <table class="tbl"><tr><th>Hai letto</th><th>L'altra versione</th><th>Tuo voto</th></tr>${[0,1,2,3,4,5].map(i=>`<tr><td>«${T.rh[i]?PROV[i].r:PROV[i].n}»</td><td>«${T.rh[i]?PROV[i].n:PROV[i].r}»</td><td>${T.p[i]}</td></tr>`).join('')}</table>
- <p class="note">Con sei notizie e sei proverbi la misura è piccola: un giudizio in più o in meno sposta la media. Negli esperimenti veri le frasi sono decine e le persone centinaia.</p>
- <h3>Come ci è riuscito</h3>
- <p>Una frase che hai già incontrato si legge con meno fatica: suona familiare. E la mente scambia quella facilità per un segnale di verità: «l'ho già sentito, quindi sarà vero». La rima fa lo stesso lavoro: rende la frase scorrevole, facile da ricordare, e quindi più convincente. È il motivo per cui la propaganda ripete gli slogan e la pubblicità li mette in rima.</p>
- <div class="studies">
-  ${study('Lynn Hasher, David Goldstein e Thomas Toppino, 1977','Hanno fatto giudicare frasi plausibili, vere e false, in tre sedute a due settimane di distanza. Alcune frasi tornavano in ogni seduta. Le frasi ripetute venivano giudicate sempre più vere, quelle nuove no. L\'hanno chiamato effetto di verità illusoria.','È uno degli effetti più solidi della psicologia: la meta-analisi di Dechêne e colleghi (2010) lo conferma su decine di studi. Lisa Fazio e colleghi (2015) hanno visto che succede anche con frasi che contraddicono cose che le persone sanno.')}
-  ${study('Matthew McGlone e Jessica Tofighbakhsh, 2000','Hanno fatto giudicare proverbi poco noti in due versioni, in rima e senza rima («Woes unite foes» contro «Woes unite enemies»). Le versioni in rima sembravano più vere, anche se le persone, interrogate, dicevano che la rima non c\'entra niente con la verità.','Le repliche sono poche: uno studio su slogan pubblicitari (Filkuková e Klempe, 2013) non ha trovato differenze di credibilità. Prendilo come un effetto possibile, non come una certezza.')}
-  ${study('Rolf Reber e Norbert Schwarz, 1999','Hanno mostrato frasi come «Osorno è una città del Cile» in colori più o meno facili da leggere sullo sfondo. Le frasi facili da leggere venivano giudicate vere più spesso. La facilità di lettura, da sola, sembra verità.')}
- </div>
- ${defend('Quando una frase ti sembra vera, chiediti: la so, o l\'ho solo già sentita? Una notizia ripetuta dieci volte ha le stesse prove di quando l\'hai sentita la prima. E una bella rima è una bella rima, non una dimostrazione.')}
- <div class="cta"><a class="btn" href="#vocabolario">Pagina 4: Vocabolario</a></div>`;
-}
-
-/* ---------- 4. VOCABOLARIO (parole cariche, eufemismi, negazioni) ---------- */
-// f = la versione che fa sembrare la cosa migliore, h = quella che la fa sembrare peggiore
-const VOC=[
- {q:'Quanto sei d\'accordo?',f:'Lo Stato dovrebbe spendere di più per <b>aiutare le famiglie in difficoltà</b>.',h:'Lo Stato dovrebbe spendere di più per <b>i sussidi</b>.',lo:'Per niente',hi:'Del tutto',tip:'parola carica'},
- {q:'Quanto ti sembra accettabile?',f:'L\'azienda Brillo ha avviato una <b>riorganizzazione con 200 esuberi</b>.',h:'L\'azienda Brillo ha <b>licenziato 200 persone</b>.',lo:'Per niente',hi:'Del tutto',tip:'eufemismo'},
- {q:'Quanto ti sembra accettabile?',f:'Il comune <b>razionalizza la spesa</b> delle biblioteche.',h:'Il comune <b>taglia i soldi</b> alle biblioteche.',lo:'Per niente',hi:'Del tutto',tip:'eufemismo'},
- {q:'Quanto ti sembra accettabile?',f:'Dal prossimo anno ogni famiglia verserà un <b>contributo</b> di 30 euro per i rifiuti.',h:'Dal prossimo anno ogni famiglia pagherà una <b>tassa</b> di 30 euro per i rifiuti.',lo:'Per niente',hi:'Del tutto',tip:'parola carica'},
- {q:'Quanto ti fidi del sindaco?',f:'Il sindaco ai giornalisti: «<b>Sono una persona onesta.</b>»',h:'Il sindaco ai giornalisti: «<b>Non sono un imbroglione.</b>»',lo:'Per niente',hi:'Del tutto',tip:'negazione'},
- {q:'Quanto ti sembra sicuro quel latte?',f:'La Latteria Pratoverde: «Il nostro latte <b>è controllato e genuino</b>.»',h:'La Latteria Pratoverde: «Il nostro latte <b>non contiene sostanze pericolose</b>.»',lo:'Per niente',hi:'Del tutto',tip:'negazione'}];
-function voStart(){
- started.vo=1;const el=$('#w-play');
- if(S.vo?.done){el.innerHTML=coco('Vocabolario chiuso. Le parole sono il mio mestiere.');return voRev()}
- voPlay(el);
-}
-async function voPlay(el){
- const ver=shuffle(['f','f','f','h','h','h']);
- S.vo={ver,r:{}};save();
- const order=shuffle([0,1,2,3,4,5]);
- for(let n=0;n<6;n++){
-  const i=order[n],it=VOC[i];
-  S.vo.r[i]=+await ask(el,coco(n?'Prossima.':'Notizie del giorno. Leggi e rispondi d\'istinto.')+`<p class="cnt">Notizia ${n+1} di 6</p><div class="card"><p class="q">${it[ver[i]]}</p></div><p><b>${it.q}</b></p>${scale(it.lo,it.hi)}`);save();
- }
- S.vo.done=1;
- const c=voCalc();mark('vocabolario',c.d>0);
- el.innerHTML=coco('Vocabolario chiuso. Le parole sono il mio mestiere.');voRev();
-}
-function voCalc(){
- const V=S.vo,F=[0,1,2,3,4,5].filter(i=>V.ver[i]==='f'),H=[0,1,2,3,4,5].filter(i=>V.ver[i]==='h');
- const aF=avg(F.map(i=>V.r[i])),aH=avg(H.map(i=>V.r[i]));return {F,H,aF,aH,d:aF-aH};
-}
-function voRev(){
- const V=S.vo,c=voCalc();
- const box=$('#w-rev');box.hidden=false;
- box.innerHTML=stamp(S.res.vocabolario==='c')+coco(c.d>0?'Le notizie scritte con le parole morbide ti sono piaciute di più. Te le avevo addolcite io!':'Parole morbide o parole dure, per te pari sono. Lettore corazzato!')+
- `<p>Ogni notizia esisteva in due versioni con <b>gli stessi fatti</b>: una scritta con parole morbide, una con parole dure. Il computer ti ha dato a caso tre versioni morbide e tre dure.</p>
- <div class="big2"><div class="lo">Versioni morbide: voto medio<b>${fmt(c.aF,2)} su 6</b></div><div class="hi">Versioni dure: voto medio<b>${fmt(c.aH,2)} su 6</b></div></div>
- <table class="tbl"><tr><th>Hai letto</th><th>L'altra versione</th><th>Voto</th></tr>${[0,1,2,3,4,5].map(i=>{const it=VOC[i],m=V.ver[i];return `<tr><td>${it[m]} <span class="pill">${m==='f'?'morbida':'dura'} · ${it.tip}</span></td><td>${it[m==='f'?'h':'f']}</td><td>${V.r[i]}</td></tr>`}).join('')}</table>
- <p class="note">Qui le notizie sono diverse tra loro, quindi il confronto tra le due medie è grezzo: dice qualcosa solo sommato a quello di molte altre persone. Prova a chiederti, riga per riga: avresti dato lo stesso voto all'altra versione?</p>
- <h3>Come ci è riuscito</h3>
- <p><b>Parole cariche</b>: «sussidi» e «tassa» si portano dietro un giudizio, «aiuti» e «contributo» un altro. <b>Eufemismi</b>: «esuberi» e «razionalizzare» nascondono le persone licenziate e i soldi tagliati. <b>Negazioni</b>: «non contiene sostanze pericolose» costringe chi legge a pensare a sostanze pericolose. Per capire una negazione la mente prima immagina la cosa negata, e se non c'è un opposto pronto quel pensiero resta. È parente stretto dell'effetto cornice: lì cambia il modo di presentare un numero, qui basta una parola.</p>
- <div class="studies">
-  ${study('Kenneth Rasinski, 1989','Analizzando i grandi sondaggi americani ha visto che, chiedendo se si spendeva troppo poco per il «welfare», lo diceva circa un quarto degli intervistati; chiedendo della «assistenza ai poveri», circa due terzi. Stessa spesa, parola diversa.','L\'effetto «welfare» si ripete da decenni nella General Social Survey americana: è uno dei risultati più stabili sulla formulazione delle domande.')}
-  ${study('Ruth Mayo, Yaacov Schul ed Eugene Burnstein, 2004','Hanno fatto leggere descrizioni negate come «Tom non è romantico». Quando la parola negata ha un opposto chiaro («non colpevole» = innocente) la mente lo traduce. Quando non ce l\'ha, la negazione lascia attivo proprio il concetto negato, e dopo le persone lo ricordavano spesso alla rovescia.')}
-  ${study('Daniel Wegner e colleghi, 1987','Hanno chiesto di non pensare a un orso bianco per cinque minuti, suonando un campanello ogni volta che il pensiero arrivava. Il campanello suonava più di una volta al minuto. E chi aveva cercato di non pensarci, dopo ci pensava ancora di più.','Il «rimbalzo» dopo la soppressione è confermato in media, ma è più piccolo e meno costante di quanto sembrava: lo dice la meta-analisi di Abramowitz, Tolin e Street (2001).')}
- </div>
- <div class="panel" style="box-shadow:none;background:var(--tint)" id="w-bear"></div>
- ${defend('Quando leggi una notizia, prova a riscriverla con le parole opposte: «esuberi» diventa «licenziati», «contributo» diventa «tassa». Se il tuo giudizio cambia, era la parola a decidere, non i fatti. E diffida di chi si difende con un «non sono…»: ti sta facendo pensare proprio a quello.')}
- <div class="cta"><a class="btn" href="#tipografia">Pagina 5: Tipografia</a></div>`;
- bear();
-}
-// prova bonus: non pensare al pappagallo rosa
-function bear(){
- const el=$('#w-bear');
- const end=n=>`<h3>Prova bonus: non pensare a un pappagallo rosa</h3><p>Hai suonato il campanello <b>${n} ${n===1?'volta':'volte'}</b> in trenta secondi. ${n?'Il divieto stesso ti ha fatto pensare al pappagallo rosa.':'Zero! O sei un monaco zen, o hai pensato ad altro con molta forza. Che è l\'unico trucco che funziona: pensare a qualcosa di preciso, non «non pensare».'}</p><button class="btn alt" id="b-go">Riprova</button>`;
- const start=()=>{
-  let n=0,t=30;
-  el.innerHTML=`<h3>Non pensare a un pappagallo rosa</h3><p class="timer" id="b-t">30 secondi</p><div class="cta"><button class="btn hl" id="b-b">🔔 Ci ho pensato!</button></div><p class="q" style="text-align:center" id="b-n" aria-live="polite">0</p>`;
-  $('#b-b').onclick=()=>{n++;$('#b-n').textContent=n};$('#b-b').focus({preventScroll:true});
-  const iv=setInterval(()=>{t--;const bt=$('#b-t');if(!bt||!S.vo){clearInterval(iv);return}bt.textContent=t+' secondi';if(t<=0){clearInterval(iv);S.vo.bear=n;save();el.innerHTML=end(n);$('#b-go').onclick=start}},1000);
- };
- if(S.vo.bear!=null){el.innerHTML=end(S.vo.bear);$('#b-go').onclick=start;return}
- el.innerHTML=`<h3>Prova bonus: trenta secondi</h3><p>Per trenta secondi <b>non pensare a un pappagallo rosa</b>. Ogni volta che ti viene in mente, suona il campanello. Sii onesto.</p><button class="btn" id="b-go">Comincia</button>`;
- $('#b-go').onclick=start;
-}
-
-/* ---------- 5. TIPOGRAFIA (Stroop) ---------- */
-const INK=[{n:'ROSSO',c:'#d01f1f'},{n:'BLU',c:'#1d4ed8'},{n:'VERDE',c:'#12813f'},{n:'VIOLA',c:'#7a2bc4'}];
-function tyStart(){
- started.ty=1;const el=$('#p-play');
- if(S.ty?.done){el.innerHTML=coco('Bozze corrette. Il tipografo è perdonato.');return tyRev()}
- tyPlay(el);
-}
-async function tyPlay(el){
- await ask(el,coco('Vedrai una parola alla volta. Tocca il colore dell\'inchiostro, non la parola scritta. Venti parole, più veloce che puoi!')+`<p class="note">Se vedi poco i colori, questa pagina può essere difficile: puoi saltarla, non cambia il resto del gioco.</p><div class="cta"><button class="btn hl" data-v="1">Via!</button></div>`);
- // dieci prove con parola e inchiostro uguali, dieci diverse
- const tr=[];
- for(let i=0;i<10;i++){const w=i%4;tr.push({w,k:w,c:1})}
- for(let i=0;i<10;i++){const w=i%4,k=(w+1+(i%3))%4;tr.push({w,k,c:0})}
- shuffle(tr);
- const out=[];
- for(let n=0;n<tr.length;n++){
-  const t=tr[n];
-  el.innerHTML=`<p class="cnt">Parola ${n+1} di ${tr.length}</p><div class="proof"><b style="color:${INK[t.k].c}" aria-label="La parola ${INK[t.w].n} stampata in ${INK[t.k].n.toLowerCase()}">${INK[t.w].n}</b></div><div class="inks">${INK.map((x,i)=>`<button class="btn alt" data-v="${i}"><i style="background:${x.c}"></i>${x.n.toLowerCase()}</button>`).join('')}</div>`;
-  const t0=performance.now();
-  const v=await new Promise(res=>el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>res(+b.dataset.v)));
-  out.push({c:t.c,rt:Math.round(performance.now()-t0),ok:v===t.k});
-  await wait(180);
- }
- S.ty={tr:out,done:1};save();
- const c=tyCalc();mark('tipografia',c.mI>c.mC);
- el.innerHTML=coco('Bozze corrette. Il tipografo è perdonato.');tyRev();
-}
-function tyCalc(){
- const T=S.ty.tr,C=T.filter(t=>t.c&&t.ok).map(t=>t.rt),I=T.filter(t=>!t.c&&t.ok).map(t=>t.rt);
- return {mC:med(C),mI:med(I),eC:T.filter(t=>t.c&&!t.ok).length,eI:T.filter(t=>!t.c&&!t.ok).length};
-}
-function tyRev(){
- const c=tyCalc(),d=c.mI-c.mC;
- const box=$('#p-rev');box.hidden=false;
- box.innerHTML=stamp(S.res.tipografia==='c')+coco(d>0?`Quando parola e inchiostro litigavano ci hai messo ${fmt(d,0)} millesimi di secondo in più. La parola ti ha fatto lo sgambetto!`:'Nessun rallentamento? Sei un correttore di bozze nato. O un bambino che non sa ancora leggere bene!')+
- `<div class="big2"><div class="lo">Parola e inchiostro uguali<b>${fmt(c.mC/1000,2)} s</b>errori: ${c.eC}</div><div class="hi">Parola e inchiostro diversi<b>${fmt(c.mI/1000,2)} s</b>errori: ${c.eI}</div></div>
- <p>Sono i tempi tipici (la mediana) delle risposte giuste. Ti avevo chiesto solo il colore: la parola non serviva a niente. Eppure l'hai letta lo stesso, e ti ha rallentato.</p>
- <h3>Come ci è riuscito</h3>
- <p>Per chi sa leggere, leggere è <b>automatico</b>: non puoi decidere di non farlo. La parola arriva prima che tu lo voglia, e quando dice una cosa diversa dall'inchiostro la mente deve fermarla. È la base di tutte le altre pagine di questo giornale: le parole entrano da sole, senza chiedere il permesso, e poi lavorano sui ricordi e sui giudizi.</p>
- <div class="studies">
-  ${study('John Ridley Stroop, 1935','Nel suo esperimento più famoso, dire il colore dell\'inchiostro di 100 parole di colore «sbagliate» richiedeva in media 110 secondi; dire il colore di 100 quadratini colorati, 63. Quasi il 75% di tempo in più.','È uno degli effetti più replicati di tutta la psicologia: Colin MacLeod nel 1991 contava già più di 700 studi.')}
- </div>
- ${defend('Non puoi spegnere la lettura, ma puoi rallentare. Quando una parola ti spinge in una direzione, fermati un attimo e chiediti cosa c\'è sotto la parola. Il cervello lento arriva dopo, ma arriva.')}
- <div class="cta"><a class="btn" href="#svelato">Lo Svelato</a></div>`;
-}
-
-/* ---------- SVELATO ---------- */
-function svelato(){
- const ks=['colloquio',...ST.map(s=>s.k)],done=ks.filter(k=>S.res[k]),n=done.filter(k=>S.res[k]==='c').length;
- $('#sv').innerHTML=coco(done.length?`Hai chiuso ${done.length} pagine su ${ks.length}, e ci sei cascato in ${n}. Ma non te la prendere: ci cascano anche i giornalisti. Soprattutto i giornalisti.`:'Non hai ancora chiuso nessuna pagina. Comincia dal colloquio all\'Ingresso!')+
- `<div class="tally">${ks.map(k=>`<div class="tl-row"><span><b>${NAMES[k][0]}</b><br>${NAMES[k][1]}</span>${S.res[k]?badge(k):`<a class="btn alt" href="#${k==='colloquio'?'inizio':k}">Gioca</a>`}</div>`).join('')}</div>`+
- (done.length===ks.length?`<p class="note">${n>=4?'Le parole ti hanno preso quasi ovunque. È normale: funzionano su tutti, anche su chi le studia. Ora conosci i trucchi, e riconoscerli è già metà della difesa.':n?'Qualche parola ti ha fregato, qualcuna no. La prossima volta che leggi un titolo, ascolti una domanda o senti uno slogan, avrai un attimo di vantaggio.':'Hai resistito a tutto! Ma attenzione: qui sapevi di giocare. Nella vita nessuno ti avvisa prima.'}</p>`:'')+
- `<h2 style="margin-top:22px">Le cinque difese del praticante</h2>
- <div class="studies">
-  ${study('1 · Da dove viene?','Un ricordo può contenere pezzi che hai sentito dopo, nelle domande degli altri. Chiediti se l\'hai visto o se te l\'hanno detto.')}
-  ${study('2 · Cosa dà per scontato?','«Hai visto il…?» presuppone che ci fosse. «Non lo so» è una risposta onesta.')}
-  ${study('3 · Lo so o l\'ho già sentito?','Familiare non vuol dire vero. Una rima non è una prova.')}
-  ${study('4 · Riscrivi con l\'altra parola','«Esuberi» o «licenziati»? «Contributo» o «tassa»? Se il giudizio cambia, decideva la parola.')}
-  ${study('5 · Rallenta','Le parole entrano da sole. Il pensiero lento arriva dopo: dagli il tempo di arrivare.')}
- </div>
- <div class="panel doubt" style="box-shadow:none;background:var(--tint)">
-  <h3>L'angolo del dubbio: la lingua cambia il modo di pensare?</h3>
-  <p>È un'idea famosa, e qui serve cautela. Lera Boroditsky, Lauren Schmidt e Webb Phillips (2003) riferirono che parlanti tedeschi e spagnoli descrivevano la «chiave» con aggettivi diversi a seconda del genere grammaticale: in tedesco (dove è maschile) dura, pesante, metallica; in spagnolo (dove è femminile) dorata, piccola, graziosa. Non pubblicarono mai i numeri. Ma quando Julia Mickan, Maren Schiefke e Anatol Stefanowitsch (2014) hanno rifatto l'esperimento, l'effetto non è comparso, per due volte. Una rassegna di 43 studi (Samuel, Cole ed Eacott, 2019) conclude che le prove dipendono molto dal tipo di compito.</p>
-  <p>Oggi molti ricercatori pensano che la lingua influenzi il pensiero soprattutto <b>mentre la stiamo usando</b>, in compiti in cui le parole aiutano a ricordare o a distinguere, e molto meno in modo profondo e permanente. Per questo non trovi una pagina su questo tema: non abbiamo trovato un esperimento abbastanza solido da rifare con te.</p>
- </div>`;
-}
-
-$('#reset').onclick=()=>{S={res:{}};save();for(const k in started)delete started[k];['#c-rev','#i-rev','#t-rev','#w-rev','#p-rev'].forEach(s=>$(s).hidden=true);location.hash='inizio';route()};
-
-/* avvio: ripristina lo stato salvato */
-function boot(d){
- if(d&&d.S)S=d.S;else{try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}}
- S.res=S.res||{};
- route();
-}
-addEventListener('hashchange',route);
-window.claude?.hot?.snapshot?.(()=>({S}));
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
-}
+const T = {
+storte: [...'PAROLESTORTE'], dritte: [...'PAROLEDRITTE'], taglio: 6,
+ui: {
+  h1: 'In questo paese le parole sono storte', sotto: 'Cambia una parola e cento persone cambiano idea. Ti faccio vedere?', sottodopo: 'Case ancora storte: {n}. Andiamo alla prossima.',
+  h1fine: 'Ora le parole sono dritte', sottofine: 'Dodici case su dodici. Adesso quando qualcuno parla, tu senti anche come lo dice.',
+  inizia: 'Comincia', continua: 'Continua', avanti: 'Avanti', ok: 'Fatto', pronti: 'Eccomi!', guarda: 'Fammi vedere', leggi: 'Leggo', piazza: 'Andiamo in piazza', via: 'Corrano!', cambia: 'Cambia la parola', rifai: 'Ricomincia',
+  preso: 'Sono {v}. Preso!', quasi: 'Sono {v}. Tu avevi detto {t}.',
+  trova: 'Qui c’è una parola storta. Toccala e la raddrizziamo.', tocca: 'Tocca la parola che spinge.', toccaT: 'Tocca la parola che spinge, oppure di’ che il titolo è dritto.', dritta: 'È dritto così', giusto: 'Giusto!', sbagliato: 'Non era così.',
+  svela: 'Ecco come si chiama il trucco', mossa: 'La tua mossa', studio: 'L’esperimento vero', prossima: 'Prossima casa', mappa: 'Torna in paese',
+  mosse: 'Le mosse', mosseP: 'Per ogni casa raddrizzata impari un trucco e la mossa per accorgertene.', gioca: 'Da giocare', chiT: 'Chi ha scoperto questi trucchi', onesti: 'Quanto fidarsi', fonti: 'Gli studi usati nel gioco', azzera: 'Cancella le stelle', sicuro: 'Tocca di nuovo per cancellare',
+  onestiP: ['Le percentuali della piazza sono quelle pubblicate, arrotondate. Vengono quasi tutte da studenti americani: in un altro paese potrebbero cambiare.', 'Alcuni effetti sono piccoli e qualche ripetizione non li ha ritrovati. Quando succede, il gioco lo dice nella scheda dell’esperimento.', 'Le frasi, i titoli di giornale, il mercato e la fila sono inventati per giocare. Quello che succede a te nelle prove non è un test su di te.']
+},
+quartieri: [
+  { nome: 'Via dei Ricordi', di: 'Una parola può cambiare quello che hai visto.', autore: 'Elizabeth Loftus', bio: 'Psicologa americana. Ha mostrato che i ricordi non sono filmati: una domanda fatta male può aggiungere pezzi mai esistiti. Ha studiato soprattutto i testimoni nei processi.' },
+  { nome: 'Via delle Immagini', di: 'Una parola si porta dietro un mondo.', autore: 'George Lakoff', bio: 'Linguista americano. Con Mark Johnson ha scritto «Metafora e vita quotidiana»: pensiamo per immagini anche quando non ce ne accorgiamo. Ogni parola accende una cornice.' },
+  { nome: 'Via del Mercato', di: 'Una parola può farti dire di sì.', autore: 'Robert Cialdini', bio: 'Psicologo americano. Per scrivere «Le armi della persuasione» si è fatto assumere da venditori e pubblicitari, e ha raccolto i modi con cui ci convincono.' },
+  { nome: 'Via delle Lingue', di: 'Altre parole, altro modo di guardare.', autore: 'Lera Boroditsky', bio: 'Scienziata nata in Bielorussia, lavora in California. Studia se chi parla lingue diverse fa attenzione a cose diverse: lo spazio, il tempo, i colori.' }
+],
+tappe: [
+{ tit: 'Il filmato', nome: 'La domanda che spinge',
+  via: 'Ti mostro un filmato di due automobili. Guardalo bene, poi ti faccio due domande.', film: 'Occhi aperti…',
+  q1: 'A che velocità andavano le auto quando si sono schiantate?', unita: 'km/h', q2: 'Hai visto i vetri rotti per terra?', sino: ['Sì', 'No'],
+  si: 'Hai detto {v} all’ora e hai visto i vetri. Ma nel filmato vetri rotti non ce n’erano!', no: 'Esatto, niente vetri. Però io ho detto «schiantate», non «toccate». Vediamo che cosa fa quella parola ad altre cento persone.',
+  piazza: { frase: '«A che velocità andavano quando si sono []?»', a: 'urtate', b: 'schiantate', sx: 'non ho visto vetri', dx: 'ho visto vetri rotti', pa: 14, pb: 32, prima: 'Cento persone hanno visto un incidente senza vetri rotti. Con «urtate», una settimana dopo 14 ricordano dei vetri.', chiedi: 'Cambio una parola sola. Quanti ricorderanno i vetri adesso? Spostali tu.', dopo: 'Stesso filmato, stessa domanda. Una parola ha messo dei vetri nella testa di tanti.' },
+  parola: ['Di quanto avete [umiliato|battuto] gli avversari ieri sera?', 'Cerca il verbo che fa sembrare tutto più violento.', '«Battuto» dice il risultato. «Umiliato» ti fa già immaginare la partita.'],
+  che: 'Il verbo della domanda entra nel ricordo. Se senti «schiantate» ricordi un botto più forte, e i vetri arrivano da soli.', mossa: 'Prima di rispondere, rifai la domanda con un verbo tranquillo. Poi guarda se la risposta cambia.',
+  studio: 'Loftus e Palmer, 1974. Dopo una settimana hanno detto di aver visto vetri rotti 7 persone su 50 con «hit» (urtate) e 16 su 50 con «smashed» (schiantate). I vetri non c’erano. Era un filmato in laboratorio: un incidente vero si vive in modo diverso.' },
+{ tit: 'Le parole fantasma', nome: 'Il ricordo inventato',
+  via: 'Passano dodici parole, una alla volta. Tienile a mente: poi ti chiedo quali c’erano.', lista: ['letto', 'riposo', 'sveglia', 'stanco', 'sogno', 'coperta', 'notte', 'cuscino', 'pisolino', 'russare', 'pigiama', 'sbadiglio'],
+  q: 'Quali hai letto? Toccale tutte.', opz: ['sogno', 'farina', 'cuscino', 'sonno', 'treno', 'russare'], fant: 3,
+  cad: 'Hai scelto «sonno». Ma «sonno» non è mai passata! Guarda la lista.', salvo: 'Non ti ha fregato: «sonno» non c’era. A tanti sembra proprio di averla letta, perché tutte le altre le girano intorno.',
+  piazza: { frase: '«Ti ricordi di quando []?»', a: 'andavi all’asilo', b: 'ti sei perso al centro commerciale', bottone: 'Racconta una storia finta', sx: 'mai successo', dx: 'sì, ricordo', pa: 0, pb: 29, prima: 'Ora proviamo con un ricordo intero. A cento persone un parente racconta una storia d’infanzia mai successa.', chiedi: 'Quanti diranno di ricordarla, almeno in parte? Spostali tu.', dopo: 'Qualcuno ha perfino aggiunto dettagli suoi. Non mentivano: lo ricordavano.' },
+  parola: ['Racconta di [quando_piangevi|come_stavi] il primo giorno di scuola.', 'Quali parole danno per sicuro un fatto che forse non è successo?', 'La domanda storta ti regala un ricordo già fatto. Quella dritta lo chiede a te.'],
+  che: 'La memoria riempie i buchi. Se tutto parla di sonno, «sonno» sembra esserci stata. Se la mamma racconta una storia, puoi finire per ricordarla.', mossa: 'Chiediti: lo ricordo io, o me l’hanno raccontato? Un ricordo molto vivo può essere sbagliato lo stesso.',
+  studio: 'Loftus e Pickrell, 1995: 7 persone su 24, il 29%, ricordarono in tutto o in parte di essersi perse da bambine al centro commerciale. Nel 2023 un gruppo irlandese lo ha ripetuto e ha trovato il 35%. Il gioco delle parole fantasma è di Roediger e McDermott, 1995.' },
+{ tit: 'Il testimone', nome: 'La parolina che dà per scontato',
+  via: 'Sei il testimone. Hai cinque secondi per guardare la strada, poi arrivano le domande.',
+  dom: [['Di che colore era la macchina?', ['Verde', 'Rossa', 'Blu'], 0], ['Hai visto il fanale rotto?', ['Sì', 'No'], 1], ['Di che colore era l’ombrello della persona?', ['Giallo', 'Rosso', 'Non aveva l’ombrello'], 2], ['Dove dormiva il gatto?', ['Sulla finestra', 'Sotto l’auto', 'Non c’era nessun gatto'], 2]],
+  cad: 'Riguarda la strada. Risposte diverse da quello che c’era: {n}. Fanale rotto, ombrello e gatto li ho messi io, con le domande.', salvo: 'Testimone di ferro! Fanale rotto, ombrello e gatto non c’erano. Li avevo messi io nelle domande.',
+  piazza: { frase: '«Hai visto [] fanale rotto?»', a: 'un', b: 'il', sx: 'no', dx: 'sì, l’ho visto', pa: 7, pb: 15, prima: 'Cento persone guardano un filmato senza fanali rotti. Con «un fanale», 7 dicono di averlo visto.', chiedi: 'Metto «il» al posto di «un». Due lettere. Quanti lo vedranno adesso?', dopo: '«Il» fa pensare che il fanale ci fosse davvero. Più del doppio dei sì.' },
+  parola: ['Hai visto [la|una] persona che ha rubato la bici?', 'È una parola cortissima.', '«La persona» dà per certo che qualcuno l’abbia rubata. «Una» lascia aperta la porta.'],
+  che: '«Il fanale rotto» non chiede se c’era: lo dà per sicuro. La domanda porta dentro un fatto di nascosto.', mossa: 'Davanti a una domanda chiediti: che cosa sta dando per sicuro? Puoi rispondere «un momento, c’era davvero?».',
+  studio: 'Loftus e Zanni, 1975. Alla domanda su una cosa che nel filmato non c’era, i falsi «sì» sono stati il 15% con «the» (il) e il 7% con «a» (un).' },
+{ tit: 'Non pensarci', nome: 'La cornice',
+  via: 'Una prova facilissima: dodici secondi senza pensare a una cosa. Se ci pensi, tocca il bottone.', non: 'Non pensare a un elefante rosa', ops: 'Ops, ci ho pensato',
+  cad: 'L’elefante è arrivato {n} volte in dodici secondi. E io ti avevo detto di NON pensarci!', zero: 'Zero? Complimenti. Ma per capire la frase hai dovuto accenderlo almeno un momento, l’elefante.',
+  stima: 'Con un orso bianco, per cinque minuti. Quante volte ci pensavano, in media?', preso: 'Circa 6 volte, e tu hai detto {v}. Ci sei! E gli avevano chiesto di non pensarci mai.', quasi: 'Circa 6 volte. Tu avevi detto {v}. E gli avevano chiesto di non pensarci mai.',
+  parola: ['Il sindaco: «Io [non_sono_un_bugiardo|dico_la_verità]», e saluta la piazza.', 'Quali parole ti fanno pensare proprio a quello che il sindaco nega?', 'Per dire «non sono un bugiardo» il sindaco ti ha fatto pensare a un bugiardo.'],
+  che: 'Il «non» arriva tardi: la parola ha già acceso l’immagine. Lakoff lo chiama cornice. Chi nega una cornice la ripete.', mossa: 'Non ripetere le parole di chi ti attacca, nemmeno per negarle. Di’ la tua, con parole tue.',
+  studio: 'Lakoff racconta la prova dell’elefante in «Non pensare all’elefante!». L’esperimento è di Wegner e altri, 1987: in cinque minuti l’orso bianco da evitare è tornato in mente circa 6 volte. Che dopo torni ancora più spesso è stato ritrovato, ma l’effetto è piccolo.' },
+{ tit: 'La bestia in città', nome: 'La metafora nascosta',
+  via: 'La città di Girasole ha un problema. Leggi il giornale e di’ che cosa faresti tu.', testata: 'Il Corriere di Girasole', art: 'I furti sono [] la città. Tre anni fa erano 46 ogni mille abitanti, oggi sono 55. Il sindaco cerca idee.', imm: ['una bestia feroce che assale', 'un virus che contagia'], parolina: ['una bestia', 'un virus'],
+  q: 'Che cosa faresti per prima cosa?', rim: ['Più polizia per le strade', 'Punizioni più dure', 'Scuole e campi sportivi', 'Aiuto a chi non ha lavoro'],
+  perche: 'Che cosa ti ha convinto di più?', motivi: ['I numeri', 'Le mie idee', 'Come erano descritti i furti'], cad: 'Forse. Però c’era scritto che i furti erano «{w}», e metà dei lettori ha letto un’altra parola. Vediamo che cosa cambia.', visto: 'Che occhio! I furti erano «{w}», e metà dei lettori ha letto un’altra parola. Vediamo che cosa cambia.',
+  piazza: { frase: '«Il crimine è [] che infesta la città.»', a: 'un virus', b: 'una bestia', sx: 'curare le cause', dx: 'polizia e prigioni', pa: 56, pb: 74, prima: 'Cento persone leggono che il crimine è un virus. 56 chiedono polizia e prigioni.', chiedi: 'Stessi numeri, ma adesso è una bestia. Quanti vorranno polizia e prigioni?', dopo: 'Una bestia si cattura. Un virus si cura.', poi: { n: 3, sx: '«ho deciso per i numeri»', dx: '«mi ha colpito la parola»', t: 'E se chiedi perché? Solo 3 su 100 si sono accorti della metafora.' } },
+  parola: ['In estate [un’invasione|arrivano_migliaia] di turisti nel centro storico.', 'Quale parola fa pensare a una guerra?', 'Contro un’invasione ci si difende. Migliaia di turisti si possono anche accogliere.'],
+  che: 'Una metafora porta con sé la sua soluzione: le bestie si cacciano, i virus si curano. E quasi nessuno se ne accorge.', mossa: 'Prendi la metafora e cambiala con un’altra. Se cambia anche la tua idea, era la metafora a decidere.',
+  studio: 'Thibodeau e Boroditsky, 2011: 74% contro 56% per polizia e punizioni. Solo il 3% ha citato la metafora. Nel 2014 altri ricercatori non hanno ritrovato l’effetto; gli autori lo hanno ritrovato nel 2015. Se c’è, è piccolo.' },
+{ tit: 'I tre cesti', nome: 'Le metafore di tutti i giorni',
+  via: 'Frasi di tutti i giorni, tre cesti. Da quale mondo arrivano le parole? Mettile al loro posto.', cesti: ['Soldi', 'Guerra', 'Viaggio'],
+  frasi: [['Ho risparmiato un’ora', 0], ['Investi bene il tuo tempo', 0], ['Questo ritardo ci costa mezz’ora', 0], ['Ha demolito la mia idea', 1], ['Ho difeso la mia opinione', 1], ['Attacca sempre i miei punti deboli', 1], ['Siamo a un bivio', 2], ['Io e te abbiamo fatto tanta strada', 2]],
+  svela: 'Guarda bene. Nessuna frase parlava davvero di soldi, di guerra o di viaggi!', coppie: [['Le parole dei soldi', 'parlavano del tempo'], ['Le parole della guerra', 'parlavano di una discussione'], ['Le parole del viaggio', 'parlavano della vita insieme']],
+  disc: 'Discutere è []', leve: ['una guerra', 'un ballo'], racc: ['Lei attacca. Lui si difende. Alla fine uno vince e uno perde.', 'Lei fa un passo, lui risponde. Alla fine conta se è venuto bene il ballo.'],
+  parola: ['Nel dibattito Anna ha [distrutto|criticato] la proposta di Luca.', 'Quale parola viene dalla guerra?', 'La proposta è ancora intera. Anna ha spiegato che cosa non andava.'],
+  che: 'Usiamo un mondo per parlare di un altro. Se il tempo è denaro, si spreca. Se discutere è una guerra, l’altro è un nemico.', mossa: 'Quando litighi, ascolta i tuoi verbi. Prova a cambiare mondo: «troviamo il passo» al posto di «ti ho battuto».',
+  studio: 'Lakoff e Johnson, «Metafora e vita quotidiana», 1980. L’idea della discussione come un ballo è loro. È un’analisi del linguaggio, non un esperimento con le percentuali: per questo qui non c’è la piazza.' },
+{ tit: 'La fila', nome: 'Il perché vuoto',
+  via: 'Sei in fila alla fotocopiatrice. Qualcuno ti chiede di passare avanti. Hai otto secondi per decidere, ogni volta.', sino: ['Passa pure', 'No, aspetta'],
+  rich: [['Posso passare? Mio figlio mi aspetta da solo fuori scuola.', 1], ['Posso passare? Devo fare delle fotocopie.', 0], ['Posso passare? Così poi non sono più in fila.', 0], ['Posso passare? Ho il treno tra dieci minuti.', 1], ['Posso passare? È che vorrei stare davanti.', 0]],
+  cad: 'Perché vuoti che hai fatto passare: {n} su {tot}. Rileggili: non dicono niente!', salvo: 'Hai fermato tutti i perché vuoti. Suonano come motivi, ma non dicono niente.',
+  piazza: { frase: '«Ho 5 pagine. Posso usare la fotocopiatrice[]?»', a: ', per favore', b: ', perché devo fare delle copie', bottone: 'Aggiungi un perché vuoto', sx: 'no, aspetta', dx: 'prego, passa', pa: 60, pb: 93, prima: 'Senza spiegare niente, 60 persone su 100 ti fanno passare.', chiedi: 'Aggiungo un perché che non spiega niente. Quanti ti faranno passare?', dopo: 'Con un motivo vero, «ho fretta», erano 94. Quasi uguale!', poi: { n: 24, frase: '«Ho <span class="leva">20</span> pagine. Posso usare la fotocopiatrice, perché devo fare delle copie?»', t: 'Ma con 20 pagine il perché vuoto non serve più: 24, come senza perché. Quando costa, la gente ascolta davvero.' } },
+  parola: ['Mi presti la bici, [perché_mi_serve_la_bici|così_arrivo_dal_dottore]?', 'Quale pezzo sembra un motivo, ma ripete solo la richiesta?', 'Ora c’è un motivo, e puoi decidere se ti convince.'],
+  che: 'Quando la richiesta è piccola, sentiamo «perché» e diciamo sì senza ascoltare il resto.', mossa: 'Quando senti «perché», ascolta le parole dopo. Se ripetono la domanda, il motivo non c’è.',
+  studio: 'Langer, Blank e Chanowitz, 1978, raccontato anche da Cialdini. Con 5 pagine: 60% senza motivo, 93% con il perché vuoto, 94% con «ho fretta». Con 20 pagine: 24%, 24% e 42%.' },
+{ tit: 'Ultimi due!', nome: 'La fretta del cartellino',
+  via: 'Al mercato puoi prendere tre cose. Scegli quelle che ti piacciono di più, non le più furbe.', merci: { mela: 'Mela', biscotto: 'Biscotto', matita: 'Matita', palla: 'Palla', cappello: 'Cappello', libro: 'Libro' }, cart: ['Ultimi 2!', 'Solo oggi!', 'Va a ruba!'],
+  giorni: ['Lunedì: prendi tre cose', 'Martedì: prendi tre cose'], notte: 'È passata la notte e il banco è di nuovo pieno. Scegli ancora, senza pensare a ieri.',
+  cad: 'Di nascosto ho spostato i cartellini su altre cose. Ne hai presi {n} su 6 con il cartellino, e da un giorno all’altro hai cambiato {cambi} cose. La mela però era sempre la stessa.', salvo: 'Di nascosto ho spostato i cartellini su altre cose. Con il cartellino ne hai presi {n} su 6, come a caso o meno: a te non hanno messo fretta.',
+  qe: 'Questo cartellino parla della cosa, o ti mette fretta?', due: ['Parla della cosa', 'Mette fretta'], etich: [['Senza zucchero', 0], ['Restano solo 2 pezzi', 1], ['Offerta che finisce a mezzanotte', 1], ['Pesa 200 grammi', 0], ['Altre 8 persone lo stanno guardando', 1], ['Cucito a mano', 0]],
+  parola: ['Zaino blu impermeabile, trenta euro, [corri_a_prenderlo|due_tasche].', 'Quali parole non dicono niente dello zaino?', 'Adesso ogni parola parla dello zaino.'],
+  che: 'Quello che sta per finire sembra più bello. Il cartellino non cambia la cosa: cambia la fretta.', mossa: 'Copri il cartellino con la mano e chiediti: lo vorrei anche se ce ne fossero cento?',
+  studio: 'Worchel, Lee e Adewole, 1975: 200 studentesse hanno valutato dei biscotti presi da un vaso con 10 o con 2. Gli stessi biscotti piacevano di più quando erano pochi. Cialdini chiama questo principio scarsità. Il mercato del gioco è inventato.' },
+{ tit: 'L’asciugamano', nome: 'Lo fanno tutti',
+  via: 'Hai un albergo. Se gli ospiti usano lo stesso asciugamano due volte si risparmia acqua. Serve un cartello.', q: 'Quale cartello appendi?', cartelli: ['«Aiuta l’ambiente: riusa l’asciugamano»', '«La maggior parte degli ospiti riusa l’asciugamano»', '«Chi ha dormito in questa camera ha riusato l’asciugamano»'],
+  risp: ['Il più gentile. È quello che si vede in tanti alberghi. Sentiamo gli ospiti.', 'Dici che cosa fanno gli altri. Sentiamo gli ospiti.', 'Curioso: che c’entra la camera? Tienilo a mente e sentiamo gli ospiti.'],
+  piazza: { frase: '[]', a: 'Aiuta l’ambiente', b: 'La maggior parte lo riusa', bottone: 'Cambia il cartello', sx: 'ne voglio uno pulito', dx: 'lo riuso', pa: 35, pb: 44, prima: 'Con «Aiuta l’ambiente», 35 ospiti su 100 riusano l’asciugamano.', chiedi: 'Ora il cartello dice che lo fa la maggior parte degli ospiti. Quanti lo riuseranno?', dopo: 'Nessuno ha spiegato meglio perché farlo. Ha detto solo che lo fanno gli altri.', poi: { n: 49, frase: '«Lo ha riusato chi ha dormito <span class="leva">in questa camera</span>»', t: 'Con «in questa camera» salgono a 49. Più gli altri ti somigliano, più li segui.' } },
+  parola: ['Dentifricio Brill al fluoro, [lo_usano_tutti|gusto_menta], due euro.', 'Quali parole parlano degli altri e non del dentifricio?', 'Che lo usino tutti non dice se è buono.'],
+  che: 'Quando non sappiamo che cosa fare, guardiamo gli altri. «Lo fanno tutti» spinge più di un buon motivo.', mossa: 'Chiedi: tutti chi? E poi: lo farei anche se non lo facesse nessuno?',
+  studio: 'Goldstein, Cialdini e Griskevicius, 2008: 35%, 44% e 49%. Nel 2014 due alberghi tedeschi hanno riprovato: lì dire «lo fa il 75% degli ospiti» non è servito più del cartello normale. Forse perché in Germania molti lo facevano già.' },
+{ tit: 'La fila del tempo', nome: 'Il tempo ha una direzione',
+  via: 'Quattro carte mescolate: un uovo che diventa gallina. Mettile in ordine sul tavolo, come viene a te.', q0: 'Dalla prima all’ultima', posto: 'Posto', carte: ['uovo', 'uovo che si apre', 'pulcino', 'gallina'], dove: 'Tocca il posto dove va questa carta.', est: 'Est', ovest: 'Ovest',
+  sd: 'Da sinistra a destra, come si scrive in italiano! Chi legge in ebraico, che va da destra a sinistra, spesso le mette al contrario.', ds: 'Da destra a sinistra! È il verso di chi legge in ebraico o in arabo. Chi legge in italiano di solito va al contrario.', altro: 'Ordine tutto tuo! Chi legge in italiano di solito va da sinistra a destra, chi legge in ebraico da destra a sinistra.',
+  popolo: 'A Pormpuraaw, in Australia, non dicono «destra» e «sinistra» ma «est» e «ovest»: «hai una formica sulla gamba a ovest». E il tempo va come il sole: nasce a est, tramonta a ovest.',
+  q1: 'Guardi verso nord. Metti le carte come farebbero loro', si1: 'Sì! Il sole nasce a destra, quindi il tempo va da destra a sinistra.', no1: 'Il tempo parte da est, dove nasce il sole. Qui est è a destra: l’uovo andava a destra.', q2: 'Ora ti giri verso sud. E adesso?', si2: 'Perfetto! Ti sei girato tu, non il tempo. Loro sanno sempre dov’è l’est, anche in una stanza.', no2: 'Ti sei girato, e l’est è passato a sinistra. L’uovo va sempre dove nasce il sole.',
+  parola: ['Siediti alla [sinistra|finestra], così ti vede anche chi arriva dopo.', 'Quale parola cambia significato se ti giri?', 'La sinistra dipende da chi guarda. La finestra resta dov’è.'],
+  che: 'Non per tutti il tempo va da sinistra a destra. La lingua e la scrittura ci abituano a una direzione, e poi ci sembra l’unica.', mossa: 'Quando una cosa ti sembra ovvia per tutti, chiediti: lo sarebbe in un’altra lingua?',
+  studio: 'Boroditsky e Gaby, 2010. Le persone di Pormpuraaw disponevano le foto da est a ovest, qualunque fosse il verso in cui erano sedute. È uno studio su una comunità piccola.' },
+{ tit: 'I due blu', nome: 'I confini dei colori',
+  via: 'Il russo non ha una parola sola per il blu. «Goluboj» è il blu chiaro, «sinij» quello scuro: per loro sono due colori. Tu dove metti il confine?', q: 'Dove finisce il celeste e comincia il blu?', chiaro: 'celeste', scuro: 'blu',
+  gara: 'Adesso una gara di occhi: sei volte. Tocca il quadrato uguale a quello in alto, più in fretta che puoi.', uguale: 'Quale è uguale?', quadrato: 'Quadrato', esito: 'Giusti: {g} su 6', oltre: 'Di qua e di là dal tuo confine', dentro: 'Dalla stessa parte', russi: 'I tuoi tempi sono pochi per dire qualcosa. Nei russi, dopo centinaia di prove, era più veloce quando i due blu avevano nomi diversi: circa 124 millesimi di secondo.',
+  parola: ['Ieri al mercato ho incontrato tua [nipote|figlia_di_tuo_fratello].', 'In italiano questa parola sola vale per due parenti diversi.', 'In inglese sono due parole: «niece» e «granddaughter». Noi dobbiamo spiegarlo.'],
+  che: 'Ogni lingua mette i confini in posti diversi. Dove c’è un nome, l’occhio fa un po’ più in fretta.', mossa: 'Se due cose ti sembrano uguali, prova a dare un nome a ciascuna. Spesso cominci a vedere la differenza.',
+  studio: 'Winawer, Boroditsky e altri, 2007: 26 persone di lingua russa e 24 di lingua inglese. Il vantaggio dei russi spariva se intanto ripetevano dei numeri, segno che c’entrano le parole. Negli inglesi non c’era. La differenza è piccola: si misura in millesimi.' },
+{ tit: 'La prima pagina', nome: 'Orecchio dritto', di: 'Da tutti e quattro',
+  via: 'Ultima casa! Otto titoli stanno per andare in stampa. Alcuni hanno una parola storta, altri sono già dritti. Decidi tu.', testata: 'Il Corriere di Girasole',
+  titoli: [['Traffico: le auto [assediano|riempiono] il centro ogni sabato.', 'Metafora di guerra: chi è assediato si difende.'], ['Tutti hanno visto [il|un] ladro scappare, ma la polizia indaga ancora.', 'La parolina dà per certo quello che si deve ancora scoprire.'], ['Il preside: «La scuola [non_è_una_prigione|è_un_posto_aperto]».', 'Nega la cornice e intanto la accende: hai pensato a una prigione.'], ['Il nuovo gelato al limone: [lo_vogliono_tutti|poco_zucchero].', '«Lo vogliono tutti» parla degli altri, non del gelato.'], ['Biglietti per il circo: [ultimissimi_posti|dieci_euro] in vendita sabato.', 'Mette fretta e non dice niente dello spettacolo.'], ['Le due bici si sono [schiantate|toccate] al semaforo, nessun graffio.', 'Il verbo racconta un botto che non c’è stato.'], ['Il parco riapre lunedì alle nove, dopo due settimane di lavori.', 'Quando, che cosa, per quanto: solo fatti, nessuna spinta.'], ['La biblioteca ha prestato 1.200 libri a novembre, cento più di ottobre.', 'Un numero e un confronto chiaro: questo titolo è dritto.']],
+  esito: '{n} titoli su {tot}. Non tutte le parole sono trappole: il trucco è fermarsi un momento ad ascoltarle.',
+  che: 'Non serve sospettare di tutto. Serve sentire quando una parola spinge, e chiedersi dove.', mossa: 'Cambia la parola con una più tranquilla. Se la frase dice ancora la stessa cosa, era dritta.',
+  studio: 'Questa prova è inventata: mette insieme i trucchi delle altre undici case. I due titoli dritti ci sono apposta, perché vedere trappole ovunque è un errore come non vederne mai.' }
+],
+fonti: ['Loftus, Palmer (1974), Journal of Verbal Learning and Verbal Behavior 13, 585–589', 'Loftus, Zanni (1975), Bulletin of the Psychonomic Society 5, 86–88', 'Loftus, Pickrell (1995), Psychiatric Annals 25, 720–725; ripetuto da Murphy e altri (2023)', 'Roediger, McDermott (1995), Journal of Experimental Psychology: LMC 21, 803–814', 'Lakoff, Johnson (1980), Metaphors We Live By; Lakoff (2004), Don’t Think of an Elephant!', 'Wegner, Schneider, Carter, White (1987), Journal of Personality and Social Psychology 53, 5–13', 'Thibodeau, Boroditsky (2011), PLoS ONE 6(2), e16782; Steen e altri (2014); Thibodeau, Boroditsky (2015)', 'Langer, Blank, Chanowitz (1978), Journal of Personality and Social Psychology 36, 635–642', 'Worchel, Lee, Adewole (1975), Journal of Personality and Social Psychology 32, 906–914', 'Goldstein, Cialdini, Griskevicius (2008), Journal of Consumer Research 35, 472–482; Bohner, Schlüter (2014), PLoS ONE 9(8), e104086', 'Boroditsky, Gaby (2010), Psychological Science 21, 1635–1639', 'Winawer e altri (2007), PNAS 104, 7780–7785', 'Cialdini (1984), Influence']
+};
 </script>
+<script src="gioco.js"></script>
 </body>
 </html>
