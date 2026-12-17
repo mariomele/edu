@@ -903,10 +903,11 @@ function ledgeUp(){const c=cellX(lia.x),r=lia.r,d=lia.dir;return r>0&&tile(c,r-1
 function edgeAt(L){const c=cellX(L.x),d=L.dir;for(let r=0;r<NR;r++){const h=L.y-floorY(r),xe=(c+(d>0?1:0))*CW;if(h>4&&h<HANG-4&&tile(c,r)==='.'&&isFloor(tile(c+d,r))&&!solid(c+d,r)&&Math.abs(xe-L.x)<26)return{xe,r};}return null;}
 function ledgeDown(){const c=cellX(lia.x),d=lia.dir,xe=(c+(d>0?1:0))*CW;return tile(c+d,lia.r)==='.'&&Math.abs(xe-lia.x)<26&&!solid(c+d,lia.r)?xe:null;}
 
-function updLia(dt){const L=lia;for(const k in L.fx)L.fx[k]-=dt;if(L.glow)L.glow.t-=dt;L.t+=dt;turn(L,dt);L.inv-=dt;L.rip-=dt;L.pcd-=dt;if(L.st!=='roll')L.pose.spin=0;const dirKey=(K.right?1:0)-(K.left?1:0),q=foeNear();let tp=POSE.stand,k=Math.min(1,dt*16);
+function updLia(dt){const L=lia;for(const k in L.fx)L.fx[k]-=dt;if(L.glow)L.glow.t-=dt;L.t+=dt;turn(L,dt);L.inv-=dt;L.rip-=dt;L.pcd-=dt;if(L.st!=='roll')L.pose.spin=0;if(pressed.up&&['air','land','skid'].includes(L.st))L.bufUp=time;const upB=pressed.up||time-(L.bufUp??-9)<.15,dirKey=(K.right?1:0)-(K.left?1:0),q=foeNear();let tp=POSE.stand,k=Math.min(1,dt*16);
   if(L.st==='dead'){tp=POSE.dead;L.v=0;k=Math.min(1,dt*7);ease(L.pose,tp,k);return;}
   if(L.st==='gone')return;
   if(L.st==='air'){L.vy+=G*(fx('F')?.42:1)*dt;if(fx('F')&&Math.random()<dt*14)parts.push({x:L.x+(Math.random()-.5)*20,y:L.y-20,vx:0,vy:-20,g:.1,life:.7,col:'w|#e8fbff'});let ny=L.y+L.vy*dt;const nx=L.x+L.vx*dt,rT=rowOf(L.y-30),c1=cellX(nx+Math.sign(L.vx)*9);
+    if(L.jt==='fall'&&time-(L.coy??-9)<.1&&(upB||L.jumpAt!=null)&&dirKey===L.dir){L.bufUp=L.coy=-9;L.jumpAt=null;L.y=floorY(L.sr);L.jt='run';L.vx=L.dir*250;L.vy=-315;SFX.jump();return;}
     const e=edgeAt(L);
     if(e&&K.up&&L.vy>-60){L.x=e.xe-L.dir*6;L.r=e.r;L.y=floorY(e.r)+(e.r===NR-1?36:HANG);L.hang={xe:e.xe,d:L.dir,r:e.r};L.vx=0;setSt(L,'hang');L.sw=1;SFX.land(0);return;} // si aggrappa al volo
     if(L.vx&&c1!==cellX(L.x)&&(solid(c1,rT)||(e&&Math.sign(L.vx)===L.dir))){L.vx=-L.vx*.15;SFX.bump();}else L.x=nx;
@@ -950,10 +951,12 @@ function updLia(dt){const L=lia;for(const k in L.fx)L.fx[k]-=dt;if(L.glow)L.glow
   if(L.st==='hurt'){tp=POSE.hurt;walkX(L,-L.dir*40*dt);if(L.t>.35)setSt(L,'stand');ease(L.pose,tp,k);groundChecks(dt);return;}
   const careful=K.step;
   if(pressed.down&&L.st==='run'&&L.v>60){roll(L);return;}
-  if(pressed.up){
-    if(L.st==='run'&&dirKey===L.dir){setSt(L,'air');L.jt='run';L.vx=L.dir*250;L.vy=-315;L.sr=L.r;SFX.jump();return;}
-    const xe=ledgeUp();if(xe!==null){climbFrom(xe);return;}
-    setSt(L,'air');L.jt='hop';L.vx=0;L.vy=-330;L.sr=L.r;SFX.jump(.6);return;}
+  if(L.jumpAt!=null){if(L.st!=='run'||dirKey!==L.dir)L.jumpAt=null;else if((L.x-L.jumpAt)*L.dir>=-3){L.jumpAt=null;L.bufUp=-9;setSt(L,'air');L.jt='run';L.vx=L.dir*250;L.vy=-315;L.sr=L.r;SFX.jump();return;}}
+  if(upB&&L.jumpAt==null){
+    if(L.st==='run'&&dirKey===L.dir){const c=cellX(L.x),xe=(c+(L.dir>0?1:0))*CW,nx=tile(c+L.dir,L.r);L.bufUp=-9;
+      if(Math.abs(xe-L.x)<40&&(!isFloor(nx)||nx==='^')&&!solid(c+L.dir,L.r)&&tile(c,L.r)!=='^'){L.jumpAt=xe;}else{setSt(L,'air');L.jt='run';L.vx=L.dir*250;L.vy=-315;L.sr=L.r;SFX.jump();return;}}else{
+    L.bufUp=-9;const xe=ledgeUp();if(xe!==null){climbFrom(xe);return;}
+    setSt(L,'air');L.jt='hop';L.vx=0;L.vy=-330;L.sr=L.r;SFX.jump(.6);return;}}
   if(K.down){const xe=ledgeDown();if(xe!==null&&L.st!=='crouch'){const d=L.dir;L.dir=-d;setSt(L,'cdown');
       L.anim={dur:.55,path:[[L.x,L.y,'crouch'],[xe-d*2,L.y+20,'pull'],[xe+d*6,L.y+HANG,'hang']]};L.hang={xe,d,r:L.r};return;}
     if(L.st!=='crouch')setSt(L,'crouch');ease(L.pose,POSE.crouch,k);const E=EGG[lvl];if(!egg&&L.t>.25&&L.r===E[1]&&cellX(L.x)===E[0])bow(E);return;}
@@ -971,13 +974,13 @@ function updLia(dt){const L=lia;for(const k in L.fx)L.fx[k]-=dt;if(L.glow)L.glow
 function roll(L){setSt(L,'roll');SFX.jump(.5);dust(L.x,L.y,3);}
 function climbFrom(xe){const L=lia,d=L.dir,r=L.r;setSt(L,'climb');
   L.anim={dur:.85,r:r-1,path:[[L.x,L.y,'crouch'],[xe-d*8,floorY(r-1)+HANG,'hang'],[xe-d*4,floorY(r-1)+38,'pull'],[xe+d*8,floorY(r-1)+6,'pull'],[xe+d*14,floorY(r-1),'stand']]};SFX.jump(.4);}
-function land(rr){const L=lia,n=fx('F')?0:rr-L.sr;L.r=rr;L.y=floorY(rr);L.vy=0;dust(L.x,L.y);
+function land(rr){const L=lia;L.jumpAt=null;const n=fx('F')?0:rr-L.sr;L.r=rr;L.y=floorY(rr);L.vy=0;dust(L.x,L.y);
   if(tile(cellX(L.x),rr)==='^'){kill('spike');SFX.spike();return;}
   if(n>=3){kill('fall');return;}
   if(n===2){hurt(L,1,'fall');if(L.hp<=0)return;}
   SFX.land(n);if(n>=1||L.jt==='hop'){setSt(L,'land');L.lt=n>=1?.45:.12;}else setSt(L,(K.left||K.right)?'run':'stand');L.vx=0;}
 function groundChecks(dt){const L=lia,c=cellX(L.x),ch=tile(c,L.r);
-  if(!isFloor(ch)){startFall(L,L.dir*(L.st==='run'?90:30));L.jt='fall';return;}
+  if(!isFloor(ch)){if(L.st==='run')L.coy=time;startFall(L,L.dir*(L.st==='run'?90:30));L.jt='fall';return;}
   if(ch==='X'&&L.st!=='roll'&&L.inv<=0&&chopAt(c)>.55&&Math.abs(L.x-(c+.5)*CW)<15){L.inv=1.1;SFX.hit();sparkAt(L.x,L.y-45);hurt(L,1,'chop');if(L.st!=='dead'){setSt(L,'hurt');L.v=0;}return;}
   if(ch==='J'&&L.inv<=0&&jetAt(c)===1&&Math.abs(L.x-(c+.5)*CW)<14){L.inv=1.3;SFX.fire();hurt(L,1,'jet');if(L.st!=='dead'){setSt(L,'hurt');L.v=0;}return;}
   if(ch==='^'&&(L.st==='run'||L.st==='roll')){kill('spike');SFX.spike();L.x=(c+.5)*CW;return;}
@@ -1162,7 +1165,7 @@ const SFX={click:()=>osc(1200,.03,'square',.03),
 
 // ===== Input =====
 const KEYMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ShiftLeft:'step',ShiftRight:'step',Space:'hit',KeyZ:'hit',KeyX:'hit',Enter:'hit'};
-addEventListener('keydown',e=>{if(e.code==='KeyC'&&!e.metaKey&&!e.ctrlKey&&!e.repeat){flip();return;}const k=KEYMAP[e.code];if(!k||e.target.closest('#foglio button')&&(e.code==='Enter'||e.code==='Space'))return;e.preventDefault();
+addEventListener('keydown',e=>{if(e.code==='KeyC'&&!e.metaKey&&!e.ctrlKey&&!e.repeat){flip();return;}const k=KEYMAP[e.code];if(!k||e.target.closest?.('#foglio button')&&(e.code==='Enter'||e.code==='Space'))return;e.preventDefault();
   if(alertBox){if(k==='up'&&!e.repeat&&alertBox.next)alertBox.next();if(k==='hit'&&!e.repeat){SFX.click();alertBox.fn();}return;}
   if(!K[k])pressed[k]=true;K[k]=true;});
 addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)K[k]=false;});
