@@ -210,7 +210,7 @@ footer a{text-underline-offset:.2em;font-weight:700}
 
 /* livelli: ognuno ha la sua carta */
 :root[data-lv="2"]{--color-paper:var(--color-lv2-paper);--color-paper-2:var(--color-lv2-paper-2);--color-muted:var(--color-lv2-muted);--color-rule:var(--color-lv2-rule);--color-ray:var(--color-lv2-ray)}
-:root[data-lv="3"]{color-scheme:dark;--color-paper:var(--color-lv3-paper);--color-paper-2:var(--color-lv3-paper-2);--color-card:var(--color-lv3-card);--color-ink:var(--color-lv3-ink);--color-muted:var(--color-lv3-muted);--color-rule:var(--color-lv3-rule);--color-shadow:var(--color-lv3-shadow);--color-band:var(--color-lv3-band);--color-ray:var(--color-lv3-ray)}
+:root:is([data-lv="3"],[data-lv="r3"]){color-scheme:dark;--color-paper:var(--color-lv3-paper);--color-paper-2:var(--color-lv3-paper-2);--color-card:var(--color-lv3-card);--color-ink:var(--color-lv3-ink);--color-muted:var(--color-lv3-muted);--color-rule:var(--color-lv3-rule);--color-shadow:var(--color-lv3-shadow);--color-band:var(--color-lv3-band);--color-ray:var(--color-lv3-ray)}
 .levels{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:var(--space-md);margin-bottom:var(--space-xl)}
 .levels a{display:flex;align-items:center;gap:var(--space-sm);min-height:60px;padding:var(--space-2xs) var(--space-lg) var(--space-2xs) var(--space-xs);border:4px solid var(--color-white);border-radius:var(--radius-pill);color:var(--color-art);text-decoration:none;font-weight:700;line-height:1.15;box-shadow:3px 4px 0 var(--color-shadow);transition:translate var(--dur-micro) var(--ease-out)}
 .levels a:hover{translate:0 -2px}.levels a:active{translate:2px 2px}
@@ -220,7 +220,8 @@ footer a{text-underline-offset:.2em;font-weight:700}
 .levels [aria-current]:focus-visible{outline:5px solid var(--color-focus)}
 
 /* percorso ragazzi: lo stesso album, su vinile scuro */
-:root[data-lv="r"]{color-scheme:dark}
+:root[data-lv^="r"]{color-scheme:dark}
+@media(max-width:480px){.top nav a:first-child{display:none}} /* i grandi hanno un altro indirizzo dell’album: la regola della firma non lo riconosce */
 .who{display:flex;flex-wrap:wrap;gap:var(--space-xs);margin-bottom:var(--space-lg)}
 .who a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--space-md);border-radius:var(--radius-pill);box-shadow:inset 0 0 0 2px var(--color-rule);font-weight:700;text-decoration:none}
 .who a:hover{background:var(--color-paper-2)}.who a[aria-current]{background:var(--color-ink);color:var(--color-paper);box-shadow:none}
@@ -317,7 +318,7 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
 </div></header>
 <main id="main"><noscript><div class="wrap"><h1>Acchiappatroll</h1><p>Questo gioco ha bisogno di JavaScript.</p></div></noscript></main>
 <dialog id="card" aria-labelledby="card-h"></dialog>
-<footer><div class="wrap"><p class="soft">Un gioco della serie <a href="https://mariomele.github.io/edu/">Imparare giocando</a>. I personaggi e i messaggi sono inventati, i trucchi sono veri.</p><button class="btn" type="button" id="reset">Svuota l’album</button></div><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
+<footer><div class="wrap"><p class="soft">Un gioco della serie <a href="https://mariomele.github.io/edu/">Imparare giocando</a>. I personaggi e i messaggi sono inventati, i trucchi sono veri.</p><a href="#classe">Per la classe</a><button class="btn" type="button" id="reset">Svuota l’album</button></div><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
 
 <script>
 {
@@ -365,7 +366,7 @@ const st=(id,c='')=>`<span class="st ${c}">${art(id)}</span>`;
 
 /* ---------- i troll. segs: il commento a pezzi, bad: il pezzo col trucco, hints: perché gli altri pezzi sono onesti ----------
    reply: [testo, esito, spiegazione, chi risponde, che cosa risponde]  esito: ok | fuoco | ride */
-const T=[
+let T=[
 {id:'linguaccia',n:'Linguaccia',a:'la Linguaccia',k:'Ad personam',where:'Commenti sotto un video',
  post:['Nina','Secondo me il finale del film era troppo veloce.'],who:'Teo',
  segs:['Non sono d’accordo.','Il finale era perfetto.','E poi tu, con quegli occhiali, che film vuoi capire?'],bad:2,
@@ -575,11 +576,11 @@ const T=[
   ['Ah, allora niente.','ride','Un’idea in meno, e il costume da pirata resta nell’armadio.','Elia','Peccato, però.']],
  tell:'Il motivo è «si è sempre fatto così», oppure «non si è mai fatto».',move:'Chiedi perché si fa così, e se quel motivo vale ancora oggi.',say:'Si è sempre fatto così. Ma perché?'}
 ];
-const by=Object.fromEntries(T.map(t=>[t.id,t]));
-const MAIN=T.slice(0,12),EXP=T.slice(13);
+let by=Object.fromEntries(T.map(t=>[t.id,t]));
+let MAIN=T.slice(0,12),EXP=T.slice(13);
 
 /* ---------- pagine dell’album e sfide. item: [chi, post, chi, commento, risposta, perché, opzioni] ---------- */
-const P=[
+let P=[
 {n:'Colpi bassi',t:['linguaccia','specchio','paglia'],q:[
  ['Nina','La canzone nuova non mi convince.','Leo','Per forza, con quelle orecchie a sventola!','linguaccia','Leo parla delle orecchie di Nina, non della canzone.'],
  ['Samir','Possiamo abbassare un po’ la musica?','Zoe','Ah, quindi vuoi vietare la musica a tutti!','paglia','Samir ha detto «abbassare un po’». Il divieto lo ha inventato Zoe.'],
@@ -621,7 +622,7 @@ console.assert(T.every(t=>ART[t.id]&&t.segs[t.bad]&&t.segs.every((_,i)=>i===t.ba
 
 /* ---------- nomi veri e officina. LAB: ricetta, frase di partenza, [il trucco giusto, un altro trucco, il suo nome, la risposta onesta], tema da scrivere, esempio, domanda di controllo ---------- */
 const REAL={linguaccia:'Ad personam',specchio:'Ad hominem',paglia:'Argomento fantoccio',bivio:'Falso dilemma',timbro:'Generalizzazione affrettata',gallo:'Post hoc',gregge:'Ad populum',famoso:'Falsa autorità',coccodrillo:'Appello alla pietà',aringa:'Falsa pista',scivolone:'China scivolosa',fantasma:'Onere della prova rovesciato',sapientone:'Fallacia della fallacia',ciliegina:'Cherry picking',porta:'Spostare la porta',bilancia:'Falsa equivalenza',girotondo:'Ragionamento circolare',uncino:'Domanda trabocchetto',dinosauro:'Appello alla tradizione'};
-const LAB={
+let LAB={
 linguaccia:['Lascia perdere l’idea e attacca com’è fatta la persona.','Il gelato al limone è il migliore.',['Per forza, con quel naso da limone!','O limone, o niente gelato.','bivio','A me piace di più il cioccolato.'],'Dovremmo leggere un libro al mese.','Senti chi parla, con quella voce da paperella!','Parla della persona invece che dell’idea?'],
 specchio:['Cerca uno sbaglio di chi parla e usalo per buttare via la sua idea.','Bisogna lavarsi i denti ogni sera.',['Ieri non l’hai fatto tu, quindi non serve.','Con quei denti storti, meglio se taci.','linguaccia','Secondo me anche al mattino.'],'Spegniamo le luci quando usciamo.','Ieri hai lasciato accesa quella del bagno, quindi non puoi dirlo.','Usa uno sbaglio di chi parla per non rispondere all’idea?'],
 paglia:['Prendi la frase, gonfiala finché diventa assurda e rispondi a quella.','Vorrei mangiare un po’ meno dolci.',['Quindi vuoi far chiudere tutte le pasticcerie!','Ieri hai mangiato tre biscotti, quindi non puoi dirlo.','specchio','Un po’ meno quanto?'],'Mi serve un’ora di silenzio per studiare.','Quindi non possiamo parlare mai più!','Mette in bocca all’altro una cosa che non ha detto?'],
@@ -642,7 +643,7 @@ uncino:['Nascondi un’accusa dentro una domanda, così ogni risposta è sbaglia
 dinosauro:['Rifiuta un’idea nuova solo perché è nuova.','E se a merenda provassimo le carote?',['A merenda si sono sempre mangiati i cracker.','Quindi vuoi abolire la merenda!','paglia','A me piacciono con la salsa.'],'Facciamo la festa in giardino?','La festa si è sempre fatta in salotto.','L’unico motivo è che si è sempre fatto così?']};
 
 /* ---------- prova finale: tre conversazioni intere. Messaggio onesto: [chi, testo, perché]. Con trucco: [chi, testo, id, [risposta buona, due sbagliate]] ---------- */
-const TALK=[
+let TALK=[
 {n:'La gita',m:[
  ['Giada','Per la gita propongo il museo della scienza.','È una proposta, chiara e gentile.'],
  ['Leo','Io preferirei il parco: c’è più spazio per correre.','Non è d’accordo, ma spiega il perché.'],
@@ -674,7 +675,7 @@ const TALK=[
 console.assert(MAIN.every(t=>LAB[t.id]&&ART[LAB[t.id][2][2]])&&TALK.every(c=>c.m.filter(m=>m[3]).length===4)&&new Set(TALK.flatMap(c=>c.m.filter(m=>m[3]).map(m=>m[2]))).size===12,'officina e prova finale');
 
 /* ---------- livello 3. TWIN: [chi, post, trucco, [chi, frase con trucco], [chi, frase onesta], perché] ---------- */
-const TWIN=[
+let TWIN=[
  ['Amina','Quale dentifricio è meglio?','famoso',['Teo','Quello verde: lo dice il mio cantante preferito.'],['Giada','Quello verde: lo dice la mia dentista.'],'La dentista conosce i denti. Il cantante conosce le canzoni.'],
  ['Samir','Ecco fatto: sette per otto fa 54.','linguaccia',['Zoe','Sbagliato: sei una frana.'],['Nina','Sbagliato: fa 56.'],'Una risposta corregge il conto, l’altra colpisce chi l’ha fatto. Dire che c’è un errore è onesto.'],
  ['Leo','Com’è la mensa nuova?','timbro',['Elia','Oggi la pasta era scotta: si mangia sempre male.'],['Amina','L’ho segnato per un mese: quindici pranzi buoni su venti.'],'Un giorno è un caso solo. Un mese di appunti comincia a essere una prova.'],
@@ -685,7 +686,7 @@ const TWIN=[
  ['Giada','Perché in corridoio si tiene la destra?','dinosauro',['Elia','Perché si è sempre fatto così.'],['Amina','Perché così non ci si scontra.'],'Una tradizione può essere ottima. Ma il motivo buono è quello che vale anche oggi.']
 ];
 /* DUO: [chi, post, chi, commento con due trucchi, i sei nomi (i primi due sono giusti), perché] */
-const DUO=[
+let DUO=[
  ['Giada','Potremmo fare merenda con la frutta.','Teo','Quindi vuoi vietare i biscotti! E lo dici tu, col naso a patata.',['paglia','linguaccia','gregge','gallo','dinosauro','fantasma'],'Prima ha inventato un divieto, poi ha attaccato il naso di Giada.'],
  ['Leo','È vero che i gatti vedono i fantasmi?','Zoe','Lo credono tutti, e anche il mio calciatore preferito ne è sicuro.',['gregge','famoso','specchio','uncino','bilancia','scivolone'],'Prima conta le persone, poi chiama un esperto di calcio. Dei gatti nessuna prova.'],
  ['Amina','Posso giocare anch’io?','Elia','Qui hanno sempre giocato solo quelli di quinta. O cresci in fretta, o guardi.',['dinosauro','bivio','ciliegina','famoso','aringa','gallo'],'«Sempre» non è un motivo, e tra crescere e guardare c’è anche giocare.'],
@@ -695,7 +696,7 @@ const DUO=[
 ];
 /* BOSS: [tua battuta prima (o ''), il Trollone, trucco, [risposta buona, accende la rissa, gli dà ragione]] */
 const BIG='Trollone',PUP='Pulce',ME='Tu';
-const BOSS=[
+let BOSS=[
  ['Vorrei una panchina in cortile, per chi a ricreazione vuole leggere.','Una panchina? Quindi vuoi vietare a tutti di correre!','paglia',['Non ho detto questo. Una panchina, e si corre come prima.','Tu non sai nemmeno leggere!','Sì, basta corse! Tutti seduti!']],
  ['','E lo chiedi tu, con quello zaino da lumaca?','linguaccia',['Lo zaino non c’entra. Che cosa non ti piace della panchina?','E tu hai la faccia da rospo!','È vero, scusa se ho parlato.']],
  ['Avevi chiesto dieci firme: eccole.','Dieci? Adesso ne servono mille!','porta',['Avevi detto dieci. Vale la regola di prima?','Sei un imbroglio ambulante!','Mille? Va bene, ci metterò due anni.']],
@@ -703,33 +704,37 @@ const BOSS=[
  ['','In questo cortile non c’è mai stata una panchina. Quindi non ci va.','dinosauro',['È vero, non c’è mai stata. Ma per quale motivo?','Hai il cervello pieno di muffa!','Ah, se non c’è mai stata…']],
  ['','Se la mettete piangerò a ogni ricreazione, e sarà colpa tua!','coccodrillo',['Mi dispiace che tu stia male. Che cosa ti preoccupa davvero?','Piangi pure, chi se ne importa!','Non piangere! Niente panchina, promesso.']]
 ];
-const TRUCE=[[PUP,'Avevo paura di non avere più spazio per giocare a palla.'],[ME,'Allora mettiamola vicino al muro, lontano dalla palla. Ti va?'],[PUP,'Sì! E ogni tanto posso leggere anch’io?']];
+let TRUCE=[[PUP,'Avevo paura di non avere più spazio per giocare a palla.'],[ME,'Allora mettiamola vicino al muro, lontano dalla palla. Ti va?'],[PUP,'Sì! E ogni tanto posso leggere anch’io?']];
 console.assert(EXP.length===6&&EXP.every(t=>LAB[t.id]&&REAL[t.id]&&ART[LAB[t.id][2][2]])&&TWIN.every(x=>by[x[2]]&&new Set([x[0],x[3][0],x[4][0]]).size===3)&&DUO.every(d=>new Set(d[4]).size===6&&d[4].every(x=>by[x]))&&BOSS.every(b=>by[b[2]]&&b[3].length===3),'livelli 2 e 3');
 
 /* ---------- stato ---------- */
-const KEY='troll1';const blank=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss,r:{...s?.r},rev:{...s?.rev}});let S=blank(),fresh='';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const KEY='troll1';const slice=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},rev:{...s?.rev},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss,misti:s?.misti,parte:s?.parte});
+// A = tutto il salvataggio (la primaria in cima, i grandi in r, g = percorso aperto), S = il percorso aperto
+const blank=s=>({...slice(s),r:slice(s?.r),g:!!s?.g});let A=blank(),S=A,G=false,fresh='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
 const pass=i=>(S.quiz[i]||0)>=4;
 const full=i=>P[i].t.every(id=>S.got[id]);
 const LVN=['','Cacciatore','Esperto','Maestro'];
-let L=1;const home=(l=L)=>l==='r'?'ragazzi':l>1?'livello-'+l:'album';
+let L=1;const home=(l=L)=>l>1?'livello-'+l:G?'ragazzi':'album';
 const isExp=id=>EXP.some(t=>t.id===id);
 const basic=P.slice(0,4);
 const allPass=()=>basic.every((_,i)=>pass(i));
 const talkOpen=()=>S.got.sapientone&&basic.every((_,i)=>S.lab[i]);
-const count=l=>l===1?[[...MAIN,by.sapientone].filter(t=>S.got[t.id]).length,13]:l===2?[EXP.filter(t=>S.got[t.id]).length,6]:[['twin','duo','boss'].filter(k=>S[k]!=null).length,3];
+const count=l=>l===1?[[...MAIN,by.sapientone].filter(t=>S.got[t.id]).length,13]:l===2?[EXP.filter(t=>S.got[t.id]).length+(G&&S.misti?1:0),G?7:6]:[['twin','duo','boss','parte'].filter(k=>S[k]!=null).length,G?4:3];
 // il passo successivo, a partire dal livello in cui ci si trova
 function next(l=L){
- const page=i=>{const id=P[i].t.find(id=>!S.got[id]);if(id)return{h:'caccia-'+id,t:Object.keys(S.got).length?'Caccia '+by[id].a:'Comincia la caccia',id};
+ const page=i=>{const id=P[i].t.find(id=>!S.got[id]);if(id)return{h:'caccia-'+id,t:G?(Object.keys(S.got).length?'Apri il prossimo caso':'Apri il primo caso'):Object.keys(S.got).length?'Caccia '+by[id].a:'Comincia la caccia',id};
   if(!pass(i))return{h:'sfida-'+(i+1),t:'Gioca la sfida: '+P[i].n};
   if(!S.lab[i])return{h:'officina-'+(i+1),t:'Entra in officina: '+P[i].n}};
  if(l<2){for(let i=0;i<4;i++){const s=page(i);if(s)return s}
-  if(!S.got.sapientone)return{h:'caccia-sapientone',t:'Scopri l’ultimo troll',id:'sapientone'};
+  if(!S.got.sapientone)return{h:'caccia-sapientone',t:G?'Apri l’ultimo caso':'Scopri l’ultimo troll',id:'sapientone'};
   const c=TALK.findIndex((_,i)=>!S.talk[i]);if(c>=0)return{h:'prova-'+(c+1),t:'Prova finale: '+TALK[c].n};
   if(!S.dip)return{h:'diploma',t:'Guarda il diploma'}}
- if(l<3)for(const i of [4,5]){const s=page(i);if(s)return s}
+ if(l<3){for(const i of [4,5]){const s=page(i);if(s)return s}
+  if(G&&!S.misti)return{h:'critica',t:'Gioca a Trucco o critica?'}}
  if(S.twin==null)return{h:'gemelli',t:'Gioca a Gemelli'};
  if(S.duo==null)return{h:'doppi',t:'Gioca a Doppio trucco'};
+ if(G&&S.parte==null)return{h:'parte',t:'Controlla la tua parte'};
  if(S.boss==null)return{h:'duello',t:'Sfida il Trollone'};
  return{h:'maestro',t:'Guarda il diploma da Maestro'};
 }
@@ -743,7 +748,7 @@ function party(){
 
 /* ---------- pezzi ---------- */
 const main=$('#main'),dlg=$('#card');
-const COL={Tu:['--color-accent-2','--color-art'],Nina:['--color-accent','--color-accent-ink'],Teo:['--color-accent-2','--color-art'],Amina:['--color-ink','--color-paper'],Leo:['--color-accent-2-deep','--color-art'],Samir:['--color-accent-deep','--color-accent-ink'],Zoe:['--color-ink','--color-paper'],Giada:['--color-accent-2','--color-art'],Elia:['--color-accent','--color-accent-ink'],[BIG]:['--color-accent','--color-accent-ink'],[PUP]:['--color-accent-2','--color-art']};
+const COL={Tu:['--color-accent-2','--color-art'],Nina:['--color-accent','--color-accent-ink'],Teo:['--color-accent-2','--color-art'],Amina:['--color-ink','--color-paper'],Leo:['--color-accent-2-deep','--color-art'],Samir:['--color-accent-deep','--color-accent-ink'],Zoe:['--color-ink','--color-paper'],Giada:['--color-accent-2','--color-art'],Elia:['--color-accent','--color-accent-ink'],[BIG]:['--color-accent','--color-accent-ink'],[PUP]:['--color-accent-2','--color-art'],Ivan:['--color-accent-2','--color-art']};
 const msg=(who,body,c='',i=-1)=>`<div class="msg ${i<0?'':'in'}" style="--i:${Math.max(0,i)};--av:var(${COL[who][0]});--avk:var(${COL[who][1]})"><span class="av" aria-hidden="true">${who===BIG?'!':who[0]}</span><div class="say ${c}"><b>${who}</b>${body}</div></div>`;
 const HEAT={1:['Calma',.12,'--color-accent-2'],2:['Si scalda',.5,'--color-accent'],3:['Pronta a scoppiare',1,'--color-accent']};
 const heat=(el,n,at)=>{const[h,v,c]=HEAT[n];el.style.setProperty('--v',at??v);el.style.setProperty('--h',`var(${c})`);$('span:last-child',el).textContent=h};
@@ -751,27 +756,29 @@ const glide=el=>el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-r
 const focusOn=(el,scroll)=>{if(!el)return;el.tabIndex=-1;el.focus({preventScroll:true});const y=el.getBoundingClientRect().top;if(scroll&&(y<0||y>innerHeight*.72))glide(el.closest('.side'))};
 
 /* ---------- album ---------- */
-const HERO={
+let HERO={
  1:['Acchiappa i troll nei commenti','Un troll è un trucco, mai una persona. Impara il suo nome vero, come si costruisce e come si smonta.',['linguaccia','paglia','coccodrillo'],'Quindi vuoi buttare via tutti i videogiochi!'],
  2:['Sei trucchi che ingannano anche i grandi','Sembrano ragionamenti veri. Guarda bene: manca una prova, o un motivo.',['ciliegina','dinosauro','uncino'],'Si è sempre fatto così!'],
  3:['Qui i trucchi si mescolano','Niente aiuti: frasi gemelle, trucchi doppi e, alla fine, il Trollone.',[],'Nessuno smonta i miei trucchi!']};
 function album(){
  const nx=next(),[h,p,trio,yell]=HERO[L],n=MAIN.filter(t=>S.got[t.id]).length;
+ const num=id=>[...MAIN,...EXP].findIndex(t=>t.id===id)+1;
  const slot=id=>{const t=by[id],g=S.got[id],foil=S.lab[P.findIndex(p=>p.t.includes(id))];
-  return `<li>${g?`<button type="button" class="slot got ${foil?'foil':''} ${fresh===id?'new':''}" data-card="${id}"><span class="pic">${st(id)}</span><span>${t.n}<small>${REAL[id]}</small></span></button>`
-   :`<a class="slot empty ${nx.id===id?'next':''}" href="#caccia-${id}" aria-label="Da trovare: ${t.n}"><span class="pic">${art(id)}</span><span>${t.n}</span></a>`}</li>`};
+  return `<li>${g?`<button type="button" class="slot got ${foil?'foil':''} ${fresh===id?'new':''}" data-card="${id}"><span class="pic">${st(id)}</span><span>${G?REAL[id]:t.n}<small>${G?t.n:REAL[id]}</small></span></button>`
+   :`<a class="slot empty ${nx.id===id?'next':''}" href="#caccia-${id}" aria-label="${G?`Caso ${num(id)}, da aprire`:`Da trovare: ${t.n}`}"><span class="pic">${art(id)}</span><span>${G?`Caso ${num(id)}`:t.n}</span></a>`}</li>`};
  const page=i=>{const p=P[i];return `<section class="page"><h2>${p.n}</h2><ul class="slots">${p.t.map(slot).join('')}</ul>
   ${full(i)?`<div class="row"><a class="btn" href="#sfida-${i+1}">Sfida${i in S.quiz?`, ${S.quiz[i]} su 5`:''}</a>${pass(i)?`<a class="btn" href="#officina-${i+1}">Officina${S.lab[i]?', fatta':''}</a>`:'<span class="soft">Con 4 su 5 apri l’officina.</span>'}</div>${pass(i)&&!S.lab[i]?'<p class="soft">Finita l’officina, queste figurine diventano brillanti.</p>':''}`
-   :`<p class="soft">Trova i tre troll per aprire la sfida.</p>`}</section>`};
+   :`<p class="soft">${G?'Risolvi i tre casi':'Trova i tre troll'} per aprire la sfida.</p>`}</section>`};
  const body={
  1:()=>`${[0,1,2,3].map(page).join('')}
  <section class="page last">${S.got.sapientone?`<span class="st got">${art('sapientone')}</span><div class="stack"><h2>Sapientone</h2><p>L’ultimo troll vive nella testa di chi li sa riconoscere tutti.</p><div class="row"><button type="button" class="btn" data-card="sapientone">Guarda la figurina</button></div></div>`
-  :`<span class="st shut">${art('sapientone')}</span><div class="stack"><h2>L’ultimo troll</h2><p>${allPass()?'È il più difficile da vedere, perché si nasconde in chi gioca.':'Si mostra solo a chi supera tutte e quattro le sfide, con almeno 4 risposte giuste su 5.'}</p>${allPass()?'<a class="btn" href="#caccia-sapientone">Cercalo</a>':''}</div>`}</section>
+  :`<span class="st shut">${art('sapientone')}</span><div class="stack"><h2>${G?'L’ultimo caso':'L’ultimo troll'}</h2><p>${allPass()?'È il più difficile da vedere, perché si nasconde in chi gioca.':'Si mostra solo a chi supera tutte e quattro le sfide, con almeno 4 risposte giuste su 5.'}</p>${allPass()?'<a class="btn" href="#caccia-sapientone">Cercalo</a>':''}</div>`}</section>
  <section class="page exam"><div class="stack"><h2>La prova finale</h2><p>Tre conversazioni intere, dodici trucchi nascosti. Trovali, di’ il nome vero e rispondi.</p>${talkOpen()?'':'<p class="soft">Si apre con le quattro officine e il Sapientone.</p>'}</div>
   ${talkOpen()?`<div class="opts">${TALK.map((c,i)=>`<a class="opt" href="#prova-${i+1}">${c.n}${S.talk[i]?`<span class="soft">Trovati ${S.talk[i].t}, nomi ${S.talk[i].n}, risposte ${S.talk[i].r} su 4</span>`:''}</a>`).join('')}${TALK.every((_,i)=>S.talk[i])?'<a class="btn" href="#diploma">Guarda il diploma</a>':''}</div>`:''}</section>`,
- 2:()=>page(4)+page(5),
+ 2:()=>page(4)+page(5)+(G?`<section class="page exam"><div class="stack"><h2>Trucco o critica?</h2><p>Dieci commenti. Alcuni sono duri ma corretti: accusarli a vuoto è un errore.</p></div><div class="stack"><a class="btn" href="#critica">${S.misti?'Rigioca':'Gioca'}</a></div></section>`:''),
  3:()=>`<section class="page trial"><div class="duet" aria-hidden="true">${st('nessuno')}${st('linguaccia')}</div><div class="stack"><h2>Gemelli</h2><p>Due risposte quasi uguali: una è onesta, l’altra è un trucco.</p><a class="btn" href="#gemelli">${S.twin==null?'Gioca':`Rigioca, ${S.twin} su 8`}</a></div></section>
  <section class="page trial"><div class="duet over" aria-hidden="true">${st('gallo')}${st('aringa')}</div><div class="stack"><h2>Doppio trucco</h2><p>Un commento solo, due troll dentro. Trovali tutti e due.</p><a class="btn" href="#doppi">${S.duo==null?'Gioca':`Rigioca, ${S.duo} su 12`}</a></div></section>
+ ${G?`<section class="page exam"><div class="stack"><h2>I trucchi della tua parte</h2><p>Quelli degli altri si vedono subito. Qui tutti ti danno ragione: quali motivi reggono davvero?</p></div><div class="stack"><a class="btn" href="#parte">${S.parte==null?'Scegli da che parte stai':`Rigioca, ${S.parte} su 5`}</a></div></section>`:''}
  <section class="page exam duelcard"><div class="stack"><h2>Il duello</h2><p>Il Trollone cambia trucco a ogni messaggio. Smontali uno per uno e scopri chi c’è sotto.</p>${duelOpen()?`<a class="btn ${S.boss==null?'go':''}" href="#duello">${S.boss==null?'Sfida il Trollone':'Rifai il duello'}</a>`:'<p class="soft">Si apre dopo Gemelli e Doppio trucco.</p>'}${S.boss==null?'':'<a class="btn" href="#maestro">Diploma da Maestro</a>'}</div><div class="scene solo ${S.boss==null?'':'free'}" aria-hidden="true"><span class="st">${bossArt()}</span></div></section>`};
  main.innerHTML=`<div class="wrap">${who()}
  <nav class="levels" aria-label="Livelli">${[1,2,3].map(l=>{const[a,b]=count(l);return `<a class="lv${l}" href="#${home(l)}" ${l===L?'aria-current="page"':''}><b>${l}</b><span>${LVN[l]}<small>${a} su ${b}</small></span></a>`}).join('')}</nav>
@@ -803,7 +810,7 @@ const mark=n=>$$('.steps li').forEach((l,i)=>{l.className=i<n?'ok':i===n?'on':''
 /* ---------- caccia: trova, smonta, attacca ---------- */
 function hunt(id){
  const t=by[id],[pw,pt]=t.post;
- main.innerHTML=`<div class="wrap"><ol class="steps" aria-label="Passi della caccia"><li>Trova</li><li>Smonta</li><li>Attacca</li></ol>
+ main.innerHTML=`<div class="wrap"><ol class="steps" aria-label="Passi della caccia">${(G?['Trova','Spiega','Rispondi','Dai il nome']:['Trova','Smonta','Attacca']).map(x=>`<li>${x}</li>`).join('')}</ol>
  <div class="hunt"><section class="chat" aria-label="Chat"><p class="where">${t.where}</p>${msg(pw,pt)}
   ${msg(t.who,`<div class="segs">${t.segs.map((s,i)=>`<button type="button" class="seg" data-s="${i}">${s}</button>`).join('')}</div>`)}
   <div id="more" class="chat" aria-live="polite"></div>
@@ -811,12 +818,20 @@ function hunt(id){
  <section class="side"><div class="stack" id="side"></div></section></div></div>`;
  const side=$('#side'),more=$('#more'),H=$('.heat'),step=mark;
  heat(H,2);step(0);
- side.innerHTML=`<h1 style="font-size:var(--text-section)">Dove scatta il trucco?</h1><p>${t.who} ha scritto tre frasi. Due sono oneste. Tocca quella dove si nasconde il troll.</p><p class="hint" id="hint" aria-live="polite"></p>`;
+ side.innerHTML=`<h1 style="font-size:var(--text-section)">Dove scatta il trucco?</h1><p>${G?`Il commento di ${t.who} sembra ragionevole, e in buona parte lo è. Una frase sola non regge: toccala.`:`${t.who} ha scritto tre frasi. Due sono oneste. Tocca quella dove si nasconde il troll.`}</p><p class="hint" id="hint" aria-live="polite"></p>`;
  $$('.seg').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;
-  if(i!==t.bad){b.disabled=true;b.classList.add('fine');$('#hint').textContent=t.hints[i];return}
+  if(i!==t.bad){b.disabled=true;b.classList.add('fine');const h=$('#hint');h.textContent=t.hints[i];h.scrollIntoView({block:'nearest'});return}
   $$('.seg').forEach(x=>x.disabled=true);b.classList.add('trick');
+  if(G)return explain();
   b.closest('.say').insertAdjacentHTML('beforeend',`<span class="peek">${st(id)}</span>`);
   reveal()});
+ const explain=()=>{step(1);
+  side.innerHTML=`<h2>Trovata. Perché non regge?</h2><div class="opts">${shuffle([0,1,2]).map(i=>`<button type="button" class="opt" data-w="${i}">${t.spiega[i][0]}</button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div>`;
+  $$('.opt',side).forEach(b=>b.onclick=()=>{const w=+b.dataset.w;b.disabled=true;
+   if(w){b.classList.add('no');$('#why').innerHTML=`<p>${t.spiega[w][1]}</p>`;$('#why').scrollIntoView({block:'nearest'});return}
+   $$('.opt',side).forEach(x=>x.disabled=true);b.classList.add('yes');
+   $('#why').innerHTML=`<p>${t.spiega[0][1]}</p><button type="button" class="btn go">${id==='sapientone'?'Adesso rispondi tu':`Aiuta ${pw} a rispondere`}</button>`;tap($('#why .btn'),()=>{step(2);reply()})});
+  focusOn($('h2',side),true)};
  const reveal=()=>{step(1);
   side.innerHTML=`${st(id)}<h2>È ${t.a}!</h2><p>Nome vero: <strong>${t.k}</strong>.</p><dl class="swap"><div><dt>${t.swap[0]}</dt><dd>${t.swap[1]}</dd></div><div><dt>${t.swap[2]}</dt><dd>${t.swap[3]}</dd></div></dl><p>${t.why}</p><button type="button" class="btn go">Aiuta ${pw} a rispondere</button>`;
   $('.btn',side).onclick=()=>reply();focusOn($('h2',side),true)};
@@ -826,10 +841,10 @@ function hunt(id){
   $$('.opt',side).forEach(b=>b.onclick=()=>verdict(+b.dataset.r));focusOn($('h2',side),true)};
  const verdict=i=>{const[txt,k,why,w2,t2]=order[i],ok=k==='ok',me=id==='sapientone'?'Tu':pw;
   more.innerHTML=msg(me,txt,ok?'cool':'',0)+msg(w2,t2,k==='fuoco'?'hot':'',1);heat(H,ok?1:k==='fuoco'?3:2);
-  if(ok){step(2);S.got[id]=1;seen(id,1);
-   side.innerHTML=`<div class="torn">${st(id)}${st(id)}</div><h2>Troll smontato!</h2><p>${why}</p><p class="ready">Frase pronta, da tenere in tasca <q>${t.say}</q></p><div id="name" class="stack" style="width:100%"><h3>Scrivi l’etichetta: qual è il suo nome vero?</h3><div class="opts">${names(id,3)}</div></div>`;
-   $$('#name .opt').forEach(b=>b.onclick=()=>{if(b.dataset.o!==id){b.disabled=true;b.classList.add('no');seen(id,0);return}
-    $('#name').innerHTML=`<p><strong>${REAL[id]}.</strong> Etichetta giusta!</p><button type="button" class="btn go">Attacca la figurina</button>`;tap($('#name .btn'),()=>{fresh=id;location.hash=home()})})}
+  if(ok){step(G?3:2);S.got[id]=1;seen(id,1);
+   side.innerHTML=`<div class="torn">${st(id)}${st(id)}</div><h2>${G?'Smontato. Ma che cos’era?':'Troll smontato!'}</h2><p>${why}</p><p class="ready">Frase pronta, da tenere in tasca <q>${t.say}</q></p><div id="name" class="stack" style="width:100%"><h3>${G?'Ora dagli un nome':'Scrivi l’etichetta: qual è il suo nome vero?'}</h3><div class="opts">${names(id,G?4:3)}</div><p class="hint" aria-live="polite"></p></div>`;
+   $$('#name .opt').forEach(b=>b.onclick=()=>{if(b.dataset.o!==id){b.disabled=true;b.classList.add('no');seen(id,0);if(G)$('#name .hint').textContent=`${REAL[b.dataset.o]} è un’altra cosa. ${by[b.dataset.o].tell}`;return}
+    $('#name').innerHTML=`<p><strong>${REAL[id]}.</strong> ${G?t.why:'Etichetta giusta!'}</p><button type="button" class="btn go">Attacca la figurina</button>`;tap($('#name .btn'),()=>{fresh=id;location.hash=home()})})}
   else{bad.add(i);
    side.innerHTML=`<h2>${k==='fuoco'?'La chat prende fuoco.':'Il troll se la ride.'}</h2><p>${why}</p><button type="button" class="btn go">Prova un’altra risposta</button>`;
    $('.btn',side).onclick=reply}
@@ -853,15 +868,15 @@ function quiz(p){
  main.innerHTML=`<div class="wrap"><div id="q"></div></div>`;const box=$('#q');
  const ask=()=>{const[w1,a,w2,b,ans,why,op]=D.q[k],o=op||[...D.t,'nessuno'];
   box.innerHTML=`<div class="hunt"><section class="chat" aria-label="Chat"><p class="where">Sfida ${D.n}, commento ${k+1} di 5</p>${msg(w1,a,'',0)}${msg(w2,b,'',1)}</section>
-  <section class="side"><div class="stack"><h1 style="font-size:var(--text-section)">Che troll c’è nel commento di ${w2}?</h1><p>Attenzione: a volte non c’è nessun troll.</p>
-  <div class="opts quad">${o.map(x=>`<button type="button" class="opt" data-o="${x}">${art(x)}<span>${x==='nessuno'?'Nessun troll':by[x].n+`<small>${REAL[x]}</small>`}</span></button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div></div></section></div>`;
+  <section class="side"><div class="stack"><h1 style="font-size:var(--text-section)">Che ${G?'trucco':'troll'} c’è nel commento di ${w2}?</h1><p>Attenzione: a volte non c’è nessun ${G?'trucco':'troll'}.</p>
+  <div class="opts quad">${o.map(x=>`<button type="button" class="opt" data-o="${x}">${art(x)}<span>${x==='nessuno'?onesto():G?`${REAL[x]}<small>${by[x].n}</small>`:by[x].n+`<small>${REAL[x]}</small>`}</span></button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div></div></section></div>`;
   $$('.opt',box).forEach(b=>b.onclick=()=>{const good=b.dataset.o===ans;ok+=good;if(ans==='nessuno')vuoto+=!good;else seen(ans,good);
    $$('.opt',box).forEach(x=>{x.disabled=true;if(x.dataset.o===ans)x.classList.add('yes')});if(!good)b.classList.add('no');
-   $('#why').innerHTML=`<p><strong>${good?'Giusto!':ans==='nessuno'?'Qui non c’era nessun troll.':'Era '+by[ans].a+', cioè '+REAL[ans].toLowerCase()+'.'}</strong> ${why}</p><button type="button" class="btn go">${k<4?'Prossimo commento':'Vedi il risultato'}</button>`;
+   $('#why').innerHTML=`<p><strong>${good?'Giusto!':ans==='nessuno'?`Qui non c’era nessun ${G?'trucco':'troll'}.`:'Era '+by[ans].a+', cioè '+REAL[ans].toLowerCase()+'.'}</strong> ${why}</p><button type="button" class="btn go">${k<4?'Prossimo commento':'Vedi il risultato'}</button>`;
    const n=$('#why .btn');n.onclick=()=>{k++;k<5?ask():end()};n.focus({preventScroll:true});n.scrollIntoView({block:'nearest'})});
   scrollTo(0,0);focusOn($('h1',box))};
  const end=()=>{S.quiz[p]=Math.max(S.quiz[p]||0,ok);save();
-  finish(box,ok,5,ok>=4,ok>=4?'Sfida superata!':'Ci sei quasi.',vuoto?'Hai accusato un messaggio onesto. Prima di dire «troll», cerca se c’è un motivo vero.'+(ok>=4?'':' Servono 4 risposte giuste.'):ok>=4?'Hai riconosciuto i trucchi, e anche chi parlava onestamente.':'Servono 4 risposte giuste. Guarda di nuovo le figurine, poi riprova.',D.t,()=>quiz(p))};
+  finish(box,ok,5,ok>=4,ok>=4?'Sfida superata!':'Ci sei quasi.',vuoto?'Hai accusato un messaggio onesto. Prima di accusare, cerca se c’è un motivo vero.'+(ok>=4?'':' Servono 4 risposte giuste.'):ok>=4?'Hai riconosciuto i trucchi, e anche chi parlava onestamente.':'Servono 4 risposte giuste. Guarda di nuovo le figurine, poi riprova.',D.t,()=>quiz(p))};
  ask();return $('h1',box);
 }
 
@@ -875,18 +890,18 @@ function lab(p){
   $$('.opt',box).forEach(b=>b.onclick=()=>{const x=b.dataset.o;
    if(x!==id){b.disabled=true;b.classList.add('no');$('#why').innerHTML=`<p>${x?`È un trucco, ma un altro: <strong>${REAL[x].toLowerCase()}</strong>.`:'Questa è una risposta onesta: qui serve un trucco.'} Riprova.</p>`;return}
    $$('.opt',box).forEach(o=>o.disabled=true);b.classList.add('yes');
-   $('#why').innerHTML='<p><strong>Trucco riuscito!</strong> Adesso inventane uno tu.</p><button type="button" class="btn go">Scrivi il tuo</button>';tap($('#why .btn'),()=>write(''))});
+   $('#why').innerHTML=`<p><strong>Trucco riuscito!</strong> ${G?'Adesso il contrario: toglilo da un commento.':'Adesso inventane uno tu.'}</p><button type="button" class="btn go">${G?'Ripulisci un commento':'Scrivi il tuo'}</button>`;tap($('#why .btn'),()=>write(''))});
   focusOn($('h1',box))};
- const write=v=>{const id=ids[k],[how,,,idea]=LAB[id];
-  frame(msg('Nina',idea),`<h1 style="font-size:var(--text-section)">Scrivi tu: ${REAL[id]}</h1><p><strong>La ricetta.</strong> ${how}</p><form class="stack" style="width:100%"><label for="mine">Rispondi a Nina con questo trucco</label><textarea id="mine" name="mine" rows="3" maxlength="160" autocomplete="off" aria-describedby="err"></textarea><p class="hint" id="err" aria-live="polite"></p><button class="btn go">Controlla la ricetta</button></form>`);
+ const write=v=>{const id=ids[k],[how,,,idea,brutto]=LAB[id];
+  frame(msg('Nina',idea)+(G?msg('Leo',brutto,'hot'):''),`<h1 style="font-size:var(--text-section)">${G?'Togli il trucco':'Scrivi tu'}: ${REAL[id]}</h1><p>${G?'Leo ha anche un motivo vero, ma il trucco lo copre. Riscrivi il suo commento e tieni solo il motivo.':`<strong>La ricetta.</strong> ${how}`}</p><form class="stack" style="width:100%"><label for="mine">${G?'Il commento di Leo, senza trucco':'Rispondi a Nina con questo trucco'}</label><textarea id="mine" name="mine" rows="${G?4:3}" maxlength="${G?300:160}" autocomplete="off" aria-describedby="err"></textarea><p class="hint" id="err" aria-live="polite"></p><button class="btn go">${G?'Confronta':'Controlla la ricetta'}</button></form>`);
   const a=$('#mine');a.value=v;
-  $('form',box).onsubmit=e=>{e.preventDefault();const t=a.value.trim();if(t.length<8){$('#err').textContent='Scrivi almeno una frase breve.';a.focus();return}check(t)};focusOn($('h1',box))};
+  $('form',box).onsubmit=e=>{e.preventDefault();const t=a.value.trim();if(t.length<(G?20:8)){$('#err').textContent=G?'Serve almeno una frase intera, con il motivo di Leo.':'Scrivi almeno una frase breve.';a.focus();return}check(t)};focusOn($('h1',box))};
  // shortcut: la frase scritta la giudica il bambino con la domanda di controllo; per un giudizio automatico serve un modello linguistico
- const check=v=>{const id=ids[k],[,,,idea,ex,ask]=LAB[id];
-  frame(msg('Nina',idea)+msg('Tu','<span id="own"></span>','hot'),`<h1 style="font-size:var(--text-section)">Controlla il tuo trucco</h1><p class="big">${ask}</p><p>Un esempio: «${ex}»</p><p class="ready">E se lo dicessero a te? Si smonta così: <q>${by[id].say}</q></p><div class="row"><button type="button" class="btn go">Sì, funziona</button><button type="button" class="btn" id="redo">No, lo riscrivo</button></div>`);
+ const check=v=>{const id=ids[k],[idea,ex,ask]=LAB[id].slice(3).filter((_,i)=>!G||i!==1);
+  frame(msg('Nina',idea)+msg('Tu','<span id="own"></span>',G?'cool':'hot'),`<h1 style="font-size:var(--text-section)">${G?'Il trucco è sparito?':'Controlla il tuo trucco'}</h1><p class="big">${ask}</p><p>${G?'Una versione possibile':'Un esempio'}: «${ex}»</p><p class="ready">E se ${G?'il trucco lo usano con':'lo dicessero a'} te? Si smonta così: <q>${by[id].say}</q></p><div class="row"><button type="button" class="btn go">Sì, funziona</button><button type="button" class="btn" id="redo">No, lo riscrivo</button></div>`);
   $('#own').textContent=v;$('#redo').onclick=()=>write(v);$('.btn.go',box).onclick=()=>{k++;k<3?pick():end()};focusOn($('h1',box))};
  const end=()=>{S.lab[p]=1;save();party();const nx=next();
-  box.innerHTML=`<div class="open"><div class="stack"><h1>Tre trucchi costruiti</h1><p class="big">Ora sai come sono fatti dentro. In officina si fa per gioco: nelle chat vere questi trucchi si smontano e basta.</p><div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><a class="btn" href="#${home()}">Torna all’album</a></div></div><div class="scene" aria-hidden="true">${ids.map(x=>st(x)).join('')}</div></div>`;scrollTo(0,0);focusOn($('h1',box))};
+  box.innerHTML=`<div class="open"><div class="stack"><h1>${G?'Tre trucchi montati e tolti':'Tre trucchi costruiti'}</h1><p class="big">${G?'Spesso sotto un trucco c’è un motivo che si poteva dire bene. Cercalo anche nei commenti degli altri.':'Ora sai come sono fatti dentro. In officina si fa per gioco: nelle chat vere questi trucchi si smontano e basta.'}</p><div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><a class="btn" href="#${home()}">Torna all’album</a></div></div><div class="scene" aria-hidden="true">${ids.map(x=>st(x)).join('')}</div></div>`;scrollTo(0,0);focusOn($('h1',box))};
  pick();return $('h1',box);
 }
 
@@ -988,11 +1003,11 @@ function duel(){
   side.innerHTML=`<h2>${k<n?'Un pezzo in meno!':'Non resta nessun trucco.'}</h2><p>${by[id].move}</p><button type="button" class="btn go">${k<n?'Prossimo trucco':'Guarda chi c’è sotto'}</button>`;
   tap($('.btn',side),()=>{scrollTo(0,0);k<n?round():end()});scrollTo(0,0)}; // in cima: si deve vedere il pezzo che cade
  const boom=()=>{chat.innerHTML=msg(BIG,'Ahah! Adesso litigano tutti!','hot',0);
-  side.innerHTML='<h2>La chat è esplosa.</h2><p>Capita a tutti. Respira, rileggi il messaggio e chiediti se parla della panchina o di altro.</p><button type="button" class="btn go">Ricomincia il duello</button>';
+  side.innerHTML=`<h2>La chat è esplosa.</h2><p>Capita a tutti. Respira, rileggi il messaggio e chiediti se parla ${STORIA[0]} o di altro.</p><button type="button" class="btn go">Ricomincia il duello</button>`;
   tap($('.btn',side),()=>focusOn(duel()))};
  const end=()=>{S.boss=S.boss==null?slips:Math.min(S.boss,slips);save();party();
   chat.innerHTML=TRUCE.map(([w,t],i)=>msg(w,t,w===ME?'cool':'',i)).join('');
-  side.innerHTML=`<h2>Sotto il Trollone c’era Pulce</h2><p class="big">Spesso dietro un trucco c’è qualcuno che ha paura di non essere ascoltato.</p><p>Smonta il trucco, poi ascolta la persona: è la mossa dei maestri.</p><a class="btn go" href="#maestro">Prendi il diploma da Maestro</a>`;
+  side.innerHTML=`<h2>Sotto il Trollone c’era ${STORIA[1]}</h2><p class="big">Spesso dietro un trucco c’è qualcuno che ha paura di non essere ascoltato.</p><p>Smonta il trucco, poi ascolta la persona: è la mossa dei maestri.</p><a class="btn go" href="#maestro">Prendi il diploma da Maestro</a>`;
   focusOn($('h2',side))};
  warm();round();scrollTo(0,0);return $('h1',side);
 }
@@ -1004,49 +1019,270 @@ function master(){
  if(ok)party();scrollTo(0,0);return $('h1',main);
 }
 
-/* ---------- percorso ragazzi (medie e superiori): trova, spiega, riscrivi ---------- */
-/* CASI: idea = che cosa fa il trucco; segs = frasi del commento; no = perché le altre frasi sono oneste; why = [spiegazione, replica], la prima è giusta; fair = riscrittura onesta */
+/* ---------- percorso medie e superiori: stessi giochi, testi propri. CASI: segs = frasi del commento; no = perché le altre sono oneste; spiega = [spiegazione, replica], la prima è giusta; rep come nei troll della primaria. Il nome del trucco non compare mai prima dell’ultimo passo ---------- */
 const CASI={
-linguaccia:{idea:'Colpisce chi parla invece di quello che dice.',where:'Commenti sotto il video di una partita',
+linguaccia:{where:'Commenti sotto il video di una partita',
  post:['Giada','Tre giornate di squalifica sono giuste: il fallo era da dietro e la palla era lontana.'],who:'Elia',
  segs:['Ho rivisto l’azione due volte.','Il contatto c’è, su questo hai ragione.','La palla però era a un metro, non così lontana.','E comunque da come ne parli si capisce che una partita vera non l’hai mai giocata.','Per falli così di solito danno una giornata, quindi tre mi sembrano troppe.'],bad:3,
  no:['Dice come si è fatto un’idea. Nessun trucco.','Qui le dà ragione su un punto. È il contrario di un trucco.','Contesta un fatto, e basta rivedere il video per controllare.','','Non è d’accordo, ma porta un confronto che si può verificare.'],
- why:[['Anche chi non ha mai giocato può vedere se un fallo è da dietro. La frase non dice niente sull’azione.','Esatto. Se togli quella frase, sulla squalifica non si perde nessuna informazione.'],
+ spiega:[['Anche chi non ha mai giocato può vedere se un fallo è da dietro. La frase non dice niente sull’azione.','Esatto. Se togli quella frase, sulla squalifica non si perde nessuna informazione.'],
   ['È una frase maleducata, e chi è maleducato ha torto.','Il tono non decide chi ha ragione: si può essere sgarbati e avere ragione. Il difetto è un altro.'],
   ['Elia non può sapere se Giada ha mai giocato.','E se lo sapesse? Anche se fosse vero, il fallo resterebbe uguale. Cerca un difetto che vale comunque.']],
- fair:'Il contatto c’è, ma la palla era vicina e per falli così di solito danno una giornata. Per questo tre mi sembrano troppe.',
- ask:'La tua versione parla solo dell’azione, e tiene il motivo più forte di Elia?',say:'Mettiamo che non abbia mai giocato. Il fallo era da dietro o no?'},
-specchio:{idea:'Usa quello che hai fatto tu per scartare quello che proponi.',where:'Gruppo di classe',
+ rep:[['Mettiamo che non abbia mai giocato. Il fallo era da dietro o no?','ok','Giada non difende sé stessa: riporta Elia sull’azione. Non c’è più niente a cui attaccarsi.','Elia','Da dietro sì. Discuto solo le tre giornate.'],
+  ['Gioco da sei anni, informati prima di parlare.','ride','Adesso si discute del curriculum di Giada. È proprio dove voleva portarla la frase.','Elia','Sei anni in panchina?'],
+  ['Parla quello che piange a ogni fischio.','fuoco','Ha risposto con lo stesso trucco. Della squalifica non si parla più.','Elia','Ecco, finiti gli argomenti.']],
+ why:'Sposta l’attenzione da quello che dici a come sei. Il tuo argomento resta lì, senza risposta.',say:'Mettiamo che sia vero. Il punto che ho detto regge o no?'},
+specchio:{where:'Gruppo di classe',
  post:['Samir','Nel gruppo dei compiti basta audio, per favore. Ogni volta ci metto dieci minuti a trovare una pagina.'],who:'Zoe',
  segs:['Capisco, succede anche a me.','Alcuni audio però servono, per esempio quando si spiega un esercizio.','Il più lungo della settimana, quattro minuti, è tuo.','Finché li mandi anche tu, questa proposta non sta in piedi.','Al limite scriviamo il numero di pagina sotto ogni audio.'],bad:3,
  no:['Riconosce il problema. Nessun trucco.','Fa un’obiezione sulla proposta, con un esempio.','Ci sei vicino, ma questo è solo un fatto e può essere vero. Il salto arriva quando diventa un motivo per dire no.','','È una controproposta, e anche utile.'],
- why:[['Se la proposta è buona, resta buona anche se Samir è il primo a non seguirla.','Esatto. Samir può essere incoerente e avere ragione nello stesso momento.'],
+ spiega:[['Se la proposta è buona, resta buona anche se Samir è il primo a non seguirla.','Esatto. Samir può essere incoerente e avere ragione nello stesso momento.'],
   ['Non è vero che l’audio più lungo è di Samir.','Potrebbe essere verissimo. Il problema è che cosa Zoe ne ricava.'],
   ['Non si può mai parlare di chi fa una proposta.','A volte si può: se chi consiglia un prodotto è pagato per farlo, saperlo conta. Qui invece l’audio di Samir non rende la regola peggiore.']],
- fair:'Gli audio che spiegano un esercizio servono. Teniamoli, ma scriviamo sotto il numero di pagina, così si ritrova tutto.',
- ask:'La tua versione giudica la proposta, senza usare l’audio di Samir?',say:'Hai ragione, l’ho fatto anch’io. La proposta in sé ti convince?'},
-paglia:{idea:'Cambia la tua frase in una più facile da attaccare.',where:'Commenti sul giornalino della scuola',
+ rep:[['Non è vero, il mio durava due minuti.','ride','Si finisce a misurare gli audio di Samir, e la proposta sparisce.','Zoe','Quattro. Ho controllato.'],
+  ['Vero, quello era mio e vale anche per me. La proposta in sé ti convince?','ok','Ammettere toglie forza all’accusa. Resta solo la domanda che conta.','Zoe','Sì, se salviamo gli audio che spiegano gli esercizi.'],
+  ['E tu che mandi trenta adesivi al giorno?','fuoco','Accusa contro accusa: si può andare avanti fino a giugno.','Zoe','Almeno gli adesivi non li devo ascoltare.']],
+ why:'Usa una tua incoerenza per scartare l’idea. Ma un’idea può essere giusta anche se chi la propone non la segue.',say:'Hai ragione, l’ho fatto anch’io. La proposta in sé ti convince?'},
+paglia:{where:'Commenti sul giornalino della scuola',
  post:['Amina','Durante le verifiche i telefoni dovrebbero stare spenti, nello zaino.'],who:'Leo',
  segs:['Sono d’accordo che chi copia rovina il lavoro di tutti.','C’è chi lo tiene acceso perché aspetta una chiamata da casa.','E poi non capisco perché la scuola debba vietare la tecnologia, quando fuori la usano tutti.','L’anno scorso un mio compagno ha dovuto spiegare i suoi motivi davanti alla classe.','Metterli sulla cattedra in silenzioso secondo me basterebbe.'],bad:2,
  no:['Parte da un punto in comune. Nessun trucco.','È un caso concreto, e riguarda proprio i telefoni spenti.','','È un esempio di un effetto della regola. Uno solo, ma pertinente.','È un’alternativa precisa, che si può discutere.'],
- why:[['Amina parla di telefoni e di verifiche. Il divieto di tecnologia lo ha aggiunto Leo, ed è più facile da criticare.','Esatto. Per accorgertene rileggi sempre la frase di partenza.'],
-  ['Non è vero che fuori la tecnologia la usano tutti.','Attenzione: se discuti su quel «tutti» stai già difendendo una cosa che Amina non ha detto. Il fantoccio funziona così.'],
+ spiega:[['Amina parla di telefoni e di verifiche. Il divieto di tecnologia lo ha aggiunto Leo, ed è più facile da criticare.','Esatto. Per accorgertene rileggi sempre la frase di partenza.'],
+  ['Non è vero che fuori la tecnologia la usano tutti.','Attenzione: se discuti su quel «tutti» stai già difendendo una cosa che Amina non ha detto.'],
   ['È un’esagerazione, ed esagerare è sempre scorretto.','Per scherzo si può, se si capisce che è uno scherzo. Qui l’esagerazione prende il posto della frase vera.']],
- fair:'Lontani sì, spenti no: chi aspetta una chiamata da casa deve poterla ricevere. Li mettiamo in silenzioso sulla cattedra?',
- ask:'La tua versione risponde a quello che Amina ha scritto davvero?',say:'Non ho detto questo. Ho detto: durante le verifiche.'}};
-const TRE=Object.keys(CASI);
-/* MISTI: [chi, post, chi, commento, trucco o 'nessuno', perché] */
-const MISTI=[
- ['Nina','La seconda stagione è peggio: i personaggi cambiano carattere senza motivo.','Teo','Lo dici perché ti piace fare quella a cui non va mai bene niente.','linguaccia','Spiega il giudizio di Nina con il suo carattere. Sui personaggi non dice niente.'],
- ['Leo','Questi auricolari sono i migliori sotto i cinquanta euro, prendeteli.','Amina','Nel video c’è scritto che ti hanno pagato per provarli. Hai un confronto con altri modelli?','nessuno','Parla di Leo, ma è pertinente: chi è pagato può avere un motivo per esagerare. E Amina chiede una prova, non scarta il consiglio.'],
- ['Zoe','In mensa vorrei un giorno a settimana senza carne.','Samir','Decidere che cosa devono mangiare gli altri per tutta la vita non mi sembra giusto.','paglia','Un giorno in mensa è diventato «tutta la vita».'],
- ['Giada','Stare sui video fino all’una rovina il sonno.','Elia','Detto da una che ieri alle due era online.','specchio','Può essere vero, ma il sonno si rovina lo stesso, anche a Giada.'],
- ['Samir','Ho fatto il conto: la gita costa 40 euro a testa.','Nina','È sbagliato, hai contato il pullman due volte. Rileggi prima di mandare.','nessuno','È una risposta secca, ma dice dov’è l’errore. Brusco non vuol dire scorretto.'],
- ['Teo','Il capitano dovremmo votarlo noi, non sceglierlo l’allenatore.','Zoe','Quindi per te l’allenatore è inutile. Complimenti per il rispetto.','paglia','Teo parla di una decisione sola. Che l’allenatore sia inutile lo ha scritto Zoe.'],
- ['Amina','Quella notizia è falsa: la foto è di dieci anni fa.','Leo','L’anno scorso hai condiviso una bufala anche tu, e adesso ci fai lezione?','specchio','La bufala di un anno fa non cambia la data di questa foto.'],
- ['Elia','Il pezzo nuovo è copiato da una canzone degli anni Ottanta.','Giada','Le ho ascoltate di fila: il ritmo è quasi uguale, la melodia no. «Copiato» per me è troppo.','nessuno','Contesta l’accusa con un confronto che chiunque può rifare.'],
- ['Nina','Per me la protagonista non doveva perdonarlo.','Samir','Si vede che non hai mai avuto una storia.','linguaccia','La vita di Nina non c’entra con la scelta della protagonista.'],
- ['Zoe','Ho tolto gli zuccheri e mi è passato il mal di testa: fatelo tutti.','Leo','Sono contento per te, ma è un caso solo. Prima di consigliarlo a tutti sentirei un medico.','nessuno','Riconosce quello che è successo a Zoe e indica il limite: un caso solo.']];
+ rep:[['La tecnologia fa male, e poi a scuola si stava benissimo anche senza.','ride','Amina sta difendendo un’idea che non è la sua. Ed è molto più difficile da difendere.','Leo','Allora torniamo alle candele.'],
+  ['Hai letto quello che ho scritto o commenti a caso?','fuoco','La domanda si può anche capire, ma così la discussione diventa su Leo.','Leo','So leggere benissimo, grazie.'],
+  ['Vietare la tecnologia non l’ho scritto. Ho scritto: durante le verifiche. Su quello che dici?','ok','Amina ripete la frase vera e chiede una risposta a quella.','Leo','Durante le verifiche ci sto, ma in silenzioso sulla cattedra.']],
+ why:'Cambia la tua frase in una più facile da attaccare, poi attacca quella.',say:'Non ho detto questo. Ho detto: durante le verifiche.'},
+bivio:{where:'Gruppo del laboratorio di teatro',
+ post:['Giada','Alle prove del venerdì arrivo mezz’ora dopo: l’allenamento finisce alle cinque.'],who:'Elia',
+ segs:['Il venerdì proviamo le scene di gruppo, senza di te è più complicato.','Il calendario è fisso fino a marzo.','A questo punto devi decidere se ci tieni allo spettacolo o allo sport.','Potevi dirlo a ottobre, quando abbiamo scelto i giorni.'],bad:2,
+ no:['È un problema concreto, e riguarda proprio quella mezz’ora.','È un vincolo: scomodo, ma si può controllare.','','È un rimprovero, ma parla di un fatto preciso. Duro non vuol dire scorretto.'],
+ spiega:[['Elia non ha il diritto di dire a Giada che cosa deve scegliere.','Può dare la sua opinione. Guarda invece quante possibilità le lascia.'],
+  ['Fra scegliere lo spettacolo e scegliere lo sport c’è quello che Giada sta già facendo: tutti e due, con mezz’ora di ritardo.','Esatto. Le possibilità erano tante, la frase ne mostra due e le mette una contro l’altra.'],
+  ['Lo sport è più importante del teatro.','Così accetti di scegliere fra le due cose. Ma è proprio la scelta che è finta.']],
+ rep:[['Allora scelgo lo sport, così siete contenti.','fuoco','Giada ha preso una delle due strade, e nessuno ci ha guadagnato.','Elia','Ecco, lo sapevo che non ti importava.'],
+  ['Ci tengo a tutti e due. Se la prima mezz’ora provate le scene dove non ci sono?','ok','La terza possibilità c’era. Bastava farla vedere.','Elia','Si può fare: cominciamo dal monologo di Teo.'],
+  ['Va bene, lascio l’allenamento.','ride','Ha ceduto a una scelta che nessuno le aveva davvero imposto.','Elia','Bene, così si ragiona.']],
+ why:'Riduce tutto a due possibilità e nasconde le altre, comprese quelle che funzionano.',say:'Perché solo queste due? Io ne vedo almeno una terza.'},
+timbro:{where:'Commenti sotto una notizia del quartiere',
+ post:['Zoe','Vicino alla stazione aprono un centro per ragazzi, con sala prove e biblioteca.'],who:'Samir',
+ segs:['Da quelle parti in effetti non c’è niente.','Un mio amico in un centro così si è fatto rubare il telefono.','Sono posti dove non puoi lasciare niente in giro.','Spero che all’ingresso ci sia qualcuno.'],bad:2,
+ no:['È un’osservazione, e dà pure ragione a Zoe.','Ci sei quasi: è un fatto, ed è giusto raccontarlo. Guarda che cosa diventa subito dopo.','','È una richiesta sensata, nata da quel furto.'],
+ spiega:[['Il furto probabilmente non è mai successo.','Non abbiamo motivo di pensarlo. Anche se è vero, il problema resta.'],
+  ['Non si deve parlare male di un posto nuovo.','Si può criticare anche un posto nuovo, se ci sono motivi. Qui quanti ne ha?'],
+  ['Da un furto, in un altro centro, Samir ricava com’è fatta un’intera categoria di posti.','Esatto. Un caso può far venire un dubbio, ma non basta per una regola.']],
+ rep:[['Certo, per te fuori casa è tutto pericoloso.','fuoco','Ora il giudizio è su Samir, ed è fatto allo stesso modo: da una frase a «tutto».','Samir','Parla quella a cui non hanno mai rubato niente.'],
+  ['Hai ragione, meglio non andarci.','ride','Un episodio solo ha chiuso un posto prima ancora che aprisse.','Samir','Fidati, li conosco quei posti.'],
+  ['Brutta storia. È successo una volta o capita spesso? Possiamo chiedere agli armadietti.','ok','Zoe prende sul serio il furto e chiede quanti casi ci sono davvero.','Samir','Una volta, che io sappia. Gli armadietti sarebbero utili.']],
+ why:'Prende uno o due casi e ne fa una regola. A volte la parola «tutti» non c’è nemmeno.',say:'Quanti casi conosci? Uno solo non fa una regola.'},
+gallo:{where:'Chat della squadra di pallavolo',
+ post:['Leo','Quattro vittorie su cinque nell’ultimo mese!'],who:'Nina',
+ segs:['A ottobre eravamo penultime.','Da novembre ci scaldiamo con la musica, e infatti da lì abbiamo cominciato a vincere.','Tre delle cinque squadre sono in fondo alla classifica.','Giada è tornata dall’infortunio proprio in quel periodo.'],bad:1,
+ no:['È un dato, e si controlla in classifica.','','Anzi, suggerisce un’altra spiegazione: avversarie più deboli.','È un fatto, e fa pensare a un’altra causa possibile.'],
+ spiega:[['Le due cose sono successe nello stesso periodo, ma in quel periodo sono cambiate anche le avversarie e la formazione.','Esatto. «Da quando» dice il momento. La causa va ancora trovata.'],
+  ['La musica non può avere nessun effetto su una squadra.','Forse un effetto ce l’ha. Il punto è che Nina non lo ha dimostrato.'],
+  ['Cinque partite sono poche per dire che si vince.','Le vittorie ci sono state, e nessuno le discute. Guarda la parola «infatti».']],
+ rep:[['Allora musica anche durante le partite!','ride','Adesso la teoria ha due sostenitori e ancora nessuna prova.','Nina','Porto la cassa grande.'],
+  ['Può darsi. Ma è cambiata anche la formazione: come facciamo a capire che cosa ha contato?','ok','Leo non nega l’idea, la mette accanto alle altre spiegazioni.','Nina','Guardiamo i punti fatti con Giada in campo e senza.'],
+  ['Che teoria ridicola.','fuoco','Può anche avere ragione, ma ha dato un giudizio invece di un motivo.','Nina','Allora spiegamelo tu, genio.']],
+ why:'Due cose capitano una dopo l’altra, e la prima viene promossa a causa della seconda.',say:'È successo dopo. Che cos’altro è cambiato nello stesso periodo?'},
+gregge:{where:'Commenti sotto una petizione online',
+ post:['Elia','Prima di firmare vorrei capire da dove viene il dato sull’acqua del fiume.'],who:'Giada',
+ segs:['Il link alla fonte nel testo non c’è, è vero.','Chi l’ha scritta risponde ai messaggi.','Con ottantamila firme in tre giorni, il dato sarà giusto.','Io ho firmato ieri.'],bad:2,
+ no:['Ammette un limite della petizione. Nessun trucco.','È un’informazione utile per chi vuole controllare.','','Dice che cosa ha fatto, senza usarlo come prova.'],
+ spiega:[['Le firme online si possono falsificare.','Può succedere, ma anche con ottantamila firme vere il problema sarebbe lo stesso.'],
+  ['Chi firma di solito si fida. Le firme dicono quante persone sono d’accordo, non se qualcuno ha misurato l’acqua.','Esatto. Se tutti pensano che abbia controllato qualcun altro, può darsi che non lo abbia fatto nessuno.'],
+  ['Ottantamila persone non sono poi così tante.','E se fossero ottanta milioni? Il dato sull’acqua resterebbe da verificare.']],
+ rep:[['Giusto, ottantamila persone non possono sbagliarsi.','ride','Possono, invece. E adesso sono ottantamila e una.','Giada','Infatti! Condividi.'],
+  ['La gente firma qualsiasi cosa.','fuoco','È un giudizio su ottantamila persone, e il dato resta senza fonte.','Giada','Grazie, eh. Ho firmato anch’io.'],
+  ['Le firme dicono che il tema interessa. Scrivo a chi l’ha fatta e chiedo la fonte.','ok','Elia dà al numero il valore che ha e va a cercare la prova che manca.','Giada','Buona idea, poi mettila qui che la leggo anch’io.']],
+ why:'Usa quante persone ci credono al posto di una prova.',say:'So che siete in tanti. Qualcuno di voi ha controllato?'},
+famoso:{where:'Chat degli amici',
+ post:['Amina','Ma dormire cinque ore e recuperare la domenica funziona?'],who:'Leo',
+ segs:['Io ci ho provato: il lunedì ero a pezzi.','Quello che ha fondato tre aziende dice che cinque ore bastano a chiunque, e guarda dov’è arrivato.','L’intervista è di ieri.','Alla nostra età i medici consigliano fra le otto e le dieci ore.'],bad:1,
+ no:['È la sua esperienza, e non la spaccia per una regola.','','È solo la data dell’intervista.','Qui gli esperti sono quelli giusti: i medici, sul sonno.'],
+ spiega:[['Sa fondare aziende. Sul sonno ne sa quanto noi, e il successo non lo rende un medico.','Esatto. La domanda da fare è sempre: esperto di che cosa?'],
+  ['Le persone di successo mentono nelle interviste.','Non lo sappiamo. Può anche essere sincero, e sbagliarsi sul sonno degli altri.'],
+  ['Non bisogna mai credere a quello che dice un’altra persona.','Sarebbe impossibile vivere così. Fidarsi di un esperto è ragionevole, se è esperto di quella cosa.']],
+ rep:[['Se lo dice lui, da stasera cinque ore.','ride','Il lunedì a pezzi è assicurato, e senza le tre aziende.','Leo','Ci vediamo alle quattro del mattino.'],
+  ['Di aziende ne sa. Sul sonno ascolterei chi lo studia, e qui i medici dicono otto.','ok','Amina non lo prende in giro: separa quello che sa da quello che non sa.','Leo','Già, e il mio lunedì era d’accordo con i medici.'],
+  ['Ancora con quel pallone gonfiato?','fuoco','Se è antipatico non cambia niente: si può essere antipatici e avere ragione.','Leo','Quando avrai tre aziende ne riparliamo.']],
+ why:'Presta a una persona famosa una competenza che non ha.',say:'È bravo nel suo campo. Ma questo è il suo campo?'},
+coccodrillo:{where:'Messaggi sul lavoro di gruppo',
+ post:['Teo','La tua parte non è arrivata, quindi sulla ricerca non posso scrivere che l’hai fatta.'],who:'Zoe',
+ segs:['La scadenza era ieri, lo so.','Con la settimana che ho avuto, se lo scrivi vuol dire che di me non ti importa.','Il file è a metà, te lo posso mandare com’è.','In cambio posso fare io la presentazione.'],bad:1,
+ no:['Ammette il ritardo. Nessun trucco.','','È una proposta concreta.','È un’offerta, e Teo può accettarla o no.'],
+ spiega:[['Zoe si sta inventando la settimana difficile.','Non lo sappiamo, e può essere verissima. Il problema è come la usa.'],
+  ['In una discussione le emozioni non devono entrarci.','Possono entrarci: se Zoe sta male è importante. Ma non cambia chi ha scritto la ricerca.'],
+  ['La settimana difficile può spiegare il ritardo, ma la ricerca non è diventata sua. E Teo può tenere a lei e dire di no.','Esatto. Si può dare retta a una persona senza accettare quello che chiede.']],
+ rep:[['Mi dispiace per la settimana, se vuoi ne parliamo. Intanto mandami la tua metà: scrivo quello che hai fatto.','ok','Due cose diverse, due risposte: una per Zoe, una per la ricerca.','Zoe','Grazie. Te la mando fra un’ora.'],
+  ['Va bene, scrivo che l’hai fatta tutta.','ride','Il senso di colpa ha funzionato. La prossima volta funzionerà di nuovo.','Zoe','Sei un amico.'],
+  ['Hai sempre una scusa pronta.','fuoco','E se la settimana fosse stata difficile davvero?','Zoe','Lascia perdere, non capisci niente.']],
+ why:'Mette un sentimento al posto del motivo: se dici no, sembri senza cuore.',say:'Mi importa di come stai. Su questa cosa, però, la risposta resta no.'},
+aringa:{where:'Commenti sul profilo del comitato studentesco',
+ post:['Nina','Che fine hanno fatto i trecento euro della vendita dei dolci?'],who:'Samir',
+ segs:['Grazie della domanda.','La vendita è andata bene, trecento euro è la cifra giusta.','I conti li tiene Elia.','E a chi critica ricordo che la festa d’autunno l’abbiamo organizzata in quattro, lavorando fino a mezzanotte.'],bad:3,
+ no:['È cortesia. Non risponde ancora, ma non è un trucco.','Conferma la cifra: è un pezzo di risposta.','Dice a chi chiedere, e può essere utile.',''],
+ spiega:[['Organizzare una festa in quattro non è poi così faticoso.','Se ne discuti, hai già cambiato argomento anche tu.'],
+  ['È vero e forse è anche ammirevole, ma riguarda la festa. Dei trecento euro non dice niente.','Esatto. Quando un commento è lungo, chiediti: alla domanda ha risposto?'],
+  ['Samir vuole nascondere qualcosa.','Non lo sappiamo. Sappiamo solo che a quella domanda non ha ancora risposto.']],
+ rep:[['Infatti la festa era bellissima, complimenti a tutti!','ride','I complimenti ci stanno. I trecento euro sono spariti anche dalla conversazione.','Samir','Grazie! A breve le foto.'],
+  ['Quindi ve li siete tenuti.','fuoco','È un’accusa senza prove, e adesso Samir ha un buon motivo per offendersi.','Samir','Ma come ti permetti?'],
+  ['Bel lavoro con la festa. E i trecento euro della vendita, dove sono adesso?','ok','Nina riconosce il lavoro e rifà la stessa domanda, con calma.','Samir','Giusto: sono in segreteria. Chiedo a Elia di pubblicare i conti.']],
+ why:'Mette in mezzo un argomento vero, magari interessante, e la domanda resta senza risposta.',say:'Va bene. E alla domanda di prima, che cosa rispondi?'},
+scivolone:{where:'Chat dell’assemblea di classe',
+ post:['Giada','Chiediamo di poter consegnare un compito al mese con un giorno di ritardo?'],who:'Elia',
+ segs:['Una volta al mese si potrebbe provare.','I prof dovrebbero tenere il conto, e non è comodo.','Nella scuola di mia cugina lo fanno e lo usa circa metà della classe.','Appena lo concedono, però, nessuno consegnerà più niente in tempo e le scadenze spariranno.'],bad:3,
+ no:['È aperto all’idea. Nessun trucco.','È uno svantaggio vero, anche se piccolo.','È un confronto, e racconta che cosa succede davvero in un caso simile.',''],
+ spiega:[['Non si può mai parlare di quello che succederà in futuro.','Si deve, quando si decide. Ma ogni passaggio va spiegato.'],
+  ['Da «un giorno, una volta al mese» arriva a «mai più scadenze», e non spiega nessuno dei passaggi in mezzo.','Esatto. E il caso della cugina, scritto da lui, dice un’altra cosa.'],
+  ['Elia è pessimista di carattere.','Così parli di Elia. Il salto resta sbagliato anche se lo fa un ottimista.']],
+ rep:[['Esagerato, sembri mio nonno.','fuoco','Si passa dal futuro delle scadenze al carattere di Elia.','Elia','Tuo nonno avrebbe ragione.'],
+  ['Hai ragione, meglio non chiedere niente.','ride','Un disastro immaginato ha fermato una prova di un mese.','Elia','Infatti, lasciamo tutto com’è.'],
+  ['Da un giorno al mese a nessuna scadenza, come ci si arriva? Da tua cugina non è successo.','ok','Giada chiede i passaggi mancanti e usa il dato che ha portato lui.','Elia','In effetti no. Proponiamo una prova di due mesi?']],
+ why:'Da un primo passo piccolo arriva a un disastro, senza spiegare che cosa c’è in mezzo.',say:'Come si passa da qui a lì? Spiegami il pezzo in mezzo.'},
+fantasma:{where:'Chat degli amici',
+ post:['Samir','Chi dice che quell’app registra le nostre conversazioni? C’è qualche prova?'],who:'Amina',
+ segs:['Nessuno è mai riuscito a dimostrare che non lo fa, quindi lo fa.','A me è uscita la pubblicità delle scarpe dopo che ne avevo parlato.','Le avevo anche cercate, qualche giorno prima.','Comunque l’accesso al microfono si può togliere dalle impostazioni.'],bad:0,
+ no:['','Un episodio non prova molto, ma raccontarlo è onesto. E lei stessa aggiunge un dettaglio.','È sincera: dà un’altra spiegazione possibile.','È un consiglio utile, qualunque sia la verità.'],
+ spiega:[['Le app non registrano mai le conversazioni.','Non lo sappiamo nemmeno noi. Cerca l’errore nel ragionamento, non nella conclusione.'],
+  ['Amina non è un’esperta di informatica.','Anche un esperto, con questo ragionamento, sbaglierebbe.'],
+  ['Non aver dimostrato il contrario non è una prova. Chi afferma una cosa deve portare qualcosa a sostegno.','Esatto. Altrimenti sarebbe vero tutto quello che nessuno ha ancora smentito.']],
+ rep:[['Non so se lo fa. Cerchiamo se qualcuno ha analizzato i dati che manda?','ok','Samir lascia la domanda aperta e cerca una prova, in un senso o nell’altro.','Amina','Buona idea. Intanto io tolgo il microfono.'],
+  ['Allora ti dimostro io che non lo fa.','ride','Samir si è preso un compito impossibile, e non toccava a lui.','Amina','Vai, ti ascolto. Anzi, ci ascoltano.'],
+  ['Siete tutti complottisti.','fuoco','Un’etichetta chiude la discussione e non smentisce niente.','Amina','E tu sei un ingenuo.']],
+ why:'Chi afferma una cosa scarica su di te il compito di smentirla.',say:'L’hai detto tu: che cosa te lo fa pensare?'},
+sapientone:{where:'Commenti sotto un video sui monopattini',
+ post:['Leo','Il casco serve: lo dice anche il mio rapper preferito.'],who:'Zoe',
+ segs:['Un rapper non è un esperto di incidenti.','Come prova vale poco, anche se canta benissimo.','Quindi che il casco serva è una bufala.','Se vuoi una fonte, cerca chi lavora al pronto soccorso.'],bad:2,
+ no:['È vero, ed è una critica all’argomento di Leo.','Anche questo è giusto: la prova è debole.','','È un consiglio ottimo: indica gli esperti giusti.'],
+ spiega:[['I rapper a volte sono anche esperti di sicurezza.','Può capitare, ma non è questo il salto nel commento di Zoe.'],
+  ['Leo ha portato un cattivo motivo per una cosa vera. Smontare il motivo non smonta il casco.','Esatto. Una conclusione può essere giusta anche quando è difesa male.'],
+  ['Zoe doveva essere più gentile con Leo.','Il tono va bene. Cerca che cosa Zoe ricava dall’errore di Leo.']],
+ rep:[['Hai smontato Leo, quindi hai ragione tu: niente casco.','ride','Vincere una discussione e avere ragione sono due cose diverse.','Zoe','Come sempre, del resto.'],
+  ['Il rapper come prova non vale. Ma che il casco protegga lo dicono i medici, quindi resta vero.','ok','Hai tolto il motivo sbagliato e messo quello giusto.','Zoe','Hai ragione: ho buttato via il casco insieme al rapper.'],
+  ['Ti credi superiore perché sai due nomi.','fuoco','Di nuovo si parla di una persona, e il casco aspetta.','Zoe','Tre, veramente.']],
+ why:'Scopre un errore nel ragionamento e conclude che è falso tutto. Tocca a chi sa riconoscere i trucchi, quindi anche a te.',say:'L’argomento non regge. La conclusione potrebbe essere giusta lo stesso: controlliamo.'},
+ciliegina:{where:'Recensioni di un metodo di studio',
+ post:['Elia','Vorrei iscrivermi. Il metodo funziona davvero?'],who:'Zoe',
+ segs:['Nel nostro gruppo lo usiamo in dodici.','Guarda Marta: da cinque a nove in due settimane, funziona eccome.','Il primo mese costa quindici euro.','A me per ora non è cambiato molto.'],bad:1,
+ no:['È un’informazione, e fa venire una domanda: gli altri undici?','','È solo il prezzo.','È onesto: racconta anche un caso che non la aiuta.'],
+ spiega:[['Marta di sicuro ha copiato.','Non ne sappiamo niente. Il suo nove può essere meritatissimo.'],
+  ['In due settimane non si può migliorare così tanto.','Può capitare. La domanda è che cosa è successo agli altri.'],
+  ['Marta è una su dodici, scelta perché è andata benissimo. Per sapere se il metodo funziona servono tutti e dodici.','Esatto. Un caso vero, scelto bene, può ingannare più di una bugia.']],
+ rep:[['Gli altri undici com’è andata? Chi è peggiorato o ha smesso?','ok','Elia chiede i casi che non sono stati mostrati, anche quelli scomodi.','Zoe','Tre meglio, sette uguali, uno ha smesso.'],
+  ['Da cinque a nove? Mi iscrivo subito!','ride','Elia ha comprato la storia di Marta. La sua potrebbe essere un’altra.','Zoe','Dille che ti mando io.'],
+  ['Le solite truffe.','fuoco','Forse sì, forse no: senza i dati è un’accusa a vuoto.','Zoe','Nessuno ti obbliga.']],
+ why:'Mostra solo i casi che gli danno ragione e tace sugli altri. Quelli mostrati possono essere tutti veri.',say:'Questo è un caso. Com’è andata a tutti gli altri?'},
+porta:{where:'Discussione sotto un post sull’energia',
+ post:['Nina','Avevi scritto: «portami uno studio serio e cambio idea». Eccolo, è dell’università.'],who:'Leo',
+ segs:['L’ho aperto, è uno studio vero.','Il campione è di duemila persone, non poche.','Adesso però me ne servono almeno cinque, altrimenti non cambio niente.','Certe parti sono difficili da leggere.'],bad:2,
+ no:['Lo riconosce. Nessun trucco.','È una valutazione corretta, e va pure contro di lui.','','È sincero, e può capitare a tutti.'],
+ spiega:[['Uno studio solo basta sempre a decidere.','Spesso no, e chiederne altri può essere giusto. Guarda quando è arrivata la richiesta.'],
+  ['La condizione l’aveva scelta Leo. Nina l’ha rispettata, e solo allora la condizione è cambiata.','Esatto. Se può cambiare ogni volta, nessuna prova basterà mai.'],
+  ['Leo non sa leggere uno studio scientifico.','Così si parla di Leo. Il trucco c’è anche se lo fa un ricercatore.']],
+ rep:[['Va bene, te ne cerco altri quattro.','ride','E al quinto ne serviranno dieci.','Leo','Mi raccomando, recenti.'],
+  ['Avevi detto uno. Che cosa, di preciso, ti farebbe cambiare idea?','ok','Nina ricorda l’accordo e chiede una condizione chiara, prima di continuare.','Leo','Giusto. Se lo conferma un altro gruppo, mi arrendo.'],
+  ['Con te è inutile parlare.','fuoco','È una reazione comprensibile, ma chiude la porta proprio quando mancava poco.','Leo','Vedi? Hai finito le prove.']],
+ why:'Cambia la richiesta appena l’hai soddisfatta, così non puoi mai arrivare in fondo.',say:'La condizione era un’altra, e l’ho rispettata. Che cosa ti basterebbe davvero?'},
+bilancia:{where:'Commenti sul regolamento delle ricerche',
+ post:['Teo','Ho preso due frasi da un sito. Ho scritto il link, ma ho dimenticato le virgolette.'],who:'Samir',
+ segs:['Prendere due frasi o farsi scrivere tutta la ricerca è la stessa cosa.','Il link c’è, l’ho visto.','Le virgolette servono, sennò sembrano parole tue.','Aggiungile prima di consegnare.'],bad:0,
+ no:['','È un fatto a favore di Teo.','È una critica giusta, e ne spiega il motivo.','È un consiglio che risolve il problema.'],
+ spiega:[['Teo non ha fatto niente di sbagliato.','Una cosa da correggere c’è, e Teo lo sa. Ma quanto è grave?'],
+  ['Tutte e due le cose riguardano testi non propri, ma una è una dimenticanza con il link, l’altra è non fare il lavoro.','Esatto. Avere un punto in comune non basta per essere uguali.'],
+  ['Non si possono mai confrontare due errori.','Si può, ed è utile. Basta guardare anche le differenze.']],
+ rep:[['Tu l’anno scorso ti sei fatto aiutare da tuo fratello.','fuoco','È arrivato un altro trucco, e le virgolette mancano ancora.','Samir','Che cosa c’entra mio fratello?'],
+  ['Hai ragione, sono un imbroglione.','ride','Teo si prende una colpa molto più grande di quella che ha.','Samir','L’importante è ammetterlo.'],
+  ['Le virgolette le metto subito. Ma due frasi con il link non sono una ricerca comprata.','ok','Teo ammette la parte giusta e rimette le due cose al loro peso.','Samir','Vero, ho esagerato. Con le virgolette sei a posto.']],
+ why:'Mette sullo stesso piano due cose che hanno un punto in comune e un peso molto diverso.',say:'Qualcosa in comune c’è. Ma le differenze quali sono?'},
+girotondo:{where:'Commenti sotto un canale di notizie',
+ post:['Amina','Perché dovrei fidarmi di questo canale?'],who:'Teo',
+ segs:['Pubblica tutti i giorni alle sette.','Sotto ogni video ci sono i link alle fonti.','Quando ha sbagliato una data ha fatto una correzione.','È affidabile perché dà solo notizie sicure.'],bad:3,
+ no:['Non prova molto, ma è un fatto e basta.','È un buon motivo: i link si possono aprire.','È un ottimo motivo: chi corregge gli errori li controlla.',''],
+ spiega:[['Nessun canale dà solo notizie sicure.','Forse no. Ma anche se fosse vero, quella frase spiegherebbe qualcosa?'],
+  ['«Affidabile» e «notizie sicure» vogliono dire la stessa cosa. Il motivo ripete la conclusione.','Esatto. Togli il «perché»: restano due frasi uguali.'],
+  ['Teo è un fan, quindi non vale.','Un fan può avere ottimi motivi. Infatti due li ha scritti.']],
+ rep:[['Ah, se dà solo notizie sicure allora va bene.','ride','Amina ha accettato come motivo la cosa che voleva sapere.','Teo','Vedi che ti fidi?'],
+  ['«Notizie sicure» lo dici tu. Mi convincono di più i link e la correzione.','ok','Amina scarta il motivo vuoto e tiene quelli che si possono controllare.','Teo','Giusto, apri quelli dell’ultimo video.'],
+  ['Sembri la loro pubblicità.','fuoco','La battuta è carina, ma butta via anche i due motivi buoni.','Teo','E tu sembri un’esperta di niente.']],
+ why:'Il «perché» dice di nuovo la stessa cosa, con parole diverse.',say:'Questa è la stessa frase. Un motivo che si può controllare c’è?'},
+uncino:{where:'Domande ai candidati, gruppo di classe',
+ post:['Giada','Mi candido come rappresentante di classe.'],who:'Elia',
+ segs:['Quante ore a settimana puoi dedicarci?','Che cosa vorresti cambiare per prima cosa?','E stavolta pensi di ascoltare anche chi non è tuo amico?','Ci sono altri due candidati, quindi lo chiedo a tutti.'],bad:2,
+ no:['È una domanda diretta e utile.','Chiede il programma. Più onesto di così.','','Spiega perché lo chiede. Nessun trucco.'],
+ spiega:[['A chi si candida non si possono fare domande difficili.','Si può, e si deve. Ma questa non è solo una domanda.'],
+  ['Dà per scontato che Giada finora abbia ascoltato solo gli amici. Se risponde «sì» lo ammette, se risponde «no» è peggio.','Esatto. L’accusa sta dentro la domanda, così non sembra nemmeno un’accusa.'],
+  ['Elia vuole votare per un altro.','Forse, ma anche chi vota per Giada può fare una domanda costruita così.']],
+ rep:[['La tua domanda dice che finora non l’ho fatto. A che cosa ti riferisci?','ok','Giada tira fuori l’accusa nascosta. Se c’è un fatto, adesso se ne può parlare.','Elia','Alla gita: l’avete decisa in quattro.'],
+  ['Sì, stavolta ascolto tutti.','ride','Sembra una bella promessa. In realtà è una confessione.','Elia','Bene, quindi prima no.'],
+  ['E tu quando hai smesso di fare il simpatico?','fuoco','Un’accusa nascosta in cambio di un’altra.','Elia','Ecco come ascolta.']],
+ why:'Nasconde un’accusa dentro una domanda: qualunque risposta la conferma.',say:'La domanda dà per scontata una cosa. Parliamo prima di quella.'},
+dinosauro:{where:'Gruppo del torneo di fine anno',
+ post:['Zoe','Quest’anno facciamo le squadre miste?'],who:'Leo',
+ segs:['Il torneo è nato con le squadre separate, e così deve restare.','Bisognerebbe rifare i gironi.','Il regolamento lo scriviamo noi, quindi si può cambiare.','Le iscrizioni chiudono venerdì.'],bad:0,
+ no:['','È un costo vero, e va messo in conto.','Anzi, questo aiuta la proposta di Zoe.','È una scadenza, e conta per decidere.'],
+ spiega:[['Dice com’è cominciato il torneo, non perché le squadre separate funzionino meglio.','Esatto. Un motivo può esserci, ma qui non è stato detto.'],
+  ['Le tradizioni sono sempre sbagliate.','Alcune sono ottime. Il punto è saper dire perché.'],
+  ['Leo non vuole giocare con le ragazze.','Non l’ha scritto. Se glielo metti in bocca, il trucco lo stai usando tu.']],
+ rep:[['Siete rimasti al medioevo.','fuoco','Un’etichetta per tutti, e i gironi restano da rifare.','Leo','Ha parlato il futuro.'],
+  ['Se è sempre stato così, pazienza.','ride','Nessuno ha saputo dire un motivo, eppure la proposta è già finita.','Leo','Bene, allora confermo i gironi.'],
+  ['So che è nato così. C’è un motivo per cui funziona meglio?','ok','Zoe rispetta la storia e chiede quello che manca: il motivo.','Leo','No, a parte i gironi. Se mi aiuti a rifarli, proviamo.']],
+ why:'Usa il passato come motivo: è sempre stato così, quindi è giusto così.',say:'So da quando si fa. Mi dici anche perché?'}};
+
+const SFIDE=[
+[['Samir','Secondo me l’intelligenza artificiale per i temi non andrebbe usata.','Zoe','Parla quello che senza correttore non scrive due righe.','linguaccia','Zoe descrive Samir. Se usarla o no, resta da discutere.'],
+ ['Nina','Vorrei che le interrogazioni fossero programmate.','Teo','Certo, così studiamo tre giorni l’anno.','paglia','Nina chiede di sapere quando, non di studiare tre giorni.'],
+ ['Giada','Il mio video è venuto benissimo!','Elia','L’audio si sente male nella seconda metà. Io lo rifarei.','nessuno','È una critica netta, ma parla del video e dice dove guardare.'],
+ ['Amina','Non si scrivono cose cattive nei commenti.','Leo','Ho lo screenshot di quando lo hai fatto tu. Discorso chiuso.','specchio','Lo screenshot può essere vero. Il discorso, però, non si chiude così.'],
+ ['Teo','Non mi sembra giusto pubblicare la foto di Nina senza chiederle.','Samir','Va bene, allora non facciamo più foto a nessuno.','paglia','Teo chiede di domandare prima, non di smettere.']],
+[['Zoe','Ho cambiato dieta e in una settimana mi è passato il raffreddore.','Amina','Vedi? Era quello che mangiavi.','gallo','Un raffreddore di solito passa in una settimana anche senza cambiare niente.'],
+ ['Elia','Per ora non so se fare l’università.','Giada','Senza università ti aspetta un lavoro che odierai.','bivio','Ci sono anche corsi, mestieri, anni di prova. La parola «o» non c’è, ma le strade restano due.'],
+ ['Leo','Il commesso di quel negozio è stato sgarbato.','Nina','In quella catena il personale è così.','timbro','Un commesso è diventato il personale di una catena intera.'],
+ ['Samir','Ho la stessa tosse da tre settimane.','Teo','Tre settimane sono tante. Io sentirei il medico.','nessuno','Si basa su quello che Samir ha detto e propone una cosa sensata.'],
+ ['Giada','La trama ha un buco: lui sapeva già della lettera.','Zoe','Tu i film li guardi col telefono in mano.','linguaccia','Come Giada guarda i film non chiude il buco nella trama.',['linguaccia','timbro','gallo','nessuno']]],
+[['Teo','Questa notizia non la trovo da nessun’altra parte.','Samir','Intanto è prima nelle tendenze da ieri.','gregge','Essere in tendenza vuol dire essere molto condivisa, non essere vera.'],
+ ['Amina','Quale crema usi per l’acne?','Nina','Quella che fa vedere la mia attrice preferita, lei ne sa.','famoso','Sa recitare. Per la pelle serve un dermatologo.'],
+ ['Elia','Il fumo passivo fa male davvero?','Zoe','Sì, lo dice l’Organizzazione mondiale della sanità, con gli studi.','nessuno','È l’autorità giusta per la salute, e le sue fonti si possono leggere.'],
+ ['Giada','Sabato non posso coprirti con i tuoi genitori.','Leo','Pensavo che almeno su di te si potesse contare.','coccodrillo','Nessun motivo, solo il peso di una delusione. Giada può dire di no ed essere un’amica.'],
+ ['Nina','Il martedì potremmo fare lezione all’aperto.','Elia','Non tutti vogliono stare otto ore sotto la pioggia.','paglia','Nina ha detto il martedì. Le otto ore e la pioggia le ha messe Elia.',['paglia','gregge','coccodrillo','nessuno']]],
+[['Leo','Perché hai pubblicato la mia foto?','Giada','Ma hai visto quanti «Mi piace» ha fatto? Siamo venuti benissimo.','aringa','Leo ha chiesto perché. La risposta parla d’altro.'],
+ ['Zoe','La medicina che pubblicizzano non ha prove.','Teo','Nessuno studio ha escluso che funzioni.','fantasma','Chi la vende deve mostrare che funziona. Non tocca a Zoe escluderlo.'],
+ ['Samir','Se mi iscrivo al corso serale, finisco alle dieci.','Amina','E alle sei ti alzi per il treno: dormiresti sette ore scarse.','nessuno','Parla di conseguenze, ma i passaggi ci sono tutti e i conti tornano.'],
+ ['Nina','Il prof accetta le correzioni al voto, se sono motivate.','Leo','Fra un mese i voti li decideremo noi per alzata di mano.','scivolone','Fra una correzione motivata e un voto per alzata di mano manca tutta la strada.'],
+ ['Elia','Da quando abbiamo il nuovo orario prendo voti migliori.','Zoe','Allora l’orario nuovo funziona.','gallo','Può darsi, ma un miglioramento «da quando» non dice la causa. Magari Elia studia di più.',['gallo','aringa','scivolone','nessuno']]],
+[['Amina','Quel sito di vestiti è serio?','Samir','Guarda qui: «arrivato in un giorno, perfetto». Le altre recensioni sono lunghe da leggere.','ciliegina','Le recensioni lunghe sono proprio quelle da guardare.',['ciliegina','famoso','gregge','porta','bilancia','nessuno']],
+ ['Teo','Ho portato la media a sette, come avevamo detto. Posso andare al concerto?','Giada','Sette è il minimo. Parliamone quando arrivi a otto.','porta','L’accordo era sette. È cambiato quando il sette è arrivato.',['aringa','porta','bivio','coccodrillo','ciliegina','nessuno']],
+ ['Leo','Non ho risposto al tuo messaggio, scusa, stavo studiando.','Nina','Ignorare un amico o insultarlo, per me, non fa differenza.','bilancia','Fanno male tutte e due, ma un messaggio in ritardo non è un insulto.',['scivolone','timbro','bilancia','paglia','porta','nessuno']],
+ ['Zoe','Il motorino elettrico conviene?','Elia','Ho confrontato cinque modelli: tre costano meno in tre anni, due no.','nessuno','Ha guardato più casi e racconta anche quelli contrari.',['ciliegina','timbro','gallo','dinosauro','bilancia','nessuno']],
+ ['Samir','Ho provato quella challenge, non mi sembra sicura.','Amina','L’hanno fatta in due milioni e sono ancora qui.','gregge','Il numero di chi l’ha fatta non dice quanti si sono fatti male.',['ciliegina','bilancia','famoso','gregge','porta','nessuno']]],
+[['Nina','Perché quella legge sarebbe ingiusta?','Teo','Perché va contro la giustizia.','girotondo','«Ingiusta» e «contro la giustizia» dicono la stessa cosa.',['gregge','girotondo','fantasma','famoso','dinosauro','nessuno']],
+ ['Elia','Ho pubblicato la classifica dei libri dell’anno.','Leo','Chi ti ha pagato per mettere quello al primo posto?','uncino','La domanda contiene già l’accusa: qualcuno avrebbe pagato.',['uncino','linguaccia','paglia','coccodrillo','girotondo','nessuno']],
+ ['Giada','Potremmo avere gli scritti al computer.','Samir','L’esame si è sempre fatto a penna, un motivo ci sarà.','dinosauro','Forse c’è davvero. Ma «ci sarà» non è ancora un motivo.',['gallo','famoso','dinosauro','girotondo','bivio','nessuno']],
+ ['Zoe','Perché hai votato contro?','Amina','Perché la spesa è di duemila euro e in cassa ne abbiamo ottocento.','nessuno','Il motivo aggiunge un’informazione nuova, e si può controllare.',['girotondo','dinosauro','gallo','scivolone','uncino','nessuno']],
+ ['Teo','Sulla riforma non ho ancora deciso.','Nina','Chi non prende posizione sta già con gli altri.','bivio','Non sapere ancora è una terza possibilità, e anche onesta.',['dinosauro','uncino','bivio','paglia','girotondo','nessuno']]]];
+
+/* OFFICINA: ricetta, frase di partenza, [il trucco giusto, un altro trucco, il suo nome, la risposta onesta], post, commento da ripulire, una versione onesta, domanda di controllo */
+const OFFICINA={
+linguaccia:['Ignora l’argomento e trova qualcosa da dire sulla persona.','La raccolta firme va rifatta: mancano le date.',['Sei pignola, si vede che non hai altro da fare.','Quindi secondo te abbiamo sbagliato tutto da sempre.','paglia','Le date servono davvero? Dove sta scritto?'],'Il finale della serie è stato affrettato.','Non hai la pazienza per le serie serie. E poi la puntata durava settanta minuti.','Affrettato non direi: la puntata finale durava settanta minuti.','Parla della serie e non di Nina?'],
+specchio:['Cerca un’incoerenza di chi parla e usala per chiudere il discorso.','Dovremmo usare meno plastica.',['Bevi da una bottiglietta proprio adesso, quindi lasciamo stare.','Meno plastica, poi meno carta, e torneremo nelle caverne.','scivolone','Da dove cominciamo? Dalla mensa?'],'In gruppo bisognerebbe rispettare i turni di parola.','Tu ieri hai interrotto due volte. E con i turni si perde tempo.','Con i turni rigidi si perde tempo: proviamo solo quando siamo più di cinque?','Giudica l’idea senza tirare in ballo che cosa fa Nina?'],
+paglia:['Ripeti la frase dell’altro con una parola più grande, come «mai», «vietare», «tutti».','Il sabato mattina preferirei non avere lezione.',['Insomma, la scuola per te è inutile.','Dai, se lo dici mi rovini la giornata.','coccodrillo','E le ore del sabato dove le metteresti?'],'Nelle gite vorrei più tempo libero.','Non possiamo lasciare la gente in giro da sola tutto il giorno: l’anno scorso due si sono persi.','Un po’ di più va bene, ma l’anno scorso due si sono persi: servono gruppi e un orario.','Risponde a «più tempo» e non a «tutto il giorno»?'],
+bivio:['Mostra due possibilità, rendi terribile una delle due e non nominare le altre.','Non so ancora quale scuola scegliere.',['Scegli il liceo, oppure te ne pentirai.','Al liceo vanno tutti, quindi scegli quello.','gregge','Quali materie ti piacciono di più?'],'Non vengo alla manifestazione.','O vieni, o non ti importa del clima. In tanti ci ascolterebbero di più.','Mi dispiace, in tanti ci ascolterebbero di più. C’è un altro modo in cui vorresti partecipare?','Lascia a Nina più di due possibilità?'],
+timbro:['Racconta un caso vero e poi parla al plurale.','Ho conosciuto uno che fa il barista.',['Lascia stare, i baristi sono inaffidabili: uno mi ha dato buca.','Barista? Con quella faccia?','linguaccia','Com’è, simpatico?'],'Ho comprato un telefono usato.','Il mio si è rotto dopo un mese: gli usati sono tutti da buttare.','Il mio usato si è rotto dopo un mese. Controlla che il tuo abbia la garanzia.','Racconta il caso senza farne una regola?'],
+gallo:['Trova due cose vicine nel tempo e metti in mezzo «infatti» o «grazie a».','Ho tolto i social dal telefono e questa settimana ho dormito meglio.',['Grazie a questo dormirai bene per sempre, è stato quello.','Lo fanno in tantissimi, quindi funziona.','gregge','Bello! È cambiato qualcos’altro questa settimana?'],'Ha aperto il nuovo supermercato e il negozio sotto casa ha chiuso.','Ha chiuso per colpa del supermercato, è arrivato proprio prima. Il proprietario però aveva settant’anni.','Il supermercato può aver contato, ma il proprietario aveva settant’anni: forse voleva smettere.','Tiene aperta più di una spiegazione?'],
+gregge:['Cita un numero grande di persone e lascialo al posto della prova.','Quel rimedio per il mal di testa funziona?',['Il video ha tre milioni di visualizzazioni, fai tu.','Lo usa un campione olimpico.','famoso','Sulla confezione c’è scritto che cosa contiene?'],'Questo gioco vale quaranta euro?','Lo hanno comprato in dieci milioni, quindi sì. Io ci ho giocato sessanta ore.','Io ci ho giocato sessanta ore, quindi per me sì. Guarda prima se ti piace il genere.','Usa un motivo diverso dal numero di persone?'],
+famoso:['Scegli qualcuno di ammirato e fagli dare un parere fuori dal suo campo.','Che telecamera compro per i video?',['Quella del mio calciatore preferito, se la usa lui è la migliore.','O quella professionale, o lascia perdere.','bivio','Quanto vuoi spendere, e per fare che cosa?'],'Conviene investire in quelle monete digitali?','Un cantante ha detto di sì, e poi il prezzo quest’anno è salito. L’anno scorso però era crollato.','Quest’anno il prezzo è salito, l’anno scorso era crollato: è un rischio alto.','Si regge anche senza il cantante?'],
+coccodrillo:['Fai capire che un no ti farà soffrire, e non aggiungere altri motivi.','Stasera non posso aiutarti con la tesina.',['Figurati, tanto sono abituata a essere lasciata sola.','E tu quando mi hai mai chiesto aiuto?','uncino','Domani nel pomeriggio riesci?'],'Non ti presto il motorino.','Dopo tutto quello che ho fatto per te ci resto malissimo. Dovrei andare a trovare mia nonna, e il bus passa ogni due ore.','Mi servirebbe per andare da mia nonna: il bus passa ogni due ore. Se non vuoi prestarlo, mi accompagneresti?','Dà un motivo e lascia a Nina la libertà di dire no?'],
+aringa:['Rispondi con qualcosa di vero e interessante che non c’entra con la domanda.','Perché il torneo è stato rinviato?',['Intanto le magliette nuove sono bellissime, le avete viste?','Perché è stato spostato a un’altra data.','girotondo','Il campo è allagato, si gioca domenica.'],'Hai cancellato tu il mio commento?','In questi giorni ne arrivano centinaia, è un lavoro enorme. Sì, l’ho tolto: c’era un numero di telefono.','Sì, l’ho tolto io: c’era un numero di telefono. Se lo riscrivi senza, resta.','Risponde subito alla domanda?'],
+scivolone:['Parti da un cambiamento piccolo e racconta la fine del mondo, senza i passaggi.','Mettiamo una macchinetta del caffè in aula studenti?',['Prima il caffè, poi dormiremo qui, e la scuola diventerà un bar.','Si è sempre fatto senza.','dinosauro','Chi paga la corrente e le pulizie?'],'Potremmo scegliere noi il tema di una verifica.','Finiremo per non studiare più niente. E chi ha scelto un tema diverso come fa a confrontare il voto?','Con temi diversi i voti si confrontano male. Scegliamo fra tre temi della stessa difficoltà?','Parla di un effetto vicino, e spiega perché succede?'],
+fantasma:['Afferma una cosa dubbia e sfida gli altri a smentirla.','Davvero hanno truccato le votazioni?',['Prova tu che sono state regolari. Appunto.','Lo pensa metà scuola.','gregge','Non lo so. Chiediamo di ricontare?'],'Come fai a dire che la foto è ritoccata?','Dimostrami tu che non lo è. Comunque l’ombra va dalla parte opposta rispetto alle altre.','L’ombra va dalla parte opposta rispetto alle altre: per questo penso che sia ritoccata.','Porta la sua prova senza chiederla a Nina?'],
+ciliegina:['Scegli il dato migliore, mostralo in grande e non dire quanti ne hai scartati.','Com’è andata la raccolta fondi?',['Lunedì abbiamo raccolto novanta euro! Il resto della settimana è un dettaglio.','È andata bene perché è stata un successo.','girotondo','Centoquaranta euro in tutto, quasi tutti lunedì.'],'La nostra squadra è forte?','Guarda la finale di maggio: cinque a zero! Nelle altre nove partite, due vittorie.','A maggio abbiamo vinto cinque a zero, ma nelle altre nove partite le vittorie sono due.','Mostra anche i casi scomodi?'],
+porta:['Aspetta che l’altro faccia quello che hai chiesto, poi chiedi di più.','Ho trovato i tre volontari che chiedevi per il giornalino.',['Tre erano per cominciare, ne servono otto.','Tu l’anno scorso non hai trovato nessuno.','specchio','Perfetto, si comincia lunedì.'],'Ho rifatto la copertina con i colori che volevi.','Adesso però voglio anche un’altra foto. Il titolo, così, si legge poco.','I colori vanno bene, era quello che avevo chiesto. Il titolo si legge poco: lo ingrandiamo?','Riconosce che la richiesta di prima è stata soddisfatta?'],
+bilancia:['Trova un punto in comune fra due cose di peso diverso e chiamale uguali.','Ho saltato un allenamento.',['Saltarne uno o lasciare la squadra, il rispetto è lo stesso.','Ne salterai un altro, e a Natale avrai smesso.','scivolone','Tutto bene? Giovedì ci sei?'],'Ho letto il riassunto invece del capitolo.','È come non aver aperto il libro. Nel riassunto manca tutta la parte sulle cause, e domani la chiede.','Nel riassunto manca la parte sulle cause, e domani la chiede: leggi almeno quella.','Dice quanto pesa davvero la cosa, senza gonfiarla?'],
+girotondo:['Scrivi la conclusione, aggiungi «perché» e ripetila con un sinonimo.','Perché quel quadro è un capolavoro?',['Perché è di una bellezza straordinaria.','Perché lo dice un attore famoso.','famoso','Perché è stato fra i primi a usare la luce così.'],'Perché non ti fidi di lui?','Perché non è uno di cui fidarsi. Due volte ha raccontato in giro cose che gli avevo detto in privato.','Perché due volte ha raccontato in giro cose che gli avevo detto in privato.','Dopo il «perché» c’è un’informazione nuova?'],
+uncino:['Trasforma un’accusa in una domanda che la dà per scontata.','Ho preso nove in fisica.',['E il prof lo sa che avevi il telefono sotto il banco?','Con la fortuna che hai, per forza.','linguaccia','Bravissima! Su che cosa era?'],'Ho organizzato io i turni.','Perché hai messo i tuoi amici nei turni migliori? Ho contato: quattro su cinque del sabato sono loro.','Quattro turni su cinque del sabato sono di amici tuoi. È un caso, o c’è un motivo?','Mostra il fatto e lascia a Nina la possibilità di spiegare?'],
+dinosauro:['Racconta da quanto tempo si fa così e fermati lì.','Perché non si può entrare dal cancello piccolo?',['Da che mondo è mondo si entra da quello grande.','E tu perché vuoi sempre fare di testa tua?','uncino','Perché lì passano i furgoni della mensa.'],'Cambiamo il posto della foto di classe?','Si fa sulla scalinata da quarant’anni. Lì ci stiamo tutti e il sole non è negli occhi.','Sulla scalinata ci stiamo tutti e il sole non è negli occhi. Se trovi un altro posto così, va bene.','Il motivo vale oggi, anche senza la tradizione?']};
 /* PARTI: [scelta, commenti che ti danno ragione [chi, testo, trucco o '', perché], l'argomento migliore degli altri (il primo è giusto)] */
 const PARTI=[
  ['Toglierli',[
@@ -1063,52 +1299,11 @@ const PARTI=[
   ['Teo','Senza compiti tanto vale dire che studiare non serve più.','paglia','Toglierli nel weekend è diventato «studiare non serve».'],
   ['Leo','Nina si lamenta che sono troppi, e poi passa il sabato a guardare serie.','specchio','Il sabato di Nina non dice se i compiti sono troppi.']],
   ['Chi la domenica ha una gara o aiuta in casa si ritrova con più lavoro degli altri.','I compiti non piacciono a nessuno.','I prof li danno per dispetto.']]];
-console.assert(TRE.every(id=>{const c=CASI[id];return by[id]&&c.segs.length===c.no.length&&c.no.every((x,i)=>!x===(i===c.bad))&&c.why.length===3})&&MISTI.every(m=>m[4]==='nessuno'||CASI[m[4]])&&PARTI.every(p=>p[1].length===5&&p[1].every(m=>!m[2]||CASI[m[2]])&&p[1].filter(m=>!m[2]).length===2),'percorso ragazzi');
-
-const who=()=>`<nav class="who" aria-label="Percorso"><a href="#album" ${L==='r'?'':'aria-current="page"'}>Primaria</a><a href="#ragazzi" ${L==='r'?'aria-current="page"':''}>Medie e superiori</a></nav>`;
-const rnext=()=>{const id=TRE.find(id=>!S.r[id]);
- return id?{h:'ragazzi-'+id,t:(id===TRE[0]?'Comincia: ':'Prossimo: ')+REAL[id].toLowerCase()}:!S.r.misti?{h:'ragazzi-misti',t:'Prova a distinguerli'}:S.r.parte==null?{h:'ragazzi-parte',t:'Adesso tocca alla tua parte'}:{h:'ragazzi',t:'Torna all’inizio'}};
-function teens(){
- const nx=rnext();
- main.innerHTML=`<div class="wrap">${who()}
- <section class="open"><div class="stack"><h1>Ti convince o ti sta fregando?</h1><p class="big">Tre trucchi che trovi in quasi ogni discussione online. Impara a vederli, a spiegare perché non reggono e a non usarli.</p>${nx.h==='ragazzi'?'<a class="btn go" href="#ragazzi-misti">Rigioca la prova</a>':`<a class="btn go" href="#${nx.h}">${nx.t}</a>`}</div>
- <div class="scene" aria-hidden="true">${TRE.map(id=>st(id)).join('')}<div class="say hot">Si vede che non hai mai giocato.</div></div></section>
- <div class="album">${ripassoCard()}${TRE.map(id=>`<section class="page trial">${st(id)}<div class="stack"><h2>${REAL[id]}</h2><p>${CASI[id].idea}</p><a class="btn" href="#ragazzi-${id}">${S.r[id]?'Rifai il caso':'Apri il caso'}</a></div></section>`).join('')}
- <section class="page trial"><div class="duet" aria-hidden="true">${st('nessuno')}${st('paglia')}</div><div class="stack"><h2>Trucco o critica?</h2><p>Dieci commenti. Alcuni sono duri ma corretti: accusarli a vuoto è un errore.</p><a class="btn" href="#ragazzi-misti">${S.r.misti?'Rigioca':'Gioca'}</a></div></section>
- <section class="page exam"><div class="stack"><h2>I trucchi della tua parte</h2><p>Quelli degli altri si vedono subito. Qui tutti ti danno ragione: quali motivi reggono davvero?</p></div><div class="stack"><a class="btn" href="#ragazzi-parte">${S.r.parte==null?'Scegli da che parte stai':`Rigioca, ${S.r.parte} su 5`}</a></div></section></div></div>`;
- scrollTo(0,0);return $('h1',main);
-}
-function caso(id){
- const c=CASI[id];
- main.innerHTML=`<div class="wrap"><ol class="steps" aria-label="Passi del caso"><li>Trova</li><li>Spiega</li><li>Riscrivi</li></ol>
- <div class="hunt"><section class="chat" aria-label="Chat"><p class="where">${c.where}</p>${msg(...c.post)}
- ${msg(c.who,`<div class="segs">${c.segs.map((s,i)=>`<button type="button" class="seg" data-s="${i}">${s}</button>`).join('')}</div>`)}</section>
- <section class="side stay"><div class="stack" id="side"></div></section></div></div>`;
- const side=$('#side');mark(0);
- side.innerHTML=`<h1 style="font-size:var(--text-section)">${REAL[id]}</h1><p class="big">${c.idea}</p><p>Nel commento di ${c.who} una frase sola lo fa. Toccala.</p><p class="hint" id="hint" aria-live="polite"></p>`;
- $$('.seg').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;
-  if(i!==c.bad){b.disabled=true;b.classList.add('fine');const h=$('#hint');h.textContent=c.no[i];h.scrollIntoView({block:'nearest'});return}
-  $$('.seg').forEach(x=>x.disabled=true);b.classList.add('trick');b.closest('.say').insertAdjacentHTML('beforeend',`<span class="peek">${st(id)}</span>`);explain()});
- const explain=()=>{mark(1);
-  side.innerHTML=`<h2>Trovata. Perché non regge?</h2><div class="opts">${shuffle([0,1,2]).map(i=>`<button type="button" class="opt" data-w="${i}">${c.why[i][0]}</button>`).join('')}</div><div id="why" class="stack" aria-live="polite"></div>`;
-  $$('.opt',side).forEach(b=>b.onclick=()=>{const w=+b.dataset.w;b.disabled=true;
-   if(w){b.classList.add('no');$('#why').innerHTML=`<p>${c.why[w][1]}</p>`;$('#why').scrollIntoView({block:'nearest'});return}
-   $$('.opt',side).forEach(x=>x.disabled=true);b.classList.add('yes');
-   $('#why').innerHTML=`<p>${c.why[0][1]}</p><button type="button" class="btn go">Riscrivi il commento</button>`;tap($('#why .btn'),()=>write(''))});
-  focusOn($('h2',side),true)};
- const write=v=>{mark(2);
-  side.innerHTML=`<h2>Ora difendi ${c.who}</h2><p>Senza il trucco, ${c.who} ha ancora qualcosa da dire. Scrivi la versione più forte, ma onesta.</p><form class="stack" style="width:100%"><label for="mine">Il commento, senza trucco</label><textarea id="mine" name="mine" rows="4" maxlength="300" autocomplete="off" aria-describedby="err"></textarea><p class="hint" id="err" aria-live="polite"></p><button class="btn go">Confronta</button></form>`;
-  const a=$('#mine');a.value=v;
-  $('form',side).onsubmit=e=>{e.preventDefault();const t=a.value.trim();if(t.length<20){$('#err').textContent='Serve almeno una frase intera, con un motivo.';a.focus();return}compare(t)};focusOn($('h2',side),true)};
- // shortcut: come in officina, la riscrittura la giudica chi gioca; per un giudizio automatico serve un modello linguistico
- const compare=v=>{side.innerHTML=`<h2>Il trucco è sparito?</h2><dl class="swap"><div><dt>La tua versione</dt><dd id="own"></dd></div><div class="plain"><dt>Una versione possibile</dt><dd>${c.fair}</dd></div></dl><p>${c.ask}</p><p class="ready">E se lo fanno a te <q>${c.say}</q></p><div class="row"><button type="button" class="btn go">Sì, regge</button><button type="button" class="btn" id="redo">La riscrivo</button></div>`;
-  $('#own').textContent=v;$('#redo').onclick=()=>write(v);$('.btn.go',side).onclick=()=>{S.r[id]=1;seen(id,1);location.hash=rnext().h};focusOn($('h2',side),true)};
- scrollTo(0,0);return $('h1',side);
-}
+const who=()=>`<nav class="who" aria-label="Percorso"><a href="#album" ${G?'':'aria-current="page"'}>Primaria</a><a href="#ragazzi" ${G?'aria-current="page"':''}>Medie e superiori</a></nav>`;
 // dieci commenti mescolati: contano i trucchi visti, i nomi giusti e le accuse a vuoto
 function misti(){
  const n=MISTI.filter(x=>x[4]!=='nessuno').length,f=MISTI.length-n;
- return serie(shuffle(MISTI),TRE,(R,box)=>{const old=S.r.misti,sum=x=>x.v+x.n+x.o,win=R.o>=f-1&&R.v>=n-1;if(!old||sum(R)>=sum(old))S.r.misti=R;save();const nx=rnext();
+ return serie(shuffle(MISTI),MAIN.map(t=>t.id),(R,box)=>{const old=S.misti,sum=x=>x.v+x.n+x.o,win=R.o>=f-1&&R.v>=n-1;if(!old||sum(R)>=sum(old))S.misti=R;save();const nx=next();
   const[h,p]=win?['Sai distinguere','Vedi i trucchi e lasci in pace chi critica in modo corretto. È la parte più difficile.']:R.o<f-1?['Vedi trucchi anche dove non ci sono','Succede a chi li ha appena imparati. Prima di accusare chiediti: questa frase parla dell’argomento?']:['Qualcuno ti è passato sotto il naso','Rileggi la frase di partenza e chiediti se il commento risponde proprio a quella.'];
   box.innerHTML=`<div class="stack"><h1>${h}</h1><p class="big">${p}</p>${conti(R,n,f)}<div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><button type="button" class="btn" id="again">Rigioca</button></div></div>`;
   $('#again').onclick=()=>focusOn(misti());if(win)party();scrollTo(0,0);focusOn($('h1',box))});
@@ -1130,7 +1325,7 @@ function parte(){
     if(b.textContent!==best[0]){b.classList.add('no');$('#why').innerHTML='<p>Questo è facile da battere, e proprio per questo fa comodo. Cerca quello che mette in difficoltà te.</p>';return}
     $$('.opt',box).forEach(x=>x.disabled=true);b.classList.add('yes');
     $('#why').innerHTML='<p><strong>Esatto.</strong> È a questo che devi rispondere. Puoi restare della tua idea, oppure cambiarla un po’.</p><button type="button" class="btn go">Vedi com’è andata</button>';tap($('#why .btn'),end)})};
-  const end=()=>{S.r.parte=Math.max(S.r.parte||0,ok);save();const nx=rnext();
+  const end=()=>{S.parte=Math.max(S.parte||0,ok);save();const nx=next();
    box.className='wrap stack';box.innerHTML=`<h1>${!missed?'Nessuno sconto ai tuoi':missed===1?'Un trucco amico è passato':missed+' trucchi amici sono passati'}</h1><p class="big">${missed?'Capita a tutti: controlliamo meno chi ci dà ragione. Saperlo è già metà del lavoro.':'Hai controllato chi ti dà ragione con la stessa attenzione che usi con gli altri.'}</p>
    <div class="stack"><h2>Prova fuori di qui</h2><p>Apri i commenti di un post con cui sei già d’accordo e cerca un trucco usato da chi la pensa come te. Non serve rispondere: basta vederlo.</p></div><div class="row"><a class="btn go" href="#${nx.h}">${nx.t}</a><button type="button" class="btn" id="again">Rigioca</button></div>`;
    $('#again').onclick=()=>focusOn(parte());if(!missed)party();scrollTo(0,0);focusOn($('h1',box))};
@@ -1206,17 +1401,135 @@ const BANCAR=[
  ['Elia','La gita a maggio non va bene.','Amina','La vorresti in un altro mese, o non la vorresti fare?','nessuno','Invece di mettere parole in bocca a Elia, chiede che cosa intende.'],
  ['Giada','Bisognerebbe abolire i voti.','Samir','E per le borse di studio, come si sceglierebbe?','nessuno','Prende la frase com’è e ne mette alla prova una conseguenza.'],
  ['Zoe','Il nuovo regolamento è ingiusto.','Nina','Non sono d’accordo. Quale regola, per esempio?','nessuno','Dice di no e chiede un caso preciso.']];
-console.assert([...MAIN,...EXP].every(t=>BANCA.filter(m=>m[4]===t.id).length===2)&&TRE.every(id=>BANCAR.filter(m=>m[4]===id).length===4)&&[...BANCA,...BANCAR].every(m=>m.length===6&&(m[4]==='nessuno'||by[m[4]])),'ripasso');
+const PROVE=[
+{n:'L’autogestione',m:[
+ ['Giada','Per l’autogestione propongo due giorni di laboratori tenuti da noi.','È una proposta chiara, che si può discutere.'],
+ ['Leo','Due giorni sono tanti: chi prepara i laboratori?','È un’obiezione pratica, sul punto.'],
+ ['Teo','Se per voi la scuola è solo perdere tempo, ditelo e basta.','paglia',['Nessuno l’ha detto. La proposta è due giorni di laboratori: che cosa non ti convince?','Sì, è perdere tempo, e allora?','Quello che perde tempo sei tu.']],
+ ['Amina','Al liceo Volta l’hanno fatta: diciotto laboratori, quattro annullati.','Porta un confronto, e racconta anche quello che è andato male.'],
+ ['Elia','Al sondaggio hanno risposto sì in seicento, quindi i laboratori saranno ben fatti.','gregge',['In seicento la vogliono. Chi controlla che siano preparati bene?','Seicento? Allora siamo a posto.','Seicento persone che non vedono l’ora di saltare le lezioni.']],
+ ['Zoe','Giada, l’organizzazione non è il tuo forte: basta vedere il tuo armadietto.','linguaccia',['L’armadietto lasciamolo stare. Nel programma che cosa cambieresti?','Parla quella che arriva sempre ultima.','È vero, meglio che ci pensi qualcun altro.']],
+ ['Samir','Chi non è per l’autogestione sta con la preside.','bivio',['Si può volere un giorno solo, o i laboratori al pomeriggio. Contiamo tutte le idee?','Allora sto con la preside.','Va bene, voto sì per non avere problemi.']],
+ ['Nina','Proviamo con un giorno e poi facciamo un questionario.','Propone un modo per controllare se funziona.']]},
+{n:'Il motorino',m:[
+ ['Nina','Sto pensando di chiedere il motorino per il compleanno.','Racconta un progetto. Nessun trucco.'],
+ ['Samir','Costa circa mille euro l’anno fra assicurazione e benzina. Li hai messi in conto?','È una cifra da verificare, ed è la domanda giusta.'],
+ ['Giada','Tu che ti lamenti sempre del traffico vorresti aggiungerti al traffico? Non mi sembra il caso.','specchio',['Vero, mi lamento. Resta il problema del bus che non passa: tu come faresti?','E tu che ti fai accompagnare in macchina?','Hai ragione, non ne ho il diritto.']],
+ ['Elia','Cominci con il motorino, poi vorrai la moto, e a vent’anni sarai pieno di debiti.','scivolone',['Parliamo del motorino. Con mille euro l’anno, dove vedi il debito?','Porti sfortuna, smettila.','Non ci avevo pensato. Lascio perdere.']],
+ ['Zoe','Il mio pilota preferito dice che fino ai cinquanta all’ora il casco aperto va benissimo.','famoso',['In pista è un campione. Quali caschi proteggono lo dicono le prove di sicurezza: guardiamo quelle.','Se lo dice un pilota, prendo quello aperto.','Il tuo pilota non vince da tre anni.']],
+ ['Teo','Mio cugino è caduto la prima settimana: con il motorino ci si fa male, punto.','timbro',['Mi dispiace per tuo cugino. Sai quanti cadono, su quelli che lo usano?','Allora niente motorino, è sicuro che cado.','Tuo cugino non sa guidare.']],
+ ['Leo','Di notte, con la pioggia, la strada per casa tua è buia. Io ci penserei.','È prudente, e indica un pericolo preciso.'],
+ ['Amina','Esiste anche l’abbonamento del bus a venti euro al mese.','Aggiunge un’alternativa con il prezzo.']]},
+{n:'La voce sul compito',m:[
+ ['Teo','Gira voce che il compito di matematica sia stato passato prima. Finché nessuno prova il contrario, per me è così.','fantasma',['La voce l’hai portata tu: chi l’ha detto, e che cosa ha visto?','Vado a chiedere a tutti e te lo provo io.','Tu credi a qualsiasi cosa.']],
+ ['Leo','La 3ª C ha avuto il prof in corridoio a ricreazione, e poi ha preso tutti voti alti. Più chiaro di così.','gallo',['Il prof in corridoio ci passa ogni giorno. La 3ª C di solito che voti prende?','Incredibile, ecco come hanno fatto.','Rosichi perché hai preso cinque.']],
+ ['Giada','Qualcuno ha visto il compito prima, con i suoi occhi?','È la domanda che serve: chiede una prova diretta.'],
+ ['Samir','Teo, il messaggio l’hai scritto tu per primo? A che ora?','È una domanda precisa, e si può controllare.'],
+ ['Teo','Il vero scandalo è che in palestra piove da due anni.','aringa',['La palestra è un problema vero, e ne parliamo. Il messaggio l’hai scritto tu?','Vero! Facciamo una protesta per la palestra.','Non sai rispondere a una domanda.']],
+ ['Nina','Il compito era quello del libro, pagina 84. Poteva averlo visto chiunque.','Porta una spiegazione diversa, che si controlla in un minuto.'],
+ ['Elia','Se non mi credete, vuol dire che in questa classe non ho più amici.','coccodrillo',['Siamo amici lo stesso. Ma per accusare la 3ª C serve qualcosa di più.','Va bene, ti crediamo.','Con questo vittimismo, infatti, no.']],
+ ['Amina','Prima di scriverlo in giro parliamo con la 3ª C.','Propone di sentire chi è accusato. È corretto e utile.']]}];
+
+const GEMELLI=[
+ ['Nina','Che cosa pensi di quella influencer?','specchio',['Teo','Dice di non sprecare, ma ha venti paia di scarpe: il consiglio non vale.'],['Amina','Dice di non sprecare, ma è pagata da chi vende quelle borracce: il consiglio lo controllerei.'],'Essere incoerenti non rende falso un consiglio. Essere pagati per darlo è un buon motivo per verificare.'],
+ ['Samir','Ti mando il mio racconto, dimmi la verità.','linguaccia',['Giada','Non sei portato per scrivere.'],['Leo','Il protagonista cambia nome a pagina tre, e il finale non si capisce.'],'Fanno male tutte e due. Solo la seconda parla del racconto, e dà qualcosa da correggere.'],
+ ['Zoe','Dovremmo abolire il voto di condotta.','paglia',['Elia','Quindi ognuno potrà fare quello che vuole.'],['Nina','Intendi toglierlo del tutto, o non farlo pesare sulla media?'],'Quando un’idea ti sembra assurda, controlla di averla capita. Una domanda costa poco.'],
+ ['Leo','Il nuovo farmaco funziona?','gregge',['Samir','Lo hanno già preso in trentamila.'],['Giada','Lo hanno provato in trentamila: è guarito l’80 per cento, contro il 50 di chi non lo prendeva.'],'Il numero è lo stesso. Nella seconda risposta qualcuno ha contato i risultati e li ha confrontati.'],
+ ['Amina','Se lasciamo passare questa regola, che cosa succede?','scivolone',['Zoe','Passerà anche la prossima, poi un’altra, e non avremo più nessun diritto.'],['Teo','L’articolo 4 permette di rinnovarla senza voto: l’anno prossimo non potremmo più dire la nostra.'],'Le conseguenze si possono prevedere. La differenza è un passaggio che si può leggere e controllare.'],
+ ['Elia','Le luci blu migliorano la concentrazione?','ciliegina',['Leo','Sì: questo studio ha trovato un effetto fortissimo.'],['Samir','Su dieci studi, uno ha trovato un effetto forte e nove quasi niente.'],'Lo studio può essere lo stesso. Nella prima risposta mancano gli altri nove.'],
+ ['Giada','Il prof dice che l’esame sarà a giugno.','fantasma',['Nina','Non ha escluso che sia a maggio, quindi sarà a maggio.'],['Zoe','Sul sito c’è ancora scritto maggio: chiediamo quale data è giusta.'],'Il silenzio non è una prova. Una data scritta altrove è un buon motivo per chiedere.'],
+ ['Teo','Perché il consiglio vota in segreto?','girotondo',['Amina','Perché il voto del consiglio è una cosa riservata.'],['Elia','Perché così nessuno può fare pressione su chi vota.'],'«Segreto» e «riservato» sono la stessa parola due volte. La seconda risposta aggiunge uno scopo.']];
+
+const DOPPI=[
+ ['Giada','Vorrei che in mensa ci fosse un piatto senza carne.','Teo','Certo, aboliamo la carne. Del resto da una che pranza con le patatine che cosa ti aspetti.',['paglia','specchio','gregge','gallo','dinosauro','fantasma'],'Un piatto è diventato l’abolizione della carne, e le patatine di Giada hanno preso il posto di un motivo.'],
+ ['Amina','Questo integratore serve a qualcosa?','Zoe','Lo prendono un milione di persone, e l’allenatore della nazionale ne parla benissimo.',['gregge','famoso','linguaccia','uncino','bilancia','scivolone'],'Prima un numero, poi un nome noto. Su che cosa contiene, nemmeno una parola.'],
+ ['Samir','Vorrei spostare la riunione al giovedì.','Elia','La riunione è il lunedì da quando esiste il gruppo. Se non ti sta bene, puoi sempre uscire.',['dinosauro','bivio','ciliegina','famoso','aringa','gallo'],'Il passato al posto di un motivo, e due sole strade: il lunedì o la porta.'],
+ ['Nina','Perché hai condiviso quella notizia senza leggerla?','Leo','Ne condivido dieci al giorno, e quella di ieri sul clima era importantissima. E poi tu non leggi nemmeno le email.',['aringa','specchio','coccodrillo','porta','fantasma','gregge'],'Prima parla di un’altra notizia, poi rimanda l’accusa a Nina. La domanda aspetta.'],
+ ['Leo','Ho messo il telefono in un’altra stanza e ho preso otto.','Amina','È stato il telefono, chiaro. Togliamolo a tutta la scuola e in un anno saremo i primi d’Italia.',['gallo','scivolone','linguaccia','famoso','girotondo','uncino'],'Un voto dopo un cambiamento non prova la causa. E da lì si arriva in cima all’Italia senza un passaggio in mezzo.'],
+ ['Zoe','Su che cosa basi la tua classifica dei film?','Samir','Sono i migliori perché gli altri sono inferiori. Se hai una prova che sbaglio, tirala fuori.',['girotondo','fantasma','timbro','coccodrillo','paglia','aringa'],'Il motivo ripete la classifica, e la prova la dovrebbe portare Zoe, che ha solo fatto una domanda.']];
+
+const DUELLO=[
+ ['Vorrei che l’aula studio restasse aperta fino alle sei.','Parla chi il pomeriggio è sempre al bar. Discorso chiuso.','specchio',['Al bar ci vado, è vero. L’aula aperta servirebbe lo stesso: a te che problema crea?','E tu che non ci metti nemmeno la faccia?','Giusto, non sono la persona adatta per chiederlo.']],
+ ['','Prima le sei, poi le otto, e ci ritroveremo a scuola anche la domenica.','scivolone',['Ho chiesto le sei. Quale passaggio porterebbe alla domenica?','Ma ti senti quando parli?','La domenica no! Allora ritiro la proposta.']],
+ ['','E i soldi per il custode chi ve li ha promessi sottobanco?','uncino',['Nessuno ha promesso niente: la domanda lo dà per scontato. Il costo lo chiediamo in segreteria.','Sottobanco ci sarai tu, anonimo.','Nessuno, lo giuro, si può controllare tutto, scusate!']],
+ ['In segreteria dicono che basterebbero due ore in più al giorno.','Duecento persone hanno messo «Mi piace» al mio commento. Direi che ho ragione io.','gregge',['Vuol dire che il tema interessa. Sulle due ore, i conti li hai guardati?','Duecento account finti come il tuo.','Duecento? Allora avete ragione voi.']],
+ ['','Tenere aperta un’aula o spendere tutti i fondi della scuola è uguale: sempre soldi sono.','bilancia',['Sono soldi tutti e due, ma quanti? Due ore di custode non sono tutti i fondi.','La matematica non è il tuo forte.','Vero, non avevo pensato ai fondi.']],
+ ['','Dimostrami che la palestra non ci rimetterà. Non puoi? Ecco.','fantasma',['Se pensi che ci rimetta, dimmi da che cosa lo capisci: così lo controlliamo insieme.','La palestra, la palestra! Sai dire solo quello?','Non posso dimostrarlo, quindi lasciamo stare.']]];
+const PACE=[['Ivan','Alleno i piccoli in palestra, dalle quattro alle sei. Il custode è uno solo: se apre l’aula, chiude noi.'],[ME,'Questo non lo sapevo. Chiediamo insieme due giorni per l’aula e tre per la palestra?'],['Ivan','Ci sto. Bastava dirlo subito, eh?']];
+
+/* altri messaggi per ripasso e squadre: con quelli dei primi tre trucchi, due per ogni trucco */
+BANCAR.push(
+ ['Nina','Non so se lasciare il gruppo WhatsApp.','Leo','Chi esce dal gruppo esce dalla classe.','bivio','Si può uscire da una chat e restare in una classe.'],
+ ['Teo','Non ho ancora un’opinione sullo sciopero.','Zoe','Se non sei con noi, hai già scelto.','bivio','Pensarci ancora è una terza possibilità.'],
+ ['Amina','Ho letto un articolo con un errore su quel giornale.','Elia','I giornali scrivono bugie, l’ho sempre detto.','timbro','Un errore, in un giornale. «I giornali» è un altro discorso.'],
+ ['Samir','Il mio vicino ha adottato un pitbull.','Giada','Uno mi ha ringhiato: non è una razza di cui fidarsi.','timbro','Un cane ha ringhiato, una volta. La razza è molto più grande.'],
+ ['Zoe','Ho bevuto la tisana e mi è passata l’ansia prima dell’esame.','Teo','Allora la tisana toglie l’ansia.','gallo','Forse è passata perché l’esame è finito.'],
+ ['Leo','Hanno messo le telecamere e i furti sono calati.','Amina','Merito delle telecamere, ovvio.','gallo','Può darsi. Ma sono calati anche dove le telecamere non ci sono?'],
+ ['Elia','Quella app di trading è affidabile?','Samir','È la più scaricata del mese.','gregge','I download contano le persone, non la sicurezza.'],
+ ['Giada','Non mi va di farmi quel piercing.','Nina','Ce l’ha mezza scuola, che problema c’è?','gregge','Che lo abbiano in tanti non risponde al dubbio di Giada.'],
+ ['Teo','I vaccini come funzionano?','Leo','Un attore ha spiegato che non servono, ed è uno che si informa.','famoso','Informarsi è un’ottima cosa, ma per i vaccini servono medici e studi.'],
+ ['Amina','Quale portatile prendo per studiare?','Giada','Quello dello spot con la campionessa di nuoto.','famoso','È la più veloce in acqua. Dei portatili fa la pubblicità.'],
+ ['Samir','Non firmo una cosa che non ho letto.','Elia','Mi deludi. Pensavo che fra noi ci fosse fiducia.','coccodrillo','Leggere prima di firmare non è una prova di sfiducia.'],
+ ['Nina','Questa volta non ti passo le risposte.','Zoe','Va bene, se mi bocciano almeno saprai perché.','coccodrillo','Zoe scarica su Nina una conseguenza, e non dà un motivo.'],
+ ['Leo','Quando restituisci i soldi della pizza?','Teo','Ma lo sai che quella pizzeria ha vinto un premio?','aringa','Premio meritato, magari. I soldi però mancano ancora.'],
+ ['Giada','Come mai il sondaggio è sparito?','Samir','Stiamo preparando una pagina nuova, molto più bella.','aringa','Parla della pagina nuova. Il sondaggio resta senza spiegazione.'],
+ ['Zoe','Facciamo pausa di dieci minuti ogni ora?','Nina','Di pausa in pausa, a fine anno non avremo fatto niente.','scivolone','Dieci minuti l’ora lasciano cinquanta minuti di lavoro.'],
+ ['Elia','La prof ha accettato una giustificazione in ritardo.','Amina','Adesso nessuno porterà più giustificazioni, vedrete.','scivolone','Da un caso a «nessuno, mai più» mancano i passaggi.'],
+ ['Teo','Sei sicura che il nuovo preside chiuderà il laboratorio?','Giada','Ha forse detto che non lo farà?','fantasma','Non averlo smentito non vuol dire averlo deciso.'],
+ ['Samir','Quella storia dell’esperimento segreto non ha fonti.','Leo','Certo: se è segreto le fonti non ci sono. Torna tutto.','fantasma','La mancanza di prove è diventata una prova. Così torna sempre tutto.'],
+ ['Amina','La tua serie preferita merita?','Zoe','La quinta puntata è un capolavoro. Delle altre non parliamo.','ciliegina','Una puntata scelta, e un silenzio sulle altre.'],
+ ['Nina','Il riscaldamento globale esiste?','Elia','A marzo da noi ha nevicato, quindi no.','ciliegina','Un giorno freddo, scelto fra anni di misure in tutto il mondo.'],
+ ['Giada','Ho tolto il post, come mi avevi chiesto.','Teo','Non basta, devi scusarti con un video.','porta','La richiesta era togliere il post. Il video è arrivato dopo.'],
+ ['Leo','Ho trovato i due testimoni che volevi.','Samir','Due possono mettersi d’accordo. Ce ne vogliono sei.','porta','Due bastavano, finché non sono arrivati.'],
+ ['Zoe','Ho fatto uno screenshot della lezione.','Nina','È come rubare un libro in libreria.','bilancia','Si può discutere se sia corretto, ma le due cose non pesano uguale.'],
+ ['Elia','La prof mi ha messo una nota.','Amina','Siamo in una dittatura.','bilancia','Una nota può essere ingiusta senza diventare una dittatura.'],
+ ['Teo','Come fai a dire che quel libro è profondo?','Giada','Perché va in profondità.','girotondo','Cambia la parola, non il contenuto. Un motivo sarebbe un esempio.'],
+ ['Samir','Perché lui non può essere il colpevole?','Zoe','Perché è innocente.','girotondo','È la conclusione, detta al contrario.'],
+ ['Nina','Ho cambiato scuola a gennaio.','Leo','E che cosa avevi combinato?','uncino','Dà per scontato che ci sia stato un guaio.'],
+ ['Amina','Presento io il progetto.','Elia','Anche stavolta ti prendi tutto il merito?','uncino','«Anche stavolta» è un’accusa, infilata in una domanda.'],
+ ['Giada','Perché i maschi non possono fare la coreografia?','Teo','La coreografia qui l’hanno sempre fatta le ragazze.','dinosauro','Racconta com’è andata finora, non perché debba continuare.'],
+ ['Zoe','Mettiamo le tesine online, così le leggono tutti?','Samir','Si consegnano su carta da sempre.','dinosauro','«Da sempre» non spiega che cosa ci sarebbe di male a metterle online.'],
+ ['Leo','Quella legge passerà?','Nina','Al Senato mancano dodici voti, quindi per ora è difficile.','nessuno','Dà un numero che si può controllare e lascia aperta la possibilità.'],
+ ['Elia','Mi hanno offerto un provino a pagamento.','Giada','Chi cerca talenti di solito non chiede soldi. Io controllerei chi sono.','nessuno','Mette in guardia con un motivo, e propone di verificare.'],
+ ['Samir','Il bus delle sette è sempre in ritardo.','Amina','Ho segnato tre settimane: undici volte su quindici. Hai ragione.','nessuno','«Sempre» era un’impressione. Lei ha contato, ed è quasi vero.'],
+ ['Teo','Voglio smettere con il pianoforte.','Zoe','Dopo otto anni? A me dispiacerebbe, ma la scelta è tua.','nessuno','Dice che cosa prova e lascia Teo libero di decidere.']);
+
+/* MISTI: [chi, post, chi, commento, trucco o 'nessuno', perché] */
+const MISTI=[
+ ['Leo','Questi auricolari sono i migliori sotto i cinquanta euro, prendeteli.','Amina','Nel video c’è scritto che ti hanno pagato per provarli. Hai un confronto con altri modelli?','nessuno','Parla di Leo, ma è pertinente: chi è pagato può avere un motivo per esagerare. E Amina chiede una prova, non scarta il consiglio.'],
+ ['Zoe','In mensa vorrei un giorno a settimana senza carne.','Samir','Decidere che cosa devono mangiare gli altri per tutta la vita non mi sembra giusto.','paglia','Un giorno in mensa è diventato «tutta la vita».'],
+ ['Giada','Stare sui video fino all’una rovina il sonno.','Elia','Detto da una che ieri alle due era online.','specchio','Può essere vero, ma il sonno si rovina lo stesso, anche a Giada.'],
+ ['Samir','Ho fatto il conto: la gita costa 40 euro a testa.','Nina','È sbagliato, hai contato il pullman due volte. Rileggi prima di mandare.','nessuno','È una risposta secca, ma dice dov’è l’errore. Brusco non vuol dire scorretto.'],
+ ['Teo','Quel documentario mi ha convinto.','Zoe','È al primo posto in quaranta paesi, ci credo che ti ha convinto.','gregge','Il primo posto dice quanti lo guardano, non se racconta il vero.'],
+ ['Amina','Quella notizia è falsa: la foto è di dieci anni fa.','Leo','E allora spiegami perché nessuno l’ha ancora smentita.','fantasma','Amina ha portato una prova. Che manchi una smentita ufficiale non la cancella.'],
+ ['Elia','Il pezzo nuovo è copiato da una canzone degli anni Ottanta.','Giada','Le ho ascoltate di fila: il ritmo è quasi uguale, la melodia no. «Copiato» per me è troppo.','nessuno','Contesta l’accusa con un confronto che chiunque può rifare.'],
+ ['Nina','Per me la protagonista non doveva perdonarlo.','Samir','Si vede che non hai mai avuto una storia.','linguaccia','La vita di Nina non c’entra con la scelta della protagonista.'],
+ ['Giada','Chi ha detto al prof del nostro scherzo?','Teo','In questa scuola c’è un clima orribile, altro che scherzi.','aringa','Può essere un problema serio, ma la domanda era: chi?'],
+ ['Zoe','Ho tolto gli zuccheri e mi è passato il mal di testa: fatelo tutti.','Leo','Sono contento per te, ma è un caso solo. Prima di consigliarlo a tutti sentirei un medico.','nessuno','Riconosce quello che è successo a Zoe e indica il limite: un caso solo.']];
+
+/* i due percorsi: stessi giochi e stessi trucchi, testi e progressi separati */
+const PICCOLI={T,P,LAB,TALK,TWIN,DUO,BOSS,TRUCE,HERO,STORIA:['della panchina','Pulce']};
+const GRANDI={T:T.map(t=>({...t,...CASI[t.id],hints:CASI[t.id]?.no})),P:P.map((p,i)=>({...p,q:SFIDE[i]})),LAB:OFFICINA,TALK:PROVE,TWIN:GEMELLI,DUO:DOPPI,BOSS:DUELLO,TRUCE:PACE,STORIA:['dell’aula studio','Ivan'],HERO:{
+ 1:['Ti convince o ti sta fregando?','Dodici casi presi da discussioni come le tue. Trova la frase che non regge, spiega perché, rispondi. Il nome lo scopri alla fine.',['linguaccia','specchio','paglia'],'Si vede che non hai mai giocato.'],
+ 2:['Qui le prove sembrano vere','I dati ci sono, i motivi anche. Eppure qualcosa manca, è cambiato, o pesa più del dovuto.',['ciliegina','bilancia','girotondo'],'Guarda Marta, da cinque a nove!'],
+ 3:['Adesso vale per tutti, anche per te','Frasi quasi uguali, trucchi doppi, gli argomenti della tua parte e un account anonimo da smontare.',[],'Discorso chiuso.']}};
+let STORIA=PICCOLI.STORIA;
+function track(g){G=g;A.g=g;S=g?A.r:A;({T,P,LAB,TALK,TWIN,DUO,BOSS,TRUCE,HERO,STORIA}=g?GRANDI:PICCOLI);by=Object.fromEntries(T.map(t=>[t.id,t]));MAIN=T.slice(0,12);EXP=T.slice(13)}
+{const ids=[...MAIN,...EXP].map(t=>t.id),ok=x=>x==='nessuno'||ids.includes(x);
+console.assert([BANCA,BANCAR].every(b=>b.every(m=>m.length===6&&ok(m[4]))&&ids.every(id=>b.filter(m=>m[4]===id).length>1)),'ripasso');
+console.assert(GRANDI.T.every(t=>{const c=CASI[t.id];return c&&c.no.length===c.segs.length&&c.no.every((x,i)=>!x===(i===c.bad))&&c.spiega.length===3&&c.rep.filter(x=>x[1]==='ok').length===1}),'casi');
+console.assert(SFIDE.length===6&&GRANDI.P.every(p=>p.q.length===5&&p.q.every(q=>(q[6]||[...p.t,'nessuno']).includes(q[4])))&&ids.every(id=>OFFICINA[id]?.length===7&&ids.includes(OFFICINA[id][2][2])&&OFFICINA[id][2][2]!==id),'sfide e officina');
+console.assert(PROVE.every(c=>c.m.length===8&&c.m.filter(m=>m[3]).length===4)&&new Set(PROVE.flatMap(c=>c.m.filter(m=>m[3]).map(m=>m[2]))).size===12,'prove');
+console.assert(GEMELLI.length===8&&GEMELLI.every(x=>ids.includes(x[2])&&new Set([x[0],x[3][0],x[4][0]]).size===3)&&DOPPI.length===6&&DOPPI.every(d=>new Set(d[4]).size===6&&d[4].every(ok))&&DUELLO.length===6&&DUELLO.every(b=>ok(b[2])&&b[3].length===3)&&MISTI.length===10&&MISTI.every(m=>ok(m[4]))&&PARTI.every(p=>p[1].every(m=>!m[2]||ok(m[2]))),'livello 3')}
 
 // memoria del ripasso, separata per percorso. Per ogni trucco: m = volte sbagliato, t = ultima volta, i = prossimo messaggio
-const memo=()=>L==='r'?S.r.rev??={}:S.rev??={};
-const seen=(id,ok)=>{const o=memo()[id]??={m:0,i:0};o.m=Math.max(0,o.m+(ok?-1:1));o.t=Date.now();save()};
-const known=()=>L==='r'?TRE.filter(id=>S.r[id]):T.filter(t=>t.id!=='sapientone'&&S.got[t.id]).map(t=>t.id);
-const oldies=()=>known().filter(id=>{const o=memo()[id];return !o||Date.now()-o.t>(o.m?1:4)*864e5}).length;
-const ripassoCard=()=>known().length<3?'':`<section class="page wide"><div class="stack"><h2>Ripasso</h2><p>${oldies()>2?'È passato qualche giorno: vediamo che cosa ti ricordi.':'Cinque messaggi, con i trucchi che ti sfuggono di più.'}</p></div><a class="btn" href="#${L==='r'?'ragazzi-ripasso':'ripasso'}">Ripassa</a></section>`;
+const seen=(id,ok)=>{const o=S.rev[id]??={m:0,i:0};o.m=Math.max(0,o.m+(ok?-1:1));o.t=Date.now();save()};
+const known=()=>T.filter(t=>t.id!=='sapientone'&&S.got[t.id]).map(t=>t.id);
+const oldies=()=>known().filter(id=>{const o=S.rev[id];return !o||Date.now()-o.t>(o.m?1:4)*864e5}).length;
+const ripassoCard=()=>known().length<3?'':`<section class="page wide"><div class="stack"><h2>Ripasso</h2><p>${oldies()>2?'È passato qualche giorno: vediamo che cosa ti ricordi.':'Cinque messaggi, con i trucchi che ti sfuggono di più.'}</p></div><a class="btn" href="#ripasso">Ripassa</a></section>`;
 // nomi fra cui scegliere, sempre con la possibilità che il trucco non ci sia
 const scelte=(ans,pool)=>{if(pool.length<5)return[...pool,'nessuno'];const o=shuffle(pool.filter(x=>x!==ans)).slice(0,ans==='nessuno'?4:3);if(ans!=='nessuno')o.push(ans);return[...shuffle(o),'nessuno']};
-const onesto=()=>L==='r'?'Corretto, nessun trucco':'Nessun troll';
+const onesto=()=>G?'Corretto, nessun trucco':'Nessun troll';
 
 // una serie di commenti: conta i trucchi visti (v), i nomi giusti (n) e gli onesti riconosciuti (o)
 function serie(D,pool,end){
@@ -1235,12 +1548,12 @@ function serie(D,pool,end){
 const conti=(R,n,f)=>`<dl class="skills"><div><dt>Trucchi visti</dt><dd>${R.v} su ${n}</dd></div><div><dt>Nomi giusti</dt><dd>${R.n} su ${n}</dd></div><div><dt>Onesti lasciati in pace</dt><dd>${R.o} su ${f}</dd></div></dl>`;
 // tre trucchi, prima quelli sbagliati e poi quelli non visti da più tempo, e due messaggi onesti
 function ripasso(){
- const M=memo(),bank=L==='r'?BANCAR:BANCA,k=known(),val=id=>M[id]||{m:0,t:0};
+ const M=S.rev,bank=G?BANCAR:BANCA,k=known(),val=id=>M[id]||{m:0,t:0};
  const take=id=>{const o=M[id]??={m:0,i:0,t:0},l=bank.filter(x=>x[4]===id);return l[o.i++%l.length]};
  const ids=[...k].sort((a,b)=>val(b).m-val(a).m||val(a).t-val(b).t).slice(0,3);
- const D=shuffle([...ids,'nessuno','nessuno'].map(take)),pool=[...new Set([...k,...(L==='r'?TRE:MAIN.map(t=>t.id))])].slice(0,Math.max(k.length,4));save();
+ const D=shuffle([...ids,'nessuno','nessuno'].map(take)),pool=[...new Set([...k,...MAIN.map(t=>t.id)])].slice(0,Math.max(k.length,4));save();
  return serie(D,pool,(R,box)=>{const win=R.n===3&&R.o===2;
-  box.innerHTML=`<div class="stack"><h1>${win?'Te li ricordi tutti':R.o<2?'Occhio alle accuse a vuoto':'Qualcuno è da rivedere'}</h1><p class="big">${win?'Torna fra qualche giorno: i trucchi si dimenticano in fretta.':R.o<2?'Prima di accusare un messaggio, cerca se c’è un motivo vero.':'I trucchi che hai sbagliato torneranno per primi nel prossimo ripasso.'}</p>${conti(R,3,2)}<div class="row"><a class="btn go" href="#${home()}">${L==='r'?'Torna all’inizio':'Torna all’album'}</a><button type="button" class="btn" id="again">Altri cinque</button></div></div>`;
+  box.innerHTML=`<div class="stack"><h1>${win?'Te li ricordi tutti':R.o<2?'Occhio alle accuse a vuoto':'Qualcuno è da rivedere'}</h1><p class="big">${win?'Torna fra qualche giorno: i trucchi si dimenticano in fretta.':R.o<2?'Prima di accusare un messaggio, cerca se c’è un motivo vero.':'I trucchi che hai sbagliato torneranno per primi nel prossimo ripasso.'}</p>${conti(R,3,2)}<div class="row"><a class="btn go" href="#${home()}">Torna all’album</a><button type="button" class="btn" id="again">Altri cinque</button></div></div>`;
   $('#again').onclick=()=>focusOn(ripasso());if(win)party();scrollTo(0,0);focusOn($('h1',box))});
 }
 
@@ -1248,7 +1561,7 @@ function ripasso(){
 function classe(){
  const mazzo=[...MAIN,...EXP];
  main.innerHTML=`<div class="wrap"><div class="noprint"><section class="stack intro"><h1>Due squadre e una lavagna</h1><p class="big">Proietta un messaggio alla volta. Le squadre discutono e alzano la figurina giusta.</p><div class="row"><a class="btn go" href="#classe-primaria">Gioca con la primaria</a><a class="btn go" href="#classe-ragazzi">Gioca con medie e superiori</a></div></section>
- <ol class="moves"><li><h2>Prepara</h2><p>Stampa un mazzo per squadra. Alla primaria servono le prime dodici figurine, a medie e superiori le prime tre. In più, per tutti, «nessun trucco».</p></li><li><h2>Gioca</h2><p>Otto messaggi, trenta secondi per discuterne. Le figurine si alzano tutte insieme, poi la squadra spiega la sua scelta.</p></li><li><h2>Parlatene</h2><p>Alcuni messaggi sono onesti. Quando una squadra accusa a vuoto, fermatevi: è il momento che insegna di più.</p></li></ol>
+ <ol class="moves"><li><h2>Prepara</h2><p>Stampa un mazzo per squadra. Bastano le prime dodici figurine e «nessun trucco». Le altre sei sono i trucchi del livello 2.</p></li><li><h2>Gioca</h2><p>Otto messaggi, trenta secondi per discuterne. Le figurine si alzano tutte insieme, poi la squadra spiega la sua scelta.</p></li><li><h2>Parlatene</h2><p>Alcuni messaggi sono onesti. Quando una squadra accusa a vuoto, fermatevi: è il momento che insegna di più.</p></li></ol>
  <div class="notes"><div class="stack"><h2>Una traccia da 50 minuti</h2><p><strong>10 minuti.</strong> Aprite due figurine insieme e inventate un esempio per ciascuna.</p><p><strong>25 minuti.</strong> Giocate gli otto messaggi a squadre.</p><p><strong>15 minuti.</strong> Scegliete una domanda da discutere. A casa ognuno cerca un trucco in un video o in una pubblicità.</p></div>
  <div class="stack"><h2>Domande per discutere</h2><p>Quale di questi trucchi scappa ogni tanto anche a te?</p><p>Si può dire una cosa vera usando un trucco?</p><p>Perché è più difficile vedere i trucchi di chi ci dà ragione?</p><p>Quando è giusto parlare di chi scrive, e non solo di quello che scrive?</p></div>
  <div class="stack"><h2>Una regola</h2><p>Si accusa il trucco, mai il compagno. Non usate messaggi veri delle chat di classe: qualcuno finirebbe sotto processo.</p></div>
@@ -1258,9 +1571,9 @@ function classe(){
  $('#print').onclick=()=>print();scrollTo(0,0);return $('h1',main);
 }
 function squadre(){
- const bank=L==='r'?BANCAR:BANCA,ids=L==='r'?TRE:MAIN.map(t=>t.id),P2=[0,0],nomi=['Rosa','Lime'];let k=0;
+ const bank=G?BANCAR:BANCA,ids=MAIN.map(t=>t.id),P2=[0,0],nomi=['Rosa','Lime'];let k=0;
  const one=id=>shuffle(bank.filter(m=>m[4]===id));
- const D=shuffle([...(L==='r'?shuffle(ids.flatMap(id=>one(id).slice(0,2))).slice(0,5):shuffle(ids).slice(0,5).map(id=>one(id)[0])),...one('nessuno').slice(0,3)]);
+ const D=shuffle([...shuffle(ids).slice(0,5).map(id=>one(id)[0]),...one('nessuno').slice(0,3)]);
  main.innerHTML='<div class="wrap" id="q"></div>';const box=$('#q');
  const punti=()=>`<dl class="score">${nomi.map((n,i)=>`<div><dt>${n}</dt><dd>${P2[i]}</dd></div>`).join('')}</dl>`;
  const ask=()=>{const[w1,a,w2,b,ans,why]=D[k];
@@ -1297,8 +1610,10 @@ let first=true;
 function route(){
  if(dlg.open)dlg.close();
  const h=location.hash.slice(1),[v,a]=h.split(/-(.+)/);let el;
- L=v==='ragazzi'||h==='classe-ragazzi'?'r':v==='livello'?(a==='3'?3:2):v==='caccia'&&isExp(a)||/^(sfida|officina)$/.test(v)&&a>4?2:/^(gemelli|doppi|duello|maestro)$/.test(v)?3:v==='mosse'?L:1;
- document.documentElement.dataset.lv=L;
+ // shortcut: il percorso sta nella memoria e non nell'indirizzo; un link diretto a un gioco apre il percorso usato per ultimo
+ if(/^(ragazzi|album)$/.test(v)||v==='classe'&&a)track(v==='ragazzi'||a==='ragazzi');else track(A.g);
+ L=v==='livello'?(a==='3'?3:2):v==='caccia'&&isExp(a)||/^(sfida|officina)$/.test(v)&&a>4||v==='critica'?2:/^(gemelli|doppi|parte|duello|maestro)$/.test(v)?3:v==='mosse'?L:1;
+ document.documentElement.dataset.lv=G?'r'+L:L;$$('.top .logo,.top nav a:first-child').forEach(a=>a.hash=home(1));
  if(v==='caccia'&&by[a]&&(a!=='sapientone'||allPass()||S.got.sapientone))el=hunt(a);
  else if(v==='sfida'&&P[a-1]&&full(a-1))el=quiz(a-1);
  else if(v==='officina'&&P[a-1]&&pass(a-1))el=lab(a-1);
@@ -1308,22 +1623,23 @@ function route(){
  else if(v==='doppi')el=duos();
  else if(v==='duello'&&duelOpen())el=duel();
  else if(v==='maestro'&&duelOpen()&&S.boss!=null)el=master();
- else if(v==='ragazzi')el=CASI[a]?caso(a):a==='misti'?misti():a==='parte'?parte():a==='ripasso'&&known().length>2?ripasso():teens();
+ else if(v==='critica'&&G)el=misti();
+ else if(v==='parte'&&G)el=parte();
  else if(v==='ripasso'&&known().length>2)el=ripasso();
  else if(v==='classe')el=a?squadre():classe();
  else if(v==='mosse')el=moves();
  else el=album();
- $$('.top nav a').forEach(x=>x.hash==='#'+(!v||v==='livello'?'album':v)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+ $$('.top nav a').forEach(x=>x.hash==='#'+(!v||v==='livello'?home(1):v)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
  if(!first)focusOn(el);first=false;
 }
 const rs=$('#reset');let sure;
 rs.onclick=()=>{if(!sure){rs.textContent='Sicuro? Tocca ancora per svuotarlo';sure=setTimeout(()=>{sure=0;rs.textContent='Svuota l’album'},4000);return}
- clearTimeout(sure);sure=0;rs.textContent='Svuota l’album';S=blank();save();location.hash==='#'+home()?route():location.hash=home()};
-function boot(d){let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=blank(s);route()}
+ clearTimeout(sure);sure=0;rs.textContent='Svuota l’album';A=blank({g:G});save();location.hash==='#'+home()?route():location.hash=home()};
+function boot(d){let s=d&&d.S;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}A=blank(s);route()}
 addEventListener('hashchange',route);
 // gli occhi delle figurine grandi guardano il dito
 addEventListener('pointermove',e=>{const s=document.documentElement.style,c=v=>Math.max(-1,Math.min(1,v));s.setProperty('--ex',(c(e.clientX/innerWidth*2-1)*4).toFixed(1));s.setProperty('--ey',(c(e.clientY/innerHeight*2-1)*3).toFixed(1))},{passive:true});
-window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.snapshot?.(()=>({S:A}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
