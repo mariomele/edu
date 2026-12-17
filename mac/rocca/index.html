@@ -43,9 +43,9 @@ const touch=matchMedia('(pointer:coarse)').matches;
 const TXT={
  it:{title:'Princess of Persia',fal:'Fal di Hafez…',falT:'Fāl-e Hāfez',falN:n=>'ghazal '+n,yalda:'Shab-e Yaldā mobārak!',more3:'Un altro fal',eggs:'Segreti',eggH:'I nove segreti: inchinati (↓) dove qualcosa brilla',eggAll:'Tutti e nove! Damet garm: parti con un cuore in più.',about:'Comandi e storia…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',level:'Livello',sound:'Suono',music:'Musica',colour:'A colori',sand:'Clessidra (45 minuti)',sandLow:n=>n>1?`Restano ${n} minuti di sabbia!`:'Resta un minuto di sabbia!',sandOut:['La sabbia è finita: Zahhak tiene il trono.','Riprova questo livello: la clessidra si riempie di nuovo.','Si può togliere dal menu Partita.'],skip:'salta ▸',cbtn:'Colori',bbtn:'B/N',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',go:'Avanti',step:'PASSO',hitb:'SPADA',
   levels:['Le segrete di Alamut','Il palazzo di Susa','I giardini di Pasargade','La grotta del Damavand','Le torri del vento di Yazd','Le vetrate di Shiraz','Persepoli','Babilonia, la Porta di Ishtar','I tetti di Isfahan'],
-  rooms:[['La cella','Il corridoio','Le punte','Il cancello','La porta'],['La scala nascosta','Il salone di Dario','La piastra','Le lame','L’anticamera'],['Il roseto','La fontana','Il labirinto','Il pergolato','Il padiglione di Ciro'],['I soffioni','Il ponte che crolla','Le ossa','Il pozzo','La tana del Div'],['La porta del deserto','La torre del vento','Il canale asciutto','La cisterna','Il caravanserraglio'],['La sala rosa','La luce a colori','Il giardino di Hafez','Il chiostro','Il bazar'],['La scalinata','La Porta di tutte le Genti','La sala delle cento colonne','Il tesoro','Il palazzo di Serse'],['La Via delle Processioni','La Porta di Ishtar','Le mura blu','La porta dei draghi','Il palazzo di Baldassar'],['I tetti','Il minareto','Le cupole','Il cancello della luna','La sala del trono']],
+  rooms:[['La cella','Il corridoio','Le punte','Il cancello','La porta'],['La scala nascosta','Il salone di Dario','La piastra','Le lame','L’anticamera'],['Il roseto','La fontana','Il labirinto','Il pergolato','Il padiglione di Ciro'],['I soffioni','Il ponte che crolla','Le ossa','Il pozzo','La tana del Div'],['La porta del deserto','La torre del vento','Il canale asciutto','La cisterna','Il tempio del fuoco'],['La sala rosa','La luce a colori','Il giardino di Hafez','Il chiostro','Il bazar'],['La scalinata','La Porta di tutte le Genti','La sala delle cento colonne','Il tesoro','Il palazzo di Serse'],['La Via delle Processioni','La Porta di Ishtar','Le mura blu','La porta dei draghi','Il palazzo di Baldassar'],['I tetti','Il minareto','Le cupole','Il cancello della luna','La sala del trono']],
   foes:[['Gholam','Arzhang'],['Farrokh','Garsivaz'],['Bahram','Afrasiab'],['Houshang','Div-e Sepid'],['Kamran','Doodool Tala'],['Parviz','Pahlavan Pashmak'],['Immortale','Akvan Div'],['Ardavan','Baldassar'],['Shabgard','Zahhak']],
-  words:'Parole persiane…',ok:'Ho capito',gloss:['Le parole persiane del gioco','','AFARIN\tbrava!','BEZAN\tcolpisci!','YAVASH\tpiano','EY VAY\toh no!','NUSH-E JAN\tbuon appetito (o buona bevuta)','SHAMSHIR\tla spada','DIV\tun demone delle leggende','PAHLAVAN\tun campione · PASHMAK: lo zucchero filato','TAAROF\tla gara di cortesia: si rifiuta almeno tre volte','LAMASSU\til toro alato con la testa d’uomo','SIMORGH\tl’uccello magico dello Shahnameh,','\til Libro dei Re del poeta Ferdowsi','KAVEH\til fabbro che si ribella al re Zahhak'],
+  words:'Parole persiane…',ok:'Ho capito',gloss:['Le parole persiane del gioco','','AFARIN\tbrava!','BEZAN\tcolpisci!','YAVASH\tpiano','EY VAY\toh no!','NUSH-E JAN\tbuon appetito (o buona bevuta)','SHAMSHIR\tla spada','DIV\tun demone delle leggende','PAHLAVAN\tun campione · PASHMAK: lo zucchero filato','TAAROF\tla gara di cortesia: si rifiuta almeno tre volte','LAMASSU\til toro alato con la testa d’uomo','FARVAHAR\til simbolo alato degli zoroastriani:','\tbuoni pensieri, buone parole, buone azioni','SIMORGH\tl’uccello magico del Libro dei Re di Ferdowsi','KAVEH\til fabbro che si ribella al re Zahhak'],
   info:['Zahhak, il re dei serpenti, ha rubato il trono di Persia e ha','chiuso la principessa Shahrzad ad Alamut. Aiutala a riprenderlo!','',...(touch?
    ['CORRI\t◀ ▶','SALTA\t▲ · tienilo premuto in volo per aggrapparti','SCENDI\t▼ sul bordo · mentre corri fa la capriola','PASSO\ttoccalo: si accende e cammini piano, così le','\tpunte non fanno male. Ritoccalo per correre','SPADA\tcolpisce, ma solo con un nemico vicino e dopo','\taver trovato la spada nelle segrete','PARA\t▲ appena la lama del nemico brilla e scende.','\tSe il tempo è giusto resta scoperto: colpisci!']:
    ['CORRI\t← →','SALTA\t↑ · tienilo premuto in volo per aggrapparti','SCENDI\t↓ sul bordo · mentre corri fa la capriola','PASSO\tMaiusc (⇧) tenuto premuto insieme a ← o →:','\tcammini piano e le punte non fanno male','SPADA\tbarra spaziatrice. Colpisce solo con un nemico','\tvicino e dopo aver trovato la spada nelle segrete','PARA\t↑ appena la lama del nemico brilla e scende.','\tSe il tempo è giusto resta scoperto: colpisci!']),'POZIONI\tguarda il segno: il teschio è veleno!','TEMPO\t45 minuti di sabbia (si toglie dal menu Partita)'],
@@ -53,20 +53,20 @@ const TXT={
    [touch?'Lame! In corsa, ▼ per la capriola':'Lame! In corsa, ↓ per la capriola',touch?'Salto lungo: tieni ▲ per aggrapparti':'Salto lungo: tieni ↑ per aggrapparti','La piastra che apre il cancello è lassù.','Tre lame, una dopo l’altra.','Garsivaz, il traditore, sbarra la porta.'],
    ['Bevi la piuma e salta!','Lassù c’è una pozione, ma il pavimento crolla.','Frecce nell’ampolla? Il mondo si capovolge.','L’orologio rallenta tutto, anche le lame.','Atash raddoppia i colpi. Contro Afrasiab serve!'],
    ['Aspetta che il getto si spenga.','Corri sul ponte, o passa piano fra i cristalli.','L’occhio chiuso: nessuno ti vede più.','In cima c’è la piastra. Con la piuma non ti fai male.','Div-e Sepid, il demone bianco, ti aspetta.'],
-   ['Yavash, piano! Attenta al vuoto.','Dalla torre scende aria fresca. E una guardia.','Lama, poi salto lungo.','La piastra è in alto: sali e poi corri.','Doodool Tala, tutto d’oro, sbarra la strada.'],
+   ['Yavash, piano! Attenta al vuoto.','Dalla torre scende aria fresca. E una guardia.','Lama, poi salto lungo.','La piastra è in alto: sali e poi corri.','Il fuoco arde dal 470. Doodool Tala luccica e basta.'],
    ['Guarda che luce! Ma Parviz ti ha vista.','Sul cornicione c’è una pozione per sparire.','Hafez cantava le rose. Un cuore ti aspetta lassù.','La piastra è oltre la lastra rotta.','Pahlavan Pashmak: dolce solo di nome.'],
-   ['La scalinata di Persepoli: due lame, poi un duello.','I lamassu fanno la guardia. Cerca il cuore!','Il pavimento cede: non fermarti.','Bevi la piuma del Simorgh e salta giù.','Akvan Div: il più furbo dei demoni.'],
+   ['Un popolo di pietra sale le scale. A te, due lame.','I lamassu fanno la guardia. Cerca il cuore!','Il pavimento cede: non fermarti.','Bevi la piuma del Simorgh e salta giù.','Akvan Div: il più furbo dei demoni.'],
    ['Centoventi leoni ti guardano passare.','Tori e draghi d’oro. E uno scheletro!','Due salti lunghi, uno dopo l’altro.','Pesta la piastra e corri. Più su c’è una vita.','Baldassar non sa leggere i muri.'],
    ['Zahhak ha vietato la musica. I grilli fanno finta di niente.','Su, fino in cima al minareto.','Salta da una cupola all’altra.','Uno scheletro veglia sul cancello.','Zahhak! È l’ultimo duello.']],
   sword:touch?'Lo shamshir! SPADA colpisci, ▲ pari':'Lo shamshir! Spazio colpisce, ↑ para',potions:{H:'Golab, acqua di rose: +1 vita. Nush-e jan!',B:'Anar, la melagrana: un cuore in più, tutti pieni!',F:'Piuma del Simorgh: leggera come l’aria',V:'Ey vay! Zahr, il veleno: −1 vita',R:'Vāruneh: il mondo a testa in giù!',A:'Atash, il fuoco: colpi doppi',I:'Napadid: nessuno ti vede',T:'Saat, l’orologio: il tempo rallenta'},perfect:'Afarin, parata perfetta! Bezan, colpisci!',nosword:'Senza spada non puoi difenderti!',
   died:{fall:'Shahrzad è caduta troppo in basso.',spike:'Shahrzad è finita sulle punte.',pit:'Shahrzad è caduta nel vuoto.',sword:'Shahrzad ha perso il duello.',rock:'Un masso ha colpito Shahrzad.',chop:'La lama ha colpito Shahrzad.',jet:'Un getto di fuoco ha colpito Shahrzad.',lava:'Shahrzad è caduta nel fuoco.'},
-  cuts:[['Yeki bud, yeki nabud: c’era e non c’era un re serpente…','«Hai tempo finché scende la sabbia, principessa!»'],['Fuori dalle segrete!','Una scala nascosta porta al palazzo di Susa.'],['«È scappata?! E con i capelli al vento?!»','Oltre il muro, i giardini di Pasargade.'],['Il padiglione sembra tranquillo…','Una botola! Sotto c’è la grotta del monte Damavand.'],['Di nuovo all’aria aperta!','Davanti a te Yazd, la città delle torri del vento.'],['Un cammello! Addio, Doodool Tala!','Attraverso il deserto, fino a Shiraz, la città delle rose.'],['Kaveh il fabbro: anche lui vuole cacciare Zahhak.','«Passa da Persepoli, principessa. Io porto il popolo!»'],['Dal cielo scende il Simorgh, l’uccello delle leggende.','In volo fino a Babilonia, alla Porta di Ishtar!'],['Nel palazzo di Baldassar c’era un tappeto… che vola!','A Isfahan i serpenti di Zahhak divorano cervelli: usa il tuo!'],['Zahhak cade: lo aspettano le catene sul Damavand.','Kaveh alza lo stendardo: il trono torna a Shahrzad!']],
+  cuts:[['Yeki bud, yeki nabud: c’era e non c’era un re serpente…','«Hai tempo finché scende la sabbia, principessa!»'],['Fuori dalle segrete!','Una scala nascosta porta al palazzo di Susa.'],['«È scappata?! E con i capelli al vento?!»','Oltre il muro, i giardini di Pasargade.'],['Il padiglione di Ciro sembra tranquillo…','Una botola! Sotto c’è la grotta del monte Damavand.'],['Di nuovo all’aria aperta!','Davanti a te Yazd, la città delle torri del vento.'],['Un cammello! Addio, Doodool Tala!','Attraverso il deserto, fino a Shiraz, la città delle rose.'],['Kaveh il fabbro: anche lui vuole cacciare Zahhak.','Chi passa per primo? È il taarof: può durare ore.'],['Il Faravahar di Persepoli: tre file di penne, tre regole.','Arriva il Simorgh! In volo fino a Babilonia.'],['Nel palazzo di Baldassar c’era un tappeto… che vola!','A Isfahan i serpenti di Zahhak divorano cervelli: usa il tuo!'],['Zahhak cade: lo aspettano le catene sul Damavand.','Il trono torna a Shahrzad. E si balla!']],
   win:t=>['Zahhak è sconfitto: il trono torna a Shahrzad,','principessa di Persia!','Primo decreto: le donne possono di nuovo cantare.','Secondo decreto: anche ballare.','',`Tempo: ${t}`],best:t=>`Record: ${t}`,locked:'La porta è chiusa: prima vinci il duello.'},
  en:{title:'Princess of Persia',fal:'Fal of Hafez…',falT:'Fāl-e Hāfez',falN:n=>'ghazal '+n,yalda:'Shab-e Yaldā mobārak!',more3:'Another fal',eggs:'Secrets',eggH:'The nine secrets: bow (↓) where something glints',eggAll:'All nine! Damet garm: you start with an extra heart.',about:'Controls and story…',hall:'◂ Game room',game:'Game',newg:'Restart',level:'Level',sound:'Sound',music:'Music',colour:'In colour',sand:'Hourglass (45 minutes)',sandLow:n=>n>1?`${n} minutes of sand left!`:'One minute of sand left!',sandOut:['The sand has run out: Zahhak keeps the throne.','Try this level again: the hourglass fills up once more.','You can switch it off in the Game menu.'],skip:'skip ▸',cbtn:'Colour',bbtn:'B/W',lang:'Language',play:'Play',again:'Try again',more:'Play again',go:'Go on',step:'STEP',hitb:'SWORD',
   levels:['The dungeons of Alamut','The palace of Susa','The gardens of Pasargadae','The cave of Damavand','The wind towers of Yazd','The stained glass of Shiraz','Persepolis','Babylon, the Ishtar Gate','The rooftops of Isfahan'],
-  rooms:[['The cell','The corridor','The spikes','The gate','The door'],['The hidden stair','The hall of Darius','The plate','The blades','The antechamber'],['The rose garden','The fountain','The maze','The pergola','The pavilion of Cyrus'],['The fire vents','The falling bridge','The bones','The well','The Div’s lair'],['The desert gate','The wind tower','The dry channel','The cistern','The caravanserai'],['The pink hall','The coloured light','The garden of Hafez','The cloister','The bazaar'],['The great stairway','The Gate of All Nations','The hundred-column hall','The treasury','The palace of Xerxes'],['The Processional Way','The Ishtar Gate','The blue walls','The gate of the dragons','The palace of Belshazzar'],['The rooftops','The minaret','The domes','The moon gate','The throne room']],
+  rooms:[['The cell','The corridor','The spikes','The gate','The door'],['The hidden stair','The hall of Darius','The plate','The blades','The antechamber'],['The rose garden','The fountain','The maze','The pergola','The pavilion of Cyrus'],['The fire vents','The falling bridge','The bones','The well','The Div’s lair'],['The desert gate','The wind tower','The dry channel','The cistern','The fire temple'],['The pink hall','The coloured light','The garden of Hafez','The cloister','The bazaar'],['The great stairway','The Gate of All Nations','The hundred-column hall','The treasury','The palace of Xerxes'],['The Processional Way','The Ishtar Gate','The blue walls','The gate of the dragons','The palace of Belshazzar'],['The rooftops','The minaret','The domes','The moon gate','The throne room']],
   foes:[['Gholam','Arzhang'],['Farrokh','Garsivaz'],['Bahram','Afrasiab'],['Houshang','Div-e Sepid'],['Kamran','Doodool Tala'],['Parviz','Pahlavan Pashmak'],['Immortal','Akvan Div'],['Ardavan','Belshazzar'],['Shabgard','Zahhak']],
-  words:'Persian words…',ok:'Got it',gloss:['The Persian words in the game','','AFARIN\tbravo!','BEZAN\tstrike!','YAVASH\tslowly','EY VAY\toh no!','NUSH-E JAN\tenjoy your food (or drink)','SHAMSHIR\tthe sword','DIV\ta demon of legend','PAHLAVAN\ta champion · PASHMAK: candy floss','TAAROF\tthe politeness contest: refuse at least three times','LAMASSU\tthe winged bull with a man’s head','SIMORGH\tthe magic bird of the Shahnameh,','\tthe poet Ferdowsi’s Book of Kings','KAVEH\tthe blacksmith who rises against King Zahhak'],
+  words:'Persian words…',ok:'Got it',gloss:['The Persian words in the game','','AFARIN\tbravo!','BEZAN\tstrike!','YAVASH\tslowly','EY VAY\toh no!','NUSH-E JAN\tenjoy your food (or drink)','SHAMSHIR\tthe sword','DIV\ta demon of legend','PAHLAVAN\ta champion · PASHMAK: candy floss','TAAROF\tthe politeness contest: refuse at least three times','LAMASSU\tthe winged bull with a man’s head','FARVAHAR\tthe winged symbol of the Zoroastrians:','\tgood thoughts, good words, good deeds','SIMORGH\tthe magic bird of Ferdowsi’s Book of Kings','KAVEH\tthe blacksmith who rises against King Zahhak'],
   info:['Zahhak, king of serpents, has stolen the throne of Persia and','locked Princess Shahrzad in Alamut. Help her take it back!','',...(touch?
    ['RUN\t◀ ▶','JUMP\t▲ · hold it in the air to grab a ledge','DOWN\t▼ at a ledge · while running, it rolls','STEP\ttap it: it lights up and you walk slowly, so','\tspikes don’t hurt. Tap again to run','SWORD\tstrikes, but only with an enemy close by and','\tonce you have found the sword in the dungeons','PARRY\t▲ as the enemy’s blade flashes and comes down.','\tTime it right and he is wide open: strike!']:
    ['RUN\t← →','JUMP\t↑ · hold it in the air to grab a ledge','DOWN\t↓ at a ledge · while running, it rolls','STEP\thold Shift (⇧) together with ← or →:','\tyou walk slowly and spikes don’t hurt','SWORD\tspace bar. It only strikes with an enemy close','\tby and once you have found the sword','PARRY\t↑ as the enemy’s blade flashes and comes down.','\tTime it right and he is wide open: strike!']),'POTIONS\tcheck the sign: the skull is poison!','TIME\t45 minutes of sand (switch off in the Game menu)'],
@@ -74,14 +74,14 @@ const TXT={
    [touch?'Blades! Run, then ▼ to roll':'Blades! Run, then ↓ to roll',touch?'Long jump: hold ▲ to grab the edge':'Long jump: hold ↑ to grab the edge','The plate that opens the gate is up there.','Three blades in a row.','Garsivaz the traitor bars the door.'],
    ['Drink the feather and jump!','There is a potion up there, but the floor crumbles.','Arrows on the flask? The world turns upside down.','The clock slows everything, even the blades.','Atash doubles your strikes. Afrasiab is tough!'],
    ['Wait until the jet of fire dies down.','Run over the bridge, or step slowly through the crystals.','The closed eye: nobody can see you.','The plate is at the top. The feather breaks your fall.','Div-e Sepid, the white demon, awaits you.'],
-   ['Yavash, slowly! Mind the gap.','Cool air blows down the tower. And a guard.','A blade, then a long jump.','The plate is up high: climb, then run.','Doodool Tala, all in gold, bars the way.'],
+   ['Yavash, slowly! Mind the gap.','Cool air blows down the tower. And a guard.','A blade, then a long jump.','The plate is up high: climb, then run.','Burning since 470. Doodool Tala merely glitters.'],
    ['Look at that light! But Parviz has seen you.','On the ledge is a potion to disappear.','Hafez sang of roses. A heart awaits up there.','The plate is past the broken slab.','Pahlavan Pashmak: sweet in name only.'],
-   ['The stairway of Persepolis: two blades, then a duel.','The lamassu stand guard. Look for the heart!','The floor gives way: don’t stop.','Drink the Simorgh’s feather and jump down.','Akvan Div: the most cunning of demons.'],
+   ['Stone people climb the stairs. You get two blades.','The lamassu stand guard. Look for the heart!','The floor gives way: don’t stop.','Drink the Simorgh’s feather and jump down.','Akvan Div: the most cunning of demons.'],
    ['A hundred and twenty lions watch you pass.','Golden bulls and dragons. And a skeleton!','Two long jumps, one after the other.','Step on the plate and run. Higher up is a life.','Belshazzar can’t read walls.'],
    ['Zahhak has banned music. The crickets play on.','Up, to the top of the minaret.','Jump from dome to dome.','A skeleton watches over the gate.','Zahhak! This is the last duel.']],
   sword:touch?'The shamshir! SWORD strikes, ▲ parries':'The shamshir! Space strikes, ↑ parries',potions:{H:'Golab, rose water: +1 life. Nush-e jan!',B:'Anar, pomegranate: one more heart, all full!',F:'Simorgh’s feather: light as air',V:'Ey vay! Zahr, poison: −1 life',R:'Vāruneh: the world upside down!',A:'Atash, fire: double strikes',I:'Napadid: nobody sees you',T:'Saat, the clock: time slows down'},perfect:'Afarin, perfect parry! Bezan, strike!',nosword:'Without a sword you can’t defend yourself!',
   died:{fall:'Shahrzad fell too far.',spike:'Shahrzad landed on the spikes.',pit:'Shahrzad fell into the void.',sword:'Shahrzad lost the duel.',rock:'A falling stone hit Shahrzad.',chop:'The blade hit Shahrzad.',jet:'A jet of fire hit Shahrzad.',lava:'Shahrzad fell into the fire.'},
-  cuts:[['Yeki bud, yeki nabud: there was, and was not, a serpent king…','“You have until the sand runs out, princess!”'],['Out of the dungeons!','A hidden stair leads to the palace of Susa.'],['“She got away?! With her hair in the wind?!”','Beyond the wall, the gardens of Pasargadae.'],['The pavilion looks quiet…','A trapdoor! Below lies the cave of Mount Damavand.'],['Out in the open again!','Ahead lies Yazd, the city of wind towers.'],['A camel! Goodbye, Doodool Tala!','Across the desert to Shiraz, the city of roses.'],['Kaveh the blacksmith: he wants Zahhak gone too.','“Go through Persepolis, princess. I’ll bring the people!”'],['Down from the sky comes the Simorgh, bird of legend.','Flying all the way to Babylon and the Ishtar Gate!'],['In Belshazzar’s palace there was a carpet… and it flies!','In Isfahan Zahhak’s serpents feed on brains: use yours!'],['Zahhak falls: chains await him on Mount Damavand.','Kaveh raises the banner: the throne is Shahrzad’s again!']],
+  cuts:[['Yeki bud, yeki nabud: there was, and was not, a serpent king…','“You have until the sand runs out, princess!”'],['Out of the dungeons!','A hidden stair leads to the palace of Susa.'],['“She got away?! With her hair in the wind?!”','Beyond the wall, the gardens of Pasargadae.'],['The pavilion looks quiet…','A trapdoor! Below lies the cave of Mount Damavand.'],['Out in the open again!','Ahead lies Yazd, the city of wind towers.'],['A camel! Goodbye, Doodool Tala!','Across the desert to Shiraz, the city of roses.'],['Kaveh the blacksmith: he wants Zahhak gone too.','Who goes first? It’s taarof: this may take hours.'],['The Faravahar of Persepolis: three rows of feathers, three rules.','Here comes the Simorgh! Next stop, Babylon.'],['In Belshazzar’s palace there was a carpet… and it flies!','In Isfahan Zahhak’s serpents feed on brains: use yours!'],['Zahhak falls: chains await him on Mount Damavand.','The throne is Shahrzad’s again. Time to dance!']],
   win:t=>['Zahhak is beaten: the throne returns to Shahrzad,','Princess of Persia!','First decree: women may sing again.','Second decree: and dance.','',`Time: ${t}`],best:t=>`Record: ${t}`,locked:'The door is locked: win the duel first.'}};
 const t=k=>TXT[lang][k];
 // ===== Fal di Hafez (testo persiano da ganjoor.net, traduzioni nostre): numero del ghazal, i due emistichi, traduzione, responso =====
@@ -122,8 +122,18 @@ const SAY={meet:[
  ['جات خالی!','Jāt khāli!',{it:'Il tuo posto è vuoto! (ci manchi)',en:'Your place is empty! (we miss you)'}],
  ['برو کشکتو بساب!','Boro kashketo besāb!',{it:'Macina il tuo kashk! (fatti i fatti tuoi)',en:'Grind your own kashk! (mind your business)'}],
  ['گربه عابد شده!','Gorbe ābed shode!',{it:'Il gatto si è fatto devoto! (poveri topi)',en:'The cat has turned pious! (poor mice)'}]],
+ fire:['زردی من از تو، سرخی تو از من!','Zardi-ye man az to, sorkhi-ye to az man!',{it:'A te il mio pallore, a me il tuo rossore!',en:'Take my pallor, give me your glow!'}],
  hair:['موئه، مار که نیست!','Mu’e, mār ke nist!',{it:'Sono capelli, mica serpenti!',en:'It’s hair, not snakes!'}],
  die:[['Ey vay!'],['Khāk bar saram!',{it:'(Terra sulla mia testa!)',en:'(Dust upon my head!)'}],['Āsh-e nakhorde o dahān-e sukhte!',{it:'(Minestra non mangiata e bocca scottata!)',en:'(Soup uneaten, yet a burnt mouth!)'}]]};
+// battute delle scenette
+const CS={mine:['تخت من!','Takht-e man!',{it:'Il trono è mio!',en:'The throne is mine!'}],dream:['به همین خیال باش!','Be hamin khiyāl bāsh!',{it:'Sì, continua a sognare!',en:'Keep dreaming!'}],ban:['موسیقی ممنوع!','Musiqi mamnu’!',{it:'Vietata la musica!',en:'Music is banned!'}],
+ statue:['چه مجسمه‌ی خوشگلی!','Che mojassame-ye khoshgeli!',{it:'Ma che bella statua!',en:'What a lovely statue!'}],walked:['مجسمه راه رفت؟!','Mojassame rāh raft?!',{it:'La statua se n’è andata?!',en:'The statue walked off?!'}],
+ gone:['قربان، فرار کرد!','Ghorbān, farār kard!',{it:'Maestà… è scappata!',en:'Sire… she got away!'}],notme:['به من چه!','Be man che!',{it:'E io che c’entro?',en:'What’s it to me?'}],
+ roses:['به‌به، چه گلستانی!','Bah bah, che golestāni!',{it:'Ah, che roseto!',en:'Ah, what a rose garden!'}],vay:['ای وای!','Ey vāy!',{it:'Oh no!',en:'Oh no!'}],air:['آخیش، هوا!','Ākheysh, havā!',{it:'Aaah, aria!',en:'Aaah, fresh air!'}],
+ taxi:['تاکسی!','Tāksi!',{it:'Taxi!',en:'Taxi!'}],taken:['شرمنده، دربسته!','Sharmande, darbaste!',{it:'Spiacente, è già occupato!',en:'Sorry, this one’s taken!'}],
+ mustgo:['ضحاک باید بره!','Zahhāk bāyad bere!',{it:'Zahhak se ne deve andare!',en:'Zahhak must go!'}],please:['بفرمایید!','Befarmāyid!',{it:'Prego, prima lei!',en:'Please, after you!'}],noyou:['نه، شما بفرمایید!','Na, shomā befarmāyid!',{it:'No no, prima lei!',en:'No no, after you!'}],never:['امکان نداره!','Emkān nadāre!',{it:'Non se ne parla!',en:'Out of the question!'}],
+ good:['پندار نیک، گفتار نیک، کردار نیک','Pendār-e nik, goftār-e nik, kerdār-e nik',{it:'Buoni pensieri, buone parole, buone azioni',en:'Good thoughts, good words, good deeds'}],homa:['هما باز تأخیر داشت؟','Homā bāz ta’khir dāsht?',{it:'L’uccello Homa era di nuovo in ritardo?',en:'Was the Homa bird late again?'}],
+ rug:['فرش دستبافه، جت که نیست!','Farsh-e dastbāfe, jet ke nist!',{it:'È un tappeto fatto a mano, mica un jet!',en:'It’s a handmade carpet, not a jet!'}],back:['برمی‌گردم!','Barmigardam!',{it:'Tornerò!',en:'I’ll be back!'}],free:['موسیقی آزاد!','Musiqi āzād!',{it:'Musica libera!',en:'Music is free!'}]};
 // ===== Un segreto per livello: ci si inchina (↓) dove brilla. Colonna, riga, disegno, colore, persiano, testi =====
 const EGG=[
  [8,1,'tea','','چای قندپهلو',{it:['Chāy-e ghand-pahlu','Il tè con lo zucchero a fianco: la zolletta va','fra i denti, mai nel bicchiere. Il tè delle','segrete è pessimo, ma rifiutare è maleducato.'],en:['Chāy-e ghand-pahlu','Tea with sugar on the side: the lump goes between','your teeth, never in the glass. Dungeon tea is','awful, but it would be rude to refuse.']}],
@@ -206,6 +216,7 @@ function mkGuard(c,r,kind){const D=DUEL[lvl],b=BONUS[kind],hp=D[0]+b,skill=Math.
 // ===== Pose: angoli in gradi da "verso il basso", positivi in avanti =====
 const POSE={
  stand:{py:33,lean:0,lt:4,ls:0,rt:-4,rs:-2,la:-6,lf:4,ra:8,rf:14,rot:0},
+ statue:{py:33,lean:-3,lt:26,ls:4,rt:-12,rs:-8,la:-70,lf:-130,ra:128,rf:150,rot:0},
  crouch:{py:19,lean:24,lt:78,ls:-25,rt:58,rs:-62,la:30,lf:55,ra:42,rf:65,rot:0},
  hop:{py:34,lean:0,lt:6,ls:-6,rt:-8,rs:-18,la:168,lf:176,ra:160,rf:172,rot:0},
  rjump:{py:32,lean:16,lt:58,ls:22,rt:-48,rs:-85,la:65,lf:95,ra:-55,rf:-30,rot:0},
@@ -361,31 +372,108 @@ const THEME=[0,1,4,5,6,7,8,9,2],theme=()=>cut?cut.th:lvl===LEVELS.length-1&&room
 // [sopra la lastra, davanti, bordo, muro, fuga fra le pietre]
 const STONE=[['q|#8b93a8','w|#5d657e','k|#343a50','m|#474e68','k|#262b3e'],['q|#f0d9a0','w|#c99a58','k|#1f8f8f','m|#a8603c','k|#6e3524'],['q|#b7b4e0','w|#7f78b0','k|#4a3f78','m|#5c4f8c','k|#33285c'],['q|#f2c0a8','w|#b5504a','k|#f2bf3d','m|#7a2a48','k|#4a1430'],['q|#9ad66a','w|#d8b184','k|#3f8f4a','m|#3f7d4a','k|#245232'],['q|#b7a3e6','w|#66528f','k|#ff8a3a','m|#4a3a6e','k|#2a1f45'],['q|#f2d49a','w|#c08a52','k|#8a5a30','m|#a87444','k|#6e4526'],['q|#f7d9dc','w|#c96a86','k|#2a8f9a','m|#8a3d5c','k|#4f1f38'],['q|#e2cfae','w|#a08768','k|#6a5540','m|#7d6850','k|#4a3b2e'],['q|#f0d8a0','w|#b98a4e','k|#e8b83a','m|#1f4f9a','k|#143468']];
 const poly2=p=>{g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill();};
-// animali in rilievo sui mattoni smaltati: 0 leone, 1 toro, 2 mushkhushshu, il drago di Babilonia. d: verso, z: grandezza
-function beast(x,y,n,d,z){const m=(u,v)=>[x+d*u*z,y-v*z],c=n===0?'w|#f2d9a0':n===1?'w|#e0a83a':'w|#f6ead0',e=n===2?'k|#e0a83a':'k|#8a5a24';
-  for(const[u,w]of[[-13,-17],[-9,-8],[9,7],[13,17]])bones([[m(u,14),m((u+w)/2,7),5*z,4*z],[m((u+w)/2,7),m(w,1),3.6*z,3*z],[m(w,1),m(w+3,1),3*z,2.4*z]],c);
-  if(n===2){ropes([m(-15,18),m(-21,22),m(-24,30),m(-20,36)],2.6*z,1.4*z,c);blob([m(-17,13),m(-16,21),m(0,21),m(13,22),m(15,14),m(0,11)],c);blob([m(9,20),m(15,30),m(17,39),m(22,39),m(20,28),m(17,16)],c);blob([m(16,37),m(18,43),m(24,42),m(29,38),m(22,36)],c);poly([...m(18,42),...m(16,49),...m(20,43)],e);}
-  else{ropes([m(-16,19),m(-22,17),m(-23,9),m(-25,5)],2.2*z,1.4*z,c);blob([m(-18,14),m(-17,23),m(-4,22),m(10,25),m(17,21),m(16,12),m(2,11)],c);
-    if(n===0){blob([m(6,14),m(6,28),m(14,33),m(22,29),m(21,16),m(14,11)],e);blob([m(14,22),m(15,30),m(22,30),m(28,25),m(25,21),m(19,19)],c);}
-    else{blob([m(13,20),m(14,29),m(21,31),m(29,24),m(27,20),m(20,20)],c);g.strokeStyle=tint('w|#f6ead0');g.lineWidth=1.8*z;g.beginPath();g.moveTo(...m(18,30));g.quadraticCurveTo(...m(20,38),...m(26,36));g.stroke();g.strokeStyle=ink();g.lineWidth=1;}}
-  fs('k|#1a1020');g.fillRect(...m(n===2?22:20,n===2?40.5:27.5),1.6,1.6);}
-// mattoni smaltati blu con i merli, e una fascia di rosette
-function glazed(x,y,w,c='#2458a8'){rect(x,y,w,H,'q|'+c);if(colour)for(let j=0;j*7<H-y;j++)for(let i=0;i*14<w;i++){const q=rnd(i+x,j+7);g.fillStyle=q>.5?`rgba(120,190,255,${(q-.5)*.4})`:`rgba(0,10,50,${(.5-q)*.6})`;g.fillRect(Math.min(x+w-2,x+1+i*14+(j%2)*7),y+1+j*7,Math.max(0,Math.min(13,w-2-i*14-(j%2)*7)),6);}
-  for(let u=x;u<x+w-12;u+=18){rect(u,y-7,13,8,'q|'+c);rect(u+3.5,y-13,6,7,'q|'+c);}rect(x,y,w,3,'w|#f2c65a',1);}
-function rosettes(x,y,w){rect(x,y-6,w,12,'k|#143468',1);rect(x,y-7,w,1.6,'w|#f2c65a',1);rect(x,y+5.6,w,1.6,'w|#f2c65a',1);for(let u=x+8;u<x+w-4;u+=14){for(let k=0;k<6;k++){const a=k*Math.PI/3;ell(u+Math.cos(a)*2.8,y+Math.sin(a)*2.8,1.6,1.6,'w|#f6f0dc',1);}ell(u,y,1.5,1.5,'w|#f2c65a',1);}}
-// lamassu: toro alato con la testa d'uomo, alto quasi quanto la stanza. a: centro, y: terra, d: verso
-function lamassu(a,y,d){const m=(u,v)=>[a+d*u,y-v],S1='w|#d2ac80',S2='w|#b8906a',S3='w|#e6c79c',K='k|#5a3c28';
-  for(const[u,w,c]of[[-34,-40,S2],[14,8,S2],[-22,-24,S1],[34,34,S1]]){bones([[m(u,84),m((u+w)/2,44),19,13],[m((u+w)/2,44),m(w,9),11,10]],c);blob([m(w-8,0),m(w-7,11),m(w+6,12),m(w+12,0)],K);}
-  ropes([m(-44,104),m(-54,92),m(-55,60),m(-52,40)],5,6,S2);
-  blob([m(-48,74),m(-50,112),m(-20,118),m(16,116),m(40,132),m(52,112),m(48,78),m(20,66),m(-20,66)],S1);
-  for(let k=0;k<4;k++)for(let i=0;i<5;i++)ell(...m(24+i*6-k*1.5,84+k*9),3,3,S2); // riccioli sul petto
-  for(let k=0;k<8;k++)blob([m(26,112+k*6),m(-4-k*3,124+k*9),m(-44+k*3,136+k*11),m(-52+k*6,130+k*12),m(-18-k*1,114+k*8)],k%2?S3:S2);
-  for(let k=0;k<6;k++)blob([m(30,108+k*7),m(14,110+k*9),m(2+k,118+k*10),m(16,122+k*8)],k%2?S2:S3);
-  blob([m(18,126),m(14,158),m(22,192),m(50,192),m(60,168),m(58,146),m(44,124)],S3);
-  poly([...m(51,170),...m(62,156),...m(52,154)],S3);blob([m(28,158),m(36,146),m(50,150),m(62,148),m(62,128),m(54,106),m(40,104),m(32,124)],K);blob([m(46,153),m(58,152),m(57,147),m(48,147)],'w|#c8826a');if(colour)for(let k=0;k<5;k++){g.strokeStyle='#8a6448';g.beginPath();for(let i=0;i<5;i++)g.lineTo(...m(40+i*4,148-k*9-(i%2)*3));g.stroke();}g.strokeStyle=ink();
-  blob([m(13,180),m(10,146),m(18,122),m(31,126),m(28,156),m(26,184)],K);blob([m(36,170),m(43,176),m(51,170),m(43,165)],'w|#fff6e4');ell(...m(45,170.5),2.3,2.6,'k|#1a1020',1);bones([[m(34,178),m(43,180),2.6,2.6],[m(43,180),m(52,176),2.6,1.6]],K);
-  blob([m(28,170),m(22,178),m(8,180),m(14,168)],S1); // orecchio di toro
-  poly([...m(16,186),...m(55,186),...m(52,218),...m(20,218)],S3);for(const v of[192,200]){g.beginPath();g.moveTo(...m(18,v));g.quadraticCurveTo(...m(46,v-2),...m(55,v+8));g.lineWidth=3;g.strokeStyle=tint(K);g.stroke();}g.lineWidth=1;g.strokeStyle=ink();for(let i=0;i<6;i++)blob([m(19+i*6,217),m(22+i*6,226),m(26+i*6,217)],S2);}
+// rilievi: la stessa curva fa l'ombra portata, la pietra, il filo di luce in alto a sinistra e quello scuro in basso a destra
+function curve(p){const n=p.length;g.beginPath();for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n],z=p[(i+n-1)%n];if(!i)g.moveTo((z[0]+a[0])/2,(z[1]+a[1])/2);g.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);}g.closePath();}
+function carve(p,f,k=1){if(colour){g.save();g.translate(k,1.3*k);curve(p);g.fillStyle='rgba(25,8,10,.34)';g.fill();g.restore();}
+  curve(p);fs(f);g.fill();if(!colour){g.lineWidth=.8;g.stroke();g.lineWidth=1;return;}
+  g.save();g.clip();g.lineWidth=2*k;g.translate(.6*k,.7*k);curve(p);g.strokeStyle='rgba(255,248,222,.5)';g.stroke();g.translate(-1.2*k,-1.4*k);curve(p);g.strokeStyle='rgba(50,20,10,.3)';g.stroke();g.restore();
+  curve(p);g.lineWidth=.5;g.strokeStyle='rgba(50,22,14,.7)';g.stroke();g.lineWidth=1;g.strokeStyle=ink();}
+// segni incisi: linee sottili, senza il nero dei contorni
+function incise(L,w=.7,c='rgba(70,36,20,.75)'){g.lineWidth=w;g.strokeStyle=colour?c:'#000';g.beginPath();for(const l of L){g.moveTo(...l[0]);if(l.length===3)g.quadraticCurveTo(...l[1],...l[2]);else for(const q of l.slice(1))g.lineTo(...q);}g.stroke();g.lineWidth=1;g.strokeStyle=ink();}
+// una penna: dalla base b alla punta t, piegata verso c
+function quill(b,c,t,w,f,k=.6){const L=[],R=[];for(let i=0;i<=5;i++){const u=i/5,q=1-u,x=q*q*b[0]+2*u*q*c[0]+u*u*t[0],y=q*q*b[1]+2*u*q*c[1]+u*u*t[1],dx=2*q*(c[0]-b[0])+2*u*(t[0]-c[0]),dy=2*q*(c[1]-b[1])+2*u*(t[1]-c[1]),n=Math.hypot(dx,dy)||1,h=w/2*(.7+.3*u);L.push([x-dy/n*h,y+dx/n*h]);R.unshift([x+dy/n*h,y-dx/n*h]);}carve([...L,...R],f,k);incise([[b,c,t]],.4);}
+const curl=(x,y,r,f)=>{ell(x,y,r,r,f,1);g.lineWidth=.55;g.strokeStyle=colour?'rgba(60,28,16,.8)':'#000';g.beginPath();g.arc(x,y,r,0,7);g.moveTo(x+r*.5,y);g.arc(x,y,r*.45,0,4.6);g.stroke();g.lineWidth=1;g.strokeStyle=ink();};
+// animali in rilievo sui mattoni smaltati: 0 il leone di Ishtar, 1 il toro di Adad, 2 il mushkhushshu di Marduk (testa di serpente, zampe di leone davanti e d'aquila dietro). d: verso, z: grandezza
+function beast(x,y,n,d,z){const m=(u,v)=>[x+d*u*z,y-v*z],P=a=>a.map(q=>m(...q)),C=(a,f)=>carve(P(a),f,.7*z),A=['w|#f3e6c4','w|#e2a838','w|#f4ecd2'][n],B=['l|#cfb98c','l|#b57d22','l|#cdbf98'][n],Y='k|#d9962c',T='k|#2f7fb8';
+  const leg=(u,f,hind)=>{if(n===2&&!hind)C([[u-4,24],[u-2,12],[u-2,3],[u-2,0],[u+8,0],[u+7,3],[u+3,5],[u+3,13],[u+6,24]],f);else if(n===0)C(hind?[[u-8,20],[u-8,12],[u-4,8],[u-7,4],[u-8,0],[u+3,0],[u+3,3],[u,6],[u+2,11],[u+8,20]]:[[u-5,20],[u-3,9],[u-2,3],[u-2,0],[u+9,0],[u+8,3],[u+4,5],[u+4,11],[u+6,20]],f);
+    else if(n===1){C(hind?[[u-8,21],[u-7,13],[u-3,10],[u-5,3],[u+1,3],[u+2,10],[u+8,21]]:[[u-5,20],[u-3,11],[u-2,3],[u+4,3],[u+4,11],[u+6,20]],f);C(hind?[[u-6,4],[u-6,0],[u+3,0],[u+2,4]]:[[u-3,4],[u-3,0],[u+6,0],[u+5,4]],T);}
+    else{C([[u-7,27],[u-8,18],[u-2,12],[u-4,4],[u,3],[u+2,12],[u+7,24]],f);for(const k of[-5,0,5])C([[u-3,5],[u-1+k,3],[u+1+k*1.5,0],[u+k*1.3-2,0],[u-4,2]],Y);}};
+  if(n===0){quill(m(-23,26),m(-36,27),m(-38,9),2.8*z,A,.6*z);C([[-36,12],[-35,6],[-40,2],[-43,6],[-40,11]],Y);}
+  else if(n===1){quill(m(-23,29),m(-32,28),m(-30,11),2.2*z,A,.6*z);C([[-31,14],[-28,12],[-29,4],[-33,5]],T);}
+  else{quill(m(-17,25),m(-30,24),m(-29,39),3.4*z,A,.6*z);quill(m(-29,38),m(-28,45),m(-30,52),2.8*z,A,.6*z);C([[-31,49],[-27,49],[-25,54],[-30,57]],Y);}
+  leg(-7,B,1);leg(3,B,0);
+  if(n===0){C([[-28,18],[-27,28],[-16,30],[-2,27],[12,31],[20,24],[16,13],[4,12],[-8,16],[-18,13]],A);leg(-19,A,1);leg(13,A,0);incise([P([[-20,26],[-12,22],[-14,14]]),P([[-8,25],[-6,21],[-8,17]]),P([[-2,25],[0,20],[-2,16]])],.6);
+    C([[3,15],[2,28],[9,37],[19,39],[27,34],[25,22],[18,12],[10,9]],Y);incise([0,1,2,3].flatMap(r=>[0,1,2,3].map(k=>P([[5+r*4.5,15+k*6+r],[7+r*4.5,12+k*6+r],[9.5+r*4.5,14+k*6+r]]))),.7,'rgba(110,55,10,.9)');
+    C([[19,20],[18,32],[24,36],[31,34],[37,32],[39,28],[34,26],[35,21],[30,18],[24,17]],A);poly([...m(27,26.5),...m(38,27.5),...m(34,21.5),...m(28,22)],'k|#8e2f22',1);poly([...m(36,27.6),...m(35,24.6),...m(34,27.4)],'w|#fff',1);poly([...m(33,21.7),...m(32,24),...m(31,21.8)],'w|#fff',1);C([[18,33],[19,39],[24,36],[22,32]],A);incise([P([[27,32],[30,33],[32,31.5]]),P([[29,29],[33,30],[36,30]])],.8);}
+  else if(n===1){C([[-27,17],[-27,29],[-14,32],[2,30],[12,36],[22,33],[24,20],[14,12],[-2,15],[-18,13]],A);leg(-18,A,1);leg(14,A,0);incise([P([[-18,28],[-11,23],[-13,15]]),P([[12,32],[6,24],[11,16]])],.6);
+    for(let k=0;k<8;k++)ell(...m(-22+k*4.6,30.5+(k>5?(k-5)*1.6:0)),1.8*z,1.3*z,T,1);for(let k=0;k<5;k++)ell(...m(23.5-k*1.6,28-k*3.6),1.8*z,1.5*z,T,1);
+    C([[15,22],[15,35],[22,39],[29,38],[36,31],[40,28],[39,24],[34,24],[28,25],[23,18]],A);carve(P([[22,37],[25,44],[31,49],[38,48],[32,46],[28,41],[27,37]]),'w|#f6ecd0',.6*z);C([[17,34],[11,37],[14,33],[19,31]],A);incise([P([[27,33.5],[29.5,35],[32,33]]),P([[35,26],[37,27],[39,26]])],.9);ell(...m(29.5,33.4),.9*z,.9*z,'k|#2a160c',1);}
+  else{C([[-21,21],[-22,28],[-10,29],[4,27],[13,30],[18,24],[12,18],[-4,20],[-14,22]],A);leg(-15,A,1);leg(11,A,0);C([[8,23],[14,33],[16,44],[21,46],[21,36],[19,24],[14,19]],A);
+    incise([0,1].flatMap(r=>[...Array(8)].map((_,k)=>P([[-18+k*3.8+r%2*2,27-r*3],[-16+k*3.8+r%2*2,24.5-r*3],[-14+k*3.8+r%2*2,27-r*3]]))),.5);incise([0,1,2,3,4].map(k=>P([[14+k*.5,27+k*4],[16.5+k*.6,25+k*4],[19.5+k*.4,27+k*4]])),.6);
+    C([[15,44],[16,51],[22,52],[30,49],[34,46.6],[32,44],[25,44],[20,42]],A);carve(P([[17,51],[16.4,61],[18.6,61],[19.6,51]]),Y,.6*z);incise([P([[15,50],[12,54],[10,50]]),P([[24.5,48],[26.5,49.4],[28.5,48]]),P([[27,45.6],[33.4,46]])],.9);incise([P([[33,46],[38,46],[41,48]]),P([[38,46],[41,44]])],.9,'#c8402a');}}
+// mattoni smaltati blu con i merli a gradoni, bordo d'oro e una fascia di margherite
+function glazed(x,y,w,c='#1f55a6'){rect(x,y,w,H,'q|'+c);if(colour){const N=['#2a6fc0','#194a96','#2f86c4','#16418a','#235fb2'];for(let j=0;j*6<H-y;j++)for(let i=0;i*13<w+13;i++){const q=rnd(i+x,j+7),a=Math.max(x+1,x+1+i*13-(j%2)*6.5),b=Math.min(x+w-1,x+13+i*13-(j%2)*6.5);if(b<=a)continue;g.fillStyle=N[q*5|0];g.globalAlpha=.75;g.fillRect(a,y+1+j*6,b-a,5.4);g.globalAlpha=q>.8?.35:.14;g.fillStyle='#cfeaff';g.fillRect(a,y+1+j*6,b-a,.8);g.globalAlpha=1;}
+    const s=g.createLinearGradient(x,0,x+w,0);s.addColorStop(0,'rgba(255,255,255,.12)');s.addColorStop(.35,'rgba(255,255,255,0)');s.addColorStop(1,'rgba(0,8,40,.4)');g.fillStyle=s;g.fillRect(x+1,y,w-2,H);}
+  const n=Math.round(w/20),p=w/n;for(let i=0;i<n;i++){const u=x+i*p+1.5,v=p-3;poly([u,y,u,y-5,u+v*.18,y-5,u+v*.18,y-10,u+v*.36,y-10,u+v*.36,y-15,u+v*.64,y-15,u+v*.64,y-10,u+v*.82,y-10,u+v*.82,y-5,u+v,y-5,u+v,y],'q|#2a68b8');rect(u+v*.36,y-15,v*.28,1.4,'w|#f2c65a',1);}rect(x,y-1,w,3,'w|#f2c65a',1);}
+function rosettes(x,y,w){rect(x,y-7,w,14,'k|#102c5c',1);for(const[o,c]of[[-8.4,'w|#f2c65a'],[-6.2,'w|#f6f0dc'],[5.4,'w|#f6f0dc'],[7,'w|#f2c65a']])rect(x,y+o,w,1.2,c,1);const n=Math.round(w/15),p=w/n;for(let i=0;i<n;i++)daisy(x+(i+.5)*p,y+.1,4.6,'w|#fbf6e6','w|#f2b83a');}
+function daisy(x,y,r,f,c,n=10){for(let k=0;k<n;k++){const a=k*2*Math.PI/n;g.beginPath();g.ellipse(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,r*.4,r*.2,a,0,7);fs(f);g.fill();}ell(x,y,r*.3,r*.3,c,1);}
+// pietra di Persepoli: chiara, media, in ombra, incavo
+const PS=['w|#ecd3ab','w|#d6b489','w|#b98f67','l|#94704f'];
+// lamassu della Porta di tutte le Genti: toro alato con la testa d'uomo. a: centro, y: terra, d: verso
+function lamassu(a,y,d){const m=(u,v)=>[a+d*u,y-v],P=q=>q.map(e=>m(...e)),C=(q,f,k=1)=>carve(P(q),f,k),[S3,S1,S2,S0]=PS;
+  const fore=(u,f)=>{C([[u-11,78],[u-8,54],[u-6,42],[u-5,14],[u+6,14],[u+6,40],[u+8,54],[u+11,78]],f);C([[u-7,15],[u-8,0],[u+11,0],[u+8,14]],S0);incise([P([[u-5,44],[u,40],[u+6,43]]),P([[u-1,36],[u,18]])]);},
+    hind=(u,f)=>{C([[u-16,84],[u-15,62],[u-7,46],[u-11,36],[u-7,14],[u+4,14],[u+2,34],[u+4,46],[u+14,62],[u+18,84]],f);C([[u-9,15],[u-10,0],[u+9,0],[u+5,14]],S0);incise([P([[u-8,40],[u-3,42],[u+2,38]])]);};
+  hind(-20,S2);fore(20,S2);
+  quill(m(-48,104),m(-64,100),m(-58,40),5.4,S1);C([[-63,44],[-55,44],[-53,24],[-58,16],[-64,26]],S2);incise([P([[-60,40],[-58,22]]),P([[-57,40],[-56,24]])]);
+  C([[-52,72],[-58,94],[-50,114],[-28,118],[2,114],[26,120],[44,134],[56,118],[56,92],[46,72],[24,66],[-4,72],[-26,68]],S1,1.4);
+  hind(-38,S1);fore(40,S1);incise([P([[-50,106],[-26,104],[-24,74]]),P([[-20,78],[0,72],[24,74]]),P([[-8,104],[-5,92],[-10,80]]),P([[0,104],[4,92],[-1,80]]),P([[8,102],[12,92],[8,80]])]);
+  for(let r=0;r<5;r++)for(let k=0;k<4;k++)curl(...m(34+k*6-r*.6+(r%2)*3,80+r*6.4),2.9,r%2?S2:S3); // riccioli sul petto
+  // ala: remiganti lunghe, copritrici, poi le squame sulla spalla
+  for(let k=0;k<11;k++)quill(m(6-k*.8,108+k*4),m(-28+k*.6,106+k*7),m(-62+k*4.1,136+k*8.4),8.2,k%2?S1:S3,.8);
+  for(let k=0;k<8;k++)quill(m(20-k,108+k*4.6),m(2,110+k*6),m(-24+k*2.4,122+k*8),8,k%2?S3:S2,.7);
+  for(let r=0;r<3;r++)for(let k=0;k<7;k++){const q=m(6+r*8-k*.5,113+k*6+r*1.4);g.save();g.translate(...q);g.rotate(d*.45);ell(0,0,5.2,3.6,r%2?S3:S1,1);incise([[[-5,0],[0,-5],[5,0]],[[-5,0],[0,5],[5,0]]],.5);g.restore();}
+  C([[22,108],[19,130],[24,158],[33,160],[34,130],[31,106]],S3,.8); // il bordo dell'ala sulla spalla
+  incise([0,1,2,3,4,5].map(k=>P([[23,116+k*7],[32,114+k*7]])));
+  // collo, capelli, viso di profilo, barba a ricci, tiara
+  C([[26,126],[24,160],[30,180],[52,180],[58,150],[56,122]],S2);
+  for(let r=0;r<6;r++)for(let k=0;k<3;k++)curl(...m(18+k*5-(r%2)*2,146+r*5.6),2.9,r%2?S1:S2);
+  const f=[[28,200],[51,200],[52.5,193],[51.5,188],[54,183],[58.5,176],[57.5,173.5],[53.5,172.5],[55.5,169.5],[53.5,167.5],[55,165],[52,161],[34,158],[28,176]];poly(f.flatMap(q=>m(...q)),S3);
+  if(colour){g.fillStyle='rgba(120,66,34,.22)';poly2([...m(28,200),...m(38,200),...m(36,180),...m(34,158),...m(28,176)]);}
+  curve(P([[39,187],[45,190.5],[51,187],[46,184]]));fs('w|#fff4da');g.fill();ell(...m(46.6,187.2),1.8,2,'k|#4a2c1c',1);incise([P([[38,187],[45,192.5],[52,187.5]]),P([[39,186],[46,182.5],[51,186]])],.8);incise([P([[36,192],[45,198.5],[53,192]])],2.2,'#6a4630');incise([P([[54.5,175],[56,177.5],[57.6,175.6]]),P([[49,167.6],[55,167.6]])],.8);
+  C([[30,178],[29,150],[32,126],[46,118],[60,124],[61,146],[58,160],[53,163],[47,171],[40,166],[36,180]],S2);incise([P([[54,169],[48,172],[44,167]])],1.6,'#6a4630');
+  for(let r=0;r<7;r++)if(r%3!==2)for(let k=0;k<5;k++)curl(...m(34+k*5.6+(r%2)*1.4,160-r*5.8-(k>3&&r<1?5:0)),2.7,r%2?S1:S3);else incise([0,1,2,3,4,5].map(k=>P([[32+k*5,161-r*5.8],[33.5+k*5,158-r*5.8],[32.5+k*5,156-r*5.8]])),.8);
+  C([[30,188],[22,194],[14,192],[19,184],[28,181]],S1,.8);incise([P([[28,186],[22,190],[17,190]])]);ell(...m(27,177),2,2.6,S3); // orecchio di toro, con l'orecchino
+  poly([[27,199],[53,199],[55,231],[24,231]].flatMap(q=>m(...q)),S1);if(colour){g.fillStyle='rgba(70,34,18,.22)';poly2([...m(27,199),...m(35,199),...m(33,231),...m(24,231)]);}
+  poly([[26,199],[53.5,199],[53.6,205],[25.8,205]].flatMap(q=>m(...q)),S3);for(let k=0;k<5;k++)daisy(...m(29.5+k*5.2,202),2.2,'k|#94704f','w|#ecd3ab',8);
+  for(const v of[208,215])quill(m(27,v),m(44,v-2),m(57,v+9),3.4,S3,.6);for(let k=0;k<6;k++)quill(m(26.5+k*5.2,226),m(26.5+k*5.2,231),m(26.2+k*5.4,238),4.6,k%2?S1:S3,.4);}
+// Faravahar: il busto che esce dall'anello, tre ordini di penne per pensieri, parole e azioni buone
+function faravahar(x,y,s=1){g.save();g.translate(x,y);g.scale(s,s);const[S3,S1,S2,S0]=PS;
+  for(const d of[-1,1]){for(const[r,n,h]of[[70,6,5.2],[47,5,5],[27,4,4.8]])for(let k=n-1;k>=0;k--)quill([d*8,-8+k*2.6],[d*r*.6,-11+k*h*.86],[d*(r-k*2.4),-9+k*h],5,k%2?S1:S3,.5);incise([[[d*6,-11],[d*38,-15],[d*70,-11]]],1.2);}
+  for(const d of[-1,1]){quill([d*6,8],[d*18,18],[d*27,33],2.8,S1,.5);curl(d*29,34,3.6,S3);}
+  for(const[r,n]of[[40,7],[29,6],[19,5]])for(let k=0;k<n;k++){const u=k-(n-1)/2;quill([u*2.6,8],[u*3.4,r*.6],[u*4.2,r],4.4,k%2?S1:S3,.5);}
+  ell(0,0,11,11,S1);ell(0,0,6.6,6.6,S0);incise([[[-8.6,-2],[0,-9],[8.6,-2]]]);
+  carve([[-7,-5],[-8,-18],[-3,-25],[5,-24],[7,-16],[7,-5]],S1,.7);incise([[[-4,-20],[1,-14],[0,-6]],[[-6,-14],[-2,-10],[-3,-5]]],.6);
+  bones([[[4,-19],[13,-20],3.6,3],[[13,-20],[18,-26],2.8,2]],S1);bones([[[3,-13],[13,-11],3.4,2.8]],S1);g.lineWidth=1.4;g.strokeStyle=tint(S3);g.beginPath();g.arc(16.4,-11,3,0,7);g.stroke();g.lineWidth=1;g.strokeStyle=ink();
+  poly([-4,-36,4,-36,5,-33,7,-30.6,5,-29.8,5,-26,0,-23,-4,-26],S3);carve([[-2,-29],[5,-29],[7,-22],[3,-18],[-1,-22]],S2,.5);carve([[-5,-34],[-7,-28],[-5,-24],[-1,-26],[-2,-33]],S2,.5);poly([-5.4,-36,5,-36,5.8,-43,-6,-43],S1);incise([[[-5,-38],[5,-38]],[[-3,-43],[-3,-39]],[[0,-43],[0,-39]],[[3,-43],[3,-39]]]);ell(2.8,-31.6,.8,.7,'k|#4a2c1c',1);g.restore();}
+// un Immortale in processione, con la lancia e la tiara a pieghe
+function immortal(x,y){const[S3,S1,S2,S0]=PS;g.lineWidth=1.6;g.strokeStyle=tint('k|#6a4a34');g.beginPath();g.moveTo(x+9,y-2);g.lineTo(x+9,y-50);g.stroke();g.strokeStyle=ink();g.lineWidth=1;poly([x+7.4,y-49,x+9,y-57,x+10.6,y-49],S3);
+  carve([[x-3,y],[x-3,y-3],[x+8,y-3],[x+9,y]],S0,.5);carve([[x-7,y-3],[x-7,y-18],[x-6,y-33],[x+3,y-35],[x+6,y-28],[x+5,y-16],[x+6,y-3]],S1,.7);incise([[[x+3,y-17],[x,y-10],[x+2,y-3]],[[x,y-17],[x-3,y-10],[x-1,y-3]],[[x-3,y-17],[x-5,y-10],[x-4,y-3]],[[x-7,y-18],[x+5,y-17]]],.6);
+  carve([[x-9,y-36],[x-5,y-37],[x-6,y-22],[x-10,y-22]],S2,.5);carve([[x-4,y-31],[x+2,y-32],[x+9,y-26],[x+10,y-22],[x+5,y-21],[x-2,y-22]],S3,.6);incise([[[x-1,y-29],[x+1,y-26],[x,y-22]],[[x+2,y-29],[x+4,y-26],[x+3,y-22]]],.5);
+  poly([x-3,y-44,x+3,y-44,x+4.6,y-40.6,x+3.4,y-40,x+3.4,y-36,x-2,y-34.6],S3);carve([[x,y-39.6],[x+4,y-39],[x+5,y-34],[x+2,y-32.6],[x-1,y-36]],S2,.4);carve([[x-4,y-44],[x-5.4,y-38],[x-3,y-35.6],[x,y-38],[x-1,y-43]],S2,.4);poly([x-4.6,y-43.6,x+3.8,y-43.6,x+4.6,y-49,x-5.2,y-49],S1);incise([-3,-1,1,3].map(k=>[[x+k,y-49],[x+k*.9,y-44]]),.5);ell(x+2.2,y-41.4,.6,.6,'k|#4a2c1c',1);}
+// capitello con due tori accovacciati, schiena contro schiena
+function taurus(x,t){const[S3,S1,S2,S0]=PS;for(const d of[-1,1]){const C=(p,f)=>carve(p.map(([u,v])=>[x+d*u,t-v]),f,.7);C([[0,0],[0,17],[8,18],[15,14],[17,4],[13,0]],S1);C([[8,1],[14,9],[20,7],[21,3],[17,0]],S3);C([[9,10],[9,24],[14,31],[20,29],[20,18],[16,9]],S1);C([[11,24],[13,33],[20,33],[28,25],[27,21],[21,21],[18,22]],S3);C([[13,30],[7,31],[10,27],[15,26]],S2);
+    g.lineWidth=1.7;g.strokeStyle=tint(S3);g.beginPath();g.moveTo(x+d*16,t-32);g.quadraticCurveTo(x+d*18,t-40,x+d*24,t-40);g.stroke();g.lineWidth=1;g.strokeStyle=ink();incise([[[x+d*9,t-14],[x+d*14,t-17],[x+d*19,t-14]],[[x+d*9,t-17],[x+d*14,t-20],[x+d*19,t-17]],[[x+d*24,t-23],[x+d*26,t-23]],[[x+d*3,t-14],[x+d*7,t-10],[x+d*5,t-3]]],.6);ell(x+d*20.4,t-27.6,1,.9,'k|#3a2216',1);}}
+// palma da datteri
+function palm(x,b,h){const t=b-h;for(let k=0;k<h/4;k++)poly([x-2.6+k*.05,b-k*4,x+2.6-k*.02,b-k*4,x+1.8,b-k*4-4.4,x-1.8,b-k*4-4.4],k%2?'k|#7a4e2a':'k|#8d5c34',1);
+  for(const[a,f]of[[-.2,'Q|#2f7a44'],[3.35,'Q|#2f7a44'],[.12,'M|#3f9a52'],[3.02,'M|#3f9a52'],[-.6,'M|#3f9a52'],[3.75,'M|#3f9a52'],[-1.05,'q|#58b060'],[4.2,'q|#58b060'],[-1.5,'q|#58b060']]){const ex=x+Math.cos(a)*33,ey=t+Math.sin(a)*22+15,cx=x+Math.cos(a)*21,cy=t+Math.sin(a)*24-7;
+    g.strokeStyle=colour?f.split('|')[1]:'#000';g.lineWidth=1.1;g.beginPath();g.moveTo(x,t);g.quadraticCurveTo(cx,cy,ex,ey);for(let i=2;i<13;i++){const u=i/13,q=1-u,px=q*q*x+2*u*q*cx+u*u*ex,py=q*q*t+2*u*q*cy+u*u*ey,l=8*Math.sin(u*2.7)+2;g.moveTo(px,py);g.lineTo(px+Math.sign(ex-x||1)*l*.45,py+l);g.moveTo(px,py);g.lineTo(px+Math.sign(ex-x||1)*l*.7,py-l*.45);}g.stroke();}
+  g.lineWidth=1;g.strokeStyle=ink();for(let k=0;k<7;k++)ell(x-4+k%4*2.6,t+3+(k/4|0)*3,1.5,1.9,'k|#c8702a',1);}
+// la ziggurat: gradoni di mattoni con i contrafforti, la scala e il tempio azzurro in cima
+function ziggurat(b,y){for(let k=0;k<5;k++){const w=236-k*38,v=y-112-k*23;poly([b-w/2,v,b+w/2,v,b+w/2-4,v-24,b-w/2+4,v-24],k%2?'w|#d6a566':'w|#e0b577');if(colour){const s=g.createLinearGradient(b-w/2,0,b+w/2,0);s.addColorStop(0,'rgba(255,240,200,.25)');s.addColorStop(.6,'rgba(120,60,20,.05)');s.addColorStop(1,'rgba(80,35,15,.4)');g.fillStyle=s;g.fillRect(b-w/2+3,v-23,w-6,22);}
+    for(let u=-w/2+9;u<w/2-9;u+=11){if(Math.abs(u+3)<15)continue;carve([[b+u,v],[b+u,v-19],[b+u+6,v-19],[b+u+6,v]],k%2?'w|#e2b678':'w|#ecc68a',.5);}rect(b-w/2+2,v-25.5,w-4,3,'w|#f4dca8',1);incise([[[b-w/2+4,v-22.4],[b+w/2-4,v-22.4]]],.5);}
+  poly([b-13,y-112,b+13,y-112,b+6,y-228,b-6,y-228],'w|#f0d09a');incise([...Array(38)].map((_,k)=>[[b-12.4+k*.17,y-114-k*3],[b+12.4-k*.17,y-114-k*3]]),.5);
+  glazed2(b-27,y-252,54,25);poly([b-7,y-227,b-7,y-240,b,y-246,b+7,y-240,b+7,y-227],'k|#12305f');g.strokeStyle=tint('w|#f2c65a');g.beginPath();g.moveTo(b-8,y-227);g.lineTo(b-8,y-240.5);g.lineTo(b,y-247.5);g.lineTo(b+8,y-240.5);g.lineTo(b+8,y-227);g.stroke();g.strokeStyle=ink();}
+function glazed2(x,y,w,h){g.save();g.beginPath();g.rect(x-1,y-16,w+2,h+16);g.clip();glazed(x,y,w);g.restore();g.strokeRect(x,y,w,h);}
+// il tempio del fuoco di Yazd: portico, Faravahar sul frontone e il fuoco dietro la grata
+function firehouse(x,y){const A='w|#e2bd8c',B='w|#f0d5a8',D='k|#5c3420';rect(x-92,y-112,184,114,A);if(colour){for(let j=0;j<10;j++)for(let i=0;i<14;i++){g.fillStyle=`rgba(120,65,25,${rnd(i+9,j)*.13})`;g.fillRect(x-91+i*13.1,y-111+j*11,12.6,10.4);}}
+  poly([x-98,y-112,x+98,y-112,x+102,y-120,x-102,y-120],B);incise([...Array(26)].map((_,k)=>[[x-96+k*7.7,y-113],[x-99+k*8,y-119]]),.5);poly([x-66,y-120,x-66,y-128,x-40,y-128,x-40,y-166,x+40,y-166,x+40,y-128,x+66,y-128,x+66,y-120],A);rect(x-44,y-170,88,5,B);faravahar(x,y-141,.52);
+  curve([[x-24,y],[x-24,y-58],[x-18,y-82],[x+18,y-82],[x+24,y-58],[x+24,y]]);fs('k|#2c140e');g.fill();g.stroke();if(colour){const q=g.createRadialGradient(x,y-38,4,x,y-38,46);q.addColorStop(0,'rgba(255,150,50,.75)');q.addColorStop(1,'rgba(255,110,30,0)');g.fillStyle=q;g.fillRect(x-24,y-80,48,80);}
+  for(const u of[-80,-38,38,80]){rect(x+u-7,y-100,14,100,B);incise([-4,-1.4,1.4,4].map(k=>[[x+u+k,y-94],[x+u+k,y-6]]),.5);rect(x+u-9,y-104,18,6,B);for(const d of[-1,1])curl(x+u+d*7,y-99,3,A);rect(x+u-9,y-6,18,6,B);}for(const u of[-59,59]){curve([[x+u-9,y-28],[x+u-9,y-62],[x+u,y-78],[x+u+9,y-62],[x+u+9,y-28]]);fs(D);g.fill();g.stroke();incise([-5,0,5].map(k=>[[x+u+k,y-29],[x+u+k,y-66]]),.8,'#b98a58');}
+  poly([x-9,y,x-6,y-8,x-4,y-16,x-10,y-22,x+10,y-22,x+4,y-16,x+6,y-8,x+9,y],'w|#c8ccd4');}
+// il fuoco che arde dal 470: si muove, quindi non sta nello sfondo
+function sacred(x,y){const a=Math.sin(time*9)*1.6,b=Math.sin(time*13+1)*1.2;blob([[x-8,y],[x-9+b,y-11],[x-3+a,y-24],[x+1,y-33-b*2],[x+5+b,y-20],[x+9+a*.6,y-10],[x+8,y]],'w|#ff7a1f');blob([[x-4.5,y],[x-5+a*.6,y-9],[x+a,y-21],[x+5+b*.6,y-9],[x+4.5,y]],'w|#ffd868',1);}
+// dakhma, la torre del silenzio sulla collina
+function dakhma(x,y){blob([[x-150,y+110],[x-60,y+12],[x-28,y-4],[x+28,y-4],[x+62,y+14],[x+150,y+110]],'q|#c9955a',colour);poly([x-25,y,x-23,y-20,x+23,y-20,x+25,y],'w|#d8a870');if(colour){g.fillStyle='rgba(90,45,15,.25)';g.fillRect(x+8,y-19,15.5,18);}ell(x,y-20,23,3.4,'l|#a87444');rect(x-3,y-11,6,9,'k|#5c3420',1);}
 function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q;};
   g.lineWidth=1;g.strokeStyle=ink();
   if(th===0){g.fillStyle=C?gr('#2a3150','#171a2c'):PT.l;g.fillRect(0,39,W,H);
@@ -423,6 +511,7 @@ function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.crea
     if(C){g.fillStyle=gr('rgba(255,110,30,0)','rgba(255,110,30,.5)',H-130,H-20);g.fillRect(0,H-130,W,130);}
   }else if(th===6){g.fillStyle=C?gr('#5fb0c8','#ffdf9a',39,H-70):'#fff';g.fillRect(0,39,W,H); // Yazd: torri del vento e dune
     const sx0=90+room*70;if(C){const q=g.createRadialGradient(sx0,104,8,sx0,104,130);q.addColorStop(0,'rgba(255,246,200,.95)');q.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=q;g.fillRect(0,39,W,250);}ell(sx0,104,17,17,'w|#fffbe0',C);
+    if(room%3===0||cut)dakhma(cut?392:330,168);
     fs('l|#e6b878');g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,196+Math.sin((x+room*W)/90)*14+Math.sin((x+room*W)/37)*4);g.lineTo(W,H);g.fill();
     for(let i=0;i<7;i++){const q=rnd(i,room+21),x=i*78+q*30-8,w=40+q*26,y=212+q*18; // case di terra cruda
       rect(x,y,w,H,'w|#d09a62');if(C){g.fillStyle='rgba(90,45,15,.22)';g.fillRect(x+w*.68,y+1,w*.32-1,H);}
@@ -430,8 +519,7 @@ function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.crea
       else{const tx=x+w*.3,tw=19,ty=y-62-q*34;rect(tx,ty,tw,y-ty+2,'w|#dba872');if(C){g.fillStyle='rgba(90,45,15,.25)';g.fillRect(tx+tw*.66,ty+1,tw*.34-1,y-ty);}rect(tx-3,ty-5,tw+6,6,'w|#e8bd86');for(let k=0;k<4;k++)rect(tx+2.5+k*4,ty+5,2,24,'k|#4a2a18',1);for(const k of[36,48]){fs('k|#5c3a20');g.fillRect(tx-5,ty+k,5,1.6);g.fillRect(tx+tw,ty+k,5,1.6);}}
       for(let k=0;k<2;k++){const a=x+9+k*(w-26),b=y+20;g.beginPath();g.moveTo(a,b+16);g.lineTo(a,b+5);g.quadraticCurveTo(a,b,a+4,b-3);g.quadraticCurveTo(a+8,b,a+8,b+5);g.lineTo(a+8,b+16);g.closePath();fs('k|#5c3420');g.fill();}}
     fs('q|#c98a4e');g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,272+Math.sin((x+room*W)/70+2)*11);g.lineTo(W,H);g.fill();
-    for(let i=0;i<3;i++){const x=60+i*170+rnd(i,room)*60,y=284;g.lineWidth=4;g.strokeStyle=tint('k|#7a4a26');g.beginPath();g.moveTo(x,H);g.quadraticCurveTo(x+6,y-30,x+2,y-66);g.stroke();g.lineWidth=1;g.strokeStyle=ink(); // palme
-      for(let k=0;k<7;k++){const a=Math.PI*(1.02+k*.16),ex=x+2+Math.cos(a)*30,ey=y-66+Math.sin(a)*16+9;blob([[x+2,y-67],[(x+ex)/2,y-72+Math.sin(a)*16],[ex,ey],[(x+ex)/2+1,y-64+Math.sin(a)*12]],'M|#4f9a4a',C);}}
+    for(let i=0;i<3;i++)palm(60+i*170+rnd(i,room)*60,300,78);if(room===4&&!cut)firehouse(X0+262,Y0+floorY(2));
   }else if(th===7){g.fillStyle=C?gr('#a04a68','#4f2240'):'#fff';g.fillRect(0,39,W,H); // Shiraz: la sala dalle vetrate colorate
     for(let j=0;j<12;j++)for(let i=0;i<18;i++){const x=i*30+(j%2)*15,y=54+j*25;poly([x,y-7,x+5,y,x,y+7,x-5,y],'Q|#b8607c',1);ell(x,y,1.6,1.6,'w|#f2b8c8',1);}
     const G=['#e23a4e','#f5b52e','#2f9ad8','#3fae62','#ef7f2e','#9a56d0','#37c0c8'];
@@ -447,22 +535,26 @@ function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.crea
     const sx0=330-room*40;if(C){const q=g.createRadialGradient(sx0,196,10,sx0,196,150);q.addColorStop(0,'rgba(255,220,130,.9)');q.addColorStop(1,'rgba(255,140,80,0)');g.fillStyle=q;g.fillRect(0,39,W,H);}ell(sx0,196,24,24,'w|#ffe9a8',C);
     fs('l|#8a5a78');g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=14)g.lineTo(x,205-rnd(x/14+room*37,4)*20-Math.sin((x+room*W)/80)*14);g.lineTo(W,H);g.fill();
     for(let i=0;i<6;i++){const x=30+i*92+rnd(i,room)*16,q=rnd(i,room+60),t=q<.3?150+q*200:74; // colonne con i tori
-      for(let k=0;k<5;k++){fs(['w|#e0bd92','w|#d0a87c','w|#c09468','L|#a47a54','Q|#84603f'][k]);g.fillRect(x-8+k*3.3,t,3.5,H);}g.strokeRect(x-8.5,t,17.5,H);
-      if(q<.3)poly([x-9,t+1,x-5,t-7,x,t-1,x+4,t-9,x+9,t+1],'w|#d0a87c');
-      else{rect(x-11,t-5,22,6,'w|#e0bd92');rect(x-7,t-16,14,11,'w|#d0a87c');for(const d of[-1,1]){blob([[x+d*5,t-30],[x+d*15,t-31],[x+d*23,t-24],[x+d*22,t-18],[x+d*14,t-18],[x+d*12,t-13],[x+d*3,t-13]],'w|#dcb88c');g.beginPath();g.moveTo(x+d*13,t-30);g.quadraticCurveTo(x+d*17,t-39,x+d*21,t-36);g.stroke();fs('k|#4a3020');g.fillRect(x+d*17-1,t-26,2,2);}}}
-    rect(-2,Y0+214,W+4,H,'q|#8a6a50');rect(-2,Y0+208,W+4,7,'w|#b8906a'); // il rilievo degli Immortali
-    for(let i=0;i<20;i++){const x=12+i*27,y=Y0+floorY(2);blob([[x-5,y],[x-5,y-18],[x-4,y-32],[x+4,y-32],[x+6,y-16],[x+6,y]],'w|#a88464');ell(x+.5,y-37,3.4,4,'w|#b8946e');rect(x-3.5,y-45,7.5,5,'w|#b8946e');fs('k|#5c4432');g.fillRect(x+8,y-47,1.4,47);poly([x+6.6,y-46,x+8.7,y-52,x+10.8,y-46],'w|#c8a078');}
-    if(room%2){const x=X0+250,y=Y0+floorY(2);for(const d of[-1,1]){const u=x+d*132;rect(u-74,y-246,148,250,'w|#a88460');if(C)for(let j=0;j<9;j++){g.fillStyle=`rgba(${j%2?'255,240,210':'40,20,10'},.06)`;g.fillRect(u-73,y-245+j*28,146,27);}rect(u-80,y-254,160,12,'w|#dcb88c');for(let k=0;k<12;k++)rect(u-76+k*13,y-242,7,5,'k|#6a4a34',1);lamassu(u-d*2,y,d);}} // la Porta di tutte le Genti
+      const q8=q<.3?t:108;for(let k=0;k<9;k++){fs(['w|#ecd0a4','w|#e6c698','w|#dcb88a','w|#d2ab7e','w|#c59c72','l|#b78d66','L|#a67c58','Q|#93694a','Q|#7f583e'][k]);g.fillRect(x-9+k*2,q8,2.2,H);}incise([-7,-5,-3,-1,1,3,5].map(k=>[[x+k,q8+2],[x+k,H]]),.4,'rgba(80,40,20,.35)');g.strokeStyle='rgba(50,22,14,.8)';g.lineWidth=.7;g.strokeRect(x-9,q8,18.2,H);g.strokeStyle=ink();g.lineWidth=1;
+      if(q<.3)poly([x-9,t+1,x-5,t-7,x,t-1,x+4,t-9,x+9,t+1],PS[1]);
+      else{carve([[x-12,104],[x-13,109],[x+13,109],[x+12,104]],PS[0],.6);carve([[x-9,94],[x-12,105],[x+12,105],[x+9,94]],PS[1],.6);for(const d of[-1,1])for(const v of[92,101])curl(x+d*8.5,v,3.4,PS[0]);incise([-4,-1.5,1,3.5].map(k=>[[x+k,91],[x+k,103]]),.5);rect(x-11,86,22,3,PS[0]);taurus(x,86);}}
+    rect(-2,Y0+196,W+4,H,'q|#a07a58');if(C){g.fillStyle=gr('rgba(60,25,20,0)','rgba(60,25,20,.4)',Y0+196,H);g.fillRect(0,Y0+197,W,H);} // il rilievo degli Immortali, fra le margherite e i cipressi
+    for(let i=0;i<33;i++){const u=i*16-4;poly([u,Y0+197,u,Y0+192,u+3,Y0+192,u+3,Y0+188,u+10,Y0+188,u+10,Y0+192,u+13,Y0+192,u+13,Y0+197],PS[1]);}rect(-2,Y0+196,W+4,3,PS[0],1);rect(-2,Y0+211,W+4,2,PS[0],1);for(let i=0;i<40;i++)daisy(6+i*13.2,Y0+205,4.6,PS[0],PS[3],12);
+    for(let i=0;i<22;i++){const x=10+i*24,y=Y0+floorY(2);if(i%6===2){carve([[x-2,y],[x-2,y-10],[x+2,y-10],[x+2,y]],PS[2],.5);carve([[x-6,y-8],[x-7,y-24],[x-3,y-42],[x,y-52],[x+3,y-42],[x+7,y-24],[x+6,y-8]],PS[1],.7);incise([0,1,2,3,4,5].flatMap(k=>[[[x,y-14-k*6],[x-4+k*.5,y-17-k*6]],[[x,y-14-k*6],[x+4-k*.5,y-17-k*6]]]),.5);}else immortal(x,y);}
+    if(cut||room%2===0&&room){const x=X0+(room===2?345:262),y=Y0+floorY(2);for(const d of[-1,1]){rect(x+d*64-14,y-160,28,164,PS[1]);incise([[[x+d*64-9,y-154],[x+d*64-9,y]],[[x+d*64+9,y-154],[x+d*64+9,y]]],.6);} // una porta del palazzo, col Faravahar sull'architrave
+      rect(x-96,y-250,192,92,PS[2]);rect(x-90,y-245,180,82,'l|#a67e5a');for(let k=0;k<13;k++)for(const v of[-240,-168])if(Math.abs(k-6)>(v<-200?1:2))daisy(x-84+k*14,y+v,3.6,PS[1],PS[3],12);poly([x-98,y-250,x+98,y-250,x+105,y-262,x-105,y-262],PS[1]);incise([...Array(27)].map((_,k)=>[[x-97+k*7.5,y-251],[x-103+k*7.9,y-261]]),.6);faravahar(x,y-203,.92);}
+    if(room%2){const x=X0+250,y=Y0+floorY(2);for(const d of[-1,1]){const u=x+d*132;rect(u-74,y-246,148,250,'w|#a37c59');if(C)for(let j=0;j<11;j++)for(let i=0;i<4;i++){const a=Math.max(u-73,u-73+i*48-(j%2)*24),e=Math.min(u+73,u-26+i*48-(j%2)*24);if(e<=a)continue;g.fillStyle=`rgba(${rnd(i+u,j)>.5?'255,236,200':'50,20,10'},${.03+rnd(i,j+u)*.07})`;g.fillRect(a,y-245+j*23,e-a,22);g.fillStyle='rgba(50,20,10,.22)';g.fillRect(a,y-223+j*23,e-a,.8);g.fillRect(e,y-245+j*23,.8,22);}
+      for(let j=0;j<4;j++)for(let i=0;i<9;i++){const a=u-d*(64-i*7.4),b=y-236+j*8.5,q=rnd(i+j*9,u);fs('k|#5e4029');poly2([a-2,b,a+2,b,a,b+(q>.5?6:3.4)]);if(q>.35)poly2([a+2.4,b+1,a+5,b+2.4,a+2.4,b+3.6]);} // l'iscrizione cuneiforme di Serse
+      poly([u-76,y-246,u+76,y-246,u+81,y-256,u-81,y-256],PS[1]);incise([...Array(24)].map((_,k)=>[[u-74+k*6.4,y-247],[u-78+k*6.8,y-255]]),.6);rect(u-82,y-260,164,5,PS[0]);lamassu(u-d*2,y,d);}} // la Porta di tutte le Genti
   }else if(th===9){g.fillStyle=C?gr('#4f9fd0','#ffe6ae',39,H-70):'#fff';g.fillRect(0,39,W,H); // Babilonia: la Via delle Processioni e la Porta di Ishtar
     const y=Y0+floorY(2);for(let i=0;i<4;i++){const x=rnd(i,room+3)*W,q=60+rnd(i+5,room)*40;blob([[x-34,q+5],[x-22,q-6],[x-4,q-5],[x+8,q-12],[x+24,q-4],[x+36,q+6],[x,q+9]],'w|#fff8ea',C);}
     if(room%2){const x=X0+250; // la porta: due torri, l'arco e gli animali a file
-      glazed(x-92,y-206,184,'#1f4f9c');for(const d of[-1,1]){const a=x+d*142-58;glazed(a,y-240,116);for(const v of[212,152,92,32])rosettes(a,y-v,116);for(const[v,n]of[[163,2],[103,1],[43,2]])for(const u of[30,86])beast(a+u,y-v,n,d*-1,.88);}
-      rosettes(x-83,y-193,166);for(const u of[-56,0,56])beast(x+u,y-149,1,u>0?-1:1,.8);
+      glazed(x-92,y-206,184,'#1f4f9c');for(const d of[-1,1]){const a=x+d*142-58;glazed(a,y-240,116);for(const v of[230,158,86,14])rosettes(a,y-v,116);for(const[v,n]of[[170,2],[98,1],[26,2]])for(const u of[31,87])beast(a+u-d*-2,y-v,n,d*-1,.76);}
+      rosettes(x-83,y-193,166);for(const u of[-58,58])beast(x+u,y-150,1,u>0?-1:1,.72);daisy(x,y-165,12,'w|#fbf6e6','w|#f2b83a',16);
       const arc=w=>{g.beginPath();g.moveTo(x-w,y+4);g.lineTo(x-w,y-84);g.arc(x,y-84,w,Math.PI,0);g.lineTo(x+w,y+4);g.closePath();};arc(58);fs('w|#f2c65a');g.fill();g.stroke();arc(53);fs('k|#143468');g.fill();for(let k=0;k<13;k++){const a=Math.PI+k*Math.PI/12;ell(x+Math.cos(a)*55.5,y-84+Math.sin(a)*55.5,2,2,'w|#f6f0dc',1);}arc(47);g.fillStyle=C?gr('#8a5a3a','#f0c880',y-130,y):PT.l;g.fill();g.stroke();
     }else{const b=X0+(room===0?360:room===2?150:260); // la grande ziggurat dietro al muro
-      for(let k=0;k<6;k++){const w=230-k*36,v=y-112-k*24;rect(b-w/2,v-24,w,26,k===5?'w|#4a80c8':k%2?'w|#d8a868':'w|#e4ba7c');if(C&&k<5){g.fillStyle='rgba(90,45,15,.2)';g.fillRect(b+w*.22,v-23,w*.28-1,24);for(let u=-w/2+8;u<w/2-6;u+=12){fs('k|#a87840');g.fillRect(b+u,v-20,2,18);}}}poly([b-9,y-112,b+9,y-112,b+4,y-232,b-4,y-232],'w|#f2d8a0');
-      for(let i=0;i<5;i++){const x=20+i*118+rnd(i,room)*40,v=y-112;g.lineWidth=4;g.strokeStyle=tint('k|#7a4a26');g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+6,v-10,x+2,v-38);g.stroke();g.lineWidth=1;g.strokeStyle=ink();for(let k=0;k<7;k++){const a=Math.PI*(1.02+k*.16),ex=x+2+Math.cos(a)*30,ey=v-38+Math.sin(a)*16+9;blob([[x+2,v-39],[(x+ex)/2,v-44+Math.sin(a)*16],[ex,ey],[(x+ex)/2+1,v-36+Math.sin(a)*12]],'M|#3f9a52',C);}}
-      glazed(-2,y-118,W+4);rosettes(-2,y-100,W+4);rosettes(-2,y-28,W+4);for(let i=0;i<6;i++)beast(X0+42+i*86,y-52,0,1,1.1);}
+      ziggurat(b,y);for(let i=0;i<5;i++){const x=20+i*118+rnd(i,room)*40;palm(x,y-100,52+rnd(i,room+5)*14);}
+      glazed(-2,y-118,W+4);rosettes(-2,y-100,W+4);rosettes(-2,y-28,W+4);for(let i=0;i<6;i++)beast(X0+42+i*86,y-47,0,1,1.02);}
   }else{const A=th===3?['#5a1a3c','#2c0d22']:['#8a3d33','#4a1c22'];g.fillStyle=C?gr(...A):'#fff';g.fillRect(0,39,W,H);
     // tappeto di stelle sul muro
     for(let j=0;j<13;j++)for(let i=0;i<22;i++){const x=i*24+(j%2)*12,y=48+j*24;fs(`Q|${th===3?'#7a2a52':'#9c5040'}`);g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?2:4.6;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}g.closePath();g.fill();}
@@ -479,7 +571,9 @@ function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.crea
 }
 // lo sfondo si disegna una volta sola per stanza
 const bgc=document.createElement('canvas');bgc.width=W*Z;bgc.height=H*Z;let bgKey='';
-function background(){const k=[lvl,room,colour,cut&&cut.i].join();if(k!==bgKey){bgKey=k;const old=g;g=bgc.getContext('2d');g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;bgWall();g=old;}g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(bgc,0,0);g.restore();}
+let view=[1,0,0];const setV=c=>c.setTransform(Z*view[0],0,0,Z*view[0],-view[1]*view[0]*Z,-view[2]*view[0]*Z);
+function frameCut(){view=[1,0,0];if(!cut)return;const q=CUTS[cut.i].shots.filter(q=>q[0]<=cut.t).pop(),z=q[1];if(z>1)view=[z,Math.max(X0,Math.min(X0+RW-W/z,sx(q[2])-W/2/z)),Math.max(39-55/z,Math.min(H-22-320/z,Y0+q[3]-187/z))];}
+function background(){const k=[lvl,room,colour,cut&&cut.i,view].join();if(k!==bgKey){bgKey=k;const old=g;g=bgc.getContext('2d');setV(g);g.imageSmoothingEnabled=false;bgWall();g=old;}g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(bgc,0,0);g.restore();}
 // clessidra: x al centro, y alla base, h altezza, k sabbia rimasta in alto
 function glass(x,y,h,k,run){const w=h*.36,m=y-h/2;g.lineWidth=1.1;g.strokeStyle=ink();
   poly([x-w,y-h,x+w,y-h,x+w*.14,m,x+w,y,x-w,y,x-w*.14,m],'w|#cfeef2');const s=h*.42,sand='M|#f2bf3d';
@@ -487,7 +581,7 @@ function glass(x,y,h,k,run){const w=h*.36,m=y-h/2;g.lineWidth=1.1;g.strokeStyle=
   const j=Math.sqrt(Math.max(0,1-k));if(j>.05)poly([x-w*.86,y-1,x+w*.86,y-1,x,y-1-s*.8*j],sand,1);
   const b=Math.max(2,h*.09);rect(x-w-1,y-h-b/2,w*2+2,b,'k|#8a4a24',h<20);rect(x-w-1,y-b/2,w*2+2,b,'k|#8a4a24',h<20);}
 const LAMPS=[2.5,7.5];
-function lamps(){const th=theme(),r=1;for(const c of LAMPS){const cc=room*10+Math.floor(c);if(tile(cc,r)==='#')continue;const x=X0+c*CW,y=Y0+CH+(th===0?46:38),f=Math.sin(time*13+c)*1.2+Math.sin(time*7.3+c*3);
+function lamps(){const th=theme(),r=1;if(th===6&&room===4&&!cut)sacred(X0+262,Y0+floorY(2)-22);for(const c of LAMPS){const cc=room*10+Math.floor(c);if(tile(cc,r)==='#')continue;const x=X0+c*CW,y=Y0+CH+(th===0?46:38),f=Math.sin(time*13+c)*1.2+Math.sin(time*7.3+c*3);
     if(th===2||th>3&&th!==7)continue;
     if(th===0){poly([x-3,y+4,x+3,y+4,x+1.5,y+20,x-1.5,y+20],'k|#6a4a2a');rect(x-5,y+2,10,4,'w|#8890a8');blob([[x-4.5,y+2],[x-4,y-5],[x+f*.6,y-14-f],[x+4,y-5],[x+4.5,y+2]],'w|#ff8a2a');blob([[x-2,y+1],[x+f*.3,y-7],[x+2,y+1]],'w|#ffe9a0',1);}
     else{g.beginPath();g.moveTo(x,39);g.lineTo(x,y-10);g.stroke();blob([[x-7,y],[x-5,y-8],[x+5,y-8],[x+7,y],[x+3,y+8],[x-3,y+8]],'w|#ffcf6a');g.beginPath();g.moveTo(x,y-8);g.lineTo(x,y+7);g.stroke();ell(x,y-10,3,2,'k|#8a5a20');}
@@ -539,8 +633,8 @@ function drawEgg(){const[c,r,k,col]=EGG[lvl];if(cut||Math.floor(c/10)!==room)ret
   if(k==='gaz'){rect(x-11,y-8,22,8,'M|#c4264e');rect(x-11,y-11,22,4,'w|#f6ecd0');ell(x,y-13,5,3,'w|#fffaf0');ell(x+1,y-14,1.2,1,'k|#6aa84a',1);}
   const q=(time*.5)%1;if(!egg&&q<.25){const z=Math.sin(q*4*Math.PI)*7;g.lineWidth=1.6;g.strokeStyle=tint('k|#fff6c0');g.beginPath();g.moveTo(x+12-z,y-22);g.lineTo(x+12+z,y-22);g.moveTo(x+12,y-22-z);g.lineTo(x+12,y-22+z);g.stroke();g.lineWidth=1.1;g.strokeStyle=ink();}}
 // fumetto: persiano, trascrizione, alla lettera
-function balloon(){if(!bub||cut||alertBox)return;const{e,l}=bub;if(Math.floor(e.x/RW)!==room)return;const L=[l[0],l[1],l[2][lang]],ft=['bold 17px '+AF,'bold 11px Geneva,Verdana,sans-serif','11px Geneva,Verdana,sans-serif'];
-  let w=0;L.forEach((q,i)=>{g.font=ft[i];w=Math.max(w,g.measureText(q).width);});w+=18;const x=Math.max(X0+4,Math.min(X0+RW-4-w,sx(e.x)-w/2)),y=Math.max(44,Y0+e.y-(e.kind==='zah'?146:134)),a=Math.max(x+14,Math.min(x+w-14,sx(e.x)));
+function balloon(){if(!bub||alertBox)return;const{e,l,at}=bub,V=view[0],bx=((at?X0+at[0]:sx(e.x))-view[1])*V,by=(Y0+(at?at[1]:e.y-(e.kind==='zah'?84:74))-view[2])*V-62;if(!cut&&Math.floor(e.x/RW)!==room)return;const L=[l[0],l[1],l[2][lang]],ft=['bold 17px '+AF,'bold 11px Geneva,Verdana,sans-serif','11px Geneva,Verdana,sans-serif'];
+  let w=0;L.forEach((q,i)=>{g.font=ft[i];w=Math.max(w,g.measureText(q).width);});w+=18;const x=Math.max(X0+4,Math.min(X0+RW-4-w,bx-w/2)),y=Math.max(cut?58:44,Math.min(250,by)),a=Math.max(x+14,Math.min(x+w-14,bx));
   g.lineWidth=1.2;g.strokeStyle='#000';g.fillStyle='#fffdf4';g.beginPath();g.roundRect(x,y,w,54,7);g.fill();g.stroke();g.beginPath();g.moveTo(a-6,y+53.5);g.lineTo(a,y+62);g.lineTo(a+6,y+53.5);g.fill();g.beginPath();g.moveTo(a-6,y+54);g.lineTo(a,y+62);g.lineTo(a+6,y+54);g.stroke();
   g.fillStyle='#000';g.textAlign='center';L.forEach((q,i)=>{g.font=ft[i];g.direction=i?'ltr':'rtl';g.fillText(q,x+w/2,y+[19,34,47][i]);});g.direction='ltr';g.textAlign='left';}
 function pomegranate(x,y,z,open){ell(x,y-z,z,z*.95,'M|#c4264e');poly([x-z*.3,y-z*1.85,x-z*.45,y-z*2.4,x,y-z*2.05,x+z*.45,y-z*2.4,x+z*.3,y-z*1.85],'M|#a01c40');if(open){ell(x,y-z,z*.74,z*.7,'w|#fbe6c0');for(let i=0;i<14;i++)ell(x+Math.cos(i*2.4)*z*.16*Math.sqrt(i),y-z+Math.sin(i*2.4)*z*.15*Math.sqrt(i),z*.12,z*.14,'k|#d8183c',1);}}
@@ -570,28 +664,30 @@ function drawGate(c,r){const o=gateOpen(c,r),x=sx(c*CW),top=Y0+r*CH,fy=Y0+floorY
 function plateDown(c,r){return(lia.r===r&&cellX(lia.x)===c&&onGround(lia))||guards.some(q=>q.alive&&q.r===r&&cellX(q.x)===c);}
 const foeName=q=>q.kind==='zah'?'Zahhak':q.kind==='skel'?'Eskelet':t('foes')[lvl][q.kind==='cap'?1:0];
 function drawHUD(){const y=H-22;fs('w|#1c1420');g.fillRect(1,y,W-2,21);g.fillStyle=ink();g.fillRect(0,y,W,1);g.font='bold 12px Geneva, Verdana, sans-serif';g.lineWidth=1.1;const tx='k|#ffe9c0';
-  if(cut){fs('k|#07060f');g.fillRect(0,39,W,16);fs(tx);g.textAlign='center';g.fillText(t('cuts')[cut.i][cut.t<cut.dur*.5?0:1],W/2-24,y+15);g.textAlign='right';if(!alertBox)g.fillText(t('skip'),W-8,y+15);g.textAlign='left';return;}
+  if(cut){fs('k|#07060f');g.fillRect(0,39,W,16);fs(tx);g.textAlign='center';g.fillText(t('cuts')[cut.i][cut.t<cut.dur*(CUTS[cut.i].at||.5)?0:1],W/2-24,y+15);g.textAlign='right';if(!alertBox)g.fillText(t('skip'),W-8,y+15);g.textAlign='left';return;}
   for(let i=0;i<lia.max;i++){g.beginPath();const x=14+i*16;g.moveTo(x,y+16);g.lineTo(x-6,y+9);g.arc(x-3,y+8,3,Math.PI,0);g.arc(x+3,y+8,3,Math.PI,0);g.closePath();fs(i<lia.hp?'k|#f03a5a':'w|#4a3440');g.fill();g.stroke();}
   fs(tx);g.textAlign='center';g.fillText(msg?msg.t:foeNear()?foeName(foeNear()):t('rooms')[lvl][room],W/2,y+15);g.textAlign='right';const sl=Math.max(0,sandLeft());g.fillText(clock(limit?Math.ceil(sl):elapsed),W-10,y+15);if(limit)glass(W-58,y+19,16,sl/(SAND*LEVELS.length),!alertBox);fs(tx);
   const q=foeNear();if(q){for(let i=0;i<q.max;i++)rect(W-84-i*11,y+6,8,9,i<q.hp?'k|#f2a03a':'w|#4a3440');}
   g.textAlign='left';}
 // i personaggi stanno su un foglio a parte: in bianco e nero prendono un alone bianco che li stacca dal muro
 const lay=document.createElement('canvas'),sil=document.createElement('canvas');for(const c of[lay,sil]){c.width=W*Z;c.height=H*Z;}const lg=lay.getContext('2d'),sg2=sil.getContext('2d');lg.lineJoin='round';
-function actors(){const main=g;g=lg;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W*Z,H*Z);g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;
+function actors(){const main=g;g=lg;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W*Z,H*Z);setV(g);g.imageSmoothingEnabled=false;
   const shade=(x,y)=>{if(!colour)return;g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y-1.5,14,3,0,0,7);g.fill();};
   for(const q of guards)if(Math.floor(q.x/RW)===room){shade(sx(q.x),Y0+q.y);figure(q,sx(q.x),Y0+q.y,q.kind,!q.calm,!q.calm);}
   if(lia.st!=='gone'){if(onGround(lia))shade(sx(lia.x),Y0+lia.y);if(!(lia.inv>0&&Math.floor(time*14)%2)){const w=lia.glow;if(w&&w.t>0&&colour){const a=sx(lia.x),b=Y0+lia.y-32,q=g.createRadialGradient(a,b,4,a,b,52);q.addColorStop(0,POT[w.w]);q.addColorStop(1,POT[w.w]+'00');g.globalAlpha=Math.min(1,w.t*1.6);g.fillStyle=q;g.fillRect(a-52,b-52,104,104);}g.globalAlpha=fx('I')?.4:1;figure(lia,sx(lia.x),Y0+lia.y,'shahrzad',lia.sword,!!foeNear()&&onGround(lia)&&!['roll','take'].includes(lia.st));g.globalAlpha=1;}}
   g=main;g.save();g.setTransform(1,0,0,1,0,0);
   if(!colour){sg2.globalCompositeOperation='copy';sg2.drawImage(lay,0,0);sg2.globalCompositeOperation='source-in';sg2.fillStyle='#fff';sg2.fillRect(0,0,W*Z,H*Z);for(let i=0;i<8;i++)g.drawImage(sil,Math.round(Math.cos(i*Math.PI/4)*4),Math.round(Math.sin(i*Math.PI/4)*4));}
   g.drawImage(lay,0,0);g.restore();}
-function scene(){g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;g.lineWidth=1.1;g.strokeStyle=ink();g.lineJoin='round';background();lamps();
+function scene(){frameCut();setV(g);g.imageSmoothingEnabled=false;g.lineWidth=1.1;g.strokeStyle=ink();g.lineJoin='round';background();lamps();
   for(let r=0;r<NR;r++)for(let c=room*10;c<room*10+10;c++)drawCell(c,r);
   const gs=[];for(let r=0;r<NR;r++)for(let c=room*10;c<room*10+10;c++)if(tile(c,r)==='G')gs.push([c,r]);
   drawEgg();actors();for(const q of gs)drawGate(...q);
   fs('k|#07060f');g.fillRect(0,39,X0,H);g.fillRect(X0+RW,39,W,H);g.lineWidth=1.1;
   for(const p of parts){if(p.rock)blob([[-12,-5],[0,-8],[12,-4],[10,6],[-2,8],[-11,4]].map(([a,b])=>[sx(p.x)+a*Math.cos(p.r)-b*Math.sin(p.r),Y0+p.y+a*Math.sin(p.r)+b*Math.cos(p.r)]),STONE[theme()][1]);else if(p.star){const a=sx(p.x),b=Y0+p.y,R=8+(.16-p.life)*130;g.beginPath();for(let i=0;i<16;i++){const q=i%2?R*.3:R,e=i*Math.PI/8;g.lineTo(a+Math.cos(e)*q,b+Math.sin(e)*q);}g.closePath();fs('w|#fff6c0');g.fill();g.stroke();}else if(p.fl){g.save();g.translate(sx(p.x),Y0+p.y);g.rotate(p.r+=.2);flask(0,7,p.fl,0,1);g.restore();}else if(p.w){const a=sx(p.x),b=Y0+p.y;g.save();g.translate(a,b);g.scale(.8,.8);sign(p.w,0,0);g.restore();}else{fs(p.col||(p.spark?'k|#ffe06a':'k|#cbbfae'));g.fillRect(sx(p.x)-1.2,Y0+p.y-1.2,2.4,2.4);}}
   if(cut)props();air();if(colour&&fx('T')){g.fillStyle='rgba(255,200,90,.16)';g.fillRect(0,39,W,H);}
-  warp();balloon();drawHUD();drawFx();}
+  g.setTransform(Z,0,0,Z,0,0);warp();if(cut)iris();balloon();drawHUD();drawFx();}
+// sipario a iride, come nel cinema muto
+function iris(){const u=Math.min(cut.t/.5,(cut.dur-cut.t)/.5);if(u>=1)return;g.fillStyle='#07060f';g.beginPath();g.rect(0,39,W,H);const R=Math.max(0,u)*300;g.moveTo(W/2+R,187);g.arc(W/2,187,R,0,2*Math.PI);g.fill('evenodd');}
 // petali nei giardini, scintille nella grotta, una stella cadente sui tetti
 function air(){const th=theme();if(th===4)for(let i=0;i<14;i++){const u=(wt*(.05+rnd(i,1)*.04)+rnd(i,2))%1,x=(rnd(i,3)*W+Math.sin(wt*1.3+i)*18+u*60)%W;ell(x,44+u*270,2.6,1.5,'w|'+(i%3?'#ff9dbb':'#fff3f6'),colour);}
   else if(th===5)for(let i=0;i<16;i++){const u=(wt*(.09+rnd(i,4)*.07)+rnd(i,5))%1;fs('w|'+(i%2?'#ffb13a':'#ff6a2a'));g.fillRect(rnd(i,6)*W+Math.sin(wt*2+i)*8,318-u*200,2,2);}
@@ -605,8 +701,7 @@ function warp(){const R=lia.fx.R||0,V=lia.fx.V||0;if(R<=0&&V<=0&&shk<=0)return;c
   if(R>0){g.fillStyle='#000';g.fillRect(0,0,W*Z,H*Z);const k=Math.max(0,Math.min(1,(DUR.R-R)/.5,R/.5)),m=(y0+h/2)*Z;g.translate(0,m);g.scale(1,Math.cos(Math.PI*k)||.01);g.translate(0,-m);}
   const q=shk>0?Math.sin(time*70)*shk*14:0,st=V>0?4:h;for(let y=0;y<h;y+=st){const dx=q+(V>0?Math.sin(time*7+y*.07)*5*Math.min(1,V):0),n=Math.min(st,h-y);g.drawImage(lay,0,y*Z,W*Z,n*Z,Math.round(dx*Z),(y0+y)*Z,W*Z,n*Z);}
   g.restore();}
-// ===== Scenette: una stanza vuota e gli stessi personaggi, mossi da un copione di pochi secondi =====
-function props(){const c=cut.glass;if(c){const x=sx(c.x),y=Y0+floorY(2);rect(x-13,y-16,26,16,'Q|#8a5a20');rect(x-16,y-19,32,4,'w|#d9a03a');g.save();g.translate(x,y-37);g.rotate(c.rot);glass(0,16,32,c.k,c.run);g.restore();}
+function props(){if(cut.ped){const x=sx(cut.ped),y=Y0+floorY(2);rect(x-17,y-4,34,4,PS[2]);rect(x-13,y-15,26,12,PS[1]);rect(x-16,y-19,32,4,PS[0]);daisy(x,y-9,4,PS[0],PS[3]);}const c=cut.glass;if(c){const x=sx(c.x),y=Y0+floorY(2);rect(x-13,y-16,26,16,'Q|#8a5a20');rect(x-16,y-19,32,4,'w|#d9a03a');g.save();g.translate(x,y-37);g.rotate(c.rot);glass(0,16,32,c.k,c.run);g.restore();}
   if(cut.camel)camel(sx(cut.camel.x),Y0+floorY(2),cut.camel.ph);if(cut.bird)simorgh(sx(cut.bird.x),Y0+cut.bird.y,cut.bird.ph);
   if(cut.rug){const x=sx(lia.x),y=Y0+lia.y-25,w=u=>Math.sin(time*6+u*.09)*2.6,P=[],Q=[];for(let u=-38;u<=44;u+=6){P.push(x+u,y+w(u));Q.unshift(x+u-4,y+8+w(u));}poly([...P,...Q],'M|#c4264e');for(let u=-32;u<=38;u+=10){const v=y+4+w(u);poly([x+u-4,v,x+u,v-3,x+u+4,v,x+u,v+3],'w|#f2bf3d',1);}for(const u of[-42,42])for(let k=0;k<4;k++){g.beginPath();g.moveTo(x+u-k*1,y+1+k*2+w(u));g.lineTo(x+u+Math.sign(u)*7,y+3+k*2.4+w(u+20));g.stroke();}}
   if(cut.flag){const k=cut.k||cut.a,x=sx(k.x)-k.dir*13,y=Y0+floorY(2);rect(x-1.2,y-112,2.6,112,'k|#7a4a24',1);const w=Math.sin(time*5)*3,D=-k.dir;poly([x,y-110,x+D*16,y-108+w,x+D*32,y-110-w,x+D*32,y-84-w,x+D*16,y-82+w,x,y-84],'M|#7a2f8a');const a=x+D*16,b=y-96;g.beginPath();for(let i=0;i<8;i++){const R=i%2?3:8,q=i*Math.PI/4;g.lineTo(a+Math.cos(q)*R,b+Math.sin(q)*R);}g.closePath();fs('w|#f2bf3d');g.fill();for(const e of[4,12,20,28])rect(x+D*e-1,y-84,2,9,e%8?'k|#d0304a':'w|#f2bf3d',1);} // lo stendardo di Kaveh
@@ -627,43 +722,51 @@ function walk(e,x,v,dt){const d=x-e.x;if(Math.abs(d)<2){ease(e.pose,POSE.stand,M
   ease(e.pose,v<70?gait(e.ph,17,24,3):gait(e.ph,38,70,10),Math.min(1,dt*14));return false;}
 const be=(e,p,dt)=>ease(e.pose,POSE[p],Math.min(1,dt*9));
 const actor=(kind,x,dir=1)=>{const q=mkGuard(0,2,kind);q.x=x;q.dir=q.fd=dir;q.calm=true;q.pose={...POSE.stand};guards.push(q);return q;};
+// ===== Scenette: gli stessi personaggi, un copione, stacchi di inquadratura e battute. shots: [da quando, ingrandimento, x, y] =====
 const CUTS=[
- {th:3,dur:10.5,init(c){lia.x=395;lia.dir=lia.fd=-1;lia.pose={...POSE.sit};c.z=actor('zah',-20);c.g=actor('guard',-70);c.glass={x:462,rot:Math.PI,k:0,run:false};}, // Zahhak ruba il trono e gira la clessidra
-  run(c,t,dt){const{z,g}=c;if(t<3.2)walk(z,310,110,dt);else if(t<4.4){z.dir=1;be(z,'strike',dt);if(t-dt<3.2){shk=.25;SFX.gate();}}else if(t<6)walk(z,395,70,dt);else{z.dir=1;be(z,t>7.4&&t<8.6?'strike':'sit',dt);}
-   if(t<3)be(lia,'sit',dt);else if(t<4.4){lia.x+=(350-lia.x)*Math.min(1,dt*6);be(lia,'hurt',dt);}else walk(lia,-60,95,dt);
-   if(t<4.6)walk(g,t<3?-70:230,100,dt);else{walk(g,-110,80,dt);}
-   if(t>7.6){const G=c.glass,u=Math.min(1,(t-7.6)/.6);G.rot=Math.PI*(1-u);if(u===1){if(!G.run)SFX.pick();G.run=true;G.k=1-(t-8.2)*.03;}else G.k=0;}}},
- {th:1,dur:9,init(c){lia.x=-20;c.g=actor('guard',250);}, // in punta di piedi dietro la guardia
-  run(c,t,dt){const g=c.g;if(t>2.7&&t<4.5){g.dir=-1;be(lia,'crouch',dt);c.mark=[g.x,'?'];be(g,t<3.6?'eng':'stand',dt);}
-   else{g.dir=t<6.6?1:-1;be(g,'stand',dt);c.mark=t>7.2?[g.x,'!']:null;if(c.mark)g.dir=1;walk(lia,560,t>6.7?170:t<2.7?55:70,dt);}}},
- {th:3,dur:8,init(c){lia.x=-200;c.z=actor('zah',395);c.z.pose={...POSE.sit};c.g=actor('guard',-20);c.glass={x:462,rot:0,k:.8,run:true};}, // Zahhak scopre la fuga
-  run(c,t,dt){const{z,g}=c;if(t<2.4){be(z,'sit',dt);walk(g,290,150,dt);}else if(t<3.8){be(z,'sit',dt);z.dir=-1;g.y=floorY(2)-Math.abs(Math.sin(t*9))*9;be(g,'hop',dt);c.mark=[g.x,'!'];}
-   else if(t<5.6){g.y=floorY(2);c.mark=null;if(z.x>345)z.x-=dt*70;be(z,Math.sin(t*11)>0?'strike':'hop',dt);be(g,'crouch',dt);if(Math.floor((t-dt)*3)!==Math.floor(t*3)){shk=.2;SFX.land(2);}}
-   else{walk(g,-60,190,dt);be(z,'strike',dt);}}},
- {th:4,dur:7.5,init(c){lia.x=-20;}, // la botola
-  run(c,t,dt){if(t<5){walk(lia,325,66,dt);if(lia.x>322&&t>4.4)lia.dir=-1;if(t>4.5&&!loose['6,2'])loose['6,2']={t:.5};}else{if(t-dt<5){setSt(lia,'air');lia.vy=-60;c.mark=null;}lia.vy+=G*.8*dt;lia.y+=lia.vy*dt;be(lia,'fall',dt);}if(t>4.5&&t<5)c.mark=[lia.x,'!'];}},
- {th:6,dur:8,map:'....______',init(c){lia.x=196;lia.y=floorY(2)+60;lia.st='hang';lia.pose={...POSE.hang};wt=2.6;}, // fuori dalla grotta, a Yazd
-  run(c,t,dt){const f=floorY(2);if(t<1)be(lia,'hang',dt);else if(t<1.9){const u=(t-1)/.9;lia.x=196+u*22;lia.y=f+60*(1-u);be(lia,u<.8?'pull':'crouch',dt);}else{lia.st='stand';lia.y=f;if(t<2.4)be(lia,'stand',dt);else if(walk(lia,330,75,dt)){lia.pose.lean=-5;}}}},
- {th:6,dur:10,init(c){c.camel={x:-60,ph:0};c.a=actor('cap',-60);lia.pose={...POSE.sit};}, // via sul cammello, col capitano che arranca dietro
-  run(c,t,dt){const m=c.camel,a=c.a,f=floorY(2);m.x+=68*dt;m.ph+=dt*5;lia.x=m.x-3;lia.y=f-44+Math.sin(m.ph*2)*1.5;lia.dir=t>5.4&&t<7?-1:1;be(lia,t>5.6&&t<7?'hold':'sit',dt);
-   if(t>2&&t<5)walk(a,400,105,dt);else if(t>=5){if(t-dt<5){SFX.land(1);shk=.15;}a.st='dead';be(a,'dead',dt);c.mark=t<6.4?[a.x,'!']:null;}}},
- {th:7,dur:9,init(c){lia.x=-20;c.k=actor('kaveh',540,-1);c.flag=1;}, // Kaveh il fabbro
-  run(c,t,dt){const k=c.k;if(t<3){walk(lia,215,95,dt);walk(k,300,95,dt);}else if(t<5){lia.dir=1;k.dir=-1;be(lia,'stand',dt);be(k,'crouch',dt);}else if(t<6.2){be(k,'stand',dt);be(lia,'hold',dt);c.mark=[k.x,'!'];}else{c.mark=null;walk(lia,560,110,dt);walk(k,620,105,dt);}}},
- {th:8,dur:9.5,init(c){lia.x=-20;c.bird={x:-90,y:40,ph:0};}, // il Simorgh
-  run(c,t,dt){const b=c.bird,f=floorY(2);b.ph+=dt*7;if(t<3.8){walk(lia,250,95,dt);if(t>1.6){const u=(t-1.6)/2.2;b.x=-90+340*u;b.y=40+(f-104)*u*u;c.mark=t<3?[lia.x,'!']:null;}}
-   else{if(t-dt<3.8)SFX.jump();const u=(t-3.8)/5.4;b.x=250+360*u*u+40*u;b.y=f-64-260*u*u;lia.x=b.x;lia.y=b.y+66;lia.dir=1;be(lia,'hang',dt);}}},
- {th:2,dur:8.5,map:'..........',init(c){c.rug=true;lia.x=-50;lia.pose={...POSE.rug};wt=1.2;}, // il tappeto volante
-  run(c,t,dt){lia.x=-50+t*72;lia.y=floorY(2)-74+Math.sin(t*1.7)*16;lia.dir=1;be(lia,'rug',dt);if(Math.random()<dt*22)parts.push({x:lia.x-34,y:lia.y-22+Math.random()*8,vx:-40,vy:10,g:.05,life:.9,col:'w|#ffe9a0'});}},
- {th:3,dur:10,init(c){lia.x=255;c.z=actor('zah',205,1);c.z.pose={...POSE.hurt};c.a=actor('kaveh',-30);c.b=actor('guard',-90);c.flag=1;c.glass={x:462,rot:0,k:.35,run:true};}, // il trono ritrovato
-  run(c,t,dt){const{z,a,b}=c;if(t<1.2)be(z,'hurt',dt);else{z.st='dead';be(z,'dead',dt);if(t-dt<1.2){SFX.die(.7);shk=.3;}}
-   if(t<1.8){lia.dir=-1;be(lia,'stand',dt);}else if(lia.x<393)walk(lia,395,75,dt);else{lia.x=395;lia.dir=-1;be(lia,'sit',dt);c.glass.run=false;
-     if(!c.ok){c.ok=1;SFX.win();}if(Math.random()<dt*26)parts.push({x:Math.random()*500,y:8,vx:(Math.random()-.5)*30,vy:20,g:.06,life:3,col:'w|'+['#ff6f9a','#f2bf3d','#8fe6ff'][Math.random()*3|0]});}
-   if(t>4.2){if(walk(a,120,130,dt)&&t>6.8)be(a,'crouch',dt);if(walk(b,60,130,dt)&&t>7)be(b,'crouch',dt);if(t>6.8)for(const q of[a,b])ease(q.pose,POSE.crouch,Math.min(1,dt*20));}}}];
+ {th:3,dur:14.4,at:.42,shots:[[0,1],[3,1.7,345,250],[6.4,1],[8.6,1.9,395,235],[11.4,2.5,440,262]],init(c){lia.x=395;lia.dir=lia.fd=-1;lia.pose={...POSE.sit};c.z=actor('zah',-20);c.g=actor('guard',-70);c.glass={x:462,rot:Math.PI,k:0,run:false};}, // Zahhak ruba il trono, vieta la musica e gira la clessidra
+  run(c,t,dt,hit){const{z,g}=c;if(t<3)walk(z,310,112,dt);else if(t<6.4){z.dir=1;be(z,t<4.2?'strike':'stand',dt);if(hit(3.1)){shk=.25;SFX.gate();line(z,CS.mine,1.7);}}else if(t<8.6)walk(z,395,70,dt);else{z.dir=t<11?-1:1;be(z,t>8.8&&t<10.2?'hop':t>11.6&&t<12.8?'strike':'sit',dt);if(hit(8.9)){line(z,CS.ban,2.2);c.mute=1;SFX.scratch();shk=.2;}if(hit(10)||hit(10.7)||hit(13.4))SFX.cricket();}
+   if(t<3)be(lia,'sit',dt);else if(t<6.4){lia.x+=(362-lia.x)*Math.min(1,dt*6);lia.dir=-1;be(lia,t<4.4?'hurt':'hold',dt);if(hit(4.9))line(lia,CS.dream,1.5);}else walk(lia,-60,130,dt);
+   if(t>5.2&&t<6.4)walk(g,215,170,dt);else if(t>=6.4)walk(g,-110,110,dt);
+   if(t>11.6){const G=c.glass,u=Math.min(1,(t-11.6)/.6);G.rot=Math.PI*(1-u);if(u===1){if(!G.run)SFX.pick();G.run=true;G.k=1-(t-12.2)*.03;}else G.k=0;}}},
+ {th:1,dur:11.6,at:.62,shots:[[0,1],[3.9,1.8,268,235],[7.2,1],[9.2,1.8,175,235]],init(c){lia.x=-20;c.ped=232;c.g=actor('guard',345);}, // la statua
+  run(c,t,dt,hit){const g=c.g,f=floorY(2);if(t<3.5){walk(lia,232,74,dt);g.dir=1;be(g,'stand',dt);}else if(t<7.9){if(hit(3.5))SFX.jump(.5);lia.y+=(f-19-lia.y)*Math.min(1,dt*14);lia.dir=1;be(lia,'statue',dt);}else if(t<8.3){lia.y+=(f-lia.y)*Math.min(1,dt*14);be(lia,'crouch',dt);}else walk(lia,560,t<9.2?60:200,dt);
+   if(t>=3.6&&t<5.2)walk(g,285,48,dt);else if(t<7.2&&t>=5.2){g.dir=-1;be(g,t>5.4&&t<6.6?'hold':'stand',dt);if(hit(5.2))line(g,CS.statue,1.9);}else if(t>=7.2&&t<9)walk(g,150,85,dt);else if(t>=9){g.dir=1;be(g,t>9.5&&t<10.6?'hop':'stand',dt);if(hit(9.5)){c.mark=null;line(g,CS.walked,2);SFX.foe();}}}},
+ {th:3,dur:11,at:.6,shots:[[0,1],[2.3,1.7,325,240],[4.6,2,385,232],[7.2,1]],init(c){lia.x=-200;c.z=actor('zah',395,-1);c.z.pose={...POSE.sit};c.g=actor('guard',-20);c.glass={x:462,rot:0,k:.8,run:true};}, // Zahhak scopre la fuga
+  run(c,t,dt,hit){const{z,g}=c,f=floorY(2);if(t<2.3){be(z,'sit',dt);walk(g,290,150,dt);}else if(t<4.6){be(z,'sit',dt);g.dir=1;g.x=290+Math.sin(t*44)*.9;be(g,'crouch',dt);if(hit(2.5))line(g,CS.gone,2);}
+   else if(t<7.2){z.dir=-1;if(z.x>362)z.x-=dt*70;z.y=f-Math.abs(Math.sin((t-4.6)*6))*11;be(z,'hop',dt);be(g,'crouch',dt);if(Math.floor((t-dt)*1.91)!==Math.floor(t*1.91)){shk=.25;SFX.land(2);c.glass.x=462+(Math.random()-.5)*5;}}
+   else{z.y=f;z.dir=-1;be(z,t<9?'strike':'hold',dt);if(t<8.9){g.dir=1;be(g,'hold',dt);if(hit(7.5))line(g,CS.notme,1.5);}else walk(g,-60,215,dt);}}},
+ {th:4,dur:9.4,at:.55,shots:[[0,1],[2.9,1.8,310,235],[6.5,1]],init(c){lia.x=-20;}, // la botola
+  run(c,t,dt,hit){if(t<4.4){walk(lia,325,t<2.9?108:66,dt);if(t>3.1)be(lia,'hold',dt);if(hit(3))line(lia,CS.roses,1.6);}
+   else if(t<6.5){if(hit(4.8))loose['6,2']={t:.4};be(lia,t<5.4?'stand':'run',dt);if(t>5.4){lia.ph+=dt*26;ease(lia.pose,gait(lia.ph,46,70,0),Math.min(1,dt*20));c.mark=[lia.x,'!'];}}
+   else{if(hit(6.5)){c.mark=null;setSt(lia,'air');lia.vy=-70;SFX.jump();line(lia,CS.vay,.8);}lia.vy+=G*.7*dt;lia.y+=lia.vy*dt;be(lia,'fall',dt);if(hit(7.4))SFX.land(2);}}},
+ {th:6,dur:9.4,at:.48,map:'....______',shots:[[0,1.9,205,255],[2.7,1.9,235,240],[4.6,1]],init(c){lia.x=196;lia.y=floorY(2)+60;lia.st='hang';lia.pose={...POSE.hang};wt=2.6;}, // fuori dalla grotta, a Yazd
+  run(c,t,dt,hit){const f=floorY(2);if(t<1)be(lia,'hang',dt);else if(t<1.9){const u=(t-1)/.9;lia.x=196+u*22;lia.y=f+60*(1-u);be(lia,u<.8?'pull':'crouch',dt);}else{lia.st='stand';lia.y=f;if(t<4.6){be(lia,t<2.5?'stand':'hop',dt);if(hit(2.8))line(lia,CS.air,1.6);}else if(t<8&&walk(lia,330,75,dt)){lia.pose.lean=-5;}else if(t>=8)be(lia,'hold',dt);}}},
+ {th:6,dur:11.5,at:.6,shots:[[0,1],[3.7,1.5,222,215],[7.9,1]],init(c){c.camel={x:-60,ph:0};c.a=actor('cap',-60);lia.pose={...POSE.sit};}, // «Taxi!»
+  run(c,t,dt,hit){const m=c.camel,a=c.a,f=floorY(2);m.x+=(t<3.7||t>7.9?78:22)*dt;m.ph+=dt*(t<3.7||t>7.9?5.5:2.2);lia.x=m.x-3;lia.y=f-44+Math.sin(m.ph*2)*1.5;lia.dir=t>5.4&&t<7.9?-1:1;be(lia,t>5.6&&t<7.6?'hold':'sit',dt);
+   if(t>1.4&&t<3.9)walk(a,150,92,dt);else if(t>=3.9&&t<7.5){a.dir=1;be(a,t<5.4?'hop':'stand',dt);if(hit(4))line(a,CS.taxi,1.4);if(hit(5.7))line(lia,CS.taken,2);}else if(t>=7.5){if(hit(7.5)){SFX.land(1);shk=.15;}a.st='dead';be(a,'dead',dt);}}},
+ {th:7,dur:13,at:.3,shots:[[0,1],[2.7,1.75,258,232],[9.2,1]],init(c){lia.x=-20;c.k=actor('kaveh',540,-1);c.flag=1;}, // Kaveh il fabbro, e la gara di taarof davanti alla porta
+  run(c,t,dt,hit){const k=c.k;if(t<2.7){walk(lia,212,95,dt);walk(k,302,95,dt);}else if(t<9.2){lia.dir=1;k.dir=-1;be(k,t<4.6?'stand':t<6||t>7.5?'crouch':'stand',dt);be(lia,t>6&&t<7.5?'crouch':'stand',dt);if(hit(2.9))line(k,CS.mustgo,1.7);if(hit(4.8))line(k,CS.please,1.2);if(hit(6.2))line(lia,CS.noyou,1.2);if(hit(7.6))line(k,CS.never,1.4);}
+   else if(t<9.7){walk(lia,252,90,dt);walk(k,274,90,dt);}else if(t<10.8){if(hit(9.7)){SFX.bump();shk=.12;}be(lia,'hurt',dt);be(k,'hurt',dt);c.mark=[263,'!'];}else{c.mark=null;walk(lia,620,165,dt);k.dir=1;be(k,'hold',dt);}}},
+ {th:8,dur:12.6,at:.5,shots:[[0,1],[2.6,1.7,262,84],[5,1],[6.9,1.6,262,215],[9.2,1]],init(c){lia.x=-20;c.bird={x:-120,y:60,ph:0};}, // davanti al Faravahar, poi il Simorgh
+  run(c,t,dt,hit){const b=c.bird,f=floorY(2);b.ph+=dt*(t>6.9&&t<9.2?4:7);if(t<9.2){if(t<2.6)walk(lia,250,108,dt);else be(lia,t<5?'hold':'stand',dt);if(hit(2.8))line(lia,CS.good,2.1,[262,172]);if(t>5){const u=Math.min(1,(t-5)/1.8);b.x=-120+235*u+Math.max(0,Math.min(1,(t-8.5)/.7))*135;b.y=60+(f-124)*u*u+Math.sin(t*3)*2;c.mark=t<6.2?[lia.x,'!']:null;}if(hit(7.1))line(lia,CS.homa,2);}
+   else{if(hit(9.2))SFX.jump();const u=(t-9.2)/3.4;b.x=250+360*u*u+60*u;b.y=f-64-260*u*u;lia.x=b.x;lia.y=b.y+66;lia.dir=1;be(lia,'hang',dt);}}},
+ {th:2,dur:10.6,map:'..........',shots:[[0,1],[3.2,1.7,200,178],[6.8,1]],init(c){c.rug=true;lia.x=-50;lia.pose={...POSE.rug};wt=1.2;}, // il tappeto volante
+  run(c,t,dt,hit){const slow=t>3.2&&t<6.8,u=t-6.8;lia.x=t<3.2?-50+t*76:slow?193+(t-3.2)*8:222+60*u+38*u*u;lia.y=floorY(2)-74+Math.sin(t*1.7)*14+(slow?Math.max(0,Math.sin((t-3.2)*3.5))*16:0);lia.dir=1;be(lia,'rug',dt);if(hit(3.5)||hit(5.3)){SFX.bump();shk=.12;}if(hit(4))line(lia,CS.rug,2.4);if(hit(6.8))SFX.swish();
+   if(Math.random()<dt*(slow?8:26))parts.push({x:lia.x-34,y:lia.y-22+Math.random()*8,vx:-40,vy:10,g:.05,life:.9,col:'w|#ffe9a0'});}},
+ {th:3,dur:16,at:.4,shots:[[0,1.75,228,238],[4.7,1],[7.4,1.9,395,235],[9.8,1]],init(c){lia.x=265;c.z=actor('zah',195,1);c.z.pose={...POSE.hurt};c.a=actor('kaveh',-30);c.b=actor('guard',-90);c.flag=1;c.mute=1;c.glass={x:462,rot:0,k:.35,run:true};}, // il trono ritrovato: torna la musica, e si balla
+  run(c,t,dt,hit){const{z,a,b}=c;if(t<4.3){be(z,t<2.2?'strike':'hurt',dt);if(hit(.6))line(z,CS.back,1.6);if(hit(2.5))line(lia,CS.dream,1.6);}else{z.st='dead';be(z,'dead',dt);if(hit(4.3)){SFX.die(.7);shk=.3;}}
+   if(t<4.7){lia.dir=-1;be(lia,'stand',dt);}else if(lia.x<393)walk(lia,395,75,dt);else{lia.x=395;lia.dir=-1;c.glass.run=false;be(lia,t>7.6&&t<9.4?'hop':'sit',dt);if(hit(7.6)){line(lia,CS.free,1.9);c.mute=0;SFX.win();}
+     if(t>7.6&&Math.random()<dt*26)parts.push({x:Math.random()*500,y:8,vx:(Math.random()-.5)*30,vy:20,g:.06,life:3,col:'w|'+['#ff6f9a','#f2bf3d','#8fe6ff'][Math.random()*3|0]});}
+   if(t>5){if(walk(a,112,120,dt)&&t>9.8)dance(a,t,dt);if(walk(b,44,120,dt)&&t>9.8)dance(b,t+.4,dt);}}}];
+// si balla: braccia in alto, schiocco di dita e un passo a destra e uno a sinistra
+const dance=(e,t,dt)=>{const k=Math.sin(t*6.5);e.dir=Math.sin(t*1.6)>0?1:-1;ease(e.pose,{py:32-Math.abs(k)*3,lean:k*9,lt:14+k*16,ls:-8,rt:-12+k*14,rs:-22,la:120+k*34,lf:172,ra:146-k*34,rf:196,rot:0},Math.min(1,dt*16));};
+const line=(e,l,life,at)=>bub={e,l,life,at};
 function play(i,then){const C=CUTS[i];bub=null;over=false;alertBox=null;msg=null;room=0;T=['..........','..........',C.map||'__________'].map(q=>[...(q+'_'.repeat(NC-10))]);gates={};loose={};items={};rubble={};guards=[];parts=[];regrow=[];
   cut={i,t:0,then,th:C.th,dur:C.dur};lia=mkLia(1,2);C.init(cut);}
 function stepCut(dt){const c=cut;c.t+=dt;wt+=dt;shk-=dt;if(c.t>=c.dur||(c.t>.7&&Object.keys(pressed).length)){pressed={};endCut();return;}
-  pressed={};CUTS[c.i].run(c,c.t,dt);turn(lia,dt);for(const q of guards)turn(q,dt);updWorld(dt);}
-function endCut(){const f=cut.then;cut=null;f();if(!cut&&!alertBox)step(0);}
+  pressed={};if(bub&&(bub.life-=dt)<=0)bub=null;CUTS[c.i].run(c,c.t,dt,T=>c.t-dt<T&&c.t>=T);turn(lia,dt);for(const q of guards)turn(q,dt);updWorld(dt);}
+function endCut(){const f=cut.then;cut=bub=null;f();if(!cut&&!alertBox)step(0);}
 // quanto dura ancora l'effetto: segno e barra in alto a sinistra
 function drawFx(){let x=12;for(const k in lia.fx)if(lia.fx[k]>0){rect(x,44,54,17,'w|#fff6e0');sign(k,x+10,52.5);fs('k|'+POT[k]);g.fillRect(x+21,50,28*lia.fx[k]/DUR[k],5);g.strokeRect(x+20.5,49.5,29,6);x+=58;}}
 
@@ -846,7 +949,7 @@ function step(dt){
   shk-=dt;const ds=fx('T')?dt*.35:dt;for(let c=room*10;c<room*10+10;c++)for(let y=0;y<NR;y++){const h=T[y][c],j=h==='J';if(h!=='X'&&!j)continue;const p=j?wt/2.8+c*.41:wt/2.3+c*.37,v=Math.max(.15,1-Math.abs(lia.x-(c+.5)*CW)/330);if(Math.floor(p+ds/(j?2.8:2.3))>Math.floor(p))j?SFX.fire(v*.5):SFX.chop(v);}
   wt+=ds; // la pozione dell'orologio rallenta tutto tranne Shahrzad
   if(fx('A')&&foeNear()&&Math.random()<dt*20)parts.push({x:lia.x+lia.dir*(20+Math.random()*24),y:lia.y-44-Math.random()*8,vx:0,vy:-30,g:-.1,life:.35,col:'k|#ff7a1f'});
-  updLia(dt);const fo=foeNear();if(fo&&!fo.met){fo.met=true;SFX.foe();const l=fo.kind==='skel'?SAY.skel[0]:fo.cap&&SAY.cap[lvl]||any(SAY.meet);if(l[1].startsWith('Muh'))fo.said=SAY.hair;speak(fo,l);}if(bub&&(bub.life-=dt)<=0)bub=null;for(const q of guards)updGuard(q,ds);updWorld(ds);
+  updLia(dt);if(lia.st==='air'&&!lia.suri&&tile(cellX(lia.x),lia.r)==='J'){lia.suri=1;speak(lia,SAY.fire);}const fo=foeNear();if(fo&&!fo.met){fo.met=true;SFX.foe();const l=fo.kind==='skel'?SAY.skel[0]:fo.cap&&SAY.cap[lvl]||any(SAY.meet);if(l[1].startsWith('Muh'))fo.said=SAY.hair;speak(fo,l);}if(bub&&(bub.life-=dt)<=0)bub=null;for(const q of guards)updGuard(q,ds);updWorld(ds);
   if(!lia.sword&&!msg&&guards.some(q=>q.alive&&q.r===lia.r&&Math.abs(lia.x-q.x)<200&&Math.floor(q.x/RW)===room))say(t('nosword'));
   if(msg&&(msg.life-=dt)<=0)msg=msg.next||null;
   if(lia.st==='dead'&&(deadT-=dt)<=0&&!alertBox)alertBox={lines:[...any(SAY.die).map(q=>q[lang]||q),t('died')[lia.why]||''],btn:t('again'),fn:respawn};
@@ -934,6 +1037,7 @@ const SFX={click:()=>osc(1200,.03,'square',.03),
   egg:n=>{if(n===2||n===3){for(const[i,m]of(n===2?[0,0,4,5,null,4,1,0]:[7,null,8,7,5,null,4,5]).entries())if(m!==null){osc(MN(deg(m)),.3,'sawtooth',.05,0,i*.19);osc(MN(deg(m))*1.006,.3,'square',.025,0,i*.19);osc(MN(deg(m)-12),.22,'sine',.09,0,i*.19);}} // chitarra fuzz
     else if(n===5){for(const[m,d,a]of[[7,.5,0],[9,.5,.4],[12,2.2,.85]])for(let k=0;k<d*12;k++)fm(MN(12+deg(m))*(1+Math.sin(k*1.6)*.012),.2,.05,a+k/12,1,.5,.04);nz(.2,.12,5200,2.6,4);} // un acuto, e un vetro
     else riff([[0,4,7,4,5],[7,5,4,7,9,7],0,0,[5,7,8,7,5,4],0,[7,7,9,7],[4,5,4,1,0],[0,5,7,9,12]][n],.16,.09);},
+  scratch:()=>{nz(.1,.35,900,0,3,3200);nz(.16,.35,2600,.09,3,500);osc(300,.14,'sawtooth',.05,70,.08);},cricket:()=>{for(const a of[0,.07,.14,.34,.41,.48])osc(4300,.045,'sine',.035,4500,a);}, // la puntina che salta, e un grillo
   pick:()=>riff([0,4,5,7,8,7],.13,.10),foe:()=>{riff([1,0],.2,.09,ney,-12);osc(70,.3,'sine',.2,42);osc(70,.4,'sine',.2,40,.2);},
   beat:()=>riff([7,8,10,12],.1,.08,oud,0),win:()=>riff([0,4,7,null,5,7,8,7,null,12],.15,.10)};
 
@@ -984,7 +1088,7 @@ TUNES.splice(4,0,
  [[7,null,null,8,7,5,4,null],[7,null,null,null,null,null,null,null],[9,null,null,8,7,null,5,null],[4,null,5,null,7,null,null,null],
   [0,null,4,5,7,null,9,null],[10,9,8,null,7,null,null,null],[8,null,7,5,4,null,1,null],[0,null,null,null,null,null,null,null]]);
 let rNext=0,rStep=0;
-function score(){const A=music&&AC&&sound?AC:null;if(!A||over){rNext=0;rStep=0;return;}
+function score(){const A=music&&AC&&sound?AC:null;if(!A||over||cut&&cut.mute){rNext=0;rStep=0;return;}
   const duel=!cut&&!!foeNear(),e=duel?.4:.24;if(rNext<A.currentTime)rNext=A.currentTime+.05;
   while(rNext<A.currentTime+.3){const dl=rNext-A.currentTime,n=rStep%(cut?64:176),i=rStep%8,bar=(Math.floor(n/8)+(cut?0:Math.floor(rStep/176)%2*4))%8,rt=ROOT[lvl];
     if(duel){osc(78,.2,'sine',rStep%2?.10:.17,44,dl);rStep=rStep%2+152;} // cuore e tamburo; dopo il duello, silenzio e poi una frase nuova
