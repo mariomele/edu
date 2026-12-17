@@ -30,3 +30,6 @@ La guida per metterla sul telefono è in `INSTALLA`. Copertina e OG della Sala G
 ## Prima di salvare
 `python3 tools/firma.py --check` dice che cosa manca. Lo fa anche il pre-commit, che blocca il commit: correggere, mai saltarlo con `--no-verify`. In una copia nuova della repo: `git config core.hooksPath tools/hooks`.
 Più chat possono lavorare qui insieme: nel commit solo i propri file. Pubblicare (push) solo con l'ok dell'utente.
+
+## Lavori sui giochi
+Per ogni lavoro di sviluppo di un gioco, caricare prima la skill `gamedev:router` e seguire la skill che indica. Le regole di questo file valgono comunque.
