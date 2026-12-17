@@ -1244,18 +1244,24 @@ TUNES.splice(4,0,
  [[7,null,null,8,7,5,4,null],[7,null,null,null,null,null,null,null],[9,null,null,8,7,null,5,null],[4,null,5,null,7,null,null,null],
   [0,null,4,5,7,null,9,null],[10,9,8,null,7,null,null,null],[8,null,7,5,4,null,1,null],[0,null,null,null,null,null,null,null]]);
 // ===== Il giradischi: motivi originali a 8 bit nello spirito di ogni artista, in giro finché il cartello è aperto =====
-// e: durata di un passo; w: onda del canto; c: accordi, uno per battuta; b: passi del basso; d: batteria (k cassa, s rullante, h piatto); m: melodia in note MIDI, "." tiene la nota, "-" tace
+// e: durata di un passo; w: onda del canto; c: accordi, uno per battuta; b: passi del basso; d: batteria (k cassa, s rullante, h piatto)
+// a: arpeggio (nota dell'accordo per ogni passo), aw e av onda e volume; p: archi; o: seconda voce, a quanti semitoni; k: eco
+// m: melodia in note MIDI, "." tiene la nota, "-" tace, "^" acciaccatura, "~" scivolata dalla nota di prima; .5 è il quarto di tono persiano
 const JUKE={
- 1:{e:.17,w:'square',c:'45m 45m 50m 45m 40 40 45m 45m',b:'x..x..',d:'k.hs.h',m:['69 . 72 76 . 74','72 . 71 69 . .','74 . 77 81 . 79','76 . . 72 . 74','76 . 74 71 . 68','71 . 72 74 . .','72 . 71 69 . 64','69 . . - . .']},
- 2:{e:.145,w:'sawtooth',c:'40 40 45m 40',b:'x..xx.x.x..xx.x.',d:'k.h.s.hkk.h.s.h.',m:['52 . . 52 53 . 56 . 57 . 56 . 53 . 52 .','52 . . 52 53 . 56 . 59 . . . 57 . 56 .','64 . . 62 60 . 59 . 57 . 59 . 60 . 59 .','57 . 56 . 53 . 56 . 52 . . . . . - .']},
- 3:{e:.22,w:'triangle',c:'40m 48 45m 47 40m 43 47 40m',b:'x.....',d:'h.....',m:['83 . . 79 . 76','84 . . 79 . .','81 . 76 . 72 .','78 . . . 75 .','79 . 78 76 . 71','74 . 79 . 83 .','81 . . 78 . 75','76 . . . . .']},
- 4:{e:.125,w:'square',c:'43m 51 53 50 43m 51 53 50',b:'x.xx.xx.x.xx.xx.',d:'k.h.s.h.k.hks.h.',m:['74 . . 72 70 . 72 . 74 . . . 67 . 70 .','75 . . 74 72 . 70 . 67 . . . - . 67 .','72 . . 70 69 . 70 . 72 . 75 . 74 . 72 .','69 . 66 . 69 . 72 . 74 . . . - . . .','79 . . 77 74 . 72 . 74 . . . 70 . 74 .','75 . . 79 77 . 75 . 74 . 72 . 70 . 72 .','69 . 72 . 77 . 75 . 74 . 72 . 69 . 70 .','72 . 69 . 66 . 69 . 67 . . . - . . .']},
- 5:{e:.165,w:'triangle',c:'48 53 55 48 45m 53 55 48',b:'x..x..',d:'k.hk.h',m:['67 . 72 . 74 76','77 . 76 74 72 .','74 . 79 . 77 76','76 74 72 72 . -','72 . 76 . 77 79','81 . 79 77 76 .','77 76 74 71 . 74','72 . 72 72 . -']},
- 7:{e:.2,w:'sawtooth',c:'45m 50m 43 48 53 40',b:'x...x.x.',d:'k.h.s.h.',m:['64 . 69 . 71 72 71 .','69 . . 74 . 72 71 69','71 . . . 67 . 69 71','72 . . 71 72 . 76 .','77 . 76 74 72 . 71 69','68 . 71 . 64 . . .']}};
+ 1:{e:.2,w:'square',c:'45m 50m 40 45m 53 43 40 45m',b:'x..x.x..',d:'k.hhs.h.',a:'02132132',aw:'triangle',av:.05,o:12,k:1,m:['64 . 69 . 71 ~72 . .','74 . 72 . 74 ~77 . .','76 . 74 ^71 . 68 . 71','~72 . . 69 . . - .','77 . 76 . 74 ~72 . .','74 . 72 . 71 ~74 . .','71 . ^72 71 . 68 . 64','~69 . . . . . - .']},
+ 2:{e:.135,w:'sawtooth',c:'40m 40m 40m 41 45m 45m 43 40m',b:'x..x..x.x..x..x.',d:'k.h.s.hkk.k.s.h.',a:'0...2...3...2...',aw:'square',av:.014,o:.12,k:1,m:['52 . 52 . 55 . 52 . ~57 . 55 . 52 . 50 .','52 . 52 . 55 . ~57 . 58 57 55 . 52 . . .','^71 . . . 72 71 69 . ~71 . . . . . 67 .','~69 . . 67 65 . 67 . ~65 . . . . . - .','^76 . . . . . 74 . ~72 . 71 . 72 . 74 .','~71 . . . . . 69 67 ~69 . . . . . - .','67 . 69 . 71 . ~72 . 71 . 69 . 67 . 65 .','~64 . . . . . . . - . 52 . 55 . 57 .']},
+ 3:{e:.16,w:'triangle',c:'45m 50m 43 48 53 50m 40 45m',b:'x.....x.....',d:'............',a:'012321012321',aw:'square',av:.016,p:1,k:1,m:['72 . . 71 . 69 ~76 . . . . .','74 . . 72 . 74 ~77 . . 74 . .','71 . . 74 . 79 ~77 . . 74 . .','~76 . . . . . 72 . . - . .','69 . . 72 . 77 ~76 . . 72 . .','74 . . 77 . 74 ~69 . . 65 . .','68 . . 71 . 74 ^76 . . 74 . 71','~72 . . 71 . . ~69 . . . . .']},
+ 4:{e:.14,w:'square',c:'43m 51 53 50 43m 51 50 43m',b:'x.xx.xx.x.xx.xx.',d:'k.h.s.h.k.hks.hh',a:'3.2.3.1.3.2.3.1.',aw:'triangle',av:.03,p:1,o:-12,k:1,m:['74 . . 72 70 . 72 . ~74 . . . 67 . 70 .','^75 . . 74 72 . 70 . ~67 . . . - . 67 .','72 . . 70 69 . 70 . ~72 . 75 . 74 . 72 .','69 . 66 . 69 . 72 . ~74 . . . - . . .','^79 . . 77 74 . 72 . ~74 . . . 70 . 74 .','75 . . 79 77 . 75 . ~74 . 72 . 70 . 72 .','69 . 72 . ~75 . 74 . 72 . 69 . 66 . 69 .','~67 . . . . . . . 79 . 74 . 70 . 67 .']},
+ 5:{e:.155,w:'sine',c:'48 53 55 48 45m 53 55 48',b:'x..x..',d:'k.hshh',a:'0.213.',aw:'triangle',av:.045,p:1,k:1,m:['79 . 84 . ~86 88','~89 . 88 86 84 .','~86 . 91 . 89 88','88 86 84 ^84 . -','84 . 88 . 89 91','~93 . 91 89 88 .','89 88 86 83 . 86','~96 . . 91 . 84']},
+ 7:{e:.16,w:'sawtooth',c:'45m 50m 48 45m 50m 48 50m 45m',b:'x.....x..x..',d:'k..h.hs..h.h',a:'0..1..2..1..',aw:'triangle',av:.04,p:1,k:1,m:['69 . . . 70.5 69 ~72 . . 70.5 . 69','~74 . . . 72 74 ^76 . . 74 . 72','72 . 74 72 70.5 69 ~67 . . . . .','69 . . 70.5 . 72 ~69 . . . - .','~77 . . . 76 74 ~76 . . 74 . .','72 . 74 . ^76 . 74 . 72 70.5 . 69','69 . . 70.5 72 70.5 ~69 . 67 . 65 .','^70.5 . . ~69 . . . . . . - .']}};
 let juke=null;
-function jukebox(n){const A=ac();if(!A||!JUKE[n])return;const q=JUKE[n],out=A.createGain();out.connect(bus(A));SFX.needle();
+function jukebox(n){const A=ac();if(!A||!JUKE[n])return;const q=JUKE[n],out=A.createGain();out.connect(bus(A));SFX.needle();eco(A,q,out);
   juke={q,out,box:alertBox,next:A.currentTime+.45,i:0,m:q.m.map(r=>r.split(' ')),c:q.c.split(' ')};}
-function chip(type,f,d,v,t0,vib){const A=AC,o=A.createOscillator(),k=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);
+function eco(A,q,out){if(!q.k)return;const z=A.createDelay(1),f=A.createGain();z.delayTime.value=q.e*3;f.gain.value=.28;out.connect(z).connect(f).connect(z);f.connect(bus(A));}
+// archi: due seghe appena stonate dietro un filtro, che entrano piano
+function strings(f,d,t0){const A=AC,l=A.createBiquadFilter(),k=A.createGain();l.type='lowpass';l.frequency.value=1500;k.gain.setValueAtTime(.0001,t0);k.gain.linearRampToValueAtTime(.017,t0+d*.3);k.gain.linearRampToValueAtTime(.0001,t0+d*1.08);l.connect(k).connect(juke.out);
+  for(const c of[-7,7]){const o=A.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;o.connect(l);o.start(t0);o.stop(t0+d*1.1);}}
+function chip(type,f,d,v,t0,vib,da){const A=AC,o=A.createOscillator(),k=A.createGain();o.type=type;o.frequency.setValueAtTime(da||f,t0);if(da)o.frequency.exponentialRampToValueAtTime(f,t0+Math.min(.08,d/2));
   if(vib&&d>.3)for(let x=.2;x<d;x+=.045)o.frequency.setValueAtTime(f*(1+Math.sin(x*36)*.009),t0+x); // vibrato a scatti, da computer di casa
   k.gain.setValueAtTime(v,t0);k.gain.setValueAtTime(v*.7,t0+Math.min(.05,d/3));k.gain.linearRampToValueAtTime(.0001,t0+d);o.connect(k).connect(juke.out);o.start(t0);o.stop(t0+d+.02);}
 function drum(ch,t0){const A=AC;if(ch==='k'){const o=A.createOscillator(),k=A.createGain();o.type='triangle';o.frequency.setValueAtTime(150,t0);o.frequency.exponentialRampToValueAtTime(42,t0+.11);k.gain.setValueAtTime(.16,t0);k.gain.exponentialRampToValueAtTime(.0001,t0+.13);o.connect(k).connect(juke.out);o.start(t0);o.stop(t0+.15);return;}
@@ -1265,8 +1271,10 @@ function spin(){if(!juke)return false;const A=AC,J=juke,{q,m,c}=J,hz=n=>440*2**(
   if(alertBox!==J.box||!sound){J.out.gain.setTargetAtTime(0,A.currentTime,.06);setTimeout(()=>J.out.disconnect(),600);juke=null;return false;}
   if(J.next<A.currentTime)J.next=A.currentTime+.05;
   while(J.next<A.currentTime+.3){const L=m[0].length,bar=Math.floor(J.i/L)%m.length,i=J.i%L,n=m[bar][i],root=parseInt(c[bar]),ch=[0,c[bar].endsWith('m')?3:4,7,12],t0=J.next;
-    if(n!=='.'&&n!=='-'){let k=1;while(i+k<L&&m[bar][i+k]==='.')k++;chip(q.w,hz(+n),q.e*k*.95,q.w==='triangle'?.11:.05,t0,true);}
-    chip('square',hz(root+12+ch[i%4]),q.e*.5,.011,t0);if(q.b[i]==='x')chip('triangle',hz(root-(root>47?12:0)),q.e*1.8,.1,t0);if('ksh'.includes(q.d[i]))drum(q.d[i],t0);
+    if(n!=='.'&&n!=='-'){let k=1;while(i+k<L&&m[bar][i+k]==='.')k++;const N=+n.replace(/[~^]/,''),D=q.e*k*.95,V=q.w==='sine'?.1:q.w==='triangle'?.12:q.w==='square'?.05:.068,g=n[0]==='^'?.06:0;if(g)chip(q.w,hz(N+1.5),g,V*.8,t0);
+      chip(q.w,hz(N),D-g,V,t0+g,true,n[0]==='~'&&J.last?hz(J.last):0);if(q.o)chip(q.w,hz(N+q.o),D-g,V*(q.o<1&&q.o>0?.8:.3),t0+g,true);J.last=N;}
+    const z=q.a[i];if(z!=='.')chip(q.aw,hz(root+12+ch[z]),q.e*2.2,q.av,t0);if(q.p&&i===0)for(const x of[0,1,2])strings(hz(root+12+ch[x]),L*q.e,t0);
+    if(q.b[i]==='x')chip('triangle',hz(root-(root>47?12:0)),q.e*1.8,.1,t0);if('ksh'.includes(q.d[i]))drum(q.d[i],t0);
     J.next+=q.e;J.i++;}
   return true;}
 let rNext=0,rStep=0;
