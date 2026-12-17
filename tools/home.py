@@ -81,17 +81,11 @@ def cover_ariely(t):
             '</svg>')
 
 def cover_bias(t):
-    # a red striped tent with Professor Shortcut's top hat and the rigged number wheel
-    stripes = ''.join(f'<rect x="{i*50}" width="25" height="300" fill="#c62f23"/>' for i in range(8))
-    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#d4372a"/>' + stripes +
-            '<path d="M0 34 Q100 70 200 34 T400 34" stroke="#1d1412" stroke-width="2" fill="none"/>'
-            '<g fill="#ffcc33"><circle cx="40" cy="47" r="6"/><circle cx="100" cy="53" r="6"/><circle cx="160" cy="45" r="6"/><circle cx="240" cy="24" r="6"/><circle cx="300" cy="16" r="6"/><circle cx="360" cy="23" r="6"/></g>'
-            '<circle cx="270" cy="170" r="74" fill="#ffcc33" stroke="#1d1412" stroke-width="5"/>'
-            '<circle cx="270" cy="170" r="37" fill="none" stroke="#e5412f" stroke-width="74" stroke-dasharray="29 29"/>'
-            '<circle cx="270" cy="170" r="12" fill="#1d1412"/><path d="M270 86 L258 70 L282 70 Z" fill="#1d1412"/>'
-            '<g transform="translate(60 120)"><rect x="12" y="0" width="76" height="70" rx="6" fill="#1d1412"/><rect x="12" y="50" width="76" height="13" fill="#ffcc33"/><ellipse cx="50" cy="72" rx="64" ry="13" fill="#1d1412"/></g>'
-            f'<rect x="40" y="236" width="150" height="40" rx="20" fill="#ffcc33"/><text x="115" y="263" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="20" fill="#1d1412">{t["bi"]}</text>'
-            '</svg>')
+    # one head, two minds: the spiky fast one and the sleeping slow one (drawings from bias/gioco.js)
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#e7e3d8"/><path d="M290 0H400V300H236Z" fill="#00a3bd"/><path d="M0 0H276L222 300H0Z" fill="#ff7a00"/><path d="M276 0H300L246 300H222Z" fill="#0c4a10"/>'
+            '<g transform="translate(34 12) scale(.64)"><path d="M250 8C118 2 58 88 62 178c2 28-10 44-40 84-10 14-2 22 34 28-4 20-2 30 6 36-6 8-4 16 6 22-8 40 12 54 92 46l10 76h230c-14-60 8-96 40-140C500 222 440 18 250 8Z" fill="#f7f4ec"/>'
+            '<g transform="translate(204 92) scale(1.36)"><g><path fill="#00a3bd" d="M30 196Q22 118 52 78 66 24 102 24t50 54q30 40 22 118Z"/><path fill="#f7f4ec" d="M102 44q-42 0-44 40 2 40 44 40t44-40q-2-40-44-40Z"/><path fill="#17110d" d="M62 82q4-18 28-10 4 18-12 24-14 0-16-14ZM142 82q-4-18-28-10-4 18 12 24 14 0 16-14Z"/><path d="M70 85q8 6 16 0M118 85q8 6 16 0" fill="none" stroke="#f7f4ec" stroke-width="4" stroke-linecap="round"/><ellipse fill="#17110d" cx="102" cy="98" rx="9" ry="6"/><path fill="none" stroke="#17110d" stroke-width="5" stroke-linecap="round" d="M88 108q14 9 28 0"/><path fill="none" stroke="#00a3bd" stroke-width="20" stroke-linecap="round" d="M44 120q-20 24 12 44M160 120q20 24-12 44"/><path fill="none" stroke="#17110d" stroke-width="5" stroke-linecap="round" d="M58 158l14 2M58 168l14 4M146 158l-14 2M146 168l-14 4"/></g></g>'
+            '<g transform="translate(66 50) scale(1.16)"><g><path fill="none" stroke="#17110d" stroke-width="6" stroke-linecap="square" d="M78 160l-14 26h-18M122 160l10 24h18"/><path fill="#ff7a00" d="M104 6l18 34 36-22-6 42 42 4-30 30 34 24-42 8 12 42-40-18-18 36-20-34-38 22 6-42L14 124l34-24L20 70l42-4-8-40 36 18Z"/><path fill="none" stroke="#17110d" stroke-width="6" stroke-linecap="square" d="M166 112l26-18M34 114L8 100"/><circle fill="#f7f4ec" cx="80" cy="84" r="19"/><circle fill="#f7f4ec" cx="124" cy="82" r="22"/><circle fill="#17110d" cx="86" cy="84" r="8"/><circle fill="#17110d" cx="132" cy="82" r="9"/><path fill="#17110d" d="M72 114q32 12 64-4-4 34-32 34-26 0-32-30Z"/></g></g></g></svg>')
 
 def cover_parole(t):
     # the evening paper's front page with the green parrot editor perched on top
@@ -202,7 +196,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
 # the hero introduces one game at a time, in this order: the first one shows without scripts
 INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('bit', 'Un robot ha un solo compito: calzini, biscotti o post. Quanto sei disposto a lasciargli fare?'),
-   ('bias', 'Il Professor Scorciatoia ha quattro bancarelle e un trucco per ognuna. Scommetti che ci caschi?'),
+   ('bias', 'Nella tua testa siete in due. Scommetti che risponde quello sbagliato?'),
    ('particelle', 'Quark, gluoni e il bosone di Higgs vivono in uno zoo. Riesci a trovarli tutti e 17?'),
    ('nash', 'Un polpo in porta studia le tue abitudini: dieci rigori, quanti ne segni?'),
    ('alphabet', 'Scegli una lettera e torna indietro di 5000 anni, fino al disegno da cui è nata.'),
@@ -216,7 +210,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('candor', 'Accendi la fotocamera e rispondi alle domande. Candor prova a indovinare se è vero. Può anche sbagliare!')]),
  'en': dict(gioca='Play', altro='Another game', G=[
    ('bit', 'A robot has one job: socks, cookies or posts. How much are you willing to let it do?'),
-   ('bias', 'Professor Shortcut has four booths and a trick for each. Bet you will fall for it?'),
+   ('bias', 'There are two of you in your head. Bet the wrong one answers?'),
    ('particelle', 'Quarks, gluons and the Higgs boson live in a zoo. Can you find all 17?'),
    ('nash', 'An octopus in goal studies your habits: ten penalties, how many will you score?'),
    ('alphabet', 'Pick a letter and go back 5000 years, to the drawing it was born from.'),
@@ -234,7 +228,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
    'elementi': ('Costruisci una molecola, accendi una stella e falla esplodere. I 118 elementi ti aspettano, tutti con gli occhi.', 'Chimica e fisica'),
    'particelle': ('Diciassette creature invisibili e quattro giganti che reggono il mondo. Riesci a trovarli tutti?', 'Fisica delle particelle'),
    'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?', 'Storia della scrittura'),
-   'bias': ('Quattro bancarelle truccate e un Professore molto furbo. Scommetti che ci caschi?', 'Come sbaglia il pensiero'),
+   'bias': ('Nella testa siete in due: uno risponde subito, l’altro dorme. Chi decide davvero?', 'Come sbaglia il pensiero'),
    'ariely': ('Sei piani, sei trucchi e una gazza che vende di tutto. Prima ci caschi tu, poi il negozio è tuo.', 'Comprare con la testa'),
    'linguaggio': ('Un pappagallo dirige un giornale e ti ha assunto. Cambia una parola sola e la notizia diventa un’altra!', 'Leggere con spirito critico'),
    'troll': ('I troll si nascondono nei commenti. Scopri i loro trucchi, riempi l’album e sfida il Trollone!', 'Discutere bene'),
@@ -248,7 +242,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
    'elementi': ('Build a molecule, light a star and make it explode. All 118 elements are waiting, and they all have eyes.', 'Chemistry and physics'),
    'particelle': ('Seventeen invisible creatures and four giants that hold up the world. Can you find them all?', 'Particle physics'),
    'alphabet': ('The A was once an ox head. What about the first letter of your name?', 'The history of writing'),
-   'bias': ('Four rigged booths and a very sly Professor. Bet you will fall for it?', 'How thinking goes wrong'),
+   'bias': ('There are two of you in your head: one answers at once, the other is asleep. Who really decides?', 'How thinking goes wrong'),
    'ariely': ('Six floors, six tricks and a magpie who sells everything. First you fall for it, then the shop is yours.', 'Shopping with a clear head'),
    'linguaggio': ('A parrot runs a newspaper and has hired you. Change just one word and the story becomes another!', 'Critical reading'),
    'troll': ('Trolls are hiding in the comments. Spot their tricks, fill the album and face the Megatroll!', 'Arguing well'),
@@ -264,7 +258,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
 FATTI = {'elementi': ('1', 2, '118', 'scienza memoria causa', ''),
    'particelle': ('1c', 2, '22', 'scienza occhio riflessi', 'voce stampa'),
    'alphabet': ('1', 1, '10–15', 'storia scrittura memoria', 'voce'),
-   'bias': ('1', 3, '4', 'critico scelte calma', ''),
+   'bias': ('1', 3, '10', 'critico scelte calma', ''),
    'ariely': ('1', 3, '6', 'critico scelte soldi', ''),
    'linguaggio': ('1', 3, '5', 'critico parole memoria', ''),
    'troll': ('1c', 3, '3', 'critico dialogo calma', 'stampa'),
@@ -292,7 +286,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    'elementi': ('elementi', 'Si esplora la tavola periodica, si montano molecole, si accende una stella e si dirige una centrale nucleare per un giorno intero.', 'Che l’acqua, noi e le stelle siamo fatti con gli stessi elementi, e che cosa succede quando si uniscono o si spezzano.', 'Quale elemento ti è rimasto più simpatico? In casa dove lo troviamo?', 'La tavola periodica con tutti i 118 elementi, temperature e anni di scoperta. Dove un valore è una stima, il gioco lo dice.'),
    'particelle': ('tappe', 'Uno zoo di creature invisibili, ognuna con un gioco diverso. Poi, nel Cantiere del mondo, si uniscono i pezzi e si guarda che cosa nasce.', 'Di che cosa è fatta la materia, e come si studia ciò che nessuno può vedere.', 'Se la tua mano è fatta di particelle, che cosa le tiene insieme?', 'Il Modello Standard della fisica. Date, luoghi e masse sono veri; le collisioni sono semplificate. Gioco indipendente dal CERN.'),
    'alphabet': ('minuti', 'Si sceglie una lettera e la si ridisegna epoca dopo epoca, dalla testa di bue egizia alla nostra A. Poi si decifrano messaggi in fenicio e si confrontano cinque alfabeti.', 'Che l’alfabeto è un’invenzione, passata e cambiata da un popolo all’altro.', 'Se dovessi inventare tu una lettera, da quale oggetto partiresti?', 'Le tavole di Matt Baker (UsefulCharts) e altre, elencate nel gioco in «Note e fonti». Alcune origini sono ancora discusse.'),
-   'bias': ('bancarelle', 'Un Professore furbo gestisce quattro bancarelle truccate. Prima ci si casca, poi si rivedono le proprie risposte e si capisce il trucco.', 'Che la mente prende scorciatoie e sbaglia in modi prevedibili. Saperlo aiuta a fermarsi prima di decidere.', 'Ti è mai capitato di finire una cosa noiosa solo perché l’avevi già iniziata?', 'Gli studi di Daniel Kahneman e Amos Tversky («Pensieri lenti e veloci», 2011) e quelli di Dan Ariely.'),
+   'bias': ('bancarelle', 'Dieci bancarelle truccate e una sfida finale con Lampo, il pensiero veloce, e Flemma, quello lento. Prima ci si casca, poi si scoprono il nome del trucco e la contromossa.', 'Quando fidarsi dell’istinto e quando fermarsi a pensare. La mente prende scorciatoie e sbaglia in modi prevedibili: conoscerli aiuta.', 'Ti è mai capitato di finire una cosa noiosa solo perché l’avevi già iniziata?', '«Pensieri lenti e veloci» di Daniel Kahneman (2011), gli studi con Amos Tversky e gli esperimenti citati in ogni bancarella.'),
    'ariely': ('piani', 'Si fanno acquisti in un grande magazzino di sei piani, uno per ogni trucco di vendita. Poi il negozio passa a chi gioca: scommette su cosa faranno cento clienti e li guarda scegliere.', 'Come un prezzo, un’offerta o la parola «gratis» ci fanno scegliere cose che non volevamo.', 'L’ultima cosa che hai voluto comprare ti serviva, o era solo in offerta?', 'Dan Ariely, «Prevedibilmente irrazionale» (2008). Il gioco racconta anche gli studi ritirati o messi in dubbio.'),
    'linguaggio': ('pagine', 'Si lavora nel giornale di un pappagallo. Due filmati di incidenti, e la domanda cambia una parola sola: le auto «si sono toccate» o «si sono schiantate»?', 'Che le parole scelte da chi racconta cambiano quello che capiamo, e perfino quello che ricordiamo.', 'Prendiamo un titolo di oggi: con quali altre parole si poteva scrivere?', 'L’esperimento di Elizabeth Loftus e John Palmer (1974) e altri studi sul linguaggio, citati nel gioco con le loro repliche.'),
    'troll': ('livelli', 'Si leggono commenti come quelli dei social e si tocca il pezzo col trucco. Ogni troll smascherato diventa una figurina. C’è anche un percorso per i più grandi, con casi e album suoi.', 'A riconoscere diciannove ragionamenti che sembrano giusti e non lo sono, e a rispondere con calma.', 'L’ultima volta che abbiamo litigato, qualcuno ha usato uno di questi trucchi? Anch’io?', 'Le fallacie classiche della logica, con i loro nomi veri: ad personam, fantoccio, falso dilemma. Messaggi e personaggi sono inventati.'),
@@ -308,7 +302,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    'elementi': ('elements', 'They explore the periodic table, build molecules, light a star and run a nuclear power plant for a whole day.', 'That water, people and stars are made of the same elements, and what happens when they join or split.', 'Which element did you like most? Where can we find it at home?', 'The periodic table with all 118 elements, temperatures and years of discovery. Where a value is an estimate, the game says so.'),
    'particelle': ('stops', 'A zoo of invisible creatures, each with a different game. Then they join the pieces to build the world and watch what comes out.', 'What matter is made of, and how we study what nobody can see.', 'If your hand is made of particles, what holds them together?', 'The Standard Model of physics. Dates, places and masses are real; the collisions are simplified. Not connected with CERN.'),
    'alphabet': ('minutes', 'They pick a letter and redraw it age after age, from the Egyptian ox head to our A. Then they decipher messages in Phoenician and compare five alphabets.', 'That the alphabet is an invention, handed on and changed from one people to another.', 'If you had to invent a letter, which object would you start from?', 'The charts by Matt Baker (UsefulCharts) and others, listed at the end of the game. Some origins are still debated.'),
-   'bias': ('booths', 'A sly Professor runs four rigged booths. First they fall for it, then they look back at their answers and see the trick.', 'That the mind takes shortcuts and goes wrong in predictable ways. Knowing it helps you stop before you decide.', 'Have you ever finished something boring just because you had already started it?', 'The work of Daniel Kahneman and Amos Tversky (“Thinking, Fast and Slow”, 2011) and of Dan Ariely.'),
+   'bias': ('booths', 'Ten rigged booths and a final challenge with Zip, fast thinking, and Ponder, slow thinking. First they fall for it, then they discover the name of the trick and the countermove.', 'When to trust instinct and when to stop and think. The mind takes shortcuts and goes wrong in predictable ways: knowing them helps.', 'Have you ever finished something boring just because you had already started it?', '“Thinking, Fast and Slow” by Daniel Kahneman (2011), his studies with Amos Tversky and the experiments named at each booth.'),
    'ariely': ('floors', 'They shop in a six-floor department store, one floor for each sales trick. Then the shop is theirs: they bet on what a hundred customers will do and watch them choose.', 'How a price, an offer or the word “free” makes us choose things we did not want.', 'The last thing you wanted to buy: did you need it, or was it just on offer?', 'Dan Ariely, “Predictably Irrational” (2008). The game also covers the studies that were retracted or questioned.'),
    'linguaggio': ('pages', 'They work at a parrot’s newspaper. Two films of car crashes, and a single verb in the question changes the answer: how fast were the cars going?', 'That the words a storyteller picks change what we understand, and even what we remember.', 'Let’s take a headline from today: what other words could they have used?', 'The experiment by Elizabeth Loftus and John Palmer (1974) and other language studies, quoted in the game with their replications.'),
    'troll': ('levels', 'They read comments like those on social media and tap the part with the trick. Every troll they unmask becomes a sticker in the album.', 'How to spot nineteen kinds of reasoning that look right and are not, and how to answer calmly.', 'Last time we argued, did anyone use one of these tricks? Did I?', 'The classic fallacies of logic, with their real names, such as straw man and false dilemma. Messages and characters are made up.'),

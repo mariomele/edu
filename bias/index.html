@@ -1,11 +1,11 @@
-<!DOCTYPE html>
-<html lang="it">
+<!doctype html>
+<html lang="it" data-lv="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Il Luna Park della Mente</title>
-<meta name="claude:search" content="Gioco educativo sui bias cognitivi studiati da Daniel Kahneman, Amos Tversky e Dan Ariely: ancoraggio, effetto cornice, costi irrecuperabili, effetto esca, potere del gratis ed effetto IKEA. Un imbonitore col cilindro gestisce quattro bancarelle di un luna park, una ruota dei numeri truccata, sei cartelli da giudicare, una gru dei peluche e un banco dei dolci con rane di carta da piegare; prima ti inganna, poi ti mostra con le tue risposte come ci è riuscito. Tendone a strisce rosse, cartelli gialli e illustrazioni da fiera.">
-<meta name="description" content="Quattro bancarelle che ti fregano e poi ti spiegano come: ancoraggio, effetto cornice, costi irrecuperabili e i trucchi del prezzo di Dan Ariely, i trucchi della mente scoperti da Kahneman, Tversky e Ariely.">
+<meta name="claude:search" content="Gioco educativo su «Pensieri lenti e veloci» di Daniel Kahneman. Nella testa abitano Lampo, il pensiero veloce, e Flemma, quello lento e pigro. Dieci prove in un luna park: effetto Stroop, illusione di Müller-Lyer, cecità da disattenzione, ancoraggio, effetto cornice, disponibilità, rappresentatività, legge dei piccoli numeri, costi irrecuperabili. Prima ci caschi, poi scopri il nome del trucco e la contromossa. Sfida finale: quando fidarsi dell'istinto e quando svegliare il pensiero lento.">
+<meta name="description" content="Nella tua testa siete in due: Lampo risponde subito, Flemma pensa ma dorme. Dieci bancarelle e una sfida notturna per capire i pensieri lenti e veloci di Daniel Kahneman.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/bias/">
@@ -13,171 +13,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Imparare giocando">
 <meta property="og:title" content="Il Luna Park della Mente">
-<meta property="og:description" content="Ancoraggio, effetto cornice, costi irrecuperabili, esca e gratis: quattro bancarelle che ti fregano e poi ti svelano il trucco.">
+<meta property="og:description" content="Nella tua testa siete in due: uno veloce, uno lento. Dieci bancarelle per scoprire chi risponde al posto tuo.">
 <meta property="og:url" content="https://mariomele.github.io/edu/bias/">
 <meta property="og:image" content="https://mariomele.github.io/edu/bias/og.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Il Professor Scorciatoia col cilindro davanti alle bancarelle di un luna park a strisce rosse, accanto alla scritta Il Luna Park della Mente.">
+<meta property="og:image:alt" content="Una testa di profilo con dentro Lampo, creatura arancione a punte, e Flemma, bradipo azzurro addormentato, accanto alla scritta Il Luna Park della Mente.">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: un imbonitore simpatico e sfacciato; le spiegazioni sono quelle vere degli esperimenti
-   IDEA: un luna park sotto il tendone: ogni bias è una bancarella, ogni bancarella ha un trucco
-   PICTURE: il Professor Scorciatoia davanti alle tre bancarelle; dentro, la macchina di ogni gioco
-   COLOUR and TYPE: tendone rosso a strisce, cartelli gialli, turchese per chi resiste; Fredoka + Nunito come gli altri giochi edu */
-:root{color-scheme:light dark;--bg:light-dark(#d4372a,#3d1210);--stripe:light-dark(#c62f23,#34100e);--panel:light-dark(#fff,#241514);--ink:light-dark(#1d1412,#fbeee9);--soft:light-dark(#6b5650,#c9aaa2);--line:light-dark(#f0e0db,#4a2c28);--tint:light-dark(#fdf0ea,#33201e);--on:#1d1412;--y:#ffcc33;--y-d:#c9960a;--tq:#1fb5a3;--tq-d:#137c70;--tqi:light-dark(#0f7d70,#5fe0cf);--red:#e5412f;--red-d:#9a2a1e;--redi:light-dark(#c42f23,#ff8a7a);--shade:#00000038;--ease-out:cubic-bezier(.2,.8,.2,1);--ease-pop:cubic-bezier(.3,1.7,.5,1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{overflow-x:clip}
-body{margin:0;background:repeating-linear-gradient(90deg,var(--bg) 0 64px,var(--stripe) 64px 128px);background-color:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
-h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .35em}
-h1{font-size:clamp(32px,4.6vw,52px);color:#fff}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px}h4{font-size:18px}
-p{margin:0 0 .7em}
-.top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:12px max(4vw,16px);background:#00000026}
-.logo{display:flex;gap:10px;align-items:center;font:700 22px/1.3 Fredoka,sans-serif;color:#fff;text-decoration:none}.logo svg{width:40px;height:40px}
-nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-nav a{color:#fff;text-decoration:none;font:800 16px Nunito,sans-serif;padding:8px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
-.lang{color:#fff;font:800 15px Nunito,sans-serif;text-decoration:none;border:2px solid #ffffff80;border-radius:999px;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center}.lang:hover{background:#ffffff26}
-nav a.on{background:var(--y);color:var(--on)}nav a:not(.on):hover{background:#ffffff26}
-@media(max-width:820px){nav{flex-basis:100%}nav a{padding:8px 10px;font-size:15px}}
-main{flex:1}
-.wrap{width:min(100% - 32px,1180px);margin:0 auto;padding:10px 0 40px}
-.lead{color:#ffeae4;font-size:18px;max-width:62ch}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:16px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--panel);border-radius:26px;padding:20px;padding:clamp(16px,2.4vw,28px);box-shadow:0 8px 0 var(--shade)}
-.btn{--sh:var(--y-d);font:700 18px/1.3 Fredoka,sans-serif;border:0;border-radius:16px;padding:12px 20px;min-height:50px;background:var(--y);color:var(--on);box-shadow:0 5px 0 var(--sh);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;transition:transform .16s var(--ease-out)}
-.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--sh)}
-.btn:disabled{cursor:default;transform:none;opacity:.5}
-.btn.alt{--sh:var(--line);background:var(--panel);color:var(--ink);border:2px solid var(--line)}
-.btn.tq{--sh:var(--tq-d);background:var(--tq);color:#03241f}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.cta .btn{flex:1 1 auto}
-:focus-visible{outline:3px solid var(--y);outline-offset:3px}
-.kick{color:var(--soft);font-weight:800;font-size:15px;margin:0 0 4px}
-.note{background:light-dark(#fff4cc,#3b2c12);border-radius:14px;padding:12px 16px;font-size:16px}
-.msg{font-weight:800;min-height:1.5em;margin:8px 0 0;color:var(--redi)}
-.opts{display:grid;gap:10px;margin:12px 0}.opts .btn{justify-content:flex-start;text-align:left;font:600 17px/1.35 Nunito,sans-serif}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input{font:700 22px/1.3 Fredoka,sans-serif;padding:10px 14px;border-radius:14px;border:3px solid var(--line);background:var(--tint);color:var(--ink);width:9em;min-height:52px}
-input:focus{border-color:var(--y);outline:0}
-label{font-weight:800;display:block;margin-bottom:6px}
-.pill{display:inline-block;padding:6px 13px;border-radius:999px;font-weight:800;font-size:14px;background:var(--tint)}
-.pill.c{background:var(--red);color:#fff}.pill.r{background:var(--tq);color:#03241f}
-/* il professore che parla */
-.prof{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:end;margin-bottom:14px}
-.prof svg{width:78px;height:128px}
-.bub{background:var(--tint);border-radius:20px 20px 20px 4px;padding:12px 16px;font-weight:700;margin:0}
-.stamp{display:inline-block;font:700 clamp(30px,5vw,46px)/1 Fredoka,sans-serif;color:var(--redi);border:5px solid currentColor;border-radius:16px;padding:8px 18px;transform:rotate(-4deg);margin:6px 0 16px;animation:pop .5s var(--ease-pop)}
-.stamp.ok{color:var(--tqi)}
-/* home */
-.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;padding-top:20px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.fair{width:100%;height:auto;display:block}
-.fair a{cursor:pointer}.fair a:hover .bo,.fair a:focus .bo{transform:translateY(-6px)}.bo{transition:transform .2s var(--ease-out)}
-.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}
-@media(max-width:1000px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.levels{grid-template-columns:minmax(0,1fr)}}
-.lv{background:var(--panel);border-radius:22px;padding:18px;text-decoration:none;color:var(--ink);box-shadow:0 8px 0 var(--shade);display:flex;flex-direction:column;gap:6px;transition:transform .16s var(--ease-out)}
-.lv:hover{transform:translateY(-4px) rotate(-.6deg)}
-.lv .no{font:700 44px/1 Fredoka,sans-serif;color:var(--y);text-shadow:0 3px 0 var(--y-d)}
-.lv .who{font-size:15px;color:var(--soft);font-weight:800}
-.tick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
-@media(max-width:760px){.tick{grid-template-columns:minmax(0,1fr)}}
-.q{font-size:20px;font-weight:700}
-/* ruota: il Contanumeri */
-.stage{display:grid;place-items:center;min-height:300px;background:var(--tint)}
-.cn{background:var(--y);border-radius:30px 30px 18px 18px;padding:16px 18px 20px;box-shadow:0 8px 0 var(--y-d);text-align:center;max-width:100%}
-.cn .pl{display:inline-block;background:var(--red);color:#fff;font:700 20px Fredoka,sans-serif;padding:4px 16px;border-radius:999px;margin-bottom:12px}
-.lights{height:12px;margin:0 6px 12px;background:radial-gradient(circle,#fff 3px,#ff8a7a 4px,transparent 5px) 0 0/20px 12px}
-.reels{display:flex;gap:8px;background:#2a1a12;padding:14px;border-radius:16px;justify-content:center}
-.reel{width:clamp(40px,8.5vw,62px);height:clamp(62px,12vw,90px);background:#fffdf7;color:#1d1412;border-radius:10px;font:700 clamp(38px,7.4vw,60px)/1 Fredoka,sans-serif;display:grid;place-items:center;box-shadow:inset 0 7px 8px #0003,inset 0 -7px 8px #0003}
-.reel.off{color:#e4d8d2}
-.cn .u{font:700 18px Fredoka,sans-serif;margin-top:10px;color:var(--on);min-height:1.2em}
-/* risultati */
-.rev{margin-top:22px}
-.rev .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-@media(max-width:860px){.rev .top2{grid-template-columns:minmax(0,1fr)}}
-.big2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 14px}
-.big2 div{background:var(--tint);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px}
-.big2 b{display:block;font:700 clamp(34px,5vw,46px)/1.05 Fredoka,sans-serif}
-.big2 .hi b{color:var(--redi)}.big2 .lo b{color:var(--tqi)}
-.dev{display:grid;gap:12px}
-.dev p{margin:0 0 4px;font-size:15px}
-.trk{position:relative;height:24px;background:var(--tint);border-radius:8px}
-.trk::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
-.trk i{position:absolute;top:4px;bottom:4px;border-radius:6px}
-.hi-c{color:var(--redi);font-weight:800}.lo-c{color:var(--tqi);font-weight:800}
-.trk i.hi{background:var(--red)}.trk i.lo{background:var(--tq)}
-.studies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
-.study{background:var(--tint);border-radius:18px;padding:14px 16px}
-.study p{font-size:15px}
-.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:800;margin-top:6px}
-.bar i{display:block;height:20px;border-radius:7px;width:var(--w);background:var(--y)}
-.bar i.hi{background:var(--red)}.bar i.lo{background:var(--tq)}
-.bar b{font:700 17px Fredoka,sans-serif;white-space:nowrap}
-h3.sec{margin-top:22px}
-.defend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:light-dark(#e2f7f3,#123a35);border-radius:18px;padding:14px 18px;margin-top:16px}
-.defend b.k{font:700 34px/1 Fredoka,sans-serif;color:var(--tqi)}
-/* vetrine: i cartelli */
-.sign{background:var(--y);color:var(--on);border-radius:22px;padding:22px 24px 26px;box-shadow:0 8px 0 var(--y-d);transform:rotate(-1.5deg);max-width:440px;width:100%;text-align:center;position:relative}
-.sign::before,.sign::after{content:"";position:absolute;top:-34px;width:4px;height:34px;background:var(--ink)}
-.sign::before{left:22%}.sign::after{right:22%}
-.sign .shop{font:700 17px/1.3 Fredoka,sans-serif;background:#fff;border-radius:999px;display:inline-block;padding:4px 14px;margin-bottom:12px}
-.sign .claim{font:700 clamp(30px,4.6vw,42px)/1.08 Fredoka,sans-serif;text-wrap:balance}
-.stage .sign{margin-top:34px}
-.rate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
-.rate .btn{padding:10px 0;font-size:22px}
-.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--soft);margin-top:6px}
-.pairs{display:grid;gap:14px;margin-top:12px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;padding-bottom:14px;border-bottom:2px solid var(--line)}
-.pair .eq{font:700 34px/1 Fredoka,sans-serif;align-self:center}
-.pair .cd{background:var(--tint);border-radius:14px;padding:10px 12px;font-size:15px}
-.pair .cd b{font-family:Fredoka,sans-serif;font-size:18px;display:block;line-height:1.3}
-.pair .res{grid-column:1/-1;font-weight:800;font-size:15px;margin:0}
-@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.pair .eq{justify-self:center}}
-.stars{color:var(--y-d);font-size:18px;letter-spacing:1px}
-/* dolci: la rana di carta */
-.fr{margin:0;text-align:center}.frog{width:min(100%,240px);height:auto;display:block;margin:0 auto}
-.fr figcaption{font:700 20px/1.3 Fredoka,sans-serif;margin-top:6px}
-/* gru */
-.gru{width:100%;max-width:360px;height:auto;display:block;margin:0 auto}
-.mv{transition:transform .9s cubic-bezier(.45,0,.3,1)}
-.pr{transition:transform .25s;transform-box:fill-box}
-#pl{transform-origin:right top}#pr{transform-origin:left top}
-#cl.open #pl{transform:rotate(28deg)}#cl.open #pr{transform:rotate(-28deg)}
-.meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center;margin:4px 0 12px}
-.meter div{background:var(--tint);border-radius:14px;padding:8px 6px;font-size:14px;font-weight:800}
-.meter b{display:block;font:700 30px/1.1 Fredoka,sans-serif}
-.meter .over b{color:var(--redi)}
-.limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
-.coins{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.coin{width:26px;height:26px;border-radius:50%;background:var(--y);border:3px solid var(--y-d)}
-.coin.x{background:var(--red);border-color:var(--red-d)}.coin.e{background:none;border-style:dashed}
-.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:800;color:var(--soft)}
-.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--y)}
-.leg .x::before{background:var(--red)}.leg .e::before{background:none;border:2px dashed var(--y-d)}
-/* svelato */
-.tally{display:grid;gap:10px;margin-top:12px}
-.tl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--tint);border-radius:16px;padding:12px 16px}
-.tl-row b{font-family:Fredoka,sans-serif;font-size:19px}
-.tl-row a{color:inherit}
-.sys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
-@media(max-width:600px){.sys{grid-template-columns:minmax(0,1fr)}}
-.sys div{border-radius:18px;padding:14px 18px}
-.sys .s1{background:var(--y);color:var(--on)}.sys .s2{background:var(--tq);color:#03241f}
-.sys b{font:700 26px Fredoka,sans-serif;display:block}
-.ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:2px solid var(--line)}
-.ev .yr{font:700 26px/1.1 Fredoka,sans-serif;color:var(--redi)}
-.ev p{margin:0}
-h2.white{color:#fff;margin-top:34px}
-footer{color:#ffffffc0;padding:22px;text-align:center;font-size:14px}footer a{color:#fff}
-.pop{animation:pop .45s var(--ease-pop)}@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.stamp.ok,.stamp{transform-origin:center}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..150,900&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gioco.css">
 <!--edu--><meta name="author" content="Mario Mele"><style>.casa-edu{display:flex;align-items:center;gap:10px;min-width:0}
 a.edu.edu.edu{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;box-sizing:border-box;min-width:44px;min-height:44px;padding:0 14px 0 10px;border:0;border-radius:99px;background:#f2a900;color:#17113f;font:700 16px/1 Geist,system-ui,sans-serif;text-decoration:none;box-shadow:0 0 0 2px #17113f}
 a.edu.edu.edu svg{width:36px;height:22px;transform:none;overflow:visible}
@@ -188,611 +35,155 @@ p.firma.firma{display:block;margin:0;padding:12px 16px;text-align:center;font-we
 p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:720px){a.edu.edu.edu{padding:0 4px}a.edu.edu.edu span{display:none}.casa-edu{flex:1 1 calc(100% - 160px)}.casa-edu~nav{order:3}}</style><!--/edu--></head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="prof" viewBox="0 0 140 230">
-  <ellipse cx="70" cy="224" rx="48" ry="6" fill="#00000033"/>
-  <rect x="52" y="168" width="14" height="52" rx="5" fill="#2a1a17"/><rect x="74" y="168" width="14" height="52" rx="5" fill="#2a1a17"/>
-  <ellipse cx="56" cy="220" rx="13" ry="6" fill="#1d1412"/><ellipse cx="86" cy="220" rx="13" ry="6" fill="#1d1412"/>
-  <path d="M36 122 Q20 108 14 88" stroke="#c62f23" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="14" cy="84" r="8" fill="#f6c9a6"/>
-  <path d="M34 118 Q70 102 106 118 L114 180 Q70 192 26 180 Z" fill="#e5412f"/>
-  <path d="M46 116 L44 182 M58 110 L58 186 M82 110 L82 186 M94 116 L96 182" stroke="#ffffff55" stroke-width="4"/>
-  <path d="M70 112 L57 148 L70 178 L83 148 Z" fill="#fff"/>
-  <circle cx="70" cy="140" r="2.6" fill="#1d1412"/><circle cx="70" cy="154" r="2.6" fill="#1d1412"/>
-  <path d="M58 110 L70 117 L58 124 Z M82 110 L70 117 L82 124 Z" fill="#ffcc33"/><circle cx="70" cy="117" r="3.5" fill="#c9960a"/>
-  <path d="M106 122 Q122 138 120 158" stroke="#c62f23" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="120" cy="160" r="8" fill="#f6c9a6"/>
-  <path d="M124 222 L120 150 Q119 138 110 140" stroke="#1d1412" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <circle cx="41" cy="80" r="6" fill="#efb893"/><circle cx="99" cy="80" r="6" fill="#efb893"/>
-  <circle cx="70" cy="78" r="30" fill="#f6c9a6"/>
-  <path d="M54 66 Q60 62 66 66" stroke="#3a2520" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M74 62 Q81 56 88 62" stroke="#3a2520" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <circle cx="60" cy="74" r="3.6" fill="#1d1412"/><circle cx="81" cy="73" r="3.6" fill="#1d1412"/>
-  <circle cx="81" cy="73" r="9" fill="#ffffff44" stroke="#c9960a" stroke-width="2.6"/><path d="M89 78 Q98 98 92 116" stroke="#c9960a" stroke-width="1.6" fill="none"/>
-  <ellipse cx="70" cy="85" rx="5" ry="6" fill="#e9a785"/>
-  <path d="M70 92 C61 86 49 88 45 95 C42 101 35 99 36 92 C40 99 51 98 58 96 C64 95 68 95.5 70 96 C72 95.5 76 95 82 96 C89 98 100 99 104 92 C105 99 98 101 95 95 C91 88 79 86 70 92Z" fill="#3a2520"/>
-  <path d="M62 101 Q70 107 79 100" stroke="#3a2520" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <rect x="44" y="8" width="52" height="42" rx="4" fill="#1d1412"/><rect x="44" y="36" width="52" height="8" fill="#ffcc33"/><ellipse cx="70" cy="50" rx="40" ry="7" fill="#1d1412"/>
- </symbol>
-</svg>
-<header class="top">
-  <!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/" aria-label="Torna a Mario Mele Edu, tutti i giochi" title="Torna a Mario Mele Edu, tutti i giochi"><svg viewBox="0 0 1322 794" width="36" height="22" aria-hidden="true"><path fill="#4a3fe0" d="M 222 792 C186,790 157,782 130,769 C112,760 100,751 85,736 C71,722 65,714 55,698 C27,651 9,575 2,473 C-0,445 0,370 2,340 C11,219 29,150 67,99 C75,88 97,66 109,58 C121,49 141,39 155,35 C181,26 215,22 248,22 C278,23 299,27 323,36 C340,42 363,55 373,64 L 377 67 L 382 62 C392,51 409,40 427,32 C464,17 509,7 560,2 C580,-0 631,0 652,2 C708,8 755,21 783,40 C793,47 809,62 817,72 C841,104 854,147 859,208 C860,215 860,225 861,229 L 861 236 L 864 224 C883,117 938,49 1022,29 C1039,24 1051,23 1073,22 C1109,21 1146,26 1173,37 C1243,63 1289,128 1307,230 C1330,361 1326,523 1297,626 C1278,690 1253,730 1212,757 C1177,781 1135,792 1082,792 C1072,792 1058,792 1052,791 C980,783 926,747 896,686 C872,639 857,574 850,496 C848,470 847,418 848,400 C848,392 848,386 848,386 C847,386 846,391 844,396 C834,435 814,469 793,487 C785,493 772,500 762,503 C710,519 639,497 558,439 C531,421 504,398 485,379 L 474 368 L 474 414 C474,495 467,559 452,616 C434,687 406,731 362,760 C325,784 275,795 222,792 Z"/><path d="M226 262l-196 -40M1096 262l196 -40" stroke="#c9202f" stroke-width="62" stroke-linecap="round"/><path d="M604 270q57-46 114 0" fill="none" stroke="#178a7a" stroke-width="62"/><circle cx="426" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M282 404A178 178 0 0 0 570 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="460" cy="300" r="80" fill="#17113f"/><circle cx="896" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M752 404A178 178 0 0 0 1040 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="930" cy="300" r="80" fill="#17113f"/></svg><span>Edu</span></a><!--/edu--><a class="logo" href="#inizio"><svg viewBox="0 0 140 120" aria-hidden="true"><use href="#prof" x="0" y="0" width="140" height="230"/></svg>Il Luna Park della Mente</a><!--edu--></span><!--/edu-->
-  <nav id="nav"></nav>
-  <a class="lang" href="https://mariomele.github.io/edu/bias/en/" lang="en" hreflang="en" aria-label="English">EN</a>
-</header>
-<main>
-
-<section class="view" id="v-inizio">
- <div class="wrap">
-  <div class="hero">
-   <div>
-    <h1>Il Professor Scorciatoia vuole fregarti.</h1>
-    <p class="lead">Ha quattro bancarelle e un trucco per ognuna. Gioca, cascaci, e alla fine ti svela come ci è riuscito, con le tue risposte sotto gli occhi. Sono i trucchi della mente scoperti da Daniel Kahneman e Amos Tversky, più quelli del prezzo studiati da Dan Ariely: funzionano su tutti, anche sugli scienziati.</p>
-    <div class="cta"><button class="btn" id="go-tk">Compra il biglietto</button><a class="btn alt" href="#svelato">Come finisce</a></div>
-   </div>
-   <svg class="fair" viewBox="0 0 800 430" role="img" aria-label="Il Professor Scorciatoia col cilindro davanti a quattro bancarelle: la Ruota dei Numeri, le Vetrine, la Gru e il Banco dei Dolci">
-    <path d="M0 40 Q200 95 400 40 T800 40" stroke="#1d1412" stroke-width="2" fill="none"/>
-    <g fill="#ffcc33"><circle cx="40" cy="50" r="7"/><circle cx="110" cy="62" r="7"/><circle cx="180" cy="67" r="7"/><circle cx="250" cy="66" r="7"/><circle cx="320" cy="58" r="7"/><circle cx="460" cy="26" r="7"/><circle cx="530" cy="16" r="7"/><circle cx="600" cy="13" r="7"/><circle cx="670" cy="16" r="7"/><circle cx="740" cy="26" r="7"/></g>
-    <ellipse cx="480" cy="408" rx="310" ry="16" fill="#00000030"/>
-    <a href="#ruota" aria-label="Bancarella 1: la Ruota dei Numeri"><g class="bo" transform="translate(190 120)">
-     <rect x="8" y="40" width="9" height="250" fill="#5b3a2e"/><rect x="113" y="40" width="9" height="250" fill="#5b3a2e"/>
-     <path d="M-8 42 L65 0 L138 42 Z" fill="#1fb5a3"/><rect x="-6" y="40" width="142" height="28" fill="#ffcc33"/>
-     <g fill="#1fb5a3"><circle cx="6" cy="68" r="12"/><circle cx="42" cy="68" r="12"/><circle cx="78" cy="68" r="12"/><circle cx="114" cy="68" r="12"/></g>
-     <g fill="#fff"><circle cx="24" cy="68" r="12"/><circle cx="60" cy="68" r="12"/><circle cx="96" cy="68" r="12"/><circle cx="132" cy="68" r="12"/></g>
-     <circle cx="65" cy="150" r="44" fill="#ffcc33" stroke="#1d1412" stroke-width="4"/>
-     <circle cx="65" cy="150" r="22" fill="none" stroke="#e5412f" stroke-width="44" stroke-dasharray="17.3 17.3"/>
-     <circle cx="65" cy="150" r="8" fill="#1d1412"/><path d="M65 98 L57 86 L73 86 Z" fill="#1d1412"/>
-     <rect x="-6" y="210" width="142" height="80" rx="6" fill="#fff"/><rect x="-6" y="210" width="142" height="14" fill="#e5412f"/>
-     <text x="65" y="262" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1d1412">La Ruota</text>
-    </g></a>
-    <a href="#vetrine" aria-label="Bancarella 2: le Vetrine"><g class="bo" transform="translate(345 140)">
-     <rect x="8" y="40" width="9" height="230" fill="#5b3a2e"/><rect x="113" y="40" width="9" height="230" fill="#5b3a2e"/>
-     <path d="M-8 42 L65 0 L138 42 Z" fill="#ffcc33"/><rect x="-6" y="40" width="142" height="28" fill="#e5412f"/>
-     <g fill="#ffcc33"><circle cx="6" cy="68" r="12"/><circle cx="42" cy="68" r="12"/><circle cx="78" cy="68" r="12"/><circle cx="114" cy="68" r="12"/></g>
-     <g fill="#fff"><circle cx="24" cy="68" r="12"/><circle cx="60" cy="68" r="12"/><circle cx="96" cy="68" r="12"/><circle cx="132" cy="68" r="12"/></g>
-     <path d="M40 96 L40 112 M90 96 L90 112" stroke="#1d1412" stroke-width="3"/>
-     <rect x="18" y="112" width="94" height="62" rx="10" fill="#ffcc33" stroke="#1d1412" stroke-width="3" transform="rotate(-4 65 143)"/>
-     <text x="65" y="152" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="30" fill="#1d1412" transform="rotate(-4 65 143)">75%</text>
-     <rect x="-6" y="190" width="142" height="80" rx="6" fill="#fff"/><rect x="-6" y="190" width="142" height="14" fill="#ffcc33"/>
-     <text x="65" y="242" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1d1412">Le Vetrine</text>
-    </g></a>
-    <a href="#gru" aria-label="Bancarella 3: la Gru dei peluche"><g class="bo" transform="translate(500 110)">
-     <rect x="0" y="20" width="126" height="276" rx="16" fill="#1fb5a3"/>
-     <rect x="0" y="0" width="126" height="42" rx="14" fill="#e5412f"/>
-     <text x="63" y="29" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#fff">La Gru</text>
-     <rect x="10" y="52" width="106" height="140" rx="6" fill="#d9f4f6"/>
-     <path d="M70 42 L70 94" stroke="#3a2a24" stroke-width="2.5"/><rect x="61" y="92" width="18" height="9" rx="3" fill="#ffcc33"/>
-     <path d="M64 101 q-9 9 -3 20 M76 101 q9 9 3 20" stroke="#7a6a64" stroke-width="4" fill="none" stroke-linecap="round"/>
-     <g><circle cx="32" cy="178" r="14" fill="#ff8fa3"/><circle cx="58" cy="182" r="13" fill="#c39bff"/><circle cx="96" cy="178" r="14" fill="#ffcc33"/><ellipse cx="78" cy="160" rx="18" ry="14" fill="#3fbf5a"/><circle cx="90" cy="150" r="9" fill="#3fbf5a"/><circle cx="93" cy="148" r="2.4" fill="#1d1412"/></g>
-     <rect x="14" y="212" width="40" height="36" rx="6" fill="#0f5e55"/><rect x="80" y="218" width="16" height="22" rx="4" fill="#ffcc33"/>
-    </g></a>
-    <a href="#dolci" aria-label="Bancarella 4: il Banco dei Dolci"><g class="bo" transform="translate(655 130)">
-     <rect x="8" y="40" width="9" height="240" fill="#5b3a2e"/><rect x="113" y="40" width="9" height="240" fill="#5b3a2e"/>
-     <path d="M-8 42 L65 0 L138 42 Z" fill="#e5412f"/><rect x="-6" y="40" width="142" height="28" fill="#1fb5a3"/>
-     <g fill="#e5412f"><circle cx="6" cy="68" r="12"/><circle cx="42" cy="68" r="12"/><circle cx="78" cy="68" r="12"/><circle cx="114" cy="68" r="12"/></g>
-     <g fill="#fff"><circle cx="24" cy="68" r="12"/><circle cx="60" cy="68" r="12"/><circle cx="96" cy="68" r="12"/><circle cx="132" cy="68" r="12"/></g>
-     <path d="M26 198 L34 130 L74 130 L82 198 Z" fill="#fff"/><path d="M44 130 L46 198 M54 130 L54 198 M64 130 L62 198" stroke="#e5412f" stroke-width="6"/>
-     <g fill="#fff6d6" stroke="#c9960a" stroke-width="2"><circle cx="38" cy="126" r="9"/><circle cx="54" cy="120" r="10"/><circle cx="70" cy="126" r="9"/><circle cx="46" cy="110" r="8"/><circle cx="62" cy="108" r="8"/></g>
-     <path d="M100 198 L100 132" stroke="#fff" stroke-width="4"/><circle cx="100" cy="122" r="15" fill="#ff8fa3"/><path d="M100 114 a8 8 0 1 1 -8 8 a4 4 0 1 1 4 -4" stroke="#fff" stroke-width="3" fill="none"/>
-     <rect x="-6" y="200" width="142" height="80" rx="6" fill="#fff"/><rect x="-6" y="200" width="142" height="14" fill="#1fb5a3"/>
-     <text x="65" y="252" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="22" fill="#1d1412">I Dolci</text>
-    </g></a>
-    <svg x="12" y="150" width="170" height="280" viewBox="0 0 140 230"><use href="#prof"/></svg>
-   </svg>
-  </div>
-
-  <div class="tick">
-   <div class="panel" id="biglietto">
-    <p class="kick">Prima di entrare</p>
-    <h2>Il biglietto d'ingresso</h2>
-    <div class="prof"><svg viewBox="0 0 140 230" aria-hidden="true"><use href="#prof"/></svg><p class="bub">Una domandina facile facile. Rispondi di getto, senza carta e penna!</p></div>
-    <p class="q">Una penna e una gomma costano in tutto 1,10 €. La penna costa 1 € più della gomma. Quanto costa la gomma?</p>
-    <form id="t-f" novalidate>
-     <label for="t-in">La gomma costa</label>
-     <div class="row"><input id="t-in" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-describedby="t-msg"><b>€</b><button class="btn">Entra</button></div>
-     <p class="msg" id="t-msg" aria-live="polite"></p>
-    </form>
-   </div>
-   <div class="panel" id="t-rev" hidden></div>
-  </div>
-
-  <h2 class="white">Le quattro bancarelle</h2>
-  <div class="levels" id="levels"></div>
- </div>
-</section>
-
-<section class="view" id="v-ruota" hidden>
- <div class="wrap">
-  <h1>La Ruota dei Numeri</h1>
-  <p class="lead">Quattro domande difficili. Prima di ognuna il Professore tira fuori un numero a caso dal suo Contanumeri. «Non c'entra niente», giura.</p>
-  <div class="two">
-   <div class="panel stage">
-    <div class="cn" aria-label="Il Contanumeri" data-impeccable-ignore="nested-cards">
-     <span class="pl">Contanumeri</span>
-     <div class="lights"></div>
-     <div class="reels" id="r-reels" aria-live="polite"></div>
-     <div class="u" id="r-u"></div>
-    </div>
-   </div>
-   <div class="panel" id="r-card"></div>
-  </div>
-  <div class="panel rev" id="r-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-vetrine" hidden>
- <div class="wrap">
-  <h1>Le Vetrine</h1>
-  <p class="lead">Il Professore scrive il giornalino della fiera e ti chiede un parere su sei cartelli. Rispondi d'istinto: non ci sono risposte giuste.</p>
-  <div class="two">
-   <div class="panel stage" id="v-stage"></div>
-   <div class="panel" id="v-card"></div>
-  </div>
-  <div class="panel rev" id="v-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-gru" hidden>
- <div class="wrap">
-  <h1>La Gru dei Peluche</h1>
-  <p class="lead">Dentro c'è il Drago Gigante. Ogni tentativo costa un gettone. Facile, no?</p>
-  <div class="two">
-   <div class="panel stage">
-    <svg class="gru" viewBox="0 0 300 380" role="img" aria-label="La gru dei peluche: la pinza, il Drago Gigante verde in mezzo ai peluche e la buca dei premi a sinistra">
-     <defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eefcff"/><stop offset="1" stop-color="#bfe6ee"/></linearGradient></defs>
-     <rect x="0" y="20" width="300" height="360" rx="22" fill="#1fb5a3"/>
-     <rect x="16" y="56" width="268" height="222" rx="8" fill="url(#gl)"/>
-     <rect x="18" y="206" width="66" height="72" fill="#137c70"/>
-     <rect x="22" y="200" width="58" height="10" rx="3" fill="#1d1412"/>
-     <g>
-      <circle cx="104" cy="262" r="20" fill="#ff8fa3"/><circle cx="96" cy="244" r="5" fill="#ff8fa3"/><circle cx="112" cy="244" r="5" fill="#ff8fa3"/>
-      <circle cx="146" cy="266" r="19" fill="#c39bff"/><circle cx="188" cy="262" r="21" fill="#ffcc33"/><circle cx="230" cy="266" r="19" fill="#8fd3ff"/><circle cx="268" cy="260" r="17" fill="#ff9f43"/>
-      <circle cx="126" cy="246" r="16" fill="#8fd3ff"/><circle cx="166" cy="244" r="15" fill="#ff8fa3"/><circle cx="250" cy="242" r="15" fill="#c39bff"/><circle cx="210" cy="244" r="14" fill="#ff9f43"/>
-      <g fill="#1d1412"><circle cx="99" cy="259" r="2"/><circle cx="109" cy="259" r="2"/><circle cx="183" cy="259" r="2"/><circle cx="193" cy="259" r="2"/></g>
-     </g>
-     <g id="dr" class="mv" style="transform:translate(200px,224px)">
-      <path d="M-22 -14 L-16 -30 L-10 -16 L-4 -32 L2 -16 L8 -30 L12 -14 Z" fill="#2a9c46"/>
-      <ellipse cx="0" cy="0" rx="27" ry="20" fill="#3fbf5a"/><ellipse cx="2" cy="6" rx="15" ry="10" fill="#c8f0a8"/>
-      <circle cx="20" cy="-14" r="13" fill="#3fbf5a"/><circle cx="24" cy="-17" r="3" fill="#1d1412"/><circle cx="25" cy="-18" r="1" fill="#fff"/>
-      <path d="M28 -9 q4 2 2 5" stroke="#1d1412" stroke-width="1.6" fill="none"/>
-      <path d="M-26 4 q-14 -2 -16 -14 q8 4 14 2" fill="#2a9c46"/>
-     </g>
-     <g id="cl" class="mv open" style="transform:translate(52px,80px)">
-      <line x1="0" y1="-160" x2="0" y2="0" stroke="#3a2a24" stroke-width="3"/>
-      <rect x="-15" y="-4" width="30" height="15" rx="4" fill="#ffcc33" stroke="#c9960a" stroke-width="2"/>
-      <path id="pl" class="pr" d="M-8 11 q-14 14 -4 31" stroke="#7a6a64" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <path id="pr" class="pr" d="M8 11 q14 14 4 31" stroke="#7a6a64" stroke-width="5" fill="none" stroke-linecap="round"/>
-     </g>
-     <path d="M0 278 H300 V358 Q300 380 278 380 H22 Q0 380 0 358 Z" fill="#1fb5a3"/>
-     <rect x="18" y="292" width="66" height="60" rx="8" fill="#0f5e55"/><text x="51" y="327" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#bff3ea">premi</text>
-     <rect x="112" y="294" width="128" height="30" rx="6" fill="#fff" transform="rotate(-3 176 309)"/>
-     <text x="176" y="314" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#1d1412" transform="rotate(-3 176 309)">Vincita: 1 volta su 40</text>
-     <rect x="258" y="300" width="18" height="36" rx="5" fill="#ffcc33"/><rect x="265" y="306" width="4" height="24" rx="2" fill="#1d1412"/>
-     <rect x="0" y="0" width="300" height="58" rx="22" fill="#e5412f"/>
-     <text x="150" y="40" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#fff">La Gru</text>
-     <g fill="#ffcc33"><circle cx="30" cy="29" r="6"/><circle cx="62" cy="29" r="6"/><circle cx="238" cy="29" r="6"/><circle cx="270" cy="29" r="6"/></g>
-    </svg>
-   </div>
-   <div class="panel" id="g-card"></div>
-  </div>
-  <div class="panel rev" id="g-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-dolci" hidden>
- <div class="wrap">
-  <h1>Il Banco dei Dolci</h1>
-  <p class="lead">Pop-corn, cioccolatini, bibite e una macchina che piega rane di carta. Qui il Professore non trucca niente: cambia solo i prezzi e ti fa lavorare un po'. Scegli come faresti davvero.</p>
-  <div class="two">
-   <div class="panel stage" id="d-stage"></div>
-   <div class="panel" id="d-card"></div>
-  </div>
-  <div class="panel rev" id="d-rev" hidden></div>
- </div>
-</section>
-
-<section class="view" id="v-svelato" hidden>
- <div class="wrap">
-  <h1>Tutti i trucchi, svelati</h1>
-  <p class="lead">Il Professore non è un mago. Usa solo le scorciatoie che la tua mente prende da sola, ogni giorno, senza chiederti il permesso.</p>
-  <div class="two">
-   <div class="panel">
-    <h2 id="sv-h">Il tuo tabellone</h2>
-    <div class="tally" id="sv-tally"></div>
-    <div class="cta"><button class="btn alt" id="reset">Ricomincia da capo</button></div>
-   </div>
-   <div class="panel">
-    <h2>Due menti in una testa</h2>
-    <p>Kahneman racconta la mente come due personaggi. Il Professore parla sempre al primo, e spera che il secondo stia dormendo.</p>
-    <div class="sys">
-     <div class="s1"><b>Sistema 1</b>Veloce e automatico, sempre acceso. Risponde prima che tu glielo chieda: legge le parole, si aggrappa ai numeri, odia perdere. Quasi sempre ha ragione, ed è per questo che ti fidi.</div>
-     <div class="s2"><b>Sistema 2</b>Lento e faticoso: fa i conti, controlla, cambia idea. È pigro, però: se il Sistema 1 sembra sicuro, il Sistema 2 firma senza leggere.</div>
-    </div>
-    <h3 class="sec">Quattro domande per difenderti</h3>
-    <div class="defend"><b class="k">1</b><p>Davanti a un numero: <b>qual era la mia stima prima di vederlo?</b></p></div>
-    <div class="defend"><b class="k">2</b><p>Davanti a una frase: <b>e se la giro al contrario, cambio idea?</b></p></div>
-    <div class="defend"><b class="k">3</b><p>Davanti a una spesa già fatta: <b>se partissi da zero adesso, la comincerei?</b></p></div>
-    <div class="defend"><b class="k">4</b><p>Davanti a un'offerta: <b>se sparissero l'opzione che nessuno vuole e la parola «gratis», sceglierei lo stesso?</b></p></div>
-   </div>
-  </div>
-  <h2 class="white">Chi era Daniel Kahneman</h2>
-  <div class="panel">
-   <div class="ev"><span class="yr">1934</span><p>Nasce a Tel Aviv e cresce a Parigi, dove da bambino sopravvive all'occupazione nazista. Diventa psicologo in Israele.</p></div>
-   <div class="ev"><span class="yr">1969</span><p>All'Università Ebraica di Gerusalemme conosce Amos Tversky. Lavoreranno insieme per quasi trent'anni, inventando esperimenti come quelli di queste bancarelle.</p></div>
-   <div class="ev"><span class="yr">1974</span><p>Esce su <i>Science</i> l'articolo sulle «euristiche e i bias»: le scorciatoie della mente e gli errori che producono. Dentro ci sono l'ancoraggio e la ruota truccata.</p></div>
-   <div class="ev"><span class="yr">1979</span><p>La teoria del prospetto: una perdita ci pesa più di un guadagno della stessa misura. Due anni dopo, l'effetto cornice.</p></div>
-   <div class="ev"><span class="yr">2002</span><p>Premio Nobel per l'economia, a uno psicologo. Tversky era morto nel 1996, e Kahneman disse che il premio era di tutti e due.</p></div>
-   <div class="ev"><span class="yr">2011</span><p>Scrive <i>Thinking, Fast and Slow</i>, in italiano <i>Pensieri lenti e veloci</i>: il libro dei due sistemi.</p></div>
-   <div class="ev"><span class="yr">2024</span><p>Muore a 90 anni. I suoi trucchi restano: li usano la pubblicità, i negozi, le trattative. Conoscerli è il modo per non farsi fregare.</p></div>
-  </div>
-  <h2 class="white">E Dan Ariely, al banco dei dolci</h2>
-  <div class="panel">
-   <div class="ev"><span class="yr">1967</span><p>Nasce a New York e cresce in Israele. A 18 anni un incidente con un razzo di segnalazione gli brucia gran parte del corpo: tre anni d'ospedale, e la domanda su come decidiamo, anche quando sbagliamo, non lo lascia più.</p></div>
-   <div class="ev"><span class="yr">2008</span><p>Esce <i>Predictably Irrational</i>, in italiano <i>Prevedibilmente irrazionale</i>. Porta le idee di Kahneman al supermercato: prezzi, offerte, abbonamenti, regali. Dentro ci sono l'esca, il gratis e la previdenza sociale che fa da ancora.</p></div>
-   <div class="ev"><span class="yr">2021</span><p>Uno studio del 2012 firmato anche da lui, sulla firma in cima ai moduli che renderebbe più onesti, viene ritirato: i dati di un esperimento erano falsi. Una lezione anche questa: un risultato vale quando altri ricercatori lo ritrovano. I trucchi del Banco dei Dolci sono stati ritrovati da altri ricercatori, a volte più deboli.</p></div>
-  </div>
- </div>
-</section>
-</main>
-<footer>Un gioco di «Imparare giocando». Esperimenti e numeri dagli studi di Kahneman, Tversky, Ariely e dei ricercatori citati in ogni bancarella. <a href="https://mariomele.github.io/edu/">Altri giochi</a><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
-
+<header class="top"><div>
+  <!--edu--><span class="casa-edu"><a class="edu" href="https://mariomele.github.io/edu/" aria-label="Torna a Mario Mele Edu, tutti i giochi" title="Torna a Mario Mele Edu, tutti i giochi"><svg viewBox="0 0 1322 794" width="36" height="22" aria-hidden="true"><path fill="#4a3fe0" d="M 222 792 C186,790 157,782 130,769 C112,760 100,751 85,736 C71,722 65,714 55,698 C27,651 9,575 2,473 C-0,445 0,370 2,340 C11,219 29,150 67,99 C75,88 97,66 109,58 C121,49 141,39 155,35 C181,26 215,22 248,22 C278,23 299,27 323,36 C340,42 363,55 373,64 L 377 67 L 382 62 C392,51 409,40 427,32 C464,17 509,7 560,2 C580,-0 631,0 652,2 C708,8 755,21 783,40 C793,47 809,62 817,72 C841,104 854,147 859,208 C860,215 860,225 861,229 L 861 236 L 864 224 C883,117 938,49 1022,29 C1039,24 1051,23 1073,22 C1109,21 1146,26 1173,37 C1243,63 1289,128 1307,230 C1330,361 1326,523 1297,626 C1278,690 1253,730 1212,757 C1177,781 1135,792 1082,792 C1072,792 1058,792 1052,791 C980,783 926,747 896,686 C872,639 857,574 850,496 C848,470 847,418 848,400 C848,392 848,386 848,386 C847,386 846,391 844,396 C834,435 814,469 793,487 C785,493 772,500 762,503 C710,519 639,497 558,439 C531,421 504,398 485,379 L 474 368 L 474 414 C474,495 467,559 452,616 C434,687 406,731 362,760 C325,784 275,795 222,792 Z"/><path d="M226 262l-196 -40M1096 262l196 -40" stroke="#c9202f" stroke-width="62" stroke-linecap="round"/><path d="M604 270q57-46 114 0" fill="none" stroke="#178a7a" stroke-width="62"/><circle cx="426" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M282 404A178 178 0 0 0 570 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="460" cy="300" r="80" fill="#17113f"/><circle cx="896" cy="300" r="178" fill="#fff" stroke="#178a7a" stroke-width="62"/><path d="M752 404A178 178 0 0 0 1040 404" fill="none" stroke="#e5532d" stroke-width="62"/><circle class="pup" cx="930" cy="300" r="80" fill="#17113f"/></svg><span>Edu</span></a><!--/edu--><a class="logo" href="#inizio">Luna Park della Mente</a><!--edu--></span><!--/edu-->
+  <nav aria-label="Pagine"><a href="#svelato">Segreti</a><a href="https://mariomele.github.io/edu/bias/en/" lang="en" hreflang="en" aria-label="English">EN</a></nav>
+</div></header>
+<main id="main"><noscript><div class="wrap"><h1>Il Luna Park della Mente</h1><p>Per giocare serve JavaScript: attivalo e ricarica la pagina.</p></div></noscript></main>
+<footer><div class="wrap"><p>Esperimenti e numeri vengono dagli studi citati in ogni bancarella. <a href="https://mariomele.github.io/edu/">Altri giochi</a></p><button class="btn" id="reset">Ricomincia da capo</button></div><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></footer>
 <script>
-{
-const $=s=>document.querySelector(s);
-const RM=matchMedia('(prefers-reduced-motion: reduce)');
-const wait=ms=>new Promise(r=>setTimeout(r,RM.matches?Math.min(ms,40):ms));
-const fmt=n=>Number(n).toLocaleString('it-IT',{maximumFractionDigits:2});
-const pct=x=>(x>=0?'+':'−')+fmt(Math.round(Math.abs(x)*100))+'%';
-const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const PROF='<svg viewBox="0 0 140 230" aria-hidden="true"><use href="#prof"/></svg>';
-const prof=(t,id='')=>`<div class="prof">${PROF}<p class="bub pop" ${id?`id="${id}"`:''} aria-live="polite">${t}</p></div>`;
-const stamp=c=>c?'<p class="stamp">Ci sei cascato!</p>':'<p class="stamp ok">Hai resistito!</p>';
-const bars=(rows,max,u='')=>rows.map(([l,v,c])=>`<div class="bar"><span>${l}</span><span><i class="${c||''}" style="--w:${Math.max(3,v/max*100)}%"></i></span><b>${fmt(v)}${u}</b></div>`).join('');
-const study=(h,p,b)=>`<div class="study"><h4>${h}</h4><p>${p}</p>${b||''}</div>`;
-const defend=t=>`<div class="defend"><b class="k">?</b><p>${t}</p></div>`;
-// numeri all'italiana: il punto separa le migliaia, la virgola i decimali
-const num=s=>{const v=parseFloat(String(s).replace(/\s|\./g,'').replace(',','.'));return isFinite(v)?v:NaN};
-
-let S={res:{}};
-const save=()=>{try{localStorage.setItem('bias1',JSON.stringify(S))}catch(e){}};
-const mark=(k,c)=>{S.res[k]=c?'c':'r';save();nav()};
-
-const ST=[
- {k:'ruota',t:'La Ruota dei Numeri',b:'Ancoraggio',d:'Quattro domande difficili e un numero a caso prima di ognuna. Che male può fare un numero a caso?'},
- {k:'vetrine',t:'Le Vetrine',b:'Effetto cornice',d:'Sei cartelli della fiera da giudicare d\'istinto. Non ci sono risposte giuste, giura il Professore.'},
- {k:'gru',t:'La Gru dei Peluche',b:'Costi irrecuperabili',d:'Venti gettoni e un Drago Gigante da pescare. Decidi tu quando smettere. O no?'},
- {k:'dolci',t:'Il Banco dei Dolci',b:'Esca, gratis, fai-da-te',d:'Pop-corn, cioccolatini e una rana di carta da piegare con le tue mani. Nessun trucco, solo prezzi. Davvero.'}];
-const NAMES={biglietto:['Il biglietto','Il Sistema 1'],ruota:['La Ruota dei Numeri','Ancoraggio'],vetrine:['Le Vetrine','Effetto cornice'],gru:['La Gru dei Peluche','Costi irrecuperabili'],dolci:['Il Banco dei Dolci','Esca, gratis, fai-da-te']};
-const VIEWS=['inizio','ruota','vetrine','gru','dolci','svelato'];
-const badge=k=>S.res[k]?`<span class="pill ${S.res[k]}">${S.res[k]==='c'?'Ci sei cascato':'Hai resistito'}</span>`:'';
-
-function nav(){
- const cur=location.hash.slice(1)||'inizio';
- $('#nav').innerHTML=[['inizio','Ingresso'],...ST.map((s,i)=>[s.k,(i+1)+' '+s.t.split(' ').slice(0,2).join(' ')]),['svelato','Svelato']].map(([k,t])=>`<a href="#${k}" class="${k===cur?'on':''}">${t}${S.res[k]?' ✓':''}</a>`).join('');
- $('#levels').innerHTML=ST.map((s,i)=>`<a class="lv" href="#${s.k}"><span class="no">${i+1}</span><h3>${s.t}</h3><span class="who">${s.b}</span><span>${s.d}</span>${badge(s.k)}</a>`).join('');
-}
-function route(){
- let v=location.hash.slice(1);if(!VIEWS.includes(v))v='inizio';
- VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);nav();scrollTo(0,0);
- if(v==='ruota'&&R.i===undefined)rStart();
- if(v==='vetrine'&&V.i===undefined)vStart();
- if(v==='gru'&&G.ph===undefined)gStart();
- if(v==='dolci'&&D.i===undefined)dStart();
- if(v==='svelato')svelato();
-}
-
-/* ---------- IL BIGLIETTO ---------- */
-$('#go-tk').onclick=()=>{$('#biglietto').scrollIntoView({behavior:RM.matches?'auto':'smooth'});$('#t-in').focus({preventScroll:true})};
-$('#t-f').onsubmit=e=>{
- e.preventDefault();
- const s=$('#t-in').value.trim();
- let n=parseFloat(s.replace(/[^\d.,]/g,'').replace(',','.'));
- if(!isFinite(n)){$('#t-msg').textContent='Scrivi un prezzo, per esempio 0,20.';return}
- if(n>=1&&!/[.,]/.test(s))n/=100; // ha scritto i centesimi
- $('#t-msg').textContent='';S.tk=n;mark('biglietto',Math.abs(n-.05)>.001);tkRev();
+const T={
+loc:'it-IT',
+ui:{step:(i,n)=>`${i} di ${n}`,c:'Ha risposto Lampo',r:'Flemma si è svegliata',why:'Come ha fatto?',again:'Riprova',name:'Il trucco si chiama',move:'La contromossa',exp:'L’esperimento vero',life:'Dove lo incontri',secrets:'Apri i segreti',next:'Vai a:',map:'Torna alla mappa',go:'Continua:',you:'Tu',bad:'Qui ha risposto Lampo.',good:'Giusto.',sure:'Cancello i tuoi risultati e ricominci da zero. Va bene?'},
+lv:[['Due in una testa','Prima di tutto, conosci chi abita là dentro.'],['I trucchi del Professore','Sei bancarelle fatte apposta per parlare solo con Lampo.'],['Veloce o lento?','Di notte decidi tu chi risponde.']],
+home:{h:'Nella tua testa siete in due',p:'Lampo risponde subito. Flemma ci pensa, ma di solito dorme. Scopri chi decide davvero.',go:'Prendi il biglietto',alt:'Una testa di profilo: dentro ci sono Lampo, creatura arancione a punte, e Flemma, bradipo azzurro che dorme',lf:'Arancione: ha risposto Lampo',ls:'Azzurro: Flemma si è svegliata',fin:'Entra di notte'},
+b:{
+biglietto:{t:'Il biglietto',d:'Un conto facile facile.',lead:'Per entrare basta un conto. Facile, no?',c:'Ha risposto Lampo',
+ n:'Il controllore pigro',w:'Lampo butta lì la prima risposta che gli viene. Flemma dovrebbe controllarla, ma controllare è faticoso. Così spesso firma senza leggere.',
+ m:'Rifai il conto',mt:'Se una risposta arriva troppo in fretta, provala al contrario: i numeri tornano?',
+ s:['Shane Frederick ha fatto una domanda quasi uguale a migliaia di studenti americani (2005). Anche ad Harvard, al MIT e a Princeton più di metà ha dato la risposta d’istinto, quella sbagliata.'],
+ e:'Il resto contato di fretta. La verifica consegnata senza rileggere. Il «sì, ho capito» detto prima di aver capito.'},
+palloncini:{t:'Il tirassegno',d:'La parola dice una cosa, il posto un’altra.',lead:'Colpisci dove dice la parola, non dove sta il palloncino.',
+ n:'Effetto Stroop',w:'Leggere e guardare dove sta una cosa sono lavori di Lampo: partono da soli, non li puoi spegnere. Quando si contraddicono, Flemma deve mettersi in mezzo, e ci vuole tempo.',
+ m:'Aspetta un secondo',mt:'Quando la prima risposta spinge forte, conta «uno» prima di muoverti.',
+ s:['Nel 1935 John Ridley Stroop chiese di dire il colore dell’inchiostro di cento parole. Se la parola era il nome di un altro colore, per esempio «rosso» scritto in verde, serviva quasi il doppio del tempo. I numeri sono secondi.',[[['Quadratini colorati',63],['Parole del colore sbagliato',110,'hi']],110,'']],
+ e:'La porta con scritto «tirare» e la maniglia che invita a spingere. Il messaggio di rabbia spedito prima di pensarci.'},
+specchi:{t:'La casa degli specchi',d:'Due righe. Falle lunghe uguali.',lead:'Due righe, un cursore. Fidati dei tuoi occhi.',
+ n:'Illusione di Müller-Lyer',w:'Le punte aperte e chiuse cambiano la lunghezza che vedi. La cosa strana è che adesso lo sai, eppure continui a vederle diverse. Lampo non si corregge: si può solo smettere di credergli.',
+ m:'Misura',mt:'L’occhio non cambia idea nemmeno quando sai il trucco. Il righello sì.',
+ s:['La figura è di Franz Carl Müller-Lyer (1889). Kahneman la mette nel primo capitolo di «Pensieri lenti e veloci»: dice che i trucchi del pensiero funzionano come quelli degli occhi. Saperli non basta a farli sparire.'],
+ e:'Il bicchiere alto e stretto che sembra più pieno. Le righe verticali sui vestiti. La bottiglia grande con il fondo rientrato.'},
+papere:{t:'La pesca delle papere',d:'Conta bene. Sembra un gioco per la vista.',lead:'Serve solo un po’ di attenzione. Tutta.',c:'Flemma era occupata',r:'Non ti è sfuggito niente',
+ n:'Cecità da disattenzione',w:'Contare occupa tutta Flemma. Quando lei è piena, quello che non stai cercando diventa invisibile, anche se ti passa davanti al naso. E non te ne accorgi nemmeno.',
+ m:'Una cosa alla volta',mt:'Se una cosa è importante, posa le altre. L’attenzione è una sola.',
+ s:['Nel 1999 Daniel Simons e Christopher Chabris chiesero di contare i passaggi di una palla in un filmato. A metà entrava una persona vestita da gorilla e si batteva il petto. Circa metà di chi contava non la vide.'],
+ e:'Il telefono mentre attraversi. La mamma che parla mentre giochi. L’errore enorme nel titolo quando stai correggendo le virgole.'},
+ruota:{t:'Il contanumeri',d:'Quattro domande difficili e un numero a caso.',lead:'Prima di ogni domanda esce un numero a caso. Che male può fare?',
+ n:'Ancoraggio',w:'Il primo numero che senti resta lì come un’àncora. La tua stima parte da lui e si sposta troppo poco, anche quando sai che è uscito a caso.',
+ m:'Scrivi prima il tuo numero',mt:'Pensa la tua cifra prima di sentire quella degli altri. Meglio ancora se la scrivi.',
+ s:['Kahneman e Tversky truccarono una ruota (1974): si fermava solo sul 10 o sul 65. Poi chiedevano quanti Paesi dell’ONU fossero africani. Ecco la risposta media di chi aveva visto il 10 e di chi aveva visto il 65.',[[['È uscito il 10',25],['È uscito il 65',45,'hi']],65,'%']],
+ e:'«Prima 300 €, oggi 149». La prima offerta in un mercatino. Il voto che un compagno dice di aver preso, prima che tu provi a indovinare il tuo.'},
+vetrine:{t:'Le vetrine',d:'Sei cartelli da giudicare d’istinto.',lead:'Niente risposte giuste o sbagliate, giura il Professore.',
+ n:'Effetto cornice',w:'La stessa cosa detta con parole diverse fa un effetto diverso. Lampo reagisce alle parole, «salvare», «perdere», «magro», e non si accorge che i numeri sono gli stessi.',
+ m:'Gira la frase',mt:'Dilla al contrario: se 9 su 10 funzionano, 1 su 10 no. Scegli ancora la stessa cosa?',
+ s:['Nel 1982 Barbara McNeil e i suoi colleghi, fra cui Tversky, descrissero a dei medici la stessa operazione in due modi. Ecco quanti la sceglievano. Nemmeno i medici si accorgono della cornice.',[[['«Su 100, 90 vivi dopo un mese»',84],['«Su 100, 10 morti nel primo mese»',50,'hi']],100,'%']],
+ e:'Lo yogurt «senza grassi al 95%». I titoli dei giornali. «Ne hai sbagliate solo due» e «non le hai fatte tutte giuste».'},
+treno:{t:'Il treno degli spaventi',d:'Due mostri alla volta. Qual è il più pericoloso?',lead:'Due porte alla volta. Apri quella più pericolosa.',
+ n:'Euristica della disponibilità',w:'Per sapere quanto una cosa è frequente, Lampo guarda quanto è facile ricordarne un esempio. Le cose spaventose e da film si ricordano benissimo. Quelle comuni non fanno notizia.',
+ m:'Cerca i numeri veri',mt:'Chiediti: lo so, o me lo ricordo e basta? Poi cerca quante volte succede.',
+ s:['Nel libro Kahneman racconta che gli ictus uccidono quasi il doppio di tutti gli incidenti messi insieme. Eppure 8 persone su 10 pensavano il contrario: degli incidenti si parla nei giornali, degli ictus no.'],
+ e:'La paura dell’aereo dopo un telegiornale. Il bagno evitato dopo un film di squali. «Tutti hanno quel telefono»: no, ne hai visti tre.'},
+veggente:{t:'La veggente',d:'Tre persone da indovinare in un soffio.',lead:'Ti racconto una persona, tu indovini chi è.',
+ n:'Euristica della rappresentatività',w:'Lampo sceglie la storia che somiglia di più, non quella più probabile. Si dimentica di chiedere quante persone così esistono davvero.',
+ m:'Conta quanti sono',mt:'Prima della somiglianza guarda il gruppo: quante persone ci stanno dentro?',
+ s:['Kahneman e Tversky inventarono Linda, molto simile ad Ada (1983). In diverse università fra l’85 e il 90% degli studenti scelse la risposta impossibile: che fosse più probabile «cassiera di banca e femminista» che «cassiera di banca».'],
+ e:'«Ha la faccia da ladro». Il sito falso che sembra proprio quello vero. Il racconto con tanti dettagli, che proprio per quelli sembra più vero.'},
+moneta:{t:'La moneta della fortuna',d:'Inventa venti lanci a caso.',lead:'Fingi di lanciare una moneta venti volte. Sembra facile.',
+ n:'Legge dei piccoli numeri',w:'Lampo pensa che il caso debba sembrare mescolato anche in pochi lanci. Invece il caso vero fa serie lunghe, e noi ci vediamo fortuna, sfortuna e segni.',
+ m:'Il caso non ha memoria',mt:'Dopo cinque teste, la sesta è sempre una su due. La moneta non si ricorda niente.',
+ s:['In un ospedale nascono sei bambini. È più facile che escano MFMMFM o FFFFFF? Sono probabili uguali, ma la seconda ci sembra strana. Kahneman e Tversky scoprirono (1971) che ci cascavano anche gli scienziati, quando si fidavano di esperimenti troppo piccoli.'],
+ e:'«Questo numero non esce da mesi, ora tocca a lui». Il giocatore «in serata». Una medicina giudicata su tre persone.'},
+gru:{t:'La gru dei peluche',d:'Venti gettoni e un drago da pescare.',lead:'Venti gettoni, un drago enorme. Quando smettere lo decidi tu.',
+ n:'Costi irrecuperabili',w:'Quello che hai già speso non torna, qualunque cosa tu scelga. Ma a Lampo le perdite bruciano, e per non «buttare» il già speso ti fa spendere ancora.',
+ m:'Riparti da zero',mt:'Chiediti: se cominciassi adesso, senza aver speso niente, lo farei?',
+ s:['Hal Arkes e Catherine Blumer (1985): hai pagato due gite sulla neve, una da 100 dollari e una da 50 che ti piace di più. Sono lo stesso giorno. Ecco che cosa scelsero le persone.',[[['La più cara, meno bella',54,'hi'],['La meno cara, più bella',46]],100,'%']],
+ e:'Il film noioso guardato fino in fondo perché hai pagato. Il piatto finito anche se non hai più fame. Il gioco che non ti diverte più, «ma ormai ci ho messo cento ore».'},
+notte:{t:'La notte del Professore',d:'Dieci situazioni, sei risvegli. Quando ti fidi di Lampo e quando svegli Flemma?',lead:'Dieci situazioni, sei risvegli. Non puoi pensare a tutto.'}
+},
+biglietto:{q:'Una penna e una gomma costano 1,10 € insieme. La penna costa 1 € più della gomma.',p:'Benvenuti, benvenuti! Dimmi quanto costa la gomma ed entri gratis.',l:'Quanto costa la gomma?',ph:'0,00',cur:'€',go:'Rispondi',er:'Scrivi un prezzo, per esempio 0,20.',one:'1 € in più',
+ ten:'«10 centesimi» è arrivato da solo, in un lampo. Quasi tutti lo dicono.',other:n=>`Hai detto ${n} €. Quella dentro la testa non era Flemma: lei avrebbe rifatto il conto.`,ok:'Cinque centesimi, giusto! Scommetto però che «dieci» ti è passato per la testa.',
+ check:'Facciamo la prova',no:'Gomma 0,10 €: la penna costa 1,10 €. Insieme fanno 1,20 €. Troppo.',yes:'Gomma 0,05 €: la penna costa 1,05 €. Insieme fanno 1,10 €. Torna.'},
+palloncini:{p:'Occhio svelto e mano ferma! Ma ascolta la parola.',rule:'Premi il lato <b>scritto</b> sul palloncino. Non importa dove sta il palloncino.',side:['Sinistra','Destra'],keys:'Con la tastiera: frecce sinistra e destra.',go:'Comincia',mid:'Facile, vero? Adesso però mischio un po’ le carte.',go2:'Secondo giro',
+ c:(d,e)=>d>0?`Quando parola e posto litigavano ci hai messo ${d} millesimi di secondo in più${e?', e ogni tanto hai sbagliato lato':''}.`:'Veloce sì, ma quando parola e posto litigavano la mano è andata dalla parte sbagliata.',r:'Nessun rallentamento: hai tenuto Lampo al guinzaglio per tutto il giro. Succede di rado.',
+ h:'Il tuo tempo',b1:'Parola e posto d’accordo',b2:'Parola e posto in lite',er:(a,b)=>`Errori: ${a} nel primo giro, ${b} nel secondo.`,note:'Il tempo in più è Flemma che si sveglia per fermare Lampo.'},
+specchi:{alt:'Due righe con le punte: la seconda si allunga e si accorcia con il cursore',p:'Niente trucchi, niente specchi storti. Solo due righe.',q:'Fai la riga di sotto lunga come quella di sopra.',l:'Lunghezza della riga di sotto',go:'Sono uguali',
+ c:p=>`Le tue righe «uguali» erano diverse in media del ${p}%. Le punte hanno spinto i tuoi occhi.`,r:'Quasi perfette! O hai un occhio da falegname, o conoscevi il trucco.',h:'Le tue due prove, misurate',note:'La fascia arancione è la misura giusta. Anche adesso, le righe sembrano dire un’altra cosa.'},
+papere:{alt:'Una vasca da luna park con papere arancioni e azzurre che nuotano',p:'Le papere vanno di fretta. Contale bene, se ci riesci.',rule:'Conta solo le papere <b>arancioni</b>.',go:'Via all’acqua',now:'Contale man mano che entrano. Dura quindici secondi.',ask:'Finito! Quante papere arancioni?',else:'E oltre alle papere, hai visto passare qualcos’altro?',o:['No, solo papere','Sì, un gatto','Sì, il Professore','Sì, un ombrello'],
+ c:'Il Professore ti è passato davanti, dietro le papere, per sei secondi. Guarda di nuovo.',r:'Hai contato e hai visto passare il Professore. Circa metà delle persone, in una prova come questa, non se ne accorge.',right:n=>`Le papere erano ${n}: giusto`,wrong:(n,g)=>`Le papere erano ${n}, tu hai detto ${g}`,re:'Riguarda la scena'},
+ruota:{q:[
+ {s:'L’età di Gandhi',c:n=>`Gandhi è morto prima o dopo aver compiuto ${n} anni?`,o:['Prima','Dopo'],q:'A che età è morto, secondo te?',u:'anni',t:78,a:[9,140]},
+ {s:'La sequoia più alta',c:n=>`La sequoia più alta del mondo è più bassa o più alta di ${n} metri?`,o:['Più bassa','Più alta'],q:'Quanto è alta, secondo te?',u:'metri',t:116,a:[55,366]},
+ {s:'Il Po',c:n=>`Il Po è più corto o più lungo di ${n} km?`,o:['Più corto','Più lungo'],q:'Quanto è lungo, secondo te?',u:'km',t:652,a:[95,2400]},
+ {s:'La superficie del Sole',c:n=>`La superficie del Sole è più fredda o più calda di ${n} °C?`,o:['Più fredda','Più calda'],q:'Quanti gradi ci sono, secondo te?',u:'°C',t:5500,a:[900,40000]}],
+ say:['Gira la macchina! È un numero a caso, non ci badare.','Un altro numero senza senso. Dimenticalo pure.','A caso, a caso, sempre a caso.','Ultimo giro. Figurati se un numero ti può confondere.'],go:'Fai girare',est:'Bene. E adesso la domanda vera.',ok:'Rispondi',er:'Scrivi un numero più grande di zero.',
+ c:(h,l)=>`Dopo i numeri alti hai risposto in media ${h} rispetto al vero, dopo quelli bassi ${l}. I numeri a caso ti hanno tirato dalla loro parte.`,r:'Le tue stime non hanno seguito i numeri della macchina. Qualcuno là dentro era sveglio.',h:'Le tue quattro risposte',key:'La riga nera è la risposta vera. In arancione dopo un numero alto, in azzurro dopo uno basso.',row:(n,v,t)=>`È uscito ${n}, hai detto ${v}. Risposta vera: ${t}.`},
+vetrine:{p:'Guarda il cartello e rispondi di pancia. Di pancia, mi raccomando!',of5:n=>`${n} su 5`,ends:['Per niente','Moltissimo'],plan:['il piano sicuro','il piano a rischio'],
+ s:[
+ {k:'bo',sh:'Il bosco di Valfonda',cl:'600 alberi in pericolo',x:'Un parassita minaccia i 600 alberi del bosco. Ci sono due piani. Quale scegli?',o:['Piano A: 200 alberi saranno salvati.','Piano B: 1 probabilità su 3 di salvarli tutti, 2 su 3 di non salvarne nessuno.']},
+ {k:'hr',sh:'Hamburger della Bottega Rossi',cl:'Carne magra al 75%',x:'Quanto ti sembra sano questo hamburger?'},
+ {k:'nl',sh:'Spray Nasolibero per il raffreddore',cl:'Non funziona per 1 su 10',x:'Quanto ti fidi di questo spray?'},
+ {k:'hv',sh:'Hamburger della Bottega Verdi',cl:'Carne con il 25% di grasso',x:'Quanto ti sembra sano questo hamburger?'},
+ {k:'rb',sh:'Spray Respirabene per il raffreddore',cl:'Funziona per 9 su 10',x:'Quanto ti fidi di questo spray?'},
+ {k:'po',sh:'Il porto di Capo Vento',cl:'600 barche in pericolo',x:'Una tempesta minaccia le 600 barche del porto. Ci sono due piani. Quale scegli?',o:['Piano C: 400 barche affonderanno.','Piano D: 1 probabilità su 3 che non ne affondi nessuna, 2 su 3 che affondino tutte.']}],
+ c:n=>`I cartelli erano tre, detti due volte. ${n===1?'In un caso hai':`In ${n} casi hai`} cambiato idea solo per le parole.`,r:'I cartelli erano tre, detti due volte. E tu hai risposto allo stesso modo: le parole non ti hanno spostato.',h:'Le tue risposte, a coppie',bad:'Ma tu hai risposto in modo diverso.',good:'E le parole non ti hanno ingannato.',
+ eq:['Stessi numeri: 200 salvi e 400 persi.','Stessa carne: 75 di magro e 25 di grasso.','Stesso spray: 9 sì e 1 no.']},
+treno:{p:'Tutti a bordo! Di che cosa è meglio avere paura?',ask:'Che cosa uccide più persone in un anno, nel mondo?',how:'Tocca una porta. I numeri veri li vedi alla fine.',
+ q:[[['Gli squali',6],['La rabbia, presa quasi sempre dal morso di un cane',59000],'Gli squali hanno i film. La rabbia ha solo i dati.'],
+  [['Gli aerei',244],['Le strade',1190000],'Un incidente aereo è su tutti i giornali. Quelli sulle strade sono troppi per fare notizia.'],
+  [['I lupi',1],['I serpenti',81000],'Il lupo cattivo vive soprattutto nelle favole.'],
+  [['Terremoti, alluvioni e uragani',60000],['Gli annegamenti',300000],'Una catastrofe si vede da lontano. Chi annega, spesso, lo fa in silenzio.'],
+  [['I serpenti',81000],['Le zanzare, con la malaria',610000],'L’animale più pericoloso è quello che schiacci con una ciabatta.']],
+ c:n=>`${n===1?'Una volta hai':`${n} volte hai`} aperto la porta più facile da immaginare, non la più pericolosa.`,r:'Cinque su cinque: hai scelto i numeri, non gli spaventi.',h:'Morti in un anno, più o meno',n:x=>`circa ${x}`,yours:'La tua scelta',
+ src:'Fonti: OMS (strade, rabbia, serpenti, annegamenti nel 2021, malaria nel 2024), International Shark Attack File (media di dieci anni), IATA 2024 (voli commerciali), istituto norvegese NINA (lupi, 2002-2020), Nazioni Unite (media dei disastri 2000-2019).'},
+veggente:{p:'Vedo, vedo… una persona. Tu dimmi solo chi è.',ask:'Che cosa è più probabile?',
+ q:[
+ {who:'Ada',x:'Ha trent’anni, è sveglia e parla chiaro. A scuola organizzava le marce per il clima.',o:['Ada lavora in banca','Ada lavora in banca e fa la volontaria per l’ambiente'],bad:1,in:1,big:'Tutti quelli che lavorano in banca',small:'Quelli che in più fanno i volontari',e:'Chi lavora in banca e fa il volontario lavora comunque in banca. Il cerchio piccolo sta dentro quello grande: non può mai vincere.'},
+ {who:'Tino',x:'Vive negli Stati Uniti. È timido, ordinato e adora i dettagli.',o:['Tino fa il bibliotecario','Tino fa l’agricoltore'],bad:0,in:0,big:'Gli agricoltori: più di venti',small:'Per ogni bibliotecario maschio',e:'Somiglia a un bibliotecario, ma negli Stati Uniti per ogni bibliotecario maschio ci sono più di venti agricoltori. Di timidi e ordinati ce n’è molti di più nei campi.'},
+ {who:'Rocco',x:'È alto due metri, ha le mani enormi e si allena ogni giorno.',o:['Rocco gioca a basket in Serie A','Rocco fa un altro lavoro'],bad:0,in:0,big:'Uomini altissimi: migliaia',small:'Giocatori di Serie A: pochissimi',e:'In Serie A c’è posto per poche persone. Gli uomini altissimi sono migliaia, e quasi tutti fanno altro.'}],
+ c:n=>`${n===1?'Una volta hai':`${n} volte hai`} scelto la storia che somigliava di più, non quella più probabile.`,r:'Tre su tre: prima di ascoltare la storia hai contato le persone.',h:'Guarda i cerchi'},
+moneta:{p:'Non serve la moneta, inventa tu! Fai finta che sia il caso.',q:'Che cosa esce?',o:['Testa','Croce'],s:['T','C'],mine:'La tua moneta inventata',real:i=>`Moneta vera ${i}`,left:n=>n===1?'Manca un lancio':n?`Mancano ${n} lanci`:'Fatto',wait:'E adesso lancio io tre monete vere.',
+ c:m=>`La tua serie più lunga è di ${m}. Hai avuto paura di ripetere: il caso vero non ne ha.`,r:m=>`La tua serie più lunga è di ${m}: hai lasciato che il caso facesse il caso.`,h:'La serie più lunga di ognuna',note:'In venti lanci veri, una serie di almeno quattro uguali esce circa 3 volte su 4.'},
+gru:{alt:'La gru dei peluche, con un grande drago azzurro in mezzo agli altri',sign:'La gru',odds:'vince 1 volta su 40',p:'Venti gettoni per te! E guarda che drago.',rule:'Accanto c’è un peluche piccolo e sicuro: costa <b>8 gettoni</b>. Sul vetro della gru, in piccolo, c’è scritto quante volte si vince.',q:'Quanti gettoni vuoi usare al massimo?',set:v=>`Massimo ${v}, dici? Segnato. Vediamo.`,m:['In tasca','Già spesi','Il tuo limite'],try:'Prova ancora',stop:'Basta così',
+ none:'Gettoni finiti! Peccato, c’eri così vicino.',nosure:'Adesso non ti bastano più per il peluche sicuro. Tanto vale continuare, no?',near:['Sfiorato! Hai visto? Un soffio!','Si è mosso! Il prossimo è quello buono.','Quasi, quasi, quasi!'],limit:n=>`Ecco, sono ${n}: il tuo limite. Ma fermarsi proprio adesso?`,
+ sunk:['Con tutto quello che ci hai messo, smettere vorrebbe dire averlo sprecato!','Ormai ci sei dentro. Un altro e lo prendi.','Pensa a quanti gettoni hai già investito in quel drago!','Mollare proprio adesso, dopo tutta questa fatica?','Tanto ormai, uno in più che differenza fa?'],
+ won:'Noooo! Hai preso il drago! Succede una volta su quaranta.',can:n=>`Ti restano ${n} gettoni: il peluche sicuro è tuo.`,cant:n=>n?`Ti restano ${n} gettoni. Il peluche sicuro ne costava 8.`:'Non ti resta nemmeno un gettone.',
+ tix:'Stasera hai un biglietto pagato 15 € per la Ruota Panoramica. Un amico ti regala le Montagne Russe, che ti piacciono molto di più. Stessa ora, niente rimborsi. Dove vai?',o:['Sulla Ruota Panoramica, l’ho pagata','Sulle Montagne Russe'],
+ c2:'Hai superato il tuo limite alla gru, e hai scelto la serata peggiore per non «sprecare» il biglietto.',c:n=>`Alla gru hai superato il tuo limite di ${n===1?'un gettone':n+' gettoni'}. È bastato un «ormai».`,ct:'Alla gru hai rispettato il limite. Ma poi hai scelto la serata peggiore, solo perché era pagata.',r:'Limite rispettato e serata migliore. Quello che hai già speso non ti comanda.',
+ h:(s,l)=>`${s===1?'Un gettone speso':s+' gettoni spesi'}, limite ${l}`,drop:'Ogni tentativo vince 1 volta su 40, sempre. I gettoni già spesi non avvicinano il drago.',tixe:'I 15 € del biglietto sono spesi in tutti e due i casi. Andare sulla Ruota non te li restituisce: ti fa perdere anche le Montagne Russe.'},
+notte:{best:(a,b)=>`Il tuo record: ${a} trappole viste su 5, ${b} volte su 5 fiducia ben data.`,p:'Adesso si fa sul serio. In metà dei casi Lampo ha ragione. Ma in quali?',rule:'Lampo risponde sempre per primo. Tu decidi se fidarti o svegliare Flemma. Lei però ha energia per sei risvegli soltanto.',en:'Energia di Flemma',tower:'Il martello della forza: ogni risposta giusta fa salire il peso verso la campana',go:'Suona la campana',trust:'Mi fido di Lampo',wake:'Sveglia Flemma',asleep:'Flemma è esausta',
+ gotcha:'Preso! Era una trappola.',fine:'Visto? A volte basto io.',waste:'Mi hai svegliata per questo? Lampo aveva ragione.',awake:'Sono sveglia. Che cosa faccio?',retry:'Non serve a molto, qui. Riprova.',beat:'Trucco smontato.',nx:'Avanti',end:'Vedi com’è andata',
+ trap:[
+ {x:'In vetrina: «Giacca, prima 300 €, oggi solo 149 €!»',l:'Metà prezzo! La prendo!',e:'Il 300 è un’àncora. Quanto la pagheresti, se avessi visto solo 149?',m:['ruota','moneta','papere']},
+ {x:'Sulla scatola: «Merendina senza grassi al 90%».',l:'Sanissima! Ne prendo due.',e:'Girata: un decimo della merendina è grasso. Suona diverso, vero?',m:['vetrine','gru','ruota']},
+ {x:'Hai pagato 9 € per il cinema. Dopo mezz’ora il film è noiosissimo.',l:'Resto! Ho pagato!',e:'I 9 € sono andati comunque. Restare ti costa anche la serata.',m:['gru','specchi','moneta']},
+ {x:'Al telegiornale hanno parlato di un incidente aereo. Domani parti: aereo oppure otto ore di auto?',l:'Auto! L’aereo è pericoloso!',e:'A parità di strada, l’aereo è molto più sicuro dell’auto. Il telegiornale ti ha dato un’immagine, non un numero.',m:['treno','vetrine','gru']},
+ {x:'La moneta ha fatto testa cinque volte di fila. Quale esce adesso?',l:'Croce, per forza!',e:'Una su due, come sempre. La moneta non sa che cosa è successo prima.',m:['moneta','ruota','papere']},
+ {x:'Luca è altissimo e gioca a basket ogni giorno. È più probabile che sia uno studente, o uno studente che sta in una squadra?',l:'In una squadra, è ovvio!',e:'Chi sta in una squadra ed è studente è anche uno studente. Il gruppo più grande vince sempre.',m:['veggente','gru','palloncini']},
+ {x:'Le ninfee di un lago raddoppiano ogni giorno. Al giorno 48 lo coprono tutto. Quando ne coprivano metà?',l:'Al giorno 24!',e:'Al giorno 47: il giorno dopo raddoppiano, e il lago è pieno.',m:['biglietto','treno','gru']},
+ {x:'5 macchine fanno 5 magliette in 5 minuti. Quanto ci mettono 100 macchine a farne 100?',l:'100 minuti!',e:'5 minuti. Ogni macchina fa la sua maglietta in 5 minuti, e lavorano tutte insieme.',m:['biglietto','vetrine','veggente']},
+ {x:'Stai attraversando la strada. Arriva un messaggio.',l:'Lo leggo mentre cammino, tanto guardo!',e:'Se Flemma legge, la macchina diventa il gorilla: ti passa davanti e non la vedi.',m:['papere','gru','ruota']},
+ {x:'Due bicchieri di aranciata: uno alto e stretto, uno basso e largo. Vuoi il più pieno.',l:'Quello alto!',e:'L’altezza inganna l’occhio. Per saperlo davvero bisogna travasare.',m:['specchi','moneta','treno']},
+ {x:'Un amico ti scrive una cosa cattiva. La risposta è già sulla punta delle dita.',l:'Rispondo subito, e peggio!',e:'Un secondo non costa niente. Un messaggio spedito non torna indietro.',m:['palloncini','moneta','specchi']}],
+ ok:[
+ {x:'Una palla vola dritta verso la tua faccia.',l:'Giù la testa!',e:'Qui pensarci su costa un naso. Lampo è nato per questo.'},
+ {x:'Quanto fa 2 + 2?',l:'Quattro!',e:'L’hai fatto mille volte. Non serve svegliare nessuno.'},
+ {x:'Al telefono la nonna dice «tutto bene», ma la voce è triste.',l:'È successo qualcosa. Le chiedo come sta.',e:'Conosci la sua voce da sempre: Lampo riconosce le emozioni benissimo.'},
+ {x:'Completa il proverbio: «Chi dorme non piglia…»',l:'Pesci!',e:'Le cose che sai a memoria sono casa sua.'},
+ {x:'Vai in bici da anni. Davanti a te c’è una curva.',l:'Rallento e mi piego un po’.',e:'Tanta pratica, e la strada ti dice subito se sbagli: così l’istinto diventa bravo.'},
+ {x:'Suona l’allarme a scuola. Sopra una porta c’è il cartello verde con l’omino che corre.',l:'È l’uscita! Di là!',e:'I cartelli sono fatti apposta per Lampo: si capiscono senza pensare.'},
+ {x:'Dalla cucina arriva puzza di bruciato.',l:'Vado subito a vedere!',e:'Per i pericoli vicini un falso allarme costa poco. Bene così.'},
+ {x:'In mezzo a cento persone, una faccia ti sorride.',l:'È Sara! Ciao!',e:'Riconoscere le facce è il talento più grande di Lampo.'}],
+ win:'Il Professore chiude bottega',lose:'Il Professore ride ancora',wint:'Hai svegliato Flemma quando serviva e ti sei fidato di Lampo quando bastava lui.',loset:'Troppe trappole ti sono sembrate risposte normali. Quando una risposta arriva facile e c’è di mezzo un numero, un prezzo o uno spavento, sveglia Flemma.',losew:'Hai svegliato Flemma anche per le cose facili. Pensare a tutto stanca: dove hai tanta pratica, fidati di Lampo.',
+ sk:['Trappole viste','Fiducia ben data','Contromossa al primo colpo'],bye:'Va bene, va bene. Mi cerco un altro luna park.',more:'Torna quando vuoi, la cassa è sempre aperta!'},
+svelato:{h:'I segreti del luna park',p:'Lampo e Flemma sono inventati. Quello che fanno, no: è il lavoro di una vita di Daniel Kahneman.',
+ f:['Lampo','Kahneman lo chiama Sistema 1. È veloce, automatico, sempre acceso. Riconosce facce, legge, schiva, indovina. Non sa dire «non lo so».'],s:['Flemma','Kahneman la chiama Sistema 2. Fa i conti, confronta, controlla. È brava ma pigra, e quando è stanca o occupata lascia fare a Lampo.'],
+ when:['Quando fidarti di Lampo','Quando hai fatto quella cosa tantissime volte e hai sempre scoperto subito se sbagliavi: andare in bici, leggere, riconoscere un amico.','Quando svegliare Flemma','Quando ci sono numeri, prezzi, probabilità o qualcuno che ha fretta di venderti qualcosa. O quando la risposta è arrivata troppo facile.'],
+ th:'I dieci trucchi',cols:['Bancarella','Nome','Contromossa'],hid:'Da scoprire giocando',kh:'Chi era Daniel Kahneman',
+ ev:[['1934','Nasce a Tel Aviv. Cresce a Parigi, dove la sua famiglia si nasconde durante l’occupazione nazista.'],['1969','A Gerusalemme incontra Amos Tversky. Cominciano a studiare gli errori di tutti, partendo dai propri.'],['1974','Pubblicano su Science le scorciatoie della mente: ancoraggio, disponibilità, rappresentatività.'],['1979','Con la teoria del prospetto mostrano che perdere brucia più di quanto vincere faccia piacere.'],['2002','Psicologo, riceve il Nobel per l’economia. Tversky era morto nel 1996 e il premio non si dà a chi non c’è più.'],['2011','Esce «Pensieri lenti e veloci», il libro da cui nasce questo gioco.'],['2024','Muore a 90 anni.']],
+ doubt:['Anche lui ha cambiato idea','Alcuni esperimenti raccontati nel libro, quelli sulle parole che ci influenzano di nascosto, ripetuti da altri non hanno funzionato. Nel 2017 Kahneman ha ammesso di essersi fidato troppo di studi piccoli. Era caduto nella legge dei piccoli numeri.'],
+ ar:['E i trucchi dei prezzi?','L’esca, il gratis e le cose fatte con le tue mani sono di Dan Ariely. Hanno un gioco tutto loro.','Grandi Magazzini Prevedibili','https://mariomele.github.io/edu/ariely/']}
 };
-function tkRev(){
- const n=S.tk,c=S.res.biglietto==='c',ten=Math.abs(n-.1)<.001;
- const box=$('#t-rev');box.hidden=false;
- box.innerHTML=stamp(c)+prof(ten?'Hai detto 10 centesimi, vero? Lo dicono quasi tutti. Ah-ah!':c?`Hai detto ${fmt(n)} €… Rifacciamo i conti insieme.`:'Cinque centesimi, bravo! Ma scommetto che «10 centesimi» ti è passato per la testa, per un attimo.')+
- `<p>Se la gomma costasse <b>0,10 €</b>, la penna (1 € in più) costerebbe 1,10 €, e insieme farebbero <b>1,20 €</b>. La gomma costa <b>0,05 €</b>: penna 1,05 € più gomma 0,05 € fa 1,10 €.</p>
- <h3>Come ci è riuscito</h3>
- <p>«10 centesimi» arriva da solo, in un lampo, prima di qualunque conto. È il lavoro del <b>Sistema 1</b>, la parte veloce della mente. Per controllarlo serve il <b>Sistema 2</b>, quella lenta, che però è pigra e spesso si fida.</p>
- <p class="note">Più di metà degli studenti di Harvard, del MIT e di Princeton ha risposto 10 centesimi (Shane Frederick, 2005). Tutte le bancarelle del Professore parlano al Sistema 1.</p>
- <div class="cta"><a class="btn" href="#ruota">Prima bancarella: la Ruota</a></div>`;
-}
-
-/* ---------- 1. LA RUOTA (ancoraggio) ---------- */
-const RQ=[
- {s:'Gandhi',c:n=>`Gandhi è morto prima o dopo aver compiuto <b>${fmt(n)} anni</b>?`,o:['Prima','Dopo'],q:'A che età è morto Gandhi, secondo te?',u:'anni',t:78,a:[9,140],f:'Gandhi è morto nel 1948, a 78 anni.'},
- {s:'La sequoia più alta',c:n=>`La sequoia più alta del mondo è più bassa o più alta di <b>${fmt(n)} metri</b>?`,o:['Più bassa','Più alta'],q:'Quanto è alta, secondo te?',u:'metri',t:116,a:[55,366],f:'Si chiama Hyperion, cresce in California ed è alta circa 116 metri.'},
- {s:'Il Po',c:n=>`Il Po è più corto o più lungo di <b>${fmt(n)} km</b>?`,o:['Più corto','Più lungo'],q:'Quanti chilometri è lungo il Po, secondo te?',u:'km',t:652,a:[95,2400],f:'Il Po è lungo 652 km: è il fiume più lungo d\'Italia.'},
- {s:'La superficie del Sole',c:n=>`La superficie del Sole è più fredda o più calda di <b>${fmt(n)} °C</b>?`,o:['Più fredda','Più calda'],q:'Quanti gradi ci sono sulla superficie del Sole, secondo te?',u:'°C',t:5500,a:[900,40000],f:'La superficie del Sole è a circa 5.500 °C.'}];
-const RL=['Prima di tutto, un numero a caso dal mio Contanumeri. Non c\'entra niente con la domanda, parola di Professore!','Un altro numero a caso. Non farci caso, serve solo a scaldare la macchina.','Tira tu la leva, così vedi che è tutto regolare.','Ultimo giro! Il numero non conta: conta solo la tua risposta.'];
-const R={};
-function reels(n){
- const d=n==null?'':String(n),cells=[];
- for(let i=0;i<5;i++){const ch=d[d.length-5+i];cells.push(`<span class="reel${ch===undefined?' off':''}"${ch===undefined?' aria-hidden="true" data-impeccable-ignore="low-contrast"':''}>${ch===undefined?'0':ch}</span>`)}
- $('#r-reels').innerHTML=cells.join('');
-}
-function rStart(){Object.assign(R,{i:0,hi:shuffle([1,1,0,0]),ans:[],busy:0});$('#r-rev').hidden=true;reels(null);$('#r-u').textContent='';rSpin()}
-const rAnchor=i=>RQ[i].a[R.hi[i]];
-function rSpin(){
- $('#r-card').innerHTML=`<p class="kick">Domanda ${R.i+1} di 4</p>`+prof(RL[R.i])+`<div class="cta"><button class="btn" id="r-go">Tira la leva</button></div>`;
- $('#r-go').onclick=async()=>{
-  $('#r-go').disabled=true;$('#r-u').textContent='';
-  const end=Date.now()+(RM.matches?0:1300);
-  while(Date.now()<end){reels(Math.random()*99999|0);await wait(70)}
-  reels(rAnchor(R.i));$('#r-u').textContent=RQ[R.i].u;rCmp();
- };
-}
-function rCmp(){
- const q=RQ[R.i],n=rAnchor(R.i);
- $('#r-card').innerHTML=`<p class="kick">Domanda ${R.i+1} di 4</p>`+prof('Ecco il numero. Ora rispondi tu:')+`<p class="q">${q.c(n)}</p><div class="opts">${q.o.map(o=>`<button class="btn alt">${o} di ${fmt(n)}</button>`).join('')}</div>`;
- $('#r-card').querySelectorAll('.opts .btn').forEach(b=>b.onclick=rEst);
-}
-function rEst(){
- const q=RQ[R.i];
- $('#r-card').innerHTML=`<p class="kick">Domanda ${R.i+1} di 4</p>`+prof('E adesso la tua stima. Dimentica il mio numero, mi raccomando!')+
- `<form id="r-f" novalidate><label for="r-in">${q.q}</label><div class="row"><input id="r-in" inputmode="numeric" autocomplete="off"><b>${q.u}</b><button class="btn">Conferma</button></div><p class="msg" id="r-msg" aria-live="polite"></p></form>`;
- $('#r-in').focus();
- $('#r-f').onsubmit=e=>{
-  e.preventDefault();const v=num($('#r-in').value);
-  if(!(v>0)){$('#r-msg').textContent='Scrivi un numero più grande di zero.';return}
-  R.ans.push(v);R.i++;
-  if(R.i<4){reels(null);$('#r-u').textContent='';rSpin()}else rRev();
- };
-}
-function rRev(){
- const rows=RQ.map((q,i)=>({q,n:rAnchor(i),hi:R.hi[i],v:R.ans[i],r:Math.log(R.ans[i]/q.t)}));
- const mh=avg(rows.filter(x=>x.hi).map(x=>x.r)),ml=avg(rows.filter(x=>!x.hi).map(x=>x.r)),c=mh-ml>Math.log(1.15);
- mark('ruota',c);
- $('#r-card').innerHTML=prof('Fatto! Guarda qui sotto cosa è successo.')+`<div class="cta"><button class="btn alt" id="r-again">Rigioca</button></div>`;
- $('#r-again').onclick=rStart;
- const box=$('#r-rev');box.hidden=false;
- box.innerHTML=`<div class="top2"><div>${stamp(c)}${prof(c?'Ah-ah! Il mio Contanumeri è truccato: per ogni domanda conosce solo due numeri, uno bassissimo e uno altissimo. E tu ti sei aggrappato a quello che ti ho dato.':'Uffa! Il mio Contanumeri è truccato (per ogni domanda solo due numeri, uno bassissimo e uno altissimo), ma tu non ti sei fatto trascinare. Ci riescono in pochi!')}
- <div class="big2"><div class="hi">Dopo un numero alto, le tue stime rispetto al vero<b>${pct(Math.exp(mh)-1)}</b></div><div class="lo">Dopo un numero basso, le tue stime rispetto al vero<b>${pct(Math.exp(ml)-1)}</b></div></div></div>
- <div><h3>Le tue quattro risposte</h3><p class="kick">La riga nera è il valore vero; la barra è quanto la tua stima si è allontanata.</p><div class="dev">${rows.map(x=>{const w=Math.min(Math.abs(x.r)/Math.log(6),1)*50;return `<div><p><b>${x.q.s}</b>: numero della ruota <span class="${x.hi?'hi-c':'lo-c'}">${fmt(x.n)} (${x.hi?'alto':'basso'})</span>, tu ${fmt(x.v)}, vero ${fmt(x.q.t)} ${x.q.u} → <b>${pct(Math.exp(x.r)-1)}</b></p><div class="trk" role="img" aria-label="${pct(Math.exp(x.r)-1)} rispetto al vero"><i class="${x.hi?'hi':'lo'}" style="left:${x.r>=0?50:50-w}%;width:${Math.max(w,.6)}%"></i></div></div>`}).join('')}</div>
- <p class="kick" style="margin-top:10px">${RQ.map(q=>q.f).join(' ')}</p></div></div>
- <h3 class="sec">Come ci è riuscito</h3>
- <p>Quando non sai una risposta, la mente non parte da zero: parte dal primo numero che ha davanti e si sposta da lì. Ma si ferma troppo presto, ancora vicina al punto di partenza. È l'<b>ancoraggio</b>. Funziona anche quando sai che il numero è a caso, e perfino quando è assurdo: nessuno crede che Gandhi sia morto a 140 anni, eppure quel 140 tira su la risposta. Intanto il numero alto fa venire in mente cose grandi, quello basso cose piccole, e il Sistema 1 le usa senza dirtelo.</p>
- <div class="studies">
-  ${study('La ruota truccata','Tversky e Kahneman, 1974. Una ruota della fortuna si fermava solo su 10 o su 65. Poi chiedevano: quanti paesi dell\'ONU sono africani, in percentuale?',bars([['ruota su 10',25,'lo'],['ruota su 65',45,'hi']],50,'%'))}
-  ${study('La sequoia','Kahneman, Museo Exploratorium di San Francisco. Prima della stima: «la sequoia più alta è più o meno alta di…?»',bars([['dopo 55 m',86,'lo'],['dopo 366 m',257,'hi']],260,' m'))}
-  ${study('Il numero della previdenza','Ariely, Loewenstein e Prelec, 2003. Studenti del MIT scrivevano le ultime due cifre del loro numero di previdenza sociale, poi facevano offerte per vino, cioccolatini e una tastiera. Chi aveva le cifre più alte offriva in genere circa tre volte tanto.')}
-  ${study('I giudici e i dadi','Englich, Mussweiler e Strack, 2006. Giudici esperti tiravano due dadi truccati prima di decidere la pena per una ladra.',bars([['dadi su 3',5,'lo'],['dadi su 9',8,'hi']],8,' mesi'))}
- </div>
- <h3 class="sec">Dove lo incontri</h3>
- <p>Il prezzo barrato «prima 199 €, ora 99 €». La prima cifra sparata in una trattativa. Il cartello «massimo 12 a persona» al supermercato: in un esperimento con le zuppe in scatola la gente ne ha comprate circa il doppio.</p>
- ${defend('Prima di guardare il numero degli altri, scrivi il tuo. E chiediti: <b>per quali motivi quel numero potrebbe essere sbagliato?</b>')}
- <div class="cta"><a class="btn" href="#vetrine">Seconda bancarella: le Vetrine</a></div>`;
-}
-
-/* ---------- 2. LE VETRINE (effetto cornice) ---------- */
-const VI=[
- {k:'bo',t:'c',sh:'Il bosco di Valfonda',cl:'600 alberi in pericolo',x:'Un parassita minaccia i 600 alberi del bosco. Le guardie forestali propongono due piani. Quale scegli?',o:['<b>Piano A</b>: 200 alberi saranno salvati.','<b>Piano B</b>: 1 probabilità su 3 di salvarli tutti e 600, 2 probabilità su 3 di non salvarne nessuno.']},
- {k:'hr',t:'r',sh:'Hamburger della Bottega Rossi',cl:'Carne magra al 75%',x:'Quanto ti sembra sano questo hamburger?'},
- {k:'nl',t:'r',sh:'Spray Nasolibero, per il raffreddore',cl:'Non funziona per 1 persona su 10',x:'Quanto ti fidi di questo spray?'},
- {k:'hv',t:'r',sh:'Hamburger della Bottega Verdi',cl:'Carne con il 25% di grasso',x:'Quanto ti sembra sano questo hamburger?'},
- {k:'rb',t:'r',sh:'Spray Respirabene, per il raffreddore',cl:'Funziona per 9 persone su 10',x:'Quanto ti fidi di questo spray?'},
- {k:'po',t:'c',sh:'Il porto di Capo Vento',cl:'600 barche in pericolo',x:'Una tempesta minaccia le 600 barche del porto. Il capitano propone due piani. Quale scegli?',o:['<b>Piano C</b>: 400 barche affonderanno.','<b>Piano D</b>: 1 probabilità su 3 che non affondi nessuna barca, 2 probabilità su 3 che affondino tutte e 600.']}];
-const VL=['Primo cartello. Dimmi cosa faresti tu.','Un parere sincero, per il giornalino della fiera.','Questo lo vendono alla bancarella qui accanto.','Un altro hamburger, di un\'altra bottega.','Ultimo spray, promesso.','Ultimo cartello: un altro guaio da risolvere.'];
-const V={};
-const VK=Object.fromEntries(VI.map(v=>[v.k,v]));
-function vStart(){Object.assign(V,{i:0,a:{}});$('#v-rev').hidden=true;vShow()}
-function vShow(){
- const it=VI[V.i];
- $('#v-stage').innerHTML=`<div data-impeccable-ignore="nested-cards" class="sign pop"><span class="shop">${it.sh}</span><div class="claim">${it.cl}</div></div>`;
- $('#v-card').innerHTML=`<p class="kick">Cartello ${V.i+1} di 6</p>`+prof(VL[V.i])+`<p class="q">${it.x}</p>`+
- (it.t==='c'?`<div class="opts">${it.o.map((o,j)=>`<button class="btn alt" data-v="${j}">${o}</button>`).join('')}</div>`
- :`<div class="rate">${[1,2,3,4,5].map(j=>`<button class="btn alt" data-v="${j}" aria-label="${j} su 5">${j}</button>`).join('')}</div><div class="ends"><span>per niente</span><span>moltissimo</span></div>`);
- $('#v-card').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{V.a[it.k]=+b.dataset.v;V.i++;V.i<6?vShow():vRev()});
-}
-const st=n=>`<span class="stars" aria-label="${n} su 5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
-function vRev(){
- const a=V.a,plan=(k,j)=>VK[k].o[j].replace(/<\/?b>/g,'').split(':')[0];
- const P=[
-  {c:a.bo!==a.po,eq:'200 salvati su 600 è come 400 persi su 600',l:['bo','po'],ans:[plan('bo',a.bo),plan('po',a.po)],
-   r:a.bo!==a.po?(a.bo===0?'Hai scelto il piano sicuro quando si parlava di alberi <i>salvati</i>, e il rischio quando si parlava di barche che <i>affondano</i>. Sono gli stessi due piani.':'Hai scelto il rischio per gli alberi salvati e la cosa sicura per le barche che affondano: gli stessi piani, scelte opposte.'):'Hai scelto lo stesso tipo di piano tutte e due le volte: coerente!'},
-  {c:a.hr>a.hv,eq:'75% di carne magra vuol dire 25% di grasso',l:['hr','hv'],ans:[st(a.hr),st(a.hv)],
-   r:a.hr>a.hv?'Lo stesso hamburger ti è sembrato più sano detto «magro» che detto «grasso».':'Hai dato ai due hamburger lo stesso voto, o più alto a quello «grasso»: la parola non ti ha spostato.'},
-  {c:a.rb>a.nl,eq:'Funziona per 9 su 10 vuol dire che non funziona per 1 su 10',l:['rb','nl'],ans:[st(a.rb),st(a.nl)],
-   r:a.rb>a.nl?'Ti sei fidato di più dello spray che «funziona» che di quello che «non funziona». Funzionano uguale.':'Ti sei fidato dei due spray allo stesso modo, o di più di quello che «non funziona»: la cornice non ti ha preso.'}];
- const n=P.filter(p=>p.c).length,c=n>0;mark('vetrine',c);
- $('#v-stage').innerHTML=`<div data-impeccable-ignore="nested-cards" class="sign"><span class="shop">Il trucco</span><div class="claim">Stesse cose, parole diverse</div></div>`;
- $('#v-card').innerHTML=prof('Grazie per i pareri! Ora guarda bene i cartelli, due a due.')+`<div class="cta"><button class="btn alt" id="v-again">Rigioca</button></div>`;
- $('#v-again').onclick=vStart;
- const box=$('#v-rev');box.hidden=false;
- box.innerHTML=`<div class="top2"><div>${stamp(c)}${prof(c?`Ti ho fregato ${n===1?'una volta':n+' volte'} su 3! Ti ho mostrato le stesse cose due volte, cambiando solo le parole.`:'Coerente tutte e tre le volte! Ti ho mostrato le stesse cose due volte con parole diverse, e non ci sei cascato. Rarissimo.')}</div>
- <div><h3>I cartelli, due a due</h3><div class="pairs">${P.map(p=>`<div class="pair"><div class="cd"><b>${VK[p.l[0]].cl}</b>${VK[p.l[0]].sh}<br>Tu: ${p.ans[0]}</div><span class="eq" aria-label="uguale">=</span><div class="cd"><b>${VK[p.l[1]].cl}</b>${VK[p.l[1]].sh}<br>Tu: ${p.ans[1]}</div><p class="res"><span class="pill ${p.c?'c':'r'}">${p.c?'Cascato':'Coerente'}</span> ${p.r}</p></div>`).join('')}</div></div></div>
- <h3 class="sec">Come ci è riuscito</h3>
- <p>Ogni coppia diceva esattamente la stessa cosa: cambiava solo la <b>cornice</b>. «Salvati» o «affondano», «magra» o «grasso», «funziona» o «non funziona». Il Sistema 1 sente prima la parola, e solo dopo (forse) il numero. E c'è di più: quando una scelta parla di guadagni preferiamo andare sul sicuro, quando parla di perdite siamo pronti a rischiare pur di evitarle. Una perdita pesa circa il doppio di un guadagno della stessa misura: Kahneman e Tversky la chiamano <b>avversione alle perdite</b>.</p>
- <div class="studies">
-  ${study('La malattia misteriosa','Tversky e Kahneman, 1981. Stesso problema: 600 persone in pericolo. Quanti scelgono il piano sicuro?',bars([['«200 salvati»',72,'lo'],['«400 muoiono»',22,'hi']],100,'%'))}
-  ${study('I medici e l\'operazione','McNeil e altri, 1982. Medici esperti dovevano scegliere tra operazione e radioterapia. Quanti scelgono l\'operazione?',bars([['«90% sopravvive»',84,'lo'],['«10% muore»',50,'hi']],100,'%'))}
-  ${study('La carne','Levin e Gaeth, 1988. La stessa carne macinata, etichettata «magra al 75%» o «25% di grasso», è stata giudicata più buona, più magra e di qualità migliore con la prima etichetta.')}
- </div>
- <h3 class="sec">Dove lo incontri</h3>
- <p>«Senza grassi al 99%», «sconto per chi paga in contanti» invece di «sovrapprezzo con la carta», «solo il 3% di bocciati». Chi scrive il cartello sceglie la cornice, e con la cornice sceglie un po' anche la tua risposta.</p>
- ${defend('Gira la frase al contrario: «75% magra» diventa «25% grasso». <b>Se la tua risposta cambia, a decidere era la cornice, non tu.</b>')}
- <div class="cta"><a class="btn" href="#gru">Terza bancarella: la Gru</a></div>`;
-}
-
-/* ---------- 3. LA GRU (costi irrecuperabili) ---------- */
-const G={};
-const HOME=52,SURE=8,P=1/40;
-const GL=['Uh! Per un pelo!','Era quasi tuo! Hai visto come si avvicina alla buca?','Il drago scivola, ma è sempre più vicino all\'uscita…','Ancora un pochino più a sinistra e cadeva dentro!'];
-const GO=['Con tutto quello che ci hai messo, smettere adesso vorrebbe dire averli sprecati!','Ormai ci sei dentro. Un altro e lo prendi, me lo sento.','Pensa a quanti gettoni hai già investito in quel drago!','Mollare proprio adesso? Dopo tutta questa fatica?','Tanto ormai… uno in più che differenza fa?'];
-const at=(el,x,y,d=900)=>{el.style.transitionDuration=(RM.matches?0:d)+'ms';el.style.transform=`translate(${x}px,${y}px)`};
-function gStart(){
- Object.assign(G,{ph:'set',coins:20,lim:0,spent:0,won:0,dx:200,busy:0,said:0,tix:null});
- $('#g-rev').hidden=true;at($('#dr'),200,224,0);at($('#cl'),HOME,80,0);$('#cl').classList.add('open');
- $('#g-card').innerHTML=prof('Benvenuto alla Gru! Il Drago Gigante è lì che ti aspetta. Ogni tentativo costa solo 1 gettone.')+
- `<p>Hai <b>20 gettoni</b>. Alla bancarella accanto c'è un <b>peluche piccolo sicuro</b>: costa <b>${SURE} gettoni</b>. Sul vetro della gru, in piccolo, c'è scritto: vincita 1 volta su 40.</p>
- <p class="q">Prima di cominciare, decidi: quanti gettoni al massimo vuoi mettere nella gru?</p>
- <div class="limits">${[3,5,8,12].map(n=>`<button class="btn" data-n="${n}">${n}</button>`).join('')}</div>`;
- $('#g-card').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{G.lim=+b.dataset.n;G.ph='play';gPlay(`Deciso: al massimo ${G.lim} gettoni. Forza, tira!`)});
-}
-function gPlay(t){
- const over=G.spent>G.lim;
- $('#g-card').innerHTML=prof(t,'g-bub')+
- `<div class="meter"><div>Gettoni<b>${G.coins}</b></div><div class="${over?'over':''}">Nella gru<b>${G.spent}</b></div><div>Il tuo limite<b>${G.lim}</b></div></div>
- ${G.coins<SURE?`<p class="note">Ora non ti bastano più per il peluche sicuro (${SURE} gettoni).</p>`:''}
- <div class="cta"><button class="btn" id="g-try" ${G.coins<1?'disabled':''}>Tenta! (1 gettone)</button><button class="btn alt" id="g-stop">Basta, smetto</button></div>`;
- $('#g-try').onclick=gTry;$('#g-stop').onclick=gTix;
-}
-async function gTry(){
- if(G.busy||G.coins<1)return;G.busy=1;G.coins--;G.spent++;
- $('#g-try').disabled=$('#g-stop').disabled=true;
- const cl=$('#cl'),dr=$('#dr'),win=Math.random()<P;
- at(cl,G.dx,80);await wait(950);
- at(cl,G.dx,178,700);await wait(750);
- cl.classList.remove('open');await wait(300);
- at(cl,G.dx,90,700);at(dr,G.dx,136,700);await wait(750);
- if(win){
-  at(cl,HOME,90);at(dr,HOME,136);await wait(950);
-  cl.classList.add('open');at(dr,HOME,360,600);await wait(700);
-  G.won=1;G.busy=0;at(cl,HOME,80,300);return gTix();
- }
- const x=92+Math.random()*22;
- at(cl,x,90,800);at(dr,x,136,800);await wait(820);
- cl.classList.add('open');at(dr,x,224,450);G.dx=x;await wait(500);
- at(cl,HOME,80,700);await wait(300);
- let t;
- if(G.coins===0)t='Finiti i gettoni! Che peccato, era proprio lì…';
- else if(G.coins<SURE&&!G.said){G.said=1;t='Ora non ti bastano più per il peluche sicuro… e allora tanto vale continuare, no?'}
- else if(G.spent<G.lim)t=GL[G.spent%GL.length];
- else if(G.spent===G.lim)t=`Ecco, hai messo ${G.lim} gettoni: il tuo limite. Però sarebbe un peccato buttarli via proprio adesso, il drago è vicinissimo!`;
- else t=GO[(G.spent-G.lim-1)%GO.length];
- G.busy=0;gPlay(t);
- if(G.coins===0)setTimeout(gTix,RM.matches?0:1400);
-}
-function gTix(){
- if(G.busy)return;G.ph='tix';
- const pre=G.won?`Noooo! Hai preso il Drago Gigante! Succede una volta su 40…`:G.coins>=SURE?`Hai smesso con ${G.coins} gettoni: abbastanza per il peluche sicuro.`:`Hai smesso con ${G.coins} gettoni: il peluche sicuro ne costava ${SURE}.`;
- $('#g-card').innerHTML=prof(pre+' Prima di andare, un\'ultima domanda per il mio sondaggio.')+
- `<p class="q">Per stasera hai comprato un biglietto da 15 € per la Ruota Panoramica. Poi un amico ti regala un biglietto per le Montagne Russe, che ti piacciono molto di più. Sono alla stessa ora, e nessuno dei due si può rimborsare o rivendere. Dove vai?</p>
- <div class="opts"><button class="btn alt" data-t="ruota">Sulla Ruota Panoramica</button><button class="btn alt" data-t="russe">Sulle Montagne Russe</button></div>`;
- $('#g-card').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{G.tix=b.dataset.t;gRev()});
-}
-function gRev(){
- G.ph='done';
- const over=Math.max(0,G.spent-G.lim),cg=over>0,ct=G.tix==='ruota',c=cg||ct;mark('gru',c);
- $('#g-card').innerHTML=prof('Grazie per aver giocato alla Gru! Qui sotto i conti.')+`<div class="cta"><button class="btn alt" id="g-again">Rigioca</button></div>`;
- $('#g-again').onclick=gStart;
- const dots=Array.from({length:Math.max(G.spent,G.lim)},(_,i)=>`<i class="coin${i>=G.spent?' e':i>=G.lim?' x':''}"></i>`).join('');
- const box=$('#g-rev');box.hidden=false;
- box.innerHTML=`<div class="top2"><div>${stamp(c)}${prof(c?(cg&&ct?'Doppio colpo! Hai superato il tuo limite e hai scelto la serata peggiore. Tutto per non «sprecare» quello che avevi già speso.':cg?'Ti ho fregato! Avevi deciso un limite, poi ti ho sussurrato «ormai» e sei andato oltre.':'Alla gru hai resistito, ma col biglietto ti ho preso: hai scelto la serata peggiore pur di non «sprecare» i 15 €.'):'Niente da fare: limite rispettato e serata migliore. I soldi già spesi non ti comandano!')}</div>
- <div><h3>I tuoi gettoni</h3><p>${cg?`Avevi deciso al massimo <b>${G.lim}</b> gettoni. Ne hai messi <b>${G.spent}</b>: <b class="hi-c">${over} oltre il tuo limite</b>.`:`Avevi deciso al massimo <b>${G.lim}</b> gettoni e ne hai messi <b>${G.spent}</b>. Il Professore non ti ha smosso.`}</p>
- <div class="coins" role="img" aria-label="${G.spent} gettoni messi nella gru, limite ${G.lim}">${dots}</div>
- <div class="leg"><span>entro il limite</span>${over?'<span class="x">oltre il limite</span>':''}${G.spent<G.lim?'<span class="e">risparmiati</span>':''}</div>
- <p style="margin-top:12px">${ct?'E per stasera hai scelto la <b>Ruota Panoramica</b>, che ti piace meno, perché l\'avevi pagata.':'E per stasera hai scelto le <b>Montagne Russe</b>, senza farti frenare dal biglietto pagato. Giusto!'} I 15 € sono spesi in tutte e due le scelte: andare sulla Ruota non te li restituisce, ti fa solo perdere anche la serata migliore.</p></div></div>
- <h3 class="sec">Come ci è riuscito</h3>
- <p>Ogni tentativo aveva la stessa probabilità di vincere: 1 su 40, sempre, il primo gettone come il quindicesimo. Il drago «quasi all'uscita»? Lo lasciavo cadere io lì vicino, ogni volta: una scenetta per farti credere di essere a un passo. Soldi, tempo e fatica già spesi sono <b>costi irrecuperabili</b>: non tornano indietro, qualunque cosa decidi. Eppure pesano, perché smettere vuol dire ammettere di averli sprecati, e la mente odia le perdite. Così si continua, e si perde di più.</p>
- <div class="studies">
-  ${study('Due gite sulla neve','Arkes e Blumer, 1985. Hai pagato 100 $ una gita e 50 $ un\'altra che ti piacerebbe di più; sono lo stesso giorno. Quanti scelgono quella pagata di più?',bars([['la gita più cara',54,'hi'],['quella più bella',46,'lo']],100,'%'))}
-  ${study('L\'abbonamento a teatro','Arkes e Blumer, 1985. A caso, alcuni spettatori hanno avuto l\'abbonamento scontato. Chi l\'aveva pagato a prezzo pieno è andato a più spettacoli, nella prima metà della stagione: per «non sprecare» i soldi.')}
-  ${study('L\'effetto Concorde','Francia e Regno Unito hanno continuato per anni a finanziare l\'aereo supersonico Concorde anche quando era chiaro che non avrebbe mai guadagnato. Da lì il soprannome di questo errore.')}
- </div>
- <h3 class="sec">Dove lo incontri</h3>
- <p>Il film noioso che guardi fino alla fine perché hai pagato il biglietto. Il piatto che finisci anche se sei pieno. Il videogioco in cui hai messo cento ore e che non ti diverte più. Il progetto che tutti sanno essere sbagliato, ma «ormai ci abbiamo speso tanto».</p>
- ${defend('Chiediti: <b>se partissi da zero adesso, con quello che so, comincerei questa cosa?</b> Se la risposta è no, i soldi già spesi non sono un buon motivo per continuare.')}
- <div class="cta"><a class="btn" href="#dolci">Quarta bancarella: i Dolci</a></div>`;
-}
-
-/* ---------- 4. I DOLCI (Dan Ariely: esca, gratis, effetto IKEA) ---------- */
-const DI=[
- {k:'pop',sh:'Il Banco dei Dolci',cl:'Pop-corn caldi',x:'Hai fame. Quale prendi?',o:[['P','Piccolo','3 €'],['M','Medio','6,50 €'],['G','Grande','7 €']]},
- {k:'rm',v:1,cl:'Rana della macchina',x:'Quanti centesimi offri per questa rana? (da 0 a 100)'},
- {k:'c1',sh:'Il Banco dei Dolci',cl:'Cioccolatini',x:'Puoi prenderne uno solo. Quale?',o:[['T','Tartufo fondente','15 cent'],['K','Caramella alla frutta','1 cent']]},
- {k:'bib',sh:'Il Banco dei Dolci',cl:'Bibite fresche',x:'Hai sete. Quale prendi?',o:[['P','Piccola','3 €'],['G','Grande','7 €']]},
- {k:'ry',v:1,f:1,cl:'La tua rana',x:'Quanti centesimi offri per tenerti la tua rana? (da 0 a 100)'},
- {k:'c2',sh:'Il Banco dei Dolci',cl:'Cioccolatini in offerta',x:'Oggi 1 centesimo di sconto su tutto! Puoi prenderne uno solo. Quale?',o:[['T','Tartufo fondente','14 cent'],['K','Caramella alla frutta','GRATIS']]}];
-const DL=['Benvenuto al mio banco! Pop-corn appena fatti, tre misure.','Guarda la mia macchina delle rane di carta: una meraviglia. Fai un\'offerta!','Un cioccolatino? Uno solo, eh.','Con tutto quel sale ti sarà venuta sete.','Adesso te ne faccio piegare una a te. È facile!','Ultimo giro di cioccolatini: oggi faccio lo sconto!'];
-const FOLD=['Piega il foglio a metà','Piega le punte verso l\'alto','Fai le zampe davanti','Fai le zampe dietro','Disegna gli occhi'];
-const FOLDL=['Così, ben dritto!','Con le dita ferme, brava mano.','Sta venendo una rana coi fiocchi!','Manca solo lo sguardo.'];
-const frog=s=>`<svg class="frog pop" viewBox="0 0 200 180" role="img" aria-label="${s<5?`Il foglio verde, piegato ${s} volte su 5`:'Una rana di carta verde'}">`+
- (s===0?'<rect x="45" y="35" width="110" height="110" fill="#3fbf5a" transform="rotate(45 100 90)"/><path d="M22 90 H178" stroke="#1d1412" stroke-width="2" stroke-dasharray="6 6"/>'
- :s===1?'<path d="M22 110 H178 L100 32 Z" fill="#3fbf5a"/>'
- :'<path d="M58 125 H142 L100 45 Z" fill="#3fbf5a"/><path d="M100 45 L78 90 L100 125 Z M100 45 L122 90 L100 125 Z" fill="#2a9c46"/>'+
-  (s>=3?'<path d="M76 80 L46 52 L70 92 Z M124 80 L154 52 L130 92 Z" fill="#3fbf5a"/>':'')+
-  (s>=4?'<path d="M60 122 L30 158 L84 128 Z M140 122 L170 158 L116 128 Z" fill="#2a9c46"/>':'')+
-  (s>=5?'<circle cx="88" cy="70" r="8" fill="#fff"/><circle cx="112" cy="70" r="8" fill="#fff"/><circle cx="89" cy="71" r="3.5" fill="#1d1412"/><circle cx="111" cy="71" r="3.5" fill="#1d1412"/>':''))+'</svg>';
-const D={};
-function dStart(){Object.assign(D,{i:0,f:0,a:{}});$('#d-rev').hidden=true;dShow()}
-function dNext(){D.i++;D.i<DI.length?dShow():dRev()}
-function dShow(){
- const it=DI[D.i],head=`<p class="kick">Tappa ${D.i+1} di ${DI.length}</p>`,folding=it.f&&D.f<5;
- $('#d-stage').innerHTML=it.v?`<figure class="fr">${frog(it.f?D.f:5)}<figcaption>${folding?'Il tuo foglio':it.cl}</figcaption></figure>`
-  :`<div data-impeccable-ignore="nested-cards" class="sign pop"><span class="shop">${it.sh}</span><div class="claim">${it.cl}</div></div>`;
- if(folding){
-  $('#d-card').innerHTML=head+prof(D.f?FOLDL[D.f-1]:DL[D.i])+`<p class="q">Passo ${D.f+1} di 5</p><div class="cta"><button class="btn" id="d-fold">${FOLD[D.f]}</button></div>`;
-  $('#d-fold').onclick=()=>{D.f++;dShow()};$('#d-fold').focus();return;
- }
- if(it.v){
-  $('#d-card').innerHTML=head+prof(it.f?'Che capolavoro! Ora la metto all\'asta. Se vuoi tenerla, fai la tua offerta.':DL[D.i])+
-  `<form id="d-f" novalidate><label for="d-in">${it.x}</label><div class="row"><input id="d-in" inputmode="numeric" autocomplete="off" aria-describedby="d-msg"><b>cent</b><button class="btn">Offri</button></div><p class="msg" id="d-msg" aria-live="polite"></p></form>`;
-  $('#d-in').focus();
-  $('#d-f').onsubmit=e=>{
-   e.preventDefault();const v=num($('#d-in').value);
-   if(!(v>=0)){$('#d-msg').textContent='Scrivi un numero di centesimi, anche 0.';return}
-   if(v>100){$('#d-msg').textContent='Al massimo 100 centesimi: è pur sempre carta!';return}
-   D.a[it.k]=Math.round(v);dNext();
-  };
-  return;
- }
- $('#d-card').innerHTML=head+prof(DL[D.i])+`<p class="q">${it.x}</p><div class="opts">${it.o.map(([v,n,pr])=>`<button class="btn alt" data-v="${v}"><span><b>${n}</b> · ${pr}</span></button>`).join('')}</div>`;
- $('#d-card').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{D.a[it.k]=b.dataset.v;dNext()});
-}
-function dRev(){
- const a=D.a,lab=k=>{const o=DI.find(x=>x.k===k).o.find(o=>o[0]===a[k]);return `${o[1]}, ${o[2]}`};
- const esca=a.pop==='M'||(a.pop==='G'&&a.bib==='P'),zero=a.c1==='T'&&a.c2==='K',ikea=a.ry>=a.rm+10&&a.ry>=a.rm*1.25;
- const P=[
-  {c:esca,l:[['Pop-corn','Piccolo 3 €, Medio 6,50 €, Grande 7 €'],['Bibita','Piccola 3 €, Grande 7 €']],ans:[lab('pop'),lab('bib')],
-   r:a.pop==='M'?'Hai preso proprio l\'esca: il Medio costa solo 50 centesimi meno del Grande. L\'avevo messo lì perché non lo scegliesse nessuno!':esca?'Con il Medio accanto, il Grande ti è sembrato un affare. Senza il Medio, agli stessi prezzi, hai preso la piccola.':'Con o senza il Medio, l\'esca non ti ha spinto verso il Grande.'},
-  {c:zero,l:[['Cioccolatini','Tartufo 15 cent, caramella 1 cent'],['In offerta','Tartufo 14 cent, caramella gratis']],ans:[lab('c1'),lab('c2')],
-   r:zero?'Hai preferito il tartufo finché la caramella costava 1 centesimo. Appena è diventata gratis, hai preso la caramella: eppure il tartufo costava sempre 14 centesimi in più.':'La parola «gratis» non ti ha fatto cambiare scelta.'},
-  {c:ikea,l:[['Rana della macchina','piegata dal Professore'],['La tua rana','piegata da te']],ans:[a.rm+' cent',a.ry+' cent'],
-   r:ikea?`Per la tua rana hai offerto ${a.ry-a.rm} centesimi in più. Sono identiche, le ho disegnate uguali: l'unica differenza è che una l'hai piegata tu.`:'Hai dato alle due rane più o meno lo stesso valore: la fatica non ti ha fatto innamorare della tua.'}];
- const n=P.filter(p=>p.c).length,c=n>0;mark('dolci',c);
- $('#d-stage').innerHTML=`<div data-impeccable-ignore="nested-cards" class="sign"><span class="shop">Il trucco</span><div class="claim">Stessi prezzi, scelte diverse</div></div>`;
- $('#d-card').innerHTML=prof('Grazie per gli acquisti! Ora rimettiamo le tue scelte una accanto all\'altra.')+`<div class="cta"><button class="btn alt" id="d-again">Rigioca</button></div>`;
- $('#d-again').onclick=dStart;
- const box=$('#d-rev');box.hidden=false;
- box.innerHTML=`<div class="top2"><div>${stamp(c)}${prof(c?`Ti ho fregato ${n===1?'una volta':n+' volte'} su 3, e non ho truccato niente: ho solo aggiunto un'esca, scritto «gratis» e ti ho fatto piegare un foglio.`:'Tre su tre, niente da fare! Esca, gratis e fai-da-te non ti hanno smosso. Al supermercato, però, nessuno ti avvisa prima.')}</div>
- <div><h3>Le tue scelte, due a due</h3><div class="pairs">${P.map(p=>`<div class="pair"><div class="cd"><b>${p.l[0][0]}</b>${p.l[0][1]}<br>Tu: ${p.ans[0]}</div><span class="eq" aria-label="confronta">↔</span><div class="cd"><b>${p.l[1][0]}</b>${p.l[1][1]}<br>Tu: ${p.ans[1]}</div><p class="res"><span class="pill ${p.c?'c':'r'}">${p.c?'Cascato':'Coerente'}</span> ${p.r}</p></div>`).join('')}</div></div></div>
- <h3 class="sec">Come ci è riuscito</h3>
- <p>Tre trucchi studiati da <b>Dan Ariely</b>, che ha preso le idee di Kahneman e le ha portate tra i prezzi e le offerte. L'<b>esca</b>: un'opzione che nessuno vuole, messa lì solo per far sembrare un affare quella accanto. Il Medio a 6,50 € non serve a vendere medi: serve a farti pensare «per 50 centesimi in più prendo il Grande». Il <b>potere del gratis</b>: zero non è un prezzo come gli altri. Davanti a «gratis» il Sistema 1 smette di confrontare e vede solo che non c'è niente da perdere: la stessa paura delle perdite delle Vetrine. L'<b>effetto IKEA</b>: quello che costruiamo con le nostre mani ci sembra più bello e vale di più, anche quando è uguale a tutti gli altri.</p>
- <div class="studies">
-  ${study('L\'abbonamento all\'Economist','Ariely, con 100 studenti del MIT. Web 59 $, carta 125 $, carta + web 125 $. Quanti scelgono carta + web? Poi ha tolto l\'esca «solo carta», che non sceglieva nessuno.',bars([['con l\'esca',84,'hi'],['senza esca',32,'lo']],100,'%'))}
-  ${study('Il tartufo e il bacio','Shampanier, Mazar e Ariely, 2007. Un tartufo di cioccolato contro un piccolo bacio, a pochi centesimi. Bastava togliere un centesimo a tutti e due, così che il bacio diventasse gratis, e molti passavano al bacio: anche se la differenza di prezzo restava identica.')}
-  ${study('Le rane di carta','Norton, Mochon e Ariely, 2012. Chi aveva piegato una rana o una gru di carta offriva in media 23 centesimi per tenerla: quasi cinque volte quello che offriva per la stessa rana chi non l\'aveva piegata.')}
- </div>
- <h3 class="sec">Dove lo incontri</h3>
- <p>Il menù del cinema con le tre misure di pop-corn. Il telefono con la memoria «media» che costa quasi come la grande. La spedizione gratis sopra i 30 €, che ti fa aggiungere un oggetto da 8 € pur di non pagarne 4. I mobili da montare, le torte da decorare, i peluche da costruire in negozio.</p>
- <p class="note">L'esca funziona soprattutto quando le offerte sono numeri messi in fila, come in un listino: con prodotti veri da guardare e toccare, altri ricercatori l'hanno trovata molto più debole.</p>
- ${defend('Togli l\'opzione che nessuno sceglierebbe e togli la parola «gratis»: <b>sceglieresti ancora la stessa cosa?</b>')}
- <div class="cta"><a class="btn" href="#svelato">Tutti i trucchi, svelati</a></div>`;
-}
-
-/* ---------- SVELATO ---------- */
-function svelato(){
- const ks=['biglietto','ruota','vetrine','gru','dolci'],done=ks.filter(k=>S.res[k]),n=done.filter(k=>S.res[k]==='c').length;
- $('#sv-h').textContent=done.length?`Ti ha fregato ${n} ${n===1?'volta':'volte'} su ${done.length}`:'Il tuo tabellone';
- $('#sv-tally').innerHTML=ks.map(k=>`<div class="tl-row"><span><b>${NAMES[k][0]}</b><br>${NAMES[k][1]}</span>${S.res[k]?badge(k):`<a class="btn alt" href="#${k==='biglietto'?'inizio':k}">Gioca</a>`}</div>`).join('')+
- (done.length===ks.length?`<p class="note">${n>=3?'Benvenuto nel club: ci cascano quasi tutti, anche gli scienziati che studiano questi trucchi. Kahneman diceva di non essere diventato molto più bravo a evitarli: ma li riconosceva, e questo basta per fermarsi a pensare.':n?'Qualche trucco ti ha preso, qualcuno no. Ora li conosci tutti: la prossima volta che li vedi in un negozio o in una pubblicità, avrai un attimo di vantaggio.':'Hai resistito a tutto! Ma attenzione: qui sapevi di essere in un gioco di trucchi. Nella vita nessuno te lo dice prima.'}</p>`:'');
-}
-$('#reset').onclick=()=>{S={res:{}};save();R.i=V.i=G.ph=D.i=undefined;$('#t-rev').hidden=true;$('#t-in').value='';location.hash='inizio';route()};
-
-/* avvio: ripristina lo stato salvato */
-function boot(d){
- if(d&&d.S)S=d.S;else{try{S=JSON.parse(localStorage.getItem('bias1'))||{}}catch(e){S={}}}
- S.res=S.res||{};
- if(S.res.biglietto&&S.tk!=null){$('#t-in').value=fmt(S.tk);tkRev()}
- route();
-}
-addEventListener('hashchange',route);
-window.claude?.hot?.snapshot?.(()=>({S}));
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
-}
 </script>
+<script src="gioco.js"></script>
 </body>
 </html>
