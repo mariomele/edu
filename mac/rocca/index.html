@@ -137,7 +137,7 @@ function reset(l=0,keep){
     if(('SL'+POTION).includes(ch)||KIND[ch])T[r][c]='_';}));
   if(l)lia.sword=true;if(keep)lia.hp=lia.max=old.max;else{startT=time;elapsed=0;full=l===0;from=l;}cut=null;
   if(l>reached){reached=l;savePref();}
-  room=-1;over=false;deadT=0;msg=null;alertBox=null;if(menus)menus=MENUS();
+  rStep=0;rNext=0;room=-1;over=false;deadT=0;msg=null;alertBox=null;if(menus)menus=MENUS();
 }
 function mkLia(c,r){return{x:c*CW+CW/2,y:floorY(r),r,dir:1,fd:1,v:0,inv:0,rip:0,st:'stand',t:0,vx:0,vy:0,hp:3,max:3,sword:false,ph:0,pose:{...POSE.stand},sr:r,cp:null,fx:{}};}
 // duelli sempre più difficili. Per livello: vite, parate, secondi fra un attacco e l'altro, secondi in cui alza la lama, doppio colpo, finta, risposta dopo una parata
@@ -663,7 +663,7 @@ function swing(a,b){const dx=b.x-a.x,ok=Math.sign(dx)===a.dir&&Math.abs(dx)<76&&
     return;}
   SFX.hit();sparkAt(b.x-a.dir*6,b.y-44);stop=.05;
   if(b===lia){hurt(lia,1,'sword');if(lia.st!=='dead')setSt(lia,'hurt');}
-  else{b.hp-=a===lia&&fx('A')?2:1;b.think=.35;setSt(b,b.hp>0?'hurt':'dead');if(b.hp<=0){b.alive=false;SFX.die(.6);if(b.cap)SFX.gate();}}}
+  else{b.hp-=a===lia&&fx('A')?2:1;b.think=.35;setSt(b,b.hp>0?'hurt':'dead');if(b.hp<=0){b.alive=false;SFX.die(.6);if(b!==lia)SFX.beat();if(b.cap)SFX.gate();}}}
 function updGuard(q,dt){q.t+=dt;turn(q,dt);
   if(!q.alive){ease(q.pose,POSE.dead,Math.min(1,dt*7));return;}
   const same=!fx('I')&&lia.r===q.r&&Math.floor(lia.x/RW)===Math.floor(q.x/RW)&&lia.st!=='dead'&&lia.st!=='gone'&&onGround(lia),dx=lia.x-q.x,d=Math.abs(dx);let tp=POSE.eng;
@@ -686,7 +686,7 @@ function updGuard(q,dt){q.t+=dt;turn(q,dt);
 function walkSafe(q,dx){const nx=q.x+dx+Math.sign(dx)*12;if(!isFloor(tile(cellX(nx),q.r))||'^XJ'.includes(tile(cellX(nx),q.r)))return false;return walkX(q,dx);}
 function updWorld(dt){
   for(const q of regrow)if((q.t-=dt)<=0)items[q.k]=q.w;regrow=regrow.filter(q=>q.t>0);
-  for(const k in gates){const gt=gates[k];if(gt.timer>0){gt.timer-=dt;gt.o=Math.min(1,gt.o+dt*1.4);if(gt.timer<=0)SFX.gate();}else gt.o=Math.max(0,gt.o-dt*.9);}
+  for(const k in gates){const gt=gates[k];if(gt.timer>0){gt.timer-=dt;gt.o=Math.min(1,gt.o+dt*1.4);if(gt.timer<=0)SFX.shut();}else gt.o=Math.max(0,gt.o-dt*.9);}
   for(const k in loose){const l=loose[k];if(l.t<=0)continue;l.t-=dt;if(l.t<=0){const[c,r]=k.split(',').map(Number);T[r][c]='.';SFX.crumble();
     parts.push({rock:1,x:(c+.5)*CW,y:floorY(r)+4,vy:0,s:12,r:0,row:r,c});}}
   for(const p of parts){p.vy+=G*(p.g??1)*dt;p.y+=p.vy*dt;p.life=(p.life??.5)-(p.rock?0:dt);if(p.vx)p.x+=p.vx*dt;
@@ -710,9 +710,10 @@ function step(dt){
   const r=Math.min(4,Math.max(0,Math.floor(lia.x/RW)));
   if(r!==room){room=r;lia.fresh=true;const h=t('hints')[lvl][r];if(r===0&&!msg){say(t('levels')[lvl],2.2);msg.next={t:h,life:5};}else say(h,5);}
   if((!lia.cp||lia.fresh)&&onGround(lia)&&lia.st!=='dead'){lia.fresh=false;lia.cp={x:lia.x,r:lia.r,dir:lia.dir};}
-  shk-=dt;const ds=fx('T')?dt*.35:dt;wt+=ds; // la pozione dell'orologio rallenta tutto tranne Shahrzad
+  shk-=dt;const ds=fx('T')?dt*.35:dt;for(let c=room*10;c<room*10+10;c++)for(let y=0;y<NR;y++){const h=T[y][c],j=h==='J';if(h!=='X'&&!j)continue;const p=j?wt/2.8+c*.41:wt/2.3+c*.37,v=Math.max(.15,1-Math.abs(lia.x-(c+.5)*CW)/330);if(Math.floor(p+ds/(j?2.8:2.3))>Math.floor(p))j?SFX.fire(v*.5):SFX.chop(v);}
+  wt+=ds; // la pozione dell'orologio rallenta tutto tranne Shahrzad
   if(fx('A')&&foeNear()&&Math.random()<dt*20)parts.push({x:lia.x+lia.dir*(20+Math.random()*24),y:lia.y-44-Math.random()*8,vx:0,vy:-30,g:-.1,life:.35,col:'k|#ff7a1f'});
-  updLia(dt);for(const q of guards)updGuard(q,ds);updWorld(ds);
+  updLia(dt);const fo=foeNear();if(fo&&!fo.met){fo.met=true;SFX.foe();}for(const q of guards)updGuard(q,ds);updWorld(ds);
   if(!lia.sword&&!msg&&guards.some(q=>q.alive&&q.r===lia.r&&Math.abs(lia.x-q.x)<200&&Math.floor(q.x/RW)===room))say(t('nosword'));
   if(msg&&(msg.life-=dt)<=0)msg=msg.next||null;
   if(lia.st==='dead'&&(deadT-=dt)<=0&&!alertBox)alertBox={lines:['Ey vay!',t('died')[lia.why]||''],btn:t('again'),fn:respawn};
@@ -759,22 +760,43 @@ let AC;
 // il telefono sblocca l'audio solo quando il dito si alza
 for(const e of['pointerup','touchend'])addEventListener(e,()=>ac());
 const ac=()=>{if(!sound)return null;try{AC=AC||new AudioContext();if(AC.state!=='running')AC.resume();return AC;}catch(e){return null;}};
+// tutto passa da qui: un po' d'eco, come in un corridoio di pietra
+function bus(A){if(A.bus)return A.bus;const i=A.createGain(),c=A.createConvolver(),w=A.createGain(),n=A.sampleRate*1.3|0,b=A.createBuffer(2,n,A.sampleRate);
+  for(let k=0;k<2;k++){const d=b.getChannelData(k);let l=0;for(let x=0;x<n;x++){l+=(Math.random()*2-1-l)*.35;d[x]=l*Math.exp(-x/n*6);}}
+  c.buffer=b;w.gain.value=.3;i.gain.value=1.7;i.connect(A.destination);i.connect(c).connect(w).connect(A.destination);return A.bus=i;}
 function osc(f,d,type='square',vol=.05,f2,dl=0){const A=ac();if(!A)return;const t0=A.currentTime+dl,o=A.createOscillator(),gn=A.createGain();
   o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);gn.gain.setValueAtTime(vol,t0);gn.gain.exponentialRampToValueAtTime(.0001,t0+d);
-  o.connect(gn).connect(A.destination);o.start(t0);o.stop(t0+d+.02);}
-function nz(d,vol,f=2000,dl=0){const A=ac();if(!A)return;const t0=A.currentTime+dl,n=A.sampleRate*d|0,b=A.createBuffer(1,n,A.sampleRate),c=b.getChannelData(0);
-  for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const s=A.createBufferSource(),fl=A.createBiquadFilter(),gn=A.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;
-  gn.gain.setValueAtTime(vol,t0);gn.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(fl).connect(gn).connect(A.destination);s.start(t0);}
-const SFX={click:()=>osc(1200,.03,'square',.03),step:c=>nz(.03,c?.03:.06,c?1500:900),jump:(k=1)=>nz(.12,.06*k,1800),bump:()=>osc(120,.08,'square',.05,60),
-  land:n=>{nz(.1+n*.05,.1+n*.06,400);if(n>=2)osc(90,.2,'square',.06,40);},perfect:()=>{osc(1320,.35,'triangle',.07,1980);osc(2640,.5,'sine',.04,0,.05);},clang:()=>{osc(1900,.18,'square',.05,1700);osc(2600,.12,'triangle',.05);nz(.05,.12,5000);},
-  hit:()=>{nz(.08,.18,700);osc(200,.12,'sawtooth',.06,80);},swish:(k=1)=>nz(.09,.05*k,3500),ouch:()=>osc(500,.15,'square',.05,250),
-  die:(k=1)=>{osc(400,.6,'square',.06*k,60);nz(.3,.1*k,300,.1);},spike:()=>{osc(2400,.06,'square',.05);nz(.2,.15,1200);},
-  gate:()=>{for(let i=0;i<6;i++)nz(.03,.06,2500,i*.05);},crumble:()=>{nz(.35,.15,500);osc(70,.3,'square',.05,40);},
-  fire:()=>{nz(.4,.16,600);osc(160,.35,'sawtooth',.05,70);},
-  cork:()=>osc(500,.05,'sine',.12,1300),glug:()=>osc(260+Math.random()*80,.09,'sine',.11,520),
-  potion:w=>{ // una firma diversa per ogni pozione
-    ({H:[660,880,1320],B:[523,659,784,1047,1319],F:[880,1175,1568,1976],V:[330,311,233,165],R:[880,440,880,440],A:[220,330,440,660],I:[1319,988,740,554],T:[784,740,698,659]})[w].forEach((f,i)=>osc(f,.14,w==='V'||w==='A'?'sawtooth':'triangle',w==='V'||w==='A'?.03:.05,0,i*(w==='T'?.18:.08)));},
-  pick:()=>[660,880,1320].forEach((f,i)=>osc(f,.1,'square',.04,0,i*.08)),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>osc(f,.18,'square',.045,0,i*.13))};
+  o.connect(gn).connect(bus(A));o.start(t0);o.stop(t0+d+.02);}
+// rumore a bassa frequenza di campionamento (circa 8 kHz), granuloso come le voci campionate di allora
+function nz(d,vol,f=2000,dl=0,q=1,f2){const A=ac();if(!A)return;const t0=A.currentTime+dl,n=A.sampleRate*d|0,h=Math.round(A.sampleRate/8000),b=A.createBuffer(1,n,A.sampleRate),c=b.getChannelData(0);
+  for(let i=0,v=0;i<n;i++){if(i%h===0)v=Math.round((Math.random()*2-1)*16)/16;c[i]=v;}const s=A.createBufferSource(),fl=A.createBiquadFilter(),gn=A.createGain();s.buffer=b;fl.type='bandpass';fl.Q.value=q;fl.frequency.setValueAtTime(f,t0);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t0+d);
+  gn.gain.setValueAtTime(vol,t0);gn.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(fl).connect(gn).connect(bus(A));s.start(t0);}
+// voce FM a due operatori, come le schede sonore di fine anni '80. ra: rapporto del modulatore, ix: quanto è brillante, at: attacco
+function fm(f,d,vol,dl=0,ra=1,ix=2,at=.005){const A=ac();if(!A)return;const t0=A.currentTime+dl,o=A.createOscillator(),m=A.createOscillator(),mg=A.createGain(),gn=A.createGain();
+  o.frequency.value=f;m.frequency.value=f*ra;mg.gain.setValueAtTime(f*ra*ix,t0);mg.gain.exponentialRampToValueAtTime(f*ra*ix*.08+.01,t0+d);gn.gain.setValueAtTime(.0001,t0);gn.gain.exponentialRampToValueAtTime(vol,t0+at);gn.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  m.connect(mg).connect(o.frequency);o.connect(gn).connect(bus(A));o.start(t0);m.start(t0);o.stop(t0+d+.02);m.stop(t0+d+.02);}
+const oud=(f,d,v,dl=0)=>{fm(f,d,v,dl,2,1.6);fm(f*1.004,d*.7,v*.4,dl,3,.8);},ney=(f,d,v,dl=0)=>fm(f,d,v,dl,1,1.1,.06);
+const deg=m=>SC[m%12]+12*Math.floor(m/12);
+// stacco: gradi della scala uno dopo l'altro, l'ultimo resta lungo
+const riff=(ds,e,v=.09,voice=oud,root=0)=>ds.forEach((m,i)=>{if(m===null)return;const l=i===ds.length-1;voice(MN(root+deg(m)),l?1.5:e*2.2,v,i*e);if(l)fm(MN(root+deg(m)-12),1.7,v*.7,i*e,1,1.4);});
+const steel=(v,k=1)=>{for(const[f,d]of[[1730,.5],[2610,.38],[3890,.27],[5230,.16]])fm(f*k*(.985+Math.random()*.03),d,v*(f<2000?1:.6),0,1.41,.9,.001);nz(.035,v*3,4200,0,.8);};
+const SFX={click:()=>osc(1200,.03,'square',.03),
+  step:c=>{const k=.9+Math.random()*.25;nz(.028,c?.10:.24,(c?1500:850)*k,0,1.4);nz(.05,c?.03:.10,300*k,.012,1);}, // tacco e poi pianta sulla pietra
+  jump:(k=1)=>nz(.16,.22*k,700,0,1.2,2200),bump:()=>{nz(.09,.35,260,0,1);osc(110,.1,'sine',.12,55);},
+  land:n=>{nz(.07,.28+n*.12,420,0,1);nz(.06,.10,1100,.05,1);osc(105,.16,'sine',.10+n*.07,42);if(n>=2)nz(.3,.14,180,.03,1);},
+  perfect:()=>{steel(.05,1.12);ney(MN(deg(7)+24),.7,.05,.03);ney(MN(deg(9)+24),.9,.05,.12);},clang:()=>steel(.055,.94+Math.random()*.14),
+  hit:()=>{nz(.1,.5,620,0,1,240);osc(170,.14,'sine',.14,60);},swish:(k=1)=>nz(.13,.4*k,1100,0,2.4,4200),ouch:()=>{nz(.16,.5,720,0,5,420);osc(310,.16,'sawtooth',.07,170);},
+  die:(k=1)=>{nz(.2,.4*k,500,0,1,160);osc(120,.35,'sine',.18*k,38);nz(.12,.3*k,320,.34,1);if(k===1)riff([7,5,4,null,1,0],.2,.09,ney,-12);},
+  spike:()=>{fm(2900,.22,.07,0,1.7,1.5,.001);nz(.09,.3,3300,0,2);nz(.16,.35,520,.05,1,200);},
+  gate:()=>{for(let i=0;i<9;i++){nz(.03,.20,1500+i%2*500,i*.075,2);fm(340+i%2*60,.05,.05,i*.075,2.7,2,.001);}nz(.12,.3,240,.7,1);}, // la ruota dentata che tira su la grata
+  shut:()=>{for(let i=0;i<8;i++)nz(.03,.09,1300+i%2*400,i*.12,2);nz(.14,.45,260,1.05,1);fm(210,.35,.09,1.05,2.3,2.4,.001);},
+  chop:v=>{nz(.05,.30*v,2600,0,1.6);fm(820,.28,.06*v,.02,1.73,1.8,.001);osc(95,.1,'sine',.12*v,50,.02);},
+  crumble:()=>{for(let i=0;i<5;i++)nz(.04,.16,700+Math.random()*700,i*.045,1.5);nz(.4,.32,340,.2,1,120);osc(75,.3,'sine',.14,36,.22);},
+  fire:(v=1)=>{nz(.55,.3*v,420,0,.7,900);nz(.4,.1*v,1800,.05,1);},
+  cork:()=>{osc(480,.05,'sine',.16,1250);nz(.03,.1,1400,0,2);},glug:()=>osc(230+Math.random()*90,.1,'sine',.15,480),
+  potion:w=>riff({H:[4,5,7],B:[0,4,7,9,12],F:[7,9,10,12],V:[5,4,1,0],R:[7,0,7,0],A:[0,1,4,7],I:[12,10,8,5],T:[7,5,7,5]}[w],w==='T'?.2:.11,.07,w==='V'?ney:oud,w==='V'?-12:12),
+  pick:()=>riff([0,4,5,7,8,7],.13,.10),foe:()=>{riff([1,0],.2,.09,ney,-12);osc(70,.3,'sine',.2,42);osc(70,.4,'sine',.2,40,.2);},
+  beat:()=>riff([7,8,10,12],.1,.08,oud,0),win:()=>riff([0,4,7,null,5,7,8,7,null,12],.15,.10)};
 
 // ===== Input =====
 const KEYMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ShiftLeft:'step',ShiftRight:'step',Space:'hit',KeyZ:'hit',KeyX:'hit',Enter:'hit'};
@@ -821,13 +843,11 @@ TUNES.splice(4,0,
  [[0,null,0,4,null,4,5,null],[7,null,null,null,7,null,8,null],[10,null,8,null,7,null,5,null],[4,null,null,null,1,null,null,null],
   [0,null,0,5,null,5,7,null],[8,null,10,null,12,null,null,null],[10,8,7,null,5,null,4,null],[1,null,null,null,0,null,null,null]]);
 let rNext=0,rStep=0;
-function score(){const A=music&&AC&&sound?AC:null;if(!A||over){rNext=0;return;}
-  const duel=['eng','adv','strike','parry','blocked','clash','hurt'].includes(lia.st),e=duel?.16:.26;if(rNext<A.currentTime)rNext=A.currentTime+.05;
-  while(rNext<A.currentTime+.3){const bar=Math.floor(rStep/8)%8,i=rStep%8,dl=rNext-A.currentTime;
-    if(i===0)osc(MN(ROOT[lvl]-12),e*8,'triangle',.05,0,dl),osc(MN(ROOT[lvl]-5),e*8,'triangle',.025,0,dl); // bordone
-    const m=TUNES[lvl][bar][i];if(m!==null&&!(duel&&i%2))osc(MN(ROOT[lvl]+SC[m%12]+12*Math.floor(m/12)),e*(duel?1.1:1.8),duel?'square':'triangle',duel?.02:.035,0,dl);
-    if(duel){if(i%4===0)osc(90,.12,'sine',.12,45,dl);if(i%4===2||i===7)nz(.05,.05,1200,dl);}
-    else if(i===4)nz(.04,.025,900,dl);
+function score(){const A=music&&AC&&sound?AC:null;if(!A||over){rNext=0;rStep=0;return;}
+  const duel=!cut&&!!foeNear(),e=duel?.4:.24;if(rNext<A.currentTime)rNext=A.currentTime+.05;
+  while(rNext<A.currentTime+.3){const dl=rNext-A.currentTime,n=rStep%(cut?64:176),i=rStep%8,bar=(Math.floor(n/8)+(cut?0:Math.floor(rStep/176)%2*4))%8,rt=ROOT[lvl];
+    if(duel){osc(78,.2,'sine',rStep%2?.10:.17,44,dl);rStep=rStep%2+152;} // cuore e tamburo; dopo il duello, silenzio e poi una frase nuova
+    else if(n<32||cut){if(i===0)fm(MN(rt-12),e*8,.045,dl,1,.9,.03);const m=TUNES[lvl][bar][i];if(m!==null){oud(MN(rt+deg(m)),e*3,.065,dl);if(i===0)ney(MN(rt+deg(m)-12),e*5,.03,dl);}if(i===4)nz(.05,.05,420,dl,1);}
     rNext+=e;rStep++;}}
 function tick(dt){score();time+=dt;if(!alertBox&&open<0&&!cut)step(dt);else if(cut&&!alertBox&&open<0){startT+=dt;stepCut(dt);}else{pressed={};if(!over)startT+=dt;}}
 function frame(ts){const dt=Math.max(0,Math.min(.04,(ts-lastT)/1000||0));lastT=ts;tick(dt);scene();ui();colour?soft(g):crush();requestAnimationFrame(frame);}
