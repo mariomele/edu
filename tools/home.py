@@ -242,76 +242,115 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('candor', 'Turn on your camera and answer the questions. Candor watches what changes in your face.')])}
 
 # two descriptions for each game: the hook everyone sees and, behind the button, the one for the parent (subject, then what is learned and why)
-TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', su='Ogni gioco parte da un’idea vera: un esperimento, una scoperta, un libro. Le proporzioni fra gioco e teoria sono una stima indicativa.', G={
-   'elementi': ('Costruisci una molecola, accendi una stella e falla esplodere. I 118 elementi ti aspettano, tutti con gli occhi.', 'Chimica e fisica', 'La tavola periodica si esplora per famiglia, temperatura e anno di scoperta. Poi si montano molecole, si guardano atomi in 3D, si fondono nuclei e si dirige una centrale per un giorno. A scuola i simboli saranno già volti conosciuti.'),
-   'particelle': ('Diciassette creature invisibili e quattro giganti che reggono il mondo. Riesci a trovarli tutti?', 'Fisica delle particelle', 'Ventidue tappe, ognuna con un gioco diverso, sulle 17 particelle del Modello Standard e le quattro forze. Nelle pagine da leggere ci sono il CERN e il Big Bang. Si capisce di che cosa è fatta la materia e come si studia ciò che nessuno può vedere.'),
-   'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?', 'Storia della scrittura', 'Ogni lettera si trasforma in 3D, dagli Egizi a oggi. Otto giochi fanno ricalcare i segni antichi, metterli in fila e decifrare un messaggio segreto. Si scopre che l’alfabeto è un’invenzione passata da un popolo all’altro.'),
-   'bias': ('Quattro bancarelle truccate e un Professore molto furbo. Scommetti che ci caschi?', 'Come sbaglia il pensiero', 'Prima si cade nel trucco, poi si rivedono le proprie risposte e si scopre perché: un numero a caso che sposta le stime, i gettoni già spesi che spingono a continuare. Dagli studi di Kahneman, Tversky e Ariely. Aiuta a fermarsi prima di decidere.'),
-   'ariely': ('Sei piani, sei trucchi e una gazza che vende di tutto. Riesci a uscire senza farti fregare?', 'Comprare con la testa', 'Offerte esca, «gratis», prezzi alti che sembrano qualità: ogni piano fa provare un trucco, poi mostra le scelte fatte e gli studi da cui viene, dicendo anche quali sono stati ritirati. Utile quando arrivano la paghetta e i primi acquisti online.'),
-   'linguaggio': ('Un pappagallo dirige un giornale e ti ha assunto. Cambia una parola sola e la notizia diventa un’altra!', 'Leggere con spirito critico', 'Cinque pagine di giornale, ognuna con un trucco: una parola che cambia il ricordo di un incidente, una frase ripetuta che sembra più vera. Sono esperimenti famosi, come quello di Loftus e Palmer. Si impara a leggere titoli e notizie senza farsi guidare.'),
-   'troll': ('I troll si nascondono nei commenti. Scopri i loro trucchi, riempi l’album e sfida il Trollone!', 'Discutere bene', 'Diciannove fallacie, cioè ragionamenti che sembrano giusti e non lo sono, come attaccare la persona invece dell’idea. Si impara a trovarle, a dare loro un nome e a rispondere con calma. Ci sono anche commenti onesti, per non vedere trucchi ovunque.'),
-   'mathgames': ('L’hotel infinito è pieno. C’è posto anche per te? Scoprilo, poi sfida un amico o il computer.', 'Logica e probabilità', 'Tredici giochi di strategia, in due o contro il computer, abituano a pensare alla mossa dopo. Altri sei, da soli, mostrano dove l’intuito sbaglia: grafici bugiardi, coincidenze, numeri che raddoppiano, messaggi cifrati. Ogni gioco spiega dov’è la matematica.'),
-   'nash': ('Condividi o arraffi? Attento: anche l’altro sta pensando a che cosa farai tu.', 'Teoria dei giochi', 'Quattro livelli: i rigori, il dilemma del prigioniero, la caccia agli equilibri e un torneo contro cinque caratteri segreti. Si capisce che la scelta migliore dipende anche dagli altri e che, con chi si incontra di nuovo, collaborare conviene.'),
-   'cipolla': ('C’è chi aiuta, chi frega e chi combina pasticci. Sai riconoscerli prima che rovinino il villaggio?', 'Pensare alle conseguenze', 'Per ogni storia due domande: chi la fa ci guadagna o ci perde? E gli altri? Poi lo specchio le rivolge a chi gioca, e nel villaggio si vede l’effetto delle azioni su tutti. Dal saggio di Carlo M. Cipolla. Si giudicano le azioni, mai le persone.'),
-   'bit': ('Dai a un robot un solo compito: calzini, biscotti, quello che vuoi. E se poi non si ferma più?', 'Intelligenza artificiale', 'Nasce da un esperimento mentale del filosofo Nick Bostrom: una macchina bravissima, un solo obiettivo e nessuno che dica basta. Si gestiscono prezzi e scorte, e un quaderno raccoglie le idee incontrate. Alla fine resta la domanda: che cosa chiedere a una macchina?'),
-   'candor': ('Candor vede quanto cambiano il tuo viso e la tua voce. Ma sa se dici la verità? E tu?', 'Non fidarsi troppo delle macchine', 'Domande facili, poi difficili: la fotocamera misura quanto cambiano viso, voce e parole. Su «bugia o verità», però, la risposta è sempre «non si può dire». Si capisce che misurare non è sapere. Le riprese restano sul dispositivo. Meglio usarlo insieme.'),
-   'mac': ('Scacchi che si picchiano, dodici strani sfidanti al bar e una fuga a colpi di spada.', 'Strategia e vecchi computer', 'Gli scacchi hanno le regole vere e tre livelli, e allenano a prevedere le mosse. L’air hockey e la fuga chiedono riflessi e tempismo. È lo svago della collana, e mostra com’erano i giochi di fine anni ’80, fatti solo di punti neri e bianchi.')}),
- 'en': dict(grandi='For parents: what they learn', su='Every game starts from a real idea: an experiment, a discovery, a book. The balance of play and theory is a rough estimate.', G={
-   'elementi': ('Build a molecule, light a star and make it explode. All 118 elements are waiting, and they all have eyes.', 'Chemistry and physics', 'Kids explore the periodic table by family, temperature and year of discovery. Then they build molecules, look at atoms in 3D, fuse nuclei and run a power plant for a day. Later, at school, the symbols are already familiar faces.'),
-   'particelle': ('Seventeen invisible creatures and four giants that hold up the world. Can you find them all?', 'Particle physics', 'Twenty-two stops, each with a different game, about the 17 particles of the Standard Model and the four forces. The reading pages cover CERN and the Big Bang. Kids learn what matter is made of and how we study what nobody can see.'),
-   'alphabet': ('The A was once an ox head. What about the first letter of your name?', 'The history of writing', 'Each letter changes shape in 3D, from Egypt to today. In eight games kids trace ancient signs, put them in order and decipher a secret message. They find out that the alphabet is an invention handed from one people to another.'),
-   'bias': ('Four rigged booths and a very sly Professor. Bet you will fall for it?', 'How thinking goes wrong', 'First you fall for the trick, then you look back at your answers and see why: a random number that shifts your guess, tokens already spent that push you on. From the work of Kahneman, Tversky and Ariely. It helps you stop before you decide.'),
-   'ariely': ('Six floors, six tricks and a magpie who sells everything. Can you get out without being fooled?', 'Shopping with a clear head', 'Decoy offers, “free”, high prices that look like quality: each floor lets you try a trick, then shows your choices and the studies behind it, and says which ones were retracted. Useful when pocket money and the first online purchases arrive.'),
-   'linguaggio': ('A parrot runs a newspaper and has hired you. Change just one word and the story becomes another!', 'Critical reading', 'Five newspaper pages, each with a trick: a word that changes the memory of a crash, a repeated sentence that feels more true. They are famous experiments, like Loftus and Palmer’s. Kids learn to read headlines and news without being steered.'),
-   'troll': ('Trolls are hiding in the comments. Spot their tricks, fill the album and face the Megatroll!', 'Arguing well', 'Nineteen fallacies: reasoning that looks right and is not, like attacking the person instead of the idea. Kids learn to spot them, name them and answer calmly. Some comments are honest, so they don’t see tricks everywhere.'),
-   'mathgames': ('The infinite hotel is full. Is there room for you too? Find out, then challenge a friend or the computer.', 'Logic and probability', 'Thirteen strategy games, for two or against the computer, train kids to think one move ahead. Six more, to play alone, show where intuition fails: lying charts, coincidences, numbers that double, secret codes. Each game explains where the maths is.'),
-   'nash': ('Share or grab? Careful: the other player is wondering what you will do.', 'Game theory', 'Four levels: penalties, the prisoner’s dilemma, a hunt for equilibria and a tournament against five secret characters. Kids see that the best choice also depends on others and that, with people you meet again, cooperating pays.'),
-   'cipolla': ('Some people help, some cheat, some just make a mess. Can you spot them before they ruin the village?', 'Thinking about consequences', 'Two questions for every story: does the person who acts gain or lose? And the others? Then the mirror asks the player, and the village shows how each action affects everyone. From Carlo M. Cipolla’s essay. We judge actions, never people.'),
-   'bit': ('Give a robot a single job: socks, cookies, whatever you like. What if it never stops?', 'Artificial intelligence', 'It comes from a thought experiment by the philosopher Nick Bostrom: a brilliant machine, a single goal and nobody to say stop. Kids manage prices and stock, and a notebook collects the ideas they meet. The question stays: what should we ask of a machine?'),
-   'candor': ('Candor sees how much your face and voice change. But does it know if you are telling the truth? Do you?', 'Not trusting machines too much', 'Easy questions, then hard ones: the camera measures how much face, voice and words change. On “lie or truth”, though, the answer is always “inconclusive”. Kids learn that measuring is not knowing. The recording stays on the device. Best used together.'),
-   'mac': ('Chess pieces that punch, twelve odd challengers at the bar and a sword-fighting escape.', 'Strategy and old computers', 'The chess follows the real rules, has three levels and trains kids to plan ahead. The air hockey and the escape need reflexes and timing. This is the light-hearted one, and it shows what games looked like in the late ’80s, made only of black and white dots.')})}
+TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori dicono che cosa si allena:', colori=('sapere', 'pensare', 'agire'), su='Ogni gioco parte da un’idea vera: un esperimento, una scoperta, un libro. Ogni scheda si chiude con una domanda per parlarne insieme.', G={
+   'elementi': ('Costruisci una molecola, accendi una stella e falla esplodere. I 118 elementi ti aspettano, tutti con gli occhi.', 'Chimica e fisica'),
+   'particelle': ('Diciassette creature invisibili e quattro giganti che reggono il mondo. Riesci a trovarli tutti?', 'Fisica delle particelle'),
+   'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?', 'Storia della scrittura'),
+   'bias': ('Quattro bancarelle truccate e un Professore molto furbo. Scommetti che ci caschi?', 'Come sbaglia il pensiero'),
+   'ariely': ('Sei piani, sei trucchi e una gazza che vende di tutto. Riesci a uscire senza farti fregare?', 'Comprare con la testa'),
+   'linguaggio': ('Un pappagallo dirige un giornale e ti ha assunto. Cambia una parola sola e la notizia diventa un’altra!', 'Leggere con spirito critico'),
+   'troll': ('I troll si nascondono nei commenti. Scopri i loro trucchi, riempi l’album e sfida il Trollone!', 'Discutere bene'),
+   'mathgames': ('L’hotel infinito è pieno. C’è posto anche per te? Scoprilo, poi sfida un amico o il computer.', 'Logica e probabilità'),
+   'nash': ('Condividi o arraffi? Attento: anche l’altro sta pensando a che cosa farai tu.', 'Teoria dei giochi'),
+   'cipolla': ('C’è chi aiuta, chi frega e chi combina pasticci. Sai riconoscerli prima che rovinino il villaggio?', 'Pensare alle conseguenze'),
+   'bit': ('Dai a un robot un solo compito: calzini, biscotti, quello che vuoi. E se poi non si ferma più?', 'Intelligenza artificiale'),
+   'candor': ('Candor vede quanto cambiano il tuo viso e la tua voce. Ma sa se dici la verità? E tu?', 'Non fidarsi troppo delle macchine'),
+   'mac': ('Scacchi che si picchiano, dodici strani sfidanti al bar e una fuga a colpi di spada.', 'Strategia e vecchi computer')}),
+ 'en': dict(grandi='For parents: what they learn', allena='Colours show what it trains:', colori=('knowing', 'thinking', 'doing'), su='Every game starts from a real idea: an experiment, a discovery, a book. Each card ends with a question to talk about together.', G={
+   'elementi': ('Build a molecule, light a star and make it explode. All 118 elements are waiting, and they all have eyes.', 'Chemistry and physics'),
+   'particelle': ('Seventeen invisible creatures and four giants that hold up the world. Can you find them all?', 'Particle physics'),
+   'alphabet': ('The A was once an ox head. What about the first letter of your name?', 'The history of writing'),
+   'bias': ('Four rigged booths and a very sly Professor. Bet you will fall for it?', 'How thinking goes wrong'),
+   'ariely': ('Six floors, six tricks and a magpie who sells everything. Can you get out without being fooled?', 'Shopping with a clear head'),
+   'linguaggio': ('A parrot runs a newspaper and has hired you. Change just one word and the story becomes another!', 'Critical reading'),
+   'troll': ('Trolls are hiding in the comments. Spot their tricks, fill the album and face the Megatroll!', 'Arguing well'),
+   'mathgames': ('The infinite hotel is full. Is there room for you too? Find out, then challenge a friend or the computer.', 'Logic and probability'),
+   'nash': ('Share or grab? Careful: the other player is wondering what you will do.', 'Game theory'),
+   'cipolla': ('Some people help, some cheat, some just make a mess. Can you spot them before they ruin the village?', 'Thinking about consequences'),
+   'bit': ('Give a robot a single job: socks, cookies, whatever you like. What if it never stops?', 'Artificial intelligence'),
+   'candor': ('Candor sees how much your face and voice change. But does it know if you are telling the truth? Do you?', 'Not trusting machines too much'),
+   'mac': ('Chess pieces that punch, twelve odd challengers at the bar and a sword-fighting escape.', 'Strategy and old computers')})}
 
-# the parent's card: play out of 10 (the rest is theory, our estimate), reading 1-3, then for whom, how long, what it trains.
-# ages and minutes only where the game itself states them
-SCHEDE = {'it': dict(v=('Gioco', 'Teoria', 'Da leggere', 'Per chi', 'Si gioca', 'Allena'), l=('poco', 'il giusto', 'parecchio'), voce='con voce che legge', G={
-   'elementi': (6, 2, 'ragazzi e adulti curiosi', 'da soli, quando si vuole', 'memoria, curiosità, causa ed effetto'),
-   'particelle': (6, 2, 'bambini e adulti curiosi', 'da soli, 22 tappe', 'osservazione, tempismo, pazienza'),
-   'alphabet': (5, 1, 'bambini dai 6 ai 10 anni', 'da soli, 10–15 minuti il viaggio guidato', 'scrittura, memoria, confronto'),
-   'bias': (5, 3, 'ragazzi e adulti curiosi', 'da soli, quattro bancarelle', 'dubbio, autocontrollo'),
-   'ariely': (5, 3, 'ragazzi e adulti curiosi', 'da soli, sei piani', 'confronto dei prezzi, scelta'),
-   'linguaggio': (4, 3, 'ragazzi e adulti curiosi', 'da soli, cinque pagine', 'lettura attenta, memoria'),
-   'troll': (6, 3, 'dagli 8 ai 13 anni, con un percorso per medie e superiori', 'da soli o in classe, tre livelli', 'ragionamento, calma, parole giuste'),
-   'mathgames': (7, 2, 'chi ama le sfide', 'da soli o in due, 3–20 minuti', 'strategia, calcolo, stima'),
-   'nash': (5, 2, 'bambini e ragazzi', 'da soli, quattro livelli', 'previsione, collaborazione'),
-   'cipolla': (6, 2, 'bambini', 'da soli: storie, specchio e villaggio', 'empatia, scelta, responsabilità'),
-   'bit': (7, 2, 'quattro livelli: Baby per i più piccoli, fino a 8, fino a 16 e dai 16 anni', 'da soli, da 30 minuti a 3 ore', 'pianificazione, grandi numeri'),
-   'candor': (5, 1, 'ragazzi e adulti curiosi', 'da soli o in due: uno risponde, l’altro osserva', 'osservazione, dubbio'),
-   'mac': (9, 1, 'tutti', 'da soli; gli scacchi anche in due', 'strategia, riflessi')}),
- 'en': dict(v=('Play', 'Theory', 'Reading', 'For', 'Played', 'Trains'), l=('a little', 'some', 'quite a lot'), voce='with a voice that reads', G={
-   'elementi': (6, 2, 'kids and curious adults', 'alone, at any pace', 'memory, curiosity, cause and effect'),
-   'particelle': (6, 2, 'children and curious adults', 'alone, 22 stops', 'observation, timing, patience'),
-   'alphabet': (5, 1, 'children aged 6 to 10', 'alone, 10–15 minutes for the guided journey', 'writing, memory, comparison'),
-   'bias': (5, 3, 'kids and curious adults', 'alone, four booths', 'doubt, self-control'),
-   'ariely': (5, 3, 'kids and curious adults', 'alone, six floors', 'comparing prices, choosing'),
-   'linguaggio': (4, 3, 'kids and curious adults', 'alone, five pages', 'careful reading, memory'),
-   'troll': (6, 3, 'kids aged 8 to 13', 'alone or together, three levels', 'reasoning, calm, the right words'),
-   'mathgames': (7, 2, 'anyone who loves a challenge', 'alone or in two, 3–20 minutes', 'strategy, arithmetic, estimation'),
-   'nash': (5, 2, 'children and teens', 'alone, four levels', 'prediction, cooperation'),
-   'cipolla': (6, 2, 'children', 'alone: stories, mirror and village', 'empathy, choice, responsibility'),
-   'bit': (7, 2, 'three levels: up to 8, up to 16 and over 16, plus Baby in Italian', 'alone, from 30 minutes to 3 hours', 'planning, big numbers'),
-   'candor': (5, 1, 'kids and curious adults', 'alone or in two: one answers, one watches', 'observation, doubt'),
-   'mac': (9, 1, 'everyone', 'alone; chess also in two', 'strategy, reflexes')})}
-VOCE = ('alphabet', 'particelle', 'cipolla')  # these read the text aloud
+# the parent's card, read at a glance: three skills as signs, then who plays, how much reading (1-3) and how big the game is.
+# FATTI is the same in both languages (troll has the class challenge only in Italian). No ages (the author's choice), only facts that are in the game.
+FATTI = {'elementi': ('1', 2, '118', 'scienza memoria causa', ''),
+   'particelle': ('1c', 2, '22', 'scienza occhio riflessi', 'voce stampa'),
+   'alphabet': ('1', 1, '10–15', 'storia scrittura memoria', 'voce'),
+   'bias': ('1', 3, '4', 'critico scelte calma', ''),
+   'ariely': ('1', 3, '6', 'critico scelte soldi', ''),
+   'linguaggio': ('1', 3, '5', 'critico parole memoria', ''),
+   'troll': ('1c', 3, '3', 'critico dialogo calma', ''),
+   'mathgames': ('12', 2, '3–20', 'numeri strategia critico', ''),
+   'nash': ('1', 2, '4', 'strategia scelte insieme', ''),
+   'cipolla': ('1', 2, '3', 'empatia scelte causa', 'voce'),
+   'bit': ('1', 2, '½–3', 'tecno strategia numeri', ''),
+   'candor': ('12', 1, '3+', 'occhio critico tecno', 'camera'),
+   'mac': ('12', 1, '3', 'strategia riflessi storia', '')}
+# the colour says the kind of skill: green = knowing, violet = thinking, yellow = doing, alone and with others
+SAPERE, AGIRE = 'scienza storia tecno numeri soldi scrittura parole'.split(), 'dialogo empatia insieme calma riflessi'.split()
+TRATTI = {'scienza': '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 14h8"/>', 'storia': '<path d="M3 9l9-6 9 6zM5 20h14M7 9v11M12 9v11M17 9v11"/>',
+   'tecno': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>', 'numeri': '<path d="M4 7h6M7 4v6M14 7h6M4.500 14.500l5 5M9.500 14.500l-5 5M14 15h6M14 19h6"/>',
+   'soldi': '<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500a4.500 4.500 0 1 0 0 7M7 11h6M7 14h5"/>', 'critico': '<circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5 5M8.500 9a2 2 0 1 1 2.600 2c-.5.2-.6.5-.6 1M10.500 14.200h.01"/>',
+   'strategia': '<path d="M6 21V4M6 4h12l-3 4 3 4H6"/>', 'memoria': '<rect x="3" y="7" width="10" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12M8 14h.01"/>', 'scelte': '<path d="M12 21v-7M12 14C12 9 5 10 5 4M12 14c0-5 7-4 7-10M2.500 6.500L5 4l2.500 2.500M16.500 6.500L19 4l2.500 2.500"/>',
+   'causa': '<circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="2.500"/><circle cx="19" cy="19" r="2.500"/><path d="M8 11l8.500-5M8 13l8.500 5"/>', 'dialogo': '<path d="M3 4h12v8H8l-3 3v-3H3zM19 9h2v9h-2v3l-3-3h-6v-2"/>', 'empatia': '<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z"/>',
+   'insieme': '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>', 'calma': '<circle cx="12" cy="12" r="9"/><path d="M9.500 8.500v7M14.500 8.500v7"/>', 'riflessi': '<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>', 'occhio': '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+   'scrittura': '<path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/>', 'parole': '<path d="M4 6h16M4 11h16M4 16h8M14 17l2.500 2.500L21 15"/>',
+   'voce': '<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.500 6a8 8 0 0 1 0 12"/>', 'stampa': '<path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7z"/>', 'camera': '<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',
+   'uno': '<circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3-8 8-8s8 3 8 8z"/>', 'due': '<circle cx="8" cy="8" r="3.500"/><circle cx="16" cy="8" r="3.500"/><path d="M1.500 20c0-4 2.500-6.500 6.500-6.500s6.500 2.500 6.500 6.500zM17 13.600c3.500.3 5.500 2.700 5.500 6.400h-4"/>', 'classe': '<path d="M2 3h20v10H2z"/><circle cx="5" cy="18.500" r="2.700"/><circle cx="12" cy="18.500" r="2.700"/><circle cx="19" cy="18.500" r="2.700"/>',
+   'libro': '<path d="M12 6C10 4 6 4 3 5v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/>'}
+SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Un esempio dal gioco'), chi={'1': 'da soli', '12': 'da soli o in due', '1c': 'da soli o in classe'}, l=('si legge poco', 'si legge un po’', 'si legge parecchio'),
+   a=dict(scienza='Scienza', storia='Storia', tecno='Tecnologia', numeri='Numeri', soldi='Denaro', critico='Spirito critico', strategia='Strategia', memoria='Memoria', scelte='Scelte', causa='Causa ed effetto', dialogo='Dialogo', empatia='Empatia', insieme='Cooperare', calma='Calma', riflessi='Riflessi', occhio='Osservare', scrittura='Scrittura', parole='Lettura attenta'),
+   x=dict(voce='Legge ad alta voce', stampa='Schede da stampare', camera='Fotocamera e microfono: tutto resta sul dispositivo'), G={
+   'elementi': ('elementi', 'Che l’acqua, noi e le stelle siamo fatti con gli stessi elementi, e che cosa succede quando si uniscono o si spezzano.', 'Si dirige una centrale nucleare per un giorno intero: la città chiede corrente e bisogna tenere a bada la reazione.', 'Quale elemento ti è rimasto più simpatico? In casa dove lo troviamo?', ''),
+   'particelle': ('tappe', 'Di che cosa è fatta la materia, e come si studia ciò che nessuno può vedere.', 'Nel Cantiere del mondo si mettono i pezzi sul banco, si preme Unisci e si guarda che cosa nasce.', 'Se la tua mano è fatta di particelle, che cosa le tiene insieme?', 'Ci sono schede e un poster da stampare, con tre giochi da fare in classe.'),
+   'alphabet': ('minuti', 'Che l’alfabeto è un’invenzione, passata e cambiata da un popolo all’altro.', 'Si ridisegna la stessa lettera epoca dopo epoca, e la testa di un bue egizio diventa la nostra A.', 'Se dovessi inventare tu una lettera, da quale oggetto partiresti?', ''),
+   'bias': ('bancarelle', 'Che la mente prende scorciatoie e sbaglia in modi prevedibili. Saperlo aiuta a fermarsi prima di decidere.', 'Esce un numero «a caso», poi arriva una domanda difficile. Alla fine si vede se quel numero ha spostato la risposta.', 'Ti è mai capitato di finire una cosa noiosa solo perché l’avevi già iniziata?', 'Nasce dagli studi di Kahneman, Tversky e Ariely.'),
+   'ariely': ('piani', 'Come un prezzo, un’offerta o la parola «gratis» ci fanno scegliere cose che non volevamo.', 'Alla cassa lo scontrino mette in fila le scelte fatte e mostra quali trucchi della gazza hanno funzionato.', 'L’ultima cosa che hai voluto comprare ti serviva, o era solo in offerta?', 'Nasce dagli studi di Dan Ariely, e dice anche quali sono stati ritirati.'),
+   'linguaggio': ('pagine', 'Che le parole scelte da chi racconta cambiano quello che capiamo, e perfino quello che ricordiamo.', 'Due filmati di incidenti: quanto andavano veloci le auto? Dipende anche dal verbo: «si sono toccate» o «si sono schiantate».', 'Prendiamo un titolo di oggi: con quali altre parole si poteva scrivere?', 'Nasce da esperimenti veri, come quello di Loftus e Palmer.'),
+   'troll': ('livelli', 'A riconoscere diciannove ragionamenti che sembrano giusti e non lo sono, e a rispondere con calma.', 'Samir propone di giocare un po’ meno alla console. Zoe risponde: «Tu invece vuoi buttare via tutti i videogiochi!». Dov’è il trucco?', 'L’ultima volta che abbiamo litigato, qualcuno ha usato uno di questi trucchi? Anch’io?', 'Alcuni commenti sono onesti, per non vedere trucchi ovunque. Per la classe c’è una sfida a squadre.'),
+   'mathgames': ('minuti', 'A pensare alla mossa dopo, e a non fidarsi sempre dell’intuito quando ci sono di mezzo i numeri.', 'Le ninfee raddoppiano ogni notte e lo stagno sembra vuoto fino all’ultimo. Quando si chiama il giardiniere?', 'Un hotel infinito è tutto pieno. Come fai a trovare posto per me?', 'Tredici giochi di strategia e sei da fare da soli. Ognuno spiega dov’è la matematica.'),
+   'nash': ('livelli', 'Che la scelta migliore dipende anche dagli altri e che, con chi si incontra di nuovo, collaborare conviene.', 'Dodici rigori contro un portiere che ricorda tutti i tiri e impara le abitudini di chi calcia.', 'Se puoi imbrogliare una volta sola o giocare insieme tante volte, che cosa scegli?', 'Nasce dalle idee di John von Neumann e John Nash.'),
+   'cipolla': ('parti', 'A guardare ogni azione con due domande: chi la fa ci guadagna o ci perde? E gli altri?', 'Davanti allo specchio non si giudicano più gli altri: «Tu cosa fai? Sii sincero!»', 'Oggi hai fatto qualcosa che è andata bene sia a te sia a qualcun altro?', 'Nasce dal saggio di Carlo M. Cipolla. Si giudicano le azioni, mai le persone.'),
+   'bit': ('ore', 'Che una macchina bravissima può fare danni senza essere cattiva: basta un obiettivo sbagliato.', 'Si comincia con prezzi e scorte di lana. Si può arrivare alle sonde nello spazio, sempre per fare calzini.', 'Se avessi un robot che ubbidisce alla lettera, che cosa non gli chiederesti mai?', 'Nasce da un esperimento mentale del filosofo Nick Bostrom.'),
+   'candor': ('domande', 'Che misurare non è sapere: una macchina vede che qualcosa cambia, non perché.', 'Dopo le domande difficili arriva il risultato. Bugia o verità? «Non si può dire.»', 'Da che cosa capisci se sono nervoso o se sto dicendo una bugia? Ci scommetteresti?', 'Meglio provarlo insieme.'),
+   'mac': ('giochi', 'A prevedere le mosse negli scacchi, e com’erano i giochi di fine anni ’80, fatti solo di punti neri e bianchi.', 'Ogni cattura sulla scacchiera diventa un piccolo duello animato, ma le regole sono quelle vere.', 'Che cosa rende bello un gioco, se non ci sono i colori?', 'È lo svago della collana: si gioca e basta.')}),
+ 'en': dict(v=('Trains', 'What they learn', 'Ask them afterwards', 'An example from the game'), chi={'1': 'alone', '12': 'alone or in two', '1c': 'alone or in class'}, l=('a little reading', 'some reading', 'a lot of reading'),
+   a=dict(scienza='Science', storia='History', tecno='Technology', numeri='Numbers', soldi='Money', critico='Critical thinking', strategia='Strategy', memoria='Memory', scelte='Choices', causa='Cause and effect', dialogo='Dialogue', empatia='Empathy', insieme='Teamwork', calma='Calm', riflessi='Reflexes', occhio='Observing', scrittura='Writing', parole='Careful reading'),
+   x=dict(voce='Reads aloud', stampa='Cards to print', camera='Camera and microphone: it all stays on the device'), G={
+   'elementi': ('elements', 'That water, people and stars are made of the same elements, and what happens when they join or split.', 'They run a nuclear power plant for a whole day: the city wants electricity and the reaction must be kept under control.', 'Which element did you like most? Where can we find it at home?', ''),
+   'particelle': ('stops', 'What matter is made of, and how we study what nobody can see.', 'In the world’s building site they put the pieces on the bench, join them and watch what comes out.', 'If your hand is made of particles, what holds them together?', 'There are cards and a poster to print, with three games for the classroom.'),
+   'alphabet': ('minutes', 'That the alphabet is an invention, handed on and changed from one people to another.', 'They redraw the same letter age after age, and an Egyptian ox head turns into our A.', 'If you had to invent a letter, which object would you start from?', ''),
+   'bias': ('booths', 'That the mind takes shortcuts and goes wrong in predictable ways. Knowing it helps you stop before you decide.', 'A “random” number comes up, then a hard question. In the end they see whether the number shifted their answer.', 'Have you ever finished something boring just because you had already started it?', 'From the work of Kahneman, Tversky and Ariely.'),
+   'ariely': ('floors', 'How a price, an offer or the word “free” makes us choose things we did not want.', 'At the till, the receipt lists their choices and shows which of the magpie’s tricks worked.', 'The last thing you wanted to buy: did you need it, or was it just on offer?', 'From the work of Dan Ariely. It also says which studies were retracted.'),
+   'linguaggio': ('pages', 'That the words a storyteller picks change what we understand, and even what we remember.', 'Two films of car crashes: how fast were the cars going? It also depends on the verb the question uses.', 'Let’s take a headline from today: what other words could they have used?', 'From real experiments, like the one by Loftus and Palmer.'),
+   'troll': ('levels', 'How to spot nineteen kinds of reasoning that look right and are not, and how to answer calmly.', 'Someone suggests a little less time on the console. The reply: so you want to throw away every video game! Where is the trick?', 'Last time we argued, did anyone use one of these tricks? Did I?', 'Some comments are honest, so they don’t see tricks everywhere.'),
+   'mathgames': ('minutes', 'To think one move ahead, and not to trust intuition every time numbers are involved.', 'The water lilies double every night and the pond looks empty until the very end. When do you call the gardener?', 'An infinite hotel is completely full. How would you find a room for me?', 'Thirteen strategy games and six to play alone. Each one explains where the maths is.'),
+   'nash': ('levels', 'That the best choice also depends on others and that, with people you meet again, cooperating pays.', 'Twelve penalties against a goalkeeper who remembers every shot and learns the kicker’s habits.', 'If you could cheat once or play together many times, which would you choose?', 'From the ideas of John von Neumann and John Nash.'),
+   'cipolla': ('parts', 'To look at any action with two questions: does the person who acts gain or lose? And the others?', 'In front of the mirror they stop judging others: what would you do? Be honest!', 'Did you do anything today that was good both for you and for someone else?', 'From Carlo M. Cipolla’s essay. We judge actions, never people.'),
+   'bit': ('hours', 'That a brilliant machine can do harm without being evil: the wrong goal is enough.', 'It starts with prices and stocks of wool. It can end with probes in space, still making socks.', 'If you had a robot that took every word literally, what would you never ask it?', 'From a thought experiment by the philosopher Nick Bostrom.'),
+   'candor': ('questions', 'That measuring is not knowing: a machine sees that something changes, not why.', 'After the hard questions comes the result. Lie or truth? “Inconclusive.”', 'How can you tell if I’m nervous or lying? Would you bet on it?', 'Best tried together.'),
+   'mac': ('games', 'To plan ahead at chess, and what games looked like in the late ’80s, made only of black and white dots.', 'Every capture on the board becomes a small animated duel, but the rules are the real ones.', 'What makes a game good, if there are no colours?', 'The light-hearted one: just play.')})}
+
+def segno(k, c=''):
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true"{f" class={c}" if c else ""}>{TRATTI[k]}</svg>'
 
 def scheda(t, k):
-    c = SCHEDE[t['lang']]; v = c['v']; g, n, chi, come, cosa = c['G'][k]
-    leggi = f'<span class="libri" aria-hidden="true">{"<i class=si></i>" * n}{"<i></i>" * (3 - n)}</span>{c["l"][n-1]}' + (f', {c["voce"]}' if k in VOCE else '')
-    righe = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in zip(v[2:], (leggi, chi, come, cosa)))
-    return (f'<div class="scheda"><div class="quanto"><span>{v[0]} {g}</span><span>{v[1]} {10-g}</span></div><div class="bilancia" aria-hidden="true">{"<i></i>" * g}{"<i class=te></i>" * (10 - g)}</div><dl>{righe}</dl></div>')
+    c = SCHEDE[t['lang']]; v = c['v']; unita, impara, momento, dopo, nota = c['G'][k]; chi, n, quanto, abilita, extra = FATTI[k]
+    if k == 'troll' and t['lang'] == 'en': chi = '1'
+    q = '«»' if t['lang'] == 'it' else '“”'
+    tipo = lambda a: 'sa' if a in SAPERE else 'st' if a in AGIRE else 'pe'
+    allena = ''.join(f'<li class="{tipo(a)}">{segno(a)}{c["a"][a]}</li>' for a in abilita.split())
+    gente = ''.join(segno(i, 'si' if x in chi else 'no') for x, i in (('1', 'uno'), ('2', 'due'), ('c', 'classe')))
+    libri = ''.join(segno('libro', 'si' if i < n else 'no') for i in range(3))
+    piu = ''.join(f'<li>{segno(x)}{c["x"][x]}</li>' for x in extra.split())
+    return (f'<p class="tema"><b>{TESTI[t["lang"]]["G"][k][1]}</b></p><ul class="allena" aria-label="{v[0]}">{allena}</ul>'
+            f'<div class="dati"><ul><li><span>{gente}</span>{c["chi"][chi]}</li><li><span>{libri}</span>{c["l"][n-1]}</li><li><span class="num">{quanto}</span>{unita}</li></ul>{f"<ul class=piu>{piu}</ul>" if piu else ""}</div>'
+            f'<p><b>{v[1]}</b>{impara}</p><p class="dopo"><b>{v[2]}</b>{q[0]}{dopo}{q[1]}</p>'
+            f'<details><summary>{v[3]}</summary><p>{momento}{" " + nota if nota else ""}</p></details>')
 
 def scelta(t):
     v = TESTI[t['lang']]
-    return (f'<div class="chi-legge"><label><input type="checkbox" role="switch" id="grandi"><span>{v["grandi"]}</span></label><p class="adulto">{v["su"]}</p></div><script>{CHI}</script>\n')
+    return (f'<div class="chi-legge"><label><input type="checkbox" role="switch" id="grandi"><span>{v["grandi"]}</span></label><p class="adulto">{v["su"]} <span class="colori">{v["allena"]} <em><i class="sa"></i>{v["colori"][0]}</em> <em><i class="pe"></i>{v["colori"][1]}</em> <em><i class="st"></i>{v["colori"][2]}</em></span></p></div><script>{CHI}</script>\n')
 
 # the choice is remembered; it runs before the shelves are drawn, so nothing flashes
 CHI = "{const g=document.getElementById('grandi');try{g.checked=localStorage.eduChi=='grandi'}catch{}g.onchange=()=>{try{localStorage.eduChi=g.checked?'grandi':''}catch{}}}"
@@ -352,7 +391,7 @@ CSS = """/* Hallmark · v2.0.0 · redesign: full · genre: playful · theme: bra
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, thirteen covers shout together; grouped on four shelves, one line each */
 /* waive 80 · the covers are the games' own box art, the M is the owner's logo */
 /* waive 44c 58 · an index: the first shelf belongs on the first screen, the list is the reason to come */
-:root{--night:#241b63;--ink:#17113f;--soft:#5b5677;--paper:#f4eee0;--line:#dcd3bf;--saffron:#f2a900;--saffron-lt:#ffc93c;--saffron-dk:#b97700;--dim:#d5cfee;--edge:#8f86d6;--focus:#4a3fe0;--focus-i:#4a3fe0;--shade:#17113f33;--display:Geist,system-ui,sans-serif;--text:Geist,system-ui,sans-serif}
+:root{--night:#241b63;--ink:#17113f;--soft:#5b5677;--paper:#f4eee0;--line:#dcd3bf;--saffron:#f2a900;--saffron-lt:#ffc93c;--saffron-dk:#b97700;--dim:#d5cfee;--edge:#8f86d6;--focus:#4a3fe0;--focus-i:#4a3fe0;--green:#12705f;--shade:#17113f33;--display:Geist,system-ui,sans-serif;--text:Geist,system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}html,body{overflow-x:clip}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 var(--text);min-height:100svh;-webkit-font-smoothing:antialiased}
 .in{width:min(100% - 40px,1160px);margin-inline:auto}
@@ -399,11 +438,20 @@ h3 a:focus-visible{outline:none}h3 a:focus-visible::after{outline:3px solid var(
 .chi-legge label:hover span{background:var(--focus-i)}.chi-legge input:checked+span{background:var(--saffron);color:var(--ink)}
 .chi-legge input:checked+span::before{background:radial-gradient(circle at 31px 50%,var(--saffron) 8px,transparent 9px) var(--ink)}.chi-legge input:focus-visible+span{outline:3px solid var(--focus);outline-offset:4px}
 /* the parent's card: cards on one shelf start on the same line */
-body:has(#grandi:checked) :is(.txt,.txt .adulto){display:contents}body:has(#grandi:checked) .row{row-gap:0}body:has(#grandi:checked) .game{grid-row:span 4;grid-template-rows:subgrid;row-gap:0}body:has(#grandi:checked) .game h3{padding-top:36px}
-.scheda{padding:16px 0 24px;font-size:15px;line-height:1.35}.quanto{display:flex;justify-content:space-between;font-weight:600}
-.bilancia{display:flex;gap:3px;margin:6px 0 12px}.bilancia i{flex:1;height:14px;border-radius:3px;background:var(--saffron)}.bilancia .te{background:var(--focus-i)}
-dl{margin:0}dl div{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;font-weight:500}
-.libri{display:inline-flex;gap:3px;margin-right:8px}.libri i{width:10px;height:10px;border-radius:50%;border:2px solid var(--focus-i)}.libri .si{background:var(--focus-i)}
+body:has(#grandi:checked) :is(.txt,.txt .adulto){display:contents}body:has(#grandi:checked) .row{row-gap:0}body:has(#grandi:checked) .game{grid-row:span 8;grid-template-rows:subgrid;row-gap:0}body:has(#grandi:checked) .game h3{padding-top:36px}
+.adulto p{padding:0 0 16px}.adulto .tema b{font-size:18px;margin:0}
+.txt ul{list-style:none;margin:0;padding:0}.txt svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sa{--c:var(--green);--s:var(--paper)}.pe{--c:var(--focus-i);--s:var(--paper)}.st{--c:var(--saffron);--s:var(--ink)}
+.allena,.dati ul:first-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.allena{padding-bottom:16px!important}
+.allena li{display:grid;justify-items:center;align-content:start;gap:6px;font-size:14px;font-weight:600;line-height:1.2;text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.allena svg{width:100%;height:64px;padding:14px 0;border-radius:16px;background:var(--c);color:var(--s)}
+.dati{padding:12px 0;margin-bottom:16px;border-block:1px solid var(--line);font-size:14px;line-height:1.25;color:var(--ink)}.dati ul:first-child li{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center}
+.dati span{display:flex;align-items:center;height:28px}.dati span svg{width:24px;height:24px}.txt .dati .si{fill:var(--ink);stroke:var(--paper);stroke-width:.8}.txt .dati .no{color:var(--soft);opacity:.45;stroke-width:1.4}.num{font:600 26px/1 var(--display);letter-spacing:-.04em;white-space:nowrap}
+.piu{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding-top:12px!important}.piu li{display:flex;align-items:center;gap:6px}.piu svg{width:20px;height:20px;flex:none;color:var(--focus-i)}
+details{align-self:start;font-size:16px}summary{min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;list-style:none}summary:hover{color:var(--focus-i)}summary::-webkit-details-marker{display:none}summary::before{content:"+";font:600 24px/1 var(--display);width:.7em}details[open] summary::before{content:"–"}summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:8px}
+.colori{display:block!important;min-height:0!important;padding:0!important;background:none!important;color:var(--ink)!important;font-weight:500!important}.colori em{font-style:normal;white-space:nowrap;margin-right:12px}.colori i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--c);margin:0 6px 0 0;vertical-align:-1px}
+/* the question to ask is the piece to take away: it gets the colour */
+.txt .adulto .dopo{align-self:start;padding:14px 16px;margin-bottom:16px;border-radius:16px 16px 16px 4px;background:var(--night);color:var(--paper);font-weight:500}.adulto .dopo b{color:inherit}
 .it-only{font:500 16px var(--text);color:var(--soft)}
 @media(hover:hover){.game:hover .box{transform:translateY(-8px) rotate(-1.2deg)}.game:hover h3 a{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}}
 .game:active .box{transform:none}
@@ -418,19 +466,20 @@ footer .in{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:
 footer p{margin:0;color:var(--dim)}footer .by{font:600 clamp(36px,5vw,64px)/1 var(--display);letter-spacing:-.045em;color:var(--paper);margin-bottom:24px}
 footer a{color:inherit;text-underline-offset:.14em;text-decoration-thickness:3px}footer .by a{color:var(--saffron)}footer a:hover{text-decoration-thickness:5px}
 footer img{display:block;width:100%;height:auto;margin-top:40px;order:-1}
+@media(max-width:1100px){body:has(#grandi:checked) .row.four{--n:2}}
 @media(max-width:860px){
 .installa .in{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}.perche,.solo{grid-column:1/-1}.perche{grid-template-columns:96px minmax(0,1fr)}
 .hero{gap:24px;padding:8px 0 40px}
 .shelf{padding-bottom:48px}h2{margin-bottom:16px}main{padding-top:40px}
 .row,.row.four{--n:2;padding:0 8px;gap:32px 24px}.game::before{left:-16px;right:-16px}}
-@media(max-width:600px){.in{width:min(100% - 32px,1160px)}
+@media(max-width:600px){body:has(#grandi:checked) .row.four{--n:1}.in{width:min(100% - 32px,1160px)}
 .hero{grid-template-columns:minmax(0,1fr)}.emme{width:64%;order:-1}.scopo{margin-top:16px;font-size:18px}.inviti{margin-top:20px}.invito p{font-size:18px}.invito b{font-size:21px}.jump{margin-top:20px}.pill{font-size:15px;padding:8px 12px}
 .row,.row.four{--n:1;gap:0;padding:0}
 .game{grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto;gap:16px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}.game::before{display:none}
 .box{border-radius:12px}.txt{padding:0}h3{font-size:19px}.txt p{font-size:16px;line-height:1.35}
 .chi-legge{margin-bottom:32px}.chi-legge p{flex-basis:100%}
 /* text and card get the full width, under cover and title */
-body:has(#grandi:checked) .game{grid-row:auto;grid-template-rows:none;gap:12px 16px;padding:24px 0}body:has(#grandi:checked) .game h3{padding:0}.txt .adulto>*{grid-column:1/-1}.txt .adulto p{max-width:none;line-height:1.45}.scheda{padding:0}
+body:has(#grandi:checked) .game{grid-row:auto;grid-template-rows:none;gap:12px 16px;padding:24px 0}body:has(#grandi:checked) .game h3{padding:0}.txt .adulto>*{grid-column:1/-1}.txt .adulto p{max-width:none;line-height:1.45;padding-bottom:0}.txt .adulto .dopo{padding:14px 16px;margin:0}
 .installa{padding:48px 0}.installa .in{grid-template-columns:minmax(0,1fr)}.perche{grid-template-columns:72px minmax(0,1fr);gap:16px}.perche img{width:72px;height:72px;border-radius:16px}
 footer .in{grid-template-columns:minmax(0,1fr);padding-top:48px}footer img{margin-top:0;order:0}}
 @media(max-width:360px){.logo{gap:8px;font-size:18px}.logo img{width:36px;height:36px}}
@@ -444,9 +493,9 @@ def page(t):
     games = {g[0].split('/')[0]: g for g in t['P']}
     def card(k):
         href, name, cov = games[k]
-        bimbo, tema, adulto = TESTI[t['lang']]['G'][k]
+        bimbo = TESTI[t['lang']]['G'][k][0]
         return (f'<li class="game"><div class="box">{cov(t)}</div><div class="txt"><h3><a href="{b}{href}">{html.escape(name)}</a>{t["it_only"] if k == "mathgames" else ""}</h3>'
-                f'<p class="breve">{html.escape(bimbo)}</p><div class="adulto"><p><b>{html.escape(tema)}</b> {html.escape(adulto)}</p>{scheda(t, k)}</div></div></li>\n')
+                f'<p class="breve">{html.escape(bimbo)}</p><div class="adulto">{scheda(t, k)}</div></div></li>\n')
     shelves = ''.join(f'<section class="shelf" id="{i}" aria-labelledby="h-{i}"><h2 id="h-{i}">{name}</h2>\n<ul class="row{" four" if len(ks) == 4 else ""}">\n{"".join(map(card, ks))}</ul></section>\n'
                       for i, name, ks in t['S'])
     jump = ''.join(f'<a class="pill" href="#{i}">{name}</a>' for i, name, _ in t['S']) + f'<a class="pill app" href="#app">{INSTALLA[t["lang"]]["pill"]}</a>'
