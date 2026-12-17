@@ -86,45 +86,49 @@ const TXT={
 const t=k=>TXT[lang][k];
 // ===== Fal di Hafez (testo persiano da ganjoor.net, traduzioni nostre): numero del ghazal, i due emistichi, traduzione, responso =====
 const FAL=[
- [1,'الا یا ایها الساقی ادر کأسا و ناولها','که عشق آسان نمود اول ولی افتاد مشکل‌ها',{it:['Coppiere, riempi la coppa e falla girare:','l’amore parve facile, poi arrivarono i guai.','Comincia lo stesso. I guai sanno dove abiti.'],en:['Cupbearer, fill the cup and pass it round:','love seemed easy at first, then came the troubles.','Start anyway. Troubles know where you live.']}],
- [3,'اگر آن ترک شیرازی به دست آرد دل ما را','به خال هندویش بخشم سمرقند و بخارا را',{it:['Se quella bellezza di Shiraz prendesse il mio cuore,','per il suo neo darei Samarcanda e Bukhara.','Generoso! Ma Samarcanda era tua?'],en:['If that beauty of Shiraz would take my heart in hand,','for one dark mole I’d give Samarkand and Bukhara.','How generous! But was Samarkand yours?']}],
- [5,'آسایش دو گیتی تفسیر این دو حرف است','با دوستان مروت با دشمنان مدارا',{it:['La pace dei due mondi sta tutta in due parole:','con gli amici generosità, con i nemici tolleranza.','Con Zahhak fai pure un’eccezione.'],en:['The peace of both worlds lies in these two words:','with friends, generosity; with enemies, forbearance.','You may make an exception for Zahhak.']}],
- [22,'چو بشنوی سخن اهل دل مگو که خطاست','سخن‌شناس نه‌ای جان من خطا این جاست',{it:['Se parla la gente di cuore, non dire che sbaglia:','di parole non t’intendi, anima mia: lo sbaglio è qui.','Oggi ascolta tua nonna.'],en:['When people of the heart speak, don’t call it wrong:','you don’t know words, my soul; there lies the error.','Listen to your grandmother today.']}],
- [143,'سال‌ها دل طلب جام جم از ما می‌کرد','وآنچه خود داشت ز بیگانه تمنا می‌کرد',{it:['Per anni il cuore ci chiese la coppa di Jamshid:','voleva dagli estranei ciò che aveva già in sé.','Quello che cerchi è in casa. Guarda sotto il tappeto.'],en:['For years the heart asked us for Jamshid’s cup:','it begged from strangers what it already had.','It’s in the house. Look under the carpet.']}],
- [166,'روز هجران و شب فرقت یار آخر شد','زدم این فال و گذشت اختر و کار آخر شد',{it:['Il giorno e la notte lontano da chi amo sono finiti:','ho tratto questo fal, la stella è passata, ed è fatta.','Un fal che parla di un fal. Più chiaro di così!'],en:['The day and night of parting from my love are over:','I drew this fal, the star passed by, and it was done.','A fal about a fal. It doesn’t get clearer.']}],
- [179,'رسید مژده که ایام غم نخواهد ماند','چنان نماند چنین نیز هم نخواهد ماند',{it:['Buona notizia: i giorni del dolore non resteranno.','Quello non è rimasto, e nemmeno questo resterà.','Passa tutto. Anche la coda in panetteria.'],en:['Good news has come: the days of sorrow will not last.','That did not last, and this will not last either.','Everything passes. Even the bakery queue.']}],
- [184,'جنگ هفتاد و دو ملت همه را عذر بنه','چون ندیدند حقیقت ره افسانه زدند',{it:['Perdona a tutti la guerra delle settantadue fedi:','non videro il vero e presero la via delle favole.','Non litigare a cena.'],en:['Forgive them all, the war of the seventy-two creeds:','they did not see the truth, and took to fables.','No arguing at dinner.']}],
- [232,'صحبت حکام ظلمت شب یلداست','نور ز خورشید جوی بو که برآید',{it:['Stare con i potenti è il buio della notte di Yalda:','chiedi luce al sole, e forse sorgerà.','Anche la notte più lunga finisce. Passa l’anguria.'],en:['The company of rulers is the dark of Yalda night:','seek light from the sun, and perhaps it will rise.','Even the longest night ends. Pass the watermelon.']}],
- [255,'یوسف گم‌گشته بازآید به کنعان غم مخور','کلبهٔ احزان شود روزی گلستان غم مخور',{it:['Giuseppe perduto tornerà a Canaan: non affliggerti.','La casa del dolore sarà un giardino: non affliggerti.','Chi è lontano torna. Prepara il riso.'],en:['Lost Joseph will return to Canaan: do not grieve.','The house of sorrows will be a garden: do not grieve.','Those far away come back. Put the rice on.']}],
- [374,'بیا تا گل برافشانیم و می در ساغر اندازیم','فلک را سقف بشکافیم و طرحی نو دراندازیم',{it:['Vieni, spargiamo fiori e versiamo vino nella coppa:','spacchiamo il tetto del cielo e facciamone uno nuovo.','Grandi progetti. Avvisa il condominio.'],en:['Come, let us scatter flowers and pour the wine:','split the roof of heaven and draw a new design.','Big plans. Warn the neighbours.']}],
- [407,'مزرع سبز فلک دیدم و داس مه نو','یادم از کشتهٔ خویش آمد و هنگام درو',{it:['Vidi il campo verde del cielo e la falce di luna:','pensai a ciò che ho seminato, e al tempo del raccolto.','Hai annaffiato il basilico?'],en:['I saw the sky’s green field and the new moon’s sickle:','I thought of what I had sown, and harvest time.','Did you water the basil?']}],
- [199,'واعظان کاین جلوه در محراب و منبر می‌کنند','چون به خلوت می‌روند آن کار دیگر می‌کنند',{it:['I predicatori che tanto brillano sul pulpito,','quando sono soli, fanno tutt’altro.','Parla del Trecento, naturalmente.'],en:['The preachers who shine so brightly in the pulpit,','once in private, do quite the other thing.','He means the 1300s, of course.']}],
- [199,'مشکلی دارم ز دانشمند مجلس بازپرس','توبه‌فرمایان چرا خود توبه کمتر می‌کنند',{it:['Ho un dubbio: chiedilo al sapiente dell’assemblea.','Chi ordina di pentirsi, perché si pente così poco?','La risposta tarda da circa settecento anni.'],en:['I have a question: put it to the assembly’s sage.','Why do those who preach repentance repent so little?','The answer is about seven hundred years late.']}],
- [196,'می خور که صد گناه ز اغیار در حجاب','بهتر ز طاعتی که به روی و ریا کنند',{it:['Bevi: cento peccati nascosti agli altri','valgono più di una devozione fatta per finta.','Va bene anche il tè.'],en:['Drink: a hundred sins hidden from strangers','are better than devotion done for show.','Tea will do.']}],
- [227,'گرچه بر واعظ شهر این سخن آسان نشود','تا ریا ورزد و سالوس مسلمان نشود',{it:['Al predicatore della città non piacerà sentirlo:','finché finge e inganna, non è un vero credente.','Infatti non gli è piaciuto. Il libro è ancora qui.'],en:['The city’s preacher will not like to hear it:','while he shams and deceives, he is no true believer.','Indeed he didn’t like it. The book is still here.']}]];
-const BASTA=[0,'بیشتر از سه فال؟','حافظ دلخور می‌شود!',{it:['Più di tre fal?','Hafez si offende!','Torna domani, e porta una melagrana.'],en:['More than three fals?','Hafez takes offence!','Come back tomorrow, and bring a pomegranate.']}];
-// ===== Modi di dire: persiano, trascrizione, alla lettera =====
-const SAY={meet:[
- ['بفرمایید! شما اول!','Befarmāyid! Shomā avval!',{it:'Prego, prima Lei! (taarof)',en:'After you, please! (taarof)'}],
- ['جیگرتو بخورم!','Jigareto bokhoram!',{it:'Ti mangio il fegato! (è affetto)',en:'I’ll eat your liver! (it’s affection)'}],
- ['چاکرتم! نوکرتم!','Chākeretam! Nokaretam!',{it:'Servo tuo! (e intanto attacca)',en:'Your humble servant! (en garde)'}],
- ['قابلی نداره!','Ghābeli nadāre!',{it:'Non è niente! Offro io (i colpi)',en:'It’s nothing! (the blows are on me)'}],
- ['چایی نخورده پسرخاله شدی؟','Chāyi nakhorde pesarkhāle shodi?',{it:'Già cugini, senza neanche un tè?',en:'Cousins already, before any tea?'}],
- ['مرغ یه پا داره!','Morgh ye pā dāre!',{it:'Il pollo ha una zampa sola! (non cedo)',en:'The chicken has one leg! (I won’t budge)'}],
- ['موهاتو بپوشون!','Muhāto bepushun!',{it:'Copriti i capelli!',en:'Cover your hair!'}],
- ['کجا با این عجله؟','Kojā bā in ajale?',{it:'Dove vai così di fretta?',en:'Where to in such a hurry?'}]],
- skel:[['جونم به لبم رسیده!','Junam be labam reside!',{it:'Ho l’anima alle labbra! (quali labbra?)',en:'My soul is at my lips! (what lips?)'}]],
- cap:{3:['رستم جیگرمو برد!','Rostam jigaramo bord!',{it:'Rostam si è preso il mio fegato!',en:'Rostam took my liver!'}],4:['من که طلام!','Man ke talām!',{it:'Io sono tutto d’oro!',en:'I am pure gold!'}],5:['پشمام!','Pashmām!',{it:'I miei peli! (cioè: pazzesco)',en:'My fur! (meaning: wow)'}],6:['دریا یا کوه؟','Daryā yā kuh?',{it:'Mare o monte? (di’ il contrario!)',en:'Sea or mountain? (say the opposite!)'}],7:['رو دیوار چی نوشته؟','Ru divār chi neveshte?',{it:'Che c’è scritto sul muro?',en:'What’s that writing on the wall?'}],8:['مار تو آستین؟ من رو شونه دارم!','Mār tu āstin? Man ru shune dāram!',{it:'Serpi in seno? Io le ho in spalla!',en:'Snake in the sleeve? Mine are on my shoulders!'}]},
- won:[
- ['خسته نباشی!','Khaste nabāshi!',{it:'Che tu non sia stanco!',en:'May you not be tired!'}],
- ['دستم درد نکنه!','Dastam dard nakone!',{it:'Che la mia mano non dolga! (brava me)',en:'May my hand not ache! (well done me)'}],
- ['زرشک!','Zereshk!',{it:'Crespino! (cioè: sì, come no)',en:'Barberries! (meaning: yeah, right)'}],
- ['جات خالی!','Jāt khāli!',{it:'Il tuo posto è vuoto! (ci manchi)',en:'Your place is empty! (we miss you)'}],
- ['برو کشکتو بساب!','Boro kashketo besāb!',{it:'Macina il tuo kashk! (fatti i fatti tuoi)',en:'Grind your own kashk! (mind your business)'}],
- ['گربه عابد شده!','Gorbe ābed shode!',{it:'Il gatto si è fatto devoto! (poveri topi)',en:'The cat has turned pious! (poor mice)'}]],
+ [1,'الا یا ایها الساقی ادر کأسا و ناولها','که عشق آسان نمود اول ولی افتاد مشکل‌ها',{it:['O coppiere, fa’ girare la coppa e porgila a noi:','l’amore parve facile all’inizio, poi vennero le pene.'],en:['O cupbearer, pass the cup around and offer it to us:','love seemed easy at first, but then the hardships came.']}],
+ [3,'اگر آن ترک شیرازی به دست آرد دل ما را','به خال هندویش بخشم سمرقند و بخارا را',{it:['Se quella bellezza turca di Shiraz accogliesse il mio cuore,','per il suo neo scuro donerei Samarcanda e Bukhara.'],en:['If that Turk of Shiraz would take my heart in hand,','for that dark mole I would give Samarkand and Bukhara.']}],
+ [5,'آسایش دو گیتی تفسیر این دو حرف است','با دوستان مروت با دشمنان مدارا',{it:['La pace dei due mondi è racchiusa in queste due parole:','con gli amici magnanimità, con i nemici clemenza.'],en:['The peace of both worlds is held in these two phrases:','with friends, magnanimity; with enemies, forbearance.']}],
+ [22,'چو بشنوی سخن اهل دل مگو که خطاست','سخن‌شناس نه‌ای جان من خطا این جاست',{it:['Se odi le parole di chi conosce il cuore, non dirle errate:','non sai intenderle, anima mia: l’errore è qui.'],en:['When those who know the heart speak, do not call it wrong:','you are no judge of words, my dear: there lies the error.']}],
+ [143,'سال‌ها دل طلب جام جم از ما می‌کرد','وآنچه خود داشت ز بیگانه تمنا می‌کرد',{it:['Per anni il cuore ci chiese la coppa di Jamshid:','ciò che già possedeva, lo implorava dagli estranei.'],en:['For years the heart asked us for the cup of Jamshid:','what it already held, it begged from strangers.']}],
+ [166,'روز هجران و شب فرقت یار آخر شد','زدم این فال و گذشت اختر و کار آخر شد',{it:['Il giorno dell’assenza, la notte lontano da chi amo: finiti.','Trassi questo fal, passò la stella, e tutto si compì.'],en:['The day of absence, the night apart from my love, are over.','I drew this fal, the star passed by, and it was ended.']}],
+ [179,'رسید مژده که ایام غم نخواهد ماند','چنان نماند چنین نیز هم نخواهد ماند',{it:['È giunta la buona novella: i giorni del dolore non dureranno.','Ciò che fu non è rimasto, e nemmeno questo resterà.'],en:['Glad tidings have come: the days of sorrow will not last.','What was did not remain, and neither will this remain.']}],
+ [184,'جنگ هفتاد و دو ملت همه را عذر بنه','چون ندیدند حقیقت ره افسانه زدند',{it:['Perdona a tutte le settantadue fedi la loro guerra:','non videro la verità, e presero la via della favola.'],en:['Forgive all the seventy-two creeds their war:','they did not see the truth, and took the road of fable.']}],
+ [232,'صحبت حکام ظلمت شب یلداست','نور ز خورشید جوی بو که برآید',{it:['La compagnia dei potenti è il buio della notte di Yalda:','chiedi la luce al sole, e forse sorgerà.'],en:['The company of rulers is the darkness of Yalda night:','seek light from the sun, and it may yet rise.']}],
+ [255,'یوسف گم‌گشته بازآید به کنعان غم مخور','کلبهٔ احزان شود روزی گلستان غم مخور',{it:['Giuseppe perduto tornerà a Canaan: non affliggerti.','La casa dei dolori un giorno sarà un roseto: non affliggerti.'],en:['Lost Joseph will come back to Canaan: do not grieve.','The house of sorrows will be a rose garden: do not grieve.']}],
+ [374,'بیا تا گل برافشانیم و می در ساغر اندازیم','فلک را سقف بشکافیم و طرحی نو دراندازیم',{it:['Vieni, spargiamo fiori e versiamo vino nella coppa,','squarciamo la volta del cielo e tracciamo un disegno nuovo.'],en:['Come, let us scatter flowers and pour wine into the cup,','split the vault of heaven and draw a new design.']}],
+ [407,'مزرع سبز فلک دیدم و داس مه نو','یادم از کشتهٔ خویش آمد و هنگام درو',{it:['Vidi il verde campo del cielo e la falce della luna nuova:','ricordai ciò che ho seminato, e il tempo di mietere.'],en:['I saw the green field of heaven and the new moon’s sickle:','I remembered what I had sown, and the time to reap.']}],
+ [199,'واعظان کاین جلوه در محراب و منبر می‌کنند','چون به خلوت می‌روند آن کار دیگر می‌کنند',{it:['I predicatori che tanto splendono nel mihrab e sul pulpito,','quando sono soli, fanno ben altro.'],en:['The preachers who shine so in the mihrab and the pulpit,','when they are alone, do quite another thing.']}],
+ [199,'مشکلی دارم ز دانشمند مجلس بازپرس','توبه‌فرمایان چرا خود توبه کمتر می‌کنند',{it:['Ho un dubbio: chiedilo al sapiente dell’assemblea.','Chi comanda il pentimento, perché si pente così poco?'],en:['I have a question: put it to the assembly’s learned man.','Why do those who order repentance so seldom repent?']}],
+ [196,'می خور که صد گناه ز اغیار در حجاب','بهتر ز طاعتی که به روی و ریا کنند',{it:['Bevi vino: cento peccati nascosti agli occhi altrui','valgono più di una devozione fatta per ostentazione.'],en:['Drink wine: a hundred sins veiled from others’ eyes','are better than one act of worship done for show.']}],
+ [227,'گرچه بر واعظ شهر این سخن آسان نشود','تا ریا ورزد و سالوس مسلمان نشود',{it:['Al predicatore della città non sarà facile accettarlo:','finché vive di ipocrisia e d’inganno, non è un musulmano.'],en:['The city’s preacher will not find this easy to accept:','while he lives by hypocrisy and deceit, he is no Muslim.']}]];
+const BASTA=[0,'سه فال برای امروز بس است','',{it:['Tre fal per oggi bastano: così vuole la tradizione.','Il libro resta qui, aperto, per quando tornerai.'],en:['Three fals are enough for today: so tradition has it.','The book stays here, open, for when you return.']}];
+// ===== Duelli: per ogni livello la battuta del nemico e, se vince, la risposta di Shahrzad. Persiano, trascrizione, traduzione =====
+const SAY={guard:[
+  [['کجا با این عجله؟','Kojā bā in ajale?',{it:'Dove vai così di fretta?',en:'Where to in such a hurry?'}],['ببخشید، دیرم شده!','Bebakhshid, diram shode!',{it:'Scusa, sono in ritardo!',en:'Sorry, I’m running late!'}]],
+  [['موهاتو بپوشون!','Muhāto bepushun!',{it:'Copriti i capelli!',en:'Cover your hair!'}],['موئه، مار که نیست!','Mu’e, mār ke nist!',{it:'Sono capelli, mica serpenti!',en:'It’s hair, not snakes!'}]],
+  [['گل چیدن ممنوع!','Gol chidan mamnu’!',{it:'Vietato cogliere i fiori!',en:'No picking the flowers!'}],['فقط تو رو چیدم!','Faghat to ro chidam!',{it:'Infatti ho colto solo te!',en:'I only picked you!'}]],
+  null,
+  [['تسلیم شو!','Taslim sho!',{it:'Arrenditi!',en:'Surrender!'}],['تو این گرما؟ حالشو ندارم!','Tu in garmā? Hālesho nadāram!',{it:'Con questo caldo? Non ne ho voglia!',en:'In this heat? Can’t be bothered!'}]],
+  [['این شمشیر قابلی نداره!','In shamshir ghābeli nadāre!',{it:'Ti piace la spada? È tua! (taarof)',en:'Like my sword? It’s yours! (taarof)'}],['دستت درد نکنه!','Dastet dard nakone!',{it:'Troppo gentile, grazie!',en:'How very kind, thank you!'}]],
+  [['من جاویدانم!','Man jāvidānam!',{it:'Io sono un Immortale!',en:'I am an Immortal!'}],['بودی!','Budi!',{it:'Lo eri!',en:'You were!'}]],
+  [['اسم رمز؟','Esm-e ramz?',{it:'Parola d’ordine?',en:'Password?'}],['شمشیر!','Shamshir!',{it:'Shamshir!',en:'Shamshir!'}]],
+  [['هیس! مردم خوابن!','His! Mardom khāban!',{it:'Shh! La gente dorme!',en:'Shh! People are asleep!'}],['پس آروم بیفت!','Pas ārum bioft!',{it:'Allora cadi piano!',en:'Then fall quietly!'}]]],
+ cap:[
+  [['هیچ‌کس از اینجا رد نمیشه!','Hichkas az injā rad nemishe!',{it:'Di qui non passa nessuno!',en:'Nobody gets past me!'}],['اسمم هیچ‌کسه!','Esmam Hichkase!',{it:'Piacere, mi chiamo Nessuno!',en:'Pleased to meet you: I’m Nobody!'}]],
+  [['به من اعتماد کن!','Be man e’temād kon!',{it:'Fidati di me!',en:'Trust me!'}],['زرشک!','Zereshk!',{it:'Sì, come no!',en:'Yeah, right!'}]],
+  [['کی از من قوی‌تره؟','Ki az man ghavitare?',{it:'Chi è più forte di me?',en:'Who is stronger than me?'}],['رستم سلام رسوند!','Rostam salām resund!',{it:'Rostam ti manda i saluti!',en:'Rostam says hello!'}]],
+  [['رستم جیگرمو برد!','Rostam jigaramo bord!',{it:'Rostam si è preso il mio fegato!',en:'Rostam took my liver!'}],['معلومه جیگر نداری!','Ma’lume jigar nadāri!',{it:'Si vede: non hai fegato!',en:'I can tell: no guts!'}]],
+  [['من که طلام!','Man ke talām!',{it:'Io sono tutto d’oro!',en:'I am pure gold!'}],['بدلی بودی!','Badali budi!',{it:'Macché, eri placcato!',en:'Gold-plated, more like!'}]],
+  [['من پهلوونم!','Man pahlavunam!',{it:'Io sono un campione!',en:'I am a champion!'}],['پشمک شدی!','Pashmak shodi!',{it:'Ora sei zucchero filato!',en:'Now you’re candy floss!'}]],
+  [['دریا یا کوه؟','Daryā yā kuh?',{it:'Ti butto in mare o sui monti?',en:'Shall I throw you in the sea or on the hills?'}],['هیچ‌کدوم، تخت!','Hichkodum, takht!',{it:'Nessuno dei due: sul trono!',en:'Neither: on the throne!'}]],
+  [['رو دیوار چی نوشته؟','Ru divār chi neveshte?',{it:'Che c’è scritto sul muro?',en:'What’s that writing on the wall?'}],['نوشته: باختی!','Neveshte: bākhti!',{it:'C’è scritto: hai perso!',en:'It says: you lost!'}]],
+  [['مارام گشنه‌شونه!','Mārām goshnashune!',{it:'I miei serpenti hanno fame!',en:'My snakes are hungry!'}],['مغز تموم شد!','Maghz tamum shod!',{it:'Cervello? Finito, mi spiace!',en:'Brains? Sorry, sold out!'}]]],
+ skel:{3:[['از اینجا زنده بیرون نمیری!','Az injā zende birun nemiri!',{it:'Da qui non esci viva!',en:'You won’t leave here alive!'}],['تو که خودت مردی!','To ke khodet mordi!',{it:'Ma se sei già morto!',en:'Says the dead one!'}]],
+  7:[['جونم به لبم رسیده!','Junam be labam reside!',{it:'Ho l’anima alle labbra!',en:'My soul is at my lips!'}],['کدوم لب؟','Kodum lab?',{it:'Quali labbra?',en:'What lips?'}]],
+  8:[['استخونام درد می‌کنه!','Ostokhunām dard mikone!',{it:'Mi fanno male le ossa!',en:'My bones ache!'}],['برو استراحت کن!','Boro esterāhat kon!',{it:'Va’ a riposarti, allora!',en:'Go and lie down, then!'}]]},
  fire:['زردی من از تو، سرخی تو از من!','Zardi-ye man az to, sorkhi-ye to az man!',{it:'A te il mio pallore, a me il tuo rossore!',en:'Take my pallor, give me your glow!'}],
- hair:['موئه، مار که نیست!','Mu’e, mār ke nist!',{it:'Sono capelli, mica serpenti!',en:'It’s hair, not snakes!'}],
- die:[['Ey vay!'],['Khāk bar saram!',{it:'(Terra sulla mia testa!)',en:'(Dust upon my head!)'}],['Āsh-e nakhorde o dahān-e sukhte!',{it:'(Minestra non mangiata e bocca scottata!)',en:'(Soup uneaten, yet a burnt mouth!)'}]]};
+ die:[['Ey vay!'],['Khāk bar saram!',{it:'(Povera me!)',en:'(Woe is me!)'}],['Āsh-e nakhorde o dahān-e sukhte!',{it:'(Neanche assaggiata la minestra, e già scottata!)',en:'(Not one sip of soup, and already burnt!)'}]]};
 // battute delle scenette
 const CS={seize:['بگیریدش!','Begiridesh!',{it:'Prendetela!',en:'Seize her!'}],letgo:['ولم کنید!','Velam konid!',{it:'Lasciatemi!',en:'Let me go!'}],mine:['تخت من!','Takht-e man!',{it:'Il trono è mio!',en:'The throne is mine!'}],dream:['به همین خیال باش!','Be hamin khiyāl bāsh!',{it:'Sì, continua a sognare!',en:'Keep dreaming!'}],ban:['موسیقی ممنوع!','Musiqi mamnu’!',{it:'Vietata la musica!',en:'Music is banned!'}],
  statue:['چه مجسمه‌ی خوشگلی!','Che mojassame-ye khoshgeli!',{it:'Ma che bella statua!',en:'What a lovely statue!'}],walked:['مجسمه راه رفت؟!','Mojassame rāh raft?!',{it:'La statua se n’è andata?!',en:'The statue walked off?!'}],
@@ -195,7 +199,9 @@ const cellX=x=>Math.floor(x/CW),rowOf=y=>Math.floor(y/CH),floorY=r=>(r+1)*CH-10;
 const DUR={F:9,V:3,R:7,A:15,I:12,T:10},POTION='HBFVRAIT',fx=k=>(lia.fx[k]||0)>0; // secondi di effetto delle pozioni
 const KIND={E:'guard',K:'skel',C:'cap',Z:'zah'};
 // l: livello; keep: si arriva dal livello prima, con le vite e il tempo di prima
+let told={}; // battute già dette in questo livello: non si ripetono
 function reset(l=0,keep){
+  told={};
   const old=lia;lvl=l;T=LEVELS[l].map(r=>[...r]);gates={};loose={};items={};rubble={};guards=[];parts=[];regrow=[];
   T.forEach((row,r)=>row.forEach((ch,c)=>{
     if(ch==='G')gates[key(c,r)]={o:0,timer:0};
@@ -624,7 +630,7 @@ function drawCell(c,r){
   if(rubble[key(c,r)])for(const[a,b,s]of[[8,4,5],[20,3,4],[30,5,6],[40,2,3]])ell(x+a,fy-b+2,s,s*.6,front);
 }
 // i segreti, piccoli e discreti: un luccichio ogni tanto
-function drawEgg(){const[c,r,k,col]=EGG[lvl];if(cut||Math.floor(c/10)!==room)return;const x=sx(c*CW)+26,y=Y0+floorY(r)-2,a=time*3;g.lineWidth=1;g.strokeStyle=ink();
+function drawEgg(){const[c,r,k,col]=EGG[lvl];if(cut||egg===2||Math.floor(c/10)!==room)return;const x=sx(c*CW)+26,y=Y0+floorY(r)-2,a=time*3;g.lineWidth=1;g.strokeStyle=ink();
   if(k==='tea'){ell(x,y-1,9,2.4,'w|#f4ecd8');poly([x-4,y-13,x+4,y-13,x+2.6,y-8,x+4,y-2,x-4,y-2,x-2.6,y-8],'m|#b8501a');rect(x+5,y-6,4,4,'w|#fff');g.beginPath();g.moveTo(x,y-16);g.quadraticCurveTo(x+3,y-19,x+Math.sin(a)*2,y-23);g.stroke();}
   if(k==='disc'){rect(x-12,y-5,24,5,'Q|#7a4a28');ell(x,y-7,11,4,'k|#15101c');ell(x,y-7,4,1.6,'w|'+col);ell(x+Math.cos(a)*8,y-7+Math.sin(a)*2.8,1,.7,'w|#fff',1);bones([[[x+11,y-13],[x+5,y-8],1.4,1.2],[[x+11,y-13],[x+11,y-5],1.6,1.6]],'w|#f2bf3d');}
   if(k==='ice'){bones([[[x,y],[x-1,y-12],1.6,1.2]],'M|#4a8a5a');for(let i=0;i<6;i++){const q=i*Math.PI/3;ell(x-1+Math.cos(q)*4,y-16+Math.sin(q)*4,3,3,'w|#c8f0ff');}ell(x-1,y-16,2,2,'w|#fff2a0');}
@@ -639,7 +645,7 @@ function balloon(){if(!bub||alertBox)return;const{e,l,at}=bub,V=view[0],bx=((at?
   g.fillStyle='#000';g.textAlign='center';L.forEach((q,i)=>{g.font=ft[i];g.direction=i?'ltr':'rtl';g.fillText(q,x+w/2,y+[19,34,47][i]);});g.direction='ltr';g.textAlign='left';}
 function pomegranate(x,y,z,open){ell(x,y-z,z,z*.95,'M|#c4264e');poly([x-z*.3,y-z*1.85,x-z*.45,y-z*2.4,x,y-z*2.05,x+z*.45,y-z*2.4,x+z*.3,y-z*1.85],'M|#a01c40');if(open){ell(x,y-z,z*.74,z*.7,'w|#fbe6c0');for(let i=0;i<14;i++)ell(x+Math.cos(i*2.4)*z*.16*Math.sqrt(i),y-z+Math.sin(i*2.4)*z*.15*Math.sqrt(i),z*.12,z*.14,'k|#d8183c',1);}}
 // la notte di Yalda: la neve alla finestra, il korsi, la melagrana, l'anguria, le candele e il libro di Hafez
-function drawFal(){const A=alertBox,[n,f1,f2,tr]=A.fal,[a,b,c]=tr[lang];g.save();g.lineWidth=1.1;g.strokeStyle=ink();g.beginPath();g.rect(1,39,W-2,H-40);g.clip();
+function drawFal(){const A=alertBox,[n,f1,f2,tr]=A.fal,[a,b]=tr[lang];g.save();g.lineWidth=1.1;g.strokeStyle=ink();g.beginPath();g.rect(1,39,W-2,H-40);g.clip();
   rect(0,39,W,H,'q|#4a2038',1);for(let i=0;i<12;i++)for(let j=0;j<5;j++)ell(22+i*43+(j%2)*21,60+j*44,2.2,2.2,'k|#6a3050',1);
   for(const x of[14,W-60]){rect(x,52,46,92,'w|#d9a03a');rect(x+4,56,38,84,'k|#141a44');if(x<99)ell(x+28,76,8,8,'w|#fff4c8',1);for(let i=0;i<12;i++){const u=(time*(.07+rnd(i,x)*.06)+rnd(i,4))%1;ell(x+7+rnd(i,9)*32+Math.sin(time+i)*2,58+u*78,1.2,1.2,'w|#fff',1);}rect(x+21.5,56,3,84,'w|#d9a03a');rect(x+4,96,38,3,'w|#d9a03a');}
   rect(-2,252,W+4,H,'M|#a8203c');for(let i=0;i<13;i++)poly([i*42,262,i*42+10,272,i*42,282,i*42-10,272],'w|#f2bf3d');rect(-2,246,W+4,7,'w|#f6ecd0');
@@ -647,7 +653,7 @@ function drawFal(){const A=alertBox,[n,f1,f2,tr]=A.fal,[a,b,c]=tr[lang];g.save()
   poly([62,60,256,66,450,60,450,240,256,246,62,240],'Q|#6a3a20');poly([68,56,256,62,444,56,444,234,256,240,68,234],'w|#fbf3dc');if(colour)for(let i=0;i<9;i++){g.fillStyle='rgba(120,80,30,.03)';g.fillRect(256-i*3,62,i*6,178);}
   for(const[u,v]of[[76,64],[436,64],[76,226],[436,226]]){ell(u,v,4,4,'w|#3fb0c8');ell(u,v,1.6,1.6,'k|#c4264e',1);}
   g.fillStyle='#000';g.textAlign='center';g.font=FONT;g.fillText(isYalda()?t('yalda'):t('falT'),256,80);g.direction='rtl';g.font='bold 20px '+AF;g.fillText(f1,256,108);g.fillText(f2,256,136);g.direction='ltr';
-  rect(196,147,120,1.2,'k|#c4264e',1);g.fillStyle='#000';g.font='12px Geneva,Verdana,sans-serif';g.fillText(a,256,166);g.fillText(b,256,182);g.font=FONT;g.fillStyle=colour?'#a01c40':'#000';g.fillText(c,256,206);
+  rect(196,147,120,1.2,'k|#c4264e',1);g.fillStyle='#000';g.font='12px Geneva,Verdana,sans-serif';g.fillText(a,256,174);g.fillText(b,256,194);
   g.fillStyle='#000';g.font='10px Geneva,Verdana,sans-serif';if(n)g.fillText('Hāfez, '+t('falN')(n),256,226);
   // sul tavolo
   for(const x of[28,484]){rect(x-5,206,10,46,'w|#fff6e0');const f=Math.sin(time*9+x)*1.5;if(colour){const q=g.createRadialGradient(x,196,2,x,196,46);q.addColorStop(0,'rgba(255,200,90,.6)');q.addColorStop(1,'rgba(255,200,90,0)');g.fillStyle=q;g.fillRect(x-46,150,92,92);}blob([[x-4,204],[x-3,196],[x+f,186],[x+3,196],[x+4,204]],'w|#ffc23a');}
@@ -902,8 +908,8 @@ function groundChecks(dt){const L=lia,c=cellX(L.x),ch=tile(c,L.r);
   if(items[k])drink(k,items[k]);
   if(ch==='D'&&!over){if(guards.some(q=>q.cap&&q.alive)){if(!msg)say(t('locked'),2.5);}else win();}
 }
-function bow(E){egg=true;const all=nEggs();eggs|=1<<lvl;savePref();SFX.egg(lvl);if(lia.hp<lia.max)lia.hp++;
-  alertBox={fa:E[4],lines:[...E[5][lang],...(nEggs()===9&&all<9?['',t('eggAll')]:[])],btn:t('ok'),fn:()=>{alertBox=null;}};menus=MENUS();}
+function bow(E){egg=true;const all=nEggs();eggs|=1<<lvl;savePref();if(!JUKE[lvl])SFX.egg(lvl);if(lia.hp<lia.max)lia.hp++;
+  alertBox={fa:E[4],lines:[...E[5][lang],...(nEggs()===9&&all<9?['',t('eggAll')]:[])],btn:t('ok'),fn:()=>{alertBox=null;egg=2;sparkAt(E[0]*CW+38,floorY(E[1])-10);SFX.pick();}};jukebox(lvl);menus=MENUS();}
 const speak=(e,l)=>bub={e,l,life:3};
 const isYalda=()=>{const d=new Date();return d.getMonth()===11&&(d.getDate()===20||d.getDate()===21);}; // la notte più lunga
 // il fal: si apre il libro a caso, al massimo tre volte di fila
@@ -922,11 +928,11 @@ function swing(a,b){const dx=b.x-a.x,ok=Math.sign(dx)===a.dir&&Math.abs(dx)<76&&
   if(b.st==='parry'){const mx=(a.x+b.x)/2;SFX.clang();sparkAt(mx,a.y-50);parts.push({x:mx,y:a.y-50,vy:0,g:0,life:.16,star:1});stop=.05;
     if(b!==lia){setSt(a,'blocked');b.think=.15;if(Math.random()<b.D[6]){setSt(b,'strike');b.hitDone=false;b.wu=Math.max(.34,b.D[3]);b.combo=b.feint=false;}} // risponde subito
     else{const top=lia.t<.18;setSt(lia,'clash');lia.pcd=0; // al momento giusto il nemico resta scoperto
-      if(top){setSt(a,'open');a.think=.3;lia.rip=1;stop=.11;shk=.12;SFX.perfect();say(t('perfect'),1.6);}else{setSt(a,'blocked');a.think=.4;lia.rip=0;}}
+      if(top){setSt(a,'open');a.think=.3;lia.rip=1;stop=.11;shk=.12;SFX.perfect();if(!told.perfect){told.perfect=1;say(t('perfect'),1.6);}}else{setSt(a,'blocked');a.think=.4;lia.rip=0;}}
     return;}
   SFX.hit();sparkAt(b.x-a.dir*6,b.y-44);stop=.05;
   if(b===lia){hurt(lia,1,'sword');if(lia.st!=='dead')setSt(lia,'hurt');}
-  else{b.hp-=a===lia&&fx('A')?2:1;b.think=.35;setSt(b,b.hp>0?'hurt':'dead');if(b.hp<=0){b.alive=false;SFX.die(.6);if(b!==lia){SFX.beat();speak(lia,b.said===SAY.hair?SAY.hair:any(SAY.won));}if(b.cap)SFX.gate();}}}
+  else{b.hp-=a===lia&&fx('A')?2:1;b.think=.35;setSt(b,b.hp>0?'hurt':'dead');if(b.hp<=0){b.alive=false;SFX.die(.6);if(b!==lia){SFX.beat();if(b.said)speak(lia,b.said[1]);}if(b.cap)SFX.gate();}}}
 function updGuard(q,dt){q.t+=dt;turn(q,dt);
   if(!q.alive){ease(q.pose,POSE.dead,Math.min(1,dt*7));return;}
   const same=!fx('I')&&lia.r===q.r&&Math.floor(lia.x/RW)===Math.floor(q.x/RW)&&lia.st!=='dead'&&lia.st!=='gone'&&onGround(lia),dx=lia.x-q.x,d=Math.abs(dx);let tp=POSE.eng;
@@ -976,7 +982,7 @@ function step(dt){
   shk-=dt;const ds=fx('T')?dt*.35:dt;for(let c=room*10;c<room*10+10;c++)for(let y=0;y<NR;y++){const h=T[y][c],j=h==='J';if(h!=='X'&&!j)continue;const p=j?wt/2.8+c*.41:wt/2.3+c*.37,v=Math.max(.15,1-Math.abs(lia.x-(c+.5)*CW)/330);if(Math.floor(p+ds/(j?2.8:2.3))>Math.floor(p))j?SFX.fire(v*.5):SFX.chop(v);}
   wt+=ds; // la pozione dell'orologio rallenta tutto tranne Shahrzad
   if(fx('A')&&foeNear()&&Math.random()<dt*20)parts.push({x:lia.x+lia.dir*(20+Math.random()*24),y:lia.y-44-Math.random()*8,vx:0,vy:-30,g:-.1,life:.35,col:'k|#ff7a1f'});
-  updLia(dt);if(lia.st==='air'&&!lia.suri&&tile(cellX(lia.x),lia.r)==='J'){lia.suri=1;speak(lia,SAY.fire);}const fo=foeNear();if(fo&&!fo.met){fo.met=true;SFX.foe();const l=fo.kind==='skel'?SAY.skel[0]:fo.cap&&SAY.cap[lvl]||any(SAY.meet);if(l[1].startsWith('Muh'))fo.said=SAY.hair;speak(fo,l);}if(bub&&(bub.life-=dt)<=0)bub=null;for(const q of guards)updGuard(q,ds);updWorld(ds);
+  updLia(dt);if(lia.st==='air'&&!lia.suri&&tile(cellX(lia.x),lia.r)==='J'){lia.suri=1;speak(lia,SAY.fire);}const fo=foeNear();if(fo&&!fo.met){fo.met=true;SFX.foe();const k=fo.kind==='zah'?'cap':fo.kind,p=SAY[k][lvl];if(p&&!told[k]){told[k]=1;fo.said=p;speak(fo,p[0]);}}if(bub&&(bub.life-=dt)<=0)bub=null;for(const q of guards)updGuard(q,ds);updWorld(ds);
   if(!lia.sword&&!msg&&guards.some(q=>q.alive&&q.r===lia.r&&Math.abs(lia.x-q.x)<200&&Math.floor(q.x/RW)===room))say(t('nosword'));
   if(msg&&(msg.life-=dt)<=0)msg=msg.next||null;
   if(lia.st==='dead'&&(deadT-=dt)<=0&&!alertBox)alertBox={lines:[...any(SAY.die).map(q=>q[lang]||q),t('died')[lia.why]||''],btn:t('again'),fn:respawn};
@@ -1061,11 +1067,10 @@ const SFX={click:()=>osc(1200,.03,'square',.03),
   cork:()=>{osc(480,.05,'sine',.16,1250);nz(.03,.1,1400,0,2);},glug:()=>osc(230+Math.random()*90,.1,'sine',.15,480),
   potion:w=>riff({H:[4,5,7],B:[0,4,7,9,12],F:[7,9,10,12],V:[5,4,1,0],R:[7,0,7,0],A:[0,1,4,7],I:[12,10,8,5],T:[7,5,7,5]}[w],w==='T'?.2:.11,.07,w==='V'?ney:oud,w==='V'?-12:12),
   fal:()=>riff([7,8,7,5,4,null,5],.26,.06,ney,0),
-  egg:n=>{if(n===2||n===3){for(const[i,m]of(n===2?[0,0,4,5,null,4,1,0]:[7,null,8,7,5,null,4,5]).entries())if(m!==null){osc(MN(deg(m)),.3,'sawtooth',.05,0,i*.19);osc(MN(deg(m))*1.006,.3,'square',.025,0,i*.19);osc(MN(deg(m)-12),.22,'sine',.09,0,i*.19);}} // chitarra fuzz
-    else if(n===5){for(const[m,d,a]of[[7,.5,0],[9,.5,.4],[12,2.2,.85]])for(let k=0;k<d*12;k++)fm(MN(12+deg(m))*(1+Math.sin(k*1.6)*.012),.2,.05,a+k/12,1,.5,.04);nz(.2,.12,5200,2.6,4);} // un acuto, e un vetro
-    else riff([[0,4,7,4,5],[7,5,4,7,9,7],0,0,[5,7,8,7,5,4],0,[7,7,9,7],[4,5,4,1,0],[0,5,7,9,12]][n],.16,.09);},
+  egg:n=>riff(n===0?[0,4,7,4,5]:n===6?[7,7,9,7]:[0,5,7,9,12],.16,.09),
   thunder:()=>{nz(.12,.4,1500,0,.7,300);nz(1.5,.5,170,.06,.7,60);osc(52,1.2,'sine',.16,30,.05);},
   scratch:()=>{nz(.1,.35,900,0,3,3200);nz(.16,.35,2600,.09,3,500);osc(300,.14,'sawtooth',.05,70,.08);},cricket:()=>{for(const a of[0,.07,.14,.34,.41,.48])osc(4300,.045,'sine',.035,4500,a);}, // la puntina che salta, e un grillo
+  needle:()=>{nz(.05,.3,700,0,1);for(let i=0;i<7;i++)nz(.008,.14,3000+Math.random()*2500,.07+Math.random()*.4,2);}, // la puntina che si appoggia
   pick:()=>riff([0,4,5,7,8,7],.13,.10),foe:()=>{riff([1,0],.2,.09,ney,-12);osc(70,.3,'sine',.2,42);osc(70,.4,'sine',.2,40,.2);},
   beat:()=>riff([7,8,10,12],.1,.08,oud,0),win:()=>riff([0,4,7,null,5,7,8,7,null,12],.15,.10)};
 
@@ -1115,8 +1120,34 @@ TUNES.splice(4,0,
   [0,null,0,5,null,5,7,null],[8,null,10,null,12,null,null,null],[10,8,7,null,5,null,4,null],[1,null,null,null,0,null,null,null]],
  [[7,null,null,8,7,5,4,null],[7,null,null,null,null,null,null,null],[9,null,null,8,7,null,5,null],[4,null,5,null,7,null,null,null],
   [0,null,4,5,7,null,9,null],[10,9,8,null,7,null,null,null],[8,null,7,5,4,null,1,null],[0,null,null,null,null,null,null,null]]);
+// ===== Il giradischi: motivi originali a 8 bit nello spirito di ogni artista, in giro finché il cartello è aperto =====
+// e: durata di un passo; w: onda del canto; c: accordi, uno per battuta; b: passi del basso; d: batteria (k cassa, s rullante, h piatto); m: melodia in note MIDI, "." tiene la nota, "-" tace
+const JUKE={
+ 1:{e:.17,w:'square',c:'45m 45m 50m 45m 40 40 45m 45m',b:'x..x..',d:'k.hs.h',m:['69 . 72 76 . 74','72 . 71 69 . .','74 . 77 81 . 79','76 . . 72 . 74','76 . 74 71 . 68','71 . 72 74 . .','72 . 71 69 . 64','69 . . - . .']},
+ 2:{e:.145,w:'sawtooth',c:'40 40 45m 40',b:'x..xx.x.x..xx.x.',d:'k.h.s.hkk.h.s.h.',m:['52 . . 52 53 . 56 . 57 . 56 . 53 . 52 .','52 . . 52 53 . 56 . 59 . . . 57 . 56 .','64 . . 62 60 . 59 . 57 . 59 . 60 . 59 .','57 . 56 . 53 . 56 . 52 . . . . . - .']},
+ 3:{e:.22,w:'triangle',c:'40m 48 45m 47 40m 43 47 40m',b:'x.....',d:'h.....',m:['83 . . 79 . 76','84 . . 79 . .','81 . 76 . 72 .','78 . . . 75 .','79 . 78 76 . 71','74 . 79 . 83 .','81 . . 78 . 75','76 . . . . .']},
+ 4:{e:.125,w:'square',c:'43m 51 53 50 43m 51 53 50',b:'x.xx.xx.x.xx.xx.',d:'k.h.s.h.k.hks.h.',m:['74 . . 72 70 . 72 . 74 . . . 67 . 70 .','75 . . 74 72 . 70 . 67 . . . - . 67 .','72 . . 70 69 . 70 . 72 . 75 . 74 . 72 .','69 . 66 . 69 . 72 . 74 . . . - . . .','79 . . 77 74 . 72 . 74 . . . 70 . 74 .','75 . . 79 77 . 75 . 74 . 72 . 70 . 72 .','69 . 72 . 77 . 75 . 74 . 72 . 69 . 70 .','72 . 69 . 66 . 69 . 67 . . . - . . .']},
+ 5:{e:.16,w:'triangle',c:'53 53 58 48 53 50m 48 53',b:'x.....',d:'......',m:['77 . . 81 . .','84 . . . . 82','82 81 82 86 . .','84 . 82 79 . .','81 84 89 . 88 86','86 84 82 81 82 84','88 . 91 . 88 .','89 . . . . .']},
+ 7:{e:.2,w:'sawtooth',c:'45m 50m 43 48 53 40',b:'x...x.x.',d:'k.h.s.h.',m:['64 . 69 . 71 72 71 .','69 . . 74 . 72 71 69','71 . . . 67 . 69 71','72 . . 71 72 . 76 .','77 . 76 74 72 . 71 69','68 . 71 . 64 . . .']}};
+let juke=null;
+function jukebox(n){const A=ac();if(!A||!JUKE[n])return;const q=JUKE[n],out=A.createGain();out.connect(bus(A));SFX.needle();
+  juke={q,out,box:alertBox,next:A.currentTime+.45,i:0,m:q.m.map(r=>r.split(' ')),c:q.c.split(' ')};}
+function chip(type,f,d,v,t0,vib){const A=AC,o=A.createOscillator(),k=A.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);
+  if(vib&&d>.3)for(let x=.2;x<d;x+=.045)o.frequency.setValueAtTime(f*(1+Math.sin(x*36)*.009),t0+x); // vibrato a scatti, da computer di casa
+  k.gain.setValueAtTime(v,t0);k.gain.setValueAtTime(v*.7,t0+Math.min(.05,d/3));k.gain.linearRampToValueAtTime(.0001,t0+d);o.connect(k).connect(juke.out);o.start(t0);o.stop(t0+d+.02);}
+function drum(ch,t0){const A=AC;if(ch==='k'){const o=A.createOscillator(),k=A.createGain();o.type='triangle';o.frequency.setValueAtTime(150,t0);o.frequency.exponentialRampToValueAtTime(42,t0+.11);k.gain.setValueAtTime(.16,t0);k.gain.exponentialRampToValueAtTime(.0001,t0+.13);o.connect(k).connect(juke.out);o.start(t0);o.stop(t0+.15);return;}
+  const d=ch==='s'?.1:.03,n=A.sampleRate*d|0,b=A.createBuffer(1,n,A.sampleRate),z=b.getChannelData(0),h=ch==='s'?6:2,s=A.createBufferSource(),k=A.createGain();for(let i=0,v=0;i<n;i++){if(i%h===0)v=Math.random()<.5?-1:1;z[i]=v*(1-i/n);}s.buffer=b;k.gain.value=ch==='s'?.035:.014;s.connect(k).connect(juke.out);s.start(t0);}
+// vero finché il disco gira; quando il cartello si chiude, il volume scende e torna la musica del livello
+function spin(){if(!juke)return false;const A=AC,J=juke,{q,m,c}=J,hz=n=>440*2**((n-69)/12);
+  if(alertBox!==J.box||!sound){J.out.gain.setTargetAtTime(0,A.currentTime,.06);setTimeout(()=>J.out.disconnect(),600);juke=null;return false;}
+  if(J.next<A.currentTime)J.next=A.currentTime+.05;
+  while(J.next<A.currentTime+.3){const L=m[0].length,bar=Math.floor(J.i/L)%m.length,i=J.i%L,n=m[bar][i],root=parseInt(c[bar]),ch=[0,c[bar].endsWith('m')?3:4,7,12],t0=J.next;
+    if(n!=='.'&&n!=='-'){let k=1;while(i+k<L&&m[bar][i+k]==='.')k++;chip(q.w,hz(+n),q.e*k*.95,q.w==='triangle'?.11:.05,t0,true);}
+    chip('square',hz(root+12+ch[i%4]),q.e*.5,.011,t0);if(q.b[i]==='x')chip('triangle',hz(root-(root>47?12:0)),q.e*1.8,.1,t0);if('ksh'.includes(q.d[i]))drum(q.d[i],t0);
+    J.next+=q.e;J.i++;}
+  return true;}
 let rNext=0,rStep=0;
-function score(){const A=music&&AC&&sound?AC:null;if(!A||over||cut&&cut.mute){rNext=0;rStep=0;return;}
+function score(){const A=music&&AC&&sound?AC:null;if(spin()||!A||over||cut&&cut.mute){rNext=0;rStep=0;return;}
   const duel=!cut&&!!foeNear(),e=duel?.4:.24;if(rNext<A.currentTime)rNext=A.currentTime+.05;
   while(rNext<A.currentTime+.3){const dl=rNext-A.currentTime,n=rStep%(cut?64:176),i=rStep%8,bar=(Math.floor(n/8)+(cut?0:Math.floor(rStep/176)%2*4))%8,rt=ROOT[lvl];
     if(duel){osc(78,.2,'sine',rStep%2?.10:.17,44,dl);rStep=rStep%2+152;} // cuore e tamburo; dopo il duello, silenzio e poi una frase nuova
