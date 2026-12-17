@@ -9,7 +9,7 @@ import pathlib, re, sys
 from home import emme
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OGV = 7  # alzarlo quando cambiano le immagini social (tools/og.py): i social tengono in memoria la vecchia
+OGV = 8  # alzarlo quando cambiano le immagini social (tools/og.py): i social tengono in memoria la vecchia
 HOME = 'https://mariomele.github.io/edu/'
 # la M con gli occhiali, la stessa della home
 EMME = f'<svg viewBox="0 0 1322 794" width="36" height="22" aria-hidden="true">{emme()}</svg>'

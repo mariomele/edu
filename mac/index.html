@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sala Giochi 1-bit</title>
+<title>Sala Giochi Retrò</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="Tre giochi originali come sui computer degli anni '80 e '90, in bianco e nero o a colori: scacchi che combattono, air hockey al bar e una fuga a piattaforme con duelli di spada.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Imparare giocando">
-<meta property="og:title" content="Sala Giochi 1-bit · 1-bit Game Room">
+<meta property="og:title" content="Sala Giochi Retrò · Retro Game Room">
 <meta property="og:description" content="Tre giochi in bianco e nero o a colori, come sulle scrivanie dei computer di fine anni '80: Scacchi d'Arme, Disco Volante e Princess of Persia. In italiano e in inglese.">
 <meta property="og:url" content="https://mariomele.github.io/edu/mac/">
-<meta property="og:image" content="https://mariomele.github.io/edu/mac/og.png?v=7"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://mariomele.github.io/edu/mac/og.png?v=8"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ footer{margin-top:auto;background:#fff;border-top:1px solid #000;text-align:cent
 <main>
 <div style="display:flex;flex-direction:column;gap:18px;align-items:center;width:min(600px,100%)">
 <section class="win" aria-labelledby="t1">
-<div class="tt"><i></i><b id="t1" data-it="Sala Giochi 1-bit" data-en="1-bit Game Room">Sala Giochi 1-bit</b></div>
+<div class="tt"><i></i><b id="t1" data-it="Sala Giochi Retrò" data-en="Retro Game Room">Sala Giochi Retrò</b></div>
 <div class="info"><span data-it="3 elementi" data-en="3 items">3 elementi</span><span data-it="pronti a giocare" data-en="ready to play">pronti a giocare</span></div>
 <div class="icons">
 <a class="ic" href="../scacchi/" data-href="../scacchi/">
@@ -66,7 +66,7 @@ footer{margin-top:auto;background:#fff;border-top:1px solid #000;text-align:cent
 <small data-it="Salti, duelli e pozioni da Alamut a Persepoli." data-en="Jumps, duels and potions from Alamut to Persepolis.">Salti, duelli e pozioni da Alamut a Persepoli.</small></div></a>
 </div></section>
 <div class="note">
-<p data-it="Tre giochi in bianco e nero, come sulle scrivanie dei computer di fine anni ’80: finestre a righe, menu a tendina e pixel soltanto neri o bianchi. Chi vuole i colori li accende dal pulsante in alto a destra, in ogni gioco." data-en="Three black-and-white games, as on the computer desktops of the late ’80s: striped windows, pull-down menus and pixels that are only black or white. If you want colour, switch it on with the button at the top right of each game.">Tre giochi in bianco e nero, come sulle scrivanie dei computer di fine anni ’80: finestre a righe, menu a tendina e pixel soltanto neri o bianchi. Chi vuole i colori li accende dal pulsante in alto a destra, in ogni gioco.</p>
+<p data-it="Tre giochi come sui computer di fine anni ’80, con finestre a righe, menu a tendina e pixel grossi. Puoi giocare in bianco e nero o a colori: in ogni gioco si cambia dal pulsante in alto a destra." data-en="Three games like on the computers of the late ’80s, with striped windows, pull-down menus and chunky pixels. You can play in black and white or in colour: the button at the top right of each game switches between them.">Tre giochi come sui computer di fine anni ’80, con finestre a righe, menu a tendina e pixel grossi. Puoi giocare in bianco e nero o a colori: in ogni gioco si cambia dal pulsante in alto a destra.</p>
 <p data-it="Sono ispirati ai generi di allora (scacchi animati, air hockey in prospettiva, avventura a piattaforme con la spada), ma personaggi, disegni e suoni sono nuovi. Si gioca col mouse, con la tastiera o col dito." data-en="They are inspired by the genres of the time (animated chess, perspective air hockey, a sword-fighting platform adventure), but characters, drawings and sounds are new. Play with the mouse, the keyboard or a finger.">Sono ispirati ai generi di allora (scacchi animati, air hockey in prospettiva, avventura a piattaforme con la spada), ma personaggi, disegni e suoni sono nuovi. Si gioca col mouse, con la tastiera o col dito.</p>
 </div>
 </div>
@@ -83,7 +83,7 @@ function setLang(l){lang=l;localStorage.setItem('salaLang',l);document.documentE
   document.querySelectorAll('[data-it]').forEach(e=>e.textContent=e.dataset[l]);
   document.querySelectorAll('[data-href]').forEach(a=>a.href=a.dataset.href+(l==='en'?'?lang=en':'?lang=it'));
   document.querySelector('.bar a').href=l==='en'?'../en/':'../';
-  document.title=l==='en'?'1-bit Game Room':'Sala Giochi 1-bit';
+  document.title=l==='en'?'Retro Game Room':'Sala Giochi Retrò';
   document.getElementById('it').classList.toggle('on',l==='it');document.getElementById('en').classList.toggle('on',l==='en');}
 document.getElementById('it').onclick=()=>setLang('it');document.getElementById('en').onclick=()=>setLang('en');
 const ck=()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString(lang==='it'?'it-IT':'en-GB',{hour:'2-digit',minute:'2-digit'});

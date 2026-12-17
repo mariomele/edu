@@ -152,7 +152,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
       ('candor/', 'Candor', cover_candor),
       ('elementi/', 'Il Gioco degli Elementi', cover_elementi),
       ('particelle/', 'Lo zoo delle particelle', cover_particelle),
-      ('mac/', 'Sala Giochi 1-bit', cover_sala)]),
+      ('mac/', 'Sala Giochi Retrò', cover_sala)]),
  'en': dict(lang='en', title='Mario Mele Edu · Games by Mario Mele', desc='Free games that open in your browser, for kids and curious adults: science, tricks of the mind, numbers and robots.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='Free to play in your browser, no sign-up.', h1='Games by Mario Mele', scopo='Free games to understand ideas in science, logic and critical thinking. First you play, then you find out what is behind it.', lead='A robot that makes socks, a zoo of particles, an island of mistakes. Pick one and play.',
@@ -172,7 +172,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
       ('candor/en/', 'Candor', cover_candor),
       ('elementi/en/', 'The Elements Game', cover_elementi),
       ('particelle/en/', 'The Particle Zoo', cover_particelle),
-      ('mac/?lang=en', '1-bit Game Room', cover_sala)]),
+      ('mac/?lang=en', 'Retro Game Room', cover_sala)]),
 }
 
 # the hero introduces one game at a time, in this order: the first one shows without scripts
