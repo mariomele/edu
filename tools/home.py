@@ -64,19 +64,7 @@ def cover_cipolla(t):
             '<path d="M84 150h232M200 252V48" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg>')
 
 def cover_nash(t):
-    # the prisoner's dilemma board on the green felt, the equilibrium cell starred
-    cells = [(0, 0, 3, 3), (1, 0, 0, 5), (0, 1, 5, 0), (1, 1, 1, 1)]
-    body = ''.join(f'<g transform="translate({110+c*118} {92+r*94})"><rect width="108" height="84" rx="16" fill="{"#fff3c4" if (r, c) == (1, 1) else "#eef6f2"}" stroke="{"#ffd23f" if (r, c) == (1, 1) else "none"}" stroke-width="5"/>'
-                   f'<text x="14" y="70" font-family="Fredoka" font-weight="700" font-size="34" fill="#1563c7">{a}</text><text x="94" y="30" text-anchor="end" font-family="Fredoka" font-weight="700" font-size="24" fill="#c63a28">{b}</text></g>'
-                   for c, r, a, b in cells)
-    lab = lambda x, y, w, fill, ink, txt: f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="10" fill="{fill}"/><text x="{x+w/2}" y="{y+21}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="{ink}">{html.escape(txt)}</text>'
-    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><defs><pattern id="cn" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#1d7a62"/></pattern></defs>'
-            '<rect width="400" height="300" fill="#11624d"/><rect width="400" height="300" fill="url(#cn)"/>'
-            '<rect x="20" y="40" width="360" height="236" rx="28" fill="#0b2f27" opacity=".35"/>'
-            + lab(110, 54, 108, '#ff6b5a', '#2a0904', t['nash'][0]) + lab(228, 54, 108, '#ff6b5a', '#2a0904', t['nash'][1])
-            + lab(28, 119, 74, '#2f8fff', '#fff', t['nash'][0]) + lab(28, 213, 74, '#2f8fff', '#fff', t['nash'][1])
-            + body + '<text x="282" y="243" text-anchor="middle" font-size="30" fill="#ffd23f" stroke="#c99a00" stroke-width="1.5">★</text>'
-            '</svg>')
+    return (ROOT / 'nash/copertina.svg').read_text()  # la scrive tools/nash_og.py
 
 def cover_ariely(t):
     # the art deco store in section, a magpie at the door with a price tag
@@ -172,7 +160,7 @@ def cover_sala(t):
 T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', desc='Giochi gratuiti da aprire nel browser, per bambini e adulti curiosi: scienza, trucchi della mente, numeri e robot.',
    url='https://mariomele.github.io/edu/', og='og.png', other='en/', other_lab='English', other_lang='en', base='',
    cap='Si gioca gratis nel browser, senza registrarsi.', h1='I giochi di Mario Mele', scopo='Giochi gratuiti per capire idee di scienza, logica e pensiero critico. Prima si gioca, poi si scopre che cosa c’è dietro.', lead='Un robot che fa calzini, uno zoo di particelle, un luna park che ti frega. Scegli e gioca.',
-   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', bi='Luna Park', nash=['Condividi', 'Arraffa'], tr='«Quindi vuoi vietare tutto!»', pw=['Il Gazzettino', 'Due auto si sono'],
+   lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], ar='MAGAZZINI PREVEDIBILI', bi='Luna Park', tr='«Quindi vuoi vietare tutto!»', pw=['Il Gazzettino', 'Due auto si sono'],
    nav='Scaffali', by='Un progetto di',
    S=[('scienza', 'Scienza e storia', ['elementi', 'particelle', 'alphabet']), ('mente', 'Trucchi della mente', ['bias', 'ariely', 'linguaggio', 'troll']),
       ('scelte', 'Numeri e scelte', ['mathgames', 'nash', 'cipolla']), ('macchine', 'Robot e computer', ['bit', 'candor', 'mac'])], it_only='',
@@ -192,7 +180,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
  'en': dict(lang='en', title='Mario Mele Edu · Games by Mario Mele', desc='Free games that open in your browser, for kids and curious adults: science, tricks of the mind, numbers and robots.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='Free to play in your browser, no sign-up.', h1='Games by Mario Mele', scopo='Free games to understand ideas in science, logic and critical thinking. First you play, then you find out what is behind it.', lead='A robot that makes socks, a zoo of particles, a funfair that fools you. Pick one and play.',
-   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', bi='Funfair', nash=['Share', 'Grab'], tr='“So you want to ban it all!”', pw=['The Gazette', 'Two cars'],
+   lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], ar='PREDICTABLE STORE', bi='Funfair', tr='“So you want to ban it all!”', pw=['The Gazette', 'Two cars'],
    nav='Shelves', by='A project by',
    S=[('science', 'Science and history', ['elementi', 'particelle', 'alphabet']), ('mind', 'Tricks of the mind', ['bias', 'ariely', 'linguaggio', 'troll']),
       ('choices', 'Numbers and choices', ['mathgames', 'nash', 'cipolla']), ('machines', 'Robots and computers', ['bit', 'candor', 'mac'])], it_only=' <span class="it-only">(in Italian)</span>',
@@ -216,7 +204,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('bit', 'Un robot ha un solo compito: calzini, biscotti o post. Quanto sei disposto a lasciargli fare?'),
    ('bias', 'Il Professor Scorciatoia ha quattro bancarelle e un trucco per ognuna. Scommetti che ci caschi?'),
    ('particelle', 'Quark, gluoni e il bosone di Higgs vivono in uno zoo. Riesci a trovarli tutti e 17?'),
-   ('nash', 'Tira dodici rigori a un portiere che studia le tue abitudini. Quanti ne segni?'),
+   ('nash', 'Un polpo in porta studia le tue abitudini: dieci rigori, quanti ne segni?'),
    ('alphabet', 'Scegli una lettera e torna indietro di 5000 anni, fino al disegno da cui è nata.'),
    ('troll', 'Nei commenti si nascondono dei troll. Impara i loro trucchi e catturali, una figurina alla volta.'),
    ('mathgames', 'Sfida un amico o il computer a Hex, Nim e Buco nero. Le regole si spiegano in un minuto.'),
@@ -230,7 +218,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('bit', 'A robot has one job: socks, cookies or posts. How much are you willing to let it do?'),
    ('bias', 'Professor Shortcut has four booths and a trick for each. Bet you will fall for it?'),
    ('particelle', 'Quarks, gluons and the Higgs boson live in a zoo. Can you find all 17?'),
-   ('nash', 'Take twelve penalties against a goalkeeper who studies your habits. How many will you score?'),
+   ('nash', 'An octopus in goal studies your habits: ten penalties, how many will you score?'),
    ('alphabet', 'Pick a letter and go back 5000 years, to the drawing it was born from.'),
    ('troll', 'Trolls are hiding in the comments. Learn their tricks and catch them, one sticker at a time.'),
    ('mathgames', 'Challenge a friend or the computer to Hex, Nim and Black hole. The rules take a minute.'),
@@ -251,7 +239,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
    'linguaggio': ('Un pappagallo dirige un giornale e ti ha assunto. Cambia una parola sola e la notizia diventa un’altra!', 'Leggere con spirito critico'),
    'troll': ('I troll si nascondono nei commenti. Scopri i loro trucchi, riempi l’album e sfida il Trollone!', 'Discutere bene'),
    'mathgames': ('L’hotel infinito è pieno. C’è posto anche per te? Scoprilo, poi sfida un amico o il computer.', 'Logica e probabilità'),
-   'nash': ('Condividi o arraffi? Attento: anche l’altro sta pensando a che cosa farai tu.', 'Teoria dei giochi'),
+   'nash': ('Dodici furbacchioni al tavolo verde. Attento: anche loro pensano a che cosa farai tu.', 'Teoria dei giochi'),
    'cipolla': ('C’è chi aiuta, chi frega e chi combina pasticci. Sai riconoscerli prima che rovinino il villaggio?', 'Pensare alle conseguenze'),
    'bit': ('Dai a un robot un solo compito: calzini, biscotti, quello che vuoi. E se poi non si ferma più?', 'Intelligenza artificiale'),
    'candor': ('Candor ti guarda, ti ascolta e dice «sembra vero» o «sembra falso». Ci azzecca? Mettilo alla prova!', 'Non fidarsi troppo delle macchine'),
@@ -265,7 +253,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
    'linguaggio': ('A parrot runs a newspaper and has hired you. Change just one word and the story becomes another!', 'Critical reading'),
    'troll': ('Trolls are hiding in the comments. Spot their tricks, fill the album and face the Megatroll!', 'Arguing well'),
    'mathgames': ('The infinite hotel is full. Is there room for you too? Find out, then challenge a friend or the computer.', 'Logic and probability'),
-   'nash': ('Share or grab? Careful: the other player is wondering what you will do.', 'Game theory'),
+   'nash': ('Twelve sly players at the green table. Careful: they are wondering what you will do, too.', 'Game theory'),
    'cipolla': ('Some people help, some cheat, some just make a mess. Can you spot them before they ruin the village?', 'Thinking about consequences'),
    'bit': ('Give a robot a single job: socks, cookies, whatever you like. What if it never stops?', 'Artificial intelligence'),
    'candor': ('Candor watches, listens and says “looks true” or “looks false”. Is it right? Put it to the test!', 'Not trusting machines too much'),
@@ -281,7 +269,7 @@ FATTI = {'elementi': ('1', 2, '118', 'scienza memoria causa', ''),
    'linguaggio': ('1', 3, '5', 'critico parole memoria', ''),
    'troll': ('1c', 3, '3', 'critico dialogo calma', 'stampa'),
    'mathgames': ('12', 2, '3–20', 'numeri strategia critico', ''),
-   'nash': ('1', 2, '4', 'strategia scelte insieme', ''),
+   'nash': ('1', 2, '12', 'strategia scelte insieme', 'voce'),
    'cipolla': ('1', 2, '3', 'empatia scelte causa', 'voce'),
    'bit': ('1', 2, '½–3', 'tecno strategia numeri', ''),
    'candor': ('12', 1, '3+', 'occhio critico tecno', 'camera'),
@@ -309,7 +297,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    'linguaggio': ('pagine', 'Si lavora nel giornale di un pappagallo. Due filmati di incidenti, e la domanda cambia una parola sola: le auto «si sono toccate» o «si sono schiantate»?', 'Che le parole scelte da chi racconta cambiano quello che capiamo, e perfino quello che ricordiamo.', 'Prendiamo un titolo di oggi: con quali altre parole si poteva scrivere?', 'L’esperimento di Elizabeth Loftus e John Palmer (1974) e altri studi sul linguaggio, citati nel gioco con le loro repliche.'),
    'troll': ('livelli', 'Si leggono commenti come quelli dei social e si tocca il pezzo col trucco. Ogni troll smascherato diventa una figurina. C’è anche un percorso per i più grandi, con casi e album suoi.', 'A riconoscere diciannove ragionamenti che sembrano giusti e non lo sono, e a rispondere con calma.', 'L’ultima volta che abbiamo litigato, qualcuno ha usato uno di questi trucchi? Anch’io?', 'Le fallacie classiche della logica, con i loro nomi veri: ad personam, fantoccio, falso dilemma. Messaggi e personaggi sono inventati.'),
    'mathgames': ('minuti', 'Tredici giochi di strategia, contro un amico o il computer, e sei enigmi da soli: ninfee che raddoppiano, grafici bugiardi, un hotel infinito.', 'A pensare alla mossa dopo, e a non fidarsi sempre dell’intuito quando ci sono di mezzo i numeri.', 'Un hotel infinito è tutto pieno. Come fai a trovare posto per me?', 'Problemi classici della matematica, come l’hotel di David Hilbert (1924) e le stime di Enrico Fermi. Ogni gioco spiega la sua idea.'),
-   'nash': ('livelli', 'Si tirano rigori a un portiere che impara le tue abitudini, si sceglie se condividere o arraffare e si sfidano cinque avversari dal carattere segreto.', 'Che la scelta migliore dipende anche dagli altri e che, con chi si incontra di nuovo, collaborare conviene.', 'Se puoi imbrogliare una volta sola o giocare insieme tante volte, che cosa scegli?', 'John von Neumann (1928), John Nash e il dilemma del prigioniero (1950), il torneo di Robert Axelrod (1980).'),
+   'nash': ('partite', 'Si sfidano dodici animali in partite brevi: rigori a un polpo che impara le tue abitudini, gemme da dividere con un leone, un robot da programmare per un torneo. Ogni animale battuto svela un’idea.', 'Che la scelta migliore dipende anche dagli altri e che, con chi si incontra di nuovo, collaborare conviene.', 'Se puoi imbrogliare una volta sola o giocare insieme tante volte, che cosa scegli?', 'John von Neumann (1928), John Nash e il dilemma del prigioniero (1950), il torneo di Robert Axelrod (1980).'),
    'cipolla': ('parti', 'Storie buffe da giudicare, uno specchio che chiede «tu che cosa faresti?» e un villaggio da guidare per sette giorni: si danno i lavori, si fermano i guai e si scopre chi è chi.', 'A guardare ogni azione con due domande: chi la fa ci guadagna o ci perde? E gli altri?', 'Oggi hai fatto qualcosa che è andata bene sia a te sia a qualcun altro?', 'Carlo M. Cipolla, «Le leggi fondamentali della stupidità umana» (1976), in «Allegro ma non troppo». Le storie sono inventate.'),
    'bit': ('ore', 'Un robot fa calzini. Si decidono prezzi e scorte, lui diventa sempre più bravo e può arrivare fino allo spazio. Chi gli dice basta?', 'Che una macchina bravissima può fare danni senza essere cattiva: basta un obiettivo sbagliato.', 'Se avessi un robot che ubbidisce alla lettera, che cosa non gli chiederesti mai?', 'Il «massimizzatore di graffette» di Nick Bostrom (2003) e il gioco «Universal Paperclips» di Frank Lantz (2017).'),
    'candor': ('domande', 'Tre domande facili, poi quelle difficili. La fotocamera misura quanto cambiano viso, voce e parole, poi Candor dice la sua: «sembra vero» o «sembra falso».', 'Che un’ipotesi non è una prova: la macchina vede che qualcosa cambia, non perché, e può sbagliare.', 'Da che cosa capisci se sono nervoso o se sto dicendo una bugia? Ci scommetteresti?', 'Gli studi di Bond e DePaulo (2006): le persone scoprono le bugie il 54% delle volte, quasi come tirare una moneta.'),
@@ -325,7 +313,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    'linguaggio': ('pages', 'They work at a parrot’s newspaper. Two films of car crashes, and a single verb in the question changes the answer: how fast were the cars going?', 'That the words a storyteller picks change what we understand, and even what we remember.', 'Let’s take a headline from today: what other words could they have used?', 'The experiment by Elizabeth Loftus and John Palmer (1974) and other language studies, quoted in the game with their replications.'),
    'troll': ('levels', 'They read comments like those on social media and tap the part with the trick. Every troll they unmask becomes a sticker in the album.', 'How to spot nineteen kinds of reasoning that look right and are not, and how to answer calmly.', 'Last time we argued, did anyone use one of these tricks? Did I?', 'The classic fallacies of logic, with their real names, such as straw man and false dilemma. Messages and characters are made up.'),
    'mathgames': ('minutes', 'Thirteen strategy games, against a friend or the computer, and six puzzles to play alone: doubling lilies, lying charts, an infinite hotel.', 'To think one move ahead, and not to trust intuition every time numbers are involved.', 'An infinite hotel is completely full. How would you find a room for me?', 'Classic maths problems, like David Hilbert’s hotel (1924) and Enrico Fermi’s estimates. Each game explains its idea.'),
-   'nash': ('levels', 'They take penalties against a goalkeeper who learns their habits, choose whether to share or grab, and face five opponents with a secret character.', 'That the best choice also depends on others and that, with people you meet again, cooperating pays.', 'If you could cheat once or play together many times, which would you choose?', 'John von Neumann (1928), John Nash and the prisoner’s dilemma (1950), Robert Axelrod’s tournament (1980).'),
+   'nash': ('games', 'They face twelve animals in short games: penalties against an octopus who learns their habits, gems to split with a lion, a robot to program for a tournament. Each animal they beat reveals an idea.', 'That the best choice also depends on others and that, with people you meet again, cooperating pays.', 'If you could cheat once or play together many times, which would you choose?', 'John von Neumann (1928), John Nash and the prisoner’s dilemma (1950), Robert Axelrod’s tournament (1980).'),
    'cipolla': ('parts', 'Funny stories to judge, a mirror that asks “what would you do?” and a village to run for seven days: they hand out jobs, stop trouble and find out who is who.', 'To look at any action with two questions: does the person who acts gain or lose? And the others?', 'Did you do anything today that was good both for you and for someone else?', 'Carlo M. Cipolla, “The Basic Laws of Human Stupidity” (1976). The stories are made up.'),
    'bit': ('hours', 'A robot makes socks. They set prices and stocks, it gets better and better and can even reach space. Who tells it to stop?', 'That a brilliant machine can do harm without being evil: the wrong goal is enough.', 'If you had a robot that took every word literally, what would you never ask it?', 'Nick Bostrom’s “paperclip maximiser” (2003) and the game “Universal Paperclips” by Frank Lantz (2017).'),
    'candor': ('questions', 'Three easy questions, then the hard ones. The camera measures how much face, voice and words change, then Candor makes its guess: “looks true” or “looks false”.', 'That a guess is not a proof: the machine sees that something changes, not why, and it can be wrong.', 'How can you tell if I’m nervous or lying? Would you bet on it?', 'The research by Bond and DePaulo (2006): people spot lies 54% of the time, almost like tossing a coin.'),
