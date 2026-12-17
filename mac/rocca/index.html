@@ -35,41 +35,41 @@ const W=512,H=342,Z=2,cv=document.getElementById('c');let g=cv.getContext('2d',{
 const PREF=JSON.parse(localStorage.getItem('roccaFuga')||'{}');
 const qlang=new URLSearchParams(location.search).get('lang');
 let lang=qlang==='en'||qlang==='it'?qlang:PREF.lang||(/^it/i.test(navigator.language)?'it':'en');
-let sound=PREF.sound??true,music=PREF.music??true,best=PREF.best5||0,colour=!!PREF.colour,reached=PREF.reached5??(PREF.reached>1?4:PREF.reached||0);
-const savePref=()=>localStorage.setItem('roccaFuga',JSON.stringify({lang,sound,music,best5:best,colour,reached5:reached}));
+let sound=PREF.sound??true,music=PREF.music??true,best=PREF.best5||0,colour=!!PREF.colour,limit=PREF.limit??true,reached=PREF.reached5??(PREF.reached>1?4:PREF.reached||0);
+const savePref=()=>localStorage.setItem('roccaFuga',JSON.stringify({lang,sound,music,best5:best,limit,colour,reached5:reached}));
 const touch=matchMedia('(pointer:coarse)').matches;
 
 // ===== Testi =====
 const TXT={
- it:{title:'Princess of Persia',about:'Comandi e storia…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',level:'Livello',sound:'Suono',music:'Musica',colour:'A colori',cbtn:'Colori',bbtn:'B/N',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',go:'Avanti',step:'PASSO',hitb:'SPADA',
+ it:{title:'Princess of Persia',about:'Comandi e storia…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',level:'Livello',sound:'Suono',music:'Musica',colour:'A colori',sand:'Clessidra (30 minuti)',sandLow:n=>n>1?`Restano ${n} minuti di sabbia!`:'Resta un minuto di sabbia!',sandOut:['La sabbia è finita: Zahhak tiene il trono.','Riprova questo livello: la clessidra si riempie di nuovo.','Si può togliere dal menu Partita.'],skip:'salta ▸',cbtn:'Colori',bbtn:'B/N',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',go:'Avanti',step:'PASSO',hitb:'SPADA',
   levels:['Le segrete','Il palazzo','I giardini pensili','La grotta di fuoco','I tetti di notte'],
   rooms:[['La cella','Il corridoio','Le punte','Il cancello','La porta'],['La scala nascosta','Il salone','La piastra','Le lame','L’anticamera'],['Il roseto','La fontana','Il labirinto','Il pergolato','Il padiglione'],['I soffioni','Il ponte che crolla','Le ossa','Il pozzo','La tana del serpente'],['I tetti','Il minareto','Le cupole','Il cancello della luna','La sala del trono']],
   info:['Zahhak, il re dei serpenti, ha rubato il trono di Persia e ha','chiuso la principessa Shahrzad nelle segrete. Aiutala a riprenderlo!','',...(touch?
-   ['CORRI\t◀ ▶','SALTA\t▲ · tienilo premuto in volo per aggrapparti','SCENDI\t▼ sul bordo · mentre corri fa la capriola','PASSO\ttoccalo: si accende e cammini piano, così le','\tpunte non fanno male. Ritoccalo per correre','SPADA\tcolpisce, ma solo con un nemico vicino e dopo','\taver trovato la spada nelle segrete','PARA\t▲ quando il nemico sta per colpire']:
-   ['CORRI\t← →','SALTA\t↑ · tienilo premuto in volo per aggrapparti','SCENDI\t↓ sul bordo · mentre corri fa la capriola','PASSO\tMaiusc (⇧) tenuto premuto insieme a ← o →:','\tcammini piano e le punte non fanno male','SPADA\tbarra spaziatrice. Colpisce solo con un nemico','\tvicino e dopo aver trovato la spada nelle segrete','PARA\t↑ quando il nemico sta per colpire']),'POZIONI\tguarda il segno: il teschio è veleno!'],
+   ['CORRI\t◀ ▶','SALTA\t▲ · tienilo premuto in volo per aggrapparti','SCENDI\t▼ sul bordo · mentre corri fa la capriola','PASSO\ttoccalo: si accende e cammini piano, così le','\tpunte non fanno male. Ritoccalo per correre','SPADA\tcolpisce, ma solo con un nemico vicino e dopo','\taver trovato la spada nelle segrete','PARA\t▲ appena la lama del nemico brilla e scende.','\tSe il tempo è giusto resta scoperto: colpisci!']:
+   ['CORRI\t← →','SALTA\t↑ · tienilo premuto in volo per aggrapparti','SCENDI\t↓ sul bordo · mentre corri fa la capriola','PASSO\tMaiusc (⇧) tenuto premuto insieme a ← o →:','\tcammini piano e le punte non fanno male','SPADA\tbarra spaziatrice. Colpisce solo con un nemico','\tvicino e dopo aver trovato la spada nelle segrete','PARA\t↑ appena la lama del nemico brilla e scende.','\tSe il tempo è giusto resta scoperto: colpisci!']),'POZIONI\tguarda il segno: il teschio è veleno!','TEMPO\t30 minuti di sabbia (si toglie dal menu Partita)'],
   hints:[[touch?'▲ sotto il cornicione per arrampicarti':'↑ sotto il cornicione per arrampicarti','Attenta: una guardia! Serve la spada.',touch?'PASSO sulle punte · ▲ correndo per il salto lungo':'Maiusc sulle punte · ↑ correndo per il salto lungo','Pesta la piastra: il cancello si apre per poco.','Il capitano custodisce l’uscita.'],
    [touch?'Lame! In corsa, ▼ per la capriola':'Lame! In corsa, ↓ per la capriola',touch?'Salto lungo: tieni ▲ per aggrapparti':'Salto lungo: tieni ↑ per aggrapparti','La piastra che apre il cancello è lassù.','Tre lame, una dopo l’altra.','Il capitano del palazzo sbarra la porta.'],
-   ['Bevi la piuma e salta!','Lassù c’è una pozione, ma il pavimento crolla.','Frecce nell’ampolla? Il mondo si capovolge.','La clessidra rallenta tutto, anche le lame.','La fiamma raddoppia i colpi della spada.'],
+   ['Bevi la piuma e salta!','Lassù c’è una pozione, ma il pavimento crolla.','Frecce nell’ampolla? Il mondo si capovolge.','L’orologio rallenta tutto, anche le lame.','La fiamma raddoppia i colpi della spada.'],
    ['Aspetta che il getto si spenga.','Corri sul ponte, o passa piano fra i cristalli.','L’occhio chiuso: nessuno ti vede più.','In cima c’è la piastra. Con la piuma non ti fai male.','Il capitano della grotta ha paura del fuoco.'],
    ['Aria, finalmente! Attenta ai vuoti.','Su, fino in cima al minareto.','Salta da una cupola all’altra.','Uno scheletro veglia sul cancello.','Zahhak! È l’ultimo duello.']],
-  sword:touch?'La spada! SPADA colpisci, ▲ pari':'La spada! Spazio colpisce, ↑ para',potions:{H:'Pozione rossa: +1 vita',B:'Cuore grande: un cuore in più, e tutti pieni!',F:'Piuma: leggera come l’aria',V:'Veleno! −1 vita',R:'Il mondo si capovolge!',A:'Spada di fiamma: colpi doppi',I:'Invisibile: nessuno ti vede',T:'Clessidra: il tempo rallenta'},nosword:'Senza spada non puoi difenderti!',
+  sword:touch?'La spada! SPADA colpisci, ▲ pari':'La spada! Spazio colpisce, ↑ para',potions:{H:'Pozione rossa: +1 vita',B:'Cuore grande: un cuore in più, e tutti pieni!',F:'Piuma: leggera come l’aria',V:'Veleno! −1 vita',R:'Il mondo si capovolge!',A:'Spada di fiamma: colpi doppi',I:'Invisibile: nessuno ti vede',T:'Orologio: il tempo rallenta'},perfect:'Parata perfetta! Colpisci ora!',nosword:'Senza spada non puoi difenderti!',
   died:{fall:'Shahrzad è caduta troppo in basso.',spike:'Shahrzad è finita sulle punte.',pit:'Shahrzad è caduta nel vuoto.',sword:'Shahrzad ha perso il duello.',rock:'Un masso ha colpito Shahrzad.',chop:'La lama ha colpito Shahrzad.',jet:'Un getto di fuoco ha colpito Shahrzad.',lava:'Shahrzad è caduta nel fuoco.'},
-  next:[['Fuori dalle segrete!','Una scala nascosta sale nel palazzo, fra lampade e lame.'],['Il palazzo è alle spalle.','Oltre il muro ci sono i giardini, pieni di pozioni.'],['Sotto il padiglione c’è una botola.','Scende in una grotta dove il fuoco esce dalla terra.'],['Di nuovo all’aria aperta!','La sala del trono si raggiunge solo dai tetti, di notte.']],
+  cuts:[['Zahhak, il re dei serpenti, prende il trono di Persia.','«Hai tempo finché scende la sabbia, principessa!»'],['Fuori dalle segrete!','Una scala nascosta sale nel palazzo, fra lampade e lame.'],['«È scappata?! Trovatela!»','Oltre il muro ci sono i giardini, pieni di pozioni.'],['Il padiglione sembra tranquillo…','Una botola! Sotto c’è una grotta di fuoco.'],['Di nuovo all’aria aperta!','La sala del trono si raggiunge solo dai tetti, di notte.'],['Zahhak cade, e i suoi serpenti con lui.','Il trono torna alla principessa di Persia!']],
   win:t=>['Zahhak è sconfitto: il trono torna a Shahrzad,','principessa di Persia!',`Tempo: ${t}`],best:t=>`Record: ${t}`,locked:'La porta è chiusa: prima vinci il duello.'},
- en:{title:'Princess of Persia',about:'Controls and story…',hall:'◂ Game room',game:'Game',newg:'Restart',level:'Level',sound:'Sound',music:'Music',colour:'In colour',cbtn:'Colour',bbtn:'B/W',lang:'Language',play:'Play',again:'Try again',more:'Play again',go:'Go on',step:'STEP',hitb:'SWORD',
+ en:{title:'Princess of Persia',about:'Controls and story…',hall:'◂ Game room',game:'Game',newg:'Restart',level:'Level',sound:'Sound',music:'Music',colour:'In colour',sand:'Hourglass (30 minutes)',sandLow:n=>n>1?`${n} minutes of sand left!`:'One minute of sand left!',sandOut:['The sand has run out: Zahhak keeps the throne.','Try this level again: the hourglass fills up once more.','You can switch it off in the Game menu.'],skip:'skip ▸',cbtn:'Colour',bbtn:'B/W',lang:'Language',play:'Play',again:'Try again',more:'Play again',go:'Go on',step:'STEP',hitb:'SWORD',
   levels:['The dungeons','The palace','The hanging gardens','The cave of fire','Rooftops by night'],
   rooms:[['The cell','The corridor','The spikes','The gate','The door'],['The hidden stair','The great hall','The plate','The blades','The antechamber'],['The rose garden','The fountain','The maze','The pergola','The pavilion'],['The fire vents','The falling bridge','The bones','The well','The serpent’s lair'],['The rooftops','The minaret','The domes','The moon gate','The throne room']],
   info:['Zahhak, king of serpents, has stolen the throne of Persia and','locked Princess Shahrzad in the dungeons. Help her take it back!','',...(touch?
-   ['RUN\t◀ ▶','JUMP\t▲ · hold it in the air to grab a ledge','DOWN\t▼ at a ledge · while running, it rolls','STEP\ttap it: it lights up and you walk slowly, so','\tspikes don’t hurt. Tap again to run','SWORD\tstrikes, but only with an enemy close by and','\tonce you have found the sword in the dungeons','PARRY\t▲ when the enemy is about to strike']:
-   ['RUN\t← →','JUMP\t↑ · hold it in the air to grab a ledge','DOWN\t↓ at a ledge · while running, it rolls','STEP\thold Shift (⇧) together with ← or →:','\tyou walk slowly and spikes don’t hurt','SWORD\tspace bar. It only strikes with an enemy close','\tby and once you have found the sword','PARRY\t↑ when the enemy is about to strike']),'POTIONS\tcheck the sign: the skull is poison!'],
+   ['RUN\t◀ ▶','JUMP\t▲ · hold it in the air to grab a ledge','DOWN\t▼ at a ledge · while running, it rolls','STEP\ttap it: it lights up and you walk slowly, so','\tspikes don’t hurt. Tap again to run','SWORD\tstrikes, but only with an enemy close by and','\tonce you have found the sword in the dungeons','PARRY\t▲ as the enemy’s blade flashes and comes down.','\tTime it right and he is wide open: strike!']:
+   ['RUN\t← →','JUMP\t↑ · hold it in the air to grab a ledge','DOWN\t↓ at a ledge · while running, it rolls','STEP\thold Shift (⇧) together with ← or →:','\tyou walk slowly and spikes don’t hurt','SWORD\tspace bar. It only strikes with an enemy close','\tby and once you have found the sword','PARRY\t↑ as the enemy’s blade flashes and comes down.','\tTime it right and he is wide open: strike!']),'POTIONS\tcheck the sign: the skull is poison!','TIME\t30 minutes of sand (switch off in the Game menu)'],
   hints:[[touch?'▲ under the ledge to climb':'↑ under the ledge to climb','Careful: a guard! You need the sword.',touch?'STEP over spikes · ▲ while running for a long jump':'Shift over spikes · ↑ while running for a long jump','Step on the plate: the gate opens for a short while.','The captain guards the way out.'],
    [touch?'Blades! Run, then ▼ to roll':'Blades! Run, then ↓ to roll',touch?'Long jump: hold ▲ to grab the edge':'Long jump: hold ↑ to grab the edge','The plate that opens the gate is up there.','Three blades in a row.','The palace captain bars the door.'],
-   ['Drink the feather and jump!','There is a potion up there, but the floor crumbles.','Arrows on the flask? The world turns upside down.','The hourglass slows everything, even the blades.','The flame doubles your sword strikes.'],
+   ['Drink the feather and jump!','There is a potion up there, but the floor crumbles.','Arrows on the flask? The world turns upside down.','The clock slows everything, even the blades.','The flame doubles your sword strikes.'],
    ['Wait until the jet of fire dies down.','Run over the bridge, or step slowly through the crystals.','The closed eye: nobody can see you.','The plate is at the top. The feather breaks your fall.','The cave captain is afraid of fire.'],
    ['Fresh air at last! Mind the gaps.','Up, to the top of the minaret.','Jump from dome to dome.','A skeleton watches over the gate.','Zahhak! This is the last duel.']],
-  sword:touch?'The sword! SWORD strikes, ▲ parries':'The sword! Space strikes, ↑ parries',potions:{H:'Red potion: +1 life',B:'Great heart: one more heart, all of them full!',F:'Feather: light as air',V:'Poison! −1 life',R:'The world turns over!',A:'Flaming sword: double strikes',I:'Invisible: nobody sees you',T:'Hourglass: time slows down'},nosword:'Without a sword you can’t defend yourself!',
+  sword:touch?'The sword! SWORD strikes, ▲ parries':'The sword! Space strikes, ↑ parries',potions:{H:'Red potion: +1 life',B:'Great heart: one more heart, all of them full!',F:'Feather: light as air',V:'Poison! −1 life',R:'The world turns over!',A:'Flaming sword: double strikes',I:'Invisible: nobody sees you',T:'Clock: time slows down'},perfect:'Perfect parry! Strike now!',nosword:'Without a sword you can’t defend yourself!',
   died:{fall:'Shahrzad fell too far.',spike:'Shahrzad landed on the spikes.',pit:'Shahrzad fell into the void.',sword:'Shahrzad lost the duel.',rock:'A falling stone hit Shahrzad.',chop:'The blade hit Shahrzad.',jet:'A jet of fire hit Shahrzad.',lava:'Shahrzad fell into the fire.'},
-  next:[['Out of the dungeons!','A hidden stair climbs into the palace, among lamps and blades.'],['The palace lies behind you.','Beyond the wall are the gardens, full of potions.'],['There is a trapdoor under the pavilion.','It leads down to a cave where fire bursts from the ground.'],['Out in the open again!','The only way to the throne room is over the rooftops, by night.']],
+  cuts:[['Zahhak, king of serpents, takes the throne of Persia.','“You have until the sand runs out, princess!”'],['Out of the dungeons!','A hidden stair climbs into the palace, among lamps and blades.'],['“She got away?! Find her!”','Beyond the wall are the gardens, full of potions.'],['The pavilion looks quiet…','A trapdoor! There is a cave of fire below.'],['Out in the open again!','The only way to the throne room is over the rooftops, by night.'],['Zahhak falls, and his serpents with him.','The throne returns to the Princess of Persia!']],
   win:t=>['Zahhak is beaten: the throne returns to Shahrzad,','Princess of Persia!',`Time: ${t}`],best:t=>`Record: ${t}`,locked:'The door is locked: win the duel first.'}};
 const t=k=>TXT[lang][k];
 const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
@@ -77,7 +77,7 @@ const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`
 // ===== Cinque livelli, ognuno di 5 stanze da 10×3 caselle =====
 // . aria  # muro  _ pavimento  ~ pavimento che crolla  ^ punte  X lama  P piastra  G cancello  D porta d'uscita
 // J getto di fuoco
-// pozioni: H vita  B cuore in più  F piuma  V veleno  R sottosopra  A fiamma  I invisibile  T clessidra
+// pozioni: H vita  B cuore in più  F piuma  V veleno  R sottosopra  A fiamma  I invisibile  T orologio
 // S spada  L partenza  E guardia  K scheletro  C capitano  Z Zahhak
 const LEVELS=[[
  '##########'+'##########'+'##########'+'##########'+'##########',
@@ -96,7 +96,8 @@ const LEVELS=[[
  '#.........'+'..___E__..'+'......_X..'+'...P......'+'.........#',
  '#L__..__._'+'___#___H_#'+'___^^^____'+'_I__KX_G__'+'_HA___Z_D#']];
 const NC=50,NR=3,CW=50,CH=92,X0=6,Y0=42,RW=CW*10,G=1400,HANG=80;
-let lvl=0,full=true,T,gates,loose,items,rubble,guards,lia,room,cam,msg,deadT,over,startT,elapsed,alertBox=null,status='',open=-1,hover=-1,time=0,parts=[],wt=0,shk=0,regrow=[];
+let lvl=0,full=true,T,gates,loose,items,rubble,guards,lia,room,cam,msg,deadT,over,startT,elapsed,alertBox=null,status='',open=-1,hover=-1,time=0,parts=[],wt=0,shk=0,stop=0,regrow=[],cut=null,from=0;
+const SAND=360,sandLeft=()=>SAND*(LEVELS.length-from)-elapsed; // sei minuti di sabbia per ogni livello che manca
 const tile=(c,r)=>c<0||c>=NC||r<0?'#':r>=NR?'.':T[r][c];
 const isFloor=ch=>ch!=='.'&&ch!=='#';
 const key=(c,r)=>c+','+r;
@@ -115,13 +116,15 @@ function reset(l=0,keep){
     if(KIND[ch])guards.push(mkGuard(c,r,KIND[ch]));
     if(ch==='L')lia=mkLia(c,r);
     if(('SL'+POTION).includes(ch)||KIND[ch])T[r][c]='_';}));
-  if(l)lia.sword=true;if(keep)lia.hp=lia.max=old.max;else{startT=time;elapsed=0;full=l===0;}
+  if(l)lia.sword=true;if(keep)lia.hp=lia.max=old.max;else{startT=time;elapsed=0;full=l===0;from=l;}cut=null;
   if(l>reached){reached=l;savePref();}
   room=-1;over=false;deadT=0;msg=null;alertBox=null;if(menus)menus=MENUS();
 }
 function mkLia(c,r){return{x:c*CW+CW/2,y:floorY(r),r,dir:1,fd:1,v:0,inv:0,rip:0,st:'stand',t:0,vx:0,vy:0,hp:3,max:3,sword:false,ph:0,pose:{...POSE.stand},sr:r,cp:null,fx:{}};}
-const FOE={guard:[3,.4],skel:[3,.5],cap:[4,.55],zah:[6,.6]}; // vite, bravura nel parare
-function mkGuard(c,r,kind){const[hp,skill]=FOE[kind];return{x:c*CW+CW/2,y:floorY(r),r,dir:-1,fd:-1,st:'eng',t:0,hp,max:hp,cap:kind==='cap'||kind==='zah',kind,skill,think:.6,alive:true,ph:0,pose:{...POSE.eng},home:c*CW+CW/2};}
+// duelli sempre più difficili. Per livello: vite, parate, secondi fra un attacco e l'altro, secondi in cui alza la lama, doppio colpo, finta, risposta dopo una parata
+const DUEL=[[3,.3,.85,.52,0,0,.2],[3,.42,.74,.48,.1,0,.4],[4,.52,.56,.4,.32,.15,.6],[4,.6,.46,.36,.42,.25,.7],[5,.66,.38,.33,.5,.3,.8]];
+const BONUS={guard:0,skel:0,cap:1,zah:4}; // capitani e Zahhak: più vite e un po' più bravi
+function mkGuard(c,r,kind){const D=DUEL[lvl],b=BONUS[kind],hp=D[0]+b,skill=Math.min(.8,D[1]+(b?.08:0));return{D,wu:D[3],seen:0,x:c*CW+CW/2,y:floorY(r),r,dir:-1,fd:-1,st:'eng',t:0,hp,max:hp,cap:kind==='cap'||kind==='zah',kind,skill,think:.6,alive:true,ph:0,pose:{...POSE.eng},home:c*CW+CW/2};}
 
 // ===== Pose: angoli in gradi da "verso il basso", positivi in avanti =====
 const POSE={
@@ -135,11 +138,17 @@ const POSE={
  eng:{py:29,lean:6,lt:30,ls:12,rt:-24,rs:-8,la:-40,lf:-115,ra:55,rf:82,rot:0},
  strike:{py:27,lean:20,lt:52,ls:36,rt:-38,rs:-20,la:-65,lf:-95,ra:88,rf:92,rot:0},
  parry:{py:30,lean:-8,lt:22,ls:8,rt:-26,rs:-10,la:-30,lf:-80,ra:35,rf:168,rot:0},
+ wind:{py:28,lean:-9,lt:36,ls:16,rt:-30,rs:-12,la:-30,lf:-75,ra:128,rf:196,rot:0},
+ clash:{py:28,lean:-15,lt:30,ls:14,rt:-36,rs:-16,la:-55,lf:-100,ra:72,rf:150,rot:0},
+ open:{py:29,lean:-24,lt:24,ls:4,rt:-34,rs:-26,la:-95,lf:-60,ra:-105,rf:-150,rot:0},
  hurt:{py:30,lean:-26,lt:12,ls:-10,rt:-32,rs:-22,la:-55,lf:-30,ra:-25,rf:8,rot:0},
  tuck:{py:15,lean:75,lt:118,ls:-15,rt:108,rs:-28,la:85,lf:125,ra:90,rf:130,rot:0},
  skid:{py:29,lean:-16,lt:34,ls:24,rt:8,rs:-34,la:-30,lf:10,ra:40,rf:70,rot:0},
  take:{py:32,lean:-4,lt:8,ls:2,rt:-8,rs:-4,la:-10,lf:10,ra:150,rf:172,rot:0},
- drink:{py:32,lean:-10,lt:8,ls:2,rt:-8,rs:-4,la:-10,lf:20,ra:75,rf:160,rot:0},
+ pick:{py:19,lean:44,lt:80,ls:-25,rt:55,rs:-62,la:-20,lf:10,ra:28,rf:38,rot:0},
+ hold:{py:33,lean:2,lt:6,ls:2,rt:-6,rs:-4,la:42,lf:118,ra:50,rf:118,rot:0},
+ drink:{py:33,lean:-13,lt:10,ls:2,rt:-8,rs:-4,la:-22,lf:8,ra:66,rf:188,rot:0},
+ sit:{py:31,lean:-3,lt:84,ls:6,rt:78,rs:0,la:22,lf:60,ra:26,rf:66,rot:0},
  dead:{py:6,lean:0,lt:4,ls:0,rt:-4,rs:-2,la:150,lf:170,ra:120,rf:160,rot:-90}};
 function gait(ph,amp,bend,lean){const s=Math.sin(ph),s2=Math.sin(ph+Math.PI);
   return{py:31+2*Math.abs(Math.cos(ph))*amp/35,lean,lt:amp*s,ls:amp*s-bend*Math.max(0,Math.cos(ph)),rt:amp*s2,rs:amp*s2-bend*Math.max(0,Math.cos(ph+Math.PI)),
@@ -155,6 +164,14 @@ const FC={},tint=p=>{const q=FC[p]||(FC[p]=p.split('|'));return colour&&q[1]?q[1
 let buf;
 function crush(){const im=g.getImageData(0,0,W*Z,H*Z),d=buf&&buf.buffer===im.data.buffer?buf:new Uint32Array(im.data.buffer);
   for(let i=0;i<d.length;i++){const p=d[i];d[i]=(p&255)*77+(p>>8&255)*151+(p>>16&255)*28<32768?0xff000000:0xffffffff;}g.putImageData(im,0,0);}
+// a colori come su un computer a 8 bit: pochi colori fissi, pixel grossi e sfumature a puntini
+const P8='000000ffffff8080804fd0b47a2a1eb04a30e0a878c4264e27b3acf2bf3dff3b6b8fe6ff7bd83ac06bffff7a1ffff6eae4edf52416432f7d4c5fa87c8cc8a0f0d9a81c14201f8f8f66528fb7b4e07a52323a2560c98a4a7f78b094704a9ad66a464d67245232ff6f9a58b84ed9a03affff7e57193a5d657e8b93a83f9a5207060f77c8d8262b3eadd3c4c25a6aff8ad8ffe9c0ff8a3ac99a587a2a52b5504a863b32343a506b4373'.match(/.{6}/g).map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)));let L8,B8;
+const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v-7.5)*3.4);
+function bit8(c,x0=0){if(!L8){L8=new Uint32Array(32768);for(let i=0;i<32768;i++){const r=(i>>10)*8+4,e=(i>>5&31)*8+4,b=(i&31)*8+4;let m=1e9;for(const q of P8){const D=(q[0]-r)**2*2+(q[1]-e)**2*4+(q[2]-b)**2*3;if(D<m){m=D;L8[i]=(255<<24|q[2]<<16|q[1]<<8|q[0])>>>0;}}}}
+  const w=c.canvas.width,h=c.canvas.height,im=c.getImageData(0,0,w,h),d=B8&&B8.buffer===im.data.buffer?B8:new Uint32Array(im.data.buffer),k=v=>v<0?0:v>255?31:v>>3;
+  for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const i=y*w+x;const a=d[i],p=d[i+1],s=d[i+w],u=d[i+w+1],r=((a&255)+(p&255)+(s&255)+(u&255))>>2,e=((a>>8&255)+(p>>8&255)+(s>>8&255)+(u>>8&255))>>2,b=((a>>16&255)+(p>>16&255)+(s>>16&255)+(u>>16&255))>>2;
+    let q;const gr=Math.max(r,e,b)-Math.min(r,e,b)<9;if(gr&&(y<78||r<40||r>215))q=r>127?0xffffffff:0xff000000;else if(gr)q=L8[k(r)<<10|k(e)<<5|k(b)];else{const n=BY[(y/2&3)*4+(x/2&3)];q=L8[k(r+n)<<10|k(e+n)<<5|k(b+n)];}d[i]=d[i+1]=d[i+w]=d[i+w+1]=q;}
+  c.putImageData(im,0,0);}
 function poly(p,f,ns){g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();fs(f);g.fill();if(!ns)g.stroke();}
 function ell(x,y,rx,ry,f,ns){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);fs(f);g.fill();if(!ns)g.stroke();}
 function rect(x,y,w,h,f,ns){fs(f);g.fillRect(x,y,w,h);if(!ns)g.strokeRect(x+.5,y+.5,w-1,h-1);}
@@ -172,7 +189,7 @@ function chain(e,k,[ax,ay],n,len,gv){const gy=['dead','roll'].includes(e.st)?e.g
   for(let j=0;j<3;j++)for(let i=1;i<n;i++){const a=h[i-1],b=h[i],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;b[0]=a[0]+dx/L*len;b[1]=Math.min(gy,a[1]+dy/L*len);}return h;}
 const ropes=(h,w0,w1,f)=>bones(h.slice(1).map((b,i)=>[h[i],b,w0+(w1-w0)*i/(h.length-1),w0+(w1-w0)*(i+1)/(h.length-1)]),f);
 // vestiti: [pantaloni, pantaloni dietro, busto, fascia, pelle, copricapo]
-const DRESS={shahrzad:['w|#27b3ac','Q|#15777c','M|#c4264e','k|#f2bf3d','w|#e0a878','k|#2a1420'],
+const DRESS={shahrzad:['w|#27b3ac','Q|#15777c','M|#c4264e','k|#f2bf3d','w|#e0a878','k|#7a2a1e'],
  guard0:['D|#2f3f7a','k|#1e2a55','M|#a8442c','w|#e8d9a8','w|#b97a50','w|#efe6d0'],guard1:['D|#2d6b4a','k|#1b4732','M|#d08a2a','w|#7a1f2e','w|#a86a44','w|#d8483a'],guard2:['D|#4a2f6b','k|#2f1d48','M|#3a6a8f','w|#e0b850','w|#b97a50','w|#2f4f8f'],
  guard4:['D|#7a2f5a','k|#4f1b3a','M|#2f8f6a','w|#f2bf3d','w|#b97a50','w|#f4f0e6'],guard5:['D|#4a2f2a','k|#2c1a18','M|#c2521f','w|#f2bf3d','w|#a86a44','w|#3a2a4a'],
  cap:['k|#3a1830','k|#25101f','D|#7a1f3a','w|#f2bf3d','w|#b0744a','w|#f4f0e6'],skel:['w|#e9e2c8','L|#b9b094','w|#e9e2c8','k|#6a4a30','w|#e9e2c8','w|#e9e2c8'],
@@ -186,7 +203,7 @@ function figure(e,x,y,who,armed,out){
   const S=tr(21+breath,0),Hc=V([S[0],S[1]],180-p.lean*.6,9.5);
   g.lineWidth=1.1;g.strokeStyle=ink();
   // ciò che svolazza, dietro a tutto
-  if(her){const h=chain(e,'hair',toW([Hc[0]-dir*4,Hc[1]-1]),7,4.6,.55);ropes(h,6.5,2.2,hat);const m=h[4];ell(m[0],m[1],2.1,2.1,'w|#f2bf3d');ropes(chain(e,'sash',toW(tr(1,-4)),5,4.5,.4),3,4,'D|#f2bf3d');}
+  if(her){const h=chain(e,'hair',toW([Hc[0]-dir*4,Hc[1]-1]),7,4.6,.55);ropes(h,6.5,2.2,hat);if(colour)ropes(h.map(q=>[q[0]+sg*1.2,q[1]]),1.6,.6,'k|#b04a30');const m=h[4];ell(m[0],m[1],2.1,2.1,'w|#f2bf3d');ropes(chain(e,'sash',toW(tr(1,-4)),5,4.5,.4),3,4,'D|#f2bf3d');}
   else if(cap||zah){const h=chain(e,'cape',toW(tr(20,-3)),7,zah?7:6,.6);blob([toW(tr(21,2)),...h.map((q,i)=>[q[0]+sg*(i*.6),q[1]]),...h.slice(1).reverse().map((q,i)=>[q[0]-sg*(9-i),q[1]+1])],zah?'D|#5a1840':'M|#b3203a');}
   else if(!skel)ropes(chain(e,'tail',toW([Hc[0]-dir*6,Hc[1]-5]),4,4,.35),3.5,2,hat);
   g.save();g.translate(x,y);g.scale(sc,sc);if(A)g.rotate(A);if(sp){g.translate(0,-14);g.rotate(sp);g.translate(0,14);}
@@ -220,8 +237,8 @@ function figure(e,x,y,who,armed,out){
   if(skel){B(5,-4,5.8,-8,0,-8,-6.5,-7.5,-6,-1,-5,3,-.5,3,0,6,5,5.5,5.5,2,5.2,0);F(cl);ell(2.8,-1.4,1.7,1.9,'k',1);fs('k');g.fillRect(4.6,.8,1.2,1.4);for(let i=0;i<3;i++)g.fillRect(1+i*1.6,3.2,.6,2);}
   else{B(3.6,-6,5.4,-4,5,-2.4,6.4,-.2,7,.8,6.2,1.4,5.2,1.6,5.9,2.8,5,3.4,5.2,5.4,3,6,-.5,6.4,-2.5,3,-5,-2,0,-6.5);F(skin);
     fs('k|#2a1018');
-    if(her){g.beginPath();g.ellipse(3.3,-1.2,1.35,.85,-.15,0,7);g.fill();g.fillRect(1.6,-3.6,3,.8);g.fillStyle=tint('k|#c8283c');g.fillRect(3.7,3,1.7,.9);
-      B(4.6,-4.2,4.5,-8.6,-1,-8.4,-7.4,-8,-7,-1,-6.6,4,-4,6.2,-2.2,4,-2.6,1,-1.5,-3.4,4.6,-4.2);F(hat); // capelli
+    if(her){if(colour){ell(3.4,-1,2,1.5,'w|#fff6ea',1);ell(3.9,-1,1.35,1.4,'w|#4fd0b4',1);fs('k|#12302e');g.fillRect(3.9,-1.3,.8,.9);fs('k|#3a1210');g.fillRect(1.2,-2.8,4.4,.9);}else{g.beginPath();g.ellipse(3.3,-1.2,1.35,.85,-.15,0,7);g.fill();}g.fillRect(1.4,-4.4,3.4,.8);g.fillStyle=tint('k|#c8283c');g.fillRect(3.7,3,1.7,.9);
+      B(4.6,-4.2,4.5,-8.6,-1,-8.4,-7.4,-8,-7,-1,-6.6,4,-4,6.2,-2.2,4,-2.6,1,-1.5,-3.4,4.6,-4.2);F(hat);if(colour){g.strokeStyle='#b04a30';g.lineWidth=1.1;g.beginPath();g.moveTo(-1,-7);g.quadraticCurveTo(-5.4,-6,-5,2);g.stroke();} // capelli, con un riflesso
       g.strokeStyle=tint(gold);g.lineWidth=1.5;g.beginPath();g.moveTo(4.6,-4.8);g.quadraticCurveTo(0,-5.4,-4.5,-7);g.stroke();ell(4.8,-5.6,1.1,1.4,'w|#4fe0ff',1);ell(-1.7,3.6,.9,1.3,gold,1);g.strokeStyle=ink();g.lineWidth=1.1;}
     else if(zah){g.fillRect(2.4,-1.8,2.6,1.4);B(5,2,7,7,2.5,11,-1,8,-2.5,2,2,4,5,2);F('k|#20281c');poly([-6,-4,-6.5,-11,-3,-7.5,-.5,-12.5,2,-7.5,5.4,-11,5,-4],gold);ell(-.5,-6,1.2,1.4,'k|#d02040',1);}
     else{g.fillRect(2.6,-1.6,2.2,1.3);g.fillRect(2,-3.2,3.2,.9);blob([[6.6,1.8],[4,1.4],[1,3],[3,3.4],[5.6,2.9]],'k|#1d1012',1); // baffi
@@ -232,9 +249,14 @@ function figure(e,x,y,who,armed,out){
   // i due serpenti di Zahhak
   if(zah)for(const s of[-1,1]){const b=tr(21,s*5),pts=[b];for(let i=1;i<6;i++)pts.push([b[0]+s*dir*(i*2.2+Math.sin(time*4+i*.9+s)*2.4),b[1]-i*3.4+Math.max(0,i-3)*2]);bones(pts.slice(1).map((q,i)=>[pts[i],q,4-i*.2,3.8-i*.2]),s>0?'w|#58c060':'Q|#3a8a48');const h=pts[5];ell(h[0]+sg*2,h[1],3.4,2.3,s>0?'w|#58c060':'Q|#3a8a48');fs('k|#ffe040');g.fillRect(h[0]+sg*2.6-.6,h[1]-1.2,1.3,1.3);}
   const[hd,fa]=arm(p.ra,p.rf,false);
-  if(armed&&out){if(e.st==='strike'&&e.hitDone&&e.t<.42){g.save();g.globalAlpha=colour?.55:1;const c=tr(14,0),q=(a,R)=>[c[0]+sg*Math.cos(a)*R,c[1]+Math.sin(a)*R];g.beginPath();g.moveTo(...q(-1.25,40));for(let a=-1.1;a<.1;a+=.15)g.lineTo(...q(a,48));for(let a=.1;a>-1.1;a-=.15)g.lineTo(...q(a,48-9*Math.sin((.1-a)/1.35*Math.PI)));g.closePath();fs('w|#fff6cf');g.fill();if(!colour)g.stroke();g.restore();}
-    blade(hd,fa,dir,her?28:29,her?2.6:4.6,her?3:6,her&&fx('A')?'w|#ffb02a':'w|#e4edf5');bones([[V(hd,fa+90,3.6),V(hd,fa-90,3.6),2,2]],'k|#f2bf3d');}
-  if(e.st==='take'){const q=V(hd,180,5);if(e.took!=='S')flask(q[0],q[1]+6,e.took);else blade(hd,180,dir,28,2.6,3,'w|#e4edf5');}
+  if(armed&&out){const wu=e.wu||.12;if(e.st==='parry'&&e.t<.16){g.save();g.globalAlpha=colour?.6:1;const c=tr(16,0),q=(a,R)=>[c[0]+sg*Math.cos(a)*R,c[1]+Math.sin(a)*R];g.beginPath();g.moveTo(...q(.5,34));for(let a=.5;a>-1.3;a-=.15)g.lineTo(...q(a,40));for(let a=-1.3;a<.5;a+=.15)g.lineTo(...q(a,40-7*Math.sin((a+1.3)/1.8*Math.PI)));g.closePath();fs('w|#bff0ff');g.fill();if(!colour)g.stroke();g.restore();}
+    if(e.st==='strike'&&e.hitDone&&e.t<wu+.3){g.save();g.globalAlpha=colour?.55:1;const c=tr(14,0),q=(a,R)=>[c[0]+sg*Math.cos(a)*R,c[1]+Math.sin(a)*R];g.beginPath();g.moveTo(...q(-1.25,40));for(let a=-1.1;a<.1;a+=.15)g.lineTo(...q(a,48));for(let a=.1;a>-1.1;a-=.15)g.lineTo(...q(a,48-9*Math.sin((.1-a)/1.35*Math.PI)));g.closePath();fs('w|#fff6cf');g.fill();if(!colour)g.stroke();g.restore();}
+    blade(hd,fa,dir,her?28:29,her?2.6:4.6,her?3:6,her&&fx('A')?'w|#ffb02a':'w|#e4edf5');bones([[V(hd,fa+90,3.6),V(hd,fa-90,3.6),2,2]],'k|#f2bf3d');
+    if(e.wu&&e.st==='strike'&&e.t<wu){const z=V(hd,fa,28),k=3+Math.sin(Math.min(1,e.t/wu)*Math.PI)*6;g.beginPath();for(let i=0;i<8;i++){const R=i%2?k*.25:k,a=i*Math.PI/4;g.lineTo(z[0]+Math.cos(a)*R,z[1]+Math.sin(a)*R);}g.closePath();fs('w|#ffffff');g.fill();g.stroke();}} // la lama brilla: è il momento di parare
+  if(e.st==='open')for(let i=0;i<3;i++){const a=time*6+i*2.1;ell(Hc[0]+Math.cos(a)*10,Hc[1]-12+Math.sin(a)*3,1.8,1.8,'w|#ffe06a');}
+  if(e.st==='take'){const q=V(hd,180,5);if(e.took!=='S'){if(e.t>.2&&e.t<1.2){ // la solleva, la inclina sulla bocca e la svuota
+      const u=Math.max(0,Math.min(1,(e.t-.5)/.16)),mo=[Hc[0]+dir*6.5,Hc[1]+3.4],n=[hd[0],hd[1]-9];g.save();g.translate(n[0]+(mo[0]-n[0])*u,n[1]+(mo[1]-n[1])*u);g.scale(sg,1);g.rotate(-1.85*u);flask(0,15,e.took,Math.max(0,1-Math.max(0,e.t-.62)/.5),e.t>.42);g.restore();}}
+    else blade(hd,180,dir,28,2.6,3,'w|#e4edf5');}
   g.restore();}
 // lama leggermente curva
 function blade(h,ang,dir,len,w,cur,f){const a=rad(ang),ux=dir*Math.sin(a),uy=Math.cos(a),nx=dir*Math.cos(a),ny=-Math.sin(a),q=(t,s)=>[h[0]+ux*t+nx*s,h[1]+uy*t+ny*s];
@@ -248,14 +270,14 @@ function sign(w,x,y){g.save();g.translate(x,y);g.scale(1.25,1.25);g.lineWidth=.9
   else if(w==='R')for(const d of[-1,1])poly([d*3,-5*d,d*3+3,0,d*3+1,0,d*3+1,5*d,d*3-1,5*d,d*3-1,0,d*3-3,0],c);
   else if(w==='A')blob([[-4,5],[-4.5,0],[-1,-2],[0,-7],[4,-1],[4,5]],c);
   else if(w==='I'){g.lineWidth=1.8;g.beginPath();g.moveTo(-5,-1);g.quadraticCurveTo(0,4,5,-1);for(const k of[-3.4,0,3.4]){g.moveTo(k,1.4-Math.abs(k)*.3);g.lineTo(k*1.4,5-Math.abs(k)*.4);}g.stroke();}
-  else{poly([-4,-5,4,-5,.6,0,4,5,-4,5,-.6,0],'w|#fff2c0');poly([0,1,3,4.6,-3,4.6],c,1);}
+  else{ell(0,0,5,5,'w|#fff2c0');g.beginPath();g.moveTo(0,-3.4);g.lineTo(0,0);g.lineTo(2.6,1.4);g.stroke();}
   g.restore();}
-function flask(x,y,w='H'){if(w==='B'){g.save();g.translate(x,y);g.scale(1.3,1.3);x=y=0;flask(0,0,'b');g.restore();return;}poly([x-1.8,y-13,x+1.8,y-13,x+1.8,y-9.5,x+5.5,y-4,x+4,y,x-4,y,x-5.5,y-4,x-1.8,y-9.5],'w|#bfe6f0');poly([x-4.4,y-5,x+4.4,y-5,x+3.6,y-1,x-3.6,y-1],(w==='V'?'k|':w==='F'||w==='I'?'L|':'M|')+POT[w==='b'?'B':w],1);rect(x-2.4,y-15.5,4.8,3,'k|#7a4a20',1);}
+function flask(x,y,w='H',lv=1,open){if(w==='B'){g.save();g.translate(x,y);g.scale(1.3,1.3);x=y=0;flask(0,0,'b',lv,open);g.restore();return;}poly([x-1.8,y-13,x+1.8,y-13,x+1.8,y-9.5,x+5.5,y-4,x+4,y,x-4,y,x-5.5,y-4,x-1.8,y-9.5],'w|#bfe6f0');if(lv>.05)poly([x-3.6-.8*lv,y-1-4*lv,x+3.6+.8*lv,y-1-4*lv,x+3.6,y-1,x-3.6,y-1],(w==='V'?'k|':w==='F'||w==='I'?'L|':'M|')+POT[w==='b'?'B':w],1);if(!open)rect(x-2.4,y-15.5,4.8,3,'k|#7a4a20',1);}
 
 // ===== Le stanze =====
 function sx(x){return X0+x-room*RW;}
 // tema della stanza: 0 segrete, 1 palazzo, 2 tetti di notte, 3 sala del trono, 4 giardini, 5 grotta
-const THEME=[0,1,4,5,2],theme=()=>lvl===LEVELS.length-1&&room===4?3:THEME[lvl];
+const THEME=[0,1,4,5,2],theme=()=>cut?cut.th:lvl===LEVELS.length-1&&room===4?3:THEME[lvl];
 // [sopra la lastra, davanti, bordo, muro, fuga fra le pietre]
 const STONE=[['q|#8b93a8','w|#5d657e','k|#343a50','m|#474e68','k|#262b3e'],['q|#f0d9a0','w|#c99a58','k|#1f8f8f','m|#a8603c','k|#6e3524'],['q|#b7b4e0','w|#7f78b0','k|#4a3f78','m|#5c4f8c','k|#33285c'],['q|#f2c0a8','w|#b5504a','k|#f2bf3d','m|#7a2a48','k|#4a1430'],['q|#9ad66a','w|#d8b184','k|#3f8f4a','m|#3f7d4a','k|#245232'],['q|#b7a3e6','w|#66528f','k|#ff8a3a','m|#4a3a6e','k|#2a1f45']];
 function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q;};
@@ -309,7 +331,13 @@ function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.crea
 }
 // lo sfondo si disegna una volta sola per stanza
 const bgc=document.createElement('canvas');bgc.width=W*Z;bgc.height=H*Z;let bgKey='';
-function background(){const k=[lvl,room,colour].join();if(k!==bgKey){bgKey=k;const old=g;g=bgc.getContext('2d');g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;bgWall();g=old;}g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(bgc,0,0);g.restore();}
+function background(){const k=[lvl,room,colour,cut&&cut.i].join();if(k!==bgKey){bgKey=k;const old=g;g=bgc.getContext('2d');g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;bgWall();g=old;}g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(bgc,0,0);g.restore();}
+// clessidra: x al centro, y alla base, h altezza, k sabbia rimasta in alto
+function glass(x,y,h,k,run){const w=h*.36,m=y-h/2;g.lineWidth=1.1;g.strokeStyle=ink();
+  poly([x-w,y-h,x+w,y-h,x+w*.14,m,x+w,y,x-w,y,x-w*.14,m],'w|#cfeef2');const s=h*.42,sand='M|#f2bf3d';
+  if(k>0){const q=w*.86*Math.sqrt(k);poly([x-q,m-s*Math.sqrt(k),x+q,m-s*Math.sqrt(k),x+.6,m,x-.6,m],sand,1);if(run){fs(sand);g.fillRect(x-.6,m,1.2,s);}}
+  const j=Math.sqrt(Math.max(0,1-k));if(j>.05)poly([x-w*.86,y-1,x+w*.86,y-1,x,y-1-s*.8*j],sand,1);
+  const b=Math.max(2,h*.09);rect(x-w-1,y-h-b/2,w*2+2,b,'k|#8a4a24',h<20);rect(x-w-1,y-b/2,w*2+2,b,'k|#8a4a24',h<20);}
 const LAMPS=[2.5,7.5];
 function lamps(){const th=theme(),r=1;for(const c of LAMPS){const cc=room*10+Math.floor(c);if(tile(cc,r)==='#')continue;const x=X0+c*CW,y=Y0+CH+(th===0?46:38),f=Math.sin(time*13+c)*1.2+Math.sin(time*7.3+c*3);
     if(th===2||th>3)continue;
@@ -360,16 +388,17 @@ function drawGate(c,r){const o=gateOpen(c,r),x=sx(c*CW),top=Y0+r*CH,fy=Y0+floorY
   rect(x+3,top,5,fy-top,'Q|#6a5a4a');rect(x+43,top,5,fy-top,'Q|#6a5a4a');}
 function plateDown(c,r){return(lia.r===r&&cellX(lia.x)===c&&onGround(lia))||guards.some(q=>q.alive&&q.r===r&&cellX(q.x)===c);}
 function drawHUD(){const y=H-22;fs('w|#1c1420');g.fillRect(1,y,W-2,21);g.fillStyle=ink();g.fillRect(0,y,W,1);g.font='bold 12px Geneva, Verdana, sans-serif';g.lineWidth=1.1;const tx='k|#ffe9c0';
+  if(cut){fs('k|#07060f');g.fillRect(0,39,W,16);fs(tx);g.textAlign='center';g.fillText(t('cuts')[cut.i][cut.t<cut.dur*.5?0:1],W/2-24,y+15);g.textAlign='right';if(!alertBox)g.fillText(t('skip'),W-8,y+15);g.textAlign='left';return;}
   for(let i=0;i<lia.max;i++){g.beginPath();const x=14+i*16;g.moveTo(x,y+16);g.lineTo(x-6,y+9);g.arc(x-3,y+8,3,Math.PI,0);g.arc(x+3,y+8,3,Math.PI,0);g.closePath();fs(i<lia.hp?'k|#f03a5a':'w|#4a3440');g.fill();g.stroke();}
-  fs(tx);g.textAlign='center';g.fillText(msg?msg.t:t('rooms')[lvl][room],W/2,y+15);g.textAlign='right';g.fillText(clock(elapsed),W-10,y+15);
-  const q=foeNear();if(q){for(let i=0;i<q.max;i++)rect(W-72-i*11,y+6,8,9,i<q.hp?'k|#f2a03a':'w|#4a3440');}
+  fs(tx);g.textAlign='center';g.fillText(msg?msg.t:t('rooms')[lvl][room],W/2,y+15);g.textAlign='right';const sl=Math.max(0,sandLeft());g.fillText(clock(limit?Math.ceil(sl):elapsed),W-10,y+15);if(limit)glass(W-58,y+19,16,sl/(SAND*LEVELS.length),!alertBox);fs(tx);
+  const q=foeNear();if(q){for(let i=0;i<q.max;i++)rect(W-84-i*11,y+6,8,9,i<q.hp?'k|#f2a03a':'w|#4a3440');}
   g.textAlign='left';}
 // i personaggi stanno su un foglio a parte: in bianco e nero prendono un alone bianco che li stacca dal muro
 const lay=document.createElement('canvas'),sil=document.createElement('canvas');for(const c of[lay,sil]){c.width=W*Z;c.height=H*Z;}const lg=lay.getContext('2d'),sg2=sil.getContext('2d');lg.lineJoin='round';
 function actors(){const main=g;g=lg;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W*Z,H*Z);g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;
   const shade=(x,y)=>{if(!colour)return;g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(x,y-1.5,14,3,0,0,7);g.fill();};
-  for(const q of guards)if(Math.floor(q.x/RW)===room){shade(sx(q.x),Y0+q.y);figure(q,sx(q.x),Y0+q.y,q.kind,true,true);}
-  if(lia.st!=='gone'){if(onGround(lia))shade(sx(lia.x),Y0+lia.y);if(!(lia.inv>0&&Math.floor(time*14)%2)){g.globalAlpha=fx('I')?.4:1;figure(lia,sx(lia.x),Y0+lia.y,'shahrzad',lia.sword,!!foeNear()&&onGround(lia)&&!['roll','take'].includes(lia.st));g.globalAlpha=1;}}
+  for(const q of guards)if(Math.floor(q.x/RW)===room){shade(sx(q.x),Y0+q.y);figure(q,sx(q.x),Y0+q.y,q.kind,!q.calm,!q.calm);}
+  if(lia.st!=='gone'){if(onGround(lia))shade(sx(lia.x),Y0+lia.y);if(!(lia.inv>0&&Math.floor(time*14)%2)){const w=lia.glow;if(w&&w.t>0&&colour){const a=sx(lia.x),b=Y0+lia.y-32,q=g.createRadialGradient(a,b,4,a,b,52);q.addColorStop(0,POT[w.w]);q.addColorStop(1,POT[w.w]+'00');g.globalAlpha=Math.min(1,w.t*1.6);g.fillStyle=q;g.fillRect(a-52,b-52,104,104);}g.globalAlpha=fx('I')?.4:1;figure(lia,sx(lia.x),Y0+lia.y,'shahrzad',lia.sword,!!foeNear()&&onGround(lia)&&!['roll','take'].includes(lia.st));g.globalAlpha=1;}}
   g=main;g.save();g.setTransform(1,0,0,1,0,0);
   if(!colour){sg2.globalCompositeOperation='copy';sg2.drawImage(lay,0,0);sg2.globalCompositeOperation='source-in';sg2.fillStyle='#fff';sg2.fillRect(0,0,W*Z,H*Z);for(let i=0;i<8;i++)g.drawImage(sil,Math.round(Math.cos(i*Math.PI/4)*4),Math.round(Math.sin(i*Math.PI/4)*4));}
   g.drawImage(lay,0,0);g.restore();}
@@ -378,8 +407,8 @@ function scene(){g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;g.lin
   const gs=[];for(let r=0;r<NR;r++)for(let c=room*10;c<room*10+10;c++)if(tile(c,r)==='G')gs.push([c,r]);
   actors();for(const q of gs)drawGate(...q);
   fs('k|#07060f');g.fillRect(0,39,X0,H);g.fillRect(X0+RW,39,W,H);g.lineWidth=1.1;
-  for(const p of parts){if(p.rock)blob([[-12,-5],[0,-8],[12,-4],[10,6],[-2,8],[-11,4]].map(([a,b])=>[sx(p.x)+a*Math.cos(p.r)-b*Math.sin(p.r),Y0+p.y+a*Math.sin(p.r)+b*Math.cos(p.r)]),STONE[theme()][1]);else if(p.w){const a=sx(p.x),b=Y0+p.y;g.save();g.translate(a,b);g.scale(.8,.8);sign(p.w,0,0);g.restore();}else{fs(p.col||(p.spark?'k|#ffe06a':'k|#cbbfae'));g.fillRect(sx(p.x)-1.2,Y0+p.y-1.2,2.4,2.4);}}
-  air();if(colour&&fx('T')){g.fillStyle='rgba(255,200,90,.16)';g.fillRect(0,39,W,H);}
+  for(const p of parts){if(p.rock)blob([[-12,-5],[0,-8],[12,-4],[10,6],[-2,8],[-11,4]].map(([a,b])=>[sx(p.x)+a*Math.cos(p.r)-b*Math.sin(p.r),Y0+p.y+a*Math.sin(p.r)+b*Math.cos(p.r)]),STONE[theme()][1]);else if(p.star){const a=sx(p.x),b=Y0+p.y,R=8+(.16-p.life)*130;g.beginPath();for(let i=0;i<16;i++){const q=i%2?R*.3:R,e=i*Math.PI/8;g.lineTo(a+Math.cos(e)*q,b+Math.sin(e)*q);}g.closePath();fs('w|#fff6c0');g.fill();g.stroke();}else if(p.fl){g.save();g.translate(sx(p.x),Y0+p.y);g.rotate(p.r+=.2);flask(0,7,p.fl,0,1);g.restore();}else if(p.w){const a=sx(p.x),b=Y0+p.y;g.save();g.translate(a,b);g.scale(.8,.8);sign(p.w,0,0);g.restore();}else{fs(p.col||(p.spark?'k|#ffe06a':'k|#cbbfae'));g.fillRect(sx(p.x)-1.2,Y0+p.y-1.2,2.4,2.4);}}
+  if(cut)props();air();if(colour&&fx('T')){g.fillStyle='rgba(255,200,90,.16)';g.fillRect(0,39,W,H);}
   warp();drawHUD();drawFx();}
 // petali nei giardini, scintille nella grotta, una stella cadente sui tetti
 function air(){const th=theme();if(th===4)for(let i=0;i<14;i++){const u=(wt*(.05+rnd(i,1)*.04)+rnd(i,2))%1,x=(rnd(i,3)*W+Math.sin(wt*1.3+i)*18+u*60)%W;ell(x,44+u*270,2.6,1.5,'w|'+(i%3?'#ff9dbb':'#fff3f6'),colour);}
@@ -392,6 +421,41 @@ function warp(){const R=lia.fx.R||0,V=lia.fx.V||0;if(R<=0&&V<=0&&shk<=0)return;c
   if(R>0){g.fillStyle='#000';g.fillRect(0,0,W*Z,H*Z);const k=Math.max(0,Math.min(1,(DUR.R-R)/.5,R/.5)),m=(y0+h/2)*Z;g.translate(0,m);g.scale(1,Math.cos(Math.PI*k)||.01);g.translate(0,-m);}
   const q=shk>0?Math.sin(time*70)*shk*14:0,st=V>0?4:h;for(let y=0;y<h;y+=st){const dx=q+(V>0?Math.sin(time*7+y*.07)*5*Math.min(1,V):0),n=Math.min(st,h-y);g.drawImage(lay,0,y*Z,W*Z,n*Z,Math.round(dx*Z),(y0+y)*Z,W*Z,n*Z);}
   g.restore();}
+// ===== Scenette: una stanza vuota e gli stessi personaggi, mossi da un copione di pochi secondi =====
+function props(){const c=cut.glass;if(c){const x=sx(c.x),y=Y0+floorY(2);rect(x-13,y-16,26,16,'Q|#8a5a20');rect(x-16,y-19,32,4,'w|#d9a03a');g.save();g.translate(x,y-37);g.rotate(c.rot);glass(0,16,32,c.k,c.run);g.restore();}
+  const m=cut.mark;if(m){const x=sx(m[0]),y=Y0+floorY(2)-96;blob([[x-9,y-9],[x+9,y-9],[x+10,y+8],[x+2,y+9],[x-2,y+16],[x-4,y+9],[x-10,y+8]],'w|#fff6e0');g.font='bold 15px Geneva, Verdana, sans-serif';g.textAlign='center';fs('k|#b3203a');g.fillText(m[1],x,y+5);g.textAlign='left';}}
+function walk(e,x,v,dt){const d=x-e.x;if(Math.abs(d)<2){ease(e.pose,POSE.stand,Math.min(1,dt*12));return true;}
+  e.dir=Math.sign(d);e.x+=e.dir*Math.min(Math.abs(d),v*dt);const a=e.ph;e.ph+=dt*v/(v<70?14:21);if(Math.floor(a/Math.PI)!==Math.floor(e.ph/Math.PI))SFX.step(v<70);
+  ease(e.pose,v<70?gait(e.ph,17,24,3):gait(e.ph,38,70,10),Math.min(1,dt*14));return false;}
+const be=(e,p,dt)=>ease(e.pose,POSE[p],Math.min(1,dt*9));
+const actor=(kind,x,dir=1)=>{const q=mkGuard(0,2,kind);q.x=x;q.dir=q.fd=dir;q.calm=true;q.pose={...POSE.stand};guards.push(q);return q;};
+const CUTS=[
+ {th:3,dur:10.5,init(c){lia.x=395;lia.dir=lia.fd=-1;lia.pose={...POSE.sit};c.z=actor('zah',-20);c.g=actor('guard',-70);c.glass={x:462,rot:Math.PI,k:0,run:false};}, // Zahhak ruba il trono e gira la clessidra
+  run(c,t,dt){const{z,g}=c;if(t<3.2)walk(z,310,110,dt);else if(t<4.4){z.dir=1;be(z,'strike',dt);if(t-dt<3.2){shk=.25;SFX.gate();}}else if(t<6)walk(z,395,70,dt);else{z.dir=1;be(z,t>7.4&&t<8.6?'strike':'sit',dt);}
+   if(t<3)be(lia,'sit',dt);else if(t<4.4){lia.x+=(350-lia.x)*Math.min(1,dt*6);be(lia,'hurt',dt);}else walk(lia,-60,95,dt);
+   if(t<4.6)walk(g,t<3?-70:230,100,dt);else{walk(g,-110,80,dt);}
+   if(t>7.6){const G=c.glass,u=Math.min(1,(t-7.6)/.6);G.rot=Math.PI*(1-u);if(u===1){if(!G.run)SFX.pick();G.run=true;G.k=1-(t-8.2)*.03;}else G.k=0;}}},
+ {th:1,dur:9,init(c){lia.x=-20;c.g=actor('guard',250);}, // in punta di piedi dietro la guardia
+  run(c,t,dt){const g=c.g;if(t>2.7&&t<4.5){g.dir=-1;be(lia,'crouch',dt);c.mark=[g.x,'?'];be(g,t<3.6?'eng':'stand',dt);}
+   else{g.dir=t<6.6?1:-1;be(g,'stand',dt);c.mark=t>7.2?[g.x,'!']:null;if(c.mark)g.dir=1;walk(lia,560,t>6.7?170:t<2.7?55:70,dt);}}},
+ {th:3,dur:8,init(c){lia.x=-200;c.z=actor('zah',395);c.z.pose={...POSE.sit};c.g=actor('guard',-20);c.glass={x:462,rot:0,k:.8,run:true};}, // Zahhak scopre la fuga
+  run(c,t,dt){const{z,g}=c;if(t<2.4){be(z,'sit',dt);walk(g,290,150,dt);}else if(t<3.8){be(z,'sit',dt);z.dir=-1;g.y=floorY(2)-Math.abs(Math.sin(t*9))*9;be(g,'hop',dt);c.mark=[g.x,'!'];}
+   else if(t<5.6){g.y=floorY(2);c.mark=null;if(z.x>345)z.x-=dt*70;be(z,Math.sin(t*11)>0?'strike':'hop',dt);be(g,'crouch',dt);if(Math.floor((t-dt)*3)!==Math.floor(t*3)){shk=.2;SFX.land(2);}}
+   else{walk(g,-60,190,dt);be(z,'strike',dt);}}},
+ {th:4,dur:7.5,init(c){lia.x=-20;}, // la botola
+  run(c,t,dt){if(t<5){walk(lia,325,66,dt);if(lia.x>322&&t>4.4)lia.dir=-1;if(t>4.5&&!loose['6,2'])loose['6,2']={t:.5};}else{if(t-dt<5){setSt(lia,'air');lia.vy=-60;c.mark=null;}lia.vy+=G*.8*dt;lia.y+=lia.vy*dt;be(lia,'fall',dt);}if(t>4.5&&t<5)c.mark=[lia.x,'!'];}},
+ {th:2,dur:8,map:'....______',init(c){lia.x=196;lia.y=floorY(2)+60;lia.st='hang';lia.pose={...POSE.hang};wt=2.6;}, // su, sui tetti
+  run(c,t,dt){const f=floorY(2);if(t<1)be(lia,'hang',dt);else if(t<1.9){const u=(t-1)/.9;lia.x=196+u*22;lia.y=f+60*(1-u);be(lia,u<.8?'pull':'crouch',dt);}else{lia.st='stand';lia.y=f;if(t<2.4)be(lia,'stand',dt);else if(walk(lia,330,75,dt)){lia.pose.lean=-5;}}}},
+ {th:3,dur:10,init(c){lia.x=255;c.z=actor('zah',205,1);c.z.pose={...POSE.hurt};c.a=actor('guard',-30);c.b=actor('guard',-90);c.glass={x:462,rot:0,k:.35,run:true};}, // il trono ritrovato
+  run(c,t,dt){const{z,a,b}=c;if(t<1.2)be(z,'hurt',dt);else{z.st='dead';be(z,'dead',dt);if(t-dt<1.2){SFX.die(.7);shk=.3;}}
+   if(t<1.8){lia.dir=-1;be(lia,'stand',dt);}else if(lia.x<393)walk(lia,395,75,dt);else{lia.x=395;lia.dir=-1;be(lia,'sit',dt);c.glass.run=false;
+     if(!c.ok){c.ok=1;SFX.win();}if(Math.random()<dt*26)parts.push({x:Math.random()*500,y:8,vx:(Math.random()-.5)*30,vy:20,g:.06,life:3,col:'w|'+['#ff6f9a','#f2bf3d','#8fe6ff'][Math.random()*3|0]});}
+   if(t>4.2){if(walk(a,120,130,dt)&&t>6.8)be(a,'crouch',dt);if(walk(b,60,130,dt)&&t>7)be(b,'crouch',dt);if(t>6.8)for(const q of[a,b])ease(q.pose,POSE.crouch,Math.min(1,dt*20));}}}];
+function play(i,then){const C=CUTS[i];over=false;alertBox=null;msg=null;room=0;T=['..........','..........',C.map||'__________'].map(q=>[...(q+'_'.repeat(NC-10))]);gates={};loose={};items={};rubble={};guards=[];parts=[];regrow=[];
+  cut={i,t:0,then,th:C.th,dur:C.dur};lia=mkLia(1,2);C.init(cut);}
+function stepCut(dt){const c=cut;c.t+=dt;wt+=dt;shk-=dt;if(c.t>=c.dur||(c.t>.7&&Object.keys(pressed).length)){pressed={};endCut();return;}
+  pressed={};CUTS[c.i].run(c,c.t,dt);turn(lia,dt);for(const q of guards)turn(q,dt);updWorld(dt);}
+function endCut(){const f=cut.then;cut=null;f();}
 // quanto dura ancora l'effetto: segno e barra in alto a sinistra
 function drawFx(){let x=12;for(const k in lia.fx)if(lia.fx[k]>0){rect(x,44,54,17,'w|#fff6e0');sign(k,x+10,52.5);fs('k|'+POT[k]);g.fillRect(x+21,50,28*lia.fx[k]/DUR[k],5);g.strokeRect(x+20.5,49.5,29,6);x+=58;}}
 
@@ -415,7 +479,7 @@ function ledgeUp(){const c=cellX(lia.x),r=lia.r,d=lia.dir;return r>0&&tile(c,r-1
 function edgeAt(L){const c=cellX(L.x),d=L.dir;for(let r=0;r<NR;r++){const h=L.y-floorY(r),xe=(c+(d>0?1:0))*CW;if(h>4&&h<HANG-4&&tile(c,r)==='.'&&isFloor(tile(c+d,r))&&!solid(c+d,r)&&Math.abs(xe-L.x)<26)return{xe,r};}return null;}
 function ledgeDown(){const c=cellX(lia.x),d=lia.dir,xe=(c+(d>0?1:0))*CW;return tile(c+d,lia.r)==='.'&&Math.abs(xe-lia.x)<26&&!solid(c+d,lia.r)?xe:null;}
 
-function updLia(dt){const L=lia;for(const k in L.fx)L.fx[k]-=dt;L.t+=dt;turn(L,dt);L.inv-=dt;L.rip-=dt;if(L.st!=='roll')L.pose.spin=0;const dirKey=(K.right?1:0)-(K.left?1:0),q=foeNear();let tp=POSE.stand,k=Math.min(1,dt*16);
+function updLia(dt){const L=lia;for(const k in L.fx)L.fx[k]-=dt;if(L.glow)L.glow.t-=dt;L.t+=dt;turn(L,dt);L.inv-=dt;L.rip-=dt;L.pcd-=dt;if(L.st!=='roll')L.pose.spin=0;const dirKey=(K.right?1:0)-(K.left?1:0),q=foeNear();let tp=POSE.stand,k=Math.min(1,dt*16);
   if(L.st==='dead'){tp=POSE.dead;L.v=0;k=Math.min(1,dt*7);ease(L.pose,tp,k);return;}
   if(L.st==='gone')return;
   if(L.st==='air'){L.vy+=G*(fx('F')?.42:1)*dt;if(fx('F')&&Math.random()<dt*14)parts.push({x:L.x+(Math.random()-.5)*20,y:L.y-20,vx:0,vy:-20,g:.1,life:.7,col:'w|#e8fbff'});let ny=L.y+L.vy*dt;const nx=L.x+L.vx*dt,rT=rowOf(L.y-30),c1=cellX(nx+Math.sign(L.vx)*9);
@@ -438,21 +502,27 @@ function updLia(dt){const L=lia;for(const k in L.fx)L.fx[k]-=dt;L.t+=dt;turn(L,d
   // capriola: bassa, passa sotto le lame e dietro ai nemici
   if(L.st==='roll'){const u=L.t/.48;L.pose.spin=Math.min(1,u)*360;ease(L.pose,POSE.tuck,Math.min(1,dt*22));walkX(L,L.dir*225*dt);
     if(u>=1){L.pose.spin=0;setSt(L,foeNear()?'eng':K.left||K.right?'run':'land');L.lt=.1;L.v=130;L.inv=.15;}groundChecks(dt);return;}
-  if(L.st==='take'){ease(L.pose,L.took!=='S'?POSE.drink:POSE.take,Math.min(1,dt*10));if(L.t>.75)setSt(L,'stand');return;}
+  if(L.todo&&(L.st!=='take'||q||L.t>1.1)){const w=L.todo;L.todo=null;if(L.st==='take'&&!q)parts.push({x:L.x+L.dir*10,y:L.y-44,vx:-L.dir*90,vy:-150,r:0,fl:w,life:.8});quaff(w);}
+  if(L.st==='take'){const a=L.t-dt,hit=x=>a<x&&L.t>=x;
+    if(L.took==='S'){ease(L.pose,POSE.take,Math.min(1,dt*10));if(L.t>.75)setSt(L,'stand');return;}
+    if(hit(.42)){SFX.cork();parts.push({x:L.x+L.dir*16,y:L.y-44,vx:L.dir*70,vy:-190,life:.6,col:'k|#b07a44'});}
+    for(const x of[.66,.82,.98])if(hit(x))SFX.glug();
+    ease(L.pose,L.t<.24?POSE.pick:L.t<.5?POSE.hold:L.t<1.12?POSE.drink:POSE.stand,Math.min(1,dt*17));if(L.t>1.4||q)setSt(L,q?'eng':'stand');return;}
   // a terra
   if(L.st==='land'){tp=POSE.crouch;if(L.t>L.lt)setSt(L,'stand');ease(L.pose,tp,k);return;}
   if(q){ // duello
     const d=q.x>L.x?1:-1;L.dir=d;
     if(L.st==='strike'){tp=L.t<.12?POSE.eng:POSE.strike;if(L.t>=.2&&!L.hitDone){L.hitDone=true;swing(L,q);}if(L.t>.42)setSt(L,'eng');}
-    else if(L.st==='parry'){tp=POSE.parry;if(L.t>.4)setSt(L,'eng');}
-    else if(L.st==='hurt'||L.st==='blocked'){tp=L.st==='hurt'?POSE.hurt:POSE.eng;walkX(L,-d*30*dt);if(L.t>.35)setSt(L,'eng');}
+    else if(L.st==='parry'){tp=POSE.parry;if(L.t>.36){setSt(L,'eng');L.pcd=.24;}}
+    else if(L.st==='clash'){tp=POSE.clash;walkX(L,-d*70*dt);if(L.t>.2)setSt(L,'eng');}
+    else if(L.st==='hurt'||L.st==='blocked'){tp=L.st==='hurt'?POSE.hurt:POSE.eng;walkX(L,-d*30*dt);if(L.t>(L.st==='hurt'?.35:.25))setSt(L,'eng');}
     else{if(!['eng','adv'].includes(L.st))setSt(L,'eng');tp=POSE.eng;
       if(pressed.hit){setSt(L,'strike');L.hitDone=false;SFX.swish();}
-      else if(pressed.up){setSt(L,'parry');SFX.swish(.5);}
+      else if(pressed.up&&!(L.pcd>0)){setSt(L,'parry');SFX.swish(.5);}
       else if(pressed.down){roll(L);q.think=Math.max(q.think,.5);return;}
       else if(dirKey){walkX(L,dirKey*55*dt);L.ph+=dt*8;tp={...POSE.eng,lt:POSE.eng.lt+Math.sin(L.ph)*8,rt:POSE.eng.rt-Math.sin(L.ph)*8};}}
     ease(L.pose,tp,Math.min(1,dt*18));groundChecks(dt);return;}
-  if(['eng','adv','strike','parry','blocked'].includes(L.st))setSt(L,'stand');
+  if(['eng','adv','strike','parry','blocked','clash'].includes(L.st))setSt(L,'stand');
   if(L.st==='hurt'){tp=POSE.hurt;walkX(L,-L.dir*40*dt);if(L.t>.35)setSt(L,'stand');ease(L.pose,tp,k);groundChecks(dt);return;}
   const careful=K.step;
   if(pressed.down&&L.st==='run'&&L.v>60){roll(L);return;}
@@ -494,32 +564,41 @@ function groundChecks(dt){const L=lia,c=cellX(L.x),ch=tile(c,L.r);
   if(items[k])drink(k,items[k]);
   if(ch==='D'&&!over){if(guards.some(q=>q.cap&&q.alive)){if(!msg)say(t('locked'),2.5);}else win();}
 }
-function drink(k,w){const L=lia;delete items[k];
+function drink(k,w){delete items[k];lia.todo=w;if(DUR[w])regrow.push({k,w,t:DUR[w]+4});take(w);}
+function quaff(w){const L=lia;L.glow={w,t:.6};
   if(w==='H'){if(L.hp<L.max)L.hp++;else{L.max++;L.hp++;}}
   else if(w==='B'){L.max++;L.hp=L.max;}
-  else{if(w==='V'){shk=.3;if(L.hp>1)L.hp--;}L.fx[w]=DUR[w];regrow.push({k,w,t:DUR[w]+3});} // il veleno non uccide; le altre ricrescono, così non si resta bloccati
-  say(t('potions')[w],4);SFX.potion(w);take(w);
+  else{if(w==='V'){shk=.3;if(L.hp>1)L.hp--;}L.fx[w]=DUR[w];} // il veleno non uccide; le altre ricrescono, così non si resta bloccati
+  say(t('potions')[w],4);SFX.potion(w);
   for(let i=0;i<9;i++)parts.push({x:L.x+(Math.random()-.5)*34,y:L.y-18-Math.random()*36,vx:0,vy:-30-Math.random()*40,g:0,life:.5+Math.random()*.7,...(i%3?{col:'k|'+POT[w]}:{w})});}
 function take(w){const L=lia;L.took=w;L.v=0;if(!foeNear()){setSt(L,'take');}}
 function swing(a,b){const dx=b.x-a.x,ok=Math.sign(dx)===a.dir&&Math.abs(dx)<76&&Math.abs(dx)>18;if(!ok)return;
   if(b.st==='hurt'||b.st==='dead'||b.st==='roll'||(b===lia&&lia.inv>0))return; // chi è appena stato colpito non si colpisce di nuovo
-  if(b.st==='parry'&&(b!==lia||lia.sword)){setSt(a,'blocked');SFX.clang();sparkAt((a.x+b.x)/2,a.y-48);if(b!==lia)b.think=.12;else{lia.rip=.7;a.think=.75;}return;}
-  SFX.hit();sparkAt(b.x-a.dir*6,b.y-44);
+  if(b.st==='parry'){const mx=(a.x+b.x)/2;SFX.clang();sparkAt(mx,a.y-50);parts.push({x:mx,y:a.y-50,vy:0,g:0,life:.16,star:1});stop=.05;
+    if(b!==lia){setSt(a,'blocked');b.think=.15;if(Math.random()<b.D[6]){setSt(b,'strike');b.hitDone=false;b.wu=Math.max(.34,b.D[3]);b.combo=b.feint=false;}} // risponde subito
+    else{const top=lia.t<.18;setSt(lia,'clash');lia.pcd=0; // al momento giusto il nemico resta scoperto
+      if(top){setSt(a,'open');a.think=.3;lia.rip=1;stop=.11;shk=.12;SFX.perfect();say(t('perfect'),1.6);}else{setSt(a,'blocked');a.think=.4;lia.rip=0;}}
+    return;}
+  SFX.hit();sparkAt(b.x-a.dir*6,b.y-44);stop=.05;
   if(b===lia){hurt(lia,1,'sword');if(lia.st!=='dead')setSt(lia,'hurt');}
   else{b.hp-=a===lia&&fx('A')?2:1;b.think=.35;setSt(b,b.hp>0?'hurt':'dead');if(b.hp<=0){b.alive=false;SFX.die(.6);if(b.cap)SFX.gate();}}}
 function updGuard(q,dt){q.t+=dt;turn(q,dt);
   if(!q.alive){ease(q.pose,POSE.dead,Math.min(1,dt*7));return;}
   const same=!fx('I')&&lia.r===q.r&&Math.floor(lia.x/RW)===Math.floor(q.x/RW)&&lia.st!=='dead'&&lia.st!=='gone'&&onGround(lia),dx=lia.x-q.x,d=Math.abs(dx);let tp=POSE.eng;
-  if(q.st==='strike'){tp=q.t<.22?POSE.eng:POSE.strike;if(q.t>=.3&&!q.hitDone){q.hitDone=true;swing(q,lia);}if(q.t>.55)setSt(q,'eng');}
+  if(q.st==='strike'){tp=q.t<q.wu?POSE.wind:POSE.strike; // alza la lama, poi colpisce
+    if(q.feint&&q.t>q.wu*.8){q.feint=false;q.t=q.wu*.15;}
+    if(q.t>=q.wu+.07&&!q.hitDone){q.hitDone=true;SFX.swish();swing(q,lia);}
+    if(q.st==='strike'&&q.t>q.wu+.34){setSt(q,q.combo?'strike':'eng');q.wu=Math.max(.3,q.D[3]*.8);q.combo=false;q.hitDone=false;}}
+  else if(q.st==='open'){tp=POSE.open;if(q.t>.85)setSt(q,'eng');}
   else if(q.st==='parry'){tp=POSE.parry;if(q.t>.45)setSt(q,'eng');}
   else if(q.st==='hurt'||q.st==='blocked'){tp=q.st==='hurt'?POSE.hurt:POSE.eng;walkX(q,-q.dir*26*dt);if(q.t>.4)setSt(q,'eng');}
   else if(same&&d<260){q.dir=Math.sign(dx)||q.dir;
-    if(lia.st==='strike'&&lia.t<.14&&d<80&&!q.saw){q.saw=true;if(lia.rip<=0&&Math.random()<q.skill){setSt(q,'parry');return;}}
+    if(lia.st==='strike'&&lia.t<.14&&d<80&&!q.saw){q.saw=true;q.seen++;if(lia.rip<=0&&Math.random()<q.skill+Math.min(.3,(q.seen-1)*.1)){setSt(q,'parry');return;}}
     if(lia.st!=='strike')q.saw=false;
-    const want=lia.sword?52:40;
-    if(d>want+8){if(walkSafe(q,q.dir*50*dt)){q.ph+=dt*7;tp={...POSE.eng,lt:POSE.eng.lt+Math.sin(q.ph)*8,rt:POSE.eng.rt-Math.sin(q.ph)*8};}}
+    const want=lia.sword?52:40;if(q.st!=='eng')setSt(q,'eng');
+    if(d>want+8){if(walkSafe(q,q.dir*(50+lvl*7)*dt)){q.ph+=dt*7;tp={...POSE.eng,lt:POSE.eng.lt+Math.sin(q.ph)*8,rt:POSE.eng.rt-Math.sin(q.ph)*8};}}
     else if(d<want-14)walkSafe(q,-q.dir*40*dt);
-    if((q.think-=dt)<=0){q.think=(q.cap?.55:.7)+Math.random()*.55;if(d<80&&Math.random()<.7){setSt(q,'strike');q.hitDone=false;}}}
+    if((q.think-=dt)<=0){q.think=q.D[2]*(.7+Math.random()*.7);if(d<80){setSt(q,'strike');q.hitDone=false;q.seen=0;q.wu=q.D[3];q.combo=Math.random()<q.D[4];q.feint=Math.random()<q.D[5];}}}
   else{const back=q.home-q.x;if(Math.abs(back)>4){q.dir=Math.sign(back);walkSafe(q,q.dir*30*dt);}}
   ease(q.pose,tp,Math.min(1,dt*16));}
 function walkSafe(q,dx){const nx=q.x+dx+Math.sign(dx)*12;if(!isFloor(tile(cellX(nx),q.r))||'^XJ'.includes(tile(cellX(nx),q.r)))return false;return walkX(q,dx);}
@@ -538,15 +617,18 @@ function updWorld(dt){
 function dust(x,y,n=5){for(let i=0;i<n;i++)parts.push({x:x+(Math.random()-.5)*20,y:y-2,vx:(Math.random()-.5)*80,vy:-60-Math.random()*60,life:.3});}
 function sparkAt(x,y){for(let i=0;i<8;i++){const a=Math.random()*7;parts.push({x,y,vx:Math.cos(a)*120,vy:Math.sin(a)*120-60,life:.25,spark:1});}}
 function win(){over=true;lia.st='gone';SFX.win();
-  if(lvl<LEVELS.length-1){alertBox={lines:t('next')[lvl],btn:t('go'),fn:()=>reset(lvl+1,true)};return;}
+  const l=lvl,me=lia;if(l<LEVELS.length-1){play(l+1,()=>{lia=me;reset(l+1,true);});return;}
   const s=elapsed;if(full&&(!best||s<best)){best=s;savePref();} // il record vale solo partendo dal primo livello
-  alertBox={lines:[...t('win')(clock(s)),...(best?[t('best')(clock(best))]:[])],btn:t('more'),fn:()=>reset()};}
+  const box={lines:[...t('win')(clock(s)),...(best?[t('best')(clock(best))]:[])],btn:t('more'),fn:()=>reset()};play(5,()=>{play(5,()=>{});const on=sound;sound=false;while(cut.t<9)stepCut(.02);sound=on;over=true;alertBox=box;});}
 function step(dt){
-  if(over)return;elapsed=time-startT;
+  if(over)return;const was=sandLeft();elapsed=time-startT;
+  if(limit){const n=sandLeft();for(const m of[5,2,1])if(was>m*60&&n<=m*60){say(t('sandLow')(m),4);SFX.gate();}
+    if(n<=0&&lia.st!=='dead'){over=true;SFX.die();alertBox={lines:t('sandOut'),btn:t('again'),fn:()=>reset(lvl)};return;}}
+  if(stop>0){stop-=dt;return;} // un attimo fermo quando le lame si toccano
   const r=Math.min(4,Math.max(0,Math.floor(lia.x/RW)));
   if(r!==room){room=r;lia.fresh=true;say((r===0&&!msg?t('levels')[lvl]+' · ':'')+t('hints')[lvl][r],5);}
   if((!lia.cp||lia.fresh)&&onGround(lia)&&lia.st!=='dead'){lia.fresh=false;lia.cp={x:lia.x,r:lia.r,dir:lia.dir};}
-  shk-=dt;const ds=fx('T')?dt*.35:dt;wt+=ds; // la clessidra rallenta tutto tranne Shahrzad
+  shk-=dt;const ds=fx('T')?dt*.35:dt;wt+=ds; // la pozione dell'orologio rallenta tutto tranne Shahrzad
   if(fx('A')&&foeNear()&&Math.random()<dt*20)parts.push({x:lia.x+lia.dir*(20+Math.random()*24),y:lia.y-44-Math.random()*8,vx:0,vy:-30,g:-.1,life:.35,col:'k|#ff7a1f'});
   updLia(dt);for(const q of guards)updGuard(q,ds);updWorld(ds);
   if(!lia.sword&&!msg&&guards.some(q=>q.alive&&q.r===lia.r&&Math.abs(lia.x-q.x)<200&&Math.floor(q.x/RW)===room))say(t('nosword'));
@@ -561,14 +643,15 @@ function respawn(){alertBox=null;const cp=lia.cp||{x:lia.x,r:lia.r,dir:1},sw=lia
 const FONT='bold 12px Geneva, Verdana, sans-serif';
 const MENUS=()=>[
   {t:'♜',items:[[t('about'),()=>showInfo()],[t('hall'),()=>location.href='../'+(lang==='en'?'?lang=en':'')]]},
-  {t:t('game'),items:[[t('newg'),()=>{reset();}],['-'],[t('colour'),flip,()=>colour],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;savePref();},()=>music]]},
+  {t:t('game'),items:[[t('newg'),()=>{reset();play(0,()=>reset());}],['-'],[t('sand'),()=>{limit=!limit;savePref();},()=>limit],[t('colour'),flip,()=>colour],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;savePref();},()=>music]]},
   {t:t('level'),items:t('levels').map((n,i)=>[(i+1)+'. '+(i>reached?'· · ·':n),()=>{if(i<=reached)reset(i);},()=>i===lvl])},
   {t:t('lang'),items:[['Italiano',()=>setLang('it'),()=>lang==='it'],['English',()=>setLang('en'),()=>lang==='en']]}];
 let menus;
 function flip(){colour=!colour;savePref();}
 const CB=[W-70,22,62,15]; // pulsante dei colori nella barra del titolo
 function setLang(l){lang=l;savePref();document.documentElement.lang=l;document.title=t('title');menus=MENUS();document.getElementById('bs').textContent=t('step');document.getElementById('bx').textContent=t('hitb');if(alertBox&&alertBox.info)showInfo();}
-function showInfo(){alertBox={info:true,lines:t('info'),btn:t('play'),fn:()=>{alertBox=null;}};}
+function showInfo(){alertBox={info:true,lines:t('info'),btn:t('play'),fn:()=>{alertBox=null;if(first){first=false;play(0,()=>reset());}}};}
+let first=true;
 function ui(){const c=g;c.font=FONT;c.lineWidth=1;c.strokeStyle='#000';
   c.fillStyle='#fff';c.fillRect(0,20,W,19);c.fillStyle='#000';c.fillRect(0,38,W,1);c.fillRect(0,20,1,H-20);c.fillRect(W-1,20,1,H-20);c.fillRect(0,H-1,W,1);
   for(let y=24;y<=34;y+=2)c.fillRect(2,y,W-4,1);
@@ -601,13 +684,14 @@ function nz(d,vol,f=2000,dl=0){const A=ac();if(!A)return;const t0=A.currentTime+
   for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const s=A.createBufferSource(),fl=A.createBiquadFilter(),gn=A.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;
   gn.gain.setValueAtTime(vol,t0);gn.gain.exponentialRampToValueAtTime(.0001,t0+d);s.connect(fl).connect(gn).connect(A.destination);s.start(t0);}
 const SFX={click:()=>osc(1200,.03,'square',.03),step:c=>nz(.03,c?.03:.06,c?1500:900),jump:(k=1)=>nz(.12,.06*k,1800),bump:()=>osc(120,.08,'square',.05,60),
-  land:n=>{nz(.1+n*.05,.1+n*.06,400);if(n>=2)osc(90,.2,'square',.06,40);},clang:()=>{osc(1900,.18,'square',.05,1700);osc(2600,.12,'triangle',.05);nz(.05,.12,5000);},
+  land:n=>{nz(.1+n*.05,.1+n*.06,400);if(n>=2)osc(90,.2,'square',.06,40);},perfect:()=>{osc(1320,.35,'triangle',.07,1980);osc(2640,.5,'sine',.04,0,.05);},clang:()=>{osc(1900,.18,'square',.05,1700);osc(2600,.12,'triangle',.05);nz(.05,.12,5000);},
   hit:()=>{nz(.08,.18,700);osc(200,.12,'sawtooth',.06,80);},swish:(k=1)=>nz(.09,.05*k,3500),ouch:()=>osc(500,.15,'square',.05,250),
   die:(k=1)=>{osc(400,.6,'square',.06*k,60);nz(.3,.1*k,300,.1);},spike:()=>{osc(2400,.06,'square',.05);nz(.2,.15,1200);},
   gate:()=>{for(let i=0;i<6;i++)nz(.03,.06,2500,i*.05);},crumble:()=>{nz(.35,.15,500);osc(70,.3,'square',.05,40);},
   fire:()=>{nz(.4,.16,600);osc(160,.35,'sawtooth',.05,70);},
-  potion:w=>{[300,420,360].forEach((f,i)=>osc(f,.07,'sine',.07,f*1.5,i*.09)); // glu glu, poi una firma diversa per ogni pozione
-    ({H:[660,880,1320],B:[523,659,784,1047,1319],F:[880,1175,1568,1976],V:[330,311,233,165],R:[880,440,880,440],A:[220,330,440,660],I:[1319,988,740,554],T:[784,740,698,659]})[w].forEach((f,i)=>osc(f,.14,w==='V'||w==='A'?'sawtooth':'triangle',w==='V'||w==='A'?.03:.05,0,.3+i*(w==='T'?.18:.08)));},
+  cork:()=>osc(500,.05,'sine',.12,1300),glug:()=>osc(260+Math.random()*80,.09,'sine',.11,520),
+  potion:w=>{ // una firma diversa per ogni pozione
+    ({H:[660,880,1320],B:[523,659,784,1047,1319],F:[880,1175,1568,1976],V:[330,311,233,165],R:[880,440,880,440],A:[220,330,440,660],I:[1319,988,740,554],T:[784,740,698,659]})[w].forEach((f,i)=>osc(f,.14,w==='V'||w==='A'?'sawtooth':'triangle',w==='V'||w==='A'?.03:.05,0,i*(w==='T'?.18:.08)));},
   pick:()=>[660,880,1320].forEach((f,i)=>osc(f,.1,'square',.04,0,i*.08)),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>osc(f,.18,'square',.045,0,i*.13))};
 
 // ===== Input =====
@@ -625,6 +709,7 @@ cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e);
   if(y<20){const i=menus.findIndex(m=>x>=m.x&&x<m.x+m.w);open=i===open?-1:i;hover=-1;return;}
   if(open>=0){const m=menus[open],[bx,by,bw,bh]=m.box;open=-1;if(x>=bx&&x<bx+bw&&y>=by&&y<by+bh){const it=m.items[Math.floor((y-22)/16)];if(it&&it[0]!=='-'){it[1]();SFX.click();}}return;}
   if(x>=CB[0]-6&&y<CB[1]+CB[3]+3&&y>=20){flip();SFX.click();return;}
+  if(cut&&!alertBox){if(cut.t>.7)endCut();return;}
   if(alertBox){const[bx,by,bw,bh]=alertBox.b||[0,0,0,0];if(touch||(x>=bx-10&&x<bx+bw+10&&y>=by-6&&y<by+bh+6)){SFX.click();alertBox.fn();}}});
 cv.addEventListener('pointermove',e=>{const[x,y]=pos(e);cv.style.cursor=y<20||alertBox||(x>=CB[0]&&y<39)?'pointer':'default';if(open<0)return;
   if(y<20){const i=menus.findIndex(m=>x>=m.x&&x<m.x+m.w);if(i>=0)open=i;hover=-1;return;}
@@ -648,20 +733,20 @@ const TUNES=[
   [12,null,null,11,null,9,8,null],[9,null,8,null,7,null,null,null],[5,7,8,null,5,null,4,null],[1,null,null,0,null,null,null,null]]],ROOT=[0,3,5,-5,-2];
 let rNext=0,rStep=0;
 function score(){const A=music&&AC&&sound?AC:null;if(!A||over){rNext=0;return;}
-  const duel=['eng','adv','strike','parry','blocked','hurt'].includes(lia.st),e=duel?.16:.26;if(rNext<A.currentTime)rNext=A.currentTime+.05;
+  const duel=['eng','adv','strike','parry','blocked','clash','hurt'].includes(lia.st),e=duel?.16:.26;if(rNext<A.currentTime)rNext=A.currentTime+.05;
   while(rNext<A.currentTime+.3){const bar=Math.floor(rStep/8)%8,i=rStep%8,dl=rNext-A.currentTime;
     if(i===0)osc(MN(ROOT[lvl]-12),e*8,'triangle',.05,0,dl),osc(MN(ROOT[lvl]-5),e*8,'triangle',.025,0,dl); // bordone
     const m=TUNES[lvl][bar][i];if(m!==null&&!(duel&&i%2))osc(MN(ROOT[lvl]+SC[m%12]+12*Math.floor(m/12)),e*(duel?1.1:1.8),duel?'square':'triangle',duel?.02:.035,0,dl);
     if(duel){if(i%4===0)osc(90,.12,'sine',.12,45,dl);if(i%4===2||i===7)nz(.05,.05,1200,dl);}
     else if(i===4)nz(.04,.025,900,dl);
     rNext+=e;rStep++;}}
-function tick(dt){score();time+=dt;if(!alertBox&&open<0)step(dt);else{pressed={};if(!over)startT+=dt;}}
-function frame(ts){const dt=Math.max(0,Math.min(.04,(ts-lastT)/1000||0));lastT=ts;tick(dt);scene();ui();if(!colour)crush();requestAnimationFrame(frame);}
+function tick(dt){score();time+=dt;if(!alertBox&&open<0&&!cut)step(dt);else if(cut&&!alertBox&&open<0){startT+=dt;stepCut(dt);}else{pressed={};if(!over)startT+=dt;}}
+function frame(ts){const dt=Math.max(0,Math.min(.04,(ts-lastT)/1000||0));lastT=ts;tick(dt);scene();ui();colour?bit8(g):crush();requestAnimationFrame(frame);}
 // a schermo più piccolo del disegno i pixel si mediano, altrimenti sparirebbero righe
 const fit=()=>cv.style.imageRendering=cv.clientWidth*devicePixelRatio<W*Z?'auto':'';addEventListener('resize',fit);fit();
 menus=MENUS();reset();setLang(lang);room=0;showInfo();requestAnimationFrame(frame);
 // immagine di anteprima (og.png): apri con #og e fai lo screenshot a 1200×630
-if(location.hash==='#og'){reset(1);colour=true;room=1;lia.x=868;lia.r=2;lia.y=floorY(2);lia.dir=lia.fd=1;setSt(lia,'strike');lia.hitDone=true;lia.t=.3;lia.pose={...POSE.strike};
+if(location.hash==='#og'){limit=false;reset(1);colour=true;room=1;lia.x=868;lia.r=2;lia.y=floorY(2);lia.dir=lia.fd=1;setSt(lia,'strike');lia.hitDone=true;lia.t=.3;lia.pose={...POSE.strike};
   const q=guards[0];q.x=925;q.st='parry';q.pose={...POSE.parry};sparkAt(898,lia.y-48);parts.forEach(p=>{p.vy=0;p.vx=0;p.life=1e9;});tick=()=>{};time=3;
   document.body.style.cssText='margin:0;width:1200px;height:630px;display:flex;align-items:center;gap:36px;padding:0 40px;box-sizing:border-box;background:#fff repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/2px 2px;font-family:Geneva,Verdana,sans-serif';
   cv.style.cssText='width:812px;height:542px;flex:none;border:3px solid #000;box-shadow:6px 6px 0 #000';
