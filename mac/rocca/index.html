@@ -35,46 +35,56 @@ const W=512,H=342,Z=2,cv=document.getElementById('c');let g=cv.getContext('2d',{
 const PREF=JSON.parse(localStorage.getItem('roccaFuga')||'{}');
 const qlang=new URLSearchParams(location.search).get('lang');
 let lang=qlang==='en'||qlang==='it'?qlang:PREF.lang||(/^it/i.test(navigator.language)?'it':'en');
-let sound=PREF.sound??true,music=PREF.music??true,best=PREF.best5||0,colour=!!PREF.colour,limit=PREF.limit??true,reached=PREF.reached5??(PREF.reached>1?4:PREF.reached||0);
-const savePref=()=>localStorage.setItem('roccaFuga',JSON.stringify({lang,sound,music,best5:best,limit,colour,reached5:reached}));
+let sound=PREF.sound??true,music=PREF.music??true,best=PREF.best8||0,colour=!!PREF.colour,limit=PREF.limit??true,reached=PREF.reached8??Math.min(4,PREF.reached5||0);
+const savePref=()=>localStorage.setItem('roccaFuga',JSON.stringify({lang,sound,music,best8:best,limit,colour,reached8:reached}));
 const touch=matchMedia('(pointer:coarse)').matches;
 
 // ===== Testi =====
 const TXT={
- it:{title:'Princess of Persia',about:'Comandi e storia…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',level:'Livello',sound:'Suono',music:'Musica',colour:'A colori',sand:'Clessidra (30 minuti)',sandLow:n=>n>1?`Restano ${n} minuti di sabbia!`:'Resta un minuto di sabbia!',sandOut:['La sabbia è finita: Zahhak tiene il trono.','Riprova questo livello: la clessidra si riempie di nuovo.','Si può togliere dal menu Partita.'],skip:'salta ▸',cbtn:'Colori',bbtn:'B/N',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',go:'Avanti',step:'PASSO',hitb:'SPADA',
-  levels:['Le segrete','Il palazzo','I giardini pensili','La grotta di fuoco','I tetti di notte'],
-  rooms:[['La cella','Il corridoio','Le punte','Il cancello','La porta'],['La scala nascosta','Il salone','La piastra','Le lame','L’anticamera'],['Il roseto','La fontana','Il labirinto','Il pergolato','Il padiglione'],['I soffioni','Il ponte che crolla','Le ossa','Il pozzo','La tana del serpente'],['I tetti','Il minareto','Le cupole','Il cancello della luna','La sala del trono']],
-  info:['Zahhak, il re dei serpenti, ha rubato il trono di Persia e ha','chiuso la principessa Shahrzad nelle segrete. Aiutala a riprenderlo!','',...(touch?
+ it:{title:'Princess of Persia',about:'Comandi e storia…',hall:'◂ Sala giochi',game:'Partita',newg:'Ricomincia',level:'Livello',sound:'Suono',music:'Musica',colour:'A colori',sand:'Clessidra (40 minuti)',sandLow:n=>n>1?`Restano ${n} minuti di sabbia!`:'Resta un minuto di sabbia!',sandOut:['La sabbia è finita: Zahhak tiene il trono.','Riprova questo livello: la clessidra si riempie di nuovo.','Si può togliere dal menu Partita.'],skip:'salta ▸',cbtn:'Colori',bbtn:'B/N',lang:'Lingua',play:'Gioca',again:'Riprova',more:'Gioca ancora',go:'Avanti',step:'PASSO',hitb:'SPADA',
+  levels:['Le segrete di Alamut','Il palazzo di Susa','I giardini di Pasargade','La grotta del Damavand','Le torri del vento di Yazd','Le vetrate di Shiraz','Persepoli','I tetti di Isfahan'],
+  rooms:[['La cella','Il corridoio','Le punte','Il cancello','La porta'],['La scala nascosta','Il salone di Dario','La piastra','Le lame','L’anticamera'],['Il roseto','La fontana','Il labirinto','Il pergolato','Il padiglione di Ciro'],['I soffioni','Il ponte che crolla','Le ossa','Il pozzo','La tana del Div'],['La porta del deserto','La torre del vento','Il canale asciutto','La cisterna','Il caravanserraglio'],['La sala rosa','La luce a colori','Il giardino di Hafez','Il chiostro','Il bazar'],['La scalinata','La Porta di tutte le Genti','La sala delle cento colonne','Il tesoro','Il palazzo di Serse'],['I tetti','Il minareto','Le cupole','Il cancello della luna','La sala del trono']],
+  foes:[['Gholam','Arzhang'],['Farrokh','Garsivaz'],['Bahram','Afrasiab'],['Houshang','Div-e Sepid'],['Kamran','Doodool Tala'],['Parviz','Pahlavan Pashmak'],['Immortale','Akvan Div'],['Shabgard','Zahhak']],
+  words:'Parole persiane…',ok:'Ho capito',gloss:['Le parole persiane del gioco','','AFARIN\tbrava!','BEZAN\tcolpisci!','YAVASH\tpiano','EY VAY\toh no!','NUSH-E JAN\tbuon appetito (o buona bevuta)','SHAMSHIR\tla spada','DIV\tun demone delle leggende','PAHLAVAN\tun campione · PASHMAK: lo zucchero filato','SIMORGH\tl’uccello magico dello Shahnameh,','\til Libro dei Re del poeta Ferdowsi','KAVEH\til fabbro che si ribella al re Zahhak'],
+  info:['Zahhak, il re dei serpenti, ha rubato il trono di Persia e ha','chiuso la principessa Shahrzad ad Alamut. Aiutala a riprenderlo!','',...(touch?
    ['CORRI\t◀ ▶','SALTA\t▲ · tienilo premuto in volo per aggrapparti','SCENDI\t▼ sul bordo · mentre corri fa la capriola','PASSO\ttoccalo: si accende e cammini piano, così le','\tpunte non fanno male. Ritoccalo per correre','SPADA\tcolpisce, ma solo con un nemico vicino e dopo','\taver trovato la spada nelle segrete','PARA\t▲ appena la lama del nemico brilla e scende.','\tSe il tempo è giusto resta scoperto: colpisci!']:
-   ['CORRI\t← →','SALTA\t↑ · tienilo premuto in volo per aggrapparti','SCENDI\t↓ sul bordo · mentre corri fa la capriola','PASSO\tMaiusc (⇧) tenuto premuto insieme a ← o →:','\tcammini piano e le punte non fanno male','SPADA\tbarra spaziatrice. Colpisce solo con un nemico','\tvicino e dopo aver trovato la spada nelle segrete','PARA\t↑ appena la lama del nemico brilla e scende.','\tSe il tempo è giusto resta scoperto: colpisci!']),'POZIONI\tguarda il segno: il teschio è veleno!','TEMPO\t30 minuti di sabbia (si toglie dal menu Partita)'],
-  hints:[[touch?'▲ sotto il cornicione per arrampicarti':'↑ sotto il cornicione per arrampicarti','Attenta: una guardia! Serve la spada.',touch?'PASSO sulle punte · ▲ correndo per il salto lungo':'Maiusc sulle punte · ↑ correndo per il salto lungo','Pesta la piastra: il cancello si apre per poco.','Il capitano custodisce l’uscita.'],
-   [touch?'Lame! In corsa, ▼ per la capriola':'Lame! In corsa, ↓ per la capriola',touch?'Salto lungo: tieni ▲ per aggrapparti':'Salto lungo: tieni ↑ per aggrapparti','La piastra che apre il cancello è lassù.','Tre lame, una dopo l’altra.','Il capitano del palazzo sbarra la porta.'],
-   ['Bevi la piuma e salta!','Lassù c’è una pozione, ma il pavimento crolla.','Frecce nell’ampolla? Il mondo si capovolge.','L’orologio rallenta tutto, anche le lame.','La fiamma raddoppia i colpi della spada.'],
-   ['Aspetta che il getto si spenga.','Corri sul ponte, o passa piano fra i cristalli.','L’occhio chiuso: nessuno ti vede più.','In cima c’è la piastra. Con la piuma non ti fai male.','Il capitano della grotta ha paura del fuoco.'],
-   ['Aria, finalmente! Attenta ai vuoti.','Su, fino in cima al minareto.','Salta da una cupola all’altra.','Uno scheletro veglia sul cancello.','Zahhak! È l’ultimo duello.']],
-  sword:touch?'La spada! SPADA colpisci, ▲ pari':'La spada! Spazio colpisce, ↑ para',potions:{H:'Pozione rossa: +1 vita',B:'Cuore grande: un cuore in più, e tutti pieni!',F:'Piuma: leggera come l’aria',V:'Veleno! −1 vita',R:'Il mondo si capovolge!',A:'Spada di fiamma: colpi doppi',I:'Invisibile: nessuno ti vede',T:'Orologio: il tempo rallenta'},perfect:'Parata perfetta! Colpisci ora!',nosword:'Senza spada non puoi difenderti!',
+   ['CORRI\t← →','SALTA\t↑ · tienilo premuto in volo per aggrapparti','SCENDI\t↓ sul bordo · mentre corri fa la capriola','PASSO\tMaiusc (⇧) tenuto premuto insieme a ← o →:','\tcammini piano e le punte non fanno male','SPADA\tbarra spaziatrice. Colpisce solo con un nemico','\tvicino e dopo aver trovato la spada nelle segrete','PARA\t↑ appena la lama del nemico brilla e scende.','\tSe il tempo è giusto resta scoperto: colpisci!']),'POZIONI\tguarda il segno: il teschio è veleno!','TEMPO\t40 minuti di sabbia (si toglie dal menu Partita)'],
+  hints:[[touch?'▲ sotto il cornicione per arrampicarti':'↑ sotto il cornicione per arrampicarti','Attenta: è Gholam! Serve lo shamshir.',touch?'PASSO sulle punte · ▲ correndo per il salto lungo':'Maiusc sulle punte · ↑ correndo per il salto lungo','Pesta la piastra: il cancello si apre per poco.','Il capitano Arzhang custodisce l’uscita.'],
+   [touch?'Lame! In corsa, ▼ per la capriola':'Lame! In corsa, ↓ per la capriola',touch?'Salto lungo: tieni ▲ per aggrapparti':'Salto lungo: tieni ↑ per aggrapparti','La piastra che apre il cancello è lassù.','Tre lame, una dopo l’altra.','Garsivaz, il traditore, sbarra la porta.'],
+   ['Bevi la piuma e salta!','Lassù c’è una pozione, ma il pavimento crolla.','Frecce nell’ampolla? Il mondo si capovolge.','L’orologio rallenta tutto, anche le lame.','Atash raddoppia i colpi. Contro Afrasiab serve!'],
+   ['Aspetta che il getto si spenga.','Corri sul ponte, o passa piano fra i cristalli.','L’occhio chiuso: nessuno ti vede più.','In cima c’è la piastra. Con la piuma non ti fai male.','Div-e Sepid, il demone bianco, ti aspetta.'],
+   ['Yavash, piano! Attenta al vuoto.','Dalla torre scende aria fresca. E una guardia.','Lama, poi salto lungo.','La piastra è in alto: sali e poi corri.','Doodool Tala, tutto d’oro, sbarra la strada.'],
+   ['Guarda che luce! Ma Parviz ti ha vista.','Sul cornicione c’è una pozione per sparire.','Hafez cantava le rose. Un cuore ti aspetta lassù.','La piastra è oltre la lastra rotta.','Pahlavan Pashmak: dolce solo di nome.'],
+   ['La scalinata di Persepoli: due lame, poi un duello.','I tori alati fanno la guardia. Cerca il cuore!','Il pavimento cede: non fermarti.','Bevi la piuma del Simorgh e salta giù.','Akvan Div: il più furbo dei demoni.'],
+   ['Isfahan di notte! Attenta ai vuoti.','Su, fino in cima al minareto.','Salta da una cupola all’altra.','Uno scheletro veglia sul cancello.','Zahhak! È l’ultimo duello.']],
+  sword:touch?'Lo shamshir! SPADA colpisci, ▲ pari':'Lo shamshir! Spazio colpisce, ↑ para',potions:{H:'Golab, acqua di rose: +1 vita. Nush-e jan!',B:'Anar, la melagrana: un cuore in più, tutti pieni!',F:'Piuma del Simorgh: leggera come l’aria',V:'Ey vay! Zahr, il veleno: −1 vita',R:'Sar-be-zir: il mondo a testa in giù!',A:'Atash, il fuoco: colpi doppi',I:'Napadid: nessuno ti vede',T:'Saat, l’orologio: il tempo rallenta'},perfect:'Afarin, parata perfetta! Bezan, colpisci!',nosword:'Senza spada non puoi difenderti!',
   died:{fall:'Shahrzad è caduta troppo in basso.',spike:'Shahrzad è finita sulle punte.',pit:'Shahrzad è caduta nel vuoto.',sword:'Shahrzad ha perso il duello.',rock:'Un masso ha colpito Shahrzad.',chop:'La lama ha colpito Shahrzad.',jet:'Un getto di fuoco ha colpito Shahrzad.',lava:'Shahrzad è caduta nel fuoco.'},
-  cuts:[['Zahhak, il re dei serpenti, prende il trono di Persia.','«Hai tempo finché scende la sabbia, principessa!»'],['Fuori dalle segrete!','Una scala nascosta sale nel palazzo, fra lampade e lame.'],['«È scappata?! Trovatela!»','Oltre il muro ci sono i giardini, pieni di pozioni.'],['Il padiglione sembra tranquillo…','Una botola! Sotto c’è una grotta di fuoco.'],['Di nuovo all’aria aperta!','La sala del trono si raggiunge solo dai tetti, di notte.'],['Zahhak cade, e i suoi serpenti con lui.','Il trono torna alla principessa di Persia!']],
+  cuts:[['Zahhak, il re dei serpenti, prende il trono di Persia.','«Hai tempo finché scende la sabbia, principessa!»'],['Fuori dalle segrete!','Una scala nascosta porta al palazzo di Susa.'],['«È scappata?! Trovatela!»','Oltre il muro, i giardini di Pasargade.'],['Il padiglione sembra tranquillo…','Una botola! Sotto c’è la grotta del monte Damavand.'],['Di nuovo all’aria aperta!','Davanti a te Yazd, la città delle torri del vento.'],['Un cammello! Addio, Doodool Tala!','Attraverso il deserto, fino a Shiraz, la città delle rose.'],['Kaveh il fabbro: anche lui vuole cacciare Zahhak.','«Passa da Persepoli, principessa. Io porto il popolo!»'],['Dal cielo scende il Simorgh, l’uccello delle leggende.','In volo fino ai tetti di Isfahan!'],['Zahhak cade, e i suoi serpenti con lui.','Kaveh alza lo stendardo: il trono torna a Shahrzad!']],
   win:t=>['Zahhak è sconfitto: il trono torna a Shahrzad,','principessa di Persia!',`Tempo: ${t}`],best:t=>`Record: ${t}`,locked:'La porta è chiusa: prima vinci il duello.'},
- en:{title:'Princess of Persia',about:'Controls and story…',hall:'◂ Game room',game:'Game',newg:'Restart',level:'Level',sound:'Sound',music:'Music',colour:'In colour',sand:'Hourglass (30 minutes)',sandLow:n=>n>1?`${n} minutes of sand left!`:'One minute of sand left!',sandOut:['The sand has run out: Zahhak keeps the throne.','Try this level again: the hourglass fills up once more.','You can switch it off in the Game menu.'],skip:'skip ▸',cbtn:'Colour',bbtn:'B/W',lang:'Language',play:'Play',again:'Try again',more:'Play again',go:'Go on',step:'STEP',hitb:'SWORD',
-  levels:['The dungeons','The palace','The hanging gardens','The cave of fire','Rooftops by night'],
-  rooms:[['The cell','The corridor','The spikes','The gate','The door'],['The hidden stair','The great hall','The plate','The blades','The antechamber'],['The rose garden','The fountain','The maze','The pergola','The pavilion'],['The fire vents','The falling bridge','The bones','The well','The serpent’s lair'],['The rooftops','The minaret','The domes','The moon gate','The throne room']],
-  info:['Zahhak, king of serpents, has stolen the throne of Persia and','locked Princess Shahrzad in the dungeons. Help her take it back!','',...(touch?
+ en:{title:'Princess of Persia',about:'Controls and story…',hall:'◂ Game room',game:'Game',newg:'Restart',level:'Level',sound:'Sound',music:'Music',colour:'In colour',sand:'Hourglass (40 minutes)',sandLow:n=>n>1?`${n} minutes of sand left!`:'One minute of sand left!',sandOut:['The sand has run out: Zahhak keeps the throne.','Try this level again: the hourglass fills up once more.','You can switch it off in the Game menu.'],skip:'skip ▸',cbtn:'Colour',bbtn:'B/W',lang:'Language',play:'Play',again:'Try again',more:'Play again',go:'Go on',step:'STEP',hitb:'SWORD',
+  levels:['The dungeons of Alamut','The palace of Susa','The gardens of Pasargadae','The cave of Damavand','The wind towers of Yazd','The stained glass of Shiraz','Persepolis','The rooftops of Isfahan'],
+  rooms:[['The cell','The corridor','The spikes','The gate','The door'],['The hidden stair','The hall of Darius','The plate','The blades','The antechamber'],['The rose garden','The fountain','The maze','The pergola','The pavilion of Cyrus'],['The fire vents','The falling bridge','The bones','The well','The Div’s lair'],['The desert gate','The wind tower','The dry channel','The cistern','The caravanserai'],['The pink hall','The coloured light','The garden of Hafez','The cloister','The bazaar'],['The great stairway','The Gate of All Nations','The hundred-column hall','The treasury','The palace of Xerxes'],['The rooftops','The minaret','The domes','The moon gate','The throne room']],
+  foes:[['Gholam','Arzhang'],['Farrokh','Garsivaz'],['Bahram','Afrasiab'],['Houshang','Div-e Sepid'],['Kamran','Doodool Tala'],['Parviz','Pahlavan Pashmak'],['Immortal','Akvan Div'],['Shabgard','Zahhak']],
+  words:'Persian words…',ok:'Got it',gloss:['The Persian words in the game','','AFARIN\tbravo!','BEZAN\tstrike!','YAVASH\tslowly','EY VAY\toh no!','NUSH-E JAN\tenjoy your food (or drink)','SHAMSHIR\tthe sword','DIV\ta demon of legend','PAHLAVAN\ta champion · PASHMAK: candy floss','SIMORGH\tthe magic bird of the Shahnameh,','\tthe poet Ferdowsi’s Book of Kings','KAVEH\tthe blacksmith who rises against King Zahhak'],
+  info:['Zahhak, king of serpents, has stolen the throne of Persia and','locked Princess Shahrzad in Alamut. Help her take it back!','',...(touch?
    ['RUN\t◀ ▶','JUMP\t▲ · hold it in the air to grab a ledge','DOWN\t▼ at a ledge · while running, it rolls','STEP\ttap it: it lights up and you walk slowly, so','\tspikes don’t hurt. Tap again to run','SWORD\tstrikes, but only with an enemy close by and','\tonce you have found the sword in the dungeons','PARRY\t▲ as the enemy’s blade flashes and comes down.','\tTime it right and he is wide open: strike!']:
-   ['RUN\t← →','JUMP\t↑ · hold it in the air to grab a ledge','DOWN\t↓ at a ledge · while running, it rolls','STEP\thold Shift (⇧) together with ← or →:','\tyou walk slowly and spikes don’t hurt','SWORD\tspace bar. It only strikes with an enemy close','\tby and once you have found the sword','PARRY\t↑ as the enemy’s blade flashes and comes down.','\tTime it right and he is wide open: strike!']),'POTIONS\tcheck the sign: the skull is poison!','TIME\t30 minutes of sand (switch off in the Game menu)'],
-  hints:[[touch?'▲ under the ledge to climb':'↑ under the ledge to climb','Careful: a guard! You need the sword.',touch?'STEP over spikes · ▲ while running for a long jump':'Shift over spikes · ↑ while running for a long jump','Step on the plate: the gate opens for a short while.','The captain guards the way out.'],
-   [touch?'Blades! Run, then ▼ to roll':'Blades! Run, then ↓ to roll',touch?'Long jump: hold ▲ to grab the edge':'Long jump: hold ↑ to grab the edge','The plate that opens the gate is up there.','Three blades in a row.','The palace captain bars the door.'],
-   ['Drink the feather and jump!','There is a potion up there, but the floor crumbles.','Arrows on the flask? The world turns upside down.','The clock slows everything, even the blades.','The flame doubles your sword strikes.'],
-   ['Wait until the jet of fire dies down.','Run over the bridge, or step slowly through the crystals.','The closed eye: nobody can see you.','The plate is at the top. The feather breaks your fall.','The cave captain is afraid of fire.'],
-   ['Fresh air at last! Mind the gaps.','Up, to the top of the minaret.','Jump from dome to dome.','A skeleton watches over the gate.','Zahhak! This is the last duel.']],
-  sword:touch?'The sword! SWORD strikes, ▲ parries':'The sword! Space strikes, ↑ parries',potions:{H:'Red potion: +1 life',B:'Great heart: one more heart, all of them full!',F:'Feather: light as air',V:'Poison! −1 life',R:'The world turns over!',A:'Flaming sword: double strikes',I:'Invisible: nobody sees you',T:'Clock: time slows down'},perfect:'Perfect parry! Strike now!',nosword:'Without a sword you can’t defend yourself!',
+   ['RUN\t← →','JUMP\t↑ · hold it in the air to grab a ledge','DOWN\t↓ at a ledge · while running, it rolls','STEP\thold Shift (⇧) together with ← or →:','\tyou walk slowly and spikes don’t hurt','SWORD\tspace bar. It only strikes with an enemy close','\tby and once you have found the sword','PARRY\t↑ as the enemy’s blade flashes and comes down.','\tTime it right and he is wide open: strike!']),'POTIONS\tcheck the sign: the skull is poison!','TIME\t40 minutes of sand (switch off in the Game menu)'],
+  hints:[[touch?'▲ under the ledge to climb':'↑ under the ledge to climb','Careful: it’s Gholam! You need the shamshir.',touch?'STEP over spikes · ▲ while running for a long jump':'Shift over spikes · ↑ while running for a long jump','Step on the plate: the gate opens for a short while.','Captain Arzhang guards the way out.'],
+   [touch?'Blades! Run, then ▼ to roll':'Blades! Run, then ↓ to roll',touch?'Long jump: hold ▲ to grab the edge':'Long jump: hold ↑ to grab the edge','The plate that opens the gate is up there.','Three blades in a row.','Garsivaz the traitor bars the door.'],
+   ['Drink the feather and jump!','There is a potion up there, but the floor crumbles.','Arrows on the flask? The world turns upside down.','The clock slows everything, even the blades.','Atash doubles your strikes. Afrasiab is tough!'],
+   ['Wait until the jet of fire dies down.','Run over the bridge, or step slowly through the crystals.','The closed eye: nobody can see you.','The plate is at the top. The feather breaks your fall.','Div-e Sepid, the white demon, awaits you.'],
+   ['Yavash, slowly! Mind the gap.','Cool air blows down the tower. And a guard.','A blade, then a long jump.','The plate is up high: climb, then run.','Doodool Tala, all in gold, bars the way.'],
+   ['Look at that light! But Parviz has seen you.','On the ledge is a potion to disappear.','Hafez sang of roses. A heart awaits up there.','The plate is past the broken slab.','Pahlavan Pashmak: sweet in name only.'],
+   ['The stairway of Persepolis: two blades, then a duel.','Winged bulls stand guard. Look for the heart!','The floor gives way: don’t stop.','Drink the Simorgh’s feather and jump down.','Akvan Div: the most cunning of demons.'],
+   ['Isfahan by night! Mind the gaps.','Up, to the top of the minaret.','Jump from dome to dome.','A skeleton watches over the gate.','Zahhak! This is the last duel.']],
+  sword:touch?'The shamshir! SWORD strikes, ▲ parries':'The shamshir! Space strikes, ↑ parries',potions:{H:'Golab, rose water: +1 life. Nush-e jan!',B:'Anar, pomegranate: one more heart, all full!',F:'Simorgh’s feather: light as air',V:'Ey vay! Zahr, poison: −1 life',R:'Sar-be-zir: the world upside down!',A:'Atash, fire: double strikes',I:'Napadid: nobody sees you',T:'Saat, the clock: time slows down'},perfect:'Afarin, perfect parry! Bezan, strike!',nosword:'Without a sword you can’t defend yourself!',
   died:{fall:'Shahrzad fell too far.',spike:'Shahrzad landed on the spikes.',pit:'Shahrzad fell into the void.',sword:'Shahrzad lost the duel.',rock:'A falling stone hit Shahrzad.',chop:'The blade hit Shahrzad.',jet:'A jet of fire hit Shahrzad.',lava:'Shahrzad fell into the fire.'},
-  cuts:[['Zahhak, king of serpents, takes the throne of Persia.','“You have until the sand runs out, princess!”'],['Out of the dungeons!','A hidden stair climbs into the palace, among lamps and blades.'],['“She got away?! Find her!”','Beyond the wall are the gardens, full of potions.'],['The pavilion looks quiet…','A trapdoor! There is a cave of fire below.'],['Out in the open again!','The only way to the throne room is over the rooftops, by night.'],['Zahhak falls, and his serpents with him.','The throne returns to the Princess of Persia!']],
+  cuts:[['Zahhak, king of serpents, takes the throne of Persia.','“You have until the sand runs out, princess!”'],['Out of the dungeons!','A hidden stair leads to the palace of Susa.'],['“She got away?! Find her!”','Beyond the wall, the gardens of Pasargadae.'],['The pavilion looks quiet…','A trapdoor! Below lies the cave of Mount Damavand.'],['Out in the open again!','Ahead lies Yazd, the city of wind towers.'],['A camel! Goodbye, Doodool Tala!','Across the desert to Shiraz, the city of roses.'],['Kaveh the blacksmith: he wants Zahhak gone too.','“Go through Persepolis, princess. I’ll bring the people!”'],['Down from the sky comes the Simorgh, bird of legend.','Flying all the way to the rooftops of Isfahan!'],['Zahhak falls, and his serpents with him.','Kaveh raises the banner: the throne is Shahrzad’s again!']],
   win:t=>['Zahhak is beaten: the throne returns to Shahrzad,','Princess of Persia!',`Time: ${t}`],best:t=>`Record: ${t}`,locked:'The door is locked: win the duel first.'}};
 const t=k=>TXT[lang][k];
 const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 
-// ===== Cinque livelli, ognuno di 5 stanze da 10×3 caselle =====
+// ===== Otto livelli, ognuno di 5 stanze da 10×3 caselle =====
 // . aria  # muro  _ pavimento  ~ pavimento che crolla  ^ punte  X lama  P piastra  G cancello  D porta d'uscita
 // J getto di fuoco
 // pozioni: H vita  B cuore in più  F piuma  V veleno  R sottosopra  A fiamma  I invisibile  T orologio
@@ -92,12 +102,21 @@ const LEVELS=[[
  '#.........'+'..........'+'..........'+'.....F_P..'+'.........#',
  '#.........'+'..~~_~~_..'+'..........'+'...__.....'+'..__H....#',
  '#L___J__J_'+'__^^^^^^__'+'_I__K__K__'+'______J__G'+'_J_A___CD#'],[
+ '#.........'+'..........'+'..........'+'..........'+'.........#',
+ '#.........'+'...__T....'+'..........'+'...__P....'+'.........#',
+ '#L__..__X_'+'___E___^^_'+'_X_..___E_'+'_______G__'+'_HA___C_D#'],[
+ '#.........'+'..........'+'.......H..'+'..........'+'.........#',
+ '#.........'+'.....__I_.'+'.....__...'+'...__~P...'+'.........#',
+ '#L__E_____'+'_X_X______'+'_..___E___'+'____X___G_'+'__A___C_D#'],[
+ '#.........'+'..........'+'..........'+'.....F_P..'+'.........#',
+ '#.........'+'...__B....'+'..........'+'...__.....'+'.........#',
+ '#L_X_X__E_'+'_______^^_'+'__~~____E_'+'_X____K_G_'+'_J_H__C_D#'],[
  '#.........'+'......~___'+'__..__....'+'..........'+'.........#',
  '#.........'+'..___E__..'+'......_X..'+'...P......'+'.........#',
  '#L__..__._'+'___#___H_#'+'___^^^____'+'_I__KX_G__'+'_HA___Z_D#']];
 const NC=50,NR=3,CW=50,CH=92,X0=6,Y0=42,RW=CW*10,G=1400,HANG=80;
 let lvl=0,full=true,T,gates,loose,items,rubble,guards,lia,room,cam,msg,deadT,over,startT,elapsed,alertBox=null,status='',open=-1,hover=-1,time=0,parts=[],wt=0,shk=0,stop=0,regrow=[],cut=null,from=0;
-const SAND=360,sandLeft=()=>SAND*(LEVELS.length-from)-elapsed; // sei minuti di sabbia per ogni livello che manca
+const SAND=300,sandLeft=()=>SAND*(LEVELS.length-from)-elapsed; // cinque minuti di sabbia per ogni livello che manca
 const tile=(c,r)=>c<0||c>=NC||r<0?'#':r>=NR?'.':T[r][c];
 const isFloor=ch=>ch!=='.'&&ch!=='#';
 const key=(c,r)=>c+','+r;
@@ -122,8 +141,8 @@ function reset(l=0,keep){
 }
 function mkLia(c,r){return{x:c*CW+CW/2,y:floorY(r),r,dir:1,fd:1,v:0,inv:0,rip:0,st:'stand',t:0,vx:0,vy:0,hp:3,max:3,sword:false,ph:0,pose:{...POSE.stand},sr:r,cp:null,fx:{}};}
 // duelli sempre più difficili. Per livello: vite, parate, secondi fra un attacco e l'altro, secondi in cui alza la lama, doppio colpo, finta, risposta dopo una parata
-const DUEL=[[3,.3,.85,.52,0,0,.2],[3,.42,.74,.48,.1,0,.4],[4,.52,.56,.4,.32,.15,.6],[4,.6,.46,.36,.42,.25,.7],[5,.66,.38,.33,.5,.3,.8]];
-const BONUS={guard:0,skel:0,cap:1,zah:4}; // capitani e Zahhak: più vite e un po' più bravi
+const DUEL=[[3,.3,.85,.52,0,0,.2],[3,.42,.74,.48,.1,0,.4],[3,.48,.64,.44,.2,.08,.5],[4,.52,.56,.4,.3,.15,.6],[4,.56,.5,.38,.36,.2,.65],[4,.6,.45,.36,.42,.24,.7],[5,.63,.41,.345,.46,.27,.75],[5,.66,.38,.33,.5,.3,.8]];
+const BONUS={kaveh:0,guard:0,skel:0,cap:1,zah:4}; // capitani e Zahhak: più vite e un po' più bravi
 function mkGuard(c,r,kind){const D=DUEL[lvl],b=BONUS[kind],hp=D[0]+b,skill=Math.min(.8,D[1]+(b?.08:0));return{D,wu:D[3],seen:0,x:c*CW+CW/2,y:floorY(r),r,dir:-1,fd:-1,st:'eng',t:0,hp,max:hp,cap:kind==='cap'||kind==='zah',kind,skill,think:.6,alive:true,ph:0,pose:{...POSE.eng},home:c*CW+CW/2};}
 
 // ===== Pose: angoli in gradi da "verso il basso", positivi in avanti =====
@@ -164,13 +183,11 @@ const FC={},tint=p=>{const q=FC[p]||(FC[p]=p.split('|'));return colour&&q[1]?q[1
 let buf;
 function crush(){const im=g.getImageData(0,0,W*Z,H*Z),d=buf&&buf.buffer===im.data.buffer?buf:new Uint32Array(im.data.buffer);
   for(let i=0;i<d.length;i++){const p=d[i];d[i]=(p&255)*77+(p>>8&255)*151+(p>>16&255)*28<32768?0xff000000:0xffffffff;}g.putImageData(im,0,0);}
-// a colori come su un computer a 8 bit: pochi colori fissi, pixel grossi e sfumature a puntini
-const P8='000000ffffff8080804fd0b47a2a1eb04a30e0a878c4264e27b3acf2bf3dff3b6b8fe6ff7bd83ac06bffff7a1ffff6eae4edf52416432f7d4c5fa87c8cc8a0f0d9a81c14201f8f8f66528fb7b4e07a52323a2560c98a4a7f78b094704a9ad66a464d67245232ff6f9a58b84ed9a03affff7e57193a5d657e8b93a83f9a5207060f77c8d8262b3eadd3c4c25a6aff8ad8ffe9c0ff8a3ac99a587a2a52b5504a863b32343a506b4373'.match(/.{6}/g).map(h=>[0,2,4].map(i=>parseInt(h.substr(i,2),16)));let L8,B8;
-const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v-7.5)*3.4);
-function bit8(c,x0=0){if(!L8){L8=new Uint32Array(32768);for(let i=0;i<32768;i++){const r=(i>>10)*8+4,e=(i>>5&31)*8+4,b=(i&31)*8+4;let m=1e9;for(const q of P8){const D=(q[0]-r)**2*2+(q[1]-e)**2*4+(q[2]-b)**2*3;if(D<m){m=D;L8[i]=(255<<24|q[2]<<16|q[1]<<8|q[0])>>>0;}}}}
-  const w=c.canvas.width,h=c.canvas.height,im=c.getImageData(0,0,w,h),d=B8&&B8.buffer===im.data.buffer?B8:new Uint32Array(im.data.buffer),k=v=>v<0?0:v>255?31:v>>3;
-  for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){const i=y*w+x;const a=d[i],p=d[i+1],s=d[i+w],u=d[i+w+1],r=((a&255)+(p&255)+(s&255)+(u&255))>>2,e=((a>>8&255)+(p>>8&255)+(s>>8&255)+(u>>8&255))>>2,b=((a>>16&255)+(p>>16&255)+(s>>16&255)+(u>>16&255))>>2;
-    let q;const gr=Math.max(r,e,b)-Math.min(r,e,b)<9;if(gr&&(y<78||r<40||r>215))q=r>127?0xffffffff:0xff000000;else if(gr)q=L8[k(r)<<10|k(e)<<5|k(b)];else{const n=BY[(y/2&3)*4+(x/2&3)];q=L8[k(r+n)<<10|k(e+n)<<5|k(b+n)];}d[i]=d[i+1]=d[i+w]=d[i+w+1]=q;}
+// colori come su un computer a 16 bit: undici gradini per canale e una retinatura leggera nelle sfumature
+let Q16;const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function soft(c){if(!Q16){Q16=new Uint8Array(4096);for(let n=0;n<16;n++)for(let v=0;v<256;v++)Q16[n*256+v]=Math.max(0,Math.min(10,Math.round(v/25.5+(BY[n]-7.5)/16*.8)))*25.5;}
+  const w=c.canvas.width,h=c.canvas.height,im=c.getImageData(0,0,w,h),d=new Uint32Array(im.data.buffer);
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i++){const p=d[i],n=((y>>1&3)*4+(x>>1&3))<<8;d[i]=(255<<24|Q16[n|p>>16&255]<<16|Q16[n|p>>8&255]<<8|Q16[n|p&255])>>>0;}
   c.putImageData(im,0,0);}
 function poly(p,f,ns){g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();fs(f);g.fill();if(!ns)g.stroke();}
 function ell(x,y,rx,ry,f,ns){g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);fs(f);g.fill();if(!ns)g.stroke();}
@@ -192,11 +209,14 @@ const ropes=(h,w0,w1,f)=>bones(h.slice(1).map((b,i)=>[h[i],b,w0+(w1-w0)*i/(h.len
 const DRESS={shahrzad:['w|#27b3ac','Q|#15777c','M|#c4264e','k|#f2bf3d','w|#e0a878','k|#7a2a1e'],
  guard0:['D|#2f3f7a','k|#1e2a55','M|#a8442c','w|#e8d9a8','w|#b97a50','w|#efe6d0'],guard1:['D|#2d6b4a','k|#1b4732','M|#d08a2a','w|#7a1f2e','w|#a86a44','w|#d8483a'],guard2:['D|#4a2f6b','k|#2f1d48','M|#3a6a8f','w|#e0b850','w|#b97a50','w|#2f4f8f'],
  guard4:['D|#7a2f5a','k|#4f1b3a','M|#2f8f6a','w|#f2bf3d','w|#b97a50','w|#f4f0e6'],guard5:['D|#4a2f2a','k|#2c1a18','M|#c2521f','w|#f2bf3d','w|#a86a44','w|#3a2a4a'],
+ guard6:['D|#8a5a34','k|#5c3a20','M|#3a7a8a','w|#e8d9a8','w|#a86a44','w|#f4ecd8'],guard7:['D|#2f6f7a','k|#1c4850','M|#d0507a','w|#f2bf3d','w|#b97a50','w|#f7d9dc'],guard8:['D|#3f4a8a','k|#283060','M|#c9962f','w|#8a2f3a','w|#a86a44','w|#e8c860'],
+ cap5:['w|#e4e8ee','L|#b4bcc8','w|#f4f6fa','k|#4a7ac8','w|#f0f4f8','w|#cfe0f4'],cap6:['w|#e0a828','L|#a8761a','w|#ffd75a','k|#b3203a','w|#b97a50','w|#ffe07a'],cap7:['w|#f2a0bc','L|#b8607e','w|#ffe4ec','k|#2a8f9a','w|#b97a50','w|#fff4f8'],cap8:['k|#24305c','k|#161e3c','D|#34508c','w|#e8c860','w|#6f8fc8','w|#8a2f3a'],
+ kaveh:['D|#5a4030','k|#3a281c','M|#7a5638','w|#c98a3a','w|#b0744a','w|#8a3a2a'],
  cap:['k|#3a1830','k|#25101f','D|#7a1f3a','w|#f2bf3d','w|#b0744a','w|#f4f0e6'],skel:['w|#e9e2c8','L|#b9b094','w|#e9e2c8','k|#6a4a30','w|#e9e2c8','w|#e9e2c8'],
  zah:['k|#1d3a2a','k|#12241b','D|#1f5a3c','w|#f2bf3d','w|#9a8a5a','w|#f2bf3d']};
 function figure(e,x,y,who,armed,out){
   const p=e.pose,fd=e.fd??e.dir,dir=Math.abs(fd)<.22?(fd<0?-.22:.22):fd,sg=dir<0?-1:1,A=rad((p.rot||0)*sg),sp=rad((p.spin||0)*sg),sc=who==='zah'?1.13:who==='cap'?1.05:1,her=who==='shahrzad',skel=who==='skel',zah=who==='zah',cap=who==='cap';
-  x=Math.round(x*2)/2;y=Math.round(y*2)/2;e.gy=y-3;const D=DRESS[who]||DRESS[who+THEME[lvl]],[cl,clb,top,sash,skin,hat]=D;
+  x=Math.round(x*2)/2;y=Math.round(y*2)/2;e.gy=y-3;const D=DRESS[who+THEME[lvl]]||DRESS[who],[cl,clb,top,sash,skin,hat]=D;
   const rt=(a,X,Y)=>[X*Math.cos(a)-Y*Math.sin(a),X*Math.sin(a)+Y*Math.cos(a)],toW=q=>{let[X,Y]=q;if(sp){[X,Y]=rt(sp,X,Y+14);Y-=14;}if(A)[X,Y]=rt(A,X,Y);return[x+X*sc,y+Y*sc];};
   const V=(o,a,L)=>[o[0]+dir*Math.sin(rad(a))*L,o[1]+Math.cos(rad(a))*L],breath=e.st==='stand'?Math.sin(time*2.6)*.5:0;
   const P0=[0,-p.py],ln=rad(p.lean),ux=dir*Math.sin(ln),uy=-Math.cos(ln),nx=dir*Math.cos(ln),ny=Math.sin(ln),tr=(t,f)=>[P0[0]+ux*t+nx*f,P0[1]+uy*t+ny*f];
@@ -276,10 +296,11 @@ function flask(x,y,w='H',lv=1,open){if(w==='B'){g.save();g.translate(x,y);g.scal
 
 // ===== Le stanze =====
 function sx(x){return X0+x-room*RW;}
-// tema della stanza: 0 segrete, 1 palazzo, 2 tetti di notte, 3 sala del trono, 4 giardini, 5 grotta
-const THEME=[0,1,4,5,2],theme=()=>cut?cut.th:lvl===LEVELS.length-1&&room===4?3:THEME[lvl];
+// tema della stanza: 0 segrete, 1 palazzo, 2 tetti di notte, 3 sala del trono, 4 giardini, 5 grotta, 6 deserto, 7 sala delle vetrate, 8 Persepoli
+const THEME=[0,1,4,5,6,7,8,2],theme=()=>cut?cut.th:lvl===LEVELS.length-1&&room===4?3:THEME[lvl];
 // [sopra la lastra, davanti, bordo, muro, fuga fra le pietre]
-const STONE=[['q|#8b93a8','w|#5d657e','k|#343a50','m|#474e68','k|#262b3e'],['q|#f0d9a0','w|#c99a58','k|#1f8f8f','m|#a8603c','k|#6e3524'],['q|#b7b4e0','w|#7f78b0','k|#4a3f78','m|#5c4f8c','k|#33285c'],['q|#f2c0a8','w|#b5504a','k|#f2bf3d','m|#7a2a48','k|#4a1430'],['q|#9ad66a','w|#d8b184','k|#3f8f4a','m|#3f7d4a','k|#245232'],['q|#b7a3e6','w|#66528f','k|#ff8a3a','m|#4a3a6e','k|#2a1f45']];
+const STONE=[['q|#8b93a8','w|#5d657e','k|#343a50','m|#474e68','k|#262b3e'],['q|#f0d9a0','w|#c99a58','k|#1f8f8f','m|#a8603c','k|#6e3524'],['q|#b7b4e0','w|#7f78b0','k|#4a3f78','m|#5c4f8c','k|#33285c'],['q|#f2c0a8','w|#b5504a','k|#f2bf3d','m|#7a2a48','k|#4a1430'],['q|#9ad66a','w|#d8b184','k|#3f8f4a','m|#3f7d4a','k|#245232'],['q|#b7a3e6','w|#66528f','k|#ff8a3a','m|#4a3a6e','k|#2a1f45'],['q|#f2d49a','w|#c08a52','k|#8a5a30','m|#a87444','k|#6e4526'],['q|#f7d9dc','w|#c96a86','k|#2a8f9a','m|#8a3d5c','k|#4f1f38'],['q|#e2cfae','w|#a08768','k|#6a5540','m|#7d6850','k|#4a3b2e']];
+const poly2=p=>{g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill();};
 function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q;};
   g.lineWidth=1;g.strokeStyle=ink();
   if(th===0){g.fillStyle=C?gr('#2a3150','#171a2c'):PT.l;g.fillRect(0,39,W,H);
@@ -315,6 +336,43 @@ function bgWall(){const th=theme(),C=colour,gr=(a,b,y0=39,y1=H)=>{const q=g.crea
       if(C){const e=g.createRadialGradient(x,y-8,2,x,y-8,52);e.addColorStop(0,c+'66');e.addColorStop(1,c+'00');g.fillStyle=e;g.fillRect(x-52,y-60,104,104);}
       for(const[a,k]of[[-.5,.7],[.45,.75],[0,1]]){const ux=Math.sin(a),uy=-Math.cos(a),h=hh*k;poly([x-3*uy*1,y+3*ux,x+ux*h*.75-3.4*uy,y+uy*h*.75+3.4*ux,x+ux*h,y+uy*h,x+ux*h*.75+3.4*uy,y+uy*h*.75-3.4*ux,x+3*uy,y-3*ux],'w|'+c);}}
     if(C){g.fillStyle=gr('rgba(255,110,30,0)','rgba(255,110,30,.5)',H-130,H-20);g.fillRect(0,H-130,W,130);}
+  }else if(th===6){g.fillStyle=C?gr('#5fb0c8','#ffdf9a',39,H-70):'#fff';g.fillRect(0,39,W,H); // Yazd: torri del vento e dune
+    const sx0=90+room*70;if(C){const q=g.createRadialGradient(sx0,104,8,sx0,104,130);q.addColorStop(0,'rgba(255,246,200,.95)');q.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=q;g.fillRect(0,39,W,250);}ell(sx0,104,17,17,'w|#fffbe0',C);
+    fs('l|#e6b878');g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,196+Math.sin((x+room*W)/90)*14+Math.sin((x+room*W)/37)*4);g.lineTo(W,H);g.fill();
+    for(let i=0;i<7;i++){const q=rnd(i,room+21),x=i*78+q*30-8,w=40+q*26,y=212+q*18; // case di terra cruda
+      rect(x,y,w,H,'w|#d09a62');if(C){g.fillStyle='rgba(90,45,15,.22)';g.fillRect(x+w*.68,y+1,w*.32-1,H);}
+      if(q<.45){g.beginPath();g.moveTo(x+4,y);g.bezierCurveTo(x+4,y-26,x+w-4,y-26,x+w-4,y);g.closePath();fs('w|#dba872');g.fill();g.stroke();}
+      else{const tx=x+w*.3,tw=19,ty=y-62-q*34;rect(tx,ty,tw,y-ty+2,'w|#dba872');if(C){g.fillStyle='rgba(90,45,15,.25)';g.fillRect(tx+tw*.66,ty+1,tw*.34-1,y-ty);}rect(tx-3,ty-5,tw+6,6,'w|#e8bd86');for(let k=0;k<4;k++)rect(tx+2.5+k*4,ty+5,2,24,'k|#4a2a18',1);for(const k of[36,48]){fs('k|#5c3a20');g.fillRect(tx-5,ty+k,5,1.6);g.fillRect(tx+tw,ty+k,5,1.6);}}
+      for(let k=0;k<2;k++){const a=x+9+k*(w-26),b=y+20;g.beginPath();g.moveTo(a,b+16);g.lineTo(a,b+5);g.quadraticCurveTo(a,b,a+4,b-3);g.quadraticCurveTo(a+8,b,a+8,b+5);g.lineTo(a+8,b+16);g.closePath();fs('k|#5c3420');g.fill();}}
+    fs('q|#c98a4e');g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=8)g.lineTo(x,272+Math.sin((x+room*W)/70+2)*11);g.lineTo(W,H);g.fill();
+    for(let i=0;i<3;i++){const x=60+i*170+rnd(i,room)*60,y=284;g.lineWidth=4;g.strokeStyle=tint('k|#7a4a26');g.beginPath();g.moveTo(x,H);g.quadraticCurveTo(x+6,y-30,x+2,y-66);g.stroke();g.lineWidth=1;g.strokeStyle=ink(); // palme
+      for(let k=0;k<7;k++){const a=Math.PI*(1.02+k*.16),ex=x+2+Math.cos(a)*30,ey=y-66+Math.sin(a)*16+9;blob([[x+2,y-67],[(x+ex)/2,y-72+Math.sin(a)*16],[ex,ey],[(x+ex)/2+1,y-64+Math.sin(a)*12]],'M|#4f9a4a',C);}}
+  }else if(th===7){g.fillStyle=C?gr('#a04a68','#4f2240'):'#fff';g.fillRect(0,39,W,H); // Shiraz: la sala dalle vetrate colorate
+    for(let j=0;j<12;j++)for(let i=0;i<18;i++){const x=i*30+(j%2)*15,y=54+j*25;poly([x,y-7,x+5,y,x,y+7,x-5,y],'Q|#b8607c',1);ell(x,y,1.6,1.6,'w|#f2b8c8',1);}
+    const G=['#e23a4e','#f5b52e','#2f9ad8','#3fae62','#ef7f2e','#9a56d0','#37c0c8'];
+    for(let i=0;i<3;i++){const x=X0+83+i*167,y=Y0+16,b=Y0+212,arc=(w,t)=>{g.beginPath();g.moveTo(x-w,b);g.lineTo(x-w,t+46);g.bezierCurveTo(x-w,t+20,x-w*.4,t+14,x,t);g.bezierCurveTo(x+w*.4,t+14,x+w,t+20,x+w,t+46);g.lineTo(x+w,b);g.closePath();};
+      arc(57,y-8);fs('w|#f3dfc6');g.fill();g.stroke();arc(50,y);fs('w|#2a1830');g.fill();g.save();arc(50,y);g.clip();
+      for(let a=0;a<5;a++)for(let k=0;k<11;k++){const q=rnd(a+i*5,k+room*7),px=x-50+a*20,py=y+k*18.5,c=G[(a+k*2+i+(q*3|0))%7];fs((q>.66?'w|':q>.33?'l|':'q|')+c);g.fillRect(px+1,py+1,18,16.5);if(k%2)poly([px+10,py+2,px+17,py+9,px+10,py+16,px+3,py+9],'w|'+G[(a*3+k+i)%7],1);else if(C){g.fillStyle='rgba(255,255,255,.25)';g.fillRect(px+2,py+2,16,3);}}
+      for(const a of[-30,-10,10,30]){fs('k|#2a1830');g.fillRect(x+a-1,y,2,220);}if(C){g.fillStyle=gr('rgba(50,14,60,.18)','rgba(50,14,60,.62)',39,b);g.fillRect(x-60,39,120,H);}g.restore();arc(50,y);g.stroke();
+      if(C)for(let a=0;a<5;a++){g.fillStyle=G[(a+i)%7]+'55';poly2([x-50+a*20,b+6,x-32+a*20,b+6,x-60+a*24,H-30,x-82+a*24,H-30]);}}
+    for(let i=0;i<4;i++){const x=X0+i*167; // colonne tortili
+      rect(x-9,39,18,H,'w|#f0cfc4');g.save();g.beginPath();g.rect(x-9,39,18,H);g.clip();for(let y=30;y<H;y+=13)poly([x-9,y+9,x+9,y,x+9,y+5,x-9,y+14],'Q|#c98090',1);if(C){g.fillStyle='rgba(60,10,40,.25)';g.fillRect(x+4,39,5,H);}g.restore();rect(x-14,Y0+22,28,8,'w|#2a8f9a');rect(x-12,Y0+30,24,4,'k|#f2bf3d');}
+    fs('k|#2a8f9a');g.fillRect(0,39,W,10);for(let i=0;i<26;i++){const x=i*20+8;ell(x,44,3.6,3.2,'w|#ff9db8',1);ell(x,44,1.4,1.2,'k|#d0406a',1);ell(x+10,44,2,1.4,'w|#8fe0b0',1);}
+  }else if(th===8){g.fillStyle=C?gr('#3a3468','#f09a5a',39,H-90):'#fff';g.fillRect(0,39,W,H); // Persepoli al tramonto
+    const sx0=330-room*40;if(C){const q=g.createRadialGradient(sx0,196,10,sx0,196,150);q.addColorStop(0,'rgba(255,220,130,.9)');q.addColorStop(1,'rgba(255,140,80,0)');g.fillStyle=q;g.fillRect(0,39,W,H);}ell(sx0,196,24,24,'w|#ffe9a8',C);
+    fs('l|#8a5a78');g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=14)g.lineTo(x,205-rnd(x/14+room*37,4)*20-Math.sin((x+room*W)/80)*14);g.lineTo(W,H);g.fill();
+    for(let i=0;i<6;i++){const x=30+i*92+rnd(i,room)*16,q=rnd(i,room+60),t=q<.3?150+q*200:74; // colonne con i tori
+      for(let k=0;k<5;k++){fs(['w|#e0bd92','w|#d0a87c','w|#c09468','L|#a47a54','Q|#84603f'][k]);g.fillRect(x-8+k*3.3,t,3.5,H);}g.strokeRect(x-8.5,t,17.5,H);
+      if(q<.3)poly([x-9,t+1,x-5,t-7,x,t-1,x+4,t-9,x+9,t+1],'w|#d0a87c');
+      else{rect(x-11,t-5,22,6,'w|#e0bd92');rect(x-7,t-16,14,11,'w|#d0a87c');for(const d of[-1,1]){blob([[x+d*5,t-30],[x+d*15,t-31],[x+d*23,t-24],[x+d*22,t-18],[x+d*14,t-18],[x+d*12,t-13],[x+d*3,t-13]],'w|#dcb88c');g.beginPath();g.moveTo(x+d*13,t-30);g.quadraticCurveTo(x+d*17,t-39,x+d*21,t-36);g.stroke();fs('k|#4a3020');g.fillRect(x+d*17-1,t-26,2,2);}}}
+    if(room%2){const x=X0+(room===1?330:240),y=Y0+floorY(2); // la Porta di tutte le Genti, coi tori alati
+      for(const d of[-1,1]){const a=x+d*74;rect(a-34,y-166,68,168,'w|#c8a078');rect(a-38,y-176,76,11,'w|#dcb88c');const m=(u,v)=>[a+d*u,y-v];
+        blob([m(-22,44),m(-24,78),m(-4,84),m(12,88),m(20,70),m(18,44),m(0,40)],'w|#b48a62');for(const u of[-20,-10,8,17])bones([[m(u,50),m(u+1,24),8,6],[m(u+1,24),m(u+1,42-40),6,6]],'w|#b48a62');
+        for(let k=0;k<5;k++)blob([m(8,62+k*5),m(-8-k*2,82+k*9),m(-27+k*2,92+k*11),m(-14,74+k*7)],k%2?'w|#dcb88c':'w|#c8a078');
+        blob([m(8,86),m(22,86),m(24,108),m(18,122),m(8,118),m(5,100)],'w|#dcb88c');blob([m(14,82),m(25,82),m(24,104),m(16,102)],'k|#6a4a34',1);poly([...m(6,118),...m(23,118),...m(21,134),...m(8,134)],'w|#e8cda0');fs('k|#4a3020');g.fillRect(...m(19,111),2.4,2);}
+    }
+    rect(-2,Y0+214,W+4,H,'q|#8a6a50');rect(-2,Y0+208,W+4,7,'w|#b8906a'); // il rilievo degli Immortali
+    for(let i=0;i<20;i++){const x=12+i*27,y=Y0+floorY(2);blob([[x-5,y],[x-5,y-18],[x-4,y-32],[x+4,y-32],[x+6,y-16],[x+6,y]],'w|#a88464');ell(x+.5,y-37,3.4,4,'w|#b8946e');rect(x-3.5,y-45,7.5,5,'w|#b8946e');fs('k|#5c4432');g.fillRect(x+8,y-47,1.4,47);poly([x+6.6,y-46,x+8.7,y-52,x+10.8,y-46],'w|#c8a078');}
   }else{const A=th===3?['#5a1a3c','#2c0d22']:['#8a3d33','#4a1c22'];g.fillStyle=C?gr(...A):'#fff';g.fillRect(0,39,W,H);
     // tappeto di stelle sul muro
     for(let j=0;j<13;j++)for(let i=0;i<22;i++){const x=i*24+(j%2)*12,y=48+j*24;fs(`Q|${th===3?'#7a2a52':'#9c5040'}`);g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?2:4.6;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);}g.closePath();g.fill();}
@@ -340,7 +398,7 @@ function glass(x,y,h,k,run){const w=h*.36,m=y-h/2;g.lineWidth=1.1;g.strokeStyle=
   const b=Math.max(2,h*.09);rect(x-w-1,y-h-b/2,w*2+2,b,'k|#8a4a24',h<20);rect(x-w-1,y-b/2,w*2+2,b,'k|#8a4a24',h<20);}
 const LAMPS=[2.5,7.5];
 function lamps(){const th=theme(),r=1;for(const c of LAMPS){const cc=room*10+Math.floor(c);if(tile(cc,r)==='#')continue;const x=X0+c*CW,y=Y0+CH+(th===0?46:38),f=Math.sin(time*13+c)*1.2+Math.sin(time*7.3+c*3);
-    if(th===2||th>3)continue;
+    if(th===2||th>3&&th!==7)continue;
     if(th===0){poly([x-3,y+4,x+3,y+4,x+1.5,y+20,x-1.5,y+20],'k|#6a4a2a');rect(x-5,y+2,10,4,'w|#8890a8');blob([[x-4.5,y+2],[x-4,y-5],[x+f*.6,y-14-f],[x+4,y-5],[x+4.5,y+2]],'w|#ff8a2a');blob([[x-2,y+1],[x+f*.3,y-7],[x+2,y+1]],'w|#ffe9a0',1);}
     else{g.beginPath();g.moveTo(x,39);g.lineTo(x,y-10);g.stroke();blob([[x-7,y],[x-5,y-8],[x+5,y-8],[x+7,y],[x+3,y+8],[x-3,y+8]],'w|#ffcf6a');g.beginPath();g.moveTo(x,y-8);g.lineTo(x,y+7);g.stroke();ell(x,y-10,3,2,'k|#8a5a20');}
     if(colour){const R=th===0?110+f*4:95,q=g.createRadialGradient(x,y,4,x,y,R);q.addColorStop(0,'rgba(255,160,60,.34)');q.addColorStop(1,'rgba(255,120,40,0)');g.save();g.globalCompositeOperation='lighter';g.fillStyle=q;g.fillRect(x-R,Math.max(39,y-R),R*2,R*2);g.restore();}}}
@@ -367,8 +425,8 @@ function drawCell(c,r){
   const ls=loose[key(c,r)],sh=ls&&ls.t>0?Math.sin(time*80)*1.5:0,d=ch==='P'&&plateDown(c,r)?3:0,L=tile(c-1,r),Rr=tile(c+1,r),lp=ch==='~';
   // lastra con il piano in prospettiva
   poly([x,fy+d+sh,x+CW,fy+d+sh,x+CW+5,fy-5+d+sh,x+5,fy-5+d+sh],ch==='P'?'k|#e04848':lp?'l|'+(colour?top.split('|')[1]:''):top);
-  rect(x,fy+d+sh,CW,12-d,front);fs(edge);g.fillRect(x,fy+d+sh+(th===1||th===3?3:9),CW,th===1||th===3?3:2);
-  if(th===1||th===3)for(let i=0;i<5;i++){fs('w|#f4efe0');g.fillRect(x+4+i*10,fy+d+sh+3.6,3,1.8);}
+  rect(x,fy+d+sh,CW,12-d,front);fs(edge);g.fillRect(x,fy+d+sh+((th===1||th===3||th===7)?3:9),CW,(th===1||th===3||th===7)?3:2);
+  if((th===1||th===3||th===7))for(let i=0;i<5;i++){fs('w|#f4efe0');g.fillRect(x+4+i*10,fy+d+sh+3.6,3,1.8);}
   else for(const i of[17,36]){fs(gap);g.fillRect(x+i,fy+d+sh,1,9);}
   if(th===2&&r<NR&&!isFloor(L)&&L!=='#')rect(x-2,fy-1,4,15,'w|#b7b4e0');
   if(th===4&&ch!=='P'&&!lp)for(let i=0;i<6;i++){const q=rnd(c*7+i,r+2);poly([x+3+i*8,fy-3,x+5+i*8+q*3,fy-9-q*5,x+7+i*8,fy-3],'M|#58b84e',1);}
@@ -387,10 +445,11 @@ function drawGate(c,r){const o=gateOpen(c,r),x=sx(c*CW),top=Y0+r*CH,fy=Y0+floorY
   for(let i=0;i<6;i++){rect(x+9+i*6,top+dy-4,3,fy-top,'w|#c8a050');poly([x+8.6+i*6,bot-5,x+12.6+i*6,bot-5,x+10.6+i*6,bot],'w|#f2d070');}for(const q of[20,48,70])rect(x+8,top+q+dy,36,3.5,'k|#8a6a2a');g.restore();
   rect(x+3,top,5,fy-top,'Q|#6a5a4a');rect(x+43,top,5,fy-top,'Q|#6a5a4a');}
 function plateDown(c,r){return(lia.r===r&&cellX(lia.x)===c&&onGround(lia))||guards.some(q=>q.alive&&q.r===r&&cellX(q.x)===c);}
+const foeName=q=>q.kind==='zah'?'Zahhak':q.kind==='skel'?'Eskelet':t('foes')[lvl][q.kind==='cap'?1:0];
 function drawHUD(){const y=H-22;fs('w|#1c1420');g.fillRect(1,y,W-2,21);g.fillStyle=ink();g.fillRect(0,y,W,1);g.font='bold 12px Geneva, Verdana, sans-serif';g.lineWidth=1.1;const tx='k|#ffe9c0';
   if(cut){fs('k|#07060f');g.fillRect(0,39,W,16);fs(tx);g.textAlign='center';g.fillText(t('cuts')[cut.i][cut.t<cut.dur*.5?0:1],W/2-24,y+15);g.textAlign='right';if(!alertBox)g.fillText(t('skip'),W-8,y+15);g.textAlign='left';return;}
   for(let i=0;i<lia.max;i++){g.beginPath();const x=14+i*16;g.moveTo(x,y+16);g.lineTo(x-6,y+9);g.arc(x-3,y+8,3,Math.PI,0);g.arc(x+3,y+8,3,Math.PI,0);g.closePath();fs(i<lia.hp?'k|#f03a5a':'w|#4a3440');g.fill();g.stroke();}
-  fs(tx);g.textAlign='center';g.fillText(msg?msg.t:t('rooms')[lvl][room],W/2,y+15);g.textAlign='right';const sl=Math.max(0,sandLeft());g.fillText(clock(limit?Math.ceil(sl):elapsed),W-10,y+15);if(limit)glass(W-58,y+19,16,sl/(SAND*LEVELS.length),!alertBox);fs(tx);
+  fs(tx);g.textAlign='center';g.fillText(msg?msg.t:foeNear()?foeName(foeNear()):t('rooms')[lvl][room],W/2,y+15);g.textAlign='right';const sl=Math.max(0,sandLeft());g.fillText(clock(limit?Math.ceil(sl):elapsed),W-10,y+15);if(limit)glass(W-58,y+19,16,sl/(SAND*LEVELS.length),!alertBox);fs(tx);
   const q=foeNear();if(q){for(let i=0;i<q.max;i++)rect(W-84-i*11,y+6,8,9,i<q.hp?'k|#f2a03a':'w|#4a3440');}
   g.textAlign='left';}
 // i personaggi stanno su un foglio a parte: in bianco e nero prendono un alone bianco che li stacca dal muro
@@ -413,6 +472,8 @@ function scene(){g.setTransform(Z,0,0,Z,0,0);g.imageSmoothingEnabled=false;g.lin
 // petali nei giardini, scintille nella grotta, una stella cadente sui tetti
 function air(){const th=theme();if(th===4)for(let i=0;i<14;i++){const u=(wt*(.05+rnd(i,1)*.04)+rnd(i,2))%1,x=(rnd(i,3)*W+Math.sin(wt*1.3+i)*18+u*60)%W;ell(x,44+u*270,2.6,1.5,'w|'+(i%3?'#ff9dbb':'#fff3f6'),colour);}
   else if(th===5)for(let i=0;i<16;i++){const u=(wt*(.09+rnd(i,4)*.07)+rnd(i,5))%1;fs('w|'+(i%2?'#ffb13a':'#ff6a2a'));g.fillRect(rnd(i,6)*W+Math.sin(wt*2+i)*8,318-u*200,2,2);}
+  else if(th===6)for(let i=0;i<18;i++){const u=(wt*(.12+rnd(i,7)*.1)+rnd(i,8))%1;fs('k|#fff0c8');g.fillRect(u*(W+40)-20,150+rnd(i,9)*150+Math.sin(wt*2+i)*5,5+rnd(i,3)*7,1);}
+  else if(th===7&&colour)for(let i=0;i<16;i++){const u=(wt*.04+rnd(i,12))%1;g.globalAlpha=Math.sin(u*Math.PI)*.8;fs('w|'+['#ffd98a','#ff9db8','#9fe8f0'][i%3]);g.fillRect(rnd(i,13)*W+Math.sin(wt+i)*10,290-u*180,2,2);g.globalAlpha=1;}
   else if(th===2){const u=(wt/7)%1;if(u<.07){const k=u/.07,x=90+k*150,y=56+k*44;g.strokeStyle=tint('w|#fff6d0');g.lineWidth=1.5;g.beginPath();g.moveTo(x,y);g.lineTo(x-26,y-8);g.stroke();g.lineWidth=1.1;g.strokeStyle=ink();}}}
 // sottosopra, veleno e scossoni: si ridisegna la stanza già pronta, capovolta o a onde
 function warp(){const R=lia.fx.R||0,V=lia.fx.V||0;if(R<=0&&V<=0&&shk<=0)return;const y0=39,h=H-22-y0,c=cv;
@@ -423,7 +484,20 @@ function warp(){const R=lia.fx.R||0,V=lia.fx.V||0;if(R<=0&&V<=0&&shk<=0)return;c
   g.restore();}
 // ===== Scenette: una stanza vuota e gli stessi personaggi, mossi da un copione di pochi secondi =====
 function props(){const c=cut.glass;if(c){const x=sx(c.x),y=Y0+floorY(2);rect(x-13,y-16,26,16,'Q|#8a5a20');rect(x-16,y-19,32,4,'w|#d9a03a');g.save();g.translate(x,y-37);g.rotate(c.rot);glass(0,16,32,c.k,c.run);g.restore();}
+  if(cut.camel)camel(sx(cut.camel.x),Y0+floorY(2),cut.camel.ph);if(cut.bird)simorgh(sx(cut.bird.x),Y0+cut.bird.y,cut.bird.ph);
+  if(cut.flag){const k=cut.k||cut.a,x=sx(k.x)-k.dir*13,y=Y0+floorY(2);rect(x-1.2,y-112,2.6,112,'k|#7a4a24',1);const w=Math.sin(time*5)*3,D=-k.dir;poly([x,y-110,x+D*16,y-108+w,x+D*32,y-110-w,x+D*32,y-84-w,x+D*16,y-82+w,x,y-84],'M|#7a2f8a');const a=x+D*16,b=y-96;g.beginPath();for(let i=0;i<8;i++){const R=i%2?3:8,q=i*Math.PI/4;g.lineTo(a+Math.cos(q)*R,b+Math.sin(q)*R);}g.closePath();fs('w|#f2bf3d');g.fill();for(const e of[4,12,20,28])rect(x+D*e-1,y-84,2,9,e%8?'k|#d0304a':'w|#f2bf3d',1);} // lo stendardo di Kaveh
   const m=cut.mark;if(m){const x=sx(m[0]),y=Y0+floorY(2)-96;blob([[x-9,y-9],[x+9,y-9],[x+10,y+8],[x+2,y+9],[x-2,y+16],[x-4,y+9],[x-10,y+8]],'w|#fff6e0');g.font='bold 15px Geneva, Verdana, sans-serif';g.textAlign='center';fs('k|#b3203a');g.fillText(m[1],x,y+5);g.textAlign='left';}}
+function camel(x,y,ph){const f='w|#d8a868',L='L|#a87a44';for(const[a,p,c]of[[-20,0,L],[19,2,L],[-15,3.1,f],[24,5.1,f]]){const s=Math.sin(ph+p),k=[x+a+s*4,y-19],e=[x+a+s*9,y-Math.max(0,Math.cos(ph+p))*4];bones([[[x+a,y-40],k,8,5],[k,e,4.6,4],[e,[e[0]+4,e[1]],4.4,3.6]],c);}
+  ropes([[x-29,y-48],[x-35,y-40],[x-34,y-30]],2.4,1.6,f);const b=Math.sin(ph*2)*1.5;
+  blob([[x+24,y-50+b],[x+36,y-44+b],[x+46,y-58+b],[x+49,y-80+b],[x+43,y-81+b],[x+36,y-62+b],[x+24,y-58+b]],f);blob([[x+42,y-84+b],[x+51,y-89+b],[x+62,y-83+b],[x+63,y-77+b],[x+53,y-75+b],[x+43,y-76+b]],f);ell(x+44,y-88+b,2,3,f);fs('k|#2a1810');g.fillRect(x+51,y-84+b,2.2,1.8);
+  blob([[x-32,y-44+b],[x-30,y-58+b],[x-18,y-64+b],[x-12,y-80+b],[x-6,y-66+b],[x+12,y-62+b],[x+28,y-58+b],[x+31,y-44+b],[x+14,y-34+b],[x-16,y-34+b]],f);
+  poly([x-9,y-64+b,x+14,y-62+b,x+16,y-38+b,x-11,y-38+b],'M|#c4264e');for(let i=0;i<5;i++){poly([x-7+i*5,y-51+b,x-4.5+i*5,y-55+b,x-2+i*5,y-51+b,x-4.5+i*5,y-47+b],'w|#f2bf3d',1);rect(x-10+i*5.6,y-38+b,2,5,'k|#f2bf3d',1);}}
+function simorgh(x,y,ph){const fl=Math.sin(ph),C5=['w|#f0a030','M|#d8304a','w|#3fb0c8','w|#f2d060','M|#7a4ac0'];
+  for(let i=0;i<5;i++)ropes([0,1,2,3,4,5].map(k=>[x-18-k*13,y+2+(i-2)*k*3.4+Math.sin(ph*.6+k*.8+i)*3]),5,3,C5[i]);for(let i=0;i<5;i++)ell(x-85,y+2+(i-2)*17+Math.sin(ph*.6+4+i)*3,4.5,3.6,C5[(i+2)%5]);
+  const wing=(d,f)=>{for(let i=5;i>=0;i--){const a=-.5-i*.3,R=66-i*3,q=fl*.75+.25,ex=x+d-Math.cos(a)*R*.8+6,ey=y-8+Math.sin(a)*R*q+(1-q)*8;blob([[x+d+10,y-6],[(x+d+ex)/2-5,(y+ey)/2-9],[ex,ey],[(x+d+ex)/2+6,(y+ey)/2+3]],i%2?f:C5[i%5]);}};
+  wing(12,'Q|#b8602a');blob([[x-24,y],[x-8,y-13],[x+16,y-13],[x+28,y-4],[x+12,y+9],[x-10,y+9]],'w|#f0a030');blob([[x+18,y-8],[x+28,y-24],[x+38,y-27],[x+43,y-20],[x+36,y-13],[x+28,y-1]],'w|#f2c050');poly([x+41,y-23,x+52,y-18,x+41,y-16],'k|#c86a1a');fs('k|#2a1018');g.fillRect(x+36,y-22,2.4,2.4);
+  for(let i=0;i<3;i++){g.strokeStyle=ink();g.beginPath();g.moveTo(x+34-i*2,y-26);g.lineTo(x+30-i*5,y-39+i*3);g.stroke();ell(x+30-i*5,y-40+i*3,2.4,2.4,C5[i+1]);}
+  for(const d of[-5,5])bones([[[x+d,y+7],[x+d*.8,y+14],3,2.4]],'k|#c86a1a');wing(0,'w|#e8782a');}
 function walk(e,x,v,dt){const d=x-e.x;if(Math.abs(d)<2){ease(e.pose,POSE.stand,Math.min(1,dt*12));return true;}
   e.dir=Math.sign(d);e.x+=e.dir*Math.min(Math.abs(d),v*dt);const a=e.ph;e.ph+=dt*v/(v<70?14:21);if(Math.floor(a/Math.PI)!==Math.floor(e.ph/Math.PI))SFX.step(v<70);
   ease(e.pose,v<70?gait(e.ph,17,24,3):gait(e.ph,38,70,10),Math.min(1,dt*14));return false;}
@@ -444,9 +518,17 @@ const CUTS=[
    else{walk(g,-60,190,dt);be(z,'strike',dt);}}},
  {th:4,dur:7.5,init(c){lia.x=-20;}, // la botola
   run(c,t,dt){if(t<5){walk(lia,325,66,dt);if(lia.x>322&&t>4.4)lia.dir=-1;if(t>4.5&&!loose['6,2'])loose['6,2']={t:.5};}else{if(t-dt<5){setSt(lia,'air');lia.vy=-60;c.mark=null;}lia.vy+=G*.8*dt;lia.y+=lia.vy*dt;be(lia,'fall',dt);}if(t>4.5&&t<5)c.mark=[lia.x,'!'];}},
- {th:2,dur:8,map:'....______',init(c){lia.x=196;lia.y=floorY(2)+60;lia.st='hang';lia.pose={...POSE.hang};wt=2.6;}, // su, sui tetti
+ {th:6,dur:8,map:'....______',init(c){lia.x=196;lia.y=floorY(2)+60;lia.st='hang';lia.pose={...POSE.hang};wt=2.6;}, // fuori dalla grotta, a Yazd
   run(c,t,dt){const f=floorY(2);if(t<1)be(lia,'hang',dt);else if(t<1.9){const u=(t-1)/.9;lia.x=196+u*22;lia.y=f+60*(1-u);be(lia,u<.8?'pull':'crouch',dt);}else{lia.st='stand';lia.y=f;if(t<2.4)be(lia,'stand',dt);else if(walk(lia,330,75,dt)){lia.pose.lean=-5;}}}},
- {th:3,dur:10,init(c){lia.x=255;c.z=actor('zah',205,1);c.z.pose={...POSE.hurt};c.a=actor('guard',-30);c.b=actor('guard',-90);c.glass={x:462,rot:0,k:.35,run:true};}, // il trono ritrovato
+ {th:6,dur:10,init(c){c.camel={x:-60,ph:0};c.a=actor('cap',-60);lia.pose={...POSE.sit};}, // via sul cammello, col capitano che arranca dietro
+  run(c,t,dt){const m=c.camel,a=c.a,f=floorY(2);m.x+=68*dt;m.ph+=dt*5;lia.x=m.x-3;lia.y=f-44+Math.sin(m.ph*2)*1.5;lia.dir=t>5.4&&t<7?-1:1;be(lia,t>5.6&&t<7?'hold':'sit',dt);
+   if(t>2&&t<5)walk(a,400,105,dt);else if(t>=5){if(t-dt<5){SFX.land(1);shk=.15;}a.st='dead';be(a,'dead',dt);c.mark=t<6.4?[a.x,'!']:null;}}},
+ {th:7,dur:9,init(c){lia.x=-20;c.k=actor('kaveh',540,-1);c.flag=1;}, // Kaveh il fabbro
+  run(c,t,dt){const k=c.k;if(t<3){walk(lia,215,95,dt);walk(k,300,95,dt);}else if(t<5){lia.dir=1;k.dir=-1;be(lia,'stand',dt);be(k,'crouch',dt);}else if(t<6.2){be(k,'stand',dt);be(lia,'hold',dt);c.mark=[k.x,'!'];}else{c.mark=null;walk(lia,560,110,dt);walk(k,620,105,dt);}}},
+ {th:8,dur:9.5,init(c){lia.x=-20;c.bird={x:-90,y:40,ph:0};}, // il Simorgh
+  run(c,t,dt){const b=c.bird,f=floorY(2);b.ph+=dt*7;if(t<3.8){walk(lia,250,95,dt);if(t>1.6){const u=(t-1.6)/2.2;b.x=-90+340*u;b.y=40+(f-104)*u*u;c.mark=t<3?[lia.x,'!']:null;}}
+   else{if(t-dt<3.8)SFX.jump();const u=(t-3.8)/5.4;b.x=250+360*u*u+40*u;b.y=f-64-260*u*u;lia.x=b.x;lia.y=b.y+66;lia.dir=1;be(lia,'hang',dt);}}},
+ {th:3,dur:10,init(c){lia.x=255;c.z=actor('zah',205,1);c.z.pose={...POSE.hurt};c.a=actor('kaveh',-30);c.b=actor('guard',-90);c.flag=1;c.glass={x:462,rot:0,k:.35,run:true};}, // il trono ritrovato
   run(c,t,dt){const{z,a,b}=c;if(t<1.2)be(z,'hurt',dt);else{z.st='dead';be(z,'dead',dt);if(t-dt<1.2){SFX.die(.7);shk=.3;}}
    if(t<1.8){lia.dir=-1;be(lia,'stand',dt);}else if(lia.x<393)walk(lia,395,75,dt);else{lia.x=395;lia.dir=-1;be(lia,'sit',dt);c.glass.run=false;
      if(!c.ok){c.ok=1;SFX.win();}if(Math.random()<dt*26)parts.push({x:Math.random()*500,y:8,vx:(Math.random()-.5)*30,vy:20,g:.06,life:3,col:'w|'+['#ff6f9a','#f2bf3d','#8fe6ff'][Math.random()*3|0]});}
@@ -455,7 +537,7 @@ function play(i,then){const C=CUTS[i];over=false;alertBox=null;msg=null;room=0;T
   cut={i,t:0,then,th:C.th,dur:C.dur};lia=mkLia(1,2);C.init(cut);}
 function stepCut(dt){const c=cut;c.t+=dt;wt+=dt;shk-=dt;if(c.t>=c.dur||(c.t>.7&&Object.keys(pressed).length)){pressed={};endCut();return;}
   pressed={};CUTS[c.i].run(c,c.t,dt);turn(lia,dt);for(const q of guards)turn(q,dt);updWorld(dt);}
-function endCut(){const f=cut.then;cut=null;f();}
+function endCut(){const f=cut.then;cut=null;f();if(!cut&&!alertBox)step(0);}
 // quanto dura ancora l'effetto: segno e barra in alto a sinistra
 function drawFx(){let x=12;for(const k in lia.fx)if(lia.fx[k]>0){rect(x,44,54,17,'w|#fff6e0');sign(k,x+10,52.5);fs('k|'+POT[k]);g.fillRect(x+21,50,28*lia.fx[k]/DUR[k],5);g.strokeRect(x+20.5,49.5,29,6);x+=58;}}
 
@@ -619,21 +701,21 @@ function sparkAt(x,y){for(let i=0;i<8;i++){const a=Math.random()*7;parts.push({x
 function win(){over=true;lia.st='gone';SFX.win();
   const l=lvl,me=lia;if(l<LEVELS.length-1){play(l+1,()=>{lia=me;reset(l+1,true);});return;}
   const s=elapsed;if(full&&(!best||s<best)){best=s;savePref();} // il record vale solo partendo dal primo livello
-  const box={lines:[...t('win')(clock(s)),...(best?[t('best')(clock(best))]:[])],btn:t('more'),fn:()=>reset()};play(5,()=>{play(5,()=>{});const on=sound;sound=false;while(cut.t<9)stepCut(.02);sound=on;over=true;alertBox=box;});}
+  const box={lines:[...t('win')(clock(s)),...(best?[t('best')(clock(best))]:[])],btn:t('more'),fn:()=>reset()};play(8,()=>{play(8,()=>{});const on=sound;sound=false;while(cut.t<9)stepCut(.02);sound=on;over=true;alertBox=box;});}
 function step(dt){
   if(over)return;const was=sandLeft();elapsed=time-startT;
   if(limit){const n=sandLeft();for(const m of[5,2,1])if(was>m*60&&n<=m*60){say(t('sandLow')(m),4);SFX.gate();}
     if(n<=0&&lia.st!=='dead'){over=true;SFX.die();alertBox={lines:t('sandOut'),btn:t('again'),fn:()=>reset(lvl)};return;}}
   if(stop>0){stop-=dt;return;} // un attimo fermo quando le lame si toccano
   const r=Math.min(4,Math.max(0,Math.floor(lia.x/RW)));
-  if(r!==room){room=r;lia.fresh=true;say((r===0&&!msg?t('levels')[lvl]+' · ':'')+t('hints')[lvl][r],5);}
+  if(r!==room){room=r;lia.fresh=true;const h=t('hints')[lvl][r];if(r===0&&!msg){say(t('levels')[lvl],2.2);msg.next={t:h,life:5};}else say(h,5);}
   if((!lia.cp||lia.fresh)&&onGround(lia)&&lia.st!=='dead'){lia.fresh=false;lia.cp={x:lia.x,r:lia.r,dir:lia.dir};}
   shk-=dt;const ds=fx('T')?dt*.35:dt;wt+=ds; // la pozione dell'orologio rallenta tutto tranne Shahrzad
   if(fx('A')&&foeNear()&&Math.random()<dt*20)parts.push({x:lia.x+lia.dir*(20+Math.random()*24),y:lia.y-44-Math.random()*8,vx:0,vy:-30,g:-.1,life:.35,col:'k|#ff7a1f'});
   updLia(dt);for(const q of guards)updGuard(q,ds);updWorld(ds);
   if(!lia.sword&&!msg&&guards.some(q=>q.alive&&q.r===lia.r&&Math.abs(lia.x-q.x)<200&&Math.floor(q.x/RW)===room))say(t('nosword'));
-  if(msg&&(msg.life-=dt)<=0)msg=null;
-  if(lia.st==='dead'&&(deadT-=dt)<=0&&!alertBox)alertBox={lines:[t('died')[lia.why]||''],btn:t('again'),fn:respawn};
+  if(msg&&(msg.life-=dt)<=0)msg=msg.next||null;
+  if(lia.st==='dead'&&(deadT-=dt)<=0&&!alertBox)alertBox={lines:['Ey vay!',t('died')[lia.why]||''],btn:t('again'),fn:respawn};
   pressed={};}
 function respawn(){alertBox=null;const cp=lia.cp||{x:lia.x,r:lia.r,dir:1},sw=lia.sword,mx=lia.max;lia=mkLia(0,cp.r);Object.assign(lia,{x:cp.x,y:floorY(cp.r),r:cp.r,dir:cp.dir,sword:sw,max:mx,hp:mx,cp});
   for(const q of guards)if(q.alive&&Math.floor(q.x/RW)===room){q.x=q.home;q.hp=q.max;setSt(q,'eng');}
@@ -642,7 +724,7 @@ function respawn(){alertBox=null;const cp=lia.cp||{x:lia.x,r:lia.r,dir:1},sw=lia
 // ===== Finestra e menu =====
 const FONT='bold 12px Geneva, Verdana, sans-serif';
 const MENUS=()=>[
-  {t:'♜',items:[[t('about'),()=>showInfo()],[t('hall'),()=>location.href='../'+(lang==='en'?'?lang=en':'')]]},
+  {t:'♜',items:[[t('about'),()=>showInfo()],[t('words'),()=>{const b=alertBox;alertBox={lines:t('gloss'),btn:t('ok'),fn:()=>{alertBox=b;}};}],[t('hall'),()=>location.href='../'+(lang==='en'?'?lang=en':'')]]},
   {t:t('game'),items:[[t('newg'),()=>{reset();play(0,()=>reset());}],['-'],[t('sand'),()=>{limit=!limit;savePref();},()=>limit],[t('colour'),flip,()=>colour],[t('sound'),()=>{sound=!sound;savePref();},()=>sound],[t('music'),()=>{music=!music;savePref();},()=>music]]},
   {t:t('level'),items:t('levels').map((n,i)=>[(i+1)+'. '+(i>reached?'· · ·':n),()=>{if(i<=reached)reset(i);},()=>i===lvl])},
   {t:t('lang'),items:[['Italiano',()=>setLang('it'),()=>lang==='it'],['English',()=>setLang('en'),()=>lang==='en']]}];
@@ -730,7 +812,14 @@ const TUNES=[
  [[0,null,null,1,null,null,0,null],[null,4,null,1,0,null,null,null],[0,null,1,4,5,null,4,null],[1,null,null,null,0,null,null,null],
   [7,null,null,8,null,null,7,null],[null,5,4,null,1,null,null,null],[4,null,5,null,4,1,0,null],[1,null,0,null,null,null,null,null]],
  [[0,null,null,7,null,null,8,null],[7,null,null,5,4,null,null,null],[5,null,null,8,null,null,9,null],[8,null,7,null,null,null,null,null],
-  [12,null,null,11,null,9,8,null],[9,null,8,null,7,null,null,null],[5,7,8,null,5,null,4,null],[1,null,null,0,null,null,null,null]]],ROOT=[0,3,5,-5,-2];
+  [12,null,null,11,null,9,8,null],[9,null,8,null,7,null,null,null],[5,7,8,null,5,null,4,null],[1,null,null,0,null,null,null,null]]],ROOT=[0,3,5,-5,2,4,-3,-2];
+TUNES.splice(4,0,
+ [[0,null,4,null,5,4,1,0],[null,null,4,5,7,null,null,null],[8,null,7,5,7,null,4,null],[5,4,1,null,0,null,null,null],
+  [7,null,7,8,10,null,8,7],[5,null,7,null,4,null,null,null],[1,4,5,4,1,null,0,null],[null,null,1,null,0,null,null,null]],
+ [[9,null,8,9,11,null,9,8],[7,null,5,null,7,null,null,null],[8,7,5,4,5,null,7,null],[4,null,null,null,null,null,null,null],
+  [7,9,11,null,12,null,11,9],[8,null,9,null,7,null,null,null],[5,7,8,7,5,4,1,null],[4,null,1,null,0,null,null,null]],
+ [[0,null,0,4,null,4,5,null],[7,null,null,null,7,null,8,null],[10,null,8,null,7,null,5,null],[4,null,null,null,1,null,null,null],
+  [0,null,0,5,null,5,7,null],[8,null,10,null,12,null,null,null],[10,8,7,null,5,null,4,null],[1,null,null,null,0,null,null,null]]);
 let rNext=0,rStep=0;
 function score(){const A=music&&AC&&sound?AC:null;if(!A||over){rNext=0;return;}
   const duel=['eng','adv','strike','parry','blocked','clash','hurt'].includes(lia.st),e=duel?.16:.26;if(rNext<A.currentTime)rNext=A.currentTime+.05;
@@ -741,7 +830,7 @@ function score(){const A=music&&AC&&sound?AC:null;if(!A||over){rNext=0;return;}
     else if(i===4)nz(.04,.025,900,dl);
     rNext+=e;rStep++;}}
 function tick(dt){score();time+=dt;if(!alertBox&&open<0&&!cut)step(dt);else if(cut&&!alertBox&&open<0){startT+=dt;stepCut(dt);}else{pressed={};if(!over)startT+=dt;}}
-function frame(ts){const dt=Math.max(0,Math.min(.04,(ts-lastT)/1000||0));lastT=ts;tick(dt);scene();ui();colour?bit8(g):crush();requestAnimationFrame(frame);}
+function frame(ts){const dt=Math.max(0,Math.min(.04,(ts-lastT)/1000||0));lastT=ts;tick(dt);scene();ui();colour?soft(g):crush();requestAnimationFrame(frame);}
 // a schermo più piccolo del disegno i pixel si mediano, altrimenti sparirebbero righe
 const fit=()=>cv.style.imageRendering=cv.clientWidth*devicePixelRatio<W*Z?'auto':'';addEventListener('resize',fit);fit();
 menus=MENUS();reset();setLang(lang);room=0;showInfo();requestAnimationFrame(frame);
