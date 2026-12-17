@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>I Grandi Magazzini Prevedibili</title>
-<meta name="claude:search" content="Gioco educativo sui bias studiati da Dan Ariely e colleghi: effetto esca, potere del gratis, effetto dotazione, norme sociali e di mercato, oggi contro domani (procrastinazione) e il prezzo che cambia l'esperienza. Gilda la Gazza, capocommessa di un grande magazzino art déco a sei piani, ti fa fare acquisti, poi alla cassa ti mostra lo scontrino e come ti ha fregato con le tue stesse risposte. Racconta anche gli studi di Ariely ritirati nel 2021 e nel 2026.">
-<meta name="description" content="Sei piani, sei trucchi di Dan Ariely: esca, gratis, dotazione, norme sociali, oggi contro domani, prezzo e aspettative. Prima ti fregano, poi alla cassa ti mostrano come.">
+<meta name="claude:search" content="Gioco educativo sui bias studiati da Dan Ariely e colleghi: effetto esca, potere del gratis, effetto dotazione, effetto IKEA, ancoraggio e il prezzo che cambia l'esperienza. Gilda la Gazza, capocommessa di un grande magazzino art déco a sei piani, ti fa fare acquisti, poi alla cassa ti mostra lo scontrino e come ti ha fregato con le tue stesse risposte. Racconta anche gli studi di Ariely ritirati nel 2021 e nel 2026.">
+<meta name="description" content="Sei piani, sei trucchi di Dan Ariely: esca, gratis, dotazione, effetto IKEA, ancoraggio, prezzo e aspettative. Prima ci caschi tu, poi il negozio è tuo e i trucchi li provi su cento clienti.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -119,11 +119,6 @@ label{font-weight:800;display:block;margin-bottom:6px}
 .gift .shop{font:700 15px Fredoka,sans-serif;letter-spacing:.08em;color:var(--br)}
 .gift .claim{font:700 clamp(28px,4.4vw,40px)/1.1 Fredoka,sans-serif;margin:6px 0}
 .gift .bow{position:absolute;top:-14px;left:50%;width:46px;height:28px;margin-left:-23px;background:radial-gradient(circle at 30% 50%,var(--ro) 9px,transparent 10px),radial-gradient(circle at 70% 50%,var(--ro) 9px,transparent 10px),radial-gradient(circle,var(--ro-d) 6px,transparent 7px)}
-/* calendario */
-.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:#fffaf0;color:var(--on);padding:16px;border-radius:18px;max-width:380px;width:100%;box-shadow:0 8px 0 var(--shade)}
-.cal b{grid-column:1/-1;font:700 20px Fredoka,sans-serif;text-align:center}
-.cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:#f0e5cc;font:700 16px Fredoka,sans-serif}
-.cal span.end{background:var(--ro);color:#fff}
 /* quadri */
 .art{margin:0;text-align:center;max-width:360px;width:100%}
 .pic{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 0 var(--shade))}
@@ -185,6 +180,38 @@ footer{color:var(--soft);padding:22px;text-align:center;font-size:14px}footer a{
 #doors i:first-child{left:0;transform:translateX(-101%)}#doors i:last-child{right:0;transform:translateX(101%)}
 #doors.shut i{transform:none}
 .pop{animation:pop .45s var(--ease-pop)}@keyframes pop{from{transform:scale(.6);opacity:0}to{opacity:1}}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.one{font:700 clamp(20px,2.4vw,25px)/1.3 Fredoka,sans-serif;text-wrap:balance;margin:22px 0}
+.shopwrap{border-top:2px solid var(--line);padding-top:22px}
+.shopwrap>p{max-width:70ch}
+.board{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));background:var(--tint);border-radius:18px;padding:14px 0 236px;margin:14px 0;overflow:hidden}
+.col{text-align:center;padding:0 6px}.col+.col{border-left:2px dashed var(--line)}
+.col b{display:block;font:700 34px/1.1 Fredoka,sans-serif}.col span{display:block;font-weight:800;font-size:14px;line-height:1.25}
+.crowd{position:absolute;left:0;right:0;bottom:8px;height:222px}
+.crowd i{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .9s var(--ease-out) var(--d),opacity .3s var(--d);opacity:0}
+.cl{width:10px;height:19px;--k:var(--gr)}
+.cl::before{content:"";position:absolute;left:1.5px;top:0;width:7px;height:7px;border-radius:50%;background:light-dark(#7a4b2c,#e8bd93)}
+.cl::after{content:"";position:absolute;left:0;top:8px;width:10px;height:11px;border-radius:5px 5px 2px 2px;background:var(--k)}
+.k1{--k:var(--br-d)}.k2{--k:#2d63b0}.k3{--k:var(--ro)}.gv{--k:light-dark(#1f6b5b,#4fb59e)}.rv{--k:var(--ro)}
+.coin{width:20px;height:20px;border-radius:50%;background:var(--br);border:3px solid var(--br-d)}
+.signs{display:flex;flex-wrap:wrap;gap:12px 10px;margin:12px 0 16px}.signs .btn{flex:1 1 130px}
+.signs [aria-pressed=true]{background:var(--br);color:var(--on);--sh:var(--br-d);border-color:var(--br)}
+.bet input[type=range]{flex:1 1 220px;width:auto;min-height:44px;padding:0;border:0;background:none;accent-color:var(--ro)}
+.bet output{font:700 34px/1 Fredoka,sans-serif;min-width:3.4em;text-align:center}
+.win{background:light-dark(#fbefcf,#3a3116);border-radius:18px;padding:16px 20px;margin-top:8px}.win p:last-child{margin:0}
+.plus{font:700 26px/1 Fredoka,sans-serif}
+.more{margin-top:18px;border:2px solid var(--line);border-radius:18px;padding:0 18px}
+.more summary{font:700 18px/1.3 Fredoka,sans-serif;padding:14px 0;cursor:pointer}.more[open]{padding-bottom:14px}
+.lamp{width:100%;max-width:260px;height:auto;--c1:var(--ro);--c2:#1f6b5b}.lamp.alt{--c1:#2d63b0;--c2:#8a2645}
+.lot{display:grid;gap:14px;justify-items:center;width:100%}.lot svg{width:min(100%,240px);height:auto}
+.nm{background:#fffaf0;color:var(--on);border-radius:14px;padding:8px 20px;margin:0;text-align:center;font-weight:800}.nm span{display:block}.nm b{font:700 46px/1 Fredoka,sans-serif}
+.prove{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.prove.n3{grid-template-columns:minmax(0,1fr)}
+.prove svg{width:100%;max-width:340px;height:auto}.prove .yes{border-color:var(--gr);outline:3px solid var(--gr)}.prove .nope{border-color:var(--ro)}.prove .btn:disabled{opacity:1}
+.pol{display:grid;gap:8px;margin:14px 0;max-width:560px}
+.pol button{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font:400 18px/1.2 Calibri,Carlito,Arial,sans-serif;padding:12px 8px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--tint);color:var(--ink);cursor:pointer}
+.pol .serif{font-family:Cambria,Caladea,Georgia,serif}.pol [aria-pressed=true]{background:var(--br);color:var(--on);border-color:var(--br-d)}
+@media(max-width:700px){nav a{flex:0 1 36px}.col span{font-size:13px}.col b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!--edu--><meta name="author" content="Mario Mele"><style>.casa-edu{display:flex;align-items:center;gap:10px;min-width:0}
@@ -231,9 +258,9 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
   <div class="hero">
    <div>
     <h1>Gilda la Gazza ti venderà di tutto.</h1>
-    <p class="lead">Sei piani di negozi e un trucco per ogni piano, presi dagli esperimenti di Dan Ariely, l'economista di <i>Prevedibilmente irrazionale</i>, e dei suoi colleghi. Fai i tuoi acquisti come faresti sempre. Alla fine di ogni piano Gilda ti mostra le tue scelte una accanto all'altra, e ti svela come ti ha fregato.</p>
+    <p class="lead">Sei piani di negozi e un trucco per ogni piano, presi dagli esperimenti di Dan Ariely, l'economista di <i>Prevedibilmente irrazionale</i>, e dei suoi colleghi. Fai i tuoi acquisti come faresti sempre. Poi Gilda ti svela il trucco e ti lascia le chiavi del negozio: cambi un cartello, entrano cento clienti e vedi se ci cascano anche loro.</p>
     <div class="cta"><a class="btn" href="#esca">Sali al primo piano</a><a class="btn alt" href="#cassa">Vai alla cassa</a></div>
-    <p class="note" style="margin-top:18px">Come funziona: in ogni piano ci sono due domande che si somigliano, ma non sono vicine. Se rispondi in modo diverso a due domande equivalenti, il trucco ha funzionato. Non ci sono risposte giuste da indovinare: rispondi d'istinto.</p>
+    <p class="note" style="margin-top:18px">Come funziona: prima fai acquisti d'istinto, poi scommetti su cosa faranno gli altri, poi tocca a te truccare la vetrina. Più la scommessa è vicina ai numeri veri degli esperimenti, più monete porti alla cassa.</p>
    </div>
    <svg class="store" viewBox="0 0 560 520" role="img" aria-label="Il grande magazzino visto in sezione: sei piani, dall'Elettronica alla Galleria, con l'ascensore e Gilda la Gazza dentro">
     <ellipse cx="280" cy="506" rx="250" ry="12" fill="#00000026"/>
@@ -247,8 +274,8 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
     <g id="car"><rect x="416" y="390" width="58" height="52" rx="5" fill="#d9a441"/><rect x="422" y="396" width="46" height="40" rx="3" fill="#fbf4e4"/><use href="#gazza" x="424" y="394" width="40" height="44"/><path d="M445 390 L445 300" stroke="#d9a441" stroke-width="2"/></g>
     <g font-family="Fredoka, sans-serif" font-weight="700">
      <a href="#galleria" aria-label="Piano 6: la Galleria"><rect class="fl" x="82" y="100" width="316" height="50" rx="6" fill="#efe0c0"/><circle cx="106" cy="125" r="16" fill="#d9a441"/><text x="106" y="131" text-anchor="middle" font-size="18" fill="#1d2725">6</text><text x="132" y="132" font-size="20" fill="#1d2725">Galleria</text><rect x="320" y="108" width="54" height="34" fill="#c9962f"/><circle cx="338" cy="122" r="7" fill="#e2a83c"/><path d="M324 138 Q347 126 370 136 V142 H324Z" fill="#1f6b5b"/></a>
-     <a href="#scadenze" aria-label="Piano 5: l'Ufficio Scadenze"><rect class="fl" x="82" y="158" width="316" height="50" rx="6" fill="#f6ead0"/><circle cx="106" cy="183" r="16" fill="#d9a441"/><text x="106" y="189" text-anchor="middle" font-size="18" fill="#1d2725">5</text><text x="132" y="190" font-size="20" fill="#1d2725">Ufficio Scadenze</text><circle cx="350" cy="183" r="17" fill="#fffaf0" stroke="#1d2725" stroke-width="3"/><path d="M350 183 L350 172 M350 183 L358 187" stroke="#c8436a" stroke-width="3" stroke-linecap="round"/></a>
-     <a href="#favori" aria-label="Piano 4: lo Sportello Favori"><rect class="fl" x="82" y="216" width="316" height="50" rx="6" fill="#efe0c0"/><circle cx="106" cy="241" r="16" fill="#d9a441"/><text x="106" y="247" text-anchor="middle" font-size="18" fill="#1d2725">4</text><text x="132" y="248" font-size="20" fill="#1d2725">Sportello Favori</text><rect x="326" y="236" width="48" height="20" rx="6" fill="#c8436a"/><rect x="322" y="230" width="12" height="26" rx="5" fill="#8a2645"/><rect x="366" y="230" width="12" height="26" rx="5" fill="#8a2645"/></a>
+     <a href="#asta" aria-label="Piano 5: la Sala d'Aste"><rect class="fl" x="82" y="158" width="316" height="50" rx="6" fill="#f6ead0"/><circle cx="106" cy="183" r="16" fill="#d9a441"/><text x="106" y="189" text-anchor="middle" font-size="18" fill="#1d2725">5</text><text x="132" y="190" font-size="20" fill="#1d2725">Sala d'Aste</text><g transform="rotate(-35 350 182)"><rect x="336" y="170" width="28" height="15" rx="3" fill="#9c6f1f"/><rect x="347" y="185" width="6" height="22" rx="3" fill="#1d2725"/></g></a>
+     <a href="#officina" aria-label="Piano 4: l'Officina"><rect class="fl" x="82" y="216" width="316" height="50" rx="6" fill="#efe0c0"/><circle cx="106" cy="241" r="16" fill="#d9a441"/><text x="106" y="247" text-anchor="middle" font-size="18" fill="#1d2725">4</text><text x="132" y="248" font-size="20" fill="#1d2725">Officina</text><path d="M340 222h16l9 18h-31z" fill="#c8436a"/><path d="M349 240l3 16" stroke="#9c6f1f" stroke-width="5"/><rect x="338" y="254" width="26" height="6" rx="3" fill="#1f6b5b"/></a>
      <a href="#biglietti" aria-label="Piano 3: la Biglietteria"><rect class="fl" x="82" y="274" width="316" height="50" rx="6" fill="#f6ead0"/><circle cx="106" cy="299" r="16" fill="#d9a441"/><text x="106" y="305" text-anchor="middle" font-size="18" fill="#1d2725">3</text><text x="132" y="306" font-size="20" fill="#1d2725">Biglietteria</text><rect x="320" y="286" width="56" height="28" rx="4" fill="#fffaf0" stroke="#1f6b5b" stroke-width="3" stroke-dasharray="5 3"/><path d="M362 286 V314" stroke="#1f6b5b" stroke-width="2" stroke-dasharray="3 3"/></a>
      <a href="#gratis" aria-label="Piano 2: il reparto Regali"><rect class="fl" x="82" y="332" width="316" height="50" rx="6" fill="#efe0c0"/><circle cx="106" cy="357" r="16" fill="#d9a441"/><text x="106" y="363" text-anchor="middle" font-size="18" fill="#1d2725">2</text><text x="132" y="364" font-size="20" fill="#1d2725">Regali</text><rect x="330" y="344" width="38" height="30" rx="4" fill="#1f6b5b"/><path d="M349 344 V374 M330 356 H368" stroke="#d9a441" stroke-width="5"/><circle cx="343" cy="341" r="5" fill="#c8436a"/><circle cx="355" cy="341" r="5" fill="#c8436a"/></a>
      <a href="#esca" aria-label="Piano 1: il reparto Elettronica"><rect class="fl" x="82" y="390" width="316" height="50" rx="6" fill="#f6ead0"/><circle cx="106" cy="415" r="16" fill="#d9a441"/><text x="106" y="421" text-anchor="middle" font-size="18" fill="#1d2725">1</text><text x="132" y="422" font-size="20" fill="#1d2725">Elettronica</text><path d="M334 428 V416 a15 15 0 0 1 30 0 V428" fill="none" stroke="#1d2725" stroke-width="5"/><rect x="328" y="418" width="11" height="16" rx="4" fill="#1d2725"/><rect x="359" y="418" width="11" height="16" rx="4" fill="#1d2725"/></a>
@@ -266,7 +293,7 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
 
 <section class="view" id="v-esca" hidden><div class="wrap">
  <p class="kick">Piano 1 · Effetto esca</p><h1>Il reparto Elettronica</h1>
- <p class="lead">Tre acquisti e listini chiari: qualità da una parte, prezzo dall'altra. Gilda giura che non c'è nessun trucco.</p>
+ <p class="lead">Due acquisti e listini chiari: qualità da una parte, prezzo dall'altra. Gilda giura che non c'è nessun trucco.</p>
  <div class="two"><div class="panel stage" id="esca-stage"></div><div class="panel" id="esca-card"></div></div>
  <div class="panel rev" id="esca-rev" hidden></div>
 </div></section>
@@ -285,18 +312,18 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
  <div class="panel rev" id="biglietti-rev" hidden></div>
 </div></section>
 
-<section class="view" id="v-favori" hidden><div class="wrap">
- <p class="kick">Piano 4 · Norme sociali e norme di mercato</p><h1>Lo Sportello Favori</h1>
- <p class="lead">Vicini di casa, divani da portare su per le scale e un asilo con una nuova regola.</p>
- <div class="two"><div class="panel stage" id="favori-stage"></div><div class="panel" id="favori-card"></div></div>
- <div class="panel rev" id="favori-rev" hidden></div>
+<section class="view" id="v-officina" hidden><div class="wrap">
+ <p class="kick">Piano 4 · Effetto IKEA</p><h1>L'Officina</h1>
+ <p class="lead">Cinque pezzi, due mani e nessuna istruzione. Che cosa può andare storto?</p>
+ <div class="two"><div class="panel stage" id="officina-stage"></div><div class="panel" id="officina-card"></div></div>
+ <div class="panel rev" id="officina-rev" hidden></div>
 </div></section>
 
-<section class="view" id="v-scadenze" hidden><div class="wrap">
- <p class="kick">Piano 5 · Oggi contro domani</p><h1>L'Ufficio Scadenze</h1>
- <p class="lead">Premi da ritirare e relazioni da consegnare. Quanto vale aspettare una settimana?</p>
- <div class="two"><div class="panel stage" id="scadenze-stage"></div><div class="panel" id="scadenze-card"></div></div>
- <div class="panel rev" id="scadenze-rev" hidden></div>
+<section class="view" id="v-asta" hidden><div class="wrap">
+ <p class="kick">Piano 5 · Ancoraggio</p><h1>La Sala d'Aste</h1>
+ <p class="lead">Due scatole misteriose e un numerino estratto a sorte. Parola di Gilda.</p>
+ <div class="two"><div class="panel stage" id="asta-stage"></div><div class="panel" id="asta-card"></div></div>
+ <div class="panel rev" id="asta-rev" hidden></div>
 </div></section>
 
 <section class="view" id="v-galleria" hidden><div class="wrap">
@@ -304,6 +331,12 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
  <p class="lead">Quadri appesi, cartellini col prezzo e una farmacia in fondo al corridoio. Tu devi solo dire cosa ti piace.</p>
  <div class="two"><div class="panel stage" id="galleria-stage"></div><div class="panel" id="galleria-card"></div></div>
  <div class="panel rev" id="galleria-rev" hidden></div>
+</div></section>
+
+<section class="view" id="v-caso" hidden><div class="wrap">
+ <p class="kick">Ufficio in fondo al corridoio</p><h1>Il caso dei dati truccati</h1>
+ <p class="lead">Nel 2012 uno studio firmato anche da Dan Ariely diceva che chi firma in cima a un modulo mente meno. Anni dopo qualcuno ha aperto il file dei dati. Ora lo apri tu. I numeri qui sono inventati per il gioco, gli indizi sono quelli veri.</p>
+ <div class="panel" id="caso-box"></div>
 </div></section>
 
 <section class="view" id="v-cassa" hidden>
@@ -320,8 +353,8 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
     <div class="defend"><b class="k">1</b><p>Davanti a tre offerte: <b>se copro quella che non sceglierei mai, cambio idea?</b></p></div>
     <div class="defend"><b class="k">2</b><p>Davanti a «gratis»: <b>quanto ottengo in più, per quanto pago in più?</b></p></div>
     <div class="defend"><b class="k">3</b><p>Davanti a qualcosa di mio: <b>se non ce l'avessi, quanto pagherei per averlo?</b></p></div>
-    <div class="defend"><b class="k">4</b><p>Davanti a un favore: <b>sto ringraziando o sto mettendo un prezzo?</b></p></div>
-    <div class="defend"><b class="k">5</b><p>Davanti a «lo faccio domani»: <b>che cosa sceglierei, se tutto succedesse tra un anno?</b></p></div>
+    <div class="defend"><b class="k">4</b><p>Davanti a una cosa fatta da me: <b>se l'avesse fatta un altro, quanto la pagherei?</b></p></div>
+    <div class="defend"><b class="k">5</b><p>Davanti a un prezzo: <b>quanto vale per me, se nessuno mi dice un numero?</b></p></div>
     <div class="defend"><b class="k">6</b><p>Davanti a un prezzo alto: <b>mi piace davvero, o mi piace il cartellino?</b></p></div>
    </div>
   </div>
@@ -329,11 +362,11 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
   <div class="panel" style="margin-top:28px">
    <h2>Fidati, ma verifica</h2>
    <p>Dan Ariely è uno degli studiosi più famosi dell'economia comportamentale, e alcuni dei suoi studi hanno avuto grossi problemi. Non lo nascondiamo, perché fa parte della lezione: una storia che ci piace non è una prova.</p>
-   <div class="ev"><span class="yr">2021</span><p>La rivista <i>PNAS</i> ritira uno studio del 2012 sull'onestà, firmato da Lisa Shu, Nina Mazar, Francesca Gino, Dan Ariely e Max Bazerman: chi firma all'inizio di un modulo, diceva, mente meno. I ricercatori di <b>Data Colada</b> hanno mostrato che i dati dell'esperimento con un'assicurazione auto erano falsi. Il file era stato creato e modificato per ultimo da Ariely, che ha negato di aver falsificato qualcosa. Nel 2023 sono emersi problemi anche in un altro esperimento dello stesso articolo.</p></div>
-   <div class="ev"><span class="yr">2021</span><p>La rivista <i>Psychological Science</i> pubblica un avviso di dubbio («expression of concern») sullo studio del 2004 di Heyman e Ariely su soldi e favori: diversi conti statistici non tornavano, e i dati originali non sono stati ritrovati. Per questo, al piano 4, lo raccontiamo senza numeri.</p></div>
+   <div class="ev"><span class="yr">2021</span><p>La rivista <i>PNAS</i> ritira uno studio del 2012 sull'onestà, firmato da Lisa Shu, Nina Mazar, Francesca Gino, Dan Ariely e Max Bazerman: chi firma all'inizio di un modulo, diceva, mente meno. È il caso che hai trovato in fondo al corridoio. I ricercatori di <b>Data Colada</b> hanno mostrato che i dati dell'esperimento con un'assicurazione auto erano falsi. Il file era stato creato e modificato per ultimo da Ariely, che ha negato di aver falsificato qualcosa. Nel 2023 sono emersi problemi anche in un altro esperimento dello stesso articolo.</p></div>
+   <div class="ev"><span class="yr">2021</span><p>La rivista <i>Psychological Science</i> pubblica un avviso di dubbio («expression of concern») sullo studio del 2004 di Heyman e Ariely su soldi e favori: diversi conti statistici non tornavano, e i dati originali non sono stati ritrovati. Per questo in questo gioco non c'è.</p></div>
    <div class="ev"><span class="yr">2024</span><p>Avviso di dubbio anche su uno studio del 2008 sulla disonestà (Mazar, Amir e Ariely), perché altri ricercatori non riescono a ottenere gli stessi risultati.</p></div>
-   <div class="ev"><span class="yr">2026</span><p>A settembre <i>Psychological Science</i> ritira lo studio del 2002 di Ariely e Klaus Wertenbroch sulle scadenze e la procrastinazione. Una replica non aveva ritrovato i risultati, e Data Colada ha trovato segni di dati manomessi. Il ritiro l'ha chiesto lo stesso Wertenbroch. Al piano 5 trovi la storia.</p></div>
-   <p class="note" style="margin-top:14px">E poi c'è un problema più comune, senza imbrogli: effetti che nelle repliche risultano più deboli. L'esca funziona bene con listini di numeri, molto meno con prodotti veri. Nel famoso esperimento sul numero della previdenza sociale (lo trovi nel Luna Park della Mente) una replica più grande, di Maniadis, Tufano e List (2014), ha trovato un effetto molto più piccolo. In questo gioco abbiamo citato numeri solo dove li abbiamo controllati sugli articoli originali.</p>
+   <div class="ev"><span class="yr">2026</span><p>A settembre <i>Psychological Science</i> ritira lo studio del 2002 di Ariely e Klaus Wertenbroch sulle scadenze e la procrastinazione. Una replica non aveva ritrovato i risultati, e Data Colada ha trovato segni di dati manomessi. Il ritiro l'ha chiesto lo stesso Wertenbroch. Per questo non lo trovi fra i piani.</p></div>
+   <p class="note" style="margin-top:14px">E poi c'è un problema più comune, senza imbrogli: effetti che nelle repliche risultano più deboli. L'esca funziona bene con listini di numeri, molto meno con prodotti veri. Nel famoso esperimento sul numero della previdenza sociale (al piano 5) una replica più grande, di Maniadis, Tufano e List (2014), ha trovato un effetto molto più piccolo. In questo gioco abbiamo citato numeri solo dove li abbiamo controllati sugli articoli originali.</p>
   </div>
 
   <div class="panel" style="margin-top:22px">
@@ -366,23 +399,23 @@ const tag=(shop,claim,ic='')=>`<div data-impeccable-ignore="nested-cards" class=
 // numeri all'italiana: il punto separa le migliaia, la virgola i decimali
 const num=s=>{const v=parseFloat(String(s).replace(/[\s€]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(v)?v:NaN};
 
-let S={res:{},ans:{}};
+let S={res:{},ans:{},shop:{},caso:[]};
 const save=()=>{try{localStorage.setItem('ariely1',JSON.stringify(S))}catch(e){}};
 const mark=(k,c)=>{S.res[k]=c?'c':'r';save();nav()};
-const FLOORS=['esca','gratis','biglietti','favori','scadenze','galleria'];
+const FLOORS=['esca','gratis','biglietti','officina','asta','galleria'];
 const META={
- esca:{t:'Il reparto Elettronica',b:'Effetto esca',d:'Cuffie, caffettiera e monopattino. Scegli tra qualità e prezzo: facile, no?'},
+ esca:{t:'Il reparto Elettronica',b:'Effetto esca',d:'Cuffie e monopattino. Scegli tra qualità e prezzo: facile, no?'},
  gratis:{t:'Il reparto Regali',b:'Il potere del gratis',d:'Buoni regalo in svendita e una spedizione da pagare. Solo conti.'},
  biglietti:{t:'La Biglietteria',b:'Effetto dotazione',d:'Un concerto esaurito, due estrazioni e un biglietto da comprare o da vendere.'},
- favori:{t:'Lo Sportello Favori',b:'Norme sociali e di mercato',d:'Divani da portare su per le scale e un asilo con una multa. Rispondi d\'istinto.'},
- scadenze:{t:'L\'Ufficio Scadenze',b:'Oggi contro domani',d:'Premi da ritirare e scadenze da fissare. Quanto vale una settimana?'},
+ officina:{t:`L'Officina`,b:`Effetto IKEA`,d:`Monta una lampada con le tue mani. Poi dille quanto vale.`},
+ asta:{t:`La Sala d'Aste`,b:`Ancoraggio`,d:`Due scatole misteriose, un numerino estratto a sorte e la tua offerta.`},
  galleria:{t:'La Galleria',b:'Il prezzo che cambia l\'esperienza',d:'Due quadri e una farmacia. Devi solo dire cosa ti piace.'}};
-const VIEWS=['inizio',...FLOORS,'cassa'];
+const VIEWS=['inizio',...FLOORS,'caso','cassa'];
 const badge=k=>S.res[k]?`<span class="pill ${S.res[k]}">${S.res[k]==='c'?'Trucco riuscito':'Trucco sventato'}</span>`:'';
 
 function nav(){
  const cur=location.hash.slice(1)||'inizio';
- $('#nav').innerHTML=[['inizio','T','Piano terra: ingresso'],...FLOORS.map((k,i)=>[k,String(i+1),`Piano ${i+1}: ${META[k].t}`]),['cassa','€','Cassa: lo scontrino']].map(([k,t,l])=>`<a href="#${k}" class="${k===cur?'on':''} ${S.res[k]||''}" aria-label="${l}${S.res[k]?(S.res[k]==='c'?', trucco riuscito':', trucco sventato'):''}" title="${l}"${k===cur?' aria-current="page"':''}>${t}</a>`).join('');
+ $('#nav').innerHTML=[['inizio','T','Piano terra: ingresso'],...FLOORS.map((k,i)=>[k,String(i+1),`Piano ${i+1}: ${META[k].t}`]),['caso','?','Il caso dei dati truccati'],['cassa','€','Cassa: lo scontrino']].map(([k,t,l])=>`<a href="#${k}" class="${k===cur?'on':''} ${S.res[k]||''}" aria-label="${l}${S.res[k]?(S.res[k]==='c'?', trucco riuscito':', trucco sventato'):''}" title="${l}"${k===cur?' aria-current="page"':''}>${t}</a>`).join('');
  $('#levels').innerHTML=FLOORS.map((k,i)=>`<a class="lv" href="#${k}"><span class="no">${i+1}</span><h3>${META[k].t}</h3><span class="who">${META[k].b}</span><span>${META[k].d}</span>${badge(k)}</a>`).join('');
  $('#needle').style.setProperty('--a',(-75+150*Math.max(0,VIEWS.indexOf(cur))/(VIEWS.length-1))+'deg');
 }
@@ -394,15 +427,17 @@ async function route(){
  cur=v;
  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);nav();scrollTo(0,0);
  if(FLOORS.includes(v)&&!P[v]){if(S.ans[v]){P[v]={done:1};rev(v)}else start(v)}
+ if(v==='caso')caso();
  if(v==='cassa')cassa();
  d.classList.remove('shut');
 }
 
 /* ---------- il motore dei piani ---------- */
-const P={},FL={};
-function start(k){P[k]={i:0,a:{},cfg:FL[k].init?FL[k].init():{}};$(`#${k}-rev`).hidden=true;show(k)}
+const P={},FL={},BUILD={};
+function start(k){P[k]={i:0,a:{},cfg:FL[k].init?FL[k].init():{}};$(`#${k}-rev`).hidden=true;$(`#v-${k} .two`).hidden=false;show(k)}
 function show(k){
  const f=FL[k],p=P[k],st=f.steps[p.i](p),A=st.ask,card=$(`#${k}-card`);
+ if(A.t==='build')return BUILD[k](k,st);
  $(`#${k}-stage`).innerHTML=st.stage;
  let h=`<p class="kick">Passo ${p.i+1} di ${f.steps.length}</p>`+gz(st.say)+(st.q?`<p class="q" id="${k}-q">${st.q}</p>`:'');
  if(A.t==='opts')h+=`<div class="opts${A.cls?' '+A.cls:''}" role="group"${st.q?` aria-labelledby="${k}-q"`:''}>${A.o.map(([v,l])=>`<button class="btn alt" data-v="${v}">${l}</button>`).join('')}</div>`;
@@ -414,7 +449,7 @@ function show(k){
   $(`#${k}-f`).onsubmit=e=>{
    e.preventDefault();const v=num($(`#${k}-in`).value);
    if(!(v>=0)){$(`#${k}-msg`).textContent='Scrivi una cifra in euro, anche 0.';return}
-   if(v>100000){$(`#${k}-msg`).textContent='Al massimo 100.000 €: è pur sempre un concerto!';return}
+   if(v>100000){$(`#${k}-msg`).textContent='Al massimo 100.000 €: non esagerare!';return}
    answer(k,st.key,Math.round(v*100)/100);
   };
   $(`#${k}-in`).focus({preventScroll:true});
@@ -423,53 +458,167 @@ function show(k){
 function answer(k,key,v){const p=P[k];p.a[key]=v;p.i++;p.i<FL[k].steps.length?show(k):finish(k)}
 function finish(k){const p=P[k];S.ans[k]={a:p.a,cfg:p.cfg};p.done=1;mark(k,FL[k].score(p.a,p.cfg));rev(k)}
 function rev(k){
- const {a,cfg}=S.ans[k],c=S.res[k]==='c',R=FL[k].rev(a,cfg,c),i=FLOORS.indexOf(k),nx=FLOORS[i+1];
- $(`#${k}-stage`).innerHTML=R.stage;
- $(`#${k}-card`).innerHTML=gz(R.bye)+`<div class="cta"><button class="btn alt" id="${k}-again">Rigioca questo piano</button></div>`;
+ const {a,cfg}=S.ans[k],c=S.res[k]==='c',R=FL[k].rev(a,cfg,c),box=$(`#${k}-rev`);
+ $(`#v-${k} .two`).hidden=true;box.hidden=false;
+ box.innerHTML=`<div class="top2"><div>${stamp(c)}${gz(R.say)}${R.big||''}</div><div>${R.pic||''}${R.mine}</div></div>
+ <p class="one">${SHOP[k].one}</p>
+ <div class="shopwrap" id="${k}-shop"></div>
+ <div id="${k}-end" hidden>
+  <details class="more"><summary>Approfondisci: gli esperimenti e dove lo incontri</summary>${R.how}<div class="studies">${R.studies}</div><p>${R.where}</p>${R.note?`<p class="note">${R.note}</p>`:''}</details>
+  ${defend(R.defend)}
+ </div>
+ <div class="cta" id="${k}-cta"></div>`;
+ shop(k);
+}
+function cta(k){
+ const i=FLOORS.indexOf(k),nx=FLOORS[i+1],ok=S.shop[k]?.ok;
+ $(`#${k}-end`).hidden=!ok;
+ $(`#${k}-cta`).innerHTML=`<a class="btn${ok?'':' alt'}" href="#${nx||'caso'}">${nx?`Sali al piano ${i+2}: ${META[nx].t}`:'Apri il caso dei dati truccati'}</a><button class="btn alt" id="${k}-again">Rigioca questo piano</button>`;
  $(`#${k}-again`).onclick=()=>{start(k);scrollTo(0,0)};
- const box=$(`#${k}-rev`);box.hidden=false;
- box.innerHTML=`<div class="top2"><div>${stamp(c)}${gz(R.say)}${R.big||''}</div><div><h3>Le tue risposte, a confronto</h3>${R.mine}</div></div>
- <h3 class="sec">Come ci è riuscita</h3>${R.how}
- <h3 class="sec">Gli esperimenti</h3><div class="studies">${R.studies}</div>
- <h3 class="sec">Dove lo incontri</h3><p>${R.where}</p>
- ${R.note?`<p class="note">${R.note}</p>`:''}
- ${defend(R.defend)}
- <div class="cta"><a class="btn" href="#${nx||'cassa'}">${nx?`Sali al piano ${i+2}: ${META[nx].t}`:'Scendi alla cassa'}</a></div>`;
+}
+
+/* ---------- la bottega: scommetti, poi gestisci il negozio ----------
+   Ogni cliente vale 1 su 100, ogni moneta 1 centesimo o 1 dollaro: i numeri sono quelli degli studi. */
+const SHOP={
+ esca:{
+  one:`Davanti a un confronto difficile, la mente si aggrappa a quello facile: chi vende ne aggiunge uno apposta.`,
+  set:`È il 2008 e vendi abbonamenti alla rivista <i>Economist</i>. In vetrina ci sono due offerte, e 100 studenti del MIT hanno scelto così. Puoi aggiungere una sola offerta: solo carta, allo stesso prezzo di carta + web. Nessuno la comprerà.`,
+  cols:[`Solo web<br>59 $`,`Solo carta<br>125 $`,`Carta + web<br>125 $`],
+  st:[[`Due offerte`,[68,0,32]],[`Aggiungi «solo carta»`,[16,0,84]]],
+  ask:`Adesso 32 clienti su 100 prendono carta + web. Con l'offerta inutile in vetrina, quanti saranno?`,
+  ans:84,max:100,goal:1,mis:`Cambia la vetrina e guarda la folla.`,
+  tell:`L'offerta che nessuno voleva ha spostato 52 clienti. Attenzione però: qui si confrontavano numeri su un foglio. Con prodotti veri da toccare e assaggiare, in 19 studi di altri ricercatori l'esca non ha mai funzionato.`},
+ gratis:{
+  one:`Zero non è solo un prezzo più basso: sembra senza rischi, e il conto non lo facciamo più.`,
+  set:`Vendi buoni Amazon da 10 $ e da 20 $. Quello grande deve costare sempre 7 $ in più: la differenza non la puoi toccare, puoi solo abbassare tutti e due i prezzi.`,
+  cols:[`Buono da 10 $`,`Buono da 20 $`],
+  st:[[`5 $ e 12 $`,[29,71]],[`1 $ e 8 $`,[36,64]],[`Gratis e 7 $`,[100,0]]],
+  ask:`Adesso 29 clienti su 100 scelgono il buono piccolo. Con il cartellino giusto, quanti ne porti al massimo in quella fila?`,
+  ans:100,max:100,goal:2,mis:`Riempi la fila del buono da 10 $. Quale cartellino metti?`,
+  tell:`Da 5 a 1 $ si sono spostati in 7. Da 1 $ a zero, tutti gli altri. Eppure il buono grande lasciava sempre 3 $ in più in tasca.`},
+ biglietti:{
+  one:`Quando una cosa è tua, il suo prezzo non lo decide più quanto vale, ma quanto ti pesa perderla.`,
+  set:`Alla Duke University la finale di basket è esaurita e i biglietti si estraggono a sorte. Tu vuoi far incontrare 50 studenti senza biglietto (verdi) e 50 che l'hanno vinto (rosa). Metà dei primi pagherebbe 150 $ o più.`,
+  cols:[`Compro!`,`Troppo caro`,`Vendo!`,`Troppo poco`],pair:1,
+  st:[[`150 $`,[25,25,3,47]],[`500 $`,[8,42,13,37]],[`1.500 $`,[2,48,25,25]],[`Quel prezzo non esiste`,[8,42,13,37]]],
+  ask:`E chi il biglietto l'ha vinto? Quale prezzo convince metà di loro a venderlo?`,
+  ans:1500,max:4000,step:50,money:1,goal:3,mis:`Trova il prezzo che accontenta almeno metà dei verdi e metà dei rosa. Se pensi che non ci sia, dillo.`,
+  tell:`Niente affari: la mediana di chi vendeva era 1.500 $, dieci volte quella di chi comprava. Stesso biglietto, stessa partita. Di vero qui ci sono le due mediane, 150 e 1.500 $; gli altri clienti sono una simulazione.`},
+ officina:{
+  one:`La fatica ci affeziona: quello che abbiamo finito con le nostre mani ci sembra valere di più.`,
+  set:`Hai un tavolo pieno di origami storti, piegati da principianti. Chi passa di lì offre in media 5 centesimi: per loro è carta stropicciata. Ogni moneta vale 1 centesimo.`,
+  cols:[`Offerta media, in centesimi`],coin:1,
+  st:[[`Vendili a chi passa`,[5]],[`Vendili a chi li ha piegati`,[23]],[`Vendi origami di esperti`,[27]]],
+  ask:`Quanti centesimi offriva, in media, chi l'origami storto l'aveva piegato da sé?`,
+  ans:23,max:60,goal:1,mis:`Incassa più di 20 centesimi l'uno, ma con gli origami storti.`,
+  tell:`Quasi cinque volte tanto, e poco meno dei 27 centesimi offerti per gli origami degli esperti. Norton, Mochon e Ariely, 2012. Se però il lavoro restava a metà, l'effetto spariva.`},
+ asta:{
+  one:`Quando non sai quanto vale una cosa, la mente parte dal primo numero che trova. Anche se non c'entra niente.`,
+  set:`Metti all'asta una tastiera senza fili fra studenti del MIT. Prima ognuno scrive le ultime due cifre del suo codice di previdenza sociale: un numero a caso. Ogni moneta vale 1 $.`,
+  cols:[`Offerta media per la tastiera, in dollari`],coin:1,
+  st:[[`Cifre 00–19`,[16]],[`20–39`,[27]],[`40–59`,[29]],[`60–79`,[35]],[`80–99`,[56]]],
+  ask:`Chi aveva cifre fra 00 e 19 offriva in media 16 $. E chi le aveva fra 80 e 99?`,
+  ans:56,max:100,goal:4,mis:`Puoi far entrare un solo gruppo. Chi inviti, per incassare di più?`,
+  tell:`Tre volte e mezzo di più, per colpa di due cifre a caso. Ariely, Loewenstein e Prelec, 2003. Ma non prenderlo per una legge: nel 2012 Fudenberg, Levine e Maniadis hanno rifatto la prova con oggetti comuni e hanno trovato un effetto molto debole.`},
+ galleria:{
+  one:`Un prezzo alto crea un'aspettativa, e l'aspettativa cambia quello che proviamo.`,
+  set:`Ora gestisci la farmacia. La pillola è finta: dentro non c'è nessun medicinale. I volontari la prendono e poi dicono se una piccola scossa fa meno male. Tu puoi cambiare solo il prezzo scritto sul foglietto.`,
+  cols:[`Fa meno male`,`Fa male uguale, o di più`],
+  st:[[`10 centesimi`,[61,39]],[`2,50 $`,[85,15]]],
+  ask:`Con la pillola da 10 centesimi, 61 su 100 sentono meno dolore. Quanti saranno con quella da 2,50 $?`,
+  ans:85,max:100,goal:1,mis:`Cambia il prezzo e guarda chi sta meglio.`,
+  tell:`La pillola era la stessa, e non conteneva niente. Waber, Shiv, Carmon e Ariely, 2008: 82 volontari, un solo studio. È un indizio, non una legge.`}};
+const usd=n=>fmt(n)+' $';
+const val=(q,n)=>q.money?usd(n):fmt(n);
+const coins=k=>{const s=S.shop[k];return s?.ok?betCoins(k,s.bet)+(s.tries===1?20:10):0};
+// 30 monete se indovini, zero se sbagli di oltre il 40% della scala
+const betCoins=(k,v)=>Math.round(30*Math.max(0,1-Math.abs(v-SHOP[k].ans)/(SHOP[k].max*.4)));
+let relay=()=>{};
+addEventListener('resize',()=>relay());
+function shop(k){
+ const q=SHOP[k],s=S.shop[k]||(S.shop[k]={tries:0}),host=$(`#${k}-shop`),n=q.cols.length;
+ host.innerHTML=`<h2>Adesso il negozio è tuo</h2><p>${q.set}</p>
+ <div class="board" style="--n:${n}">${q.cols.map(c=>`<div class="col"><b>0</b><span>${c}</span></div>`).join('')}<div class="crowd" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${q.coin?'coin':'cl'}${q.pair?(i<50?' gv':' rv'):' k'+i%4}" style="--d:${(i*37%100)*6}ms"></i>`).join('')}</div></div>
+ <p class="sr" aria-live="polite" id="${k}-say"></p><div id="${k}-play"></div>`;
+ const tok=[...host.querySelectorAll('.crowd i')],board=host.querySelector('.crowd'),num=[...host.querySelectorAll('.col b')],at=tok.map(()=>-1);
+ const lay=()=>{
+  const W=board.clientWidth/n,H=board.clientHeight,cnt=num.map(()=>0),most=q.coin?60:q.pair?50:100;
+  if(!W)return;
+  // i clienti sono grandi quanto si può, purché la fila più lunga ci stia
+  let z=2.3,w,h,per;
+  do{z-=.1;w=(q.coin?22:12)*z;h=(q.coin?22:21)*z;per=Math.max(1,Math.floor((W-10)/w))}while(z>.6&&per*Math.floor(H/h)<most);
+  tok.forEach((t,i)=>{
+   const c=at[i];
+   if(c<0){t.style.opacity=0;t.style.transform=`translate(${W*n/2}px,${H}px)`;return}
+   const j=cnt[c]++;t.style.opacity=1;
+   t.style.transform=`translate(${c*W+(W-per*w)/2+j%per*w}px,${H-h*(1+Math.floor(j/per))}px) scale(${z})`;
+  });
+ };
+ relay=lay;
+ const put=i=>{
+  const want=q.st[i][1].slice(),free=[];
+  at.forEach((c,t)=>{if(c>=0&&want[c]>0)want[c]--;else free.push(t)});
+  free.forEach(t=>{const c=want.findIndex((x,c)=>x>0&&(!q.pair||(c>>1)===(t<50?0:1)));at[t]=c;if(c>=0)want[c]--});
+  lay();num.forEach((b,c)=>b.textContent=q.st[i][1][c]);
+  $(`#${k}-say`).textContent=q.st[i][0].replace(/<[^>]+>/g,' ')+': '+q.cols.map((c,j)=>c.replace(/<[^>]+>/g,' ')+' '+q.st[i][1][j]).join(', ');
+ };
+ const play=$(`#${k}-play`);
+ const result=()=>{
+  const b=betCoins(k,s.bet),m=s.tries===1?20:10;
+  return `<div class="win"><p><b class="plus">+${b+m}</b> monete. Avevi puntato <b>${val(q,s.bet)}</b>, la risposta è <b>${val(q,q.ans)}</b>${b===30?': centro perfetto!':'.'}</p><p>${q.tell}</p></div>`;
+ };
+ const ctrl=(on)=>{
+  play.innerHTML=`<p class="q">${q.mis}</p><div class="signs" role="group">${q.st.map((x,i)=>`<button class="btn alt" aria-pressed="${i===on}" data-i="${i}">${x[0]}</button>`).join('')}</div><div id="${k}-win">${s.ok?result():''}</div>`;
+  play.querySelectorAll('[data-i]').forEach(b=>b.onclick=async()=>{
+   const i=+b.dataset.i;put(i);
+   play.querySelectorAll('[data-i]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+   if(s.ok||i===0&&!q.pair&&!q.coin)return;
+   s.tries++;
+   const w=$(`#${k}-win`);
+   if(i!==q.goal){w.innerHTML=`<p class="msg">Non basta. Prova un altro cartello.</p>`;save();return}
+   s.ok=1;save();nav();w.innerHTML='';await wait(1500);
+   if(!w.isConnected)return;
+   w.innerHTML=result();cta(k);
+  });
+ };
+ if(s.bet==null){
+  const step=q.step||1,mid=Math.round(q.max/2/step)*step;
+  play.innerHTML=`<form class="bet"><label class="q" for="${k}-r">${q.ask}</label><div class="row"><input type="range" id="${k}-r" min="0" max="${q.max}" step="${step}" value="${mid}"><output for="${k}-r">${val(q,mid)}</output><button class="btn">Scommetti</button></div></form>`;
+  const r=$(`#${k}-r`),o=play.querySelector('output');
+  r.oninput=()=>{o.textContent=val(q,+r.value)};
+  play.firstChild.onsubmit=e=>{e.preventDefault();s.bet=+r.value;save();ctrl(0);play.querySelector('[data-i]').focus({preventScroll:true})};
+ }else ctrl(s.ok?q.goal:0);
+ requestAnimationFrame(()=>{lay();requestAnimationFrame(()=>put(s.ok?q.goal:0))});
+ cta(k);
 }
 
 /* ---------- 1. ELETTRONICA (effetto esca) ---------- */
 const IC={
  cu:'<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 40 V32 a20 20 0 0 1 40 0 V40" fill="none" stroke="currentColor" stroke-width="5"/><rect x="7" y="36" width="13" height="20" rx="5"/><rect x="44" y="36" width="13" height="20" rx="5"/></svg>',
- ca:'<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 32 H44 L40 58 H24 Z"/><path d="M22 28 L26 8 H38 L42 28 Z"/><rect x="17" y="27" width="30" height="5"/><path d="M44 36 q11 2 6 13" fill="none" stroke="currentColor" stroke-width="4"/></svg>',
  mo:'<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="50" r="7"/><circle cx="51" cy="50" r="7"/><path d="M13 50 H46 L40 12 H31" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 const PR={
  cu:{t:'Le cuffie',at:'Qualità del suono',u:'/10',max:10,o:{P:['Aria Pro',9,120],B:['Aria',6,60],dP:['Aria Plus',8,130],dB:['Aria Lite',5,70]}},
- ca:{t:'La caffettiera elettrica',at:'Voto dei clienti',u:'/10',max:10,o:{P:['Gran Crema',9,120],B:['Crema',6,60]}},
  mo:{t:'Il monopattino',at:'Autonomia',u:' km',max:27,o:{P:['Saetta 27',27,480],B:['Saetta 18',18,240],dP:['Saetta 24',24,520],dB:['Saetta 15',15,280]}}};
 const pname=(c,x)=>PR[c].o[x][0];
 const prodBtn=(c,x)=>{const [n,q,pr]=PR[c].o[x];return `<span class="prod"><b class="pn">${n}</b><b class="pp">${pr} €</b><span class="mt" aria-hidden="true"><i style="--w:${q/PR[c].max*100}%"></i></span><span class="pa">${PR[c].at}: <b>${q}${PR[c].u}</b></span></span>`};
 const shelf=c=>tag('Elettronica',PR[c].t,IC[c]);
 FL.esca={
- init(){const d=Math.random()<.5,cu=d?'P':'B',mo=d?'B':'P';return {cu,mo,ord:{cu:shuffle(['P','B','d'+cu]),ca:shuffle(['P','B']),mo:shuffle(['P','B','d'+mo])}}},
+ init(){const d=Math.random()<.5,cu=d?'P':'B',mo=d?'B':'P';return {cu,mo,ord:{cu:shuffle(['P','B','d'+cu]),mo:shuffle(['P','B','d'+mo])}}},
  steps:[
   p=>({stage:shelf('cu'),say:'Ti do il benvenuto al primo piano! Ti servono delle cuffie nuove: eccone tre modelli. Scegli quelle che compreresti davvero.',ask:{t:'opts',o:p.cfg.ord.cu.map(x=>[x,prodBtn('cu',x)])},key:'cu'}),
-  p=>({stage:shelf('ca'),say:'Ottima scelta! Già che ci sei, una caffettiera elettrica. Di queste ne ho solo due.',ask:{t:'opts',o:p.cfg.ord.ca.map(x=>[x,prodBtn('ca',x)])},key:'ca'}),
   p=>({stage:shelf('mo'),say:'Ultimo acquisto del piano: un monopattino per andare a scuola o al lavoro. Quale prendi?',ask:{t:'opts',o:p.cfg.ord.mo.map(x=>[x,prodBtn('mo',x)])},key:'mo'})],
  score:(a,cfg)=>a.cu===cfg.cu&&a.mo===cfg.mo,
  rev(a,cfg,c){
   const kind=x=>x==='P'?'il modello caro':x==='B'?'il modello economico':'l\'esca';
   const line=k=>{
-   if(k==='ca')return `Qui l'esca non c'era: senza aiuti hai scelto ${kind(a.ca)}.`;
    const t=cfg[k];
    return a[k]===t?`L'esca stava vicino a ${pname(k,t)}, ${kind(t)}, e tu hai preso proprio quello.`:a[k][0]==='d'?`Hai preso l'esca: costa più di ${pname(k,t)} ed è peggiore su tutto.`:`L'esca stava vicino a ${pname(k,t)}, ma tu hai scelto l'altro.`;
   };
   const list=k=>`<div class="cmp"><h4>${PR[k].t}</h4>${cfg.ord[k].map(x=>{const [n,q,pr]=PR[k].o[x];return `<div class="li${x===a[k]?' me':''}"><span>${n} · ${q}${PR[k].u} · ${pr} €</span>${x[0]==='d'?'<span class="pill c">esca</span>':''}${x===a[k]?'<span class="pill b">la tua scelta</span>':''}</div>`}).join('')}<p class="res">${line(k)}</p></div>`;
   const tookD=a.cu[0]==='d'||a.mo[0]==='d';
   return {
-   stage:tag('Il trucco','Un prodotto che nessuno doveva comprare'),
-   bye:'Grazie degli acquisti! Qui sotto rimetto le tue scelte in fila, con l\'esca bene in vista.',
    say:c?`Nelle cuffie ho messo l'esca vicino al modello ${cfg.cu==='P'?'caro':'economico'}, nel monopattino vicino a quello ${cfg.mo==='P'?'caro':'economico'}. Tu l'hai seguita tutte e due le volte: eppure in tutti e due i casi il modello caro costava il doppio e valeva circa una volta e mezza.`:tookD?'Hai comprato proprio l\'esca! Un prodotto messo lì per non essere scelto: costava di più ed era peggiore del suo vicino.':'Niente da fare: l\'esca stava una volta da una parte e una volta dall\'altra, ma tu hai scelto sempre con lo stesso criterio.',
-   mine:list('cu')+list('ca')+list('mo'),
+   mine:list('cu')+list('mo'),
    how:`<p>Scegliere tra le cuffie Aria e le Aria Pro è difficile: suono contro prezzo, due cose che non si confrontano bene. Ma se accanto alle Pro metto le Plus, un po' peggiori e un po' più care, il confronto facile arriva da solo: le Pro battono le Plus su tutto. La mente si prende quella piccola vittoria sicura e sceglie il vincitore. Le Plus non sono lì per essere vendute: sono lì per far sembrare un affare le Pro. Si chiama <b>effetto esca</b>, o effetto di attrazione. Chi vende non ha bisogno di convincerti: gli basta aggiungere un'opzione che nessuno vuole.</p>`,
    studies:study('La prima esca','Joel Huber, John Payne e Christopher Puto, 1982. Aggiungere un\'opzione chiaramente peggiore di un\'altra, ma solo di quella, faceva crescere le scelte proprio per l\'opzione vicina: un risultato che contraddiceva le teorie classiche della scelta.')+
     study('L\'abbonamento all\'Economist','Ariely lo racconta in <i>Prevedibilmente irrazionale</i> (2008), con 100 studenti del MIT. Solo web 59 $, solo carta 125 $, carta e web 125 $. Quanti scelgono il solo web, con e senza l\'esca «solo carta», che non sceglieva nessuno?',bars([['con l\'esca',16,'hi'],['senza l\'esca',68,'lo']],100,'%')+'<p style="margin-top:8px">Con l\'esca, l\'84% prendeva carta e web; senza, solo il 32%.</p>')+
@@ -496,8 +645,6 @@ FL.gratis={
    :'Hai cambiato scelta, ma non verso il gratis: qui l\'effetto non si vede.';
   const sp={paga:'Hai pagato la spedizione: conti alla mano, era la spesa più bassa.',calze:'Per non pagare 4 € di spedizione ne hai spesi 5 in calzini. Se ti servivano, nessun problema. Se no, il «gratis» ti è costato 1 € e un cassetto più pieno.',no:'Hai rinunciato all\'ordine: forse quella spesa non serviva davvero.'}[a.sp];
   return {
-   stage:tag('Il trucco','Zero non è un prezzo come gli altri'),
-   bye:'Che bei regali! Qui sotto metto i due buoni uno accanto all\'altro, con i conti fatti.',
    say:c?'Ah, la parola magica! Finché il buono piccolo costava 1 €, hai fatto il conto e preso quello grande. Appena è diventato gratis, il conto è sparito: eppure la differenza era sempre di 7 € per 10 € di buono in più.':'Niente da fare: hai trattato «gratis» come un prezzo qualsiasi. Clienti così sono rari come una gazza bianca!',
    mine:`<div class="pairs"><div class="pair"><div class="cd"><b class="h">Libreria</b>10 € a 1 €: ti restano 9 €<br>20 € a 8 €: ti restano 12 €<br>Tu: <b>${lab(a.b1,'a')}</b></div><span class="eq" aria-label="confronta">↔</span><div class="cd"><b class="h">Cinema</b>10 € gratis: ti restano 10 €<br>20 € a 7 €: ti restano 13 €<br>Tu: <b>${lab(a.b2,'b')}</b></div><p class="res"><span class="pill ${c?'c':'r'}">${c?'Il gratis ha vinto':'Coerente'}</span> ${res}</p></div></div><div class="cmp"><h4>La spedizione</h4><p class="res" style="margin:0">${sp}</p></div>`,
    how:`<p>Di solito, davanti a un prezzo, la mente fa un piccolo conto: quanto ottengo, quanto pago. Ma <b>zero</b> non viene trattato come un prezzo più basso degli altri: viene trattato come un'altra cosa. Una cosa gratis sembra senza rischi, senza niente da perdere, e quella sensazione piacevole prende il posto del conto. Così rinunci a un affare migliore pur di avere qualcosa a costo zero. È il <b>potere del gratis</b>: un centesimo in meno non conta quasi niente, finché quel centesimo non è l'ultimo.</p>`,
@@ -516,16 +663,13 @@ const envs=[1,2,3,4].map(i=>[i,`${ENV} Busta ${i}`]);
 const sellTxt=v=>v==='mai'?'a nessun prezzo':eur(v);
 FL.biglietti={
  steps:[
-  ()=>({stage:ticket('Prima data','ESAURITO'),say:'Terzo piano, Biglietteria! Il concerto delle Lucciole Elettriche è esaurito da mesi, ma tra i clienti estraiamo gli ultimi biglietti. Pesca una busta!',ask:{t:'opts',cls:'envs',o:envs},key:'e1'}),
-  p=>({stage:tag(`Busta ${p.a.e1}`,'Vuota!'),say:'Che sfortuna, la tua busta è vuota. Però uno dei vincitori vuole vendere il suo biglietto per la prima data.',q:'Quanto pagheresti, al massimo, per comprare il suo biglietto?',ask:{t:'num',label:'Il massimo che pagherei'},key:'buy'}),
+  p=>({stage:tag('La tua busta','Vuota!'),say:'Terzo piano, Biglietteria! Il concerto delle Lucciole Elettriche è esaurito: estraiamo gli ultimi biglietti tra i clienti, ma la tua busta è vuota. Uno dei vincitori però vuole vendere il suo biglietto per la prima data.',q:'Quanto pagheresti, al massimo, per comprare il suo biglietto?',ask:{t:'num',label:'Il massimo che pagherei'},key:'buy'}),
   ()=>({stage:ticket('Seconda data','NUOVA DATA',1),say:'Notizia fresca: le Lucciole hanno aggiunto una seconda data. Stesso palazzetto, stessi posti, stesso prezzo ufficiale. Nuova estrazione: pesca un\'altra busta!',ask:{t:'opts',cls:'envs',o:envs},key:'e2'}),
   ()=>({stage:ticket('Seconda data','TUO!',1),say:'Hai vinto! Il biglietto è tuo. Ma ecco un fan disperato che non è stato estratto: vuole comprartelo.',q:'Qual è il prezzo più basso a cui glielo venderesti?',ask:{t:'num',label:'Il minimo che chiederei',alt:['mai','Non lo venderei a nessun prezzo']},key:'sell'})],
  score:a=>a.sell==='mai'||(a.sell>=a.buy*1.5&&a.sell-a.buy>=10),
  rev(a,cfg,c){
   const r=a.sell!=='mai'&&a.buy>0?a.sell/a.buy:0;
   return {
-   stage:`<div class="arts">${ticket('Prima data','DA COMPRARE')}${ticket('Seconda data','DA VENDERE',1)}</div>`,
-   bye:'Che serata! Qui sotto metto le tue due cifre una accanto all\'altra.',
    say:c?(a.sell==='mai'?`Quando il biglietto era di un altro, valeva per te ${eur(a.buy)}. Appena è diventato tuo, non lo vendevi a nessun prezzo! Eppure era lo stesso concerto, negli stessi posti.`:`Quando il biglietto era di un altro, per te valeva ${eur(a.buy)}. Appena è diventato tuo, ne volevi ${eur(a.sell)}${r?`: ${fmt(Math.round(r*10)/10)} volte tanto`:''}. Stesso concerto, stessi posti.`):'Hai dato al biglietto più o meno lo stesso valore, tuo o non tuo. Complimenti: ci riescono in pochi!',
    big:`<div class="big2"><div class="lo">Per comprarlo offrivi<b>${eur(a.buy)}</b></div><div class="hi">Per venderlo chiedevi<b>${sellTxt(a.sell)}</b></div></div>`,
    mine:`<div class="pairs"><div class="pair"><div class="cd"><b class="h">Prima data</b>Il biglietto era di un altro.<br>Tu offrivi al massimo: <b>${eur(a.buy)}</b></div><span class="eq" aria-label="confronta">↔</span><div class="cd"><b class="h">Seconda data</b>Il biglietto era tuo.<br>${a.sell==='mai'?'Tu: <b>non lo vendevi a nessun prezzo</b>':`Tu chiedevi almeno: <b>${eur(a.sell)}</b>`}</div><p class="res"><span class="pill ${c?'c':'r'}">${c?'Il possesso ha pesato':'Coerente'}</span> Le due date erano identiche: stesso palazzetto, stessi posti, stesso prezzo ufficiale. L'unica differenza era di chi fosse il biglietto.</p></div></div>`,
@@ -538,53 +682,85 @@ FL.biglietti={
    defend:'Prima di fissare il prezzo di una cosa tua, chiediti: <b>se non ce l\'avessi, quanto pagherei per averla?</b>'};
  }};
 
-/* ---------- 4. SPORTELLO FAVORI (norme sociali e di mercato) ---------- */
-const SC=[['1','Di sicuro no'],['2','Probabilmente no'],['3','Forse'],['4','Probabilmente sì'],['5','Di sicuro sì']];
-const scl=v=>SC[v-1][1].toLowerCase();
-FL.favori={
+/* ---------- 4. OFFICINA (effetto IKEA) ---------- */
+// la lampada: cinque pezzi dal basso in alto, ognuno spostato di quanto hai sbagliato a lasciarlo
+const PZ=[
+ '<rect x="-48" y="250" width="96" height="18" rx="7" fill="var(--c2)"/>',
+ '<rect x="-7" y="196" width="14" height="56" fill="#d9a441"/>',
+ '<rect x="-7" y="142" width="14" height="56" fill="#9c6f1f"/>',
+ '<path d="M-30 74H30L54 144H-54Z" fill="var(--c1)"/><path d="M-30 74H30" stroke="#fff6" stroke-width="5"/>',
+ '<circle cy="62" r="13" fill="#d9a441"/>'];
+const lampG=(o,mv)=>o.map((x,i)=>`<g transform="translate(${130+x} 0) rotate(${x/8} 0 ${[259,224,170,110,62][i]})">${PZ[i]}</g>`).join('')+(mv==null?'':`<g id="mv" transform="translate(${130+(o.at(-1)||0)} 0)">${PZ[mv]}</g>`);
+const lamp=(o,who,mir)=>`<figure class="art pop">${`<svg class="lamp${mir?' alt':''}" viewBox="0 0 260 290" role="img" aria-label="Una lampada da tavolo montata un po' storta"><path d="M20 270H240" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g${mir?' transform="translate(260 0) scale(-1 1)"':''}>${lampG(o)}</g></svg>`}<figcaption>${who}</figcaption></figure>`;
+BUILD.officina=(k,st)=>{
+ const o=[],stage=$(`#${k}-stage`),card=$(`#${k}-card`),names=['la base','il primo tubo','il secondo tubo','il paralume','il pomello'];
+ let x=0,id;
+ stage.innerHTML='<svg class="lamp" viewBox="0 0 260 290" aria-hidden="true"><path d="M20 270H240" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><g id="lg"></g></svg>';
+ card.innerHTML=gz(st.say)+`<p class="q" id="lq" aria-live="polite"></p><div class="cta"><button class="btn" id="drop">Lascia!</button></div>`;
+ const next=()=>{$('#lg').innerHTML=lampG(o,o.length);$('#lq').textContent=`${o.length+1}/5: ${names[o.length]}`};
+ next();
+ const t0=performance.now();
+ const tick=t=>{
+  const mv=$('#mv');if(!mv)return;
+  const s=(t-t0)/1000*(2+o.length*.5);
+  // con "riduci movimento" il pezzo salta piano fra cinque posizioni invece di scorrere
+  const i=o.length,z=RM.matches?[-.9,-.4,0,.4,.9][Math.floor((t-t0)/900)%5]:Math.sin(s);
+  x=(o[i-1]||0)+z*[40,40,14,36,28][i]; // ogni pezzo scorre sopra quello sotto: storto sì, staccato no
+  mv.setAttribute('transform',`translate(${130+x} 0)`);
+  id=requestAnimationFrame(tick);
+ };
+ id=requestAnimationFrame(tick);
+ $('#drop').onclick=async()=>{
+  o.push(Math.round(x));
+  if(o.length<5)return next();
+  cancelAnimationFrame(id);$('#drop').disabled=true;$('#lg').innerHTML=lampG(o);$('#lq').textContent=`Finita! Un capolavoro.`;
+  await wait(900);if($('#drop')?.isConnected)answer(k,st.key,o);
+ };
+ $('#drop').focus({preventScroll:true});
+};
+FL.officina={
  steps:[
-  ()=>({stage:tag('Bacheca del palazzo','Serve una mano col divano'),say:'Quarto piano, Sportello Favori! Qui si parla di vicini di casa. Rispondi d\'istinto.',q:'Lina, la vicina del secondo piano, ti chiede un favore: sabato mattina la aiuti a portare un divano su per le scale, fino al terzo piano. Ci vai?',ask:{t:'opts',o:SC},key:'r1'}),
-  ()=>({stage:tag('Asilo Girotondo','Nuova regola per i ritardi'),say:'Ora una previsione. Non è un trabocchetto, parola di Gazza.',q:'Un asilo è stufo dei genitori che arrivano tardi a riprendere i bambini. Introduce una piccola multa per chi arriva con più di 10 minuti di ritardo. Dopo qualche settimana, i ritardi…',ask:{t:'opts',o:[['giu','…calano'],['ugu','…restano più o meno uguali'],['su','…aumentano']]},key:'pr'}),
-  ()=>({stage:tag('Bacheca del palazzo','Cercasi aiuto, pago 5 €'),say:'Ultima domanda dello sportello.',q:'Bruno, il vicino del quarto piano, ti offre 5 € se sabato mattina lo aiuti a portare un divano su per le scale, fino al terzo piano. Ci vai?',ask:{t:'opts',o:SC},key:'r3'})],
- score:a=>+a.r1>+a.r3,
+  ()=>({stage:'',say:`Quarto piano, l'Officina! Qui le lampade te le monti da te. Fermi ogni pezzo quando ti sembra al centro: pronti?`,ask:{t:'build'},key:'o'}),
+  p=>({stage:lamp(p.a.o,`Montata da te`),say:`Guarda che roba! Le lampade montate in fabbrica le vendo a 20 €.`,q:`Quanto pagheresti, al massimo, per portarti a casa la tua?`,ask:{t:'num',label:`Il massimo che pagherei`},key:'me'}),
+  ()=>({stage:tag(`Officina`,`Com'è andata?`),say:`Un parere per la bacheca.`,q:`Montarla da te com'è stato?`,ask:{t:'opts',o:[['si',`Divertente`],['no',`Una fatica`],['bo',`Niente di speciale`]]},key:'fa'}),
+  p=>({stage:lamp(p.a.o,`Montata da Bruno, cliente`,1),say:`Questa invece l'ha montata Bruno stamattina, ma non la vuole più.`,q:`Quanto pagheresti, al massimo, per la lampada di Bruno?`,ask:{t:'num',label:`Il massimo che pagherei`},key:'br'})],
+ score:a=>a.me>=a.br*1.2&&a.me-a.br>=1,
  rev(a,cfg,c){
-  const pr={giu:'Hai previsto che i ritardi calassero: lo pensano quasi tutti. Invece sono aumentati.',ugu:'Hai previsto che restassero uguali. Invece sono aumentati.',su:'Hai previsto che aumentassero: proprio così! È una previsione rara.'}[a.pr];
   return {
-   stage:tag('Il trucco','5 € trasformano un favore in un lavoretto'),
-   bye:'Che vicinato! O forse no. Guardiamo le due risposte insieme.',
-   say:c?`Per Lina, gratis, la tua risposta era «${scl(a.r1)}». Per Bruno, che ti pagava 5 €, «${scl(a.r3)}». Ti ho offerto dei soldi e hai avuto meno voglia di aiutare!`:+a.r1<+a.r3?`Per Lina, gratis, «${scl(a.r1)}»; per Bruno, con 5 €, «${scl(a.r3)}». I soldi ti hanno convinto: per te era un lavoretto fin dall'inizio.`:'Gratis o pagato, la tua risposta è rimasta la stessa: i 5 € non hanno cambiato il tuo modo di vedere il favore.',
-   mine:`<div class="pairs"><div class="pair"><div class="cd"><b class="h">Lina</b>Un favore, gratis.<br>Tu: <b>${scl(a.r1)}</b></div><span class="eq" aria-label="confronta">↔</span><div class="cd"><b class="h">Bruno</b>Lo stesso aiuto, per 5 €.<br>Tu: <b>${scl(a.r3)}</b></div><p class="res"><span class="pill ${c?'c':'r'}">${c?'I soldi hanno raffreddato':'Coerente'}</span> Stesso divano, stesse scale, stessa mattina. Cambiava solo la ricompensa.</p></div></div><div class="cmp"><h4>L'asilo</h4><p class="res" style="margin:0">${pr}</p></div>`,
-   how:`<p>Viviamo in due mondi. Nel mondo delle <b>norme sociali</b> ci si aiuta per amicizia, per gentilezza, perché «tra vicini si fa così». Nel mondo delle <b>norme di mercato</b> tutto ha un prezzo: stipendio, tariffa, resto. I 5 € di Bruno ti spostano dal primo mondo al secondo. E nel secondo mondo una mattina di fatica per 5 € è una paga ridicola: meglio restare a casa. Gratis, invece, era un bel gesto.</p><p>All'asilo è successa la stessa cosa al contrario. Prima i genitori si sentivano in colpa a far aspettare le maestre. Con la multa, il ritardo è diventato un servizio a pagamento: «pago e arrivo quando posso». E quando la multa è stata tolta, i ritardi non sono tornati come prima: una volta rotte, le norme sociali non si aggiustano facilmente.</p>`,
-   studies:study('La multa all\'asilo','Uri Gneezy e Aldo Rustichini, 2000. In 10 asili di Haifa, in Israele, contarono per settimane i genitori in ritardo. Poi in 6 asili introdussero una piccola multa. I ritardi aumentarono, e non diminuirono quando la multa fu tolta. Negli altri 4, senza multa, non cambiò niente.')+
-    study('Soldi o favore?','James Heyman e Dan Ariely, 2004. Le persone facevano un compito noioso al computer: alcune per un favore, altre per pochi soldi, altre per una paga discreta. Chi lo faceva per favore si impegnava più di chi riceveva pochi soldi.')+
-    study('Uno studio messo in dubbio','Sullo studio di Heyman e Ariely la rivista ha pubblicato nel 2021 un avviso di dubbio: diversi conti statistici non tornavano, e i dati originali non sono stati ritrovati. Per questo non riportiamo i suoi numeri. Repliche successive hanno confermato solo una parte delle conclusioni.','',1),
-   where:'Il collega a cui offri soldi per un favore e che si offende. Il regalo che non ha il cartellino del prezzo, apposta. I volontari che lavorano gratis con entusiasmo, ma per un piccolo rimborso farebbero storie. Le aziende che parlano di «famiglia» finché non arriva la busta paga.',
-   note:'In questo piano la stessa persona risponde a due vicini diversi, e i due casi non sono perfettamente uguali: c\'è chi va volentieri da Lina e non da Bruno. Negli esperimenti si usano gruppi diversi di persone, scelti a caso.',
-   defend:'Prima di pagare un favore, chiediti: <b>sto ringraziando o sto mettendo un prezzo?</b> E se ti offrono pochi soldi per qualcosa che faresti gratis, puoi rispondere: «lo faccio volentieri, come favore».'};
+   say:c?`Quella di Bruno era la tua lampada! Stessi pezzi, storti allo stesso modo: l'ho solo girata allo specchio e cambiata di colore. Ma la tua valeva ${eur(a.me)} e la sua ${eur(a.br)}.`:`Quella di Bruno era la tua lampada, girata allo specchio e cambiata di colore. Tu non hai dato un premio alla tua: ${eur(a.me)} contro ${eur(a.br)}.`,
+   pic:`<div class="arts">${lamp(a.o,`La tua: <b>${eur(a.me)}</b>`)}${lamp(a.o,`Di Bruno: <b>${eur(a.br)}</b>`,1)}</div>`,mine:'',
+   how:`<p>Quando finisci qualcosa con le tue mani, dentro ci metti tempo, attenzione e un po' di orgoglio. Chi guarda vede solo l'oggetto, tu vedi anche il lavoro. È l'<b>effetto IKEA</b>: i mobili da montare non costano solo meno a chi li vende, a volte piacono di più a chi li compra.</p>`,
+   studies:study(`Gli origami storti`,`Michael Norton, Daniel Mochon e Dan Ariely, 2012. Chi aveva piegato una rana o una gru offriva in media 23 centesimi per tenersela; gli altri, per le stesse, 5. Gli origami di esperti ne valevano 27.`)+
+    study(`Le scatole IKEA`,`Nello stesso articolo: chi montava una scatola offriva 78 centesimi, chi la trovava già montata 48. Ma quando il lavoro veniva fermato a metà, l'offerta crollava: serve finire.`)+
+    study(`E nelle repliche?`,`Marko Sarstedt, Doreen Neubert e Kati Barth, 2017, l'hanno riprovato con un altro lavoretto, i braccialetti di elastici, e l'effetto c'era ancora.`),
+   where:`Le scarpe da personalizzare online, la pizza «fatta da te», i preparati per torte, i mobili da montare. E i progetti a cui hai lavorato tanto: anche le idee nostre ci sembrano migliori di quelle degli altri.`,
+   note:`Qui la tua lampada la valutavi sempre per prima, e il colore era diverso: una piccola differenza può dipendere anche da questo. Negli esperimenti i due gruppi sono persone diverse.`,
+   defend:`Davanti a una cosa fatta da te: <b>se l'avesse fatta un altro, quanto la pagherei?</b>`};
  }};
 
-/* ---------- 5. SCADENZE (oggi contro domani) ---------- */
-const cal=()=>`<div data-impeccable-ignore="nested-cards" class="cal pop" role="img" aria-label="Un calendario di 12 settimane, con la consegna finale alla dodicesima"><b>Le prossime 12 settimane</b>${Array.from({length:12},(_,i)=>`<span${i===11?' class="end"':''}>${i+1}</span>`).join('')}</div>`;
-FL.scadenze={
+/* ---------- 5. ASTA (ancoraggio) ---------- */
+const scatola=(v,n)=>`<div class="lot pop"><svg viewBox="0 0 200 150" aria-hidden="true"><path d="M20 50H180V140H20Z" fill="${v?'#1f6b5b':'#c8436a'}"/><path d="M12 34H188V56H12Z" fill="${v?'#2f8b77':'#e0678a'}"/><path d="M90 34H110V140H90Z" fill="#d9a441"/><path d="M100 34Q60 -4 62 24T100 34Q140 -4 138 24T100 34Z" fill="#d9a441"/><text x="54" y="112" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="44" fill="#fffaf0">?</text><text x="146" y="112" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="44" fill="#fffaf0">?</text></svg>${n==null?'':`<p class="nm"><span>Il tuo numerino</span><b>${n}</b></p>`}</div>`;
+const BX=[`la scatola rosa`,`la scatola verde`];
+const lot=(i,first)=>p=>({stage:scatola(i,p.cfg.n[i]),say:first,q:`Il tuo numerino è ${p.cfg.n[i]}. Pagheresti ${eur(p.cfg.n[i])} per ${BX[i]}?`,ask:{t:'opts',o:[['si',`Sì`],['no','No']]},key:'y'+i});
+const bid=i=>p=>({stage:scatola(i,p.cfg.n[i]),say:`Segnato. Ora l'offerta vera: vince chi offre di più.`,q:`Quanto offri, al massimo, per ${BX[i]}?`,ask:{t:'num',label:`La mia offerta`},key:'m'+i});
+FL.asta={
+ init(){const h=82+Math.random()*16|0,l=7+Math.random()*12|0;return {n:Math.random()<.5?[h,l]:[l,h]}},
  steps:[
-  ()=>({stage:tag('Concorso a premi','Hai vinto!'),say:'Quinto piano, Ufficio Scadenze! Hai vinto il concorso del Magazzino. Scegli come ritirare il premio.',ask:{t:'opts',o:[['ora','<b>50 €</b> oggi'],['poi','<b>55 €</b> tra una settimana']]},key:'t1'}),
-  ()=>({stage:cal(),say:'Una domanda sul lavoro, o sulla scuola.',q:'Devi consegnare tre relazioni entro 12 settimane. Le scadenze le scegli tu, ma poi valgono: ogni giorno di ritardo su una scadenza ti costa un punto. Come le fissi?',ask:{t:'opts',o:[['fine','Tutte e tre alla dodicesima settimana'],['reg','Una ogni quattro settimane'],['mix','Due alla fine, una a metà strada']]},key:'dl'}),
-  ()=>({stage:tag('Concorso di fine anno','Hai vinto ancora!'),say:'Che fortuna, hai vinto anche il concorso di fine anno! Stesso premio, ma si ritira l\'anno prossimo.',ask:{t:'opts',o:[['ora','<b>50 €</b> tra 52 settimane'],['poi','<b>55 €</b> tra 53 settimane']]},key:'t2'})],
- score:a=>a.t1==='ora'&&a.t2==='poi',
+  lot(0,`Quinto piano, la Sala d'Aste! Nella scatola rosa ci sono dieci oggetti a sorpresa del nostro magazzino. Prima, il numerino: lo estraggo a caso.`),bid(0),
+  lot(1,`Secondo lotto: la scatola verde. Anche qui dieci oggetti a sorpresa, dallo stesso magazzino. E un numerino nuovo!`),bid(1)],
+ score(a,cfg){const h=cfg.n[0]>cfg.n[1]?0:1,H=a['m'+h],L=a['m'+(1-h)];return H>=L*1.2&&H-L>=2},
  rev(a,cfg,c){
-  const L={t1:{ora:'50 € oggi',poi:'55 € tra una settimana'},t2:{ora:'50 € tra 52 settimane',poi:'55 € tra 53 settimane'}};
-  const dl={fine:'Hai messo tutte le scadenze alla fine. Sulla carta è la scelta più furba: ti lascia la massima libertà. Ma solo se il «te» delle prossime settimane si mette a lavorare presto.',reg:'Hai distribuito le scadenze: così ti leghi le mani da solo, come Ulisse all\'albero della nave per non cedere alle sirene. È un modo di difendersi dalla voglia di rimandare.',mix:'Hai scelto una via di mezzo: una scadenza a metà strada per costringerti a cominciare, e un po\' di libertà alla fine.'}[a.dl];
+  const h=cfg.n[0]>cfg.n[1]?0:1,l=1-h,H=a['m'+h],L=a['m'+l];
   return {
-   stage:tag('Il trucco','Una settimana vale di più, se è adesso'),
-   bye:'Premi ritirati! Ecco le tue due scelte, una sopra l\'altra.',
-   say:c?'Oggi non volevi aspettare una settimana per 5 € in più. Tra un anno, invece, una settimana in più non ti pesava. Ma l\'attesa era la stessa, e anche il premio!':a.t1==='poi'&&a.t2==='ora'?'Hai fatto il contrario del solito: oggi hai aspettato, tra un anno no. È raro, e non è il trucco che cercavo.':'Hai scelto allo stesso modo oggi e tra un anno: per te una settimana è una settimana, quando che sia. Complimenti!',
-   mine:`<div class="pairs"><div class="pair"><div class="cd"><b class="h">Primo concorso</b>Aspettare una settimana, da oggi.<br>Tu: <b>${L.t1[a.t1]}</b></div><span class="eq" aria-label="confronta">↔</span><div class="cd"><b class="h">Secondo concorso</b>Aspettare una settimana, tra un anno.<br>Tu: <b>${L.t2[a.t2]}</b></div><p class="res"><span class="pill ${c?'c':'r'}">${c?'Il presente ha vinto':'Coerente'}</span> In tutti e due i casi aspettavi 7 giorni per 5 € in più.</p></div></div><div class="cmp"><h4>Le tue scadenze</h4><p class="res" style="margin:0">${dl}</p></div>`,
-   how:`<p>Quando decidiamo per il futuro, siamo pazienti e ragionevoli: tra un anno, una settimana in più non conta. Ma quando una delle due cose è <b>adesso</b>, l'adesso pesa molto di più. Per questo il «te» di oggi programma la dieta, lo studio e la palestra per lunedì, e il «te» di lunedì trova un ottimo motivo per rimandare. Gli economisti lo chiamano <b>preferenza per il presente</b>, ed è il motore della procrastinazione: il futuro è sempre il momento giusto per fare le cose difficili.</p><p>Un rimedio antico è legarsi le mani: scadenze intermedie, impegni presi davanti agli altri, soldi messi da parte prima di vederli. Ariely ha studiato proprio questo, ma il suo studio più famoso sull'argomento ha avuto una brutta fine: lo trovi qui accanto.</p>`,
-   studies:study('Frutta o cioccolato?','Daniel Read e Barbara van Leeuwen, 1998. In un\'azienda olandese chiesero alle persone di scegliere uno spuntino da ricevere la settimana dopo: la maggioranza sceglieva la frutta. Quando poi la settimana arrivava e si sceglieva per subito, molti passavano al dolce.')+
-    study('Soldi prima, soldi dopo','Kris Kirby e Richard Herrnstein, 1995. Davanti a una somma piccola presto e una più grande un po\' dopo, molte persone prendevano la piccola. Spostando tutte e due le date più avanti nel tempo, passavano alla grande: la stessa inversione di questo piano.')+
-    study('Le scadenze, uno studio ritirato','Dan Ariely e Klaus Wertenbroch, 2002, diceva che gli studenti con scadenze distribuite lavoravano meglio di chi aveva un\'unica scadenza finale. Nel 2026 una replica non ha ritrovato quel risultato, e i ricercatori di Data Colada hanno trovato segni di dati manomessi. A settembre 2026 la rivista lo ha ritirato, su richiesta dello stesso Wertenbroch. Per questo non lo usiamo come prova.','',1),
-   where:'«Comincio lunedì». Il pagamento a rate che sembra leggero oggi. Le offerte «compra ora, paghi tra tre mesi». Il risparmio per la pensione, che rimandiamo perché la pensione è lontana. Le notifiche del telefono che vincono sempre sui compiti.',
-   defend:'Quando rimandi, chiediti: <b>che cosa sceglierei, se tutto succedesse tra un anno?</b> Poi fissa le scadenze oggi, mettile per iscritto e dille a qualcuno.'};
+   say:c?`Le due scatole erano uguali: dieci oggetti a caso dallo stesso magazzino. Ma con il numerino ${cfg.n[h]} hai offerto ${eur(H)}, con il ${cfg.n[l]} solo ${eur(L)}. E il numerino non era a caso: l'avevo truccato io!`:`Ti ho dato un numerino alto (${cfg.n[h]}) e uno basso (${cfg.n[l]}), truccati apposta. Ma il numero alto non ti ha fatto offrire di più. Che ancora leggera!`,
+   mine:`<div class="big2"><div class="hi">Con il numerino ${cfg.n[h]}<b>${eur(H)}</b></div><div class="lo">Con il numerino ${cfg.n[l]}<b>${eur(L)}</b></div></div><p class="res">Dieci oggetti a sorpresa contro dieci oggetti a sorpresa: nessun motivo per offrire di più.</p>`,
+   how:`<p>Chiederti «pagheresti 90 €?» sembra innocuo: basta dire di no. Ma quel 90 resta lì, e quando cerchi la tua cifra parti da lui e scendi, invece di partire da zero e salire. È l'<b>ancoraggio</b>. Ariely e colleghi aggiungono un pezzo: una volta fissato il primo prezzo, anche i successivi gli vanno dietro, in modo coerente. Coerenti, sì, ma con un numero qualsiasi.</p>`,
+   studies:study(`Le ultime due cifre`,`Dan Ariely, George Loewenstein e Drazen Prelec, 2003. Gli studenti scrivevano le ultime due cifre del codice di previdenza sociale, dicevano se avrebbero pagato quella cifra, poi facevano un'offerta. Per una tastiera senza fili:`,bars([['00–19',16.09,'lo',usd(16.09)],['40–59',29.27,'lo',usd(29.27)],['80–99',55.64,'hi',usd(55.64)]],56))+
+    study(`Coerenti ma arbitrari`,`Nello stesso studio quasi tutti, il 95%, offrivano più per la tastiera che per il mouse a pallina: l'ordine fra gli oggetti era sensato. Era il livello di partenza a essere a caso.`)+
+    study(`Un'ancora che spesso non tiene`,`Drew Fudenberg, David Levine e Zacharias Maniadis, 2012: stesso metodo, oggetti comuni, effetti molto deboli. Nel 2014 anche Maniadis, Tufano e List hanno trovato un effetto molto più piccolo. Con numeri che sono chiaramente a caso, l'ancora spesso non funziona.`,'',1),
+   where:`Il prezzo barrato accanto a quello scontato. La prima cifra detta in una trattativa. Il piatto carissimo in cima al menù, che fa sembrare normali tutti gli altri.`,
+   note:`Se conosci già il Luna Park della Mente, l'ancora l'hai incontrata alla Ruota: là serviva a indovinare dei numeri, qui a decidere un prezzo.`,
+   defend:`Prima di guardare il prezzo, decidi il tuo: <b>quanto vale per me, se nessuno mi dice niente?</b>`};
  }};
 
 /* ---------- 6. GALLERIA (il prezzo che cambia l'esperienza) ---------- */
@@ -601,8 +777,7 @@ FL.galleria={
   const lux=cfg.e===0?a.q1:a.q3,che=cfg.e===0?a.q3:a.q1;
   const pi={marca:'Hai detto che funzionerebbe meglio quella di marca. Per il principio attivo è falso; ma come vedi negli esperimenti, la tua aspettativa da sola può farti stare un po\' meglio davvero.',gen:'Hai detto la generica: forse per spirito di contraddizione! Il principio attivo è lo stesso.',ugu:'Hai detto che funzionano uguale: per il principio attivo è vero. Ma negli esperimenti il corpo non la pensa sempre così.'}[a.pi];
   return {
-   stage:`<div class="arts">${fig(false,cfg.e===0,1)}${fig(true,cfg.e!==0,1)}</div>`,
-   bye:'Guarda bene i due quadri qui accanto. Notato niente?',
+   pic:`<div class="arts">${fig(false,cfg.e===0,1)}${fig(true,cfg.e!==0,1)}</div>`,
    say:c?`Era lo stesso quadro, girato allo specchio! Con il cartellino da 2.400 € e la cornice dorata gli hai dato ${lux} su 5, con quello da 4 € solo ${che}.`:`Era lo stesso quadro, girato allo specchio, con un altro cartellino e un'altra cornice. Tu gli hai dato ${lux} su 5 da caro e ${che} da economico: il prezzo non ti ha incantato.`,
    big:`<div class="big2"><div class="hi">Da 2.400 €, con la cornice d'oro<b>${lux} su 5</b></div><div class="lo">Da 4 €, del mercatino<b>${che} su 5</b></div></div>`,
    mine:`<div class="pairs"><div class="pair"><div class="cd"><b class="h">${cfg.e===0?'Primo':'Secondo'} quadro</b>Originale firmato, 2.400 €.<br>Tu: <b>${lux} su 5</b></div><span class="eq" aria-label="confronta">↔</span><div class="cd"><b class="h">${cfg.e===0?'Secondo':'Primo'} quadro</b>Stampa del mercatino, 4 €.<br>Tu: <b>${che} su 5</b></div><p class="res"><span class="pill ${c?'c':'r'}">${c?'Il prezzo ha abbellito':'Coerente'}</span> Lo stesso disegno, specchiato. Cambiavano solo il cartellino e la cornice.</p></div></div><div class="cmp"><h4>Le compresse</h4><p class="res" style="margin:0">${pi}</p></div>`,
@@ -615,19 +790,66 @@ FL.galleria={
    defend:'Prova, assaggia, guarda prima di leggere il prezzo. E quando puoi, <b>giudica alla cieca</b>.'};
  }};
 
+/* ---------- IL CASO DEI DATI TRUCCATI ---------- */
+// le forme sono quelle descritte da Data Colada (articolo 98); i numeri sono inventati per il gioco
+const isto=(h,l)=>`<svg viewBox="0 0 260 150" role="img" aria-label="${l}">${h.map((v,i)=>`<rect x="${8+i*19}" y="${122-v*9}" width="16" height="${v*9}" fill="var(--br)"/>`).join('')}<path d="M4 122H256" stroke="currentColor" stroke-width="3"/><g font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="currentColor"><text x="8" y="140">0</text><text x="198" y="140" text-anchor="middle">${fmt(50000)}</text></g></svg>`;
+const POL=[[42150,87300,15020,0],[63900,12480,98200,0],[28000,51600,70400,1],[42761,87954,15533,1],[90250,33100,44900,0],[63120,58700,21300,1]];
+const INDIZI=[
+ {h:`Indizio 1: quanto hanno guidato`,
+  q:`Un'assicurazione chiede ai clienti quante miglia segna l'auto. Questi grafici contano quante persone hanno guidato poco, così così o tantissimo. Uno dei due è impossibile: quale?`,
+  o:['<b>A</b>'+isto([2,5,9,11,10,8,6,5,4,3,2,1,1],`Grafico A: pochi guidano pochissimo, molti una quantità media, pochi tantissimo`),'<b>B</b>'+isto([8,8,8.2,8,7.9,8,8.1,8,8,8.1,0,0,0],`Grafico B: barre tutte alte uguali fino a 50.000 miglia, poi niente`)],ok:1,
+  f:`È il B. Nel file vero tanti clienti avevano guidato 500 miglia quanti 20.000 o 40.000, e nessuno più di 50.000. La gente non guida così. Un generatore di numeri a caso, sì.`},
+ {h:`Indizio 2: i numeri tondi`,
+  q:`I clienti scrivevano le miglia a mano, su un modulo. Quale lista l'hanno scritta persone vere?`,
+  o:[[42317,17498,63851,28356,90123],[42000,17500,63850,28000,90100]].map(l=>l.map(x=>fmt(x)).join('<br>')),ok:1,
+  f:`La seconda. Quando scriviamo numeri grandi li arrotondiamo. Nei dati più vecchi i numeri tondi c'erano; in quelli dell'esperimento, scritti da migliaia di persone, non ce n'era più del normale.`},
+ {h:`Indizio 3: i gemelli`,tw:1,
+  q:`Ogni riga è un cliente con tre auto. Due clienti sono quasi copiati: tocca le loro righe.`,
+  f:`Trovati: una riga è l'altra più qualche centinaio di miglia. E hai visto i caratteri? Nel file vero metà delle righe era in Calibri e metà in Cambria: 6.744 e 6.744. A moltissime righe in un carattere corrispondeva una gemella nell'altro.`},
+ {h:`Il verdetto`,
+  q:`Hai visto le prove. Che cosa puoi dire con certezza?`,
+  o:[`Dan Ariely ha inventato i dati`,`I dati sono falsi, ma non si sa chi li ha falsificati`,`Tutti gli studi di Ariely sono falsi`],ok:1,
+  f:`I dati dicono che il file è falso, non chi è stato. Il file l'aveva creato e modificato per ultimo Ariely, che ha negato di aver falsificato qualcosa. La rivista ha ritirato lo studio nel 2021. Un sospetto non è una prova, e uno studio falso non cancella gli altri: li fa controllare meglio.`}];
+const casoCoins=()=>10*S.caso.filter(x=>x).length;
+function caso(){
+ const i=S.caso.length,box=$('#caso-box'),C=INDIZI[i];
+ if(!C){
+  box.innerHTML=`<p class="stamp ok">Caso chiuso!</p>${gz(`${casoCoins()/10} risposte giuste al primo colpo su 4. Io vendo trucchi, ma i dati truccati no: quelli fregano tutti, anche chi li studia.`)}${INDIZI.map((x,j)=>`<div class="cmp"><h4>${x.h} <span class="pill ${S.caso[j]?'r':''}">${S.caso[j]?'+10':'0'}</span></h4><p style="margin:0">${x.f}</p></div>`).join('')}<p>L'indagine vera l'hanno fatta i ricercatori di <a href="https://datacolada.org/98">Data Colada</a>, nel 2021, insieme ad altri rimasti anonimi. L'avevano resa possibile altri scienziati, fra cui gli autori stessi, che nel 2020 avevano rifatto l'esperimento senza ritrovare l'effetto e avevano messo i dati online.</p><div class="cta"><a class="btn" href="#cassa">Scendi alla cassa</a><button class="btn alt" id="caso-again">Riapri il caso</button></div>`;
+  $('#caso-again').onclick=()=>{S.caso=[];save();caso();scrollTo(0,0)};
+  return;
+ }
+ box.innerHTML=`<p class="kick">${i+1} / ${INDIZI.length}</p><h2>${C.h}</h2><p class="q">${C.q}</p>`+(C.tw?`<div class="polw"><div class="pol" role="group">${POL.map((r,j)=>`<button class="${r[3]?'serif':''}" aria-pressed="false" data-r="${j}">${r.slice(0,3).map(x=>`<span>${fmt(x)}</span>`).join('')}</button>`).join('')}</div></div>`
+  :`<div class="prove n${C.o.length}" role="group">${C.o.map((x,j)=>`<button class="btn alt" data-o="${j}">${x}</button>`).join('')}</div>`)+`<div id="caso-f" aria-live="polite"></div>`;
+ const fine=ok=>{
+  box.querySelectorAll('[data-o],[data-r]').forEach(b=>b.disabled=true);
+  $('#caso-f').innerHTML=`<div class="win"><p><b class="plus">${ok?'Giusto! +10 monete':(C.tw?'Non al primo colpo, ma ci sei.':'Non proprio.')}</b></p><p>${C.f}</p></div><div class="cta"><button class="btn" id="caso-n">${i<3?'Avanti':'Chiudi il caso'}</button></div>`;
+  $('#caso-n').onclick=()=>{S.caso.push(ok?1:0);save();caso();scrollTo(0,0)};
+  $('#caso-n').focus({preventScroll:true});
+ };
+ box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===C.ok;b.classList.add(ok?'yes':'nope');box.querySelector(`[data-o="${C.ok}"]`).classList.add('yes');fine(ok)});
+ let sel=[],miss=0;
+ box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+  const j=+b.dataset.r;sel=sel.includes(j)?sel.filter(x=>x!==j):[...sel,j];
+  if(sel.length===2&&sel.slice().sort().join()!=='0,3'){miss++;sel=[];$('#caso-f').innerHTML=`<p class="msg">Non sono gemelli: devono somigliarsi tutte e tre le auto. Riprova.</p>`}
+  box.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',sel.includes(+x.dataset.r)));
+  if(sel.length===2)fine(!miss);
+ });
+}
+
 /* ---------- LA CASSA ---------- */
 function cassa(){
  const done=FLOORS.filter(k=>S.res[k]),n=done.filter(k=>S.res[k]==='c').length;
+ const tot=FLOORS.reduce((t,k)=>t+coins(k),0)+casoCoins();
  const rows=FLOORS.map((k,i)=>`<div class="rc"><a href="#${k}">${i+1} ${META[k].b}</a><span class="d"></span>${S.res[k]?`<span class="${S.res[k]}">${S.res[k]==='c'?'RIUSCITO':'SVENTATO'}</span>`:'<span class="n">da giocare</span>'}</div>`).join('');
  const msg=!done.length?'Non hai ancora comprato niente! Sali ai piani e torna qui.':done.length<6?`Hai visitato ${done.length} piani su 6. Gli altri ti aspettano.`:n>=4?'Cliente modello! Ci cascano quasi tutti, anche chi studia questi trucchi per mestiere. Ma adesso li riconosci.':n?'Qualche trucco ti ha preso, qualcuno no. Ora li conosci tutti: la prossima volta, in negozio, avrai un attimo di vantaggio.':'Sei piani, nessun trucco riuscito! Ma qui sapevi di essere in un gioco. Nei negozi veri nessuno te lo dice prima.';
- $('#rc').innerHTML=`<h2>MAGAZZINI PREVEDIBILI</h2><p class="ctr">Cassa 1 · capocommessa G. Gazza</p>${rows}<div class="rc rc-tot"><span>TRUCCHI RIUSCITI</span><span class="d"></span><span>${n} su ${done.length||6}</span></div><p style="margin:14px 0 0">${msg}</p><p class="ctr" style="margin:12px 0 0">Grazie e arrivederci!</p>`;
+ $('#rc').innerHTML=`<h2>MAGAZZINI PREVEDIBILI</h2><p class="ctr">Cassa 1 · capocommessa G. Gazza</p>${rows}<div class="rc rc-tot"><span>TRUCCHI RIUSCITI</span><span class="d"></span><span>${n} su ${done.length||6}</span></div><div class="rc"><a href="#caso">Il caso dei dati truccati</a><span class="d"></span><span class="${S.caso.length>3?'r':'n'}">${S.caso.length>3?'CHIUSO':'aperto'}</span></div><div class="rc rc-tot"><span>MONETE</span><span class="d"></span><span>${tot} su 340</span></div><p class="ctr" style="margin:8px 0 0">Grado: <b>${tot>=240?'mente da capocommessa':tot>=120?'occhio da vetrinista':'primo giorno di lavoro'}</b></p><p style="margin:14px 0 0">${msg}</p><p class="ctr" style="margin:12px 0 0">Grazie e arrivederci!</p>`;
 }
-$('#reset').onclick=()=>{S={res:{},ans:{}};save();FLOORS.forEach(k=>{delete P[k];$(`#${k}-rev`).hidden=true});location.hash='inizio';cur=null;route()};
+$('#reset').onclick=()=>{S={res:{},ans:{},shop:{},caso:[]};save();FLOORS.forEach(k=>{delete P[k];$(`#${k}-rev`).hidden=true});location.hash='inizio';cur=null;route()};
 
 /* avvio: ripristina lo stato salvato */
 function boot(d){
  if(d&&d.S)S=d.S;else{try{S=JSON.parse(localStorage.getItem('ariely1'))||{}}catch(e){S={}}}
- S.res=S.res||{};S.ans=S.ans||{};
+ S.res=S.res||{};S.ans=S.ans||{};S.shop=S.shop||{};S.caso=S.caso||[];
  route();
 }
 addEventListener('hashchange',route);
