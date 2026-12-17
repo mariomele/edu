@@ -15,9 +15,9 @@ ICONE = {
     # testa di bue: la prima A
     'alphabet': ('#3a2110', '<path d="M14 26Q2 20 7 6M50 26q12-6 7-20" fill="none" stroke="#fff1d6" stroke-width="6" stroke-linecap="round"/><path d="M13 20h38l-5 30q-14 14-28 0z" fill="#ff9a4a"/>', 31,
                  '<ellipse cx="32" cy="50" rx="11" ry="7" fill="#ffd9ae"/><circle cx="28" cy="50" r="2" fill="#3a2110"/><circle cx="36" cy="50" r="2" fill="#3a2110"/>'),
-    # gazza portiere
-    'ariely': ('#1f7a66', '<circle cx="32" cy="38" r="21" fill="#17211f"/><path d="M16 60q16-14 32 0v6H16z" fill="#fff"/><path d="M17 8h30v10H17z" fill="#ffc93c"/><path d="M14 16h36v6H14z" fill="#e0447c"/>', 34,
-               '<path d="M25 43h14l-7 13z" fill="#ffb02e"/>'),
+    # Razio, la calcolatrice
+    'ariely': ('#1a73e8', '<rect x="9" y="5" width="46" height="55" rx="11" fill="#eaf0ff"/><rect x="15" y="10" width="34" height="11" rx="4" fill="#1c1146"/><path d="M21 14h8M21 18h8M36 13v6M33 16h6" stroke="#8dffb0" stroke-width="2"/>', 33,
+               '<g><rect x="15" y="46" width="9" height="8" rx="3" fill="#1a73e8"/><rect x="27.500" y="46" width="9" height="8" rx="3" fill="#ffb02e"/><rect x="40" y="46" width="9" height="8" rx="3" fill="#ff4f2e"/></g>'),
     # una testa, due menti: a punte quella veloce, tonda quella lenta
     'bias': ('#34102c', '<path d="M32 6l-7 8-9-5 0 10-11 1 6 9-9 6 9 5-5 10 11-1 1 10 9-5 5 5z" fill="#ff7a2b"/><path d="M32 6a26 26 0 0 1 0 53z" fill="#1fb2cc"/>', 31,
              '<path d="M24 46q8 6 16 0" fill="none" stroke="#34102c" stroke-width="3.5" stroke-linecap="round"/>'),

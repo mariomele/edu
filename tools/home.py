@@ -67,18 +67,7 @@ def cover_nash(t):
     return (ROOT / 'nash/copertina.svg').read_text()  # la scrive tools/nash_og.py
 
 def cover_ariely(t):
-    # the art deco store in section, a magpie at the door with a price tag
-    floors = ''.join(f'<rect x="64" y="{78+i*30}" width="196" height="24" rx="4" fill="{"#f6ead0" if i % 2 else "#efe0c0"}"/><circle cx="80" cy="{90+i*30}" r="8" fill="#d9a441"/><text x="80" y="{95+i*30}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="12" fill="#1d2725">{6-i}</text>' for i in range(6))
-    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#1f6b5b"/>'
-            '<path d="M44 74V58h40V46h40V32h96v14h40v12h40v16z" fill="#114237"/><rect x="88" y="38" width="168" height="22" rx="5" fill="#d9a441"/>'
-            f'<text x="172" y="54" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="11" fill="#1d2725">{html.escape(t["ar"])}</text>'
-            '<rect x="56" y="72" width="232" height="208" fill="#fbf4e4"/><rect x="264" y="74" width="20" height="206" fill="#1d2725"/><rect x="266" y="150" width="16" height="22" rx="3" fill="#d9a441"/>'
-            + floors + '<path d="M56 260h232v20H56z" fill="#e5d9bf"/><rect x="146" y="262" width="40" height="18" fill="#1d2725"/>'
-            '<g transform="translate(300 150)"><path d="M10 88 L-14 118 L-4 121 L18 96Z" fill="#2d63b0"/><ellipse cx="24" cy="68" rx="24" ry="32" fill="#1d2725"/><ellipse cx="30" cy="74" rx="13" ry="22" fill="#fff"/>'
-            '<path d="M6 50Q-6 80 14 102Q24 80 18 54Z" fill="#2d63b0"/><circle cx="26" cy="28" r="18" fill="#1d2725"/><path d="M42 24l18 6-18 5z" fill="#3a3a3a"/><circle cx="32" cy="25" r="5" fill="#fff"/><circle cx="33" cy="25" r="2.6" fill="#1d2725"/>'
-            '<g transform="rotate(-12 26 8)"><rect x="12" y="2" width="28" height="11" rx="3" fill="#d9a441"/><rect x="12" y="9" width="28" height="3" fill="#c8436a"/></g>'
-            '<path d="M58 32l6 14" stroke="#d9a441" stroke-width="2"/><g transform="rotate(14 70 58)"><path d="M58 48h22v22H58l-5-11z" fill="#fffaf0" stroke="#d9a441" stroke-width="2"/><text x="69" y="65" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1d2725">€</text></g></g>'
-            '</svg>')
+    return (ROOT / 'ariely/copertina.svg').read_text()  # la scrive tools/ariely_og.py
 
 def cover_bias(t):
     # the head as a house, all ten rooms lit, with Zip and Ponder outside (drawn by CASA in bias/gioco.js)
@@ -156,7 +145,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
       ('bit/', 'Bit Do Things', cover_bit),
       ('cipolla/', 'Il Gioco di Cipolla', cover_cipolla),
       ('nash/', 'Il Tavolo di Nash', cover_nash),
-      ('ariely/', 'I Grandi Magazzini Prevedibili', cover_ariely),
+      ('ariely/', 'L’Isola dei Prevedibili', cover_ariely),
       ('bias/', 'Due in testa', cover_bias),
       ('linguaggio/', 'Parole Storte', cover_parole),
       ('troll/', 'Acchiappatroll', cover_troll),
@@ -176,7 +165,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
       ('bit/en/', 'Bit Do Things', cover_bit),
       ('cipolla/en/', "Cipolla's Game", cover_cipolla),
       ('nash/en/', "Nash's Table", cover_nash),
-      ('ariely/en/', 'The Predictable Department Store', cover_ariely),
+      ('ariely/en/', 'Predictable Island', cover_ariely),
       ('bias/en/', 'In Two Minds', cover_bias),
       ('linguaggio/en/', 'Twisted Words', cover_parole),
       ('troll/en/', 'Troll Catcher', cover_troll),
@@ -195,7 +184,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('alphabet', 'Scegli una lettera e torna indietro di 5000 anni, fino al disegno da cui è nata.'),
    ('troll', 'Nei commenti si nascondono dei troll. Impara i loro trucchi e catturali, una figurina alla volta.'),
    ('mathgames', 'Sfida un amico o il computer a Hex, Nim e Buco nero. Le regole si spiegano in un minuto.'),
-   ('ariely', 'Gilda la Gazza ti venderà di tutto. Riesci a uscire dal negozio senza farti fregare?'),
+   ('ariely', 'Razio è una calcolatrice con le gambe, sicura che tutti ragionino. Sai prevedere le persone meglio di lui?'),
    ('elementi', 'I 118 elementi hanno gli occhi e ti parlano. Costruisci molecole e fai esplodere una stella.'),
    ('mac', 'Tre giochi in bianco e nero, come sui computer di una volta: scacchi, air hockey e una fuga.'),
    ('linguaggio', 'In questo paese le case sono lettere storte. Cambia una parola e guarda cento persone cambiare idea.'),
@@ -209,7 +198,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('alphabet', 'Pick a letter and go back 5000 years, to the drawing it was born from.'),
    ('troll', 'Trolls are hiding in the comments. Learn their tricks and catch them, one sticker at a time.'),
    ('mathgames', 'Challenge a friend or the computer to Hex, Nim and Black hole. The rules take a minute.'),
-   ('ariely', 'Gilda the Magpie will sell you anything. Can you leave the store without being fooled?'),
+   ('ariely', 'Ratio is a calculator on legs, sure that everyone is rational. Can you predict people better than him?'),
    ('elementi', 'The 118 elements have eyes and talk to you. Build molecules and make a star explode.'),
    ('mac', 'Three black-and-white games, like on old computers: chess, air hockey and an escape.'),
    ('linguaggio', 'In this town the houses are crooked letters. Change one word and watch a hundred people change their minds.'),
@@ -222,7 +211,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
    'particelle': ('Diciassette creature invisibili e quattro giganti che reggono il mondo. Riesci a trovarli tutti?', 'Fisica delle particelle'),
    'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?', 'Storia della scrittura'),
    'bias': ('Nella testa siete in due: uno risponde subito, l’altra dorme. Dieci stanze per scoprire chi decide.', 'Come sbaglia il pensiero'),
-   'ariely': ('Sei piani, sei trucchi e una gazza che vende di tutto. Prima ci caschi tu, poi il negozio è tuo.', 'Comprare con la testa'),
+   'ariely': ('Dieci creature invisibili fanno sbagliare gli isolani, sempre nello stesso modo. Scovale, e batti il robot che ragiona.', 'Prevedere le scelte'),
    'linguaggio': ('Cambi una parola e cento persone corrono dall’altra parte. Riesci a prevedere quante?', 'Leggere con spirito critico'),
    'troll': ('I troll si nascondono nei commenti. Scopri i loro trucchi, riempi l’album e sfida il Trollone!', 'Discutere bene'),
    'mathgames': ('L’hotel infinito è pieno. C’è posto anche per te? Scoprilo, poi sfida un amico o il computer.', 'Logica e probabilità'),
@@ -236,7 +225,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
    'particelle': ('Seventeen invisible creatures and four giants that hold up the world. Can you find them all?', 'Particle physics'),
    'alphabet': ('The A was once an ox head. What about the first letter of your name?', 'The history of writing'),
    'bias': ('There are two of you in your head: one answers at once, the other is asleep. Ten rooms to find out who decides.', 'How thinking goes wrong'),
-   'ariely': ('Six floors, six tricks and a magpie who sells everything. First you fall for it, then the shop is yours.', 'Shopping with a clear head'),
+   'ariely': ('Ten hidden creatures make the islanders go wrong, always in the same way. Find them, and beat the robot that reasons.', 'Predicting choices'),
    'linguaggio': ('Change one word and a hundred people run to the other side. Can you guess how many?', 'Critical reading'),
    'troll': ('Trolls are hiding in the comments. Spot their tricks, fill the album and face the Megatroll!', 'Arguing well'),
    'mathgames': ('The infinite hotel is full. Is there room for you too? Find out, then challenge a friend or the computer.', 'Logic and probability'),
@@ -252,7 +241,7 @@ FATTI = {'elementi': ('1', 2, '118', 'scienza memoria causa', ''),
    'particelle': ('1c', 2, '22', 'scienza occhio riflessi', 'voce stampa'),
    'alphabet': ('1', 1, '10–15', 'storia scrittura memoria', 'voce'),
    'bias': ('1', 3, '10', 'critico scelte calma', ''),
-   'ariely': ('1', 3, '6', 'critico scelte soldi', ''),
+   'ariely': ('1', 3, '12', 'critico scelte soldi', 'voce'),
    'linguaggio': ('1', 3, '12', 'critico parole memoria', ''),
    'troll': ('1c', 3, '3', 'critico dialogo calma', 'stampa'),
    'mathgames': ('12', 2, '3–20', 'numeri strategia critico', ''),
@@ -280,7 +269,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    'particelle': ('tappe', 'Uno zoo di creature invisibili, ognuna con un gioco diverso. Poi, nel Cantiere del mondo, si uniscono i pezzi e si guarda che cosa nasce.', 'Di che cosa è fatta la materia, e come si studia ciò che nessuno può vedere.', 'Se la tua mano è fatta di particelle, che cosa le tiene insieme?', 'Il Modello Standard della fisica. Date, luoghi e masse sono veri; le collisioni sono semplificate. Gioco indipendente dal CERN.'),
    'alphabet': ('minuti', 'Si sceglie una lettera e la si ridisegna epoca dopo epoca, dalla testa di bue egizia alla nostra A. Poi si decifrano messaggi in fenicio e si confrontano cinque alfabeti.', 'Che l’alfabeto è un’invenzione, passata e cambiata da un popolo all’altro.', 'Se dovessi inventare tu una lettera, da quale oggetto partiresti?', 'Le tavole di Matt Baker (UsefulCharts) e altre, elencate nel gioco in «Note e fonti». Alcune origini sono ancora discusse.'),
    'bias': ('stanze', 'La testa è una casa con dieci stanze, una per ogni ora del giorno e per ogni esperimento di Kahneman. Si gioca la prova, si scopre chi ha risposto, Lampo il veloce o Flemma la lenta, e la stanza si accende.', 'Quando fidarsi dell’istinto e quando fermarsi a pensare. La mente prende scorciatoie e sbaglia in modi prevedibili: conoscerli aiuta.', 'L’ultima volta che hai detto «ci metto cinque minuti», quanto ci hai messo davvero?', '«Pensieri lenti e veloci» di Daniel Kahneman (2011) e gli studi originali con Amos Tversky e altri, elencati nel quaderno del gioco.'),
-   'ariely': ('piani', 'Si fanno acquisti in un grande magazzino di sei piani, uno per ogni trucco di vendita. Poi il negozio passa a chi gioca: scommette su cosa faranno cento clienti e li guarda scegliere.', 'Come un prezzo, un’offerta o la parola «gratis» ci fanno scegliere cose che non volevamo.', 'L’ultima cosa che hai voluto comprare ti serviva, o era solo in offerta?', 'Dan Ariely, «Prevedibilmente irrazionale» (2008). Il gioco racconta anche gli studi ritirati o messi in dubbio.'),
+   'ariely': ('tappe', 'Su ogni tappa dell’isola si prova un vero esperimento, poi si scommette contro Razio su che cosa hanno fatto gli altri. Alla fine esce la creatura nascosta, con il suo nome vero e la contromossa.', 'Perché prezzi, regali, premi e aspettative ci fanno scegliere in modi strani, ma prevedibili.', 'Quale creatura hai incontrato oggi, fuori dal gioco?', 'Dan Ariely, «Prevedibilmente irrazionale» (2008), e gli articoli originali. Ogni scheda dice anche i dubbi; una tappa racconta i dati falsi scoperti nel 2021.'),
    'linguaggio': ('case', 'Un paese di dodici case storte, una prova in ogni casa. In molte si cambia una parola in una frase, si prevede quanti cambieranno idea e cento omini si spostano secondo i numeri degli esperimenti.', 'Che le parole cambiano quello che ricordiamo, immaginiamo e scegliamo, e come accorgersi di quella che spinge.', 'Prendiamo un titolo di oggi: quale parola spinge? E con quale altra si poteva scrivere?', 'Gli studi di Elizabeth Loftus, Robert Cialdini e Lera Boroditsky e le idee di George Lakoff, citati nel gioco. Dove le conferme sono deboli, è scritto.'),
    'troll': ('livelli', 'Si leggono commenti come quelli dei social e si tocca il pezzo col trucco. Ogni troll smascherato diventa una figurina. C’è anche un percorso per i più grandi, con casi e album suoi.', 'A riconoscere diciannove ragionamenti che sembrano giusti e non lo sono, e a rispondere con calma.', 'L’ultima volta che abbiamo litigato, qualcuno ha usato uno di questi trucchi? Anch’io?', 'Le fallacie classiche della logica, con i loro nomi veri: ad personam, fantoccio, falso dilemma. Messaggi e personaggi sono inventati.'),
    'mathgames': ('minuti', 'Tredici giochi di strategia, contro un amico o il computer, e sei enigmi da soli: ninfee che raddoppiano, grafici bugiardi, un hotel infinito.', 'A pensare alla mossa dopo, e a non fidarsi sempre dell’intuito quando ci sono di mezzo i numeri.', 'Un hotel infinito è tutto pieno. Come fai a trovare posto per me?', 'Problemi classici della matematica, come l’hotel di David Hilbert (1924) e le stime di Enrico Fermi. Ogni gioco spiega la sua idea.'),
@@ -296,7 +285,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    'particelle': ('stops', 'A zoo of invisible creatures, each with a different game. Then they join the pieces to build the world and watch what comes out.', 'What matter is made of, and how we study what nobody can see.', 'If your hand is made of particles, what holds them together?', 'The Standard Model of physics. Dates, places and masses are real; the collisions are simplified. Not connected with CERN.'),
    'alphabet': ('minutes', 'They pick a letter and redraw it age after age, from the Egyptian ox head to our A. Then they decipher messages in Phoenician and compare five alphabets.', 'That the alphabet is an invention, handed on and changed from one people to another.', 'If you had to invent a letter, which object would you start from?', 'The charts by Matt Baker (UsefulCharts) and others, listed at the end of the game. Some origins are still debated.'),
    'bias': ('rooms', 'The head is a house with ten rooms, one for each hour of the day and each Kahneman experiment. You play the test, find out who answered, fast Zip or slow Ponder, and the room lights up.', 'When to trust instinct and when to stop and think. The mind takes shortcuts and goes wrong in predictable ways: knowing them helps.', 'The last time you said “it’ll take five minutes”, how long did it really take?', '“Thinking, Fast and Slow” by Daniel Kahneman (2011) and the original studies with Amos Tversky and others, listed in the game’s notebook.'),
-   'ariely': ('floors', 'They shop in a six-floor department store, one floor for each sales trick. Then the shop is theirs: they bet on what a hundred customers will do and watch them choose.', 'How a price, an offer or the word “free” makes us choose things we did not want.', 'The last thing you wanted to buy: did you need it, or was it just on offer?', 'Dan Ariely, “Predictably Irrational” (2008). The game also covers the studies that were retracted or questioned.'),
+   'ariely': ('stages', 'At each stage of the island they try a real experiment, then bet against Ratio on what other people did. Then the hidden creature comes out, with its real name and a countermove.', 'Why prices, gifts, prizes and expectations make us choose in strange but predictable ways.', 'Which creature did you meet today, outside the game?', 'Dan Ariely, “Predictably Irrational” (2008), and the original papers. Each card also states the doubts; one stage tells the story of the fake data found in 2021.'),
    'linguaggio': ('houses', 'A town of twelve crooked houses, with a challenge in each. In many of them they change one word in a sentence, guess how many people will change their minds, and a hundred little people move by the numbers of the experiments.', 'That words change what we remember, picture and choose, and how to notice the one that pushes.', 'Let’s take a headline from today: which word is pushing? What other word could they have used?', 'Studies by Elizabeth Loftus, Robert Cialdini and Lera Boroditsky and the ideas of George Lakoff, quoted in the game. Where the evidence is weak, it says so.'),
    'troll': ('levels', 'They read comments like those on social media and tap the part with the trick. Every troll they unmask becomes a sticker in the album.', 'How to spot nineteen kinds of reasoning that look right and are not, and how to answer calmly.', 'Last time we argued, did anyone use one of these tricks? Did I?', 'The classic fallacies of logic, with their real names, such as straw man and false dilemma. Messages and characters are made up.'),
    'mathgames': ('minutes', 'Thirteen strategy games, against a friend or the computer, and six puzzles to play alone: doubling lilies, lying charts, an infinite hotel.', 'To think one move ahead, and not to trust intuition every time numbers are involved.', 'An infinite hotel is completely full. How would you find a room for me?', 'Classic maths problems, like David Hilbert’s hotel (1924) and Enrico Fermi’s estimates. Each game explains its idea.'),
