@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Candor: guarda un viso cambiare</title>
-<meta name="description" content="Accendi la fotocamera o scegli un video: Candor guarda come qualcuno appare e parla di solito, poi mostra ogni cambiamento. Non dice mai di scoprire una bugia.">
+<meta name="description" content="Accendi la fotocamera o scegli un video: Candor guarda come qualcuno appare e parla di solito, poi dice se sembra vero o falso. È un’ipotesi, e può sbagliare.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="it" href="https://mariomele.github.io/edu/candor/">
@@ -12,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Imparare giocando">
 <meta property="og:title" content="Candor: guarda un viso cambiare">
-<meta property="og:description" content="Accendi la fotocamera o scegli un video: Candor guarda come qualcuno appare e parla di solito, poi rivede ogni cambiamento. Non dice mai di scoprire una bugia.">
+<meta property="og:description" content="Accendi la fotocamera o scegli un video: Candor guarda come qualcuno appare e parla di solito, poi dice se sembra vero o falso. È un’ipotesi, e può sbagliare.">
 <meta property="og:url" content="https://mariomele.github.io/edu/candor/">
 <meta property="og:image" content="https://mariomele.github.io/edu/candor/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Il logo di Candor, la scritta Guarda un viso cambiare e una scheda di replay con una testa inclinata di 26,4 gradi, accanto alla risposta Inconclusive.">
+<meta property="og:image:alt" content="Il logo di Candor, la scritta Vero o falso? e una scheda di replay con una testa inclinata di 26,4 gradi, accanto alla risposta Sembra falso.">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -231,13 +231,17 @@ select:focus-visible, .chk input:focus-visible { outline: 3px solid var(--color-
 .assess .bars i { background: color-mix(in oklab, var(--color-ink) 14%, transparent); }
 .assess .bars i::before { background: var(--color-ink); }
 .score { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-xs) var(--space-md); font-size: var(--text-3xl); font-weight: 600; line-height: 1.1; }
-.score b { font-size: clamp(3.5rem, 9vw, 6rem); line-height: 1; }
+.score b { font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; }
 .scale { position: relative; width: min(100%, 44rem); height: 30px; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), var(--color-accent) calc(10% - 2px) 10%), color-mix(in oklab, var(--color-ink) 16%, transparent); overflow: hidden; }
 .scale i { position: absolute; inset: 0; background: var(--color-ink); transform: scaleX(var(--w, 0)); transform-origin: 0 50%; }
 .ends { display: flex; justify-content: space-between; width: min(100%, 44rem); font-size: var(--text-sm); font-weight: 600; }
 #sAskW { display: grid; gap: var(--space-xs); width: 100%; margin-top: var(--space-sm); } #sAskW[hidden] { display: none; }
-#sAsk li { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) 2.5rem; }
-.lie { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin-top: var(--space-sm); font-weight: 600; }
+#sAsk li { grid-template-columns: minmax(0, 1fr) auto; }
+.call { justify-self: start; width: fit-content; margin: var(--space-2xs) 0 var(--space-xs); padding: var(--space-2xs) var(--space-md); border-radius: var(--radius-stock); background: var(--color-paper-3); font-size: 2.4rem; font-weight: 600; line-height: 1.2; }
+.call.huge { max-width: none; padding: var(--space-sm) var(--space-lg); font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.call.yes { background: var(--color-mint); color: var(--color-accent-ink); } .call.no { background: var(--color-accent-3); color: var(--color-accent-ink); }
+.assess .call.huge:not(.yes, .no) { background: var(--color-card); }
+.vgrid li .call, #sAsk .call { display: inline-block; margin: 0; padding: 0 var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-sm); }
 .assess .pill { font-size: var(--text-sm); }
 .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); max-width: 60rem; text-align: left; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 var(--space-sm); align-content: start; padding: var(--space-md); border-radius: var(--radius-stock); background: var(--color-card); box-shadow: inset 0 0 0 1px var(--color-rule); }
@@ -302,11 +306,11 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
       <p class="tag tr" id="tagR" hidden></p>
       <div class="cap" id="cap" hidden><span id="capL"></span><span id="capR"></span></div>
       <div class="sheet" id="start">
-        <h1>Guarda un viso cambiare</h1>
+        <h1>Vero o falso?</h1>
         <ol class="steps">
           <li><b>Inquadra una sola persona</b><span>Viso al centro, buona luce, stanza silenziosa.</span></li>
           <li><b>Tre domande facili</b><span>Di’ la verità: Candor capisce come sei di solito.</span></li>
-          <li><b>Poi quelle difficili</b><span>Candor mostra tutto quello che cambia.</span></li>
+          <li><b>Poi quelle difficili</b><span>Candor dice se ogni risposta sembra vera o falsa.</span></li>
         </ol>
         <div class="row"><button class="btn btn--primary btn--big" data-cam>Accendi la mia fotocamera</button><label class="btn btn--big" for="file">Scegli un video</label></div>
         <details class="more">
@@ -318,7 +322,7 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
           </div>
         </details>
         <p class="note"><b>Per un video:</b> riprendi una sola persona, inizia con due o tre risposte facili e vere, e vai avanti per almeno 30 secondi.</p>
-        <p class="note">Non può scoprire una bugia: nessun viso lo dimostra. Tutto resta su questo computer.</p>
+        <p class="note">È un’ipotesi basata su quello che cambia, e può sbagliare. Tutto resta su questo computer.</p>
         <p class="note" id="state">Carico il modello del viso…</p>
       </div>
       <div class="sheet" id="prep" hidden>
@@ -361,7 +365,8 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
     <aside class="side studio" id="live">
       <div class="card now">
         <div class="hd"><p class="label" id="oCat">Watching</p><span class="label num" id="oTime"></span></div>
-        <p class="big"><b id="liveS">…</b><small title="Quanto è diverso dal solito, da 0 a 10. Non è un punteggio della bugia.">su 10, diverso dal solito</small></p>
+        <p class="call" id="liveC">…</p>
+        <p class="small muted" title="Quanto è diverso dal solito, da 0 a 10"><b class="num" id="liveS">…</b> su 10, diverso dal solito</p>
         <div class="scale" id="liveB"><i></i></div>
         <h3 id="oTitle"></h3>
         <p id="oDesc"></p>
@@ -386,7 +391,7 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
       <div class="stat"><b id="aStat"></b><span id="aStatL"></span></div>
       <p id="aDesc"></p>
       <div class="card why"><p class="label">Perché può succedere</p><p id="aMean"></p></div>
-      <p class="small muted">Segni come questo non mostrano una bugia.</p>
+      <p class="small muted">Un segno da solo non prova una bugia.</p>
       <div class="resume"><span>Si torna al video tra</span><b id="aLeft"></b></div>
       <div class="prog" style="width:100%"><i id="aBar"></i></div>
     </aside>
@@ -394,14 +399,15 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
     <section class="verdict" id="verdict" hidden>
       <div class="vtop"><h2>Il verdetto</h2><div class="row"><button class="btn btn--primary btn--big" data-restart>Ricomincia</button><button class="btn" data-save="png">Salva come foto</button><button class="btn" data-save="pdf">Salva in PDF</button><button class="btn" id="vAgain">Guarda di nuovo</button></div></div>
       <div class="assess">
-        <div><h3>Quanto è cambiata questa persona?</h3>
+        <div><h3>Secondo Candor</h3>
+        <p class="call huge" id="vCall"></p>
+        <p class="label" id="sT">Quanto è cambiata questa persona?</p>
         <p class="score"><b class="num" id="sN"></b><span id="sL"></span></p>
         <div class="scale" id="sBar" role="img"><i></i></div>
         <div class="ends"><span>Come al solito</span><span>Molto diverso</span></div>
         <ul class="bars" id="sParts"></ul>
         <p id="sPeak"></p></div>
         <div>        <div id="sAskW"><h3>Domanda per domanda</h3><ul class="bars" id="sAsk"></ul></div>
-        <p class="lie">Bugia o verità? <span class="pill">Non si può dire</span></p>
         <p id="vWhy"></p></div>
       </div>
       <div class="vgrid">
@@ -430,7 +436,7 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
 
   <section class="facts">
     <div class="card"><h2>Che cosa guarda</h2><p>Occhi, sopracciglia, fronte, testa che gira e annuisce, bocca, naso, mani sul viso, battito del cuore dai piccolissimi cambi di colore della pelle (una stima, solo quando è chiaro), quanto è acuta e forte la voce, se trema, pause, velocità, e le parole: prudenti, forti, dettagli, correzioni, ripetizioni. Ogni persona è confrontata solo con se stessa: con tutto il video, o con le domande facili all’inizio se usi la fotocamera.</p></div>
-    <div class="card"><h2>Che cosa non può sapere</h2><p>Nessun segno vuol dire «sta mentendo». In 206 studi le persone hanno scoperto le bugie il 54% delle volte, più o meno come tirare una moneta (Bond e DePaulo, 2006), e la maggior parte dei 158 segnali studiati è debole o non esiste (DePaulo e altri, 2003). Per questo la scala dice quanto qualcuno cambia, mai se mente.</p></div>
+    <div class="card"><h2>Che cosa non può sapere</h2><p>Nessun segno vuol dire «sta mentendo». In 206 studi le persone hanno scoperto le bugie il 54% delle volte, più o meno come tirare una moneta (Bond e DePaulo, 2006), e la maggior parte dei 158 segnali studiati è debole o non esiste (DePaulo e altri, 2003). Candor dice «falso» quando i cambiamenti arrivano a 4 su 10. Il limite è scelto a mano: una persona nervosa può sembrare falsa e un bugiardo tranquillo può sembrare vero.</p></div>
     <div class="card"><h2>La tua privacy</h2><p>Viso, voce e parole sono elaborati su questo dispositivo e non vengono mai inviati. Il modello del viso (MediaPipe) e quello della voce (Whisper) si scaricano una volta sola. Usalo per capire i visi, mai per giudicare una persona.</p></div>
   </section>
 <!--edu--><footer><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p></footer><!--/edu--></div>
@@ -449,7 +455,7 @@ const F = tok('font-body');
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const HANDS = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
-const MIN_S = 10, RING = 14, REPLAY_MS = 4000;
+const MIN_S = 3, FALSE_AT = 4, RING = 14, REPLAY_MS = 4000;
 const EASY = ['Come ti chiami?', 'Quanti anni hai?', 'Che cosa hai mangiato oggi?', 'Di che colore sono i tuoi vestiti?', 'Dove sei adesso?', 'Che giorno è oggi?', 'Qual è il tuo animale preferito?', 'Che cosa vedi davanti a te?'];
 const HARD = ['Qual è la bugia più grande che hai detto?', 'A chi hai dato la colpa di una cosa fatta da te?', 'Quale regalo hai fatto finta di gradire?', 'Quando hai mangiato qualcosa di nascosto?', 'Che cosa hai rotto senza dirlo a nessuno?', 'Che cosa dici quando arrivi in ritardo?', 'Quale segreto non hai mantenuto?', 'Che cosa hai fatto ieri sera?'];
 const FK = ['roll', 'yaw', 'nod', 'brow', 'smile', 'press', 'look', 'mm', 'blink', 'frown', 'squint', 'sneer', 'mdown', 'lop']; // per-frame face measures
@@ -660,7 +666,7 @@ function reset() {
   cam = {cx:.5, cy:.5, z:1};
   newMeter(); thumbs = []; sp = null;
   ring = []; pool ??= Array.from({length:RING + 2}, () => document.createElement('canvas')); rpool ??= Array.from({length:RING + 2}, () => document.createElement('canvas'));
-  Q = null; vPcm = null; $('ask').hidden = $('nextQ').hidden = true; $('liveS').textContent = '…'; $('liveB').style.setProperty('--w', 0); $('fcT').textContent = '';
+  Q = null; vPcm = null; $('ask').hidden = $('nextQ').hidden = true; $('liveS').textContent = '…'; $('liveB').style.setProperty('--w', 0); $('liveC').className = 'call'; $('liveC').textContent = '…'; $('fcT').textContent = '';
   $('verdict').hidden = true; showAnal(false); renderChips(); obs(null); renderMeas();
 }
 
@@ -1121,6 +1127,8 @@ function overLive(g, w, h, P, pts) {
   const fb = box(pts.map(P), .08);
   corners(g, fb, Math.min(30, (fb.x1 - fb.x0) * .12), al(C.card, .9), 2);
   net(g, MESH.all, i => P(pts[i]), al(C.cyan, .3), .7);
+  if (st.guess) { const col = st.guess === 'no' ? C.sal : D.green, tx = SAY[st.guess]; corners(g, fb, Math.min(40, (fb.x1 - fb.x0) * .16), col, 4); // the guess so far, next to the face
+    const fs = Math.max(15, Math.min(26, w * .03)); g.font = `600 ${fs}px ${F}`; const tw = g.measureText(tx).width + fs * 1.4, x = Math.min(fb.x1 + 12, w - tw - 8), y = Math.max(8, fb.y0); g.fillStyle = col; g.beginPath(); g.roundRect(x, y, tw, fs * 1.8, 8); g.fill(); g.fillStyle = C.ink; g.fillText(tx, x + fs * .7, y + fs * 1.25); }
   const [a, b] = eyes(pts).map(P);
   g.strokeStyle = C.cyan; g.lineWidth = 2; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); dot(g, a, C.cyan, 5); dot(g, b, C.cyan, 5);
   const t1 = tagAt(g, sgn(Math.round(cur?.roll ?? 0)) + '°', fb.x0 - 90, a[1] - 90, C.card, w, h); leader(g, t1, a, C.cyan);
@@ -1226,7 +1234,7 @@ function renderMeas() {
   const many = (...ty) => events.filter(e => ty.includes(e.type)).length, q = Q?.log.at(-1);
   $('vox').innerHTML = [['Velocità', c?.rate ? c.rate.toFixed(1) + ' parole/s' : '…'], ['Correzioni', many('fix')], ['Parole ripetute', many('repeat')], ['Pause lunghe', many('pause')], ...(q ? [['Tempo per rispondere', q.first >= 0 && q.first != null ? q.first.toFixed(1) + ' s' : '…']] : [])].map(([l, v]) => `<li><span>${l}</span><b>${v}</b></li>`).join('');
   signals(t);
-  if (base && running) { const n = score(st.start ?? 0, t)?.total; $('liveS').textContent = n ?? '…'; $('liveB').style.setProperty('--w', (n ?? 0) / 10); if (n != null) { while (meter.chg.length && meter.chg.at(-1)[0] >= t) meter.chg.pop(); meter.chg.push([t, n]); } }
+  if (base && running) { const n = score(st.start ?? 0, t)?.total; $('liveS').textContent = n ?? '…'; st.guess = guess(n); showCall($('liveC'), st.guess, n == null ? '…' : undefined); $('liveB').style.setProperty('--w', (n ?? 0) / 10); if (n != null) { while (meter.chg.length && meter.chg.at(-1)[0] >= t) meter.chg.pop(); meter.chg.push([t, n]); } }
 }
 
 function obs(ev) {
@@ -1257,7 +1265,7 @@ function drawTracks() {
   { const [, y, ht] = TRACKS.video; if (thumbs.length) clipRow(GUT, y, (mode === 'cam' ? X(tn) : w) - GUT, ht, () => { const tw = ht * thumbs[0].c.width / 64;
       for (let x = GUT; x < w; x += tw) { const t = (x + tw / 2 - GUT) / (w - GUT) * dur; if (mode === 'cam' && x > X(tn)) break; const n = thumbs.reduce((m, q) => Math.abs(q.t - t) < Math.abs(m.t - t) ? q : m); g.drawImage(n.c, x, y, tw - 1, ht); } }); }
   { const [, y, ht] = TRACKS.words; for (const c of Q ? Q.log.map(q => ({a: q.t, b: q.end ?? tn, text: q.q, easy: q.easy})) : chunks) { const on = tn >= c.a && tn <= c.b, x = X(c.a), ww = Math.max(3, X(c.b) - x - 1);
-      g.fillStyle = on ? D.cyan : al(c.easy ? D.green : D.cyan, .28); g.beginPath(); g.roundRect(x, y + 2, ww, ht - 4, 5); g.fill(); clipRow(x, y, ww - 4, ht, () => { g.fillStyle = on ? D.card : D.ink; g.fillText(c.text, x + 6, y + ht / 2 + 5); }); } }
+      const v = !base || c.easy || c.b > tn || on ? '' : Q ? guess(score(c.a, c.b)?.total) : say1(c); g.fillStyle = on ? D.cyan : v === 'no' ? D.sal : v ? D.green : al(D.cyan, .28); g.beginPath(); g.roundRect(x, y + 2, ww, ht - 4, 5); g.fill(); clipRow(x, y, ww - 4, ht, () => { g.fillStyle = on || v ? D.card : D.ink; g.fillText(c.text, x + 6, y + ht / 2 + 5); }); } }
   { const [, y, ht] = TRACKS.sound, mid = y + ht / 2; let mx = 1e-4; for (const b of wave) if (b && b.pk > mx) mx = b.pk;
     g.fillStyle = al(D.sal, .35); let q0 = null;
     for (let i = 0; i <= wave.length; i++) { const b = wave[i], q = b && 20 * Math.log10(b.rms + 1e-9) < -40;
@@ -1392,6 +1400,11 @@ function score(a, b) {
   for (const k in seen) if (seen[k]) { const x = events.filter(e => e.t >= a && e.t <= b && part(e) === k).reduce((n, e) => n + strength(e), 0) / min; parts[k] = 10 * x / (x + HALF[k]); }
   const vs = Object.values(parts); return vs.length ? {total: Math.round(mean(vs)), parts} : null;
 }
+// Candor's guess. A plain rule: enough changes means "false". shortcut: the limits are chosen by hand, tune them with clips whose truth is known
+const guess = n => n == null ? '' : n >= FALSE_AT ? 'no' : 'yes', SAY = {yes: 'Sembra vero', no: 'Sembra falso', '': 'Troppo corto per dirlo'};
+const say1 = c => c.b - c.a < 1 ? '' : events.filter(e => e.t >= c.a - .2 && e.t <= c.b + .3).reduce((n, e) => n + strength(e), 0) >= 3 ? 'no' : 'yes'; // one sentence: three changes, or fewer and stronger
+const showCall = (el, g, txt) => { el.className = el.className.replace(/ (yes|no)\b/g, '') + (g ? ' ' + g : ''); el.textContent = txt ?? SAY[g]; };
+console.assert(guess(3) === 'yes' && guess(4) === 'no' && guess(null) === '', 'guess self-check failed');
 const level = n => n <= 1 ? 'Come al solito' : n <= 4 ? 'Qualche cambiamento' : n <= 6 ? 'Tanti cambiamenti' : 'Molto diverso dal solito';
 const row = (l, v) => `<li><span>${esc(l)}</span><i style="--w:${(v ?? 0) / 10}"></i><b class="num">${v == null ? '…' : Math.round(v)}</b></li>`;
 
@@ -1416,22 +1429,23 @@ async function verdict() {
 function results() {
   const a = st.start ?? 0, z = recs.at(-1)?.t ?? 0, span = z - a;
   const sc = z - Math.max(a, base?.to ?? 0) >= MIN_S ? score(a, z) : null;
-  $('sN').textContent = sc ? sc.total : '?'; $('liveS').textContent = sc ? sc.total : '?'; $('sL').textContent = sc ? 'su 10: ' + level(sc.total).toLowerCase() : 'Non si può dire: c’è troppo poco da guardare';
-  $('sBar').style.setProperty('--w', (sc?.total ?? 0) / 10); $('sBar').setAttribute('aria-label', sc ? `${sc.total} su 10` : 'Non si può dire: c’è troppo poco da guardare');
+  showCall($('vCall'), guess(sc?.total));
+  $('sN').textContent = sc ? sc.total : '?'; $('liveS').textContent = sc ? sc.total : '?'; $('sL').textContent = sc ? 'su 10: ' + level(sc.total).toLowerCase() : 'c’è troppo poco da guardare';
+  $('sBar').style.setProperty('--w', (sc?.total ?? 0) / 10); $('sBar').setAttribute('aria-label', sc ? `${sc.total} su 10` : 'c’è troppo poco da guardare');
   $('sParts').innerHTML = sc ? row('Viso', sc.parts.face) + row('Voce', sc.parts.voice) + row('Parole', sc.parts.words) : '';
   const near = e => events.filter(x => Math.abs(x.t - e.t) <= 3).reduce((n, x) => n + strength(x), 0), pk = events.reduce((m, e) => !m || near(e) > near(m) ? e : m, null);
   const pq = pk && (Q?.log.find(q => pk.t >= q.t && pk.t < q.end)?.q || chunkAt(pk.t)?.text);
   $('sPeak').textContent = pk ? `Il cambiamento più grande è a ${fmt(pk.t).slice(0, 5)}` + (pq ? `: “${clip(pq)}”` : '.') : '';
   const asked = (Q?.log ?? []).filter(q => !q.easy && q.end - q.t >= 3); $('sAskW').hidden = !asked.length;
-  $('sAsk').innerHTML = asked.map(q => row(q.q, score(q.t, q.end)?.total)).join('');
-  $('vWhy').textContent = (sc ? 'Il numero dice quanti cambiamenti ci sono stati e quanto forti, rispetto a come questa persona è di solito. ' : `A Candor servono almeno ${MIN_S} secondi da guardare${mode === 'cam' ? ' dopo le domande facili' : ''}. `) +
-    'Non può dire perché: nervosismo, sforzo di pensare, gioia e bugie possono sembrare uguali, e le persone riconoscono una bugia solo circa metà delle volte (54%).';
+  $('sAsk').innerHTML = asked.map(q => { const n = score(q.t, q.end)?.total, v = guess(n); return `<li data-n="${n ?? ''}"><span>${esc(q.q)}</span><b class="call ${v}">${SAY[v]}</b></li>`; }).join('');
+  $('vWhy').textContent = (sc ? `Candor dice «falso» da ${FALSE_AT} su 10 in su: tanti cambiamenti, o forti, rispetto a come questa persona è di solito. ` : `A Candor servono almeno ${MIN_S} secondi da guardare${mode === 'cam' ? ' dopo le domande facili' : ''}. `) +
+    'È un’ipotesi, non una prova: nervosismo, sforzo di pensare e gioia possono sembrare una bugia.';
   const pg = $('portrait').getContext('2d'); $('portrait').width = $('portrait').height = 400; pg.fillStyle = C.paper3; pg.fillRect(0, 0, 400, 400);
   if (portrait) pg.drawImage(portrait.c, 0, 0);
   $('vMeta').textContent = `${fmt(Math.max(0, span))} guardati, ${events.length} cambiament${events.length === 1 ? 'o' : 'i'}, ` + (!base ? 'niente con cui confrontare' : mode === 'cam' ? 'rispetto alle domande facili' : 'rispetto a tutto il video');
   // key statements: sentences with the most events in them
-  const scored = chunks.map(c => ({c, n: events.filter(e => e.t >= c.a - .5 && e.t <= c.b + .5).length})).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 3).sort((a, b) => a.c.a - b.c.a);
-  $('vQuotes').innerHTML = scored.length ? scored.map(x => `<li>“${esc(clip(x.c.text))}”<small>a ${fmt(x.c.a)}, ${x.n} cambiament${x.n > 1 ? 'i' : 'o'}</small></li>`).join('')
+  const scored = chunks.filter(c => c.b > (mode === 'cam' ? base?.to ?? 0 : 0)).map(c => ({c, n: events.filter(e => e.t >= c.a - .5 && e.t <= c.b + .5).length})).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 3).sort((a, b) => a.c.a - b.c.a);
+  $('vQuotes').innerHTML = scored.length ? scored.map(x => `<li>“${esc(clip(x.c.text))}”<small>a ${fmt(x.c.a)}, ${x.n} cambiament${x.n > 1 ? 'i' : 'o'}</small>${say1(x.c) ? `<b class="call ${say1(x.c)}">${SAY[say1(x.c)]}</b>` : ''}</li>`).join('')
     : `<li class="muted">${chunks.length ? 'Nessun cambiamento mentre qualcuno parlava.' : 'Questa volta non sono state scritte parole.'}</li>`;
   const top = events.slice().sort((a, b) => strength(b) - strength(a)).slice(0, 4);
   $('vObs').innerHTML = top.length ? top.map(e => `<li><b>${esc(T[e.type].title)}</b>, <b class="num" style="color:${T[e.type].col}">${esc(e.stat)}</b><small>a ${fmt(e.t)}: ${esc(e.desc || '')}</small></li>`).join('')
@@ -1547,17 +1561,17 @@ function page() {
   // the score, with the face
   card(M, 110, I, 350, C.lime); g.save(); g.beginPath(); g.roundRect(M + 24, 134, 240, 240, 16); g.clip(); g.drawImage($('portrait'), M + 24, 134, 240, 240); g.restore();
   wrap($('vMeta').textContent, M + 24, 400, 250, 16, 3);
-  const x = M + 296; text($('verdict').querySelector('.assess h3').textContent, x, 162, 24, 600);
-  const nw = text($('sN').textContent, x, 248, 92, 600); wrap($('sL').textContent, x + nw + 18, 246, 440 - nw, 28, 2, 600);
+  const x = M + 296; text($('verdict').querySelector('.assess h3').textContent, x, 156, 20, 600);
+  { const v = guess(sc?.total); font(44, 600); const tw = g.measureText($('vCall').textContent).width + 36; card(x, 168, tw, 62, v === 'no' ? C.sal : v ? tok('color-mint') : C.card); text($('vCall').textContent, x + 18, 214, 44, 600); }
+  const nw = text($('sN').textContent, x, 274, 36, 600); wrap($('sL').textContent, x + nw + 10, 272, 430 - nw, 20, 1, 600);
   meterBar(x, 284, 440, 26, sc?.total ?? 0); [...$('sParts').children].forEach((li, i) => { const y = 342 + i * 30; text(li.children[0].textContent, x, y, 19, 600); meterBar(x + 120, y - 13, 270, 13, parseFloat(li.children[2].textContent) || 0); text(li.children[2].textContent, x + 408, y, 19, 600); });
   wrap($('sPeak').textContent, x, 436, 440, 15, 1);
-  const x2 = M + 776, qs = $('sAskW').hidden ? [] : [...$('sAsk').children].slice(0, 5); let y2 = 162;
-  if (qs.length) { text($('sAskW').querySelector('h3').textContent, x2, y2, 20, 600); y2 += 28; for (const li of qs) { text(li.children[2].textContent, x2, y2, 20, 600); y2 = wrap(li.children[0].textContent, x2 + 36, y2, 280, 15, 2) + 6; } }
-  y2 = Math.max(y2 + 4, 200); wrap($('verdict').querySelector('.lie').textContent.trim(), x2, Math.min(y2, 404), 320, 18, 2, 600);
+  const x2 = M + 776, qs = $('sAskW').hidden ? [] : [...$('sAsk').children].slice(0, 4); let y2 = 162;
+  if (qs.length) { text($('sAskW').querySelector('h3').textContent, x2, y2, 20, 600); y2 += 28; for (const li of qs) { y2 = wrap(li.children[0].textContent, x2, y2, 320, 15, 2); text(li.children[1].textContent, x2, y2 + 2, 18, 600); y2 += 28; } }
   // when things changed
   let y = 500; text($('tT').textContent, M, y, 22, 600); at(M, y + 12, I, 388, d => timeline(d, a, z)); y += 432;
   // biggest changes, words said
-  const half = (I - 30) / 2; [['vObs', M], ['vQuotes', M + half + 30]].forEach(([id, x]) => { text($(id).previousElementSibling.textContent, x, y, 22, 600); let yy = y + 30; for (const li of [...$(id).children].slice(0, id === 'vObs' ? 4 : 3)) yy = wrap(li.innerText.replace(/\s+/g, ' '), x, yy, half, 15, 2) + 8; }); y += 236;
+  const half = (I - 30) / 2; [['vObs', M], ['vQuotes', M + half + 30]].forEach(([id, x]) => { text($(id).previousElementSibling.textContent, x, y, 22, 600); let yy = y + 30; for (const li of [...$(id).children].slice(0, id === 'vObs' ? 4 : 3)) { const c = li.querySelector('.call')?.textContent ?? '', tx = li.innerText.replace(/\s+/g, ' ').trim(); yy = wrap(c ? c + ': ' + tx.slice(0, -c.length).trim() : tx, x, yy, half, 15, 2) + 8; } }); y += 236;
   // all the numbers
   const ts = [...$('vTiles').children, ...$('vWords').children].slice(0, 24), cw = (I - 7 * 8) / 8; ts.forEach((li, i) => { const x = M + i % 8 * (cw + 8), yy = y + Math.floor(i / 8) * 84; card(x, yy, cw, 76, C.card); text(li.children[0].textContent, x + 10, yy + 28, 22, 600, C.blue); wrap(li.children[1].textContent, x + 10, yy + 46, cw - 16, 13, 2); }); y += Math.ceil(ts.length / 8) * 84 + 12;
   // how each signal moved
