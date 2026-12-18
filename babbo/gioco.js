@@ -128,6 +128,21 @@ const VDIST=()=>{let d='',p='';const r=n=>{let x=Math.sin(n*99.7)*1e4;return x-M
  +`<polygon class="a-pop" style="animation-delay:.9s" points="190,25 310,25 290,135 170,135" fill="#2b2f6b"/>${d}<polyline class="a-traccia" style="animation-delay:2.4s;animation-duration:2.4s" pathLength="1" points="${p}" fill="none" stroke="#fff" stroke-width="2.5"/>`
  +VT(240,146,L('zig-zag: 230 → 300 m','zigzag: 230 → 300 m'),10)+VT(240,160,L('+30% e salti sul mare','+30% and hops over the sea'),10,'#6b6890',undefined,600)
  +`<g class="a-pop" style="animation-delay:4.9s"><rect x="30" y="166" width="260" height="18" rx="9" fill="#ffcb2e"/>`+VT(160,179,L('300 m ÷ 0,0001 s = 3.000 km/s = 1% della luce','300 m ÷ 0.0001 s = 3,000 km/s = 1% of light'),10)+`</g></svg>`};
+const VFUGA=()=>{const cx=80,cy=175,R=80,top=cy-R-8;
+ const st=(d,c,dl,w=2.5)=>`<path class="a-traccia" style="animation-delay:${dl}s;animation-duration:1.6s" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+ const vol=`M${cx} ${top} L330 ${top-40}`;
+ return `<svg viewBox="0 0 320 185" role="img" aria-label="${L('A 8 km/s si gira intorno alla Terra, a 11,2 km/s si scappa, a 3.000 km/s si va dritti nello spazio','At 8 km/s you circle the Earth, at 11.2 km/s you escape, at 3,000 km/s you fly straight into space')}">`
+ +`<rect width="320" height="185" fill="#141a44"/>`+[[30,20],[150,14],[260,30],[300,90],[200,50],[120,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')
+ +`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#2f6fd6"/><path d="M30 130c20-14 40-6 50 6s30 4 44-8" fill="none" stroke="#63d471" stroke-width="14" stroke-linecap="round"/>`
+ +st(`M${cx} ${top} A${R+8} ${R+8} 0 0 1 ${cx+R+8} ${cy}`,'#9fc2ff',.3,2)
+ +st(`M${cx} ${top} C150 ${top} 210 ${top+20} 300 ${top+70}`,'#ffcb2e',1.6)
+ +st(vol,'#ff6b5e',2.9,3)
+ +`<g class="a-pop" style="animation-delay:.9s">${VT(174,150,L('8 km/s: gira intorno','8 km/s: goes round'),9,'#9fc2ff','start')}</g>`
+ +`<g class="a-pop" style="animation-delay:2.2s">${VT(312,180,L('11,2 km/s: scappa','11.2 km/s: escapes'),9,'#ffcb2e','end')}</g>`
+ +`<g class="a-pop" style="animation-delay:3.5s">${VT(250,80,L('3.000 km/s: dritto nello spazio','3,000 km/s: straight into space'),10,'#ff6b5e')}</g>`
+ +`<circle r="5" fill="#e0453a" stroke="#fff" stroke-width="1.5"><animateMotion path="${vol}" begin="3s" dur="1.2s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 1 1"/></circle>`
+ +`<g class="a-pop" style="animation-delay:4.6s"><rect x="8" y="6" width="204" height="28" rx="10" fill="#ffcb2e"/>`
+ +VT(110,18,L('Per restare sulla curva della Terra','To stay on the Earth’s curve'),9)+VT(110,29,L('servirebbero 147.000 g, sempre','he would need 147,000 g, all the time'),9)+`</g></svg>`};
 const T=[
 /* 1 ------------------------------------------------------------------ */
 {k:'lista',c:'#2b3a8c',tit:L('La lista','The list'),
@@ -338,8 +353,8 @@ const T=[
    a.msg(L(`<b>BOOM!</b> Oltre 343 metri al secondo si rompe il muro del suono: il boom sveglia tutti i bambini. ${d>3?'Prova ad avvicinare le case: riesci a non svegliarli?':'Anche con le case attaccate, Babbo va '+gr(F.v(d)/F.suono)+' volte più veloce del suono.'}`,`<b>BOOM!</b> Past 343 metres a second you break the sound barrier: the boom wakes every child. ${d>3?'Try moving the homes closer: can you keep them asleep?':'Even with the homes touching, Santa goes '+gr(F.v(d)/F.suono)+' times faster than sound.'}`));
    if((d<=3||lanci>=3)&&!ok){ok=true;$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',()=>a.fine(vic?2:1))}},true)},
  ver:()=>({big:L('3.000 km al secondo','3,000 km a second'),sub:L('cioè 11 milioni di km/h, l’1% della luce','that is 11 million km/h, 1% of light speed'),
-  cmp:L('8.800 volte più veloce del suono, 40 volte più delle stelle cadenti più veloci. L’aria che sfrega lo scalderebbe quasi 100 volte più di tutta la luce del Sole che arriva sulla Terra.','8,800 times faster than sound, 40 times faster than the fastest shooting stars. The rubbing air would heat him almost 100 times more than all the sunlight reaching the Earth.'),
-  conto:VDIST(),
+  cmp:L('8.800 volte più veloce del suono, 40 volte più delle stelle cadenti più veloci. L’aria che sfrega lo scalderebbe quasi 100 volte più di tutta la luce del Sole che arriva sulla Terra. E per scappare dalla Terra bastano 11,2 km al secondo: Babbo finirebbe nello spazio.','8,800 times faster than sound, 40 times faster than the fastest shooting stars. The rubbing air would heat him almost 100 times more than all the sunlight reaching the Earth. And 11.2 km a second is enough to escape the Earth: Santa would end up in space.'),
+  conto:[VDIST(),VFUGA()],
   reg:L('Velocità = strada ÷ tempo. Oltre 343 metri al secondo si supera il muro del suono e si sente un boom. E l’aria che sfrega scalda: per questo le stelle cadenti bruciano.','Speed = distance ÷ time. Past 343 metres a second you break the sound barrier and there is a boom. And rubbing air heats things up: that is why shooting stars burn.'),
   mis:L('Nessuno ha mai sentito un boom la notte di Natale. Strano, no?','Nobody has ever heard a boom on Christmas night. Strange, isn’t it?')})},
 /* 7 ------------------------------------------------------------------ */
@@ -535,7 +550,7 @@ function verdetto(sf){stop();sf=typeof sf==='number'?clamp(sf,0,2):1;const t=T[c
  api.ctl(`<div class="regola"><h3>${L('La regola della fisica','The rule of physics')}</h3><p>${v.reg}</p></div>${v.conto?`<button class="btn alt" id="vc">${L('Guarda il conto','See the sum')}</button>`:''}
   <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%">${stars(n)}<span>${L('Indovinello','Guess')} ${sx(q,1)} · ${L('Sfida','Challenge')} ${sx(sf,2)}${n<3?'<br>'+L('Rifalla per prendere tre stelle.','Play again for three stars.'):''}</span></div>
   ${k<10?`<a class="btn oro" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn oro" href="#pagella">${L('La pagella della fisica','The physics report card')}</a>`}<button class="btn alt" id="ri">${L('Rifai la tappa','Replay this stop')}</button>`);
- if(v.conto){let su=0;$('#vc').onclick=()=>{su^=1;api.sc(su?`<div class="ver vis">${v.conto}</div>`:vv);$('#vc').textContent=su?L('Torna al verdetto','Back to the verdict'):L('Guarda il conto','See the sum')}}
+ if(v.conto){const pg=[].concat(v.conto);let su=0;$('#vc').onclick=()=>{su=(su+1)%(pg.length+1);api.sc(su?`<div class="ver vis">${pg[su-1]}</div>`:vv);$('#vc').textContent=su===pg.length?L('Torna al verdetto','Back to the verdict'):L('Avanti col conto','Next sum')}}
  api.on('ri',()=>apri(cur))}
 
 /* ---------- casa ---------- */
@@ -561,6 +576,7 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
   <li>${L('La notte: dalle 22 di Kiribati (UTC+14) alle 6 delle Samoa Americane (UTC−11), 33 ore.','The night: from 10 pm on Kiribati (UTC+14) to 6 am in American Samoa (UTC−11), 33 hours.')}</li>
   <li>${L('Torre Eiffel 10.100 tonnellate; Grande Piramide circa 2,6 milioni di metri cubi.','Eiffel Tower 10,100 tonnes; Great Pyramid about 2.6 million cubic metres.')}</li>
   <li>${L('Una renna tira circa 130 chili su una slitta (stima); l’uccello più pesante che vola, l’otarda, arriva a 21 chili.','A reindeer pulls about 130 kilos on a sleigh (estimate); the heaviest flying bird, the great bustard, reaches 21 kilos.')}</li>
+  <li>${L('Velocità di fuga dalla Terra 11,2 km/s, velocità per girarle intorno circa 8 km/s; accelerazione per seguire la curva = v² ÷ raggio terrestre (6.371 km).','Escape velocity from the Earth 11.2 km/s, orbital speed about 8 km/s; acceleration to follow the curve = v² ÷ Earth radius (6,371 km).')}</li>
   <li>${L('Suono 343 m/s a 20 °C; meteore fra 11 e 72 km/s (American Meteor Society); luce del Sole sulla Terra 1.361 watt per metro quadro.','Sound 343 m/s at 20 °C; meteors between 11 and 72 km/s (American Meteor Society); sunlight at the Earth 1,361 watts per square metre.')}</li>
   <li>${L('Luce 299.792 km/s; relatività ristretta, Albert Einstein, 1905. Piloti di caccia: circa 9 g con la tuta anti-g.','Light 299,792 km/s; special relativity, Albert Einstein, 1905. Fighter pilots: about 9 g with a g-suit.')}</li>
   <li>${L('Energia usata dall’umanità: circa 620 miliardi di miliardi di joule all’anno (Energy Institute, 2024).','Energy used by humanity: about 620 quintillion joules a year (Energy Institute, 2024).')}</li>
