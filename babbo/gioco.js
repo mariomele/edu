@@ -119,47 +119,6 @@ const ENE=(()=>{const renne=F.renne(F.bambini),massa=F.bambini+renne*F.renna+F.b
  return{renne,massa,casa,hiro,sole,tutto,scala:[[L('una bomba atomica','one atomic bomb'),hiro,'#ffcb2e'],[L('la bomba più grande mai esplosa','the biggest bomb ever'),tsar,'#ff9a3a'],
   [L('tutta l’umanità in un anno','all humanity in a year'),F.energiaMondo,'#5fb0e8'],[L('Babbo da solo, tutta la notte','Santa alone, all night'),solo,'#63d471'],
   [L('il Sole in un secondo','the Sun in one second'),sole,'#fff4c9'],[L('Babbo con sacco e renne','Santa with sack and reindeer'),tutto,'#e8343f']]}})();
-const VT=(x,y,t,sz=11,c='#1d1b3a',a='middle',w=700)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="${a}" font-weight="${w}">${t}</text>`;
-const VNOTTE=()=>{const X=h=>20+h*8.5,f=['Kiribati','','','','','Samoa'];let b='';
- for(let i=0;i<6;i++){const h=i*5;b+=`<g class="a-cresci" style="animation-delay:${.3+i*.35}s"><rect x="${X(h)}" y="${34+i*13}" width="${8*8.5}" height="10" rx="5" fill="#2b2f6b"/>${f[i]?VT(X(h)+34,43+i*13,f[i],9,'#ffcb2e'):''}</g>`}
- return `<svg viewBox="0 0 320 175" role="img" aria-label="${L('Le notti dei fusi una dopo l’altra fanno 33 ore','The time zones’ nights one after another add up to 33 hours')}">`
- +VT(160,14,L('Ogni casa: 8 ore di buio. Il giro: 33 ore','Each home: 8 hours of dark. The round: 33 hours'),11)+b
- +`<line class="a-traccia" pathLength="1" x1="20" y1="122" x2="300" y2="122" stroke="#1d1b3a" stroke-width="2"/><path d="M20 117v10M300 117v10" stroke="#1d1b3a" stroke-width="2"/>`
- +VT(20,138,L('24 dic, 8:00','24 Dec, 8 am'),9,'#1d1b3a','start',600)+VT(300,138,L('25 dic, 17:00','25 Dec, 5 pm'),9,'#1d1b3a','end',600)+VT(160,138,L('ora di Londra','London time'),9,'#6b6890','middle',600)
- +`<g class="a-pop" style="animation-delay:2.8s"><rect x="40" y="148" width="240" height="22" rx="11" fill="#ffcb2e"/>`+VT(160,163,L('118.800 s ÷ 1,2 miliardi = 0,0001 s a casa','118,800 s ÷ 1.2 billion = 0.0001 s a home'),10)+`</g></svg>`};
-const VDIST=()=>{let d='',p='';const r=n=>{let x=Math.sin(n*99.7)*1e4;return x-Math.floor(x)};
- for(let i=0;i<22;i++){const x=180+r(i)*120,y=30+r(i+50)*100;d+=`<circle class="a-pop" style="animation-delay:${1.2+i*.06}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3" fill="#ffcb2e"/>`}
- for(let i=0;i<=6;i++)p+=`${190+i*17},${i%2?125:35} `;
- return `<svg viewBox="0 0 320 185" role="img" aria-label="${L('Un quadrato di 330 metri per casa; il giro a zig-zag nella fascia di notte','A 330-metre square per home; the zigzag round through the night strip')}">`
- +`<rect class="a-pop" x="20" y="30" width="100" height="100" fill="#e8f1ff" stroke="#2f6fd6" stroke-width="2" stroke-dasharray="5 4"/><g class="a-pop" style="animation-delay:0.5s"><path d="M58 92l12-11 12 11v14H58z" fill="#e0453a"/><rect x="66" y="96" width="8" height="10" fill="#1d1b3a"/></g>`
- +VT(70,22,'330 m',11)+VT(70,146,L('1 casa ogni 330×330 m','1 home per 330×330 m'),10)+VT(70,160,L('9 case per km²','9 homes per km²'),10,'#2f6fd6')
- +`<polygon class="a-pop" style="animation-delay:.9s" points="190,25 310,25 290,135 170,135" fill="#2b2f6b"/>${d}<polyline class="a-traccia" style="animation-delay:2.4s;animation-duration:2.4s" pathLength="1" points="${p}" fill="none" stroke="#fff" stroke-width="2.5"/>`
- +VT(240,146,L('zig-zag: 230 → 300 m','zigzag: 230 → 300 m'),10)+VT(240,160,L('+30% e salti sul mare','+30% and hops over the sea'),10,'#6b6890',undefined,600)
- +`<g class="a-pop" style="animation-delay:4.9s"><rect x="30" y="166" width="260" height="18" rx="9" fill="#ffcb2e"/>`+VT(160,179,L('300 m ÷ 0,0001 s = 3.000 km/s = 1% della luce','300 m ÷ 0.0001 s = 3,000 km/s = 1% of light'),10)+`</g></svg>`};
-const VFUGA=()=>{const cx=80,cy=175,R=80,top=cy-R-8;
- const st=(d,c,dl,w=2.5)=>`<path class="a-traccia" style="animation-delay:${dl}s;animation-duration:1.6s" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
- const vol=`M${cx} ${top} L330 ${top-40}`;
- return `<svg viewBox="0 0 320 185" role="img" aria-label="${L('A 8 km/s si gira intorno alla Terra, a 11,2 km/s si scappa, a 3.000 km/s si va dritti nello spazio','At 8 km/s you circle the Earth, at 11.2 km/s you escape, at 3,000 km/s you fly straight into space')}">`
- +`<rect width="320" height="185" fill="#141a44"/>`+[[30,20],[150,14],[260,30],[300,90],[200,50],[120,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')
- +`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#2f6fd6"/><path d="M30 130c20-14 40-6 50 6s30 4 44-8" fill="none" stroke="#63d471" stroke-width="14" stroke-linecap="round"/>`
- +st(`M${cx} ${top} A${R+8} ${R+8} 0 0 1 ${cx+R+8} ${cy}`,'#9fc2ff',.3,2)
- +st(`M${cx} ${top} C150 ${top} 210 ${top+20} 300 ${top+70}`,'#ffcb2e',1.6)
- +st(vol,'#ff6b5e',2.9,3)
- +`<g class="a-pop" style="animation-delay:.9s">${VT(174,150,L('8 km/s: gira intorno','8 km/s: goes round'),9,'#9fc2ff','start')}</g>`
- +`<g class="a-pop" style="animation-delay:2.2s">${VT(312,180,L('11,2 km/s: scappa','11.2 km/s: escapes'),9,'#ffcb2e','end')}</g>`
- +`<g class="a-pop" style="animation-delay:3.5s">${VT(250,80,L('3.000 km/s: dritto nello spazio','3,000 km/s: straight into space'),10,'#ff6b5e')}</g>`
- +`<circle r="5" fill="#e0453a" stroke="#fff" stroke-width="1.5"><animateMotion path="${vol}" begin="3s" dur="1.2s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 1 1"/></circle>`
- +`<g class="a-pop" style="animation-delay:4.6s"><rect x="8" y="6" width="204" height="28" rx="10" fill="#ffcb2e"/>`
- +VT(110,18,L('Per restare sulla curva della Terra','To stay on the Earth’s curve'),9)+VT(110,29,L('servirebbero 147.000 g, sempre','he would need 147,000 g, all the time'),9)+`</g></svg>`};
-const VSACCO=()=>{const n=Math.round(PIR);let p='';
- for(let i=0;i<n;i++){const x=150+(i%6)*28,y=112+Math.floor(i/6)*38;p+=`<path class="a-pop" style="animation-delay:${2.2+i*.18}s" d="M${x} ${y}l13-26 13 26z" fill="#e0b25a" stroke="#a87a2a" stroke-width="1"/>`}
- return `<svg viewBox="0 0 320 185" role="img" aria-label="${L(`Un regalo da 9 litri per 2,4 miliardi di bambini riempie ${n} piramidi`,`A 9-litre gift for 2.4 billion children fills ${n} pyramids`)}">`
- +`<g class="a-pop" style="animation-delay:.2s"><path d="M30 70l30-14 30 14-30 14z" fill="#ff9ac8"/><path d="M30 70v20l30 14V84z" fill="#e0457f"/><path d="M90 70v20l-30 14V84z" fill="#ff6aa8"/></g>`
- +VT(60,40,'30×30×10 cm',10)+VT(60,122,L('1 regalo: 1 kg, 9 litri','1 gift: 1 kg, 9 litres'),10)
- +`<g class="a-pop" style="animation-delay:.9s">${VT(60,145,L('× 2,4 miliardi','× 2.4 billion'),12,'#e0457f')}${VT(60,160,L('+40% di spazi vuoti','+40% gaps'),9,'#6b6890',undefined,600)}</g>`
- +`<path class="a-traccia" style="animation-delay:1.4s;animation-duration:.6s" pathLength="1" d="M108 90h30m-7-6 7 6-7 6" fill="none" stroke="#1d1b3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`
- +p+VT(232,30,L('Grande Piramide: 2,6 milioni di m³','Great Pyramid: 2.6 million m³'),9,'#6b6890')
- +`<g class="a-pop" style="animation-delay:${2.4+n*.18}s"><rect x="110" y="160" width="204" height="20" rx="10" fill="#ffcb2e"/>${VT(212,174,L(`${nf(VOLR/1e6)} milioni di m³ = ${n} piramidi`,`${nf(VOLR/1e6)} million m³ = ${n} pyramids`),10)}</g></svg>`};
 const T=[
 /* 1 ------------------------------------------------------------------ */
 {k:'lista',c:'#2b3a8c',tit:L('La lista','The list'),
@@ -171,14 +130,12 @@ const T=[
 {k:'notte',c:'#16204f',tit:L('Una sola notte','One single night'),
  ver:()=>({big:L('0,0001 secondi','0.0001 seconds'),sub:L('per ogni casa','for each home'),
   cmp:L('33 ore divise per 1,2 miliardi di case: 10.000 case ogni secondo. Un battito di ciglia dura circa un decimo di secondo: mille volte di più.','33 hours divided by 1.2 billion homes: 10,000 homes every second. A blink lasts about a tenth of a second: a thousand times longer.'),
-  conto:VNOTTE(),
   reg:L('Il tempo si divide. Tempo per ogni casa = tempo totale ÷ numero di case. E la Terra gira su se stessa in un giorno: per questo, mentre da una parte è notte, dall’altra è giorno.','Time gets shared. Time per home = total time ÷ number of homes. And the Earth spins once a day: that is why it is night on one side while it is day on the other.'),
   mis:L('Nessuna persona fa 10.000 cose in un secondo.','Nobody does 10,000 things in a second.')})},
 /* 3 ------------------------------------------------------------------ */
 {k:'sacco',c:'#6a2c91',tit:L('Il sacco','The sack'),
  ver:()=>({big:L('2,4 milioni di tonnellate','2.4 million tonnes'),sub:L('con regali da un chilo','with one-kilo gifts'),
   cmp:L(`Pesa come 238 Torri Eiffel. In scatole da 30×30×10 cm, con gli spazi fra l’una e l’altra, riempie ${nf(Math.round(PIR))} Grandi Piramidi d’Egitto.`,`It weighs as much as 238 Eiffel Towers. In 30×30×10 cm boxes, with the gaps between them, it fills ${nf(Math.round(PIR))} Great Pyramids of Egypt.`),
-  conto:VSACCO(),
   reg:L('Massa: quanta materia c’è in una cosa. Tante cose leggere tutte insieme fanno una massa enorme. Massa totale = massa di un regalo × numero dei regali.','Mass: how much matter there is in a thing. Lots of light things together make a huge mass. Total mass = mass of one gift × number of gifts.'),
   mis:L('Nessuna slitta regge 238 Torri Eiffel.','No sleigh can hold 238 Eiffel Towers.')})},
 /* 4 ------------------------------------------------------------------ */
@@ -197,7 +154,6 @@ const T=[
 {k:'velocita',c:'#d9561f',tit:L('Quanto veloce?','How fast?'),
  ver:()=>({big:L('3.000 km al secondo','3,000 km a second'),sub:L('cioè 11 milioni di km/h, l’1% della luce','that is 11 million km/h, 1% of light speed'),
   cmp:L('8.800 volte più veloce del suono, 40 volte più delle stelle cadenti più veloci. L’aria che sfrega lo scalderebbe quasi 100 volte più di tutta la luce del Sole che arriva sulla Terra. E per scappare dalla Terra bastano 11,2 km al secondo: Babbo finirebbe nello spazio.','8,800 times faster than sound, 40 times faster than the fastest shooting stars. The rubbing air would heat him almost 100 times more than all the sunlight reaching the Earth. And 11.2 km a second is enough to escape the Earth: Santa would end up in space.'),
-  conto:[VDIST(),VFUGA()],
   reg:L('Velocità = strada ÷ tempo. Oltre 343 metri al secondo si supera il muro del suono e si sente un boom. E l’aria che sfrega scalda: per questo le stelle cadenti bruciano.','Speed = distance ÷ time. Past 343 metres a second you break the sound barrier and there is a boom. And rubbing air heats things up: that is why shooting stars burn.'),
   mis:L('Nessuno ha mai sentito un boom la notte di Natale. Strano, no?','Nobody has ever heard a boom on Christmas night. Strange, isn’t it?')})},
 /* 7 ------------------------------------------------------------------ */
@@ -248,16 +204,6 @@ function apri(i){stop();cur=i;const t=T[i];
  const p=$('#play');p.style.setProperty('--mondo',t.c);p.classList.toggle('chiaro',!!t.chiaro);
  $('#num').textContent=L(`Tappa ${i+1} di 10`,`Stop ${i+1} of 10`);$('#tt').textContent=t.tit;document.title=t.tit+' · '+L('Babbo Natale e la fisica','Santa and Physics');
  $('#extra').innerHTML='';window.scrollTo(0,0);$('#tt').focus({preventScroll:true});livello(i)}
-function verdetto(n){stop();const t=T[cur],v=t.ver(),k=cur+1;pip(3);
- const vv=`<div class="ver"><div class="timbro">${v.tb||L('Contro la fisica','Against physics')}</div><div class="big${v.big.length>24?' lunga':''}">${v.big}</div><div class="sub">${v.sub}</div><p class="cmp">${v.cmp}</p></div>`;api.sc(vv);
- api.msg(`<span class="mistero">${svg(A.babbo(2),'','-64 -92 128 160')}<span>${v.mis}</span></span>`);
- $('#extra').innerHTML='';
- api.ctl(`<div class="regola"><h3>${L('La regola della fisica','The rule of physics')}</h3><p>${v.reg}</p></div>${v.conto?`<button class="btn alt" id="vc">${L('Guarda il conto','See the sum')}</button>`:''}
-  <div class="fila">${stars(S.st[k]||0)}<span>${n<3?L('Rigioca per prendere tre stelle.','Play again for three stars.'):L('Tre stelle!','Three stars!')}</span></div>
-  ${k<10?`<a class="btn oro" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn oro" href="#pagella">${L('La pagella della fisica','The physics report card')}</a>`}<button class="btn alt" id="ri">${L('Rigioca','Play again')}</button>`);
- if(v.conto){const pg=[].concat(v.conto);let su=0;$('#vc').onclick=()=>{su=(su+1)%(pg.length+1);api.sc(su?`<div class="ver vis">${pg[su-1]}</div>`:vv);$('#vc').textContent=su===pg.length?L('Torna al verdetto','Back to the verdict'):L('Avanti col conto','Next sum')}}
- api.on('ri',()=>livello(cur))}
-
 /* ---------- casa ---------- */
 function casaIn(){stop();cur=-1;$('#casa').hidden=false;$('#play').hidden=true;$('#pagella').hidden=true;$('#esci').hidden=true;document.title=L('Babbo Natale e la fisica','Santa and Physics');
  const ora=T.findIndex((_,i)=>!S.st[i+1]);
@@ -415,7 +361,7 @@ const ST=(x,a,b,c)=>x>=c?3:x>=b?2:x>=a?1:0;
 const LIV=[
 /* 1 la lista: ritmo. Spunti i nomi che passano; la lista è troppo lunga */
 {ora:L('Spunta i nomi!','Tick the names!'),dur:30,
- goal:L('La lista di Babbo scorre. <b>Tocca quando un nome è dentro il cerchio</b> (o premi spazio) per spuntarlo. Più vai avanti, più corre.','Santa’s list rolls by. <b>Tap when a name is inside the ring</b> (or press space) to tick it. The longer you go, the faster it runs.'),
+ goal:L('Tocca quando un nome è dentro il cerchio d’oro.','Tap when a name is inside the gold ring.'),
  init:()=>({n:[],next:.4,ok:0,combo:0,best:0}),
  step(s,dt,K){const ZX=250,r=1.3+K.el*.085,vel=150+K.el*7;s.next-=dt;
   const ul=s.n[s.n.length-1];if(s.next<=0&&(!ul||ul.x<CW-60)){s.next=(.7+Math.random()*.6)/r;s.n.push({x:CW+60,t:NOMI[rnd(NOMI.length)],st:0})}
@@ -439,7 +385,7 @@ const LIV=[
 
 /* 2 una sola notte: lanci i regali nei camini, il regalo si porta dietro la velocità della slitta */
 {ora:L('Nei camini!','Down the chimneys!'),dur:40,
- goal:L('<b>Tocca per lanciare il regalo</b>: deve cadere nel camino. Il regalo va avanti insieme alla slitta, quindi lancialo <b>prima</b>. Le case con la luce accesa sono sveglie: lì non si consegna!','<b>Tap to drop the gift</b>: it must fall into the chimney. The gift moves forward with the sleigh, so drop it <b>early</b>. Homes with the light on are awake: no delivering there!'),
+ goal:L('Tocca per lanciare il regalo, <b>prima</b> del camino. Le case accese sono sveglie!','Tap to drop the gift, <b>before</b> the chimney. Lit homes are awake!'),
  init:()=>{const h=[];for(let x=420;x<CW+200;x+=190+rnd(110))h.push(nuovaCasa(x,.25));return{h,g:[],ok:0,vis:0,sy:130}},
  step(s,dt,K){const SX=200,v=170+K.el*5;s.v=v;s.sy=130+Math.sin(K.el*2.2)*8;
   s.h.forEach(h=>h.x-=v*dt);s.h=s.h.filter(h=>h.x>-90);const lx=s.h[s.h.length-1].x;if(lx<CW+80)s.h.push(nuovaCasa(lx+170+rnd(130),.25));
@@ -461,7 +407,7 @@ const LIV=[
 
 /* 3 il sacco: più massa, meno accelerazione con la stessa forza */
 {ora:L('Carica e vola!','Load up and fly!'),dur:35,
- goal:L('<b>Tieni premuto</b>: le renne tirano su la slitta. Lascia e scende. Prendi i regali al volo senza toccare i tetti. Ma ogni regalo pesa: le renne tirano sempre uguale, la slitta sale sempre più piano.','<b>Hold down</b>: the reindeer pull the sleigh up. Let go and it sinks. Catch gifts in the air without touching the roofs. But every gift is heavy: the reindeer always pull the same, so the sleigh climbs slower and slower.'),
+ goal:L('Tieni premuto per salire. Prendi i regali, evita i tetti.','Hold to climb. Catch the gifts, dodge the roofs.'),
  init:()=>{const h=[];for(let x=300;x<CW+200;x+=200+rnd(120))h.push(nuovaCasa(x));return{h,y:180,vy:0,n:0,g:[],next:.6}},
  step(s,dt,K){const SX=200,v=230,m=1+s.n*.09;
   s.vy+=(800-(K.down?2400/m:0))*dt;s.vy=clamp(s.vy,-480,620);s.y+=s.vy*dt;if(s.y<70){s.y=70;s.vy=0}
@@ -481,7 +427,7 @@ const LIV=[
 
 /* 4 le renne: raddoppiano da sole, premi al momento giusto */
 {ora:L('Tirate al momento giusto!','Pull at the right moment!'),
- goal:L('Le renne raddoppiano da sole: 1, 2, 4, 8… <b>Tocca appena bastano</b> a tirare il sacco (la barra supera la linea). Troppo presto la slitta non si muove, troppo tardi sprechi renne. Tre giri, sacchi sempre più grandi.','The reindeer double by themselves: 1, 2, 4, 8… <b>Tap as soon as there are enough</b> to pull the sack (the bar passes the line). Too early and the sleigh won’t move, too late and you waste reindeer. Three rounds, bigger and bigger sacks.'),
+ goal:L('Le renne raddoppiano: tocca appena superano la linea bianca.','The reindeer double: tap as soon as they pass the white line.'),
  init:()=>({r:0,n:1,t:.55,fase:'conta',ft:0,ris:[],x:0}),
  GIRI:[[1000,L('Una via: 1.000 bambini','One street: 1,000 children')],[1e6,L('Una città: 1 milione','A city: 1 million')],[BIMBI,L('Il mondo: 2,4 miliardi','The world: 2.4 billion')]],
  step(s,dt,K){const g=LIV[3].GIRI[s.r],need=F.renne(g[0]);s.need=need;
@@ -509,7 +455,7 @@ const LIV=[
 
 /* 5 le renne volano? portanza: serve velocità al quadrato per ogni chilo */
 {ora:L('Prendi la rincorsa!','Take a run-up!'),
- goal:L('<b>Tieni premuto</b> per correre, <b>lascia</b> per saltare. Si vola solo se lasci dopo la linea verde e prima della fine della pista. Tre animali, sempre più pesanti.','<b>Hold down</b> to run, <b>let go</b> to jump. You fly only if you let go past the green line and before the end of the runway. Three animals, heavier and heavier.'),
+ goal:L('Tieni premuto per correre, lascia dopo la linea verde.','Hold to run, let go past the green line.'),
  CHI:[[L('Passero','Sparrow'),.03,.01,12,8,6,'#a8683a',.5],[L('Otarda','Great bustard'),21,1.2,20,6,40,'#c9a46a',1],[L('Renna con le ali','Reindeer with wings'),130,1.2,22,7,80,BR,1]],
  init:()=>({r:0,x:0,v:0,y:0,fase:'attesa',ft:0,ris:[],pf:0}),
  step(s,dt,K){const a=LIV[4].CHI[s.r],vt=Math.sqrt(2*a[1]*F.g/(1.2*a[2]*1.2));s.vt=vt;
@@ -544,7 +490,7 @@ const LIV=[
 
 /* 6 quanto veloce: i muri del suono, del calore e della fuga */
 {ora:L('Più veloce!','Faster!'),dur:30,
- goal:L('<b>Tieni premuto</b> per accelerare, lascia per rallentare. Babbo deve andare a 3.000 km al secondo: vedi fin dove arrivi. Sopra gli 8 km/s la slitta scotta: resta fra 8 e 11,2 km/s per 4 secondi, ma non bruciare e non scappare nello spazio!','<b>Hold down</b> to speed up, let go to slow down. Santa must go 3,000 km a second: see how far you get. Above 8 km/s the sleigh gets hot: stay between 8 and 11.2 km/s for 4 seconds, but don’t burn up or fly off into space!'),
+ goal:L('Tieni premuto per accelerare. Resta fra 8 e 11,2 km/s per 4 secondi!','Hold to speed up. Stay between 8 and 11.2 km/s for 4 seconds!'),
  init:()=>{const h=[];for(let x=300;x<CW+200;x+=200+rnd(120))h.push(nuovaCasa(x));return{h,lv:1.3,heat:0,bt:0,m:[0,0,0],esc:0,top:20}},
  step(s,dt,K){if(s.esc){s.esc+=dt;if(s.esc>2.2)s.fine='fuga';return}
   s.lv=clamp(s.lv+(K.down?.55:-.35)*dt,1,4.5);const v=Math.pow(10,s.lv);s.v=v;s.top=Math.max(s.top,v);
@@ -576,7 +522,7 @@ const LIV=[
 
 /* 7 le frenate: tieni premuto per frenare; sopra 9 g Babbo sviene */
 {ora:L('Fermati sul camino!','Stop on the chimney!'),
- goal:L('<b>Tieni premuto per frenare</b>: più tieni, più la frenata è forte. Fermati sopra il camino. Ma sopra i 9 g, il massimo di un pilota di caccia, Babbo vede grigio e sviene: frena presto e a colpi. Tre tetti, sempre più veloci.','<b>Hold down to brake</b>: the longer you hold, the harder you brake. Stop above the chimney. But above 9 g, the most a fighter pilot can take, Santa sees grey and passes out: brake early and in bursts. Three roofs, faster and faster.'),
+ goal:L('Tieni premuto per frenare sul camino. Sopra 9 g Babbo sviene!','Hold to brake on the chimney. Above 9 g Santa passes out!'),
  V0:[40,120,300],
  init:()=>({r:0,x:0,v:40,ht:0,gc:0,bo:0,fase:'vola',ft:0,ris:[]}),
  step(s,dt,K){const v0=LIV[6].V0[s.r],D=v0*v0/(2*3.5*F.g),tol=Math.max(1.5,D*.04);s.D=D;s.tol=tol;
@@ -604,7 +550,7 @@ const LIV=[
 
 /* 8 la luce: carica e spingi; più vai veloce, meno serve spingere. La luce ti supera sempre */
 {ora:L('Insegui la luce!','Chase the light!'),dur:22,
- goal:L('<b>Tieni premuto per caricare</b> il motore e <b>lascia quando la barra è nel verde</b>: è una spinta piena. Arriva al 50%, al 90%, al 99% della velocità della luce. Guarda il raggio di luce: ti supera sempre alla stessa velocità.','<b>Hold to charge</b> the engine and <b>let go when the bar is in the green</b>: that’s a full push. Reach 50%, 90%, 99% of the speed of light. Watch the light beam: it always overtakes you at the same speed.'),
+ goal:L('Tieni premuto per caricare, lascia quando la barra è nel verde.','Hold to charge, let go when the bar is in the green.'),
  init:()=>({phi:0,ch:0,raggi:[],rt:0}),
  step(s,dt,K){if(K.down)s.ch+=dt/.8;
   if(K.rel||s.ch>1.35){const ch=s.ch;s.ch=0;if(ch>=.8&&ch<=1.08){s.phi+=.17;SU.si();K.sprizza(150,225,'#8fe7ff',14,180)}else if(ch>1.08){SU.no();K.scossa(8);K.scritta(L('Troppo!','Too much!'),200,170,RO)}else if(ch>.1){s.phi+=.04*ch;SU.tic()}}
@@ -627,7 +573,7 @@ const LIV=[
 
 /* 9 il camino: stringi Babbo; l'acqua non si schiaccia, quindi si allunga */
 {ora:L('Infila Babbo!','Squeeze Santa in!'),dur:30,
- goal:L('<b>Tieni premuto per stringere Babbo</b> come un tubetto di dentifricio: più è stretto, più si allunga. Quando il camino passa sotto, deve essere più stretto del camino. Stretto giusto, poco meno del camino, vale doppio.','<b>Hold down to squeeze Santa</b> like a toothpaste tube: the thinner he gets, the taller he grows. When the chimney passes under him, he must be thinner than the chimney. Just a little thinner is worth double.'),
+ goal:L('Tieni premuto per stringere Babbo: più stretto del camino!','Hold to squeeze Santa: thinner than the chimney!'),
  init:()=>({w:50,ca:[{x:CW+40,cw:40}],next:1.4,p:0,giu:0}),
  step(s,dt,K){const BX=300,v=250;s.w=clamp(s.w+(K.down?-48:36)*dt,12,50);s.giu=Math.max(0,s.giu-dt);
   s.next-=dt;if(s.next<=0){s.next=1.3+Math.random()*.4;s.ca.push({x:CW+40,cw:[20,25,30,35,40,45][rnd(6)]})}
@@ -645,7 +591,7 @@ const LIV=[
 
 /* 10 latte e biscotti: l'energia che serve è enorme */
 {ora:L('A tutta merenda!','Snack attack!'),dur:30,
- goal:L('<b>Tieni premuto per aprire la bocca</b> di Babbo: mangia i biscotti che arrivano. Ma chiudila quando arriva il carbone! Ogni biscotto dà energia: vediamo quanta ne serve per ripartire da una casa.','<b>Hold down to open Santa’s mouth</b>: eat the cookies that fly in. But shut it when coal comes! Every cookie gives energy: let’s see how much it takes to set off from one home.'),
+ goal:L('Tieni premuto per aprire la bocca. Il carbone no!','Hold to open wide. Not the coal!'),
  init:()=>({o:[],next:.5,n:0,cb:0}),
  step(s,dt,K){const MX=228,v=260+K.el*6;s.next-=dt;if(s.next<=0){s.next=Math.max(.42,.9-K.el*.015);s.o.push({x:CW+30,y:150+Math.random()*120,cb:Math.random()<.27})}
   s.o.forEach(o=>{const y0=o.y;o.x-=v*dt;o.y+=(232-o.y)*dt*1.6;if(!o.f&&o.x<=MX){o.f=1;
@@ -663,51 +609,223 @@ const LIV=[
    msg:L(`Hai mangiato ${s.n} biscotti: ${nf(s.n*150)} calorie. Per ripartire da una sola casa a 3.000 km al secondo Babbo ha bisogno dell’energia di <b>${grd(per)} biscotti</b>. Con sacco e renne, in tutta la notte, l’energia di <b>${grd(ENE.tutto/ENE.hiro)} bombe atomiche</b>. Energia del movimento = ½ × massa × velocità².`,
     `You ate ${s.n} cookies: ${nf(s.n*150)} calories. To set off from a single home at 3,000 km a second Santa needs the energy of <b>${gr(per)} cookies</b>. With sack and reindeer, all night long, the energy of <b>${gr(ENE.tutto/ENE.hiro)} atomic bombs</b>. Energy of motion = ½ × mass × speed².`)}}}];
 
-function livello(i){stop();limg();const d=LIV[i],k=i+1;$('#extra').innerHTML='';pip(1);
+/* ---------- il perché, a cartone animato: ogni tappa è una fila di scene (t titolo, s sottotitolo, f disegno) ---------- */
+const ease=x=>1-Math.pow(1-clamp(x,0,1),3),back=x=>{x=clamp(x,0,1)-1;return 1+2.7*x*x*x+1.7*x*x};
+const cresce=(v,p)=>p>=1?v:v<100?v*p:Math.pow(10,lg(v)*p);/* i numeri grandi crescono a salti di zeri */
+const pillola=(c,t,x,y,sz,col=ORO)=>{c.font=`800 ${sz}px ${FONT}`;const w=c.measureText(t).width+sz*1.2;c.fillStyle='#0d1438d0';c.beginPath();c.roundRect(x-w/2,y-sz*.8,w,sz*1.6,sz*.8);c.fill();scritto(c,t,x,y,sz,col)};
+const righe=(c,t,x,y,w,sz,col)=>{c.font=`800 ${sz}px ${FONT}`;const r=[''];t.split(' ').forEach(p=>{const n=(r[r.length-1]+' '+p).trim();if(c.measureText(n).width>w)r.push(p);else r[r.length-1]=n});r.forEach((l,i)=>scritto(c,l,x,y+(i-(r.length-1)/2)*sz*1.25,sz,col))};
+const globo=(c,x,y,r,rot=0,buio=0)=>{c.fillStyle='#2f7fd0';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.save();c.beginPath();c.arc(x,y,r,0,7);c.clip();c.fillStyle='#4cbf6a';
+ [[0,-.35,.38],[.7,.15,.42],[1.3,-.45,.26],[2,.35,.33],[2.5,-.1,.3]].forEach(([a,b,s])=>{const xx=x+(((a+rot)%2.8+2.8)%2.8-1.4)*r*1.2;c.beginPath();c.ellipse(xx,y+b*r,s*r,s*r*.7,0,0,7);c.fill()});
+ if(buio){c.fillStyle='#0d1438aa';c.fillRect(x,y-r,r,2*r)}c.restore()};
+const arco=(c,x,y,r,fr,col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.arc(x,y,r,-Math.PI/2,-Math.PI/2+fr*2*Math.PI);c.stroke();c.lineCap='butt'};
+const orologio=(c,x,y,r,a)=>{c.fillStyle='#fff';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle=INK;for(let i=0;i<12;i++){const q=i*Math.PI/6;c.beginPath();c.arc(x+Math.cos(q)*r*.82,y+Math.sin(q)*r*.82,i%3?2.5:5,0,7);c.fill()}
+ c.strokeStyle=RO;c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.sin(a)*r*.7,y-Math.cos(a)*r*.7);c.stroke();c.lineCap='butt';c.fillStyle=INK;c.beginPath();c.arc(x,y,7,0,7);c.fill()};
+const occhio=(c,x,y,ap)=>{c.save();c.beginPath();c.ellipse(x,y,120,72,0,0,7);c.clip();c.fillStyle='#fff';c.fillRect(x-120,y-72,240,144);c.fillStyle='#2f7fd0';c.beginPath();c.arc(x,y,40,0,7);c.fill();c.fillStyle=INK;c.beginPath();c.arc(x,y,18,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x+10,y-10,7,0,7);c.fill();
+ c.fillStyle=PE;c.fillRect(x-120,y-72,240,144*(1-ap));c.fillStyle=INK;c.fillRect(x-120,y-75+144*(1-ap),240,6);c.restore();c.strokeStyle='#fff';c.lineWidth=6;c.beginPath();c.ellipse(x,y,120,72,0,0,7);c.stroke()};
+const eiffel=(c,x,y,h,col)=>{c.fillStyle=col;c.beginPath();c.moveTo(x,y-h);c.lineTo(x+h*.32,y);c.lineTo(x+h*.16,y);c.lineTo(x,y-h*.3);c.lineTo(x-h*.16,y);c.lineTo(x-h*.32,y);c.fill()};
+const cubo=(c,x,y,s)=>{const d=s*.35;c.fillStyle=RO;c.fillRect(x-s/2,y-s,s,s);c.fillStyle='#ff6b74';c.beginPath();c.moveTo(x-s/2,y-s);c.lineTo(x-s/2+d,y-s-d);c.lineTo(x+s/2+d,y-s-d);c.lineTo(x+s/2,y-s);c.fill();c.fillStyle=RO2;c.beginPath();c.moveTo(x+s/2,y-s);c.lineTo(x+s/2+d,y-s-d);c.lineTo(x+s/2+d,y-d);c.lineTo(x+s/2,y);c.fill()};
+const freccia=(c,x1,y,x2,col,w=5)=>{const s=Math.sign(x2-x1);c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y);c.lineTo(x2-s*12,y);c.stroke();c.beginPath();c.moveTo(x2,y);c.lineTo(x2-s*16,y-10);c.lineTo(x2-s*16,y+10);c.fill()};
+const carrello=(c,x,y)=>{c.fillStyle='#4cc4f0';c.beginPath();c.roundRect(x,y-34,110,34,8);c.fill();c.fillStyle=INK;[x+22,x+88].forEach(q=>{c.beginPath();c.arc(q,y,11,0,7);c.fill()})};
+const omino=(c,x,y)=>{c.fillStyle=VE;c.beginPath();c.roundRect(x-12,y-6,24,34,8);c.fill();c.fillStyle=PE;c.beginPath();c.arc(x,y-20,14,0,7);c.fill();c.fillStyle=INK;c.beginPath();c.arc(x+5,y-22,2.5,0,7);c.fill()};
+const camino=(c,x,y,w)=>{c.fillStyle='#c2463e';c.fillRect(x-w/2-22,y,w+44,CH-y);c.fillStyle='#1a1020';c.fillRect(x-w/2,y,w,CH-y);c.fillStyle='#fff';c.fillRect(x-w/2-28,y-8,w+56,10)};
+const misura=(c,x1,x2,y,t,col='#fff')=>{c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.moveTo(x1,y-8);c.lineTo(x1,y+8);c.moveTo(x1,y);c.lineTo(x2,y);c.moveTo(x2,y-8);c.lineTo(x2,y+8);c.stroke();scritto(c,t,(x1+x2)/2,y+22,18,col)};
+const biscotto=(c,x,y,r)=>{c.fillStyle='#d9944a';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle='#6b3a1e';[[-.3,-.25],[.3,.12],[-.06,.42]].forEach(([a,b])=>{c.beginPath();c.arc(x+a*r,y+b*r,r*.16,0,7);c.fill()})};
+const lampo=(c,x,y,r)=>{c.fillStyle=ORO;c.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x,y,r*.28,0,7);c.fill()};
+/* barre a confronto, una dopo l'altra; log per numeri lontanissimi */
+const barre=(c,e,it,log)=>{const n=it.length,h=Math.min(64,270/n),y0=135+(270-h*n)/2,vs=it.map(x=>x[1]),lo=log?lg(Math.min(...vs))-.6:0,hi=log?lg(Math.max(...vs)):Math.max(...vs);
+ it.forEach(([t,v,col,tx],i)=>{const a=ease((e-.3-i*.55)/.8),y=y0+i*h+h/2,f=log?(lg(v)-lo)/(hi-lo):v/hi,w=Math.max(6,480*f*a);
+  scritto(c,t,220,y,19,'#fff','right');c.fillStyle=col;c.beginPath();c.roundRect(235,y-h*.32,w,h*.64,10);c.fill();
+  if(a>.9)f>.6?scritto(c,tx,235+w-12,y,18,INK,'right',0):scritto(c,tx,235+w+10,y,18,col,'left')});if(log)scritto(c,L('scala a salti: ogni tacca è ×10','stepped scale: each notch is ×10'),715,412,14,'#ffffffa0','right');if(log)for(let q=Math.ceil(lo);q<=hi;q++){c.fillStyle='#ffffff50';c.fillRect(235+480*(q-lo)/(hi-lo),398,2,6)}};
+const barX=f=>235+480*f;
+const GG=V100*V100/(2*50)/F.g,PER=F.cinetica(F.babbo,V100)/(150*F.kcal),NRENNE=F.renne(BIMBI),REGALI=[RO,'#4cc4f0','#63d471','#ff7ab8'];
+
+const CART=[
+/* 1 la lista */
+[{t:L('2,4 miliardi di bambini','2.4 billion children'),s:L('tutti sulla lista di Babbo','all on Santa’s list'),
+  f(c,p,e){c.globalAlpha=.5;for(let i=0;i<28;i++)scritto(c,NOMI[i%NOMI.length],40+(i*97)%720,120+((e*60+i*53)%300),18,'#fff');c.globalAlpha=1;pillola(c,gr(cresce(BIMBI,p)),CW/2,270,64)}},
+ {t:L('Una lista lunga 24.000 km','A list 24,000 km long'),s:L('più di metà del giro della Terra','more than half way round the Earth'),
+  f(c,p,e){globo(c,CW/2,270,100,e*.15);arco(c,CW/2,270,126,.6*p,'#fff6df',18);c.setLineDash([4,8]);arco(c,CW/2,270,126,.6*p,'#16204f90',4);c.setLineDash([]);pillola(c,`${nf(24000*p)} km`,CW/2,270,28)}},
+ {t:L('Un nome al secondo: 76 anni!','One name a second: 76 years!'),s:L('e Babbo ha una notte sola','and Santa has one night'),
+  f(c,p,e){disegna(c,LI.babbo,150,140+Math.sin(e*3)*4,170,230);orologio(c,540,250,90,e*14);pillola(c,`${nf(Math.min(76,e*22))} ${L('anni','years')}`,540,380,32)}},
+ {t:L('Mille × mille = un milione','A thousand × a thousand = a million'),s:L('e mille milioni fanno un miliardo','and a thousand millions make a billion'),
+  f(c,p,e){const k=Math.min(2,Math.floor(e/2.4)),q=e-k*2.4,col=['#fff',ORO,'#63d471'],W=40,cw=10,x0=CW/2-W*cw/2,y0=125;
+   const n=k?1+999*clamp((q-.7)/1.2,0,1):1000*clamp(q/1.4,0,1);c.fillStyle=col[k];
+   for(let i=0;i<n;i++){const x=x0+(i%W)*cw,y=y0+Math.floor(i/W)*cw;if(k)c.fillRect(x+1,y+1,cw-2,cw-2);else{c.beginPath();c.arc(x+cw/2,y+cw/2,2.4,0,7);c.fill()}}
+   if(k){const z=1-ease(q/.7)*(1-1/W);c.fillStyle=col[k-1];c.fillRect(x0,y0,W*cw*z,25*cw*z)}
+   scritto(c,`${nf(10**(3*k+3))} = ${[L('mille','a thousand'),L('un milione','a million'),L('un miliardo','a billion')][k]}`,CW/2,y0+25*cw+18,28,col[k]);if(k)scritto(c,L(`ogni quadretto = ${nf(10**(3*k))}`,`each square = ${nf(10**(3*k))}`),CW/2,y0+25*cw+44,16,'#fff')}}],
+/* 2 una sola notte */
+[{t:L('1,2 miliardi di case','1.2 billion homes'),s:L('in 33 ore di notte, dalle Kiribati alle Samoa','in 33 hours of night, from Kiribati to Samoa'),
+  f(c,p,e){globo(c,CW/2,262,120,e*.4,1);for(let i=0;i<46;i++){const a=i*2.4,r=12+(i*37%100);const x=CW/2+Math.cos(a)*r,y=262+Math.sin(a)*r;if(x>CW/2+6&&Math.sin(e*4+i)>-.3){c.fillStyle=ORO;c.beginPath();c.arc(x,y,2.6,0,7);c.fill()}}
+   pillola(c,`${grd(cresce(CASE,p))} ${L('case','homes')}`,CW/2,412,26)}},
+ {t:L('10.000 case ogni secondo','10,000 homes every second'),s:L('per 33 ore di fila','for 33 hours straight'),
+  f(c,p,e){const fr=e%1;neveC(c,BASE+28);for(let i=0;i<6;i++)casaC(c,{x:((i*150-e*2600)%900+900)%900-50,col:i,s:.9,aw:1});orologio(c,230,220,90,fr*Math.PI*2);
+   pillola(c,`${nf(Math.floor(fr*10000))} ${L('case','homes')}`,540,220,40)}},
+ {t:L('Un battito di ciglia: 1.000 case','One blink: 1,000 homes'),s:L('un battito dura un decimo di secondo','a blink lasts a tenth of a second'),
+  f(c,p,e){const q=(e%3)/3,ap=q<.5?1-q*2:q<.6?0:(q-.6)/.4;occhio(c,260,255,ap);pillola(c,nf(Math.floor(Math.min(1,q/.6)*1000)),570,240,52);scritto(c,L('case consegnate','homes done'),570,300,20,'#fff');scritto(c,L('al rallentatore','in slow motion'),260,360,18,'#ffffffa0')}},
+ {t:L('Tempo per casa = notte ÷ case','Time per home = night ÷ homes'),s:L('33 ore ÷ 1,2 miliardi = 0,0001 secondi','33 hours ÷ 1.2 billion = 0.0001 seconds'),
+  f(c,p,e){const n=Math.min(2048,Math.pow(2,Math.floor(e*2.4))),x0=100,w=600,y=210;for(let i=0;i<n;i++){c.fillStyle=i%2?ORO:'#ff8a3d';c.fillRect(x0+i*w/n,y,w/n-(n<200?2:-.5),64)}
+   scritto(c,L('33 ore','33 hours'),CW/2,y-28,22,'#fff');pillola(c,n<2048?`÷ ${nf(n)}`:L('÷ 1,2 miliardi: fette invisibili!','÷ 1.2 billion: invisible slices!'),CW/2,y+120,26)}}],
+/* 3 il sacco */
+[{t:L('2,4 milioni di tonnellate','2.4 million tonnes'),s:L('un regalo da un chilo per ogni bambino','a one-kilo gift for every child'),
+  f(c,p,e){neveC(c,BASE+28);const h=30+p*150;c.fillStyle='#c98345';c.beginPath();c.moveTo(CW/2-h*1.6,BASE+30);c.quadraticCurveTo(CW/2,BASE+30-h*2,CW/2+h*1.6,BASE+30);c.fill();
+   for(let i=0;i<14;i++)regaloC(c,CW/2-210+(i*67)%420,((e*280+i*61)%300)+110,22,REGALI[i%4]);pillola(c,`${grd(cresce(2.4e6,p))} ${L('tonnellate','tonnes')}`,CW/2,160,40)}},
+ {t:L('Pesano come 238 Torri Eiffel','As heavy as 238 Eiffel Towers'),
+  f(c,p,e,o){const n=Math.min(238,Math.floor(e*80));if(n>(o.n||0)&&n%10===0)SU.tic();o.n=n;for(let i=0;i<n;i++)eiffel(c,103+(i%20)*31,138+Math.floor(i/20)*22,20,i===n-1?'#fff':ORO);pillola(c,nf(n),CW/2,404,24)}},
+ {t:L('Stessa forza, più massa: più lento','Same force, more mass: slower'),s:L('accelerazione = forza ÷ massa','acceleration = force ÷ mass'),
+  f(c,p,e){const q=e%3.4;[[1,215,L('sacco piccolo','small sack')],[6,365,L('sacco enorme','huge sack')]].forEach(([m,y,tx])=>{const x=110+Math.min(520,95*q*q/m);c.fillStyle='#c98345';c.beginPath();c.arc(x-34,y-40,10+m*5,0,7);c.fill();slittaC(c,x,y,.5);freccia(c,x+105,y-25,x+170,ORO);scritto(c,tx,24,y-92,18,'#fff','left')});
+   scritto(c,L('stessa spinta →','same pull →'),680,125,16,ORO)}}],
+/* 4 le renne */
+[{t:L(`Servono ${grd(NRENNE)} renne`,`It takes ${gr(NRENNE)} reindeer`),s:L('raddoppia 25 volte: 1, 2, 4, 8…','double 25 times: 1, 2, 4, 8…'),
+  f(c,p,e,o){const k=Math.min(lg(NRENNE)/lg(2),e*4),n=Math.pow(2,Math.floor(k));if(Math.floor(k)>(o.k||0)){o.k=Math.floor(k);SU.tic()}for(let i=0;i<Math.min(375,Math.floor(n));i++)disegna(c,LI.renna,40+(i%25)*29,118+Math.floor(i/25)*17,24,22);
+   pillola(c,gr(Math.max(1,k>=lg(NRENNE)/lg(2)?NRENNE:Math.floor(n))),CW/2,400,42)}},
+ {t:L('In fila: 37.000 km','In a line: 37,000 km'),s:L('quasi il giro della Terra, che è 40.000 km','almost round the Earth, which is 40,000 km'),
+  f(c,p,e){const R=128,fr=NRENNE*F.lunRenna/F.equatore*p;globo(c,CW/2,270,100,e*.1);c.fillStyle=BR;for(let a=0;a<fr;a+=.005){const an=-Math.PI/2+a*2*Math.PI;c.beginPath();c.arc(CW/2+Math.cos(an)*R,270+Math.sin(an)*R,3.4,0,7);c.fill()}
+   const an=-Math.PI/2+fr*2*Math.PI;disegna(c,LI.renna,CW/2+Math.cos(an)*R-20,270+Math.sin(an)*R-19,40,38);pillola(c,`${nf(Math.round(37*p)*1000)} km`,CW/2,270,26)}},
+ {t:L('Doppio peso, doppie renne','Twice the weight, twice the reindeer'),s:L('ogni renna tira 130 kg, non di più','each reindeer pulls 130 kg, no more'),
+  f(c,p,e){[1,2,4].forEach((n,r)=>{const a=ease((e-r*.8)/.6);if(a<=0)return;const y=170+r*92;c.globalAlpha=a;c.strokeStyle=ORO;c.lineWidth=3;c.beginPath();c.moveTo(200,y);c.lineTo(270+(n-1)*64,y);c.stroke();
+   c.fillStyle='#c98345';c.beginPath();c.arc(170,y,18*Math.sqrt(n)+8,0,7);c.fill();scritto(c,`${n*130} kg`,170,y,15,'#fff');for(let i=0;i<n;i++)disegna(c,LI.renna,250+i*64+Math.sin(e*9+i)*2,y-30,60,56);c.globalAlpha=1})}}],
+/* 5 le renne volano? */
+[{t:L('Una renna pesa 130 kg','A reindeer weighs 130 kg'),s:L('il più pesante uccello che vola: 21 kg','the heaviest flying bird: 21 kg'),
+  f(c,p,e){barre(c,e,[[L('passero','sparrow'),.03,'#d9b48a','30 g'],[L('otarda','bustard'),21,'#c9a46a','21 kg'],[L('renna','reindeer'),130,RO,'130 kg']]);
+   if(e>1.8){const x=barX(21/130);c.setLineDash([6,6]);c.strokeStyle='#63d471';c.lineWidth=3;c.beginPath();c.moveTo(x,140);c.lineTo(x,395);c.stroke();c.setLineDash([]);scritto(c,L('si vola fino a qui','flying stops here'),x,415,17,'#63d471')}}},
+ {t:L('Le servirebbero ali enormi','It would need huge wings'),s:L('grandi quasi come un tavolo da ping pong','almost as big as a ping pong table'),
+  f(c,p,e){const W=2.74*95,H=1.525*95;c.strokeStyle='#ffffff90';c.setLineDash([8,6]);c.lineWidth=3;c.strokeRect(CW/2-W/2,200,W,H);c.setLineDash([]);scritto(c,L('tavolo da ping pong','ping pong table'),CW/2,186,16,'#ffffffb0');
+   const wl=40+p*W*.5,fl=Math.sin(e*7)*.3;c.fillStyle='#ffffffe0';[-1,1].forEach(sg=>{c.save();c.translate(CW/2,270);c.scale(sg,1);c.rotate(-.15+fl);c.beginPath();c.ellipse(wl*.5,0,wl*.55,wl*.2,0,0,7);c.fill();c.restore()});disegna(c,LI.renna,CW/2-58,218,116,108)}},
+ {t:L('Doppio più grande: ali ×4, peso ×8','Twice as big: wings ×4, weight ×8'),s:L('per questo i giganti non volano','that is why giants don’t fly'),
+  f(c,p,e){const q=1+ease((e%4.5)/2.6),s=55*q;c.fillStyle='#ffffffd8';c.fillRect(240-s/2,290-s,s,s);scritto(c,L('ali','wings'),240,315,20,'#fff');pillola(c,`×${nf(q*q,1)}`,240,362,30,'#63d471');
+   cubo(c,540,290,s);scritto(c,L('peso','weight'),540,315,20,'#fff');pillola(c,`×${nf(q*q*q,1)}`,540,362,30,'#ff8a8f');c.setLineDash([5,5]);c.strokeStyle=INK;c.lineWidth=2;[240,540].forEach(x=>c.strokeRect(x-27.5,235,55,55));c.setLineDash([])}}],
+/* 6 quanto veloce */
+[{t:L('Babbo: 3.000 km al secondo','Santa: 3,000 km a second'),s:L('11 milioni di km all’ora','11 million km an hour'),
+  f(c,p,e){const k=v=>`${nf(v*3.6)} km/h`;barre(c,e,[[L('auto','car'),40,'#8fe7ff',k(40)],[L('aereo','plane'),250,'#8fe7ff',k(250)],[L('suono','sound'),F.suono,'#fff',k(F.suono)],[L('razzo','rocket'),11200,'#ff8a3d',k(11200)],[L('Babbo','Santa'),V100,ORO,L('11 milioni km/h','11 million km/h')]],1)}},
+ {t:L('8.800 volte il suono: BOOM!','8,800 times sound speed: BOOM!'),s:L('il boom sveglierebbe tutti','the boom would wake everyone up'),
+  f(c,p,e,o){const q=(e%2.4)/2.4,x=-200+q*1200;neveC(c,BASE+28);for(let i=0;i<5;i++)casaC(c,{x:90+i*155,col:i,s:1,aw:x>90+i*155+60});
+   c.strokeStyle='#ffffff90';c.lineWidth=3;for(let r=1;r<5;r++){c.beginPath();c.moveTo(x-r*70,170-r*42);c.lineTo(x,170);c.lineTo(x-r*70,170+r*42);c.stroke()}slittaC(c,x,170,.5);
+   if(q>.42&&!o.b){o.b=1;SU.boom();o.sh=.5}if(q<.42)o.b=0;if(q>.42&&q<.7)scritto(c,'BOOM!',CW/2,250,76*back((q-.42)/.1),ORO)}},
+ {t:L('Oltre 11,2 km/s scappi dalla Terra','Past 11.2 km/s you escape the Earth'),s:L(`e Babbo va ${nf(V100/11200)} volte più veloce`,`and Santa goes ${nf(V100/11200)} times faster`),
+  f(c,p,e){globo(c,190,340,120,e*.1);c.setLineDash([4,8]);c.strokeStyle='#ffffff70';c.lineWidth=2;c.beginPath();c.arc(190,340,175,0,7);c.stroke();c.setLineDash([]);scritto(c,L('a 8 km/s le giri intorno','at 8 km/s you orbit'),190,148,16,'#ffffffb0');
+   const q=(e%2.4)/2.4,x=330+q*560,y=270-q*250;c.strokeStyle='#ffcb2e90';c.lineWidth=5;c.beginPath();c.moveTo(310,290);c.lineTo(x,y);c.stroke();slittaC(c,x,y,.4)}},
+ {t:L('Velocità = strada ÷ tempo','Speed = distance ÷ time'),s:L('300 m ÷ 0,0001 s = 3.000 km al secondo','300 m ÷ 0.0001 s = 3,000 km a second'),
+  f(c,p,e,o){neveC(c,BASE+28);casaC(c,{x:160,col:1,s:1.1});casaC(c,{x:640,col:3,s:1.1});freccia(c,215,250,640,'#fff',3);freccia(c,585,250,160,'#fff',3);pillola(c,'300 m',CW/2,250,24,'#fff');
+   const lato=Math.floor(e/.9)%2,q=(e%.9)/.9;if(lato!==o.l){o.l=lato;SU.tic()}if(q<.12){c.fillStyle=`rgba(255,203,46,${1-q/.12})`;c.fillRect(160,150,480,26)}slittaC(c,lato?600:130,190,.45);pillola(c,L('0,0001 secondi','0.0001 seconds'),CW/2,340,24)}}],
+/* 7 le frenate */
+[{t:L(`Per fermarsi: ${grd(GG,0)} g`,`To stop: ${gr(GG,0)} g`),s:L('1 g è il peso che senti stando fermo','1 g is the weight you feel standing still'),
+  f(c,p,e){barre(c,e,[[L('in piedi','standing'),1,'#8fe7ff','1 g'],[L('montagne russe','roller coaster'),4,'#8fe7ff','4 g'],[L('pilota di caccia','fighter pilot'),9,'#ff8a3d','9 g'],[L('Babbo','Santa'),GG,RO,gr(GG,0)+' g']],1)}},
+ {t:L('I regali tirano dritto','The gifts keep going'),s:L('la slitta si ferma, il sacco no','the sleigh stops, the sack doesn’t'),
+  f(c,p,e,o){const q=e%3,sx=Math.min(330,-180+q*580),st=q>=.88;neveC(c,BASE+28);casaC(c,{x:600,col:2,s:1.3});slittaC(c,sx,BASE-120,.55);
+   if(st&&!o.s){o.s=1;SU.frenata();o.sh=.4}if(!st)o.s=0;const t=st?q-.88:0;for(let i=0;i<4;i++)regaloC(c,sx-20+i*14+t*(520+i*70),BASE-150-i*10+t*t*240,20,REGALI[i]);if(st&&t<1)scritto(c,L('Stop!','Stop!'),sx+40,BASE-230,30,RO)}},
+ {t:L('Inerzia: per questo c’è la cintura','Inertia: that’s why we wear seat belts'),s:L('chi si muove vuole continuare a muoversi','moving things want to keep moving'),
+  f(c,p,e,o){const q=e%3,x=Math.min(500,30+q*520),t=Math.min(.78,Math.max(0,q-.9));if(t>0&&!o.s){o.s=1;SU.splat();o.sh=.35}if(!t)o.s=0;
+   [[220,0],[370,1]].forEach(([y,cin])=>{c.fillStyle='#ffffff60';c.fillRect(612,y-40,20,40);carrello(c,x,y);const px=x+50+(cin?0:t*290),py=y-40-(cin?0:t*260-t*t*330);c.save();c.translate(px,py);c.rotate(cin?0:t*2);omino(c,0,0);c.restore();if(cin){c.strokeStyle=ORO;c.lineWidth=5;c.beginPath();c.moveTo(px-12,py-6);c.lineTo(px+12,py+24);c.stroke()}
+    scritto(c,cin?L('con la cintura','with a seat belt'):L('senza cintura','no seat belt'),24,y-90,18,cin?'#63d471':'#ff8a8f','left')})}}],
+/* 8 la luce */
+[{t:L('La luce: 300.000 km al secondo','Light: 300,000 km a second'),s:L('in un secondo fa 7 volte e mezzo il giro della Terra','in one second it goes round the Earth 7½ times'),
+  f(c,p,e){globo(c,CW/2,265,105,e*.05);const g=Math.min(7.5,e*1.6),a=-Math.PI/2+g*2*Math.PI;for(let k=0;k<24;k++){const aa=a-k*.045;c.fillStyle=`rgba(255,230,120,${1-k/24})`;c.beginPath();c.arc(CW/2+Math.cos(aa)*140,265+Math.sin(aa)*140,7-k*.25,0,7);c.fill()}
+   pillola(c,`${nf(g,1)} ${L('giri','laps')}`,CW/2,265,28);scritto(c,L('al rallentatore','in slow motion'),CW-100,130,16,'#ffffffa0')}},
+ {t:L('Più vai veloce, più pesi','The faster you go, the heavier you get'),s:L('alla velocità della luce: peso infinito (Einstein, 1905)','at light speed: infinite weight (Einstein, 1905)'),
+  f(c,p,e,o){const k=Math.min(3,Math.floor(e/1.5));if(k!==o.k){o.k=k;SU.su()}const z=[1,1.4,1.8,2.2][k]*(k===3?1+Math.sin(e*9)*.05:1),pz=back((e-k*1.5)/.4);
+   barraC(c,160,126,480,16,[0,.99,.9999,1][k],ORO);scritto(c,k<3?`${nf([0,99,99.99][k],2)}% ${L('della luce','of light speed')}`:L('100%? Impossibile!','100%? Impossible!'),CW/2,160,20,k<3?'#fff':'#ff8a8f');
+   const w=78*z*(.85+.15*pz),h=105*z*(.85+.15*pz);disegna(c,LI.babbo,300-w/2,412-h,w,h);pillola(c,['120 kg','850 kg',L('8,5 tonnellate','8.5 tonnes'),'∞'][k],560,300,40)}},
+ {t:L('Veloce come la luce: 38 anni','As fast as light: 38 years'),s:L('se si ferma un secondo in ogni casa','if he stops for one second in each home'),
+  f(c,p,e){orologio(c,250,265,95,e*6);pillola(c,`${nf(Math.min(38,e*12))} ${L('anni','years')}`,540,250,52);scritto(c,L('invece di una notte','instead of one night'),540,312,20,'#fff')}}],
+/* 9 il camino */
+[{t:L('Babbo: 50 cm. Camino: 20 cm','Santa: 50 cm. Chimney: 20 cm'),s:L('non ci passa','he doesn’t fit'),
+  f(c,p,e){disegna(c,LI.babbo,150,150+Math.sin(e*3)*3,170,230);misura(c,172,297,395,'50 cm');camino(c,570,300,50);misura(c,545,595,262,'20 cm',ORO)}},
+ {t:L('Stretto 20 cm, è alto 10 metri!','Squeezed to 20 cm, he’s 10 metres tall!'),s:L('come una casa di tre piani','as tall as a three-storey house'),
+  f(c,p,e){const G=BASE+28,M=28;neveC(c,G);c.fillStyle='#e9b46a';c.fillRect(470,G-10.6*M,170,10.6*M);c.fillStyle='#5a2f1a';for(let f=0;f<3;f++)for(let w=0;w<3;w++)c.fillRect(490+w*52,G-10.6*M+18+f*99,30,40);
+   const wd=50-30*p,sy=Math.pow(50/wd,2),h=1.7*M*sy,w=h/sy*.74*(wd/50)*1.6;disegna(c,LI.babbo,330-w/2,G-h,w,h);pillola(c,`${nf(1.7*sy,1)} m`,220,G-h,22);pillola(c,`${L('largo','wide')} ${nf(wd)} cm`,240,G-24,16,'#fff')}},
+ {t:L('L’acqua non si schiaccia','Water can’t be squashed'),s:L('se la stringi da una parte, si allunga dall’altra','squeeze it on one side and it stretches on the other'),
+  f(c,p,e){const q=.5+.5*Math.sin(e*2),rx=80-38*q,ry=6400/rx;c.fillStyle='#4cc4f0';c.beginPath();c.ellipse(CW/2,272,rx,ry*.95,0,0,7);c.fill();c.fillStyle='#ffffff70';c.beginPath();c.ellipse(CW/2-rx*.35,272-ry*.4,rx*.18,ry*.18,0,0,7);c.fill();
+   scritto(c,'🤜',CW/2-rx-34,272,52);scritto(c,'🤛',CW/2+rx+34,272,52)}}],
+/* 10 latte e biscotti */
+[{t:L(`${grd(PER)} biscotti`,`${gr(PER)} cookies`),s:L('per ripartire da una sola casa','to set off from a single home'),
+  f(c,p,e){for(let i=0;i<46;i++)biscotto(c,30+(i*131)%740,110+((e*90+i*47)%320),15);pillola(c,gr(cresce(PER,p)),CW/2,270,56)}},
+ {t:L(`${grd(ENE.tutto/ENE.hiro)} bombe atomiche`,`${gr(ENE.tutto/ENE.hiro)} atomic bombs`),s:L('di energia, per ripartire con slitta, sacco e renne da ogni casa','of energy, to set off with sleigh, sack and reindeer from every home'),
+  f(c,p,e){const n=Math.min(60,Math.floor(e*22));for(let i=0;i<n;i++)lampo(c,82+(i%12)*58,150+Math.floor(i/12)*52,18+Math.sin(e*6+i)*3);pillola(c,gr(cresce(ENE.tutto/ENE.hiro,p)),CW/2,402,28)}},
+ {t:L('Doppia velocità, energia ×4','Twice the speed, 4 × the energy'),s:L('energia del movimento = ½ × massa × velocità²','energy of motion = ½ × mass × speed²'),
+  f(c,p,e){[[1,200],[2,350]].forEach(([v,y])=>{slittaC(c,((e*170*v)%1000)-150,y,.45);scritto(c,v===1?L('veloce','fast'):L('veloce il doppio','twice as fast'),24,y-92,18,'#fff','left');
+   barraC(c,540,y-60,220,18,v*v/4*ease(e/1.4),v===1?'#8fe7ff':ORO,'#ffffff25');scritto(c,`${L('energia','energy')} ×${v*v}`,650,y-82,18,'#fff')})}}]];
+
+function verdetto(){stop();limg();const k=cur+1,t=T[cur],v=t.ver(),bg=t.chiaro?'#6b4e00':t.c;pip(3);$('#extra').innerHTML='';
+ const SC=CART[cur].concat([{t:L('Eppure…','And yet…'),f(c,p,e){disegna(c,LI.babbo,CW/2-70,115+Math.sin(e*2.5)*6,140,190);scritto(c,'?',CW/2+90,140,60,ORO);righe(c,v.mis,CW/2,355,640,28,'#fff')}}]);
+ api.sc(`<canvas width="${CW*2}" height="${CH*2}" style="width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation" aria-hidden="true"></canvas>`);
+ const cv=$('#sc canvas'),c=cv.getContext('2d');c.scale(2,2);let j=0,e=0,last=null,o={};
+ const passa=d=>{const n=j+d;if(n<0||n>=SC.length)return;j=n;e=0;o={};SU.su();mostra()};
+ const mostra=()=>{const q=SC[j],ul=j===SC.length-1;api.msg(`<b>${q.t}</b>${q.s?'<br>'+q.s:''}${ul?'<br>'+v.mis:''}`);
+  api.ctl(`<button class="btn alt" id="sp"${j?'':' disabled'} aria-label="${L('Indietro','Back')}">◀</button>`+(ul
+   ?(k<10?`<a class="btn oro" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn oro" href="#pagella">${L('La pagella','The report card')}</a>`)+`<button class="btn alt" id="ri">${L('Rigioca','Play again')}</button>${stars(S.st[k]||0)}`
+   :`<button class="btn oro" id="sa">${L('Avanti','Next')} ▶</button><span class="tasti">${j+1} / ${SC.length}</span>`));
+  api.on('sp',()=>passa(-1));api.on('sa',()=>passa(1));api.on('ri',()=>livello(cur))};
+ cv.onpointerdown=()=>passa(1);
+ const kd=e=>{if(!cv.isConnected)return removeEventListener('keydown',kd);if(e.code==='ArrowRight'||e.code==='Space'&&e.target===document.body){e.preventDefault();passa(1)}else if(e.code==='ArrowLeft')passa(-1)};addEventListener('keydown',kd);
+ mostra();
+ api.loop(tm=>{if(!cv.isConnected)return false;if(last===null)last=tm;const dt=Math.min(.05,(tm-last)/1000);last=tm;e+=dt;const q=SC[j];
+  c.save();c.clearRect(0,0,CW,CH);if(o.sh>0){o.sh-=dt;const s=o.sh*22;c.translate(Math.sin(e*53)*s,Math.cos(e*41)*s)}
+  cieloC(c,e,0,'#0d1438',bg,0);q.f(c,ease(e/1.8),e,o);
+  c.fillStyle='#0d1438b0';c.fillRect(-30,-30,CW+60,108);c.save();c.translate(CW/2,44);const z=back(e/.4);c.scale(z,z);scritto(c,q.t,0,0,q.t.length>34?27:32,'#fff');c.restore();
+  if(q.s){c.globalAlpha=clamp((e-.25)*3,0,1);scritto(c,q.s,CW/2,84,19,ORO);c.globalAlpha=1}
+  c.fillStyle='#0d1438b0';c.beginPath();c.roundRect(CW/2-SC.length*10-8,426,SC.length*20+16,24,12);c.fill();
+  SC.forEach((_,i)=>{c.fillStyle=i===j?ORO:'#ffffff55';c.beginPath();c.arc(CW/2+(i-(SC.length-1)/2)*20,438,i===j?6:4,0,7);c.fill()});
+  if(e>2.6&&j<SC.length-1){c.globalAlpha=.55+.45*Math.sin(e*4);scritto(c,L('tocca ▶','tap ▶'),CW-46,436,17,'#fff');c.globalAlpha=1}
+  c.restore()})}
+
+const NEVE=Array.from({length:40},(_,i)=>[(i*151.7)%CW,(i*83.3)%CH,1.2+(i%4)*.6,16+(i%5)*8]);
+const TIENI=[0,0,1,0,1,1,1,1,1,1];/* tappe che si giocano tenendo premuto */
+function livello(i){stop();limg();const d=LIV[i],k=i+1,hold=TIENI[i];$('#extra').innerHTML='';pip(1);
  api.sc(`<canvas width="${CW*2}" height="${CH*2}" style="width:100%;height:100%;display:block;touch-action:none;cursor:pointer" aria-label="${d.ora}"></canvas>`);
  const cv=$('#sc canvas'),c=cv.getContext('2d');c.scale(2,2);
- const K={down:false,tap:false,rel:false,el:0,shake:0,P:[],X:[],
-  scossa:n=>{K.shake=Math.max(K.shake,n)},
-  sprizza:(x,y,col,n=10,v=200)=>{for(let j=0;j<n;j++)K.P.push({x,y,vx:(Math.random()-.5)*v*2,vy:-Math.random()*v*1.3,life:.5+Math.random()*.4,col})},
-  scritta:(t,x,y,col='#fff',sz=22,life=1)=>{if(t)K.X.push({t,x,y,col,sz,life,v:-50})},
-  grande:(t,col=ORO)=>{K.X.push({t,x:CW/2,y:CH/2-30,col,sz:40,life:1.3,v:0})}};
- let s=d.init(),stato='pronto',cd=0,last=null,ris=null;
+ const K={down:false,tap:false,rel:false,el:0,tr:0,fl:0,flc:'#fff',P:[],X:[],
+  scossa:n=>{K.tr=Math.min(1,K.tr+n/22);if(n>=10){K.fl=.3;K.flc=RO}},
+  sprizza:(x,y,col,n=10,v=200)=>{for(let j=0;j<n;j++)K.P.push({x,y,vx:(Math.random()-.5)*v*2,vy:-Math.random()*v*1.3,life:.5+Math.random()*.5,col,f:j%3,r:Math.random()*6,vr:(Math.random()-.5)*14,s:3+Math.random()*4})},
+  scritta:(t,x,y,col='#fff',sz=22,life=1)=>{if(t)K.X.push({t,x,y,col,sz,life,v:-50,a:0})},
+  grande:(t,col=ORO)=>{K.X.push({t,x:CW/2,y:CH/2-30,col,sz:44,life:1.3,v:0,a:0});K.fl=.22;K.flc='#fff';[ORO,RO,'#63d471','#4cc4f0'].forEach(q=>K.sprizza(CW/2,CH/2-30,q,6,320))}};
+ let s=d.init(),stato='pronto',cd=0,last=null,ris=null,rt=0,ft=0,vis=0;
  if(location.search.includes('prova'))window.__s=()=>({s,K,stato,ris});/* per i test automatici */
- const giu=()=>{if(K.down)return;K.down=true;K.tap=true;if(stato==='pronto'){stato='via';cd=1;SU.tic()}},su=()=>{if(K.down){K.down=false;K.rel=true}};
+ const giu=()=>{if(stato==='fine'){if(ft>1.6)verdetto();return}if(K.down)return;K.down=true;K.tap=true;if(stato==='pronto'){stato='via';cd=1.5;beep(660,.12,'triangle',.1)}},su=()=>{if(K.down){K.down=false;K.rel=true}};
  cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}giu()};cv.onpointerup=cv.onpointercancel=su;cv.oncontextmenu=e=>e.preventDefault();
  const kd=e=>{if(!cv.isConnected)return removeEventListener('keydown',kd);if(e.code==='Space'){e.preventDefault();if(!e.repeat)giu()}},
   ku=e=>{if(!cv.isConnected)return removeEventListener('keyup',ku);if(e.code==='Space'){e.preventDefault();su()}};
  addEventListener('keydown',kd);addEventListener('keyup',ku);
  api.msg(d.goal);api.ctl(`<p class="tasti">${L('Si gioca toccando la scena o con la barra spaziatrice.','Play by touching the scene or with the space bar.')}</p>`);
- const chiudi=()=>{stato='fine';ris=d.esito(s);K.down=false;pip(2);
+ const chiudi=()=>{stato='fine';ft=0;vis=0;ris=d.esito(s);K.down=false;pip(2);
   const old=S.st[k]||0;if(ris.st>old){S.st[k]=ris.st;save();conto()}
-  ris.st?SU.fine():SU.no();
-  api.msg(ris.msg);
-  api.ctl(`<div class="fila">${stars(ris.st)}<span>${ris.st<3?L(`Record: ${S.st[k]||0} su 3`,`Best: ${S.st[k]||0} of 3`):L('Tre stelle!','Three stars!')}</span></div>
-   <button class="btn ${ris.st<3?'oro':''}" id="lr">${L('Riprova','Play again')}</button><button class="btn ${ris.st<3?'alt':'oro'}" id="lf">${L('Il conto vero','The real sum')}</button>`
-   +(k<10?`<a class="btn alt" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn alt" href="#pagella">${L('La pagella','The report card')}</a>`));
-  api.on('lr',()=>livello(i));api.on('lf',()=>verdetto(ris.st))};
- api.loop(t=>{if(!cv.isConnected)return false;if(last===null)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
-  if(stato==='via'){cd-=dt;if(cd<=0){stato='gioco';K.tap=false}}
+  if(!ris.st)SU.no();
+  api.msg(`<b>${ris.tit}</b> · ${L('Ora guarda perché, a cartone animato.','Now watch why, as a cartoon.')}`);
+  $('#extra').innerHTML=`<details class="dett"><summary>${L('I numeri della tua partita','The numbers of your game')}</summary><p>${ris.msg}</p></details>`;
+  api.ctl(`<button class="btn oro" id="lf">▶ ${L('Perché?','Why?')}</button><button class="btn alt" id="lr">${L('Riprova','Play again')}</button>`
+   +(k<10?`<a class="btn alt" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn alt" href="#pagella">${L('La pagella','The report card')}</a>`)
+   +`<span class="fila" style="width:auto">${stars(ris.st)}<span>${L(`Record: ${S.st[k]||0} su 3`,`Best: ${S.st[k]||0} of 3`)}</span></span>`);
+  api.on('lr',()=>livello(i));api.on('lf',()=>verdetto())};
+ api.loop(t=>{if(!cv.isConnected)return false;if(last===null)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;rt+=dt;
+  if(stato==='via'){const a=Math.ceil(cd/.5);cd-=dt;if(cd<=0){stato='gioco';K.tap=false;beep(1320,.25,'triangle',.12);K.grande(L('Via!','Go!'))}else if(Math.ceil(cd/.5)<a)beep(660,.12,'triangle',.1)}
   else if(stato==='gioco'){K.el+=dt;d.step(s,dt,K);if(d.dur&&K.el>=d.dur&&!s.fine)s.fine='tempo';if(s.fine)chiudi()}
-  K.shake*=Math.pow(.02,dt);K.P.forEach(o=>{o.life-=dt;o.vy+=600*dt;o.x+=o.vx*dt;o.y+=o.vy*dt});K.P=K.P.filter(o=>o.life>0);
-  K.X.forEach(o=>{o.life-=dt;o.y+=o.v*dt});K.X=K.X.filter(o=>o.life>0);
-  c.save();c.clearRect(0,0,CW,CH);if(K.shake>.5)c.translate((Math.random()-.5)*K.shake,(Math.random()-.5)*K.shake);
+  else if(stato==='fine'){ft+=dt;while(vis<3&&ft>.6+vis*.45){if(vis<ris.st){beep(880*Math.pow(1.26,vis),.3,'triangle',.12);K.sprizza(CW/2-80+vis*80,CH/2+10,ORO,16,260);if(vis===2)K.grande('',ORO)}else beep(220,.15,'sine',.05);vis++}}
+  K.tr=Math.max(0,K.tr-dt*1.6);K.fl=Math.max(0,K.fl-dt*1.5);
+  K.P.forEach(o=>{o.life-=dt;o.vy+=600*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.r+=o.vr*dt});K.P=K.P.filter(o=>o.life>0);
+  K.X.forEach(o=>{o.life-=dt;o.a+=dt;o.y+=o.v*dt});K.X=K.X.filter(o=>o.life>0);
+  c.save();c.clearRect(0,0,CW,CH);if(K.tr>0){const q=16*K.tr*K.tr;c.translate(Math.sin(rt*47)*q,Math.sin(rt*61)*q)}
   d.draw(c,s,K);
-  K.P.forEach(o=>{c.globalAlpha=Math.max(0,Math.min(1,o.life*2));c.fillStyle=o.col;c.fillRect(o.x-3,o.y-3,6,6)});c.globalAlpha=1;
-  K.X.forEach(o=>{c.globalAlpha=Math.min(1,o.life*2.5);scritto(c,o.t,o.x,o.y,o.sz,o.col)});c.globalAlpha=1;
+  if(i!==7){c.fillStyle='#ffffffb0';NEVE.forEach(([x,y,r,v])=>{c.beginPath();c.arc((x+Math.sin(rt+y)*14+CW)%CW,(y+rt*v)%CH,r,0,7);c.fill()})}
+  K.P.forEach(o=>{c.globalAlpha=Math.max(0,Math.min(1,o.life*2));c.fillStyle=o.col;const z=o.s*Math.min(1,o.life*1.5);if(o.f===1)stellaC(c,o.x,o.y,z*1.6,1);else{c.save();c.translate(o.x,o.y);c.rotate(o.r);c.fillRect(-z,-z*(o.f?1:.5),z*2,z*(o.f?2:1));c.restore()}});c.globalAlpha=1;
+  K.X.forEach(o=>{c.globalAlpha=Math.min(1,o.life*2.5);c.save();c.translate(o.x,o.y);const z=back(o.a/.25);c.scale(z,z);scritto(c,o.t,0,0,o.sz,o.col);c.restore()});c.globalAlpha=1;
+  if(K.fl>0){c.globalAlpha=K.fl;c.fillStyle=K.flc;c.fillRect(-30,-30,CW+60,CH+60);c.globalAlpha=1}
   c.fillStyle='#0d1438cc';c.beginPath();c.roundRect(12,12,CW-24,46,14);c.fill();scritto(c,d.hud(s),30,36,22,'#fff','left',0);
-  if(d.dur){barraC(c,CW-200,29,170,12,K.el/d.dur,ORO);scritto(c,L('tempo','time'),CW-210,36,15,'#fff','right',0)}
-  if(stato!=='gioco'){c.fillStyle='#0d1438b0';c.fillRect(-30,-30,CW+60,CH+60);
-   if(stato==='pronto'){scritto(c,d.ora,CW/2,CH/2-30,46,ORO);scritto(c,L('Tocca per partire','Tap to start'),CW/2,CH/2+30,26,'#fff')}
-   else if(stato==='via')scritto(c,cd>.5?L('Pronti…','Ready…'):L('Via!','Go!'),CW/2,CH/2,54,ORO);
-   else{scritto(c,ris.tit,CW/2,CH/2-50,46,'#fff');[0,1,2].forEach(j=>stellaC(c,CW/2-70+j*70,CH/2+30,28,j<ris.st))}}
+  if(d.dur){barraC(c,CW-200,29,170,12,K.el/d.dur,K.el>d.dur-5?'#ff8a3d':ORO);scritto(c,L('tempo','time'),CW-210,36,15,'#fff','right',0)}
+  if(stato==='pronto'){c.fillStyle='#0d1438c0';c.fillRect(-30,-30,CW+60,CH+60);scritto(c,d.ora,CW/2,118+Math.sin(rt*3)*4,46,ORO);
+   const hy=238,q=hold?(rt%1.6)/1.6:(rt%.9)/.9;
+   if(hold){c.lineWidth=10;c.strokeStyle='#ffffff30';c.beginPath();c.arc(CW/2,hy,50,0,7);c.stroke();arco(c,CW/2,hy,50,q,'#63d471',10);scritto(c,'👆',CW/2,hy+8,54,'#fff','center',0)}
+   else{c.strokeStyle=`rgba(255,203,46,${1-q})`;c.lineWidth=5;c.beginPath();c.arc(CW/2,hy,22+q*44,0,7);c.stroke();scritto(c,'👆',CW/2,hy+8+(q<.2?7:0),54,'#fff','center',0)}
+   scritto(c,hold?L('TIENI PREMUTO','HOLD DOWN'):L('TOCCA','TAP'),CW/2,hy+80,24,'#fff');righe(c,d.goal.replace(/<[^>]+>/g,''),CW/2,372,660,19,'#ffffffd8');scritto(c,L('tocca per partire','tap to start'),CW/2,420,17,ORO)}
+  else if(stato==='via'){c.fillStyle='#0d1438a0';c.fillRect(-30,-30,CW+60,CH+60);const n=Math.ceil(cd/.5),z=back(1-(cd%.5)/.5);c.save();c.translate(CW/2,CH/2);c.scale(z,z);scritto(c,String(n),0,0,110,ORO);c.restore()}
+  else if(stato==='fine'){c.fillStyle=`rgba(13,20,56,${Math.min(.72,ft*2)})`;c.fillRect(-30,-30,CW+60,CH+60);
+   c.save();c.translate(CW/2,CH/2-70);const z=back(ft/.5);c.scale(z,z);scritto(c,ris.tit,0,0,46,'#fff');c.restore();
+   [0,1,2].forEach(j=>{const a=ft-.6-j*.45,z=a>0?back(a/.35):0;stellaC(c,CW/2-80+j*80,CH/2+10,34,0);if(z&&j<ris.st)stellaC(c,CW/2-80+j*80,CH/2+10,34*z,1)});
+   if(ft>1.9){c.globalAlpha=.6+.4*Math.sin(ft*4);pillola(c,`▶ ${L('Tocca: perché?','Tap: why?')}`,CW/2,CH/2+100,22);c.globalAlpha=1}}
   c.restore();K.tap=false;K.rel=false})}
 
 /* ---------- strada ---------- */
 function vai(){const h=location.hash;const m=h.match(/^#t(\d+)$/);
  if(m&&+m[1]>=1&&+m[1]<=10)apri(+m[1]-1);else if(h==='#pagella')pagella();else if(h==='#notte')notte();else casaIn()}
-addEventListener('hashchange',vai);conto();
+addEventListener('hashchange',vai);conto();if(location.search.includes('prova'))window.__v=j=>{apri(j);verdetto()};/* per i test automatici */
 $('#snd').onclick=()=>{S.snd=!S.snd;save();S.snd?MUS.start():MUS.stop();$('#snd').setAttribute('aria-pressed',S.snd)};$('#snd').setAttribute('aria-pressed',S.snd);
 $('#leg').onclick=()=>{LEGGI=!LEGGI;$('#leg').setAttribute('aria-pressed',LEGGI);if(LEGGI)leggi($('#play').hidden?$('.cielo p').textContent:$('#msg').innerHTML);else if(window.speechSynthesis)speechSynthesis.cancel()};
 if(!window.speechSynthesis)$('#leg').hidden=true;
