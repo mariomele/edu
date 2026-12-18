@@ -1571,65 +1571,153 @@ AG.atomo={man:[[50,62,72,40],[50,62,78,36]],
   const X=g.W/2,Y=g.H-38,a=cl((g.N-NID(g.z))*.11,-.42,.42),c=l?'#ff8f9e':'#5ff0a0';x.fillStyle=c;x.beginPath();x.moveTo(X,Y);x.lineTo(X-15,Y+30);x.lineTo(X+15,Y+30);x.fill();x.save();x.translate(X,Y);x.rotate(a);x.strokeStyle=c;x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(-92,0);x.lineTo(92,0);x.stroke();const pok=g.N-NID(g.z+1)>=-1.5-(g.z+1<4?1:0);// il piatto dei protoni si spegne quando un protone verrebbe respinto
   for(const [u,v,k] of [[-92,g.z,pok?'#ff6b5a':'#6b4a5e'],[92,g.N,'#cfc9f2']]){disc(x,u,-16,19,'#16122e');disc(x,u,-16,16.5,k);x.save();x.translate(u,-16);x.rotate(-a);x.fillStyle='#16122e';x.font='700 18px Fredoka';x.fillText(v,0,1);x.restore()}x.restore()}};
 
-// --- Isotopi: la valle della stabilità. Stessi protoni, neutroni diversi ---
-// [protoni, neutroni, tipo, tempo di dimezzamento, fatto]; tipo s stabile, b beta meno (neutrone → protone), p beta più (protone → neutrone), a si spezza in due elii
-const ISOT=[[1,0,'s','','Just one proton: almost all the hydrogen in the universe.'],[1,1,'s','','It is called deuterium. One more neutron and it stays stable: heavy water is made with it.'],[1,2,'b','12 years','It is called tritium: two neutrons are too many for a single proton.'],
- [2,1,'s','','Helium-3: very rare on Earth.'],[2,2,'s','','Helium-4, the one in balloons: a very strong nucleus.'],[2,4,'b','less than a second','Too many neutrons for two protons.'],
- [3,3,'s','','Lithium-6: the rarer lithium.'],[3,4,'s','','Lithium-7: almost all lithium, the one in batteries too.'],[3,5,'b','less than a second','One neutron too many.'],
- [4,3,'p','53 days','It is missing a neutron.'],[4,4,'a','an instant','Beryllium-8: it splits right away into two helium nuclei.'],[4,5,'s','','Beryllium-9: the only stable beryllium.'],[4,6,'b','1.4 million years','It forms in the sky, when cosmic rays hit the air.'],
- [5,3,'p','less than a second','Too few neutrons.'],[5,5,'s','','Boron-10: it eats neutrons, which is why it is used in power plant rods.'],[5,6,'s','','Boron-11: almost all boron is like this.'],[5,7,'b','less than a second','One neutron too many.'],
- [6,4,'p','19 seconds','Too few neutrons.'],[6,5,'p','20 minutes','Hospitals use it to look inside the body (PET scans).'],[6,6,'s','','Carbon-12: almost all carbon, including the carbon in your body.'],[6,7,'s','','Carbon-13: stable, but rarer.'],[6,8,'b','5,730 years','It tells how old wood, bones and mummies are.'],[6,9,'b','a few seconds','Too many neutrons.'],
- [7,5,'p','a fraction of a second','Too few neutrons.'],[7,6,'p','10 minutes','Hospitals use it for PET scans too.'],[7,7,'s','','Nitrogen-14: most of the air you breathe is made of it.'],[7,8,'s','','Nitrogen-15: stable, but rare.'],[7,9,'b','7 seconds','It forms in the water of nuclear power plants.'],
- [8,6,'p','about a minute','Too few neutrons.'],[8,7,'p','2 minutes','In hospitals it shows blood flowing.'],[8,8,'s','','Oxygen-16: almost all the oxygen you breathe.'],[8,9,'s','','Oxygen-17: stable and very rare.'],[8,10,'s','','Oxygen-18: a little heavier. In ancient ice it tells what the climate was like.'],[8,11,'b','27 seconds','Too many neutrons.'],[8,12,'b','14 seconds','Too many neutrons.'],
- [9,8,'p','about a minute','Too few neutrons.'],[9,9,'p','110 minutes','It is in the special sugar used for PET scans: it shows where the body uses the most energy.'],[9,10,'s','','Fluorine-19: the only stable fluorine, the one in toothpaste.'],[9,11,'b','11 seconds','One neutron too many.'],
- [10,8,'p','less than 2 seconds','Too few neutrons.'],[10,9,'p','17 seconds','It is missing a neutron.'],[10,10,'s','','Neon-20: the one in glowing signs.'],[10,11,'s','','Neon-21: stable and rare.'],[10,12,'s','','Neon-22: stable.'],[10,13,'b','37 seconds','One neutron too many.'],
- [11,11,'p','2.6 years','It is missing a neutron.'],[11,12,'s','','Sodium-23: the only stable sodium, the one in salt.'],[11,13,'b','15 hours','One neutron too many.'],
- [12,11,'p','11 seconds','Too few neutrons.'],[12,12,'s','','Magnesium-24: the most common.'],[12,13,'s','','Magnesium-25: stable.'],[12,14,'s','','Magnesium-26: stable.'],[12,15,'b','about 10 minutes','One neutron too many.'],
- [13,14,'s','','Aluminium-27: the only stable aluminium, the one in cans.']],
- ISM=new Map(ISOT.map(q=>[q[0]+','+q[1],q])),isoN=(z,n)=>z===1&&n===1?'Deuterium':z===1&&n===2?'Tritium':E[z-1].n+'-'+(z+n);
-// livelli: da dove parti, dove sono le stelle, quante mosse bastano
-const ILV=[{s:[1,0],c:[[1,1],[1,2],[2,2]],p:3,d:'You are <b>hydrogen</b>. Press → to add a <b class="ne">neutron</b> and grab the stars. The proton stays one: you are still hydrogen, only the weight changes. These are <b>isotopes</b>!'},
- {s:[6,6],c:[[6,5],[6,7],[6,8],[7,8]],p:5,d:'Now you are <b>carbon</b>. ← takes away a neutron, ↑ adds a <b class="pr">proton</b> and changes the element. Dark squares are <b>radioactive</b>: if you stay there, the nucleus changes by itself.'},
- {s:[8,8],c:[[8,7],[8,9],[8,10],[9,10]],p:5,d:'<b>Oxygen</b> has three stable isotopes. Sometimes it pays to let radioactivity carry you!'},
- {s:[10,10],c:[[10,8],[9,9],[8,10]],p:2,d:'<b>Neon-18</b> is two dark squares away. Rush through the first one, then watch the chain!'},
- {s:[4,5],c:[[4,6],[5,5],[5,6],[6,6]],p:3,d:'<b>Beryllium</b> and <b>boron</b>: too many neutrons, and the nucleus climbs one square.'},
- {s:[3,4],c:[[3,5],[4,4],[2,2]],p:1,d:'Last test: from <b>lithium-7</b> add a neutron and watch closely.'}];
+// --- Isotopi e radioattività, in tre parti ---
+// parte 1: gli isotopi veri di cinque elementi. v: neutroni → '' se stabile, altrimenti in quanto tempo se ne trasforma metà
+// a..b neutroni sullo scaffale, go da trovare, no = il nucleo non sta insieme, mid: sotto si trasforma un protone, sopra un neutrone
+const IEL=[
+ {z:1,a:0,b:3,go:[0,1,2],mid:1.5,no:[3],v:{0:'',1:'',2:'12.3 years'},d:'<b>Hydrogen</b> always has <b>1 proton</b>: that is what makes it hydrogen. With <b>+ neutron</b> and <b>− neutron</b> you only change its weight. Find its three isotopes: protium, deuterium and tritium.',
+  f:{0:'Protium is almost all the hydrogen in the universe.',1:'Heavy water is made with deuterium.',2:'Tritium really exists: it was once put in watch hands that glow in the dark.',3:'With 3 neutrons hydrogen does not hold together: it falls apart at once.'}},
+ {z:6,a:4,b:9,go:[6,7,8,5],mid:6.5,v:{4:'19 seconds',5:'20 minutes',6:'',7:'',8:'5,730 years',9:'2.4 seconds'},d:'<b>Carbon</b> always has <b>6 protons</b>. Find the two stable isotopes, carbon-14 and carbon-11. Carbon-11 does not last long: wait and watch, it changes right in front of you!',
+  f:{5:'Hospitals use carbon-11 to look inside the body (PET scans).',6:'Carbon-12 is almost all carbon, including the carbon in your body.',8:'Carbon-14 tells how old wood, bones and mummies are.'}},
+ {z:19,a:19,b:23,go:[20,21,22],mid:21,v:{19:'7.6 minutes',20:'',21:'1.25 billion years',22:'',23:'12 hours'},d:'<b>Potassium</b> has <b>19 protons</b> and it is in bananas too. Find its three natural isotopes: one is radioactive.',
+  f:{21:'Potassium-40 is in bananas and in your body too: that is why they are a tiny bit radioactive. It is very little, nothing to fear.'}},
+ {z:50,a:61,b:76,go:[62,64,65,66,67,68,69,70,72,74],mid:68,v:{61:'35 minutes',62:'',63:'115 days',64:'',65:'',66:'',67:'',68:'',69:'',70:'',71:'27 hours',72:'',73:'129 days',74:'',75:'9.6 days',76:'230,000 years'},d:'<b>Tin</b> has <b>50 protons</b> and holds the record: <b>10 stable isotopes</b>, more than any other element. Big atoms have many isotopes. Find them all!',
+  f:{70:'Tin-120 is the most common.'}},
+ {z:92,a:140,b:148,go:[143,146,147],mid:144,v:{140:'69 years',141:'159,000 years',142:'245,000 years',143:'704 million years',144:'23 million years',145:'6.8 days',146:'4.5 billion years',147:'23 minutes',148:'14 hours'},d:'<b>Uranium</b> has <b>92 protons</b> and <b>no</b> stable isotope: they are all radioactive. Find the two found in nature, uranium-235 and uranium-238, and uranium-239, which is born in power plants.',
+  f:{143:'Uranium-235 is the one that splits in nuclear power plants.',146:'Uranium-238 is the most common: half of it changes in 4.5 billion years, almost the age of the Earth.',147:'Uranium-239 is born in power plants, when uranium-238 catches a neutron.'}}];
+const inm=(z,n)=>z===1?['Protium','Deuterium','Tritium','Hydrogen-4'][n]:E[z-1].n+'-'+(z+n),
+ // quanto aspetta nel gioco prima di trasformarsi: chi dura anni non lo vedi
+ gtm=s=>/second/.test(s)?1.6:/minut/.test(s)?2.4:/ore|hour/.test(s)?3.4:/giorn|day/.test(s)?4.6:0,
+ mkT=(z,n)=>{const A=z+n,t=[];for(let i=0;i<A;i++)t.push(Math.floor((i+1)*z/A)>Math.floor(i*z/A)?'p':'n');return t};
+// parte 2: cento nuclei. T tempo di dimezzamento, to dove si ferma da solo, o risposte, k quella giusta
+const BQ=[{T:8,u:'days',d:'Part 2: <b>you can see radioactivity</b>. Here are 100 nuclei of <b>iodine-131</b>, the one used in hospitals. Each one changes whenever it happens, at random: <b>click</b>! Press <b>Go!</b> and stop time when <b>half</b> are left.'},
+ {T:8,u:'days',to:16,o:['12 days','16 days','32 days'],k:1,d:'Iodine-131 halves in 8 days. After how many days will <b>a quarter</b> be left?'},
+ {T:5730,u:'years',to:11460,o:['5,730 years','11,460 years','22,920 years'],k:1,d:'<b>Carbon-14</b> halves in 5,730 years. A piece of ancient wood still has <b>a quarter</b> of its carbon-14. How old is it?'}];
+// parte 3: la catena dell'uranio-238 fino al piombo-206. [protoni, neutroni, che cosa spara, metà in, 1 = dopo arriva anche un gamma]
+const CH=[[92,146,'a','4.5 billion years'],[90,144,'b','24 days'],[91,143,'b','1 minute'],[92,142,'a','245,000 years'],[90,140,'a','75,000 years'],[88,138,'a','1,600 years'],[86,136,'a','3.8 days'],[84,134,'a','3 minutes'],[82,132,'b','27 minutes',1],[83,131,'b','20 minutes',1],[84,130,'a','0.16 milliseconds'],[82,128,'b','22 years'],[83,127,'b','5 days'],[84,126,'a','138 days'],[82,124,'s','']],
+ CHF={'88,138':'<b>Radium</b> was discovered by Marie Curie: it glows in the dark.','86,136':'<b>Radon</b> is a gas: it seeps out of the ground, which is why cellars need airing.','84,126':'Marie Curie named <b>polonium</b> after her Poland.'},
+ ILV=[0,1,2,3,4,'b0','b1','b2','c'];
 AG.isotopi={man:[[50,50,68,50],[50,50,68,50]],
- via(g){Object.assign(g,{L:-1,mv:0,par:0,vis:new Set,cz:0,cn:0,an:0,td:0,q:null,he:null,c:g.n?46:56});this.liv(g)},
- liv(g){g.L++;const l=ILV[g.L];[g.z,g.N]=l.s;g.oz=g.z;g.on=g.N;g.an=1;g.cz=g.z;g.cn=g.N;g.co=l.c.map(c=>c+'');g.par+=l.p;g.td=0;di(l.d);this.vede(g,1);this.mos(g)},
- mos(g){pro(`${isoN(g.z,g.N)} · <b>${g.L+1}</b> of ${ILV.length} · moves ${g.mv}`)},
- // prima volta su una casella: che cosa è, e se è radioattiva quanto dura
- vede(g,zitto){const k=g.z+','+g.N,q=ISM.get(k);g.el.add(g.z);const i=g.co.indexOf(k);if(i>=0){g.co.splice(i,1);sOk();bot(g,g.W/2,g.H/2,['#ffd84d','#fff'],16);scr(g,g.W/2,g.H/2-g.c,'★','#ffd84d',34)}
-  if(!zitto&&!g.vis.has(k))di(`<b>${isoN(g.z,g.N)}</b>: ${g.z} ${g.z===1?'proton':'protons'} and ${g.N} ${g.N===1?'neutron':'neutrons'}. ${q[4]}${q[2]==='s'?' It is <b>stable</b>.':` It is <b>radioactive</b>: half of these nuclei change in ${q[3]}.`}`);g.vis.add(k);this.mos(g);
-  if(!g.co.length&&!g.fin){g.td=0;g.nxl=.9}else if(!this.arriva(g)){g.trap=3;di('You ended up on <b>helium island</b>: no nucleus with 5 or 8 pieces holds together, so you cannot climb from here. I will take you back to the start.')}},
- // si può ancora arrivare a una stella? passi di una casella più i decadimenti
- arriva(g){const v=new Set,q=[[g.z,g.N]];while(q.length){const [z,n]=q.pop(),k=z+','+n;if(v.has(k)||!ISM.has(k))continue;v.add(k);if(g.co.includes(k))return true;const d={b:[1,-1],p:[-1,1],a:[-2,-2]}[ISM.get(k)[2]];for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1],...(d?[d]:[])])q.push([z+a,n+b])}return false},
- fine(g){{if(g.L<ILV.length-1){this.liv(g);beep(660,.12,'triangle',.05)}else{const x=g.mv-g.par;aFine(g,x<=3?3:x<=12?2:1,'Isotopes collected!','The isotopes of an element have the same protons and a different number of neutrons. With too many or too few neutrons the nucleus is radioactive and changes until it reaches the valley of stable nuclei. No nucleus with 5 or 8 pieces holds together: that is why stars, to make carbon, join three heliums in one go.')}}},
- va(g,dz,dn){if(g.an<1||g.fin||g.trap||!g.co.length)return;const z=g.z+dz,n=g.N+dn;g.mv++;
-  if(!ISM.has(z+','+n)){g.sh=.6;sKo();scr(g,g.W/2+dn*g.c,g.H/2-dz*g.c,'It does not exist!','#ffb0bd',24);di(z<1?'Without protons it is not an element any more.':'A nucleus like this does not hold together: it falls apart in an instant.');this.mos(g);return}
-  beep(dn?300:520,.08,'triangle',.05);this.muovi(g,z,n);this.vede(g)},
- muovi(g,z,n){g.oz=g.z;g.on=g.N;g.z=z;g.N=n;g.an=0;g.td=0},
- tas(g,k){const m={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowUp:[1,0],ArrowDown:[-1,0]}[k];if(m)this.va(g,...m)},
- // col dito: tocca dalla parte dove vuoi andare
- giu(g){const dx=g.px-g.W/2,dy=g.H/2-g.py;if(Math.hypot(dx,dy)<g.c*.45)return;Math.abs(dx)>Math.abs(dy)?this.va(g,0,Math.sign(dx)):this.va(g,Math.sign(dy),0)},
- agg(g,dt){if(g.nxl&&(g.nxl-=dt)<=0){g.nxl=0;this.fine(g)}if(g.trap&&(g.trap-=dt)<=0){g.trap=0;this.muovi(g,...ILV[g.L].s);this.mos(g)}g.an=Math.min(1,g.an+dt*5);const e=es(g.an);g.cz=g.oz+(g.z-g.oz)*e;g.cn=g.on+(g.N-g.on)*e;if(g.he){g.he.t+=dt;if(g.he.t>1.2)g.he=null}
-  const q=ISM.get(g.z+','+g.N);if(g.an<1||g.trap||q[2]==='s'||!g.co.length&&g.L===ILV.length-1)return;g.td+=dt;if(g.td<1.5)return;
-  // decadimento: non conta come mossa
-  const [dz,dn]={b:[1,-1],p:[-1,1],a:[-2,-2]}[q[2]];sKo();g.sh=.4;const X=g.W/2,Y=g.H/2;
-  if(q[2]==='a'){g.he={t:0};bot(g,X,Y,['#ffe27a','#fff'],20)}else{scr(g,X+30,Y-30,q[2]==='b'?'e⁻':'e⁺',q[2]==='b'?'#fff':'#ff9ad5',28);bot(g,X,Y,q[2]==='b'?['#fff']:['#ff9ad5'],10,260)}
-  this.muovi(g,g.z+dz,g.N+dn);this.vede(g,1);if(g.co.length||g.L<ILV.length-1)di(q[2]==='a'?'It split into <b>two helium nuclei</b>!':`${q[2]==='b'?'A <b class="ne">neutron</b> turned into a <b class="pr">proton</b> and an electron flew out':'A <b class="pr">proton</b> turned into a <b class="ne">neutron</b>'}: now you are <b>${isoN(g.z,g.N)}</b>!`)},
- dis(g,x){cieloA(g,x,'#14204a','#3a2a6b');const c=g.c,X=N=>g.W/2+(N-g.cn)*c,Y=Z=>g.H/2-(Z-g.cz)*c;
-  x.fillStyle='#ffffff55';x.font='700 15px Fredoka';x.textAlign='left';x.textBaseline='middle';x.fillText('neutrons →',12,g.H-14);x.save();x.translate(18,g.H-40);x.rotate(-1.5708);x.fillText('protons →',0,0);x.restore();
-  for(const q of ISOT){const [z,n,k]=q,u=X(n),v=Y(z);if(u<-c||u>g.W+c||v<-c||v>g.H+c)continue;const e=E[z-1],s=k==='s',w=c-8;
-   x.fillStyle=s?CF(e.c):'#2a2350';x.beginPath();x.roundRect(u-w/2,v-w/2,w,w,10);x.fill();if(!s){x.strokeStyle=CF(e.c);x.lineWidth=2.5;x.setLineDash([5,4]);x.stroke();x.setLineDash([])}
-   x.fillStyle=s?'#16122e':CF(e.c);x.textAlign='center';x.font=`700 ${c*.36}px Fredoka`;x.fillText(e.s,u+3,v+3);x.font=`700 ${c*.2}px Fredoka`;x.fillText(z+n,u-w*.27,v-w*.27);
-   if(g.co.includes(z+','+n)){const r=c*.17+Math.sin(g.t*5)*2;x.fillStyle='#ffd84d';x.strokeStyle='#16122e';x.lineWidth=2;x.beginPath();for(let i=0;i<10;i++){const a=i*.6283-1.571,rr=i%2?r*.45:r;x.lineTo(u+w*.36+rr*Math.cos(a),v-w*.36+rr*Math.sin(a))}x.closePath();x.fill();x.stroke()}}
-  // il nucleo: protoni rossi, neutroni grigi, e l'anello del tempo se è radioattivo
-  const P=[g.W/2,g.H/2],A=g.z+g.N,R=c*.3+A*.4,q=ISM.get(g.z+','+g.N);if(g.an>=1&&q&&q[2]!=='s'&&g.co.length){x.strokeStyle='#ffd84d';x.lineWidth=5;x.beginPath();x.arc(...P,R+9,-1.571,-1.571+6.283*Math.min(1,g.td/1.5));x.stroke()}
-  disc(x,...P,R+3,'#16122e');for(let i=A-1;i>=0;i--){const r=(R-4)*Math.sqrt((i+.4)/A),a=i*2.39996,p=Math.floor((i+1)*g.z/A)>Math.floor(i*g.z/A);disc(x,P[0]+r*Math.cos(a),P[1]+r*Math.sin(a),A>1?Math.max(4,R*.33):R*.8,p?'#ff6b5a':'#cfc9f2')}occhi(x,P[0],P[1]-2,5);
-  if(g.he){const k=g.he.t/1.2;x.globalAlpha=1-k;disc(x,P[0]+k*180,P[1]-k*120,R,'#ffe27a');occhi(x,P[0]+k*180,P[1]-k*120-2,5,{joy:1});x.globalAlpha=1}
-  x.font='700 14px Fredoka';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#16122e';x.fillStyle='#fff';for(const [u,v,s] of [[c*.62,c*.38,'+n'],[-c*.62,c*.38,'−n'],[c*.38,-c*.62,'+p'],[c*.38,c*.62,'−p']]){x.strokeText(s,P[0]+u,P[1]+v);x.fillText(s,P[0]+u,P[1]+v)}}};
-
+ via(g){Object.assign(g,{L:-1,bOk:0,hit:0,over:0,B:[],ty:[]});this.liv(g)},
+ liv(g){g.L++;const l=ILV[g.L];g.F=typeof l==='number'?'a':l[0];Object.assign(g,{dk:null,post:0,lp:null,nxl:0,td:0,tm:0});
+  if(g.F==='a'){const e=g.e=IEL[l];g.z=e.z;g.N=e.go[0];g.vis=new Set;g.got=new Set;g.ty=mkT(g.z,g.N);di(e.d);this.arr(g,1)}
+  else if(g.F==='b'){const q=g.q=BQ[+l[1]];g.r=+l[1];g.box=Array.from({length:100},()=>({d:0,f:0}));g.u=0;g.gr=[[0,100]];g.bs=q.o?'q':'v';[g.z,g.N]=g.r<2?[53,78]:[6,8];di(q.d)}
+  else{Object.assign(g,{ci:0,ct:0,pa:[],sw:'',gq:0,ht:0,end:0});[g.z,g.N]=CH[0];g.ty=mkT(g.z,g.N);g.oz=g.cz=g.z;g.on=g.cn=g.N;g.an=1;di('Part 3: <b>the uranium chain</b>. Uranium-238 changes many times, all the way to lead. At every jump it shoots something out: stop it with the right shield! <b>Paper</b> for alpha, <b>aluminium</b> for beta, <b>lead</b> for gamma.')}
+  this.mos(g)},
+ mos(g){pro(`<b>Part ${g.F==='a'?1:g.F==='b'?2:3}</b> · ${g.L+1} of ${ILV.length}`)},
+ // parte 1: arrivo su un isotopo
+ arr(g,zitto){const e=g.e,n=g.N,v=e.v[n];g.vis.add(n);g.td=0;g.tm=v?gtm(v):0;
+  if(e.go.includes(n)&&!g.got.has(n)){g.got.add(n);if(!zitto){sOk();const L=this.lay(g);bot(g,L.nx,L.ny,['#ffd84d','#fff'],14)}}
+  if(!zitto)di(`<b>${inm(e.z,n)}</b>: ${e.z} ${e.z===1?'proton':'protons'} and ${n} ${n===1?'neutron':'neutrons'}. ${e.f[n]||''} ${v===''?'It is <b>stable</b>: it stays like this forever.':`It is <b>radioactive</b>: half of these nuclei change in ${v}.`}`);
+  if(g.got.size===e.go.length&&!g.nxl)g.nxl=1.2},
+ va(g,dn){if(g.F!=='a'||g.dk||g.post||g.nxl||g.fin)return;const e=g.e,n=g.N+dn;if(n<e.a||n>e.b)return;
+  if(e.no?.includes(n)){g.vis.add(n);sKo();g.sh=.5;const L=this.lay(g);scr(g,L.nx,L.ny-60,'It falls apart!','#ffb0bd',24);di(e.f[n]);return}
+  if(dn>0)g.ty.push('n');else g.ty.splice(g.ty.lastIndexOf('n'),1);g.N=n;beep(dn>0?300:240,.08,'triangle',.05);this.arr(g)},
+ // parte 2: avvia o ferma il tempo, oppure scegli una risposta
+ b2(g,i){if(g.fin)return;if(g.bs==='v'){g.bs='r';beep(520,.1,'triangle',.05)}else if(g.bs==='r'&&!g.q.to)this.ferma(g);else if(g.bs==='q'&&i>=0){const ok=i===g.q.k;g.ans=i;if(ok){g.bOk++;sOk()}else sKo();g.bs='r';g.ok=ok}else if(g.bs==='f')this.liv(g)},
+ ferma(g){g.bs='f';const n=g.box.filter(b=>!b.d).length,q=g.q,t=Math.round(g.u).toLocaleString(document.documentElement.lang);
+  if(!q.o){const ok=n>=38&&n<=62;if(ok){g.bOk++;sOk()}else sKo();di(`${ok?'Well done!':'Almost.'} You stopped at <b>${t} days</b>, with ${n} nuclei. Iodine-131 halves in about <b>8 days</b>: that is its <b>half-life</b>. You cannot know when one nucleus will change, but you know when half of them have.`)}
+  else if(g.r===1)di(`${g.ok?'Right!':'Not quite.'} After 16 days ${n} are left: about a quarter. Every 8 days half of the ones left go away.`);
+  else di(`${g.ok?'Right!':'Not quite.'} Two half-lives: 5,730 + 5,730 = <b>11,460 years</b>. That is how we find out the age of wood, bones and mummies.`)},
+ // parte 3: scegli lo scudo
+ scudo(g,s){if(g.F==='c'&&!g.fin){g.sw=s;beep(s==='c'?700:s==='a'?500:300,.06,'triangle',.05)}},
+ tas(g,k){if(g.F==='a'){if(k==='ArrowRight')this.va(g,1);if(k==='ArrowLeft')this.va(g,-1)}
+  else if(g.F==='b'){if(k===' '||k==='Enter')this.b2(g,-1);if(g.bs==='q'&&'123'.includes(k)&&k)this.b2(g,+k-1)}
+  else{const s={'1':'c','2':'a','3':'p'}[k];if(s)this.scudo(g,s)}},
+ giu(g){for(const b of g.B){const [x,y,w,h]=b.r;if(g.px>=x&&g.px<=x+w&&g.py>=y&&g.py<=y+h)return b.f()}},
+ lay(g){const n=g.n;return g.F==='a'?(n?{nx:200,ny:146,rm:70,ty:24,by:244,hy:264,b:[[12,280,184,38],[204,280,184,38]],hx:200,hh:342,cx:15,cy:376,cw:70,ch:48,gp:4}:{nx:200,ny:208,rm:104,ty:38,by:345,hy:370,b:[[20,395,180,52],[220,395,180,52]],hx:618,hh:40,cx:432,cy:92,cw:68,ch:84,gp:6})
+  :g.F==='b'?(n?{bx:60,by:64,bs:280,gx:40,gy:414,gw:330,gh:86,tx:200,ty:394,b:[20,530,360,46]}:{bx:40,by:70,bs:300,gx:440,gy:130,gw:340,gh:180,tx:610,ty:70,b:[430,390,360,56]})
+  :(n?{nx:95,qx:200,ny:162,rm:62,ty:24,hy:250,wx:250,tx:350,b:[[10,272,120,48],[140,272,120,48],[270,272,120,48]],cx:40,cy:350,cs:14}:{nx:170,ny:188,rm:88,ty:36,hy:304,wx:560,tx:740,b:[[420,408,120,60],[550,408,120,60],[680,408,120,60]],cx:40,cy:330,cs:12})},
+ // il decadimento animato: un pallino cambia, esce l'elettrone o il positrone
+ dec(g,dt,L,fine){const d=g.dk;d.t+=dt;if(d.t>=.45&&!d.ok){d.ok=1;g.ty[d.i]=d.to;const [px,py]=this.pos(g,d.i,L),a=Math.atan2(py-L.ny,px-L.nx)||-.8;g.lp={x:px,y:py,vx:Math.cos(a)*260,vy:Math.sin(a)*260-60,t:0,s:d.m==='b'?'e⁻':'e⁺',c:d.m==='b'?'#7fd8ff':'#ff9ad5'};beep(d.m==='b'?880:440,.15,'sine',.06)}
+  if(d.t>=1){g.dk=null;fine()}},
+ agg(g,dt){const L=this.lay(g);if(g.lp){const p=g.lp;p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.t>1.4)g.lp=null}
+  if(g.nxl&&!g.tm&&!g.dk&&!g.post&&(g.nxl-=dt)<=0){g.nxl=0;this.liv(g);beep(660,.12,'triangle',.05);return}
+  if(g.F==='a'){const e=g.e;
+   if(g.post){if((g.post-=dt)<=0){g.post=0;const n=e.go.filter(n=>!gtm(e.v[n]||'')).reduce((a,b)=>Math.abs(b-g.N)<Math.abs(a-g.N)?b:a);g.z=e.z;g.N=n;g.ty=mkT(g.z,g.N);g.td=0;g.tm=gtm(e.v[n]||'')}return}
+   if(g.dk)return this.dec(g,dt,L,()=>{const m=g.dk0,v=e.v[g.N];g.z+=m==='b'?1:-1;g.N+=m==='b'?-1:1;g.post=2.2;sOk();
+    di(`${m==='b'?'A <b class="ne">neutron</b> turned into a <b class="pr">proton</b>':'A <b class="pr">proton</b> turned into a <b class="ne">neutron</b>'}: now it is <b>${inm(g.z,g.N)}</b>, another element! In nature it takes ${v}: here we sped it up. Let\'s take another ${E[e.z-1].n.toLowerCase()} nucleus.`)});
+   if(g.tm){g.td+=dt;if(g.td>=g.tm){const m=g.N<e.mid?'p':'b',fr=m==='b'?'n':'p';g.dk0=m;g.dk={m,t:0,i:g.ty.lastIndexOf(fr),to:m==='b'?'p':'n'};g.tm=0}}}
+  else if(g.F==='b'){for(const b of g.box)if(b.f>0)b.f-=dt;
+   if(g.bs==='r'){const q=g.q,du=dt*q.T/2.5;g.u+=du;let k=0;const p=1-Math.pow(2,-du/q.T);for(const b of g.box)if(!b.d&&Math.random()<p){b.d=1;b.f=.5;k++}
+    if(k)beep(1300+Math.random()*600,.02,'square',.025);g.gr.push([g.u,g.box.filter(b=>!b.d).length]);
+    const lim=q.to||q.T*6;if(g.u>=lim){g.u=lim;this.ferma(g)}}}
+  else{g.an=Math.min(1,g.an+dt*3);const e=es(g.an);g.cz=g.oz+(g.z-g.oz)*e;g.cn=g.on+(g.N-g.on)*e;if(g.ht>0)g.ht-=dt;
+   for(const p of g.pa){if(p.st===1){p.t+=dt;continue}p.x+=p.v*dt;
+    if(!p.st&&p.x>=L.wx){const lv={'':0,c:1,a:2,p:3}[g.sw],nd={a:1,b:2,g:3}[p.k];
+     if(lv>=nd){p.st=1;p.t=0;bot(g,L.wx,L.ny,['#fff','#ffd84d'],10);if(lv>nd){g.over++;di(`Stopped! But ${nd===1?'a sheet of <b>paper</b>':'<b>aluminium</b>'} was enough: lead is very heavy, use the lightest shield that works.`)}else{sOk();scr(g,L.wx,L.ny-50,'Stopped!','#7dffb0',22)}}
+     else{p.st=2;di(p.k==='a'?'The alpha got through: a sheet of paper was enough!':p.k==='b'?'Beta goes through paper: you need <b>aluminium</b>.':'Gamma goes through almost everything: you need <b>lead</b>.')}}
+    if(p.st===2&&p.x>=L.tx){p.st=3;g.hit++;g.ht=1;g.sh=.5;sKo()}}
+   g.pa=g.pa.filter(p=>p.st<3&&!(p.st===1&&p.t>.35)&&p.x<g.W+20);
+   if(g.gq>0&&(g.gq-=dt)<=0){g.gq=0;this.spara(g,'g',L);di('Gamma! It is invisible, very strong light: it goes through paper and aluminium.')}
+   if(g.ci<CH.length-1){if(!g.pa.length&&!g.gq&&(g.ct+=dt)>=1.6){g.ct=0;const s=CH[g.ci];this.spara(g,s[2],L);if(s[4])g.gq=1.5;g.ci++;g.oz=g.z;g.on=g.N;[g.z,g.N]=CH[g.ci];g.ty=mkT(g.z,g.N);g.an=0;
+     const f=CHF[g.z+','+g.N];di((s[2]==='a'?'Alpha! It shot out a helium nucleus: 2 protons and 2 neutrons fewer.':'Beta! A neutron turned into a proton and shot out an electron.')+` Now it is <b>${E[g.z-1].n}-${g.z+g.N}</b>.`+(f?' '+f:''))}}
+   else if(!g.pa.length&&!g.gq&&!g.end&&(g.end=1))setTimeout(()=>{if(AR.g!==g||g.fin)return;const bad=3-g.bOk+g.hit;aFine(g,bad===0&&!g.over?3:bad<=2?2:1,'Isotopes and radioactivity!','The isotopes of an element have the same protons and different neutrons. Some are stable, others are radioactive: sooner or later they change and shoot out alpha, beta or gamma. Nobody knows when one nucleus will change, but we know how long it takes for half of them: that is the half-life. The uranium chain ends in lead, which is stable.')},1400)}},
+ spara(g,k,L){g.pa.push({k,x:L.nx+L.rm*.6,v:k==='a'?200:k==='b'?300:320,st:0,t:0});beep(k==='a'?200:k==='b'?900:1500,.12,k==='g'?'sine':'sawtooth',.05);g.sh=.25},
+ pos(g,i,L){const A=g.ty.length,br=Math.min(18,L.rm/(Math.sqrt(A)*1.05)),R=br*Math.sqrt(A)*1.05,r=A>1?R*Math.sqrt((i+.5)/A):0,a=i*2.39996;return[L.nx+r*Math.cos(a),L.ny+r*Math.sin(a),br,R]},
+ // disegni condivisi
+ nuc(g,x,L,un,k){const A=g.ty.length,[,,br,R]=this.pos(g,0,L),s=g.dk?4:un?1+k*3:0;x.save();x.translate(Math.sin(g.t*37)*s,Math.cos(g.t*29)*s);
+  x.globalAlpha=.18+.08*Math.sin(g.t*3);disc(x,L.nx,L.ny,R+16,un?'#ffa94d':'#7dffb0');x.globalAlpha=1;
+  if(un&&k>0&&!g.dk){x.strokeStyle='#ffd84d';x.lineWidth=5;x.beginPath();x.arc(L.nx,L.ny,R+10,-1.571,-1.571+6.283*k);x.stroke()}
+  for(let i=A-1;i>=0;i--){const [px,py]=this.pos(g,i,L);let t=g.ty[i];const d=g.dk;if(d&&d.i===i&&d.t<.45)t=(d.t*14|0)%2?d.to:t;if(br>5)disc(x,px,py,br+1.2,'#16122e');disc(x,px,py,br,t==='p'?'#ff6b5a':'#cfc9f2');if(br>7){disc(x,px-br*.3,py-br*.3,br*.32,'#ffffff66');if(t==='p'){x.fillStyle='#16122e';x.font=`800 ${br*1.1}px Fredoka`;x.fillText('+',px,py+1)}}}
+  if(g.dk){const [px,py]=this.pos(g,g.dk.i,L);x.strokeStyle='#ffd84d';x.lineWidth=3;x.beginPath();x.arc(px,py,br+5+Math.sin(g.t*20)*2,0,6.283);x.stroke()}
+  occhi(x,L.nx,L.ny-R*.1,Math.max(5,Math.min(10,R*.09)),un?{dy:-.6}:{joy:1});x.restore();
+  if(g.lp){const p=g.lp;x.globalAlpha=Math.max(0,1-p.t/1.4);disc(x,p.x,p.y,9,'#16122e');disc(x,p.x,p.y,7,p.c);x.fillStyle='#fff';x.font='700 15px Fredoka';x.fillText(p.s,p.x+16,p.y-12);x.globalAlpha=1}},
+ tit(g,x,L,nm,col){const qx=L.qx??L.nx;x.font=`700 ${g.n?24:30}px Fredoka`;x.fillStyle=col;x.fillText(nm,qx,L.ty);x.font=`700 ${g.n?15:18}px Fredoka`;
+  this.riga(x,qx,L.ty+(g.n?24:30),[[`${g.z} ${g.z===1?'proton':'protons'}`,'#ff8a7a'],[' + ','#fff'],[`${g.N} ${g.N===1?'neutron':'neutrons'}`,'#cfc9f2'],[` = ${g.z+g.N}`,'#fff']])},
+ riga(x,X,Y,ps){let w=0;for(const [s] of ps)w+=x.measureText(s).width;let u=X-w/2;x.textAlign='left';for(const [s,c] of ps){x.fillStyle=c;x.fillText(s,u,Y);u+=x.measureText(s).width}x.textAlign='center'},
+ pil(x,X,Y,tx,c,f){x.font=f;const w=x.measureText(tx).width+28;x.fillStyle=c+'33';x.strokeStyle=c;x.lineWidth=2;x.beginPath();x.roundRect(X-w/2,Y-13,w,26,13);x.fill();x.stroke();x.fillStyle=c;x.fillText(tx,X,Y+1)},
+ bt(g,x,r,tx,fill,f,on=1,sel=0){const [bx,by,bw,bh]=r;x.globalAlpha=on?1:.4;x.fillStyle=fill;x.strokeStyle=sel?'#ffd84d':'#16122e';x.lineWidth=sel?5:3;x.beginPath();x.roundRect(bx,by,bw,bh,12);x.fill();x.stroke();x.fillStyle='#16122e';x.font=`700 ${g.n?15:17}px Fredoka`;
+  const ls=tx.split('\n');ls.forEach((s,i)=>{if(i)x.font=`600 ${g.n?11:12}px Nunito`;x.fillText(s,bx+bw/2,by+bh/2+1+(i-(ls.length-1)/2)*(g.n?15:17))});x.globalAlpha=1;if(on)g.B.push({r,f})},
+ dis(g,x){cieloA(g,x,'#14204a','#3a2a6b');g.B=[];x.textBaseline='middle';x.textAlign='center';const L=this.lay(g);
+  if(g.F==='a')this.disA(g,x,L);else if(g.F==='b')this.disB(g,x,L);else this.disC(g,x,L)},
+ disA(g,x,L){const e=g.e,v=g.dk?null:e.v[g.N],un=v!==''&&v!=null,el=E[g.z-1];
+  this.tit(g,x,L,inm(g.z,g.N),CF(el.c));this.nuc(g,x,L,un||!!g.dk,g.tm?Math.min(1,g.td/g.tm):0);
+  if(g.dk)this.pil(x,L.nx,L.by,g.dk.m==='b'?'neutron → proton + electron':'proton → neutron + positron','#ffd84d',`700 ${g.n?14:16}px Fredoka`);
+  else if(g.post)this.pil(x,L.nx,L.by,'NOW IT IS ANOTHER ELEMENT','#ffd84d',`700 ${g.n?14:16}px Fredoka`);
+  else{this.pil(x,L.nx,L.by,v===''?'STABLE · stays like this forever':'RADIOACTIVE','#'+(v===''?'7dffb0':'ffb057'),`700 ${g.n?14:16}px Fredoka`);if(un){x.font=`600 ${g.n?12:14}px Nunito`;x.fillStyle='#ffffffb0';x.fillText(`half of them change in ${v}${g.tm?'':' (too long to watch here)'}`,L.nx,L.hy)}}
+  const ok=!g.dk&&!g.post&&!g.nxl&&!g.tm||!g.dk&&!g.post&&!g.nxl;this.bt(g,x,L.b[0],'− neutron','#cfc9f2',()=>this.va(g,-1),ok&&g.N>e.a);this.bt(g,x,L.b[1],'+ neutron','#cfc9f2',()=>this.va(g,1),ok&&g.N<e.b);
+  // lo scaffale degli isotopi dell'elemento
+  const ne=E[e.z-1].n;x.font=`700 ${g.n?16:19}px Fredoka`;x.fillStyle='#fff';x.fillText(`Isotopes of ${ne.toLowerCase()} (${e.z} ${e.z===1?'proton':'protons'})`,L.hx,L.hh);
+  x.font=`600 ${g.n?12:14}px Nunito`;x.fillStyle='#ffd84d';x.fillText(`★ found ${g.got.size} of ${e.go.length}`,L.hx,L.hh+(g.n?18:24));
+  const k=e.b-e.a+1;for(let i=0;i<k;i++){const n=e.a+i,cx=L.cx+(i%5)*(L.cw+L.gp),cy=L.cy+Math.floor(i/5)*(L.ch+L.gp),vi=g.vis.has(n),s=e.v[n],no=e.no?.includes(n),cur=n===g.N&&!g.dk&&!g.post;
+   x.beginPath();x.roundRect(cx,cy,L.cw,L.ch,10);x.fillStyle=!vi?'#ffffff12':no?'#ff6b5a33':s===''?'#7dffb0':'#ffb05733';x.fill();if(vi&&s!==''){x.strokeStyle=no?'#ff6b5a':'#ffb057';x.lineWidth=2;x.setLineDash([4,3]);x.stroke();x.setLineDash([])}
+   if(cur){x.strokeStyle='#fff';x.lineWidth=4;x.stroke()}
+   const dark=vi&&s==='';x.fillStyle=dark?'#16122e':vi?'#fff':'#ffffff70';x.font=`700 ${g.n?16:22}px Fredoka`;x.fillText(e.z===1?['H-1','H-2','H-3','H-4'][n]:e.z+n,cx+L.cw/2,cy+(g.n?15:28));
+   x.font=`600 ${g.n?9:10}px Nunito`;const st=!vi?'?':no?'does not hold':s===''?'stable':s;this.wrap(x,st,cx+L.cw/2,cy+(g.n?30:52),L.cw-6,g.n?9:12);
+   if(e.go.includes(n)){const gg=g.got.has(n),r=g.n?6:8,sx=cx+r+3,sy=cy+r+3;x.beginPath();for(let j=0;j<10;j++){const a=j*.6283-1.571,q=j%2?r*.45:r;x.lineTo(sx+q*Math.cos(a),sy+q*Math.sin(a))}x.closePath();x.fillStyle=gg?'#ffd84d':'#ffffff00';x.strokeStyle=gg?'#16122e':'#ffd84d';x.lineWidth=1.5;x.fill();x.stroke()}}
+  if(!g.n){x.font='600 13px Nunito';x.textAlign='left';disc(x,24,470,6,'#ff6b5a');x.fillStyle='#ffffffc0';x.fillText('protons: decide which element you are',36,470);disc(x,24,490,6,'#cfc9f2');x.fillText('neutrons: glue the nucleus together',36,490);x.textAlign='center'}},
+ wrap(x,s,X,Y,w,lh){const ws=s.split(' '),ls=[];let c='';for(const p of ws){const t=c?c+' '+p:p;if(x.measureText(t).width>w&&c){ls.push(c);c=p}else c=t}ls.push(c);ls.forEach((l,i)=>x.fillText(l,X,Y+i*lh))},
+ disB(g,x,L){const q=g.q,n=g.box.filter(b=>!b.d).length,[a,b]=g.r<2?[53,54]:[6,7],ca=CF(E[a-1].c),cb=CF(E[b-1].c),c=L.bs/10;
+  x.font=`700 ${g.n?15:17}px Fredoka`;x.fillStyle='#fff';x.fillText(`100 nuclei of ${E[a-1].n.toLowerCase()}-${g.r<2?131:14}`,L.bx+L.bs/2,L.by-16);
+  g.box.forEach((o,i)=>{const X=L.bx+(i%10+.5)*c,Y=L.by+((i/10|0)+.5)*c;if(o.f>0){x.globalAlpha=o.f*2;disc(x,X,Y,c*.48,'#ffd84d');x.globalAlpha=1}disc(x,X,Y,c*.3,o.d?'#4a4f7a':ca);if(!o.d)occhi(x,X,Y,c*.07,{joy:1})});
+  x.font=`700 ${g.n?18:22}px Fredoka`;this.riga(x,L.bx+L.bs/2,L.by+L.bs+(g.n?18:28),[[`left ${n}`,ca],[' · ','#fff'],[`turned into ${E[b-1].n.toLowerCase()} ${100-n}`,'#9aa0d0']]);
+  // orologio e grafico
+  const t=Math.round(g.u).toLocaleString(document.documentElement.lang);x.font=`700 ${g.n?22:34}px Fredoka`;x.fillStyle='#ffd84d';x.fillText(`${t} ${q.u}`,L.tx,L.ty);
+  const mx=q.to?q.to*1.5:q.T*6,X=u=>L.gx+u/mx*L.gw,Y=v=>L.gy+L.gh-v/100*L.gh;x.strokeStyle='#ffffff40';x.lineWidth=1.5;x.beginPath();x.moveTo(L.gx,L.gy);x.lineTo(L.gx,L.gy+L.gh);x.lineTo(L.gx+L.gw,L.gy+L.gh);x.stroke();
+  x.setLineDash([4,4]);x.font=`600 ${g.n?10:12}px Nunito`;x.textAlign='left';for(const [v,s] of [[50,'half'],[25,'a quarter']]){x.strokeStyle='#ffffff30';x.beginPath();x.moveTo(L.gx,Y(v));x.lineTo(L.gx+L.gw,Y(v));x.stroke();x.fillStyle='#ffffff90';x.fillText(s,L.gx+L.gw-60,Y(v)-8)}x.setLineDash([]);x.textAlign='center';
+  x.strokeStyle=ca;x.lineWidth=3;x.beginPath();g.gr.forEach(([u,v],i)=>i?x.lineTo(X(u),Y(v)):x.moveTo(X(u),Y(v)));x.stroke();
+  x.fillStyle='#ffffff90';x.font=`600 ${g.n?10:12}px Nunito`;x.fillText(`time (${q.u}) →`,L.gx+L.gw/2,L.gy+L.gh+(g.n?10:14));
+  // bottoni
+  if(g.bs==='q'){const [bx,by,bw,bh]=L.b,w=(bw-16)/3;q.o.forEach((s,i)=>this.bt(g,x,[bx+i*(w+8),by,w,bh],s,'#fff',()=>this.b2(g,i)))}
+  else if(g.bs==='v')this.bt(g,x,L.b,'Go!','#7dffb0',()=>this.b2(g,-1));else if(g.bs==='r'&&!q.to)this.bt(g,x,L.b,'Stop!','#ffb057',()=>this.b2(g,-1));else if(g.bs==='f')this.bt(g,x,L.b,'Next →','#ffd84d',()=>this.b2(g,-1))},
+ disC(g,x,L){const s=CH[g.ci],last=g.ci===CH.length-1,el=E[g.z-1];this.tit(g,x,L,`${el.n}-${g.z+g.N}`,CF(el.c));this.nuc(g,x,L,!last,last?0:Math.min(1,g.ct/1.6));
+  x.font=`600 ${g.n?12:14}px Nunito`;x.fillStyle='#ffffffb0';x.fillText(last?'STABLE: the chain ends here':`in nature half of them change in ${s[3]}`,L.qx??L.nx,L.hy);
+  // la piantina da proteggere
+  const ty=L.ny,sad=g.ht>0;x.strokeStyle='#5fd38a';x.lineWidth=6;x.beginPath();x.moveTo(L.tx,ty+50);x.lineTo(L.tx,ty);x.stroke();disc(x,L.tx-14,ty+22,12,'#5fd38a');disc(x,L.tx+14,ty+14,12,'#5fd38a');disc(x,L.tx,ty-8,22,sad?'#ff9a8a':'#ffd84d');occhi(x,L.tx,ty-10,5,sad?{dy:.6}:{joy:1});
+  // lo scudo
+  if(g.sw){const w={c:4,a:12,p:24}[g.sw];x.fillStyle={c:'#ffffff',a:'#c9d1d9',p:'#6b7280'}[g.sw];x.fillRect(L.wx-w/2,ty-70,w,140);x.fillStyle='#fff';x.font=`700 ${g.n?12:14}px Fredoka`;x.fillText({c:'paper',a:'aluminium',p:'lead'}[g.sw],L.wx,ty-84)}
+  else{x.setLineDash([5,5]);x.strokeStyle='#ffffff40';x.lineWidth=2;x.beginPath();x.moveTo(L.wx,ty-70);x.lineTo(L.wx,ty+70);x.stroke();x.setLineDash([])}
+  for(const p of g.pa){const X=p.x;x.globalAlpha=p.st===1?1-p.t/.35:1;if(p.k==='a'){for(let i=0;i<4;i++)disc(x,X+(i%2?6:-6),ty+(i<2?-6:6),7,i%3?'#cfc9f2':'#ff6b5a');x.fillStyle='#fff';x.font='700 16px Fredoka';x.fillText('α',X,ty-22)}
+   else if(p.k==='b'){disc(x,X,ty,6,'#7fd8ff');x.fillStyle='#fff';x.font='700 16px Fredoka';x.fillText('β',X,ty-18)}
+   else{x.strokeStyle='#e9a8ff';x.lineWidth=3;x.beginPath();for(let i=0;i<=24;i++){const u=X-48+i*2;x.lineTo(u,ty+Math.sin(u*.35)*7)}x.stroke();x.fillStyle='#fff';x.font='700 16px Fredoka';x.fillText('γ',X,ty-20)}x.globalAlpha=1}
+  [['c','Paper\nstops α','#ffffff'],['a','Aluminium\nstops α and β','#c9d1d9'],['p','Lead\nstops α, β and γ','#9aa1ad']].forEach(([k,t,c],i)=>this.bt(g,x,L.b[i],t,c,()=>this.scudo(g,k),!g.fin,g.sw===k));
+  // la catena sulla carta dei nuclei
+  const c=L.cs,CX=n=>L.cx+(n-123)*c+c/2,CY=z=>L.cy+(92-z)*c+c/2;x.font=`700 ${c*.75}px Fredoka`;x.textAlign='right';for(const z of [92,90,88,86,84,82]){x.fillStyle=CF(E[z-1].c);x.fillText(E[z-1].s,L.cx-4,CY(z)+1)}x.textAlign='center';
+  x.strokeStyle='#ffffff30';x.lineWidth=1.5;x.beginPath();CH.forEach(([z,n],i)=>i?x.lineTo(CX(n),CY(z)):x.moveTo(CX(n),CY(z)));x.stroke();
+  CH.forEach(([z,n,k],i)=>{x.beginPath();x.roundRect(CX(n)-c/2+1,CY(z)-c/2+1,c-2,c-2,3);if(i<=g.ci){x.fillStyle=k==='s'?'#7dffb0':CF(E[z-1].c);x.fill()}else{x.strokeStyle=CF(E[z-1].c);x.lineWidth=1.2;x.stroke()}});
+  x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.arc(CX(g.cn),CY(g.cz),c*.75,0,6.283);x.stroke();
+  x.font=`600 ${g.n?10:12}px Nunito`;x.fillStyle='#ffffff90';x.textAlign='left';x.fillText('the road from uranium to lead: α goes down 2, β goes up 1',L.cx,L.cy+12*c+12);x.textAlign='center'}};
 // --- 2. Pioggia di elementi: conta gli elettroni esterni e scegli la colonna ---
 const GR8=[1,2,13,14,15,16,17,18];
 AG.gruppi={man:[[50,22,73,22],[50,22,78,22]],
@@ -1788,7 +1876,7 @@ const TP=[
  {id:'nana',w:'c',m:'azione',e:'He',n:'Red dwarf',d:'You are gravity: squeeze your first star and light it up.',r:'Let the star blow off as little as you can',s:()=>Math.max(ar('nana'),sF('r',27,32)),go:()=>aStart('nana')},
  {id:'sole',w:'c',m:'azione',e:'C',n:'Like the Sun',d:'A star like ours. What will it become at the end?',r:'Let the star blow off as little as you can',s:()=>Math.max(ar('sole'),sF('s',38,48)),go:()=>aStart('sole')},
  {id:'gigante',w:'c',m:'azione',e:'Fe',n:'Supernova',d:'A huge star, all the way to iron. Then… BOOM!',r:'Let the star blow off as little as you can',s:()=>Math.max(ar('gigante'),sF('g',70,95)),go:()=>aStart('gigante')},
- {id:'isotopi',w:'d',m:'azione',e:'Li',n:'Isotopes',d:'Same element, different neutrons. Collect the stars in the valley of stable nuclei.',r:'Use few moves',s:()=>ar('isotopi'),go:()=>aStart('isotopi')},
+ {id:'isotopi',w:'d',m:'azione',e:'Li',n:'Isotopes and radioactivity',d:'Same protons, different neutrons: from hydrogen to uranium. Then watch radioactivity and stop it with the right shield.',r:'Answer right and use the lightest shield that works',s:()=>ar('isotopi'),go:()=>aStart('isotopi')},
  {id:'catena',w:'d',m:'azione',e:'U',n:'Chain reaction',d:'A slingshot, a few neutrons, lots of uranium. Start the chain!',r:'Clear the three levels in fewer tries',s:()=>Math.max(ar('catena'),Math.min(3,S.chn)),go:()=>aStart('catena')},
  {id:'freno',w:'d',m:'azione',e:'Fm',n:'Slow the neutrons',d:'They run too fast! Shoot through the material that slows them.',r:'Clear the three levels in fewer tries',s:()=>Math.max(ar('freno'),S.md),go:()=>aStart('freno')},
  {id:'centrale',w:'d',m:'nucleo',e:'B',n:'The power plant',d:'Today you are the boss: light up a whole city.',r:'Finish the shift with the needle in the green',s:()=>S.run,go:rStart},
