@@ -144,7 +144,7 @@ li:nth-child(odd) .slot.got .st{rotate:-3deg}li:nth-child(even) .slot.got .st{ro
 .say.cool{background:var(--color-accent-2);border-color:var(--color-art);color:var(--color-art)}.say.cool b{color:inherit}
 .segs{display:grid;gap:var(--space-xs);margin-top:var(--space-xs)}
 .seg{width:100%;min-height:48px;text-align:left;padding:var(--space-xs) var(--space-sm);border:var(--rule-bar) dashed var(--color-muted);border-radius:12px;background:transparent;font-size:var(--text-lg);line-height:1.3;cursor:pointer;transition:background-color var(--dur-micro) var(--ease-out)}
-.seg:hover:enabled{background:var(--color-accent-2);color:var(--color-art)}
+@media(hover:hover){.seg:hover:enabled{background:var(--color-accent-2);color:var(--color-art)}}
 .seg:disabled{cursor:default;color:inherit;border-color:transparent}
 .seg.fine{background:var(--color-paper-2)}
 .seg.trick{background:var(--color-accent);color:var(--color-accent-ink);border:var(--rule-bar) solid var(--color-accent)}
@@ -226,6 +226,24 @@ footer a{text-underline-offset:.2em;font-weight:700}
 .who a{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--space-md);border-radius:var(--radius-pill);box-shadow:inset 0 0 0 2px var(--color-rule);font-weight:700;text-decoration:none}
 .who a:hover{background:var(--color-paper-2)}.who a[aria-current]{background:var(--color-ink);color:var(--color-paper);box-shadow:none}
 .swap .plain.plain{background:var(--color-paper-2);color:var(--color-ink)}
+
+/* raffica: messaggi a tempo */
+.raf{display:grid;gap:var(--space-md);max-width:640px;margin-inline:auto}
+.raf .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-sm);font-weight:700}
+.raf .hearts{display:flex;gap:6px;font-size:var(--text-lg)}.raf .hearts i{font-style:normal;color:var(--color-accent)}.raf .hearts i.off{color:var(--color-rule)}
+.raf .pts{font-family:var(--font-display);font-size:var(--text-section);font-variant-numeric:tabular-nums;line-height:1}
+.raf .clock{height:12px;border-radius:var(--radius-pill);background:var(--color-paper-2);box-shadow:inset 0 0 0 2px var(--color-ink);overflow:hidden}
+.raf .clock i{display:block;height:100%;background:var(--color-accent-2);transform-origin:left}.raf .clock.late i{background:var(--color-accent)}
+.raf .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-sm)}
+.raf .pick .opt{min-height:72px;text-align:center;font-family:var(--font-display);font-size:var(--text-lg)}
+.raf .pick .opt.troll{background:var(--color-accent);color:var(--color-accent-ink);border-color:var(--color-accent)}
+.raf .pick .opt.yes{background:var(--color-accent-2);color:var(--color-art);border-color:var(--color-accent-2)}.raf .pick .opt.no{opacity:.55}
+.raf .flash{min-height:3.2em;font-weight:700}.raf .combo{color:var(--color-accent-2)}
+.raf .card{animation:in var(--dur-short) var(--ease-out) both}.raf .card.hit{animation:hit var(--dur-long) var(--ease-out)}
+.raf .plus{display:inline-block;animation:pop var(--dur-short) var(--ease-out) both}
+.raf .chat{gap:var(--space-sm);align-content:start}@media(max-width:600px){.raf .chat{min-height:15.5em}}
+@media(hover:none){.raf .keys{display:none}}
+.raf .scene{display:flex;flex-wrap:wrap;gap:var(--space-sm)}.raf .scene .st{width:96px}
 
 /* ripasso, lezione in classe, mazzo da stampare */
 .page.wide{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:center;justify-content:space-between}.page.wide .stack{gap:var(--space-2xs)}
@@ -708,7 +726,7 @@ let TRUCE=[[PUP,'Avevo paura di non avere più spazio per giocare a palla.'],[ME
 console.assert(EXP.length===6&&EXP.every(t=>LAB[t.id]&&REAL[t.id]&&ART[LAB[t.id][2][2]])&&TWIN.every(x=>by[x[2]]&&new Set([x[0],x[3][0],x[4][0]]).size===3)&&DUO.every(d=>new Set(d[4]).size===6&&d[4].every(x=>by[x]))&&BOSS.every(b=>by[b[2]]&&b[3].length===3),'livelli 2 e 3');
 
 /* ---------- stato ---------- */
-const KEY='troll1';const slice=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},rev:{...s?.rev},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss,misti:s?.misti,parte:s?.parte});
+const KEY='troll1';const slice=s=>({got:{...s?.got},quiz:{...s?.quiz},lab:{...s?.lab},talk:{...s?.talk},rev:{...s?.rev},dip:s?.dip,twin:s?.twin,duo:s?.duo,boss:s?.boss,misti:s?.misti,parte:s?.parte,raf:s?.raf});
 // A = tutto il salvataggio (la primaria in cima, i grandi in r, g = percorso aperto), S = il percorso aperto
 const blank=s=>({...slice(s),r:slice(s?.r),g:!!s?.g});let A=blank(),S=A,G=false,fresh='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
@@ -1526,7 +1544,7 @@ console.assert(GEMELLI.length===8&&GEMELLI.every(x=>ids.includes(x[2])&&new Set(
 const seen=(id,ok)=>{const o=S.rev[id]??={m:0,i:0};o.m=Math.max(0,o.m+(ok?-1:1));o.t=Date.now();save()};
 const known=()=>T.filter(t=>t.id!=='sapientone'&&S.got[t.id]).map(t=>t.id);
 const oldies=()=>known().filter(id=>{const o=S.rev[id];return !o||Date.now()-o.t>(o.m?1:4)*864e5}).length;
-const ripassoCard=()=>known().length<3?'':`<section class="page wide"><div class="stack"><h2>Ripasso</h2><p>${oldies()>2?'È passato qualche giorno: vediamo che cosa ti ricordi.':'Cinque messaggi, con i trucchi che ti sfuggono di più.'}</p></div><a class="btn" href="#ripasso">Ripassa</a></section>`;
+const ripassoCard=()=>known().length<3?'':`<section class="page wide"><div class="stack"><h2>Ripasso</h2><p>${oldies()>2?'È passato qualche giorno: vediamo che cosa ti ricordi.':'Cinque messaggi, con i trucchi che ti sfuggono di più.'}</p></div><div class="row"><a class="btn" href="#ripasso">Ripassa</a><a class="btn go" href="#raffica">Raffica${S.raf?`, record ${S.raf}`:''}</a></div></section>`;
 // nomi fra cui scegliere, sempre con la possibilità che il trucco non ci sia
 const scelte=(ans,pool)=>{if(pool.length<5)return[...pool,'nessuno'];const o=shuffle(pool.filter(x=>x!==ans)).slice(0,ans==='nessuno'?4:3);if(ans!=='nessuno')o.push(ans);return[...shuffle(o),'nessuno']};
 const onesto=()=>G?'Corretto, nessun trucco':'Nessun troll';
@@ -1556,6 +1574,55 @@ function ripasso(){
   box.innerHTML=`<div class="stack"><h1>${win?'Te li ricordi tutti':R.o<2?'Occhio alle accuse a vuoto':'Qualcuno è da rivedere'}</h1><p class="big">${win?'Torna fra qualche giorno: i trucchi si dimenticano in fretta.':R.o<2?'Prima di accusare un messaggio, cerca se c’è un motivo vero.':'I trucchi che hai sbagliato torneranno per primi nel prossimo ripasso.'}</p>${conti(R,3,2)}<div class="row"><a class="btn go" href="#${home()}">Torna all’album</a><button type="button" class="btn" id="again">Altri cinque</button></div></div>`;
   $('#again').onclick=()=>focusOn(ripasso());if(win)party();scrollTo(0,0);focusOn($('h1',box))});
 }
+
+/* ---------- raffica: troll o onesto, a tempo. Tre cuori; ogni tre giuste di fila il punto vale di più e il tempo si accorcia ---------- */
+let blip;
+const beep=(hz,ms)=>{try{blip??=new (window.AudioContext||window.webkitAudioContext)();const o=blip.createOscillator(),g=blip.createGain(),t=blip.currentTime;o.frequency.value=hz;o.type='square';g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.connect(g).connect(blip.destination);o.start(t);o.stop(t+ms/1000)}catch(e){}};
+function raffica(){
+ const bank=G?BANCAR:BANCA,k=new Set(known()),tr=bank.filter(m=>k.has(m[4])),fair=bank.filter(m=>m[4]==='nessuno');
+ // onesti un po’ meno dei troll, così premere sempre lo stesso tasto non paga
+ const pool=()=>shuffle([...tr,...shuffle(fair).slice(0,Math.max(3,Math.ceil(tr.length*.6)))]);
+ const Y=G?'Trucco':'Troll!',N=G?'Corretto':'Onesto';
+ let deck=[],R={p:0,c:0,h:3,miss:[]},slow=false,run=0;
+ main.innerHTML=`<div class="wrap"><div class="raf" id="q"></div></div>`;const box=$('#q');
+ const start=()=>{box.innerHTML=`<div class="stack"><h1>Raffica</h1><p class="big">I commenti arrivano uno dopo l’altro e il tempo corre. ${G?'C’è un trucco o è una critica corretta?':'Troll o onesto?'} Hai tre cuori. Tre giuste di fila e i punti raddoppiano.</p>
+  <p class="soft keys">Sulla tastiera: freccia a sinistra per «${Y}», a destra per «${N}».</p>${S.raf?`<p>Il tuo record: <strong>${S.raf}</strong></p>`:''}
+  <label class="row" style="gap:var(--space-xs)"><input type="checkbox" id="slow"> Più tempo per leggere</label>
+  <div class="row"><button type="button" class="btn go" id="via">Via!</button><a class="btn" href="#${home()}">Torna all’album</a></div></div>`;
+  $('#via').onclick=()=>{slow=$('#slow').checked;R={p:0,c:0,h:3,miss:[]};deck=[];ask()};scrollTo(0,0);return $('h1',box)};
+ const ask=()=>{if(!deck.length)deck=pool();const[w1,a,w2,b,ans,why]=deck.pop(),id=++run;
+  const ms=(slow?2:1)*Math.max(G?3200:3800,(G?7500:8500)-Math.floor(R.c/3)*700);
+  box.innerHTML=`<div class="bar"><span class="hearts" aria-label="${R.h} cuori">${[0,1,2].map(i=>`<i class="${i<R.h?'':'off'}">♥</i>`).join('')}</span><span class="pts" aria-live="polite">${R.p}</span></div>
+  <div class="clock" aria-hidden="true"><i></i></div>
+  <section class="chat card" aria-label="Commento">${msg(w1,a)}${msg(w2,b)}</section>
+  <div class="pick"><button type="button" class="opt troll" data-y="1">${Y}</button><button type="button" class="opt" data-y="0">${N}</button></div>
+  <p class="flash" aria-live="polite">${R.c>=3?`<span class="combo">Serie di ${R.c}: ogni giusta vale ${1+Math.floor(R.c/3)}</span>`:''}</p>`;
+  const bar=$('.clock i',box),t0=performance.now();
+  const tick=now=>{if(id!==run)return;const v=Math.max(0,1-(now-t0)/ms);bar.style.transform=`scaleX(${v})`;bar.parentNode.classList.toggle('late',v<.3);if(v>0)requestAnimationFrame(tick);else answer(null)};
+  requestAnimationFrame(tick);
+  const answer=y=>{if(id!==run)return;run++;removeEventListener('keydown',key);
+   const troll=ans!=='nessuno',good=y===troll;$$('.pick .opt',box).forEach(x=>{x.disabled=true;if((x.dataset.y==='1')===troll)x.classList.add('yes');else if(y!==null&&(x.dataset.y==='1')===y)x.classList.add('no')});
+   if(good){const gain=1+Math.floor(R.c/3);R.p+=gain;R.c++;beep(R.c%3?660:990,120);
+    $('.pts',box).innerHTML=`<span class="plus">${R.p}</span>`;$('.flash',box).innerHTML=`<span class="combo">+${gain}</span> ${troll?REAL[ans]+'.':(G?'Corretto':'Onesto')+', giusto lasciarlo stare.'}`;setTimeout(ask,troll?900:700)}
+   else{R.h--;R.c=0;R.miss.push(ans);beep(160,260);$('.card',box).classList.add('hit');if(navigator.vibrate)navigator.vibrate(80);
+    $('.hearts',box).innerHTML=[0,1,2].map(i=>`<i class="${i<R.h?'':'off'}">♥</i>`).join('');
+    $('.flash',box).innerHTML=`${y===null?'Tempo scaduto. ':''}${troll?`Era ${REAL[ans].toLowerCase()}.`:(G?'Era corretto':'Era onesto')+': accusa a vuoto.'} ${why}`;
+    setTimeout(R.h?ask:end,2600)}};
+  const key=e=>{if(e.key==='ArrowLeft')answer(true);else if(e.key==='ArrowRight')answer(false)};
+  addEventListener('keydown',key);
+  $$('.pick .opt',box).forEach(x=>x.onclick=()=>answer(x.dataset.y==='1'));
+  addEventListener('hashchange',()=>{run++;removeEventListener('keydown',key)},{once:true})};
+ const end=()=>{const best=R.p>(S.raf||0);if(best){S.raf=R.p;save()}R.miss.forEach(x=>x!=='nessuno'&&seen(x,0));
+  const lost=[...new Set(R.miss)];
+  box.innerHTML=`<div class="stack"><p class="figure">${R.p}</p><h1 style="font-size:var(--text-section)">${best&&R.p?'Nuovo record!':'Fine della raffica'}</h1>
+  <p class="big">${lost.length?`Ti hanno fregato: ${lost.map(x=>x==='nessuno'?'un commento onesto':REAL[x]).join(', ')}.`:''} ${best?'':`Il record resta ${S.raf}.`}</p>
+  <div class="row"><button type="button" class="btn go" id="again">Rigioca</button><a class="btn" href="#${home()}">Torna all’album</a></div>
+  ${lost.length?`<div class="scene" aria-hidden="true">${lost.map(x=>st(x)).join('')}</div>`:''}</div>`;
+  $('#again').onclick=()=>{R={p:0,c:0,h:3,miss:[]};ask()};if(best&&R.p)party();scrollTo(0,0);focusOn($('h1',box))};
+ return start();
+}
+// tempi della raffica: 8,5 s all'inizio, 0,7 s in meno ogni tre giuste di fila, mai sotto 3,8 s
+console.assert((()=>{const ms=c=>Math.max(3800,8500-Math.floor(c/3)*700);return ms(0)===8500&&ms(3)===7800&&ms(30)===3800})(),'raffica tempi');
 
 /* ---------- in classe: due squadre, un messaggio alla volta sulla lavagna ---------- */
 function classe(){
@@ -1626,6 +1693,7 @@ function route(){
  else if(v==='critica'&&G)el=misti();
  else if(v==='parte'&&G)el=parte();
  else if(v==='ripasso'&&known().length>2)el=ripasso();
+ else if(v==='raffica'&&known().length>2)el=raffica();
  else if(v==='classe')el=a?squadre():classe();
  else if(v==='mosse')el=moves();
  else el=album();
