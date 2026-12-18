@@ -8,6 +8,8 @@ try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) S.f
 const salva = () => { try { localStorage.setItem(KEY, JSON.stringify(S)) } catch {} };
 const mescola = a => { a = [...a]; for (let i = a.length; i-- > 1;) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
 const testo = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+// un numero che corre fino al valore nuovo invece di saltarci
+const conta = (e, a) => { const da = +e.textContent || 0, t0 = performance.now(), f = now => { const k = Math.min(1, (now - t0) / 1000); e.textContent = Math.round(da + (a - da) * (1 - (1 - k) ** 3)); if (k < 1 && e.isConnected) requestAnimationFrame(f) }; requestAnimationFrame(f) };
 
 /* ---------- disegni ---------- */
 const svg = (vb, x, c = '') => `<svg viewBox="${vb}" class="${c}" aria-hidden="true">${x}</svg>`;
@@ -47,19 +49,31 @@ const CRESCE = ['<path d="M40 16C54 16 64 40 64 56Q64 80 40 80T16 56C16 40 26 16
 const STRADA = svg('0 0 560 340', `<rect width="560" height="340" fill="#bfe6ff"/><rect y="250" width="560" height="90" fill="#8b86b8"/><path d="M0 296h560" stroke="#fff8e6" stroke-width="6" stroke-dasharray="34 24"/><rect x="26" y="70" width="170" height="180" fill="#ff9ecb"/><path d="M12 74L111 14l99 60z" fill="#1f1a5e"/><rect x="50" y="104" width="44" height="46" fill="#fff8e6"/><rect x="130" y="104" width="44" height="46" fill="#fff8e6"/><path d="M90 250v-62h42v62z" fill="#a3582b"/><rect x="470" y="150" width="16" height="100" fill="#7a4a1c"/><circle cx="478" cy="112" r="58" fill="#17a566"/><g transform="translate(228 176) scale(1.5)">${auto('#0f7a4f')}</g><g transform="translate(414 178)"><circle cx="18" cy="12" r="12" fill="#c98a55"/><path d="M4 12Q4-4 18-4t14 16Q18 2 4 12z" fill="#5a2d12"/><path d="M4 76l6-50h18l6 50z" fill="#d62f0c"/><path d="M12 76v24M25 76v24" stroke="#1f1a5e" stroke-width="7"/></g><g transform="translate(120 262)" fill="#7a4a1c"><path d="M8 18h44v22h-8V30H18v10h-8z"/><path d="M46 6h16l8 8v8H46z"/><path d="M8 20L0 6" stroke="#7a4a1c" stroke-width="6"/><circle cx="60" cy="13" r="2" fill="#fff"/></g>`, 'quadro');
 const ballo = b => svg('0 0 400 190', `<rect width="400" height="190" fill="${b ? '#ffe9a8' : '#e6dcd0'}"/><path d="M0 160h400v30H0z" fill="${b ? '#ff9ecb' : '#8b86b8'}"/>${[0, 1].map(k => `<g transform="translate(${k ? 336 : 64} 34)${k ? ' scale(-1 1)' : ''} rotate(${b ? -12 : 5} 60 120)">${coco(b ? 'su' : '').replace('<svg', '<svg width="120" height="130"')}${b ? '' : '<path d="M42 30q4-30 32-30t32 30z" fill="#1f1a5e"/><path d="M112 34l26 8v22q0 18-26 28-12-8-14-18z" fill="#d62f0c" stroke="#1f1a5e" stroke-width="4"/>'}</g>`).join('')}${b ? '<path d="M190 40v34a9 8 0 1 1-6-7V34l24-6v36a9 8 0 1 1-6-7V40z" fill="#1f1a5e"/>' : '<path d="M200 30l6 18 18-8-9 17 17 10-20 2 2 19-14-13-14 13 2-19-20-2 17-10-9-17 18 8z" fill="#ff8a00"/>'}`, 'quadro');
 const fila = k => svg('0 0 400 170', `<rect width="400" height="170" fill="#fff8e6"/><rect y="146" width="400" height="24" fill="#8b86b8"/><g transform="translate(250 46)"><rect width="120" height="100" rx="8" fill="#6ec6ff"/><rect x="-6" y="-12" width="132" height="18" rx="6" fill="#1f1a5e"/><rect x="14" y="24" width="36" height="20" rx="4" fill="#3ddc97"/><circle cx="72" cy="34" r="6" fill="#ffd23f"/><circle cx="92" cy="34" r="6" fill="#d62f0c"/><path d="M10 66h100v10H10z" fill="#fff"/></g>${[0, 1].map(j => omino(j ? k + 1 : 0).replace('<svg', `<svg x="${j ? 50 : 150}" y="50" width="88" height="97"`)).join('')}`, 'quadro');
-const FILM = `<svg viewBox="0 0 560 240" class="quadro" aria-hidden="true"><rect width="560" height="240" fill="#bfe6ff"/><path d="M0 120q90-60 180 0 110-70 210 0 90-50 170 0v60H0z" fill="#3ddc97"/><rect y="160" width="560" height="80" fill="#8b86b8"/><path d="M0 200h560" stroke="#fff8e6" stroke-width="6" stroke-dasharray="34 24"/><g id="a1"><g transform="translate(0 116) scale(1.2)">${auto('#d62f0c')}</g></g><g id="a2"><g transform="translate(560 116) scale(-1.2 1.2)">${auto('#2f7de0')}</g></g><path id="boom" d="M280 60l14 34 36-14-16 34 34 18-38 6 4 38-34-24-34 24 4-38-38-6 34-18-16-34 36 14z" fill="#ffd23f" opacity="0"/></svg>`;
+const FILM = `<svg viewBox="0 0 560 240" class="quadro" aria-hidden="true"><rect width="560" height="240" fill="#bfe6ff"/><path d="M0 120q90-60 180 0 110-70 210 0 90-50 170 0v60H0z" fill="#3ddc97"/><rect y="160" width="560" height="80" fill="#8b86b8"/><path d="M0 200h560" stroke="#fff8e6" stroke-width="6" stroke-dasharray="34 24"/><g id="a1"><g transform="translate(0 116) scale(1.2)">${auto('#d62f0c')}</g></g><g id="a2"><g transform="translate(560 116) scale(-1.2 1.2)">${auto('#2f7de0')}</g></g><path id="boom" d="M280 60l14 34 36-14-16 34 34 18-38 6 4 38-34-24-34 24 4-38-38-6 34-18-16-34 36 14z" fill="#ffd23f" opacity="0" style="transform-box:fill-box;transform-origin:center"/></svg>`;
 
 /* ---------- i passi: ognuno riempie #sc e aspetta un tocco ---------- */
 const metti = h => { const s = $('#sc'); s.innerHTML = h; s.focus({ preventScroll: true }); scrollTo(0, 0); return s };
 const tocco = sel => { const g = giro; return new Promise(r => $$(sel).forEach(b => b.addEventListener('click', () => g === giro && r(b)))) };
 const aspetta = ms => { const g = giro; return new Promise(r => setTimeout(() => g === giro && r(), ms)) };
 const avanti = (t = T.ui.avanti) => `<button class="btn" id="av">${t}</button>`;
-const dice = (t, m) => `<div class="dice">${coco(m)}<p>${t}</p></div>`;
+const dice = (t, m) => `<div class="dice ${m || ''}">${coco(m)}<p>${t}</p></div>`;
 const di = async (t, b, m) => { metti(dice(t, m) + avanti(b)); await tocco('#av') };
 const scelte = (a, c = 'col') => `<div class="${c}">${a.map((x, i) => `<button class="sc" data-i="${i}">${x}</button>`).join('')}</div>`;
 const scelta = async () => +(await tocco('.sc')).dataset.i;
 const timer = s => `<div class="timer"><i style="--t:${s}s;animation-duration:${s}s"></i></div>`;
-const punto = n => $$('.passi i').forEach((e, i) => e.classList.toggle('s', i <= n));
+// le stelle della tappa: volano dal centro dello schermo alla testa appena le guadagni
+let vinte = 0;
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+const guadagna = (k = 1) => {
+  for (let j = 0; k > 0 && vinte < 3; k--, j++) {
+    const dest = $$('.passi svg')[vinte++], fatto = () => { dest.querySelector('.stl').classList.add('s'); dest.animate([{ transform: 'scale(1.9)' }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.3,1.6,.5,1)' }) };
+    if (calmo.matches) { fatto(); continue }
+    const r = dest.getBoundingClientRect(), d = document.createElement('div'), x = innerWidth / 2 - 40, y = innerHeight * .42 - 40;
+    d.className = 'vola'; d.innerHTML = stella(1); document.body.append(d);
+    d.animate([{ transform: `translate(${x}px,${y}px) scale(.2) rotate(-90deg)`, opacity: 0 }, { transform: `translate(${x}px,${y}px) scale(1.2)`, opacity: 1, offset: .35 }, { transform: `translate(${x}px,${y}px) scale(1)`, offset: .55 }, { transform: `translate(${r.left + r.width / 2 - 40}px,${r.top + r.height / 2 - 40}px) scale(.3) rotate(180deg)` }], { duration: 1100, delay: j * 260, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' }).onfinish = () => { d.remove(); dest.isConnected && fatto() };
+  }
+  $('.passi')?.setAttribute('aria-label', vinte + ' / 3');
+};
 // una fila di domande con risposta giusta: mostra subito quella buona, conta le giuste
 async function serie(lista, disegna) {
   let giuste = 0;
@@ -94,17 +108,19 @@ function cento(el) {
 async function piazza(p) {
   const u = T.ui, frase = w => p.frase.replace('[]', w), base = p.pa;
   metti(`<p class="frase">${frase(`<button class="leva" id="leva">${p.a}</button>`)}</p><div class="piazza" id="pz"></div><div class="lati"><div><b id="ns"></b><span id="ls">${p.sx}</span></div><div><b id="nd"></b><span id="ld">${p.dx}</span></div></div><p class="nota" id="nt">${p.prima}</p><div class="righe" id="cm"><button class="btn" id="av">${p.bottone || u.cambia}</button></div>`);
-  const va = cento($('#pz')), num = n => { $('#nd').textContent = n; $('#ns').textContent = 100 - n }, nota = h => $('#nt').innerHTML = h;
-  va(base); num(base);
+  const va = cento($('#pz')), num = (n, subito) => [[$('#nd'), n], [$('#ns'), 100 - n]].forEach(([e, a]) => subito ? e.textContent = a : conta(e, a)), nota = h => $('#nt').innerHTML = h;
+  va(base); num(base, 1);
   await tocco('#av,#leva');
   $('.frase').innerHTML = frase(`<span class="leva gira">${p.b}</span>`); nota(p.chiedi);
   $('#cm').innerHTML = `<input type="range" min="0" max="100" value="${base}" id="sl" aria-label="${p.dx}">${avanti(u.via)}`;
   const sl = $('#sl'); $('#pz').classList.add('mano'); sl.focus({ preventScroll: true });
-  sl.oninput = () => { va(+sl.value, false); num(+sl.value) };
+  sl.oninput = () => { va(+sl.value, false); num(+sl.value, 1) };
   await tocco('#av');
   const detto = +sl.value, bene = Math.abs(detto - p.pb) <= 8;
   $('#pz').classList.remove('mano'); va(p.pb); num(p.pb);
+  $('#cm').style.visibility = 'hidden'; nota('&nbsp;'); await aspetta(1300); $('#cm').style.visibility = '';
   nota(testo(bene ? u.preso : u.quasi, { v: p.pb, t: detto }) + ' ' + p.dopo); $('#cm').innerHTML = avanti();
+  if (bene) guadagna();
   await tocco('#av');
   if (p.poi) {
     if (p.poi.frase) $('.frase').innerHTML = p.poi.frase;
@@ -131,6 +147,7 @@ async function parola(f, o = {}) {
   });
   $$('.pz').forEach(b => { b.disabled = true; b.classList.remove('st') });
   if (m) { const b = $('[data-s]'); b.classList.add('st'); await aspetta(600); b.textContent = m[2].replace(/_/g, ' '); b.className = 'pz dr' }
+  if (bene && !o.prova) guadagna();
   $('#nt').innerHTML = (o.prova ? (bene ? u.giusto : u.sbagliato) + ' ' : '') + o.fine; $('#cm').innerHTML = avanti();
   await tocco('#av');
   return bene;
@@ -144,13 +161,14 @@ const PROVE = [
     const o = { duration: 1500, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'both', delay: 500 };
     $('#a1').animate([{ transform: 'translateX(-150px)' }, { transform: 'translateX(148px)' }], o);
     $('#a2').animate([{ transform: 'translateX(150px)' }, { transform: 'translateX(-148px)' }], o);
-    $('#boom').animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 700, delay: 1950 });
+    $('#boom').animate([{ opacity: 0, transform: 'scale(.3)' }, { opacity: 1, transform: 'scale(1.25)', offset: .12 }, { opacity: 1, transform: 'scale(1)', offset: .7 }, { opacity: 0, transform: 'scale(1.1)' }], { duration: 800, delay: 1950 });
+    if (!calmo.matches) $('#sc .quadro').animate([{ transform: 'none' }, { transform: 'translate(-12px,5px) rotate(-1.5deg)' }, { transform: 'translate(10px,-5px) rotate(1deg)' }, { transform: 'translate(-6px,3px)' }, { transform: 'none' }], { duration: 420, delay: 1950 });
     await aspetta(3400);
     metti(`<p class="q">${t.q1}</p><p class="num"><span id="nu">50</span> ${t.unita}</p><input type="range" id="sl" min="10" max="150" value="50" step="5" aria-label="${t.unita}">${avanti(T.ui.ok)}`);
     $('#sl').oninput = e => $('#nu').textContent = e.target.value;
     await tocco('#av'); const v = $('#sl').value;
     metti(`<p class="q">${t.q2}</p>` + scelte(t.sino, 'righe'));
-    await di(testo(await scelta() ? t.no : t.si, { v }), T.ui.piazza);
+    const no = await scelta(); await di(testo(no ? t.no : t.si, { v }), T.ui.piazza, no ? 'su' : '');
   },
   async t => { // le parole fantasma
     await di(t.via, T.ui.pronti);
@@ -175,7 +193,7 @@ const PROVE = [
     let n = 0;
     $('#op').onclick = () => $('#no').insertAdjacentHTML('beforeend', ele(['#ff9ecb', '#ff7a59', '#6ec6ff'][n++ % 3], `left:${8 + Math.random() * 62}%;bottom:${5 + Math.random() * 30}%`));
     await aspetta(12000);
-    await di(testo(n ? t.cad : t.zero, { n })); punto(1);
+    await di(testo(n ? t.cad : t.zero, { n }));
     metti(`<p class="q">${t.stima}</p><p class="num" id="nu">1</p><input type="range" id="sl" min="0" max="40" value="1" aria-label="${t.stima}">${avanti(T.ui.ok)}`);
     $('#sl').oninput = e => $('#nu').textContent = e.target.value;
     await tocco('#av');
@@ -194,7 +212,7 @@ const PROVE = [
     await di(t.via);
     const ic = ['soldi', 'guerra', 'strada'], giuste = await serie(mescola(t.frasi), f => `<p class="frase">«${f}»</p><div class="bidoni">${ic.map((x, i) => `<button class="sc" data-i="${i}">${cosa(x)}${t.cesti[i]}</button>`).join('')}</div>`);
     metti(dice(t.svela) + `<ul class="elenco">${t.coppie.map(([a, b], i) => `<li>${cosa(ic[i])}<span>${a}</span><em>${b}</em></li>`).join('')}</ul>` + avanti()); await tocco('#av');
-    punto(1);
+   
     metti(`<p class="frase">${t.disc.replace('[]', `<button class="leva" id="leva">${t.leve[0]}</button>`)}</p><div id="bl" style="width:100%;max-width:560px">${ballo(0)}</div><p class="nota" id="nt">${t.racc[0]}</p><div id="cm"><button class="btn" id="av">${T.ui.cambia}</button></div>`);
     await tocco('#av,#leva');
     $('.frase').innerHTML = t.disc.replace('[]', `<span class="leva gira">${t.leve[1]}</span>`); $('#bl').innerHTML = ballo(1); $('#nt').textContent = t.racc[1]; $('#cm').innerHTML = avanti();
@@ -225,7 +243,7 @@ const PROVE = [
       if (!g) await di(t.notte);
     }
     await di(testo(n > 3 ? t.cad : t.salvo, { n, cambi: presi[0].filter(k => !presi[1].includes(k)).length }), T.ui.avanti, n > 3 ? '' : 'su');
-    punto(1);
+   
     return await serie(mescola(t.etich), f => `<p class="q">${t.qe}</p><p class="frase">${f}</p>` + scelte(t.due, 'righe')) >= t.etich.length - 1;
   },
   async t => { // il cartello dell'albergo
@@ -251,7 +269,7 @@ const PROVE = [
     };
     await di(t.via);
     const mio = await posa(t.q0);
-    await di(mio === '0123' ? t.sd : mio === '3210' ? t.ds : t.altro); punto(1);
+    await di(mio === '0123' ? t.sd : mio === '3210' ? t.ds : t.altro);
     await di(t.popolo);
     const a = await posa(t.q1, 1) === '3210'; await di(a ? t.si1 : t.no1, T.ui.avanti, a ? 'su' : '');
     const b = await posa(t.q2, 0) === '0123'; await di(b ? t.si2 : t.no2, T.ui.avanti, b ? 'su' : '');
@@ -264,13 +282,15 @@ const PROVE = [
     const li = () => $('#li').style.left = $('#sl').value * 5 + '%'; li(); $('#sl').oninput = li;
     await tocco('#av');
     const f = Math.round($('#sl').value), tempi = [[], []];
-    await di(t.gara, T.ui.pronti); punto(1);
+    await di(t.gara, T.ui.pronti);
     let giuste = 0;
     // [uguale, diverso, 1 se stanno ai due lati del confine scelto]: la distanza è sempre tre gradini
-    for (const [a, b, x] of mescola([[f - 2, f + 1, 1], [f + 1, f - 2, 1], [f - 1, f + 2, 1], [f - 4, f - 1, 0], [f + 3, f, 0], [f - 1, f - 4, 0]])) {
-      metti(`<p class="q">${t.uguale}</p><div class="tris"><i style="background:${c(a)}"></i><div>${mescola([a, b]).map((k, j) => `<button data-k="${k}" style="background:${c(k)}" aria-label="${t.quadrato} ${j + 1}"></button>`).join('')}</div></div>`);
+    for (const [k, [a, b, x]] of mescola([[f - 2, f + 1, 1], [f + 1, f - 2, 1], [f - 1, f + 2, 1], [f - 4, f - 1, 0], [f + 3, f, 0], [f - 1, f - 4, 0]]).entries()) {
+      metti(`<p class="cento">${k + 1} / 6</p><p class="q">${t.uguale}</p><div class="tris"><i style="background:${c(a)}"></i><div>${mescola([a, b]).map((k, j) => `<button data-k="${k}" style="background:${c(k)}" aria-label="${t.quadrato} ${j + 1}"></button>`).join('')}</div></div>`);
       const t0 = performance.now();
-      if (+(await tocco('.tris button')).dataset.k === a) { giuste++; tempi[x].push(performance.now() - t0) }
+      const bt = await tocco('.tris button'), ok = +bt.dataset.k === a, t1 = performance.now();
+      if (ok) { giuste++; tempi[x].push(t1 - t0) }
+      bt.classList.add(ok ? 'bene' : 'male'); if (!ok) $(`.tris button[data-k="${a}"]`).classList.add('bene'); $$('.tris button').forEach(e => e.disabled = true); await aspetta(ok ? 380 : 650);
     }
     const [den, olt] = tempi.map(a => a.length ? Math.round(a.reduce((x, y) => x + y) / a.length) + ' ms' : '–');
     metti(`<p class="q">${testo(t.esito, { g: giuste })}</p><ul class="elenco"><li><span>${t.oltre}</span><em>${olt}</em></li><li><span>${t.dentro}</span><em>${den}</em></li></ul>` + dice(t.russi) + avanti()); await tocco('#av');
@@ -280,7 +300,7 @@ const PROVE = [
     await di(t.via, T.ui.pronti);
     const tit = mescola(t.titoli);
     let n = 0;
-    for (const [k, [f, nome]] of tit.entries()) { punto(k / 3 | 0); n += await parola(f, { prova: 1, testata: t.testata, capo: `<p class="cento">${k + 1} / ${tit.length}</p>`, fine: nome }) }
+    for (const [k, [f, nome]] of tit.entries()) { n += await parola(f, { prova: 1, testata: t.testata, capo: `<p class="cento">${k + 1} / ${tit.length}</p>`, fine: nome }) }
     await di(testo(t.esito, { n, tot: tit.length }), T.ui.avanti, 'su');
     return n >= 7 ? 2 : n >= 4 ? 1 : 0;
   }
@@ -298,11 +318,12 @@ function mappa() {
 }
 async function tappa(i) {
   const t = T.tappe[i], u = T.ui; colore(Q[i / 3 | 0]);
-  main.innerHTML = `<section class="tappa"><div class="testa"><a href="#" aria-label="${u.mappa}">${INDIETRO}</a><b>${t.tit}</b><span class="passi" aria-hidden="true"><i></i><i></i><i></i></span></div><div id="sc" tabindex="-1"></div></section>`;
-  punto(0);
-  let n = 1 + Number(await PROVE[i](t) || 0);
-  if (t.piazza) { punto(1); n += await piazza(t.piazza) }
-  if (t.parola) { punto(2); n += await parola(t.parola[0], { tip: t.parola[1], fine: t.parola[2] }) }
+  main.innerHTML = `<section class="tappa"><div class="testa"><a href="#" aria-label="${u.mappa}">${INDIETRO}</a><b>${t.tit}</b><span class="passi" role="img" aria-label="0 / 3">${tre(0)}</span></div><div id="sc" tabindex="-1"></div></section>`;
+ 
+  vinte = 0;
+  let n = 1 + Number(await PROVE[i](t) || 0); guadagna(n);
+  if (t.piazza) { n += await piazza(t.piazza) }
+  if (t.parola) { n += await parola(t.parola[0], { tip: t.parola[1], fine: t.parola[2] }) }
   const prima = S.every(Boolean); S[i] = Math.max(S[i], n); salva();
   const pross = S.indexOf(0), mp = c => `<a class="btn ${c}" href="#">${u.mappa}</a>`;
   metti(`<p class="q">${u.svela}</p>${figurina(i, n)}<div class="righe">${pross < 0 ? mp('') : `<a class="btn" href="#${pross + 1}">${u.prossima}</a>${mp('due')}`}</div>`);

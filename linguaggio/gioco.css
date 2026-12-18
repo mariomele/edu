@@ -35,7 +35,7 @@ footer{background:var(--ink);color:var(--panna);padding:16px clamp(14px,4vw,36px
 .casa{flex:1 1 0;max-width:min(132px,16vh);min-width:0;text-decoration:none;position:relative;display:block}
 .casa svg{display:block;width:100%;overflow:visible}
 .casa .c{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(var(--r));transition:transform .9s var(--molla)}
-.casa:hover .c{transform:rotate(calc(var(--r)*.4))}.casa.ok .c{transform:none}
+.casa.ok .c{transform:none}
 .casa.ora .c{animation:trema 1.5s ease-in-out infinite}
 @keyframes trema{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r)*.2)) translateY(-5px)}}
 .casa .st{display:flex;justify-content:center;align-items:center;gap:1px;height:22px;margin-top:2px;position:relative}
@@ -53,7 +53,8 @@ footer{background:var(--ink);color:var(--panna);padding:16px clamp(14px,4vw,36px
 .testa{display:flex;align-items:center;gap:12px;min-height:48px}
 .testa a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--panna);flex:none}
 .testa svg{width:22px}.testa b{font:400 1.15rem/1.1 var(--titolo)}
-.passi{margin-left:auto;display:flex;gap:7px}.passi i{width:12px;height:12px;border-radius:50%;border:3px solid var(--ink)}.passi i.s{background:var(--ink)}
+.passi{margin-left:auto;display:flex;gap:3px}.passi svg{width:26px;overflow:visible}.passi .stl{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round;transition:fill .2s}.passi .stl.s{fill:var(--ink)}
+.vola{position:fixed;left:0;top:0;width:80px;z-index:30;pointer-events:none}.vola svg{display:block;width:100%;filter:drop-shadow(0 4px 0 #1f1a5e)}.vola .stl{fill:var(--sole);stroke:var(--ink);stroke-width:1.6}
 #sc{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:18px 0;text-align:center}
 #sc>*{animation:entra .45s var(--out) backwards}#sc>:nth-child(2){animation-delay:.06s}#sc>:nth-child(3){animation-delay:.12s}#sc>:nth-child(4){animation-delay:.18s}
 @keyframes entra{from{opacity:0;transform:translateY(18px)}}
@@ -65,7 +66,7 @@ footer{background:var(--ink);color:var(--panna);padding:16px clamp(14px,4vw,36px
 .righe{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .col{display:grid;gap:12px;width:100%;max-width:560px}
 .sc{min-height:60px;padding:12px 22px;border:0;border-radius:22px;background:var(--panna);font-weight:700;font-size:1.1rem;line-height:1.3;transition:transform .16s var(--out),background .16s;text-align:center}
-.sc:hover{background:#fff;transform:translateY(-2px)}.sc:active{transform:scale(.97)}
+.sc:active{transform:scale(.97)}
 .sc.si{background:var(--verde);color:#fff}.sc.no{background:var(--ink);color:var(--panna)}.sc:disabled{cursor:default;transform:none}.sc.via{opacity:.5}
 .nota{font-size:1.1rem;font-weight:600;max-width:46ch}
 .quadro{width:100%;max-width:560px;border-radius:28px;display:block;background:var(--panna);overflow:hidden}
@@ -87,7 +88,7 @@ ul.elenco{margin:0;padding:0}.elenco em{font-style:normal;font-weight:800;text-a
 /* la piazza dei cento */
 .frase{background:var(--panna);border-radius:26px;padding:18px 22px;font:400 clamp(1.25rem,4vw,1.8rem)/1.35 var(--titolo);max-width:640px;text-wrap:balance}
 .leva{border:0;background:var(--ink);color:var(--sole);border-radius:14px;padding:4px 14px;font:inherit;display:inline-block;transform:rotate(-3deg);transition:transform .3s var(--molla)}
-button.leva:hover{transform:rotate(0) scale(1.05)}.leva.gira{animation:gira .5s var(--out)}
+.leva.gira{animation:gira .5s var(--out)}
 @keyframes gira{from{transform:rotate(-3deg) rotateX(90deg)}}
 .piazza{position:relative;overflow:hidden;width:100%;max-width:680px;height:clamp(230px,44vh,330px);border-radius:34px;background:#1f1a5e1c}
 .piazza .pt{position:absolute;left:0;top:0;width:20px;height:22px;transition:transform 1s cubic-bezier(.5,0,.3,1);will-change:transform}
@@ -114,17 +115,17 @@ details{border-top:3px solid #1f1a5e22;padding-top:6px}summary{cursor:pointer;fo
 .bidoni{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:600px}.bidoni .sc{display:grid;justify-items:center;gap:4px;padding:12px 6px}.bidoni svg{width:64px;height:64px}
 .banco{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:12px;width:100%;max-width:700px}
 .merce{position:relative;border:0;border-radius:24px;background:var(--panna);padding:16px 8px 14px;display:grid;justify-items:center;gap:6px;font-weight:700;line-height:1.2;min-height:150px;align-content:center;transition:transform .16s var(--out)}
-.merce:hover{transform:translateY(-3px)}.merce svg{width:76px;height:76px}.merce[aria-pressed=true]{background:var(--ink);color:var(--panna)}
+.merce svg{width:76px;height:76px}.merce[aria-pressed=true]{background:var(--ink);color:var(--panna)}
 .cart{position:absolute;top:-8px;right:-4px;background:#d62f0c;color:#fff;font:400 1rem/1 var(--titolo);padding:8px 12px;border-radius:12px;transform:rotate(5deg)}
 .tavolo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:560px;background:#a3582b;border-radius:30px;padding:16px}
-.posto{aspect-ratio:3/4;border:4px dashed #ffffffb0;border-radius:18px;background:none;padding:0;display:grid;place-items:center}.posto:hover{background:#ffffff2e}.posto.p{border-style:solid;border-color:var(--panna);background:var(--panna)}
+.posto{aspect-ratio:3/4;border:4px dashed #ffffffb0;border-radius:18px;background:none;padding:0;display:grid;place-items:center}.posto.p{border-style:solid;border-color:var(--panna);background:var(--panna)}
 .posto svg,.carta svg{width:86%}.carta{width:118px;background:var(--panna);border-radius:20px;padding:10px;display:grid;place-items:center}
 .blu{width:100%;max-width:600px;height:110px;border-radius:26px;overflow:hidden;position:relative;display:flex}.blu i{flex:1}.blu u{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--panna)}
 .tris{display:grid;gap:18px;justify-items:center}.tris>i,.tris button{width:120px;height:120px;border:0;border-radius:26px;display:block}.tris div{display:flex;gap:26px}.tris button:active{transform:scale(.95)}
 .giornale{background:var(--panna);border-radius:10px;padding:20px clamp(16px,4vw,34px) 28px;width:100%;max-width:680px;box-shadow:10px 10px 0 #1f1a5e;display:grid;gap:14px;justify-items:center}
 .giornale>b{font:400 1.3rem/1 var(--titolo);border-bottom:5px double var(--ink);padding-bottom:10px;width:100%}
 .tit{font:400 clamp(1.5rem,5vw,2.4rem)/1.35 var(--titolo);text-wrap:balance}
-.pz{border:0;background:none;font:inherit;padding:2px .12em;border-radius:.2em;text-align:center;display:inline;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#1f1a5e3d;text-underline-offset:.2em}.pz:hover{background:#1f1a5e1f}
+.pz{border:0;background:none;font:inherit;padding:2px .12em;border-radius:.2em;text-align:center;display:inline;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#1f1a5e3d;text-underline-offset:.2em}
 .pz.st{display:inline-block;text-decoration:none;background:var(--ink);color:var(--sole);transform:rotate(-4deg)}.pz.dr{display:inline-block;text-decoration:none;background:var(--verde);color:#fff;animation:gira .6s var(--molla)}.pz:disabled{color:inherit}.pz.st:disabled{color:var(--sole)}.pz.dr:disabled{color:#fff}
 
 /* le mosse */
@@ -142,3 +143,10 @@ details{border-top:3px solid #1f1a5e22;padding-top:6px}summary{cursor:pointer;fo
 .sole{display:flex;justify-content:space-between;width:100%;max-width:560px;font:400 1.15rem/1 var(--titolo)}
 .sole span{display:flex;align-items:center;gap:8px}.sole svg{width:34px}
 @media(min-width:700px){.piazza .pt{width:30px;height:33px}.nota{font-size:1.2rem}}
+@media(hover:hover){.casa:hover .c{transform:rotate(calc(var(--r)*.4))}.sc:not(:disabled):hover{background:#fff;transform:translateY(-2px)}button.leva:hover{transform:rotate(0) scale(1.05)}.merce:hover{transform:translateY(-3px)}.posto:hover{background:#ffffff2e}.pz:not(:disabled):hover{background:#1f1a5e1f}}
+/* risposte che rispondono */
+.sc.si{animation:boing .45s var(--molla)}.sc.via{animation:scuoti .35s}
+@keyframes boing{40%{transform:scale(1.07)}}
+.tris button.bene{animation:boing .4s var(--molla);box-shadow:0 0 0 6px var(--verde)}.tris button.male{animation:scuoti .35s;box-shadow:0 0 0 6px #d62f0c}
+.dice.su>svg{animation:saltella .32s var(--out) 4 alternate}
+@keyframes saltella{to{transform:translateY(-14px) rotate(-6deg)}}
