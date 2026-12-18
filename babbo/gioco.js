@@ -581,7 +581,7 @@ function casaIn(){stop();cur=-1;$('#casa').hidden=false;$('#play').hidden=true;$
  const ora=T.findIndex((_,i)=>!S.st[i+1]);
  $('#mappa').innerHTML=T.map((t,i)=>`<li class="${i===ora?'ora':''}"><a href="#t${i+1}"><span class="ic" style="--c:${t.c}">${ico(t.k)}</span><span><span class="q">${L('Tappa','Stop')} ${i+1}</span><h3>${t.tit}</h3>${stars(S.st[i+1]||0)}</span></a>${i===ora?`<svg class="slitta" viewBox="-80 -90 160 130" aria-hidden="true">${slitta()}</svg>`:''}</li>`).join('');
  $('#grado').innerHTML=`${star(1)}<span>${tot()}/30</span><b>${grado()}</b>`;
- const v=$('#via');v.textContent=ora<0?L('Rigioca','Play again'):ora>0?L('Continua','Continue'):L('Comincia','Start');v.href='#t'+(ora<0?1:ora+1);
+ const v=$('#via');v.textContent=L('Gioca la notte','Play the night');v.href='#notte';
  $('#scena').innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${cielo('#16204f',0)}
   ${[0,1,2,3,4,5,6].map(i=>casa(60+i*120,400-(i%2)*14,.9,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471','#ff8a3d','#c8a6ff','#ff7ab8'][i],i%3!==1)).join('')}${R(0,420,800,30,'#fff')}
   <g class="vola">${G(0,0,.62,`<g transform="translate(150 0)">${A.renna(1)}</g>`+LN('M70 10Q110 20 150 0',ORO,3)+slitta()+G(-6,-64,.6,A.babbo(1)))}</g></svg>`;
@@ -608,9 +608,110 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
   <li>${L('Ipotesi del gioco: due bambini per casa, 300 metri fra le case (zig-zag e mari compresi), Babbo di 120 chili, camino largo 20 cm e alto 10 m, merenda da 150 calorie.','Game assumptions: two children per home, 300 metres between homes (zigzag and seas included), Santa weighing 120 kilos, chimney 20 cm wide and 10 m tall, a 150-calorie snack.')}</li></ol></div>`;
  $('#pg h1').focus({preventScroll:true})}
 
+/* ---------- la notte: il gioco d'azione. Lanci i regali nei camini; per stare al passo acceleri e sbatti contro la fisica ---------- */
+const MARCE=[[20,L('renna al trotto','trotting reindeer'),150],[250,L('come un aereo','like a plane'),220],[400,L('più del suono','faster than sound'),290],[8000,L('come un razzo','like a rocket'),370],[12000,L('più della fuga','beyond escape speed'),440],[3.03e6,L('quanto serve a Babbo','what Santa needs'),520]];
+const SCOP={
+ lento:[L('Troppo lento','Too slow'),L('Per finire in una notte servono 10.000 case al secondo.','To finish in one night you need 10,000 homes a second.'),2],
+ inerzia:[L('Inerzia','Inertia'),L('Il regalo si porta dietro la velocità della slitta: cade sotto di te, non sul camino. Va lanciato prima!','The gift keeps the sleigh’s speed: it falls under you, not onto the chimney. Let go early!'),7],
+ suono:[L('Il muro del suono','The sound barrier'),L('Sopra 343 metri al secondo rompi il muro del suono: il boom sveglia i bambini.','Above 343 metres a second you break the sound barrier: the boom wakes the children.'),6],
+ frenata:[L('Frenata','Braking'),'',7],
+ calore:[L('Attrito dell’aria','Air friction'),L('A 8 km al secondo l’aria che sfrega scalda la slitta come una stella cadente.','At 8 km a second the rubbing air heats the sleigh like a shooting star.'),6],
+ fuga:[L('Velocità di fuga','Escape velocity'),L('Sopra 11,2 km al secondo la Terra non ti tiene più: la slitta scappa nello spazio.','Above 11.2 km a second the Earth can’t hold you: the sleigh flies off into space.'),6]};
+const IMG=(h,vb)=>{const i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${h}</svg>`);return i};
+let NI;const nimg=()=>NI||(NI={
+ slitta:IMG(`<g transform="translate(150 0)">${A.renna(1)}</g>`+LN('M70 10Q110 20 150 0',ORO,3)+slitta()+G(-6,-64,.6,A.babbo(1)),'-75 -130 270 160'),
+ piatto:IMG(`<g transform="translate(150 0)">${A.renna(1)}</g>`+slitta(1,0)+G(-6,-30,.6,`<g transform="scale(1.6 .35)">${A.babbo(1)}</g>`),'-75 -130 270 160'),
+ case:['#ff7ab8','#4cc4f0','#ffcb2e','#63d471','#ff8a3d','#c8a6ff'].map(c=>[0,1].map(sv=>IMG(casa(0,0,1,c,sv,sv),'-56 -82 112 114')))});
+function notte(){stop();cur=-1;const I=nimg();
+ $('#casa').hidden=true;$('#pagella').hidden=true;$('#play').hidden=false;$('#esci').hidden=false;$('#pip').innerHTML='';
+ const p=$('#play');p.style.setProperty('--mondo','#16204f');p.classList.remove('chiaro');
+ $('#num').textContent=L('Il gioco','The game');$('#tt').textContent=L('La notte di Natale','Christmas night');document.title=$('#tt').textContent+' · '+L('Babbo Natale e la fisica','Santa and Physics');
+ $('#extra').innerHTML='';window.scrollTo(0,0);
+ S.scop=S.scop||{};
+ const W=800,H=450,DUR=45,SX=210,G0=1100,BASE=392;
+ let t0,last,g,vis,houses,gifts,fx,parts,score,woke,missed,stun,shake,esc,heat,fine,sy,gap,txt,boomT;
+ api.sc(`<canvas width="${W*2}" height="${H*2}" style="width:100%;height:100%;display:block;cursor:pointer" aria-label="${L('Slitta sopra i tetti: tocca per lanciare un regalo','Sleigh over the roofs: tap to drop a gift')}"></canvas>`);
+ const cv=$('#sc canvas'),c=cv.getContext('2d');c.scale(2,2);
+ const nuova=x=>({x,col:rnd(6),s:1.25+Math.random()*.3,awake:g>=2,done:0});
+ const scopri=k=>{if(S.scop[k])return;S.scop[k]=1;save();SU.campanelli();const d=SCOP[k];
+  txt.push({t:'★ '+L('Scoperta: ','Discovery: ')+d[0],y:90,v:0,big:1,life:2.4,wait:txt.filter(o=>o.big).reduce((m,o)=>Math.max(m,(o.wait||0)+o.life),0)});msgScop(k)};
+ const msgScop=k=>{const d=SCOP[k];api.msg(`<b>${L('Scoperta','Discovery')}: ${d[0]}.</b> ${k==='frenata'?txt.fren:d[1]} <a href="#t${d[2]}">${L('Apri la tappa','Open the stop')} ${d[2]}</a>`)};
+ const marcia=d=>{if(fine||esc)return;const n=clamp(g+d,0,5);if(n===g)return;const v0=MARCE[g][0];g=n;
+  if(d<0||n===0){}
+  const v=MARCE[g][0];
+  if(v>343&&v0<=343){boomT=1;shake=18;SU.boom();houses.forEach(h=>h.awake=true);parts.push({ring:1,x:SX,y:sy,r:10,life:1});scopri('suono')}
+  if(v>=8000)scopri('calore');
+  if(v>=11200){esc=0.001;SU.su();scopri('fuga')}
+  ui()};
+ const frena=()=>{if(fine||esc||g===0)return;const v=MARCE[g][0],gg=v/0.5/F.g;g=0;
+  txt.fren=L(`Fermarsi da ${nf(v)} m/s in mezzo secondo vuol dire ${nf(gg)} g. Un pilota di caccia ne regge 9.`,`Stopping from ${nf(v)} m/s in half a second means ${nf(gg)} g. A fighter pilot can take 9.`);
+  if(gg>9){stun=2.2;shake=14;SU.splat();txt.push({t:nf(gg)+' g!',y:sy+80,x:SX,v:0,life:1.6});scopri('frenata');if(S.scop.frenata)msgScop('frenata')}else SU.frenata();ui()};
+ const lancia=()=>{if(fine||esc||stun>0)return;gifts.push({x:SX+6,y:sy+8,vy:0});SU.tic()};
+ function ui(){api.ctl(fine?'':`<div class="giostick"><button class="btn alt" id="nf">${L('Frena','Brake')}</button><button class="btn oro" id="nl">${L('Lancia il regalo','Drop a gift')}</button><button class="btn" id="nv">${L('Più veloce','Faster')}</button></div>
+  <p class="tasti">${L('Tastiera: spazio lancia, freccia su accelera, freccia giù frena.','Keyboard: space drops, up arrow speeds up, down arrow brakes.')}</p>`);
+  if(!fine){api.on('nl',lancia);api.on('nv',()=>marcia(1));api.on('nf',frena)}}
+ const key=e=>{if($('#play').hidden||!$('#sc canvas'))return removeEventListener('keydown',key);
+  if(e.code==='Space'){e.preventDefault();lancia()}else if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();marcia(1)}else if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();frena()}};
+ addEventListener('keydown',key);
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();lancia()});
+ function via(){t0=null;g=0;houses=[];gifts=[];parts=[];txt=[];score=0;woke=0;missed=0;stun=0;shake=0;esc=0;heat=0;fine=false;sy=120;gap=0;boomT=0;
+  for(let x=330;x<W+200;x+=170+rnd(120))houses.push(nuova(x));
+  api.msg(L('Babbo parte! <b>Tocca la scena</b> (o premi spazio) per lanciare un regalo: deve finire dentro un camino. La notte dura 33 ore, qui 45 secondi. Ce la fai a stare al passo?','Santa’s off! <b>Tap the scene</b> (or press space) to drop a gift: it must land in a chimney. The night lasts 33 hours, here 45 seconds. Can you keep up?'));
+  ui();api.loop(passo)}
+ function passo(t){if(t0===null){t0=t;last=t}const dt=Math.min(.05,(t-last)/1000);last=t;const el=(t-t0)/1000;
+  const vx=MARCE[g][2]*(stun>0?.3:1);vis=vx;stun=Math.max(0,stun-dt);shake*=Math.pow(.02,dt);
+  if(esc){esc+=dt;sy-=dt*(80+esc*220)}else sy=130+Math.sin(el*2.2)*10;
+  heat+=((MARCE[g][0]>=8000?1:0)-heat)*dt*2;
+  houses.forEach(h=>h.x-=vx*dt);houses=houses.filter(h=>h.x>-80);
+  const lx=houses.length?houses[houses.length-1].x:0;if(lx<W+60)houses.push(nuova(lx+150+rnd(130)));
+  gifts.forEach(q=>{q.vy+=G0*dt;q.y+=q.vy*dt;
+   for(const h of houses){const cx=h.x+26*h.s,cy=BASE-78*h.s;if(!q.hit&&q.y>=cy&&q.y-q.vy*dt<cy){if(Math.abs(q.x-cx)<16*h.s+4){q.hit=1;q.dead=1;
+     if(h.awake){woke++;txt.push({t:L('Ti hanno visto!','They saw you!'),x:cx,y:cy-20,v:-40,life:1.2});SU.no()}
+     else{score++;h.done=1;SU.si();txt.push({t:'+1',x:cx,y:cy-20,v:-60,life:1});for(let i=0;i<10;i++)parts.push({x:cx,y:cy,vx:(Math.random()-.5)*160,vy:-Math.random()*220,life:.8,col:ORO})}}}}
+   if(!q.dead&&q.y>BASE+10){q.dead=1;missed++;if(missed===2)scopri('inerzia');parts.push({x:q.x,y:BASE+8,vx:0,vy:0,life:.5,poof:1})}});
+  gifts=gifts.filter(q=>!q.dead);
+  parts.forEach(o=>{o.life-=dt;if(o.ring)o.r+=dt*700;else{o.vy=(o.vy||0)+600*dt;o.x+=(o.vx||0)*dt;o.y+=o.vy*dt}});parts=parts.filter(o=>o.life>0);
+  txt.forEach(o=>{if(o.wait>0){o.wait-=dt;return}o.life-=dt;o.y+=(o.v||0)*dt});txt=txt.filter(o=>o.life>0);
+  if(heat>.5&&Math.random()<heat*.6)parts.push({x:SX-40+Math.random()*30,y:sy+Math.random()*20,vx:-200-Math.random()*200,vy:-40,life:.4,col:'#ff8a3d'});
+  disegna(el);
+  if(el>=DUR||sy<-120){fine=true;chiudi(el);return false}}
+ function disegna(el){c.save();c.clearRect(0,0,W,H);if(shake>.5)c.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
+  const up=esc?Math.min(1,esc/2):0;
+  const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,up?'#05061a':'#0d1438');gr.addColorStop(1,'#2b3a8c');c.fillStyle=gr;c.fillRect(-20,-20,W+40,H+40);
+  STELLE.forEach(([x,y,r])=>{c.fillStyle='#ffffffb0';c.beginPath();c.arc(((x-el*vis*.05)%W+W)%W,y,r,0,7);c.fill()});
+  c.fillStyle='#fff4c8';c.beginPath();c.arc(690,74,30,0,7);c.fill();c.fillStyle=up?'#05061a':'#0d1438';c.beginPath();c.arc(704,66,27,0,7);c.fill();
+  c.save();if(up){c.translate(0,up*260)}
+  if(up){c.fillStyle='#2f6fd6';c.beginPath();c.ellipse(W/2,BASE+900,1400-up*700,900,0,0,7);c.fill()}
+  houses.forEach(h=>{const im=I.case[h.col][h.awake?1:0];if(im.complete)c.drawImage(im,h.x-56*h.s,BASE-82*h.s,112*h.s,114*h.s);
+   if(h.done){c.fillStyle='#ffffffaa';c.font='700 18px sans-serif';c.fillText('★',h.x+16*h.s,BASE-92*h.s)}});
+  c.fillStyle='#fff';c.fillRect(-20,BASE+28,W+40,H);
+  c.restore();
+  gifts.forEach(q=>{c.fillStyle='#e8343f';c.fillRect(q.x-7,q.y-7,14,14);c.fillStyle=ORO;c.fillRect(q.x-2,q.y-7,4,14);c.fillRect(q.x-7,q.y-2,14,4)});
+  parts.forEach(o=>{if(o.ring){c.strokeStyle=`rgba(255,255,255,${o.life})`;c.lineWidth=4;c.beginPath();c.arc(o.x,o.y,o.r,0,7);c.stroke()}else if(o.poof){c.fillStyle=`rgba(255,255,255,${o.life*1.6})`;c.beginPath();c.arc(o.x,o.y,14*(1.4-o.life),0,7);c.fill()}else{c.fillStyle=o.col;c.globalAlpha=Math.max(0,o.life);c.fillRect(o.x-3,o.y-3,6,6);c.globalAlpha=1}});
+  if(heat>.05){const hg=c.createRadialGradient(SX,sy,10,SX,sy,90);hg.addColorStop(0,`rgba(255,140,40,${heat*.8})`);hg.addColorStop(1,'rgba(255,80,20,0)');c.fillStyle=hg;c.beginPath();c.arc(SX,sy,90,0,7);c.fill()}
+  if(!esc&&stun<=0){c.save();c.setLineDash([4,8]);c.strokeStyle='#ffffff55';c.lineWidth=2;c.beginPath();c.moveTo(SX+6,sy+20);c.lineTo(SX+6,BASE+20);c.stroke();c.restore();c.fillStyle='#ffffff30';c.beginPath();c.ellipse(SX+6,BASE+28,16,4,0,0,7);c.fill()}
+  const im=stun>0?I.piatto:I.slitta;if(im.complete)c.drawImage(im,SX-75*.85-50,sy-130*.85+40,270*.85,160*.85);
+  // cruscotto
+  c.fillStyle='#0d1438cc';c.beginPath();c.roundRect(12,12,W-24,50,16);c.fill();
+  c.fillStyle='#fff';c.font='900 22px system-ui,sans-serif';c.textBaseline='middle';
+  c.fillText(`🎁 ${score}`+(S.rec?`  /  ${S.rec}`:''),28,37);c.fillStyle='#ffcb2e';c.fillText(`${nf(MARCE[g][0])} m/s · ${MARCE[g][1]}`,S.rec?160:120,37);
+  c.fillStyle='#ffffff40';c.fillRect(W-190,31,160,12);c.fillStyle='#ffcb2e';c.fillRect(W-190,31,160*Math.min(1,el/DUR),12);
+  c.fillStyle='#fff';c.font='800 15px system-ui,sans-serif';c.fillText(L('notte','night'),W-240,37);
+  txt.forEach(o=>{if(o.wait>0)return;c.globalAlpha=Math.min(1,o.life*2);c.textAlign='center';if(o.big){c.font='900 28px system-ui,sans-serif';c.fillStyle='#0d1438';c.fillText(o.t,W/2+2,o.y+2);c.fillStyle='#ffcb2e';c.fillText(o.t,W/2,o.y)}else{c.font='900 20px system-ui,sans-serif';c.fillStyle='#fff';c.fillText(o.t,o.x,o.y)}c.textAlign='left';c.globalAlpha=1});
+  c.restore()}
+ function chiudi(el){const r=score/Math.max(1,el),rec=score>(S.rec||0);if(rec){S.rec=score;save()}if(score>=0)scopri('lento');
+  const anni=r>0?F.anni(CASE/r):Infinity,trov=Object.keys(SCOP).filter(k=>S.scop[k]);
+  api.sc(`<div class="ver"><div class="timbro">${esc?L('Nello spazio!','Into space!'):L('Fine della notte','End of the night')}</div><div class="big">${score} ${L('regali','gifts')}</div>
+   <div class="sub">${rec&&score?L('Nuovo record! ','New record! '):L(`Record: ${S.rec||0} · `,`Record: ${S.rec||0} · `)}${L('al secondo','a second')}: ${nf(r,1)} · ${L('ne servono','needed')} 10.000</div>
+   <p class="cmp">${r>0?L(`Al tuo ritmo la notte di Natale durerebbe ${nf(anni)} anni.`,`At your pace Christmas night would last ${nf(anni)} years.`):L('Senza consegne la notte non finisce mai.','Without deliveries the night never ends.')}${woke?L(` E ${woke} bambini ti hanno visto.`,` And ${woke} children saw you.`):''}</p></div>`);
+  api.msg(`<b>${L('Scoperte','Discoveries')}: ${trov.length}/${Object.keys(SCOP).length}.</b> `+(trov.length<Object.keys(SCOP).length?L('Prova a fare il contrario: accelera, frena, sbaglia. Ogni muro della fisica è una scoperta.','Try something different: speed up, brake, miss. Every wall of physics is a discovery.'):L('Le hai trovate tutte!','You found them all!')));
+  api.ctl(`<ul class="scop">${Object.entries(SCOP).map(([k,d])=>`<li class="${S.scop[k]?'si':''}">${S.scop[k]?`<a href="#t${d[2]}">★ ${d[0]}</a>`:'☆ ???'}</li>`).join('')}</ul>
+   <button class="btn oro" id="nr">${L('Rifai la notte','Play the night again')}</button><a class="btn alt" href="#t1">${L('Le tappe con i conti','The stops with the sums')}</a>`);
+  api.on('nr',via)}
+ via()}
 /* ---------- strada ---------- */
 function vai(){const h=location.hash;const m=h.match(/^#t(\d+)$/);
- if(m&&+m[1]>=1&&+m[1]<=10)apri(+m[1]-1);else if(h==='#pagella')pagella();else casaIn()}
+ if(m&&+m[1]>=1&&+m[1]<=10)apri(+m[1]-1);else if(h==='#pagella')pagella();else if(h==='#notte')notte();else casaIn()}
 addEventListener('hashchange',vai);conto();
 $('#snd').onclick=()=>{S.snd=!S.snd;save();S.snd?MUS.start():MUS.stop();$('#snd').setAttribute('aria-pressed',S.snd)};$('#snd').setAttribute('aria-pressed',S.snd);
 $('#leg').onclick=()=>{LEGGI=!LEGGI;$('#leg').setAttribute('aria-pressed',LEGGI);if(LEGGI)leggi($('#play').hidden?$('.cielo p').textContent:$('#msg').innerHTML);else if(window.speechSynthesis)speechSynthesis.cancel()};
