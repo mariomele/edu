@@ -1314,6 +1314,11 @@ const TAPPE=[
  {n:'Stars',f:fornace,i:'st',r:['nC','nO'],v:[['he','he','he'],'nC','gg','More than 100 million years later','<b>Gravity</b> lights the stars. Inside, three helium nuclei make <b>carbon</b>, and then come oxygen and iron.','#ffd9a0']},
  {n:'Molecules',f:mani,i:'acq',r:['acq','sal','oss','bol','met'],v:[['aH','aO','aH'],'acq','ge','In space and on Earth','Atoms holding on tight: these are <b>molecules</b>. The <b>electric force</b> is at work here too.','#dff3fe']},
  {n:'Earth',f:vita,i:'te',r:['mar','fio','cas','bib','gat','bi']}];
+/* le stelle di ogni tappa: 3 senza colpi presi e sotto il tempo giusto, 2 con pochi colpi o un po' più lenti */
+const PAR=[25,25,30,30,40,30],voto=J=>{const d=J.t-J.t0,z=J.z;return z===0&&d<=PAR[J.i]?3:z<=2||d<=PAR[J.i]*1.5?2:1},
+stella6=(c,x,y,r,si)=>{c.beginPath();for(let i=0;i<10;i++){const a=-TAU/4+i*TAU/10,q=i%2?r*.45:r;c.lineTo(S*(x+q*Math.cos(a)),S*(y+q*Math.sin(a)))}c.closePath();c.fillStyle=si?C.g:'#ffffff88';c.fill();c.lineWidth=S*.006;c.strokeStyle=C.n;c.stroke()},
+gioca6=async(J,i)=>{J.i=i;J.z=0;J.t0=J.t;await TAPPE[i].f(J);J.st=voto(J);J.tot=(J.tot||0)+J.st;sv.ms=sv.ms||[];if(!(sv.ms[i]>=J.st))sv.ms[i]=J.st;salva()},
+stelle6=i=>sv.ms?.[i]?' '+'★'.repeat(sv.ms[i])+'☆'.repeat(3-sv.ms[i]):'';
 /* scintille, orologio e fila delle tappe: uguali in tutti i giochi */
 let SCI=[];
 const botti=(x,y,col,n=16)=>{if(!fermo)for(let i=0;i<n;i++){const a=rnd(0,TAU),v=rnd(.15,.6);SCI.push({x,y,a:v*Math.cos(a),b:v*Math.sin(a),t:1,col,r:rnd(.006,.016)})}};
@@ -1324,15 +1329,15 @@ function via6(J,s){const v=s.vai,d=s.disegna;SCI=[];
 async function squadra(){
  const J={t:0,i:0};let da=sv.mo.includes('bi')?-1:TAPPE.findIndex(t=>!t.r.every(k=>sv.mo.includes(k)));const tutta=da<1;
  if(da<0){sc={bg:'#e3f7e0',disegna(c){['fio','cas','mar','gat'].forEach((k,i)=>bb(c,k,.28+.44*(i%2),.28+.44*(i>>1),.38,{sal:.05}))}};di('You have already built the world! '+(sv.mr?`The record is <b>${orol(sv.mr)}</b>: can you beat it?`:'Do it again <b>against the clock</b>, or pick a stage.'));
-  da=await scegli([['Beat the clock',-1],...TAPPE.map((t,i)=>[t.n,i,'btn alt'])]);if(da>=0){J.i=da;await TAPPE[da].f(J);if(TAPPE[da].v)await spiega(J,'Done!');return}da=0}
- for(J.i=da;J.i<6;J.i++){const T=TAPPE[J.i];ctl.replaceChildren();await T.f(J);costruito(...T.r);if(T.v)await spiega(J,['Make a nucleus','Make an atom','Light a star','Join the atoms','Make the Earth'][J.i])}
+  da=await scegli([['Beat the clock',-1],...TAPPE.map((t,i)=>[t.n+stelle6(i),i,'btn alt'])]);if(da>=0){await gioca6(J,da);if(TAPPE[da].v)await spiega(J,'Done!');else{suona.gloria();di(`Your stars: <b>${J.st} of 3</b>.`);await avanti('Done!')}return}da=0}
+ const da0=da;for(J.i=da;J.i<6;J.i++){const T=TAPPE[J.i];ctl.replaceChildren();await gioca6(J,J.i);costruito(...T.r);if(T.v)await spiega(J,['Make a nucleus','Make an atom','Light a star','Join the atoms','Make the Earth'][J.i])}
  const rec=tutta&&(!sv.mr||J.t<sv.mr);if(rec){sv.mr=J.t;salva()}suona.gloria();
- await storia('#e3f7e0',[[`And here <b>you</b> are! Inside you are water, atoms, nuclei and quarks: <b>everything you built</b>.${tutta?` Time: <b>${orol(J.t)}</b>${rec?', that is your record!':'.'}`:''}`,
+ await storia('#e3f7e0',[[`And here <b>you</b> are! Inside you are water, atoms, nuclei and quarks: <b>everything you built</b>.${tutta?` Time: <b>${orol(J.t)}</b>${rec?', a record!':'.'}`:''} Stars: <b>${J.tot} of ${3*(6-da0)}</b>.`,
   (c,t)=>{sco(c,.5,.5,.3,16,C.g);bb(c,'bi',.5,.5,.46,{sal:.04});['u','p','nC','aC','acq','fio'].forEach((k,i)=>{const a=(fermo?0:t*.35)+i*TAU/6-TAU/4;bb(c,k,.5+.39*Math.cos(a),.5+.39*Math.sin(a),.17)})},'See your world']])}
 /* dopo ogni gioco: i pezzi volano al centro e diventano la cosa nuova, con accanto il gigante che li tiene insieme */
 async function spiega(J,b){const[P,k,g,w,t,bg]=TAPPE[J.i].v;suona.gloria();
  await storia(bg,[[t,(c,u)=>{const q=fermo?9:u%3.6,m=Math.min(1,Math.max(0,q-.5)/.7),r=.23*(1-m*m);if(q>1.2||fermo){sco(c,.36,.52,.27+(fermo?0:.01*Math.sin(giro*4)),16,C.g);bb(c,k,.36,.52,.42,{sal:.03});scritta(c,NOC[k],.36*S,.8*S,px(.06),{f:FD})}else P.forEach((p,i)=>{const a=i*TAU/P.length-TAU/4;bb(c,p,.36+r*Math.cos(a),.52+r*Math.sin(a),.2)});
-  bb(c,g,.83,.6,.27,{sal:.04});etic(c,{gf:'Strong force',ge:'Electric force',gg:'Gravity'}[g],.8,.77);etic(c,w,.5,.91,{d:.042});ecco6(c,J.i+1)},b]])}
+  bb(c,g,.83,.6,.27,{sal:.04});etic(c,{gf:'Strong force',ge:'Electric force',gg:'Gravity'}[g],.8,.77);etic(c,w,.5,.91,{d:.042});ecco6(c,J.i+1);if(J.st)for(let i=0;i<3;i++)stella6(c,.27+i*.09,.19,.034*(i<J.st&&!fermo?1+.15*Math.max(0,1-Math.abs(u*2-i*.4-.4)*3):1),i<J.st)},b]])}
 const rimb=(q,g=.07)=>{if(q.x<g||q.x>1-g){q.vx=Math.abs(q.vx)*(q.x<g?1:-1);q.x=Math.max(g,Math.min(1-g,q.x))}if(q.y<.3||q.y>1-g){q.vy=Math.abs(q.vy)*(q.y<.3?1:-1);q.y=Math.max(.3,Math.min(1-g,q.y))}},
 corri=(q,dt)=>{q.x+=q.vx*dt;q.y+=q.vy*dt;rimb(q)},lancio=(v,a=rnd(0,TAU))=>({vx:v*Math.cos(a),vy:v*Math.sin(a)}),
 lampo=(c,q)=>{const a=Math.atan2(q.vy,q.vx),l=Math.hypot(q.vx,q.vy)*.22;ret(c,[[q.x-l*Math.cos(a),q.y-l*Math.sin(a)],[q.x,q.y]],'#fff2a8',.03);sco(c,q.x,q.y,.052,9,C.g);sco(c,q.x,q.y,.028,9,'#ffffff')};
@@ -1346,7 +1351,7 @@ async function colla(J){
    for(const q of Q){corri(q,dt);const dx=x-q.x,dy=y-q.y,d=Math.hypot(dx,dy);if(manca(q.k)){if(d<.17){q.x+=dx*dt*4;q.y+=dy*dt*4}if(d<.1){H.push(q.k);nota(330+H.length*130,.16);botti(q.x,q.y,q.k==='u'?C.co:C.t,9);q.x=x<.5?.9:.1;q.y=rnd(.35,.9)}}
     else if(d<.12){const v=Math.hypot(q.vx,q.vy);q.vx=-dx/(d||1)*v;q.vy=-dy/(d||1)*v;q.x=x-dx/(d||1)*.125;q.y=y-dy/(d||1)*.125;if(bo<0){bo=.5;nota(240,.1,{a:170})}}}
    if(H.length===3){FAT.push(R[n][1]);n++;H=[];sal=1.3;L.length=3-(n>>1);L.forEach(l=>{l.vx*=.85;l.vy*=.85});suona.si();scossa=.25;botti(x,y,C.g,26);pallini(n,4);di(['','A <b>proton</b>! It is cooling: the flashes slow down. Now make a <b>neutron</b>, one up and two downs.','A <b>neutron</b>! One more <b>proton</b>, faster!','Almost there: the last <b>neutron</b>.','Four pieces ready!'][n]);if(n===4){const f=su;su=null;f()}return}
-   for(const l of L){corri(l,dt);if(H.length&&sal<0&&Math.hypot(l.x-x,l.y-y)<.1){const k=H.pop();sal=1.3;scossa=.4;nota(900,.25,{a:200,t:'square',v:.07});botti(x,y,'#ffffff',14);const q=Q.find(q=>q.k===k);q.x=x;q.y=Math.max(.32,y-.16);di('<b>Zap!</b> A flash of heat knocked a quark off. <b>Dodge the flashes!</b>')}}},
+   for(const l of L){corri(l,dt);if(H.length&&sal<0&&Math.hypot(l.x-x,l.y-y)<.1){const k=H.pop();J.z++;sal=1.3;scossa=.4;nota(900,.25,{a:200,t:'square',v:.07});botti(x,y,'#ffffff',14);const q=Q.find(q=>q.k===k);q.x=x;q.y=Math.max(.32,y-.16);di('<b>Zap!</b> A flash of heat knocked a quark off. <b>Dodge the flashes!</b>')}}},
   disegna(c){bar(c,.2,.135,.6,.125,'#ffffff',.06);const ho=[...H];R[Math.min(n,3)][0].forEach((k,i)=>{const j=ho.indexOf(k);if(j>=0)ho.splice(j,1);bb(c,k,.29+i*.115,.197,.11,{al:j>=0||n>3?1:.3})});scritta(c,'=',.61*S,.197*S,px(.06),{f:FD});bb(c,R[Math.min(n,3)][1],.71,.197,.115);
    FAT.forEach((k,i)=>bb(c,k,.07+i*.085,.95,.09));for(const q of Q)bb(c,q.k,q.x,q.y,manca(q.k)?.145:.11,{al:manca(q.k)?1:.55});L.forEach(l=>lampo(c,l));
    cir(c,x,y,.105,sal>0&&(giro*8|0)%2?'#ffffffaa':'#ffffff66',C.ve2,.007);const p=H.map((_,i)=>{const a=(fermo?0:giro*2.2)+i*TAU/3;return[x+.075*Math.cos(a),y+.075*Math.sin(a)]});p.forEach(a=>mol(c,[x,y],a,.012));bb(c,'g',x,y,.1);H.forEach((k,i)=>bb(c,k,...p[i],.11))},
@@ -1359,7 +1364,7 @@ async function fionda(J){
  let n=0,N=['p'],po=0,car=0,ax=.5,ay=.3,V=null,t=0,su=null,deb=0,ok=0;const F=['nn','p','nn'],bx=()=>ok?.5:.5+.27*Math.sin(t*(n<3?1.05:1.6)),BY=.4,k=()=>F[n%3],
  spara=q=>{if(!su||V||ok)return;const a=Math.atan2(ay-.86,ax-.5),v=.45+1.15*q;V={x:.5,y:.86,q,k:k(),vx:v*Math.cos(a),vy:v*Math.sin(a)};nota(260,.25,{a:300+q*600,v:.16})},
  s={bg:'#ffe6f0',vai(dt){t+=dt*(aiu>0?.5:1);if(ok>0&&(ok-=dt)<=0){ok=0;N=['p']}if(car&&!V)po=Math.min(1,po+dt*1.5);if(!V)return;V.x+=V.vx*dt;V.y+=V.vy*dt;const dx=V.x-bx(),dy=V.y-BY,d=Math.hypot(dx,dy);
-   if(V.k==='p'&&V.q<.6&&d<.23&&!V.via){V.via=1;const v=.7;V.vx=dx/d*v;V.vy=dy/d*v;deb++;nota(420,.3,{a:140,v:.14});di('<b>Boing!</b> Two protons push each other away. <b>Hold for longer</b> and launch really hard!')}
+   if(V.k==='p'&&V.q<.6&&d<.23&&!V.via){V.via=1;const v=.7;V.vx=dx/d*v;V.vy=dy/d*v;deb++;J.z++;nota(420,.3,{a:140,v:.14});di('<b>Boing!</b> Two protons push each other away. <b>Hold for longer</b> and launch really hard!')}
    else if(d<.125&&!V.via){N.push(V.k);V=null;n++;scossa=.3;nota(300+n*80,.2);botti(bx(),BY,C.g,20);pallini(n,6);if(n%3===0){suona.si();ok=1.1;if(n===6){ok=9;const f=su;su=null;f()}else di('A <b>helium</b> nucleus! Now another one, but it moves faster.')}else di(k()==='p'?'Now a <b>proton</b>: they push apart! Hold until the bar is <b>green</b>, then let go.':'<b>Glued!</b> The strong force won. Now another <b>neutron</b>.')}
    else if(V.x<-.1||V.x>1.1||V.y<-.1||V.y>1.15){if(!V.via)nota(200,.12);V=null}},
   disegna(c){const x=bx(),r=N.length>3?.09:N.length>1?.062:0;cir(c,x,BY,.16,'#ffffff','#f5b8d2',.008);if(N.length===4&&ok){sco(c,x,BY,.19,14,C.g);bb(c,'he',x,BY,.28)}else N.forEach((q,i)=>{const a=i*TAU/N.length+(fermo?0:t);bb(c,q,x+r*Math.cos(a),BY+r*Math.sin(a),.16)});
@@ -1377,7 +1382,7 @@ async function giostra(J){
  const s={bg:'#e6dcfa',vai(dt){sal-=dt;if(ok>0&&(ok-=dt)<=0){ok=0;g++;H=0;if(g>2){const f=su;su=null;return f()}nuovo();di(g>1?'Now helium: it needs <b>two electrons</b>.':'Come on, spin the next <b>electron</b>!')}for(const l of L)corri(l,dt*(g>1?.75:1));if(ok||!su)return;
    const a0=Math.atan2(y-cy,x-cx);x+=(mx-x)*Math.min(1,dt*12);y+=(my-y)*Math.min(1,dt*12);const r=Math.hypot(x-cx,y-cy);if(r>.07&&r<.45){const a1=Math.atan2(y-cy,x-cx),d=Math.atan2(Math.sin(a1-a0),Math.cos(a1-a0));if(Math.sign(d)!==Math.sign(an)&&Math.abs(d)>.01)an*=.97;an+=d;vw=d}
    if(Math.abs(an)>=GIRI){H++;nota(500+tot()*110,.25);botti(x,y,C.t,18);pallini(Math.min(4,tot()),4);if(H===G[g][1]){ok=2;suona.si();scossa=.25;di(['<b>Hydrogen</b>, the simplest atom! Now the flashes go right past it.','Another! Almost all atoms in the universe are <b>hydrogen</b>.','<b>Helium!</b> Now light is free to run.'][g]);}else{nuovo();di('One is hooked. <b>One more!</b>')}return}
-   if(sal<0)for(const l of L)if(Math.hypot(l.x-x,l.y-y)<.085){sal=1.2;scossa=.35;an*=.4;nota(900,.25,{a:200,t:'square',v:.07});botti(x,y,'#ffffff',14);di('<b>Zap!</b> A flash scared it off. Keep spinning and <b>dodge them</b>!');break}},
+   if(sal<0)for(const l of L)if(Math.hypot(l.x-x,l.y-y)<.085){J.z++;sal=1.2;scossa=.35;an*=.4;nota(900,.25,{a:200,t:'square',v:.07});botti(x,y,'#ffffff',14);di('<b>Zap!</b> A flash scared it off. Keep spinning and <b>dodge them</b>!');break}},
   disegna(c){const[k,m,f]=G[Math.min(g,2)];cir(c,cx,cy,.26,'#ffffff99');ret(c,Array.from({length:49},(_,i)=>[cx+.26*Math.cos(i*TAU/48),cy+.26*Math.sin(i*TAU/48)]),'#b59cf0',.01,[.004,.03]);
    const q=Math.min(1,Math.abs(an)/GIRI);if(q>.02&&!ok){const a=Math.atan2(y-cy,x-cx),d=Math.sign(an);ret(c,Array.from({length:40},(_,i)=>{const b=a-d*i/39*q*TAU*.98;return[cx+.26*Math.cos(b),cy+.26*Math.sin(b)]}),C.t,.026)}
    if(ok){sco(c,cx,cy,.3,16,C.g);bb(c,f,cx,cy,.5,{sal:.03})}else{bb(c,k,cx,cy,.2,{sal:.02});for(let i=0;i<H;i++){const a=giro*3+i*Math.PI;bb(c,'e',cx+.17*Math.cos(a),cy+.17*Math.sin(a),.11)}if(su){ret(c,[[cx,cy],[x,y]],'#ffcb2e',.006,[.003,.02]);c.globalAlpha=sal>0&&(giro*8|0)%2?.5:1;bb(c,'e',x,y,.15);c.globalAlpha=1}}
@@ -1414,7 +1419,7 @@ async function mani(J){
  ang=i=>an+M.s[i]*Math.PI/180,libera2=m=>M.s.findIndex((_,i)=>!P.includes(i)&&gap(((ang(i)%TAU)+TAU)%TAU,giu)<m),
  s={get bg(){return'#dff3fe'},vai(dt){fer=Math.max(0,fer-dt);an+=M.w*dt*(aiu>0?.45:1)*(ok?.4:fer?0:1);if(ok>0&&(ok-=dt)<=0){ok=0;n++;if(n>4){const f=su;su=null;f();return}M=MANI[n];P=[];an=n;di('Now '+['','<b>salt</b>: just one hand.','the <b>oxygen in the air</b>: double hands!','<b>bubbles</b>: double hands, twice.','<b>methane</b>: four hands to fill!'][n])}
    if(!V)return;V.x+=V.vx*dt;V.y+=V.vy*dt;if(V.via){V.vy+=dt*1.6;if(V.y>1.15||V.x<-.15||V.x>1.15)V=null;return}
-   if(V.y<=CY+D){const i=libera2(.52);if(i<0){V.via=1;V.vx=rnd(.5,.9)*(Math.random()<.5?-1:1);V.vy=.3;scossa=.15;nota(300,.22,{a:130,v:.15});di('<b>Boing!</b> No free hand there. Wait until one is <b>at the bottom</b>.');return}
+   if(V.y<=CY+D){const i=libera2(.52);if(i<0){J.z++;V.via=1;V.vx=rnd(.5,.9)*(Math.random()<.5?-1:1);V.vy=.3;scossa=.15;nota(300,.22,{a:130,v:.15});di('<b>Boing!</b> No free hand there. Wait until one is <b>at the bottom</b>.');return}
     P.push(i);V=null;fer=.12;nota(440+P.length*120,.18);botti(CX,CY+D,C.g,14);scossa=.12;if(P.length===M.s.length){ok=2;costruito(M.k);suona.si();botti(CX,CY,C.v,26);pallini(n+1,5);di(M.t)}}},
   lancia(){if(ok||V||!su)return;V={x:CX,y:.86,vx:0,vy:-1.7};nota(380,.12,{a:700,v:.12})},
   disegna(c){if(ok&&ok<1.55){sco(c,CX,.52,.33,16,C.g);bb(c,M.k,CX,.52,.52,{sal:.04});return}cir(c,CX,CY,.31,'#ffffff');const f=giu;ret(c,Array.from({length:13},(_,i)=>{const a=f-.52+i*1.04/12;return[CX+.31*Math.cos(a),CY+.31*Math.sin(a)]}),libera2(.52)>=0?C.ve:'#b9dcee',.024);
@@ -1423,23 +1428,33 @@ async function mani(J){
   tocca(){s.lancia()},ora:()=>{const t=(.86-CY-D)/1.7,o=an;an+=M.w*t*(aiu>0?.45:1);const i=libera2(.36);an=o;return i>=0&&!V&&!ok}};
  pallini(0,5);di('Atoms have <b>hands</b>! <b>Tap</b> to launch the hydrogen when one of oxygen’s hands reaches the bottom.');via6(J,s);await new Promise(r=>{su=r;ctl.replaceChildren(tasto('Launch!','btn',()=>s.lancia()))})}
 
-/* 6. la Terra: pioggia, fiori, e poi arrivano gli altri */
+/* 6. la Terra: la pioggia riempie il mare (il vento la sposta), poi i germogli spuntano e vanno presi in tempo, poi arrivano gli altri */
 async function vita(J){
- let nx=.3,mx=.3,ac2=0,fase=0,t=0,su=null;const G=[],F=[],PO=[[.12,.62],[.3,.56],[.7,.57],[.88,.63],[.1,.84],[.9,.86]],RA=[];
- const s={get bg(){return fase?'#9fe0ff':'#c3cfe0'},vai(dt){t+=dt;nx+=(mx-nx)*Math.min(1,dt*9);if(!fase&&preme&&su){if(Math.random()<dt*34)G.push({x:nx+rnd(-.1,.1),y:.36});ac2=Math.min(1,ac2+dt*.21);if(Math.random()<dt*9)nota(rnd(700,1100),.06,{v:.05});if(ac2>=1){fase=1;t=0;suona.si();pallini(1,3);ctl.replaceChildren(tastiera('A flower',()=>s.fiore(.5,.6)));di('Here is the <b>sea</b>! Water, air and sunlight: <b>tap the land</b> and make flowers grow.')}}
-   for(const g of G)g.y+=dt*1.1;while(G[0]?.y>.8)G.shift();for(const f of F)f.t=Math.min(1,f.t+dt*2.4);
+ let nx=.5,mx=.5,ac2=0,fase=0,t=0,su=null,w=0,fuori=0,lu=null,lt=0,pausa=0,secchi=0;const G=[],F=[],PO=[[.12,.62],[.3,.56],[.7,.57],[.88,.63],[.1,.84],[.9,.86]];
+ const vento=()=>.32*Math.sin(t*.75)*(aiu>0?.4:1);
+ const s={get bg(){return fase?'#9fe0ff':'#c3cfe0'},vai(dt){t+=dt;nx+=(mx-nx)*Math.min(1,dt*9);w=vento();
+   if(!fase&&preme&&su){if(Math.random()<dt*34)G.push({x:nx+rnd(-.08,.08),y:.36});if(Math.random()<dt*9)nota(rnd(700,1100),.06,{v:.05})}
+   for(const g of G){g.y+=dt*1.1;g.x+=w*dt}
+   /* solo le gocce che cadono nella conca riempiono il mare */
+   while(G[0]?.y>.8){const g=G.shift();if(Math.abs(g.x-.5)<.2)ac2=Math.min(1,ac2+.0065);else if(++fuori===40&&!fase)di('The <b>wind</b> pushes the rain: move the cloud a little <b>into the wind</b>!')}
+   if(!fase&&ac2>=1){fase=1;t=0;suona.si();pallini(1,3);ctl.replaceChildren(tastiera('Make the sprout bloom',()=>lu&&s.fiore(...lu)));di('Here is the <b>sea</b>! Water, air and sunlight: tap the <b>sprouts</b> as soon as they pop up and they turn into flowers.')}
+   for(const f of F)f.t=Math.min(1,f.t+dt*2.4);
+   if(fase===1&&su){if(pausa>0)pausa-=dt;else if(!lu){const L=PO.filter(p=>!F.some(f=>f.p===p));lu=pick(L);lt=aiu>0?3:Math.max(1,1.8-F.length*.15)}else if((lt-=dt)<=0){lu=null;pausa=.4;J.z++;nota(180,.2,{a:120,v:.12});if(!secchi++)di('Too late: the sprout has <b>dried up</b>. Catch the next one as soon as it pops up!')}}
    if(fase===2&&t>3.4&&su){const f=su;su=null;f()}},
-  fiore(x,y){if(fase!==1)return;const L=PO.filter(p=>!F.some(f=>f.p===p)),i=vicino(L,x,y,9);if(i<0)return;F.push({p:L[i],t:0});nota(440+F.length*90,.2);botti(...L[i],'#ff93c6',14);if(F.length===6){fase=2;t=0;pallini(3,3);suona.gloria();ctl.replaceChildren();di('Someone is here! The <b>cat</b> is made of the same atoms too: oxygen, carbon, hydrogen.')}else if(F.length===3)pallini(2,3)},
+  fiore(x,y){if(fase!==1||!lu||Math.hypot(x-lu[0],y-lu[1])>.14)return;F.push({p:lu,t:0});nota(440+F.length*90,.2);botti(...lu,'#ff93c6',14);lu=null;pausa=.25;if(F.length===6){fase=2;t=0;pallini(3,3);suona.gloria();ctl.replaceChildren();di('Someone is here! The <b>cat</b> is made of the same atoms too: oxygen, carbon, hydrogen.')}else if(F.length===3)pallini(2,3)},
   disegna(c){if(fase){sco(c,.85,.24,.1+(fermo?0:.005*Math.sin(giro*3)),14,C.g);if(fase===1&&F.length)for(const f of F)if(f.t<1)ret(c,[[.85,.24],f.p],'#fff2a8',.012)}
    c.fillStyle=fase?'#63d471':'#b08d68';c.beginPath();c.ellipse(S*.5,S*1.02,S*.85,S*.52,0,0,TAU);c.fill();c.fillStyle=fase?'#ffd98a':'#94714f';c.beginPath();c.ellipse(S*.5,S*.8,S*.34,S*.145,0,0,TAU);c.fill();
    if(ac2>.02){c.fillStyle='#3cbcf5';c.beginPath();c.ellipse(S*.5,S*(.8+.06*(1-ac2)),S*.3*Math.sqrt(ac2),S*.12*Math.sqrt(ac2),0,0,TAU);c.fill();for(let i=0;i<3;i++)ret(c,[0,1,2,3,4].map(j=>[.4+i*.07+j*.018,.77+i*.03+.006*Math.sin(j*1.6+(fermo?0:giro*4))]),'#bfeaff',.007)}
-   for(const g of G)ret(c,[[g.x,g.y],[g.x,g.y+.025]],'#1f8fd0',.01);
-   if(!fase){for(const[a,b,r]of[[-.1,.02,.06],[0,-.02,.085],[.1,.02,.06],[0,.04,.07]])cir(c,nx+a,.29+b,r,preme?'#7c8bb0':'#ffffff');bb(c,'acq',nx,.3,.12);bar(c,.2,.93,.6,.04,'#ffffff88');bar(c,.2,.93,.6*Math.max(.04,ac2),.04,'#3cbcf5')}
+   for(const g of G)ret(c,[[g.x,g.y],[g.x-w*.03,g.y+.025]],'#1f8fd0',.01);
+   if(!fase){/* il vento: righe che corrono nel suo verso, lunghe quanto è forte */for(let i=0;i<4;i++){const y=.2+i*.035,x=(((fermo?.3:giro*.25*Math.sign(w))+i*.29)%1+1)%1;ret(c,[[x,y],[x+w*.35,y]],'#ffffffcc',.008)}
+    for(const[a,b,r]of[[-.1,.02,.06],[0,-.02,.085],[.1,.02,.06],[0,.04,.07]])cir(c,nx+a,.29+b,r,preme?'#7c8bb0':'#ffffff');bb(c,'acq',nx,.3,.12);bar(c,.2,.93,.6,.04,'#ffffff88');bar(c,.2,.93,.6*Math.max(.04,ac2),.04,'#3cbcf5')}
    for(const f of F)bb(c,'fio',f.p[0],f.p[1]+.06*(1-f.t),.17*f.t+.01,{sal:.03});
+   if(lu){const q=fermo?.5:(giro*1.5)%1;c.globalAlpha=1-q;cir(c,...lu,.05+q*.06,null,C.ve2,.008);c.globalAlpha=1;ret(c,[[lu[0],lu[1]+.04],[lu[0],lu[1]-.01]],C.ve2,.012);cir(c,lu[0]-.018,lu[1]-.01,.016,'#63d471');cir(c,lu[0]+.018,lu[1]-.018,.016,'#63d471');bar(c,lu[0]-.05,lu[1]+.06,.1*Math.max(0,lt)/1.8,.012,C.ve2)}
    if(fase===2){const q=(a,d)=>Math.min(1,Math.max(0,(t-a)/d));const e=q(0,.6);bb(c,'cas',.74,.74,.17*e+.005);const g=q(.5,1.1);bb(c,'gat',-.15+.47*g,.72,.24,{sal:g<1?.14:.04});const u=q(1.6,.6);if(u)bb(c,'bi',.53,.72-.25*Math.sin(u*Math.PI),.28*Math.min(1,u*2),{sal:.04});if(t>2.3)bb(c,'bib',.65,.82,.11)}},
-  tocca(x,y){if(fase)s.fiore(x,y);else s.muovi(x,y)},muovi(x){if(!fase)mx=Math.max(.2,Math.min(.8,x))},freccia(a){s.muovi(mx+a*.1)},
-  qui(){if(!su||fase>1)return null;if(!fase)return preme?null:[nx,.34,true];const p=PO.find(p=>!F.some(f=>f.p===p));return p?[...p,F.length<1]:null}};
- preme=false;pallini(0,3);di('The <b>Earth</b> was born from stardust, but it is dry. <b>Press and hold</b> to make it rain!');via6(J,s);await new Promise(r=>{su=r;pulsante('Make it rain')})}
+  tocca(x,y){if(fase)s.fiore(x,y);else s.muovi(x,y)},muovi(x){if(!fase)mx=Math.max(.1,Math.min(.9,x))},freccia(a){s.muovi(mx+a*.1)},
+  /* la nuvola giusta sta controvento: le gocce cadono per circa 0,4 secondi */
+  qui(){if(!su||fase>1)return null;if(!fase)return preme?null:[Math.max(.1,Math.min(.9,.5-w*.4)),.34,true];return lu?[...lu,F.length<1]:null}};
+ preme=false;pallini(0,3);di('Star dust made the <b>Earth</b>, but it is dry. <b>Hold</b> on the sky and rain into the <b>hollow</b>. Watch the wind!');via6(J,s);await new Promise(r=>{su=r;pulsante('Make it rain')})}
 
 /* ---- la pagina: il paesaggio si riempie con quello che si costruisce, e ogni cosa si apre fino ai quark ---- */
 const DOVE={oss:[17,20,13],acq:[39,17,10],mar:[84,58,24],fio:[11,60,14],cas:[60,74,19],gat:[30,72,18],bi:[45,78,17],bib:[76,83,13],sal:[91,85,11],met:[14,87,10]};

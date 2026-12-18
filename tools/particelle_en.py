@@ -2834,9 +2834,6 @@ Do it again <b>against the clock</b>, or pick a stage.
 Contro il tempo
 Beat the clock
 
-'Fatto!');return
-'Done!');return
-
 Fai un nucleo
 Make a nucleus
 
@@ -2857,9 +2854,6 @@ And here <b>you</b> are! Inside you are water, atoms, nuclei and quarks: <b>ever
 
  Tempo: <b>
  Time: <b>
-
-, è il tuo record!
-, that is your record!
 
 Il tuo record: <b>
 Your record: <b>
@@ -2996,17 +2990,8 @@ Atoms have <b>hands</b>! <b>Tap</b> to launch the hydrogen when one of oxygen’
 tasto('Lancia!'
 tasto('Launch!'
 
-tastiera('Un fiore'
-tastiera('A flower'
-
-Ecco il <b>mare</b>! Acqua, aria e luce del Sole: <b>tocca la terra</b> e fai spuntare i fiori.
-Here is the <b>sea</b>! Water, air and sunlight: <b>tap the land</b> and make flowers grow.
-
 È arrivato qualcuno! Anche il <b>gatto</b> è fatto degli stessi atomi: ossigeno, carbonio, idrogeno.
 Someone is here! The <b>cat</b> is made of the same atoms too: oxygen, carbon, hydrogen.
-
-Dalla polvere di stelle è nata la <b>Terra</b>, ma è asciutta. <b>Tieni premuto</b> e falle piovere addosso!
-The <b>Earth</b> was born from stardust, but it is dry. <b>Press and hold</b> to make it rain!
 
 Fai piovere
 Make it rain
@@ -3568,6 +3553,36 @@ The zoo is at the top! But here’s the last trouble: <b>the Sun is going out</b
 
 Il Sole <b>brilla</b> e lo zoo è in cima! I quattro giganti lavorano così, <b>sempre insieme</b>. Anche dentro di te.
 The Sun <b>shines</b> and the zoo is at the top! The four giants always work like this, <b>together</b>. Inside you too.
+
+`Le tue stelle: <b>${J.st} su 3</b>.`
+`Your stars: <b>${J.st} of 3</b>.`
+
+', record!'
+', a record!'
+
+ Stelle: <b>${J.tot} su ${3*(6-da0)}</b>.`
+ Stars: <b>${J.tot} of ${3*(6-da0)}</b>.`
+
+Il <b>vento</b> sposta la pioggia: metti la nuvola un po’ <b>controvento</b>!
+The <b>wind</b> pushes the rain: move the cloud a little <b>into the wind</b>!
+
+'Fai sbocciare il germoglio'
+'Make the sprout bloom'
+
+Ecco il <b>mare</b>! Acqua, aria e luce del Sole: tocca i <b>germogli</b> appena spuntano e diventano fiori.
+Here is the <b>sea</b>! Water, air and sunlight: tap the <b>sprouts</b> as soon as they pop up and they turn into flowers.
+
+Troppo tardi: il germoglio si è <b>seccato</b>. Prendi il prossimo appena spunta!
+Too late: the sprout has <b>dried up</b>. Catch the next one as soon as it pops up!
+
+Dalla polvere di stelle è nata la <b>Terra</b>, ma è asciutta. <b>Tieni premuto</b> sul cielo e fai piovere nella <b>conca</b>. Occhio al vento!
+Star dust made the <b>Earth</b>, but it is dry. <b>Hold</b> on the sky and rain into the <b>hollow</b>. Watch the wind!
+
+await spiega(J,'Fatto!')
+await spiega(J,'Done!')
+
+await avanti('Fatto!')}return}
+await avanti('Done!')}return}
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
