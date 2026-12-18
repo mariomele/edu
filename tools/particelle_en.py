@@ -3185,14 +3185,14 @@ It weighs as much as <b>184 protons</b>! It vanishes so fast that it runs alone:
 Pesa come <b>133 protoni</b> e ha carica zero. Dura un attimo, e qualche volta diventa due lampi di luce.
 It weighs as much as <b>133 protons</b> and has zero charge. It lasts an instant, and sometimes becomes two flashes of light.
 
-Ora <b>diventi ${NOR[k]}</b>! Muovi il dito <b>su e giù</b>, prendi le gemme e scopri che cosa sai fare.
-Now <b>you become ${NOR[k]}</b>! Move your finger <b>up and down</b>, grab the gems and find out what you can do.
+Ora <b>diventi ${NOR[k]}</b>! Muovi il dito <b>su e giù</b>, anche sulla levetta, e prendi le gemme.
+Now <b>you become ${NOR[k]}</b>! Move your finger <b>up and down</b>, or use the lever, and grab the gems.
 
 'Corri!'
 'Run!'
 
-Muovi il dito <b>su e giù</b> sulla pista.
-Move your finger <b>up and down</b> the track.
+Muovi il dito <b>su e giù</b>: va bene anche sulla <b>levetta</b> a destra.
+Move your finger <b>up and down</b>: the <b>lever</b> on the right works too.
 
 <b>Ahi!</b> Il magnete ti ha spinto sul bordo. Vai dalla parte opposta!
 <b>Ouch!</b> The magnet pushed you into the edge. Steer the opposite way!
@@ -3352,6 +3352,150 @@ Become an up
 
 {n:'Terra',f
 {n:'Earth',f
+
+{corsa:'La corsa',corda:'La molla',fanta:'Il fantasma',luce:'Gli specchi',urto:'Lo scontro'}
+{corsa:'The run',corda:'The spring',fanta:'The ghost',luce:'The mirrors',urto:'The crash'}
+
+{d:'Il tuo quark è legato al compagno da una <b>molla di gluoni</b>. Trascinalo piano verso le gemme: se la molla diventa <b>rossa</b>, rallenta!',
+{d:'Your quark is tied to its partner by a <b>gluon spring</b>. Drag it gently to the gems: if it turns <b>red</b>, slow down!',
+
+g:'Ora i quark sono tre, come in un <b>protone</b>. Le molle sono i <b>gluoni</b>: trascina il gruppo piano, senza spezzarle.',
+g:'Now there are three quarks, like in a <b>proton</b>. The springs are <b>gluons</b>: drag the group gently, without snapping them.',
+
+s:'Lo strange pesa di più e risponde piano. E le gemme si muovono: trascina con calma!',
+s:'The strange is heavier and responds slowly. And the gems move: drag calmly!',
+
+c:'Il charm pesa tantissimo e le gemme scappano veloci. Tira piano: la molla non perdona!'}
+c:'The charm is very heavy and the gems run away fast. Pull gently: the spring won’t forgive you!'}
+
+'<b>Crac!</b> L’energia della molla è diventata <b>due quark nuovi</b>. Un quark non resta mai solo: è il [[cnf|confinamento]]!'
+'<b>Snap!</b> The spring’s energy turned into <b>two new quarks</b>. A quark is never left alone: that’s [[cnf|confinement]]!'
+
+'<b>Crac!</b> Altri due quark nuovi. Tira più piano: guarda il <b>colore</b> della molla.'
+'<b>Snap!</b> Two more new quarks. Pull more gently: watch the spring’s <b>colour</b>.'
+
+etic(c,'Piano!',
+etic(c,'Gently!',
+
+`Gemme ${n} su ${D.n}`
+`Gems ${n} of ${D.n}`
+
+'Trascina il quark verso la <b>gemma</b>. Piano piano: il compagno ti segue.'
+'Drag the quark to the <b>gem</b>. Nice and slow: its partner follows you.'
+
+[['Massa','Zero'],['Carica','Zero'],['Porta','La forza forte']]:[['Forza forte','La sente'],['Carica',CAR[k]],['Da solo','Mai']],`Molle spezzate: ${rotte}`
+[['Mass','Zero'],['Charge','Zero'],['Carries','The strong force']]:[['Strong force','Feels it'],['Charge',CAR[k]],['Alone','Never']],`Springs snapped: ${rotte}`
+
+{ne:'Sei un <b>neutrino</b>: attraversi quasi tutto. Tocca un <b>nucleo</b>, il puntino rosso, per sparare. Riuscirai a colpirne due?',
+{ne:'You are a <b>neutrino</b>: you pass through almost everything. Tap a <b>nucleus</b>, the red dot, to shoot. Can you hit two?',
+
+nm:'I nuclei ora <b>ballano</b>. Ti servono <b>tre urti</b>, e ognuno farà nascere un <b>muone</b>.',
+nm:'Now the nuclei <b>dance</b>. You need <b>three hits</b>, and each one will make a <b>muon</b>.',
+
+nt:'La prova più difficile: nuclei piccoli e veloci, e il fascio un po’ ballerino. Servono <b>tre urti</b>!'}
+nt:'The hardest test: small, fast nuclei and a wobbly beam. You need <b>three hits</b>!'}
+
+di('Il <b>piombo</b> non lo ferma…')
+di('The <b>lead</b> doesn’t stop it…')
+
+di('…e il <b>magnete</b> non lo piega: carica zero!')
+di('…and the <b>magnet</b> doesn’t bend it: zero charge!')
+
+{ne:'<b>Colpito!</b> Dall’urto è nato un <b>elettrone</b>: è la firma del neutrino elettronico.',nm:'<b>Colpito!</b> È nato un <b>muone</b>: è la firma del neutrino muonico.',nt:'<b>Colpito!</b> È nato un <b>tau</b>, che si trasforma subito: guarda il <b>gomito</b>!'}[k]:h<D.K?'<b>Un altro!</b> Che fortuna: succede di rado.':'<b>Ce l’hai fatta!</b> Per i fisici veri servono anni per vederne qualcuno.'
+{ne:'<b>Hit!</b> The crash made an <b>electron</b>: that’s the electron neutrino’s signature.',nm:'<b>Hit!</b> Out came a <b>muon</b>: that’s the muon neutrino’s signature.',nt:'<b>Hit!</b> Out came a <b>tau</b>, which changes at once: look at the <b>elbow</b>!'}[k]:h<D.K?'<b>Another one!</b> Lucky you: it rarely happens.':'<b>You did it!</b> Real physicists need years to see a few.'
+
+'<b>Passato tutto!</b> L’atomo è quasi tutto <b>vuoto</b>: devi centrare il nucleo.':pick(['Passato! Il neutrino non ha toccato niente.','Niente urto: punta proprio al <b>puntino rosso</b>.','Ancora niente. È normale: i neutrini urtano di rado!'])
+'<b>Straight through!</b> An atom is almost all <b>empty</b>: you must hit the nucleus.':pick(['Through! The neutrino touched nothing.','No hit: aim right at the <b>red dot</b>.','Nothing yet. That’s normal: neutrinos rarely hit anything!'])
+
+di('Neutrini finiti! Te ne do altri: mira al <b>centro</b> del nucleo.')
+di('Out of neutrinos! Here are more: aim at the <b>centre</b> of the nucleus.')
+
+etic(c,'Piombo',.33,.95,{d:.03});etic(c,'Magnete',.47,.17,{d:.03});
+etic(c,'Lead',.33,.95,{d:.03});etic(c,'Magnet',.47,.17,{d:.03});
+
+`Urti ${h} su ${D.K}`
+`Hits ${h} of ${D.K}`
+
+di('Tocca un <b>nucleo</b> rosso: il neutrino parte verso il punto che tocchi.')
+di('Tap a red <b>nucleus</b>: the neutrino flies towards the spot you tap.')
+
+tastiera('Spara al nucleo scelto',
+tastiera('Shoot at the chosen nucleus',
+
+[['Carica','Zero'],['Muri','Li attraversa'],['Urti','Rarissimi']],`Neutrini sparati: ${sp}`
+[['Charge','Zero'],['Walls','Goes through'],['Hits','Very rare']],`Neutrinos fired: ${sp}`
+
+a:'Sei <b>luce</b>: vai sempre dritta, alla velocità più alta. Tocca lo <b>specchio</b> per girarlo e porta il raggio al <b>rivelatore</b>.',f:'Visto? Il <b>magnete</b> non ti ha piegata: la luce non ha carica.'
+a:'You are <b>light</b>: you always go straight, at top speed. Tap the <b>mirror</b> to turn it and bring the beam to the <b>detector</b>.',f:'See? The <b>magnet</b> didn’t bend you: light has no charge.'
+
+a:'Ora tre specchi. Attenta al <b>piombo</b>: ti ferma!',f:'E il <b>campo di Higgs</b> non ti ha frenata: niente massa!'
+a:'Now three mirrors. Watch out for the <b>lead</b>: it stops you!',f:'And the <b>Higgs field</b> didn’t slow you down: no mass!'
+
+a:'L’Higgs dura un attimo, e a volte diventa <b>due lampi di luce</b> in direzioni opposte. Portali tutti e due ai rivelatori!',f:'Due lampi presi insieme: proprio così i fisici videro l’Higgs nel 2012.'
+a:'The Higgs lasts an instant, and sometimes becomes <b>two flashes of light</b> going opposite ways. Bring both to the detectors!',f:'Two flashes caught together: that’s just how physicists saw the Higgs in 2012.'
+
+a:'Ultima prova: cinque specchi, e uno non serve. Trova la strada per tutti e due i lampi!',f:'Perfetto! Hai portato la luce dell’Higgs fino ai rivelatori.'
+a:'Last test: five mirrors, and one isn’t needed. Find the way for both flashes!',f:'Perfect! You brought the Higgs’s light all the way to the detectors.'
+
+`Rivelatori accesi ${hit.size} su ${B.T.length}`
+`Detectors lit ${hit.size} of ${B.T.length}`
+
+tastiera('Gira lo specchio scelto',
+tastiera('Turn the chosen mirror',
+
+await avanti(n<L.length-1?'Avanti':'Fatto!')
+await avanti(n<L.length-1?'Next':'Done!')
+
+k==='y'?[['Massa','Zero'],['Carica','Zero'],['Velocità','La più alta']]:[['Massa','Enorme'],['Carica','Zero'],['Vita','Un attimo']],`Specchi girati: ${gir}`
+k==='y'?[['Mass','Zero'],['Charge','Zero'],['Speed','The fastest']]:[['Mass','Huge'],['Charge','Zero'],['Lifetime','An instant']],`Mirrors turned: ${gir}`
+
+{W:'Un <b>W</b> ha bisogno di almeno <b>80 GeV</b>. Tocca quando il fascio passa nella <b>cavità</b> gialla: ogni spinta a tempo dà energia.',
+{W:'A <b>W</b> needs at least <b>80 GeV</b>. Tap when the beam passes the yellow <b>cavity</b>: every push on time gives energy.',
+
+Z:'Lo <b>Z</b> pesa di più: servono <b>91 GeV</b>. La cavità è più stretta e il fascio gira più in fretta!',
+Z:'The <b>Z</b> is heavier: it needs <b>91 GeV</b>. The cavity is narrower and the beam spins faster!',
+
+t:'Il gigante: il <b>top</b> chiede <b>173 GeV</b>! Cavità strettissima, e poi il top si rompe due volte.'}
+t:'The giant: the <b>top</b> asks for <b>173 GeV</b>! A very narrow cavity, and then the top breaks up twice.'}
+
+'Una spinta per giro! Aspetta il <b>prossimo</b> passaggio.':'Fuori tempo! Tocca quando il fascio è <b>dentro</b> la cavità gialla.'
+'One push per lap! Wait for the <b>next</b> pass.':'Off beat! Tap when the beam is <b>inside</b> the yellow cavity.'
+
+tastiera('Prendi un pezzo giusto',
+tastiera('Take a right piece',
+
+di(`<b>Scontro!</b> È nato ${NOR[k]}… e già si rompe! ${{W:'Tocca il suo pezzo che si vede: l’<b>elettrone</b>.',Z:'Tocca i suoi due pezzi: <b>muone</b> e <b>antimuone</b>.',t:'Tocca il <b>bottom</b>, poi l’<b>elettrone</b> che nasce dal W.'}[k]}`)
+di(`<b>Crash!</b> Out came ${NOR[k]}… and it’s already breaking up! ${{W:'Tap the piece you can see: the <b>electron</b>.',Z:'Tap its two pieces: <b>muon</b> and <b>antimuon</b>.',t:'Tap the <b>bottom</b>, then the <b>electron</b> born from the W.'}[k]}`)
+
+di(`<b>Scappato!</b> ${MA(NOR[fuga.k])} è uscito dal rivelatore. Ecco un altro scontro: sii più svelto!`)
+di(`<b>Got away!</b> ${MA(NOR[fuga.k])} left the detector. Here’s another crash: be quicker!`)
+
+'Preso! E il <b>neutrino</b>? È scappato senza farsi vedere: i fisici lo trovano perché <b>manca un po’ di energia</b>.':'Presi! Ecco un altro scontro.'
+'Got it! And the <b>neutrino</b>? It slipped away unseen: physicists find it because <b>some energy is missing</b>.':'Got them! Here’s another crash.'
+
+etic(c,'Cavità',
+etic(c,'Cavity',
+
+`Spinte ${ok} su ${D.N}`
+`Pushes ${ok} of ${D.N}`
+
+`Trova: ${
+`Find: ${
+
+di(`<b>No!</b> Quello è ${NOR[q.k]}, un pezzo dello scontro. Cerca solo i pezzi ${k==='Z'?'dello Z':k==='W'?'del W':'del top'}.`)
+di(`<b>No!</b> That’s ${NOR[q.k]}, a piece of the crash. Look only for the pieces ${k==='Z'?'of the Z':k==='W'?'of the W':'of the top'}.`)
+
+di('Tocca lo schermo quando il fascio passa nella <b>cavità</b> gialla. Una spinta per giro!')
+di('Tap the screen when the beam passes the yellow <b>cavity</b>. One push per lap!')
+
+tasto('Spingi!',
+tasto('Push!',
+
+{W:[['Massa','86 protoni'],['Carica','+1 o −1'],['Vita','Un attimo']],Z:[['Massa','97 protoni'],['Carica','Zero'],['Vita','Un attimo']],t:[['Massa','184 protoni'],['Carica','+2/3'],['Vita','Un attimo']]}[k],`Spinte a tempo: ${ok} su ${prove}`
+{W:[['Mass','86 protons'],['Charge','+1 or −1'],['Lifetime','An instant']],Z:[['Mass','97 protons'],['Charge','Zero'],['Lifetime','An instant']],t:[['Mass','184 protons'],['Charge','+2/3'],['Lifetime','An instant']]}[k],`Pushes on time: ${ok} of ${prove}`
+
+(q==='am'?'Antimuone':PZ[q].n)
+(q==='am'?'Antimuon':PZ[q].n)
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
