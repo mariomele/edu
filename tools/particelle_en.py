@@ -923,9 +923,6 @@ We are in the <b>first minutes</b>. Protons and neutrons can join up. <b>Tap all
 Hai fatto un <b>nucleo di elio</b>! I protoni rimasti soli sono nuclei di <b>idrogeno</b>. Nasce anche un pizzico di litio. Sono i primi elementi della tavola periodica.
 You made a <b>helium nucleus</b>! The protons left alone are <b>hydrogen</b> nuclei. A pinch of lithium is born too. They are the first elements of the periodic table.
 
-Per centinaia di migliaia di anni l’universo è una nebbia luminosa: la luce sbatte contro gli elettroni liberi. <b>Tieni premuto</b> per raffreddare ancora.
-For hundreds of thousands of years the universe is a glowing fog: light keeps bumping into the free electrons. <b>Press and hold</b> to cool it some more.
-
 Dopo <b>380.000 anni</b> gli elettroni si fermano attorno ai nuclei: ecco i <b>primi atomi</b>! La nebbia sparisce e i fotoni volano via. Quella luce si vede ancora oggi, con telescopi speciali.
 After <b>380,000 years</b> the electrons settle around the nuclei: here are the <b>first atoms</b>! The fog clears and the photons fly away. We can still see that light today, with special telescopes.
 
@@ -937,12 +934,6 @@ Now it’s all dark, with clouds of hydrogen and helium. <b>Gravity</b> slowly p
 
 Si è accesa una <b>stella</b>! Le prime nacquero forse 100 milioni di anni dopo il Big Bang. Nel centro fa così caldo che i nuclei si uniscono.
 A <b>star</b> has lit up! The first ones were born perhaps 100 million years after the Big Bang. The centre is so hot that nuclei join together.
-
-Una stella grande è una <b>fabbrica di elementi</b>: unisce nuclei piccoli e ne fa di più grandi. <b>Tocca «Fondi»</b> e guarda che cosa nasce.
-A big star is a <b>factory of elements</b>: it joins small nuclei into bigger ones. <b>Tap “Fuse”</b> and see what is born.
-
-[['Fondi',1]]
-[['Fuse',1]]
 
 Dall’idrogeno nasce l’<b>elio</b>. È così che brilla anche il Sole.
 Hydrogen turns into <b>helium</b>. That is how the Sun shines too.
@@ -3631,6 +3622,27 @@ Exactly: protons and the other creatures made of quarks stop in the <b>orange</b
 
 Il <b>muone</b> attraversa tutto: lo vedono solo le camere <b>viola</b>, e poi scappa via.
 The <b>muon</b> goes through everything: only the <b>purple</b> chambers see it, and then it escapes.
+
+Non abbastanza caldo! Tocca quando il centro della stella <b>brilla di più</b>.
+Not hot enough! Tap when the middle of the star <b>shines brightest</b>.
+
+'Calore'
+'Heat'
+
+Per tanto tempo l’universo è una <b>nebbia</b>: la luce sbatte contro gli elettroni liberi. <b>Tocca ogni elettrone</b> per fermarlo su un nucleo.
+For a long time the universe is a <b>fog</b>: light bumps into the free electrons. <b>Tap each electron</b> to stop it on a nucleus.
+
+'Ferma un elettrone'
+'Stop an electron'
+
+<b>Tocca</b> quando il centro è <b>caldissimo</b>!
+<b>Tap</b> when the middle is <b>at its hottest</b>!
+
+tasto('Fondi'
+tasto('Fuse'
+
+Una stella grande è una <b>fabbrica di elementi</b>: unisce nuclei piccoli e ne fa di più grandi. 
+A big star is an <b>element factory</b>: it joins small nuclei and makes bigger ones. 
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
