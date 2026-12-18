@@ -112,73 +112,59 @@ const stars=n=>`<span class="sts" role="img" aria-label="${n} ${L('stelle su 3',
 
 /* ---------- le dieci tappe ----------
    k: icona, c: colore, tit: titolo, ver(): il verdetto con il conto vero. Il gioco di ogni tappa è in LIV, più sotto. */
-const BIMBI=F.bambini,CASE=F.case_,SCATOLA=.3*.3*.1/* m³: gioco in scatola 30×30×10 cm */,VUOTI=1.4/* +40% di spazi fra le scatole */,VOLR=BIMBI*SCATOLA*VUOTI,PIR=VOLR/F.piramide,DIST=300/* m fra le case, zig-zag e mari compresi */,V100=F.v(DIST);
+const BIMBI=F.bambini,CASE=F.case_,DIST=300/* m fra le case, zig-zag e mari compresi */,V100=F.v(DIST);
 /* energia di tutto il viaggio: il sacco si svuota, in media pesa metà; si conta solo la partenza a ogni casa (la frenata la rende come calore) */
-const ENE=(()=>{const renne=F.renne(F.bambini),massa=F.bambini+renne*F.renna+F.babbo,media=F.bambini/2+renne*F.renna+F.babbo,v=V100,casa=F.cinetica(media,v),
- hiro=6.3e13,tsar=2.1e17,sole=3.83e26,solo=F.cinetica(F.babbo,v)*F.case_,tutto=casa*F.case_;  // Hiroshima 15 kt, Tsar Bomba 50 Mt, potenza del Sole
- return{renne,massa,casa,hiro,sole,tutto,scala:[[L('una bomba atomica','one atomic bomb'),hiro,'#ffcb2e'],[L('la bomba più grande mai esplosa','the biggest bomb ever'),tsar,'#ff9a3a'],
-  [L('tutta l’umanità in un anno','all humanity in a year'),F.energiaMondo,'#5fb0e8'],[L('Babbo da solo, tutta la notte','Santa alone, all night'),solo,'#63d471'],
-  [L('il Sole in un secondo','the Sun in one second'),sole,'#fff4c9'],[L('Babbo con sacco e renne','Santa with sack and reindeer'),tutto,'#e8343f']]}})();
+const ENE=(()=>{const renne=F.renne(F.bambini),media=F.bambini/2+renne*F.renna+F.babbo;
+ return{hiro:6.3e13,tutto:F.cinetica(media,V100)*F.case_}})();// Hiroshima 15 kt; energia per ripartire da ogni casa con sacco e renne
 const T=[
 /* 1 ------------------------------------------------------------------ */
 {k:'lista',c:'#2b3a8c',tit:L('La lista','The list'),
- ver:()=>({tb:L('Il primo problema','The first problem'),big:L('2,4 miliardi','2.4 billion'),sub:L('di bambini, in 1,2 miliardi di case','children, in 1.2 billion homes'),
-  cmp:L('Una lista lunga 24.000 km. Per leggerla, un nome al secondo, servono 76 anni.','A list 24,000 km long. Reading one name a second takes 76 years.'),
+ ver:()=>({big:L('2,4 miliardi','2.4 billion'),sub:L('di bambini, in 1,2 miliardi di case','children, in 1.2 billion homes'),
   reg:L('Numeri grandi. Mille volte mille fa un milione. Mille milioni fanno un miliardo. Per capire un numero grande si confronta con cose che conosci, come i chilometri o gli anni.','Big numbers. A thousand thousands make a million. A thousand millions make a billion. To grasp a big number, compare it with things you know, like kilometres or years.'),
   mis:L('Eppure Babbo Natale la conosce tutta. Come fa?','Yet Santa knows it all. How does he do it?')})},
 /* 2 ------------------------------------------------------------------ */
 {k:'notte',c:'#16204f',tit:L('Una sola notte','One single night'),
  ver:()=>({big:L('0,0001 secondi','0.0001 seconds'),sub:L('per ogni casa','for each home'),
-  cmp:L('33 ore divise per 1,2 miliardi di case: 10.000 case ogni secondo. Un battito di ciglia dura circa un decimo di secondo: mille volte di più.','33 hours divided by 1.2 billion homes: 10,000 homes every second. A blink lasts about a tenth of a second: a thousand times longer.'),
   reg:L('Il tempo si divide. Tempo per ogni casa = tempo totale ÷ numero di case. E la Terra gira su se stessa in un giorno: per questo, mentre da una parte è notte, dall’altra è giorno.','Time gets shared. Time per home = total time ÷ number of homes. And the Earth spins once a day: that is why it is night on one side while it is day on the other.'),
   mis:L('Nessuna persona fa 10.000 cose in un secondo.','Nobody does 10,000 things in a second.')})},
 /* 3 ------------------------------------------------------------------ */
 {k:'sacco',c:'#6a2c91',tit:L('Il sacco','The sack'),
  ver:()=>({big:L('2,4 milioni di tonnellate','2.4 million tonnes'),sub:L('con regali da un chilo','with one-kilo gifts'),
-  cmp:L(`Pesa come 238 Torri Eiffel. In scatole da 30×30×10 cm, con gli spazi fra l’una e l’altra, riempie ${nf(Math.round(PIR))} Grandi Piramidi d’Egitto.`,`It weighs as much as 238 Eiffel Towers. In 30×30×10 cm boxes, with the gaps between them, it fills ${nf(Math.round(PIR))} Great Pyramids of Egypt.`),
   reg:L('Massa: quanta materia c’è in una cosa. Tante cose leggere tutte insieme fanno una massa enorme. Massa totale = massa di un regalo × numero dei regali.','Mass: how much matter there is in a thing. Lots of light things together make a huge mass. Total mass = mass of one gift × number of gifts.'),
   mis:L('Nessuna slitta regge 238 Torri Eiffel.','No sleigh can hold 238 Eiffel Towers.')})},
 /* 4 ------------------------------------------------------------------ */
 {k:'renne',c:'#0f6b5a',tit:L('Le renne','The reindeer'),
  ver:()=>({big:L('18 milioni di renne','18 million reindeer'),sub:L('per tirare il sacco','to pull the sack'),
-  cmp:L('Messe in fila sarebbero lunghe 37.000 km: quasi quanto il giro della Terra all’equatore, che è 40.000 km.','In single file they would stretch 37,000 km: almost the 40,000 km round the Earth at the equator.'),
   reg:L('Forza: per muovere una cosa bisogna tirarla o spingerla. Più massa c’è, più forza serve. E ogni renna ha una forza sola.','Force: to move a thing you must pull or push it. The more mass, the more force it takes. And each reindeer has only so much.'),
   mis:L('Eppure nelle storie le renne sono solo nove.','And yet in the stories there are only nine reindeer.')})},
 /* 5 ------------------------------------------------------------------ */
 {k:'volo',c:'#2f8fd0',tit:L('Le renne volano?','Can reindeer fly?'),
  ver:()=>({big:L('6 volte troppo pesante','6 times too heavy'),sub:L('rispetto al più grande uccello che vola','compared with the biggest flying bird'),
-  cmp:L('Una renna pesa 130 chili, l’otarda 21. Anche correndo a 80 km/h, a una renna servirebbero ali grandi quasi come un tavolo da ping pong, e muscoli per sbatterle.','A reindeer weighs 130 kilos, the great bustard 21. Even running at 80 km/h, a reindeer would need wings almost as big as a ping pong table, and the muscles to flap them.'),
   reg:L('Gravità e portanza. La Terra tira tutto verso il basso. Le ali, muovendosi nell’aria, ricevono una spinta verso l’alto. Se un animale diventa due volte più grande, le ali crescono 4 volte ma il peso 8: per questo i giganti non volano.','Gravity and lift. The Earth pulls everything down. Wings moving through the air get pushed up. If an animal grows twice as big, its wings grow 4 times but its weight 8: that is why giants don’t fly.'),
   mis:L('Le renne di Babbo volano senza ali. Come fanno?','Santa’s reindeer fly without wings. How do they do it?')})},
 /* 6 ------------------------------------------------------------------ */
 {k:'velocita',c:'#d9561f',tit:L('Quanto veloce?','How fast?'),
  ver:()=>({big:L('3.000 km al secondo','3,000 km a second'),sub:L('cioè 11 milioni di km/h, l’1% della luce','that is 11 million km/h, 1% of light speed'),
-  cmp:L('8.800 volte più veloce del suono, 40 volte più delle stelle cadenti più veloci. L’aria che sfrega lo scalderebbe quasi 100 volte più di tutta la luce del Sole che arriva sulla Terra. E per scappare dalla Terra bastano 11,2 km al secondo: Babbo finirebbe nello spazio.','8,800 times faster than sound, 40 times faster than the fastest shooting stars. The rubbing air would heat him almost 100 times more than all the sunlight reaching the Earth. And 11.2 km a second is enough to escape the Earth: Santa would end up in space.'),
   reg:L('Velocità = strada ÷ tempo. Oltre 343 metri al secondo si supera il muro del suono e si sente un boom. E l’aria che sfrega scalda: per questo le stelle cadenti bruciano.','Speed = distance ÷ time. Past 343 metres a second you break the sound barrier and there is a boom. And rubbing air heats things up: that is why shooting stars burn.'),
   mis:L('Nessuno ha mai sentito un boom la notte di Natale. Strano, no?','Nobody has ever heard a boom on Christmas night. Strange, isn’t it?')})},
 /* 7 ------------------------------------------------------------------ */
 {k:'frenate',c:'#4a2a9e',tit:L('Le frenate','The braking'),
  ver:()=>({big:L('9 miliardi di g','9 billion g'),sub:L('per fermarsi sul tetto','to stop on the roof'),
-  cmp:L('Un pilota di caccia, con la tuta speciale, regge circa 9 g; tante persone svengono già a 5. E i regali continuerebbero dritti attraverso la casa.','A fighter pilot in a special suit can take about 9 g; many people pass out at 5. And the gifts would carry straight on through the house.'),
   reg:L('Inerzia: una cosa che si muove vuole continuare a muoversi, finché una forza non la ferma. Per fermarsi in poco spazio serve una forza enorme. È per questo che in auto si mette la cintura.','Inertia: a moving thing wants to keep moving until a force stops it. Stopping in a short distance takes a huge force. That is why we wear seat belts in cars.'),
   mis:L('Babbo frena più di un miliardo di volte in una notte e il giorno dopo sta benissimo. Come fa?','Santa brakes over a billion times in a night and is perfectly fine the next day. How does he do it?')})},
 /* 8 ------------------------------------------------------------------ */
 {k:'luce',c:'#ffcb2e',chiaro:1,tit:L('La velocità della luce','The speed of light'),
  ver:()=>({big:L('300.000 km al secondo','300,000 km a second'),sub:L('il limite che niente può superare','the limit nothing can beat'),
-  cmp:L('Con un secondo in ogni casa servirebbero 38 anni, anche volando come la luce. Per restare in una notte, Babbo deve fermarsi meno di un decimillesimo di secondo.','With one second in each home it would take 38 years, even flying as fast as light. To fit in one night, Santa must stop less than a ten-thousandth of a second.'),
   reg:L('Niente che ha massa raggiunge la luce. Più ti avvicini, più spingere è come spostare una massa sempre più grande: al 99% della luce è come se Babbo pesasse 850 kg, al 99,99% 8,5 tonnellate, alla luce infinito. Per arrivarci servirebbe un’energia infinita. Lo ha scoperto Albert Einstein nel 1905.','Nothing with mass reaches the speed of light. The closer you get, the more pushing is like moving a bigger and bigger mass: at 99% of light it is as if Santa weighed 850 kg, at 99.99% 8.5 tonnes, at light speed infinity. Getting there would take infinite energy. Albert Einstein found this out in 1905.'),
   mis:L('Eppure ogni anno i regali arrivano.','And yet every year the presents arrive.')})},
 /* 9 ------------------------------------------------------------------ */
 {k:'camino',c:'#8c3b2e',tit:L('Il camino','The chimney'),
  ver:()=>({big:L('10 metri','10 metres'),sub:L('quanto diventerebbe alto Babbo per passare','how tall Santa would get to fit through'),
-  cmp:L('E per risalire un miliardo di camini in una notte gli servirebbe la potenza di una centrale elettrica: 240 milioni di watt.','And to climb back up a billion chimneys in a night he would need the power of a power station: 240 million watts.'),
   reg:L('Volume: lo spazio che occupa una cosa. L’acqua non si schiaccia: se stringi un corpo da una parte, si allunga dall’altra. E salire costa energia: più sei pesante e più sali in alto, più ne serve.','Volume: the space a thing takes up. Water can’t be squashed: squeeze a body on one side and it stretches on the other. And going up costs energy: the heavier you are and the higher you climb, the more it takes.'),
   mis:L('Babbo passa dal camino e non si sporca nemmeno la barba. Come fa?','Santa comes down the chimney without even getting his beard dirty. How does he do it?')})},
 /* 10 ----------------------------------------------------------------- */
 {k:'biscotti',c:'#e0558f',tit:L('Latte e biscotti','Milk and cookies'),
  ver:()=>({big:L(grd(ENE.tutto/ENE.hiro)+' bombe atomiche',gr(ENE.tutto/ENE.hiro)+' atomic bombs'),sub:L('di energia, per far partire Babbo, il sacco e le renne in ogni casa','of energy, to start Santa, the sack and the reindeer off at every home'),
-  cmp:L(`È tutto il Sole che brilla per 14 ore. Nemmeno l’energia atomica basta: bisognerebbe trasformare in energia pura ${grd(ENE.tutto/F.c**2/1000)} tonnellate di materia, ${nf(Math.round(ENE.tutto/F.c**2/ENE.massa/100)*100)} volte il peso della slitta carica.`,
-   `That is the whole Sun shining for 14 hours. Not even atomic energy is enough: you would need to turn ${gr(ENE.tutto/F.c**2/1000)} tonnes of matter into pure energy, ${nf(Math.round(ENE.tutto/F.c**2/ENE.massa/100)*100)} times the weight of the loaded sleigh.`),
   reg:L('Energia: serve per muoversi, scaldarsi, vivere. Il cibo la contiene e si misura in calorie. L’energia del movimento cresce con il peso e col quadrato della velocità: il doppio della velocità, 4 volte l’energia. Anche la materia è energia (E = mc², di nuovo Einstein): una bomba atomica ne trasforma meno di un grammo.','Energy: you need it to move, keep warm, live. Food contains it, measured in calories. The energy of motion grows with weight and with the square of speed: twice the speed, 4 times the energy. Matter is energy too (E = mc², Einstein again): an atomic bomb turns less than one gram of it into energy.'),
   mis:L('Eppure Babbo Natale non resta mai senza forze.','Yet Santa never runs out of strength.')})}
 ];
@@ -225,8 +211,7 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
   <li>${L('Bambini e ragazzi nel mondo: 2,4 miliardi sotto i 18 anni (UNICEF, su dati ONU World Population Prospects 2024).','Children in the world: 2.4 billion under 18 (UNICEF, from UN World Population Prospects 2024).')}</li>
   <li>${L('Distanza fra le case: giro più corto fra 1,2 miliardi di case sparse sulle zone abitate (da 1,5 a 130 milioni di km²), formula del commesso viaggiatore 0,71·√(case × area): circa 230 m a casa; con lo zig-zag dentro la fascia di notte (+30%) e i salti sul mare, circa 300 m.','Distance between homes: shortest round through 1.2 billion homes spread over inhabited land (1.5 to 130 million km²), travelling-salesman formula 0.71·√(homes × area): about 230 m a home; with the zigzag inside the night strip (+30%) and the hops over the sea, about 300 m.')}</li>
   <li>${L('La notte: dalle 22 di Kiribati (UTC+14) alle 6 delle Samoa Americane (UTC−11), 33 ore.','The night: from 10 pm on Kiribati (UTC+14) to 6 am in American Samoa (UTC−11), 33 hours.')}</li>
-  <li>${L('Volume dei regali: gioco in scatola da 30×30×10 cm (9 litri), più il 40% di spazi vuoti fra le scatole.','Volume of the gifts: board game box 30×30×10 cm (9 litres), plus 40% gaps between boxes.')}</li>
-  <li>${L('Torre Eiffel 10.100 tonnellate; Grande Piramide circa 2,6 milioni di metri cubi.','Eiffel Tower 10,100 tonnes; Great Pyramid about 2.6 million cubic metres.')}</li>
+  <li>${L('Torre Eiffel 10.100 tonnellate.','Eiffel Tower 10,100 tonnes.')}</li>
   <li>${L('Una renna tira circa 130 chili su una slitta (stima); l’uccello più pesante che vola, l’otarda, arriva a 21 chili.','A reindeer pulls about 130 kilos on a sleigh (estimate); the heaviest flying bird, the great bustard, reaches 21 kilos.')}</li>
   <li>${L('Velocità di fuga dalla Terra 11,2 km/s, velocità per girarle intorno circa 8 km/s; accelerazione per seguire la curva = v² ÷ raggio terrestre (6.371 km).','Escape velocity from the Earth 11.2 km/s, orbital speed about 8 km/s; acceleration to follow the curve = v² ÷ Earth radius (6,371 km).')}</li>
   <li>${L('Suono 343 m/s a 20 °C; meteore fra 11 e 72 km/s (American Meteor Society); luce del Sole sulla Terra 1.361 watt per metro quadro.','Sound 343 m/s at 20 °C; meteors between 11 and 72 km/s (American Meteor Society); sunlight at the Earth 1,361 watts per square metre.')}</li>
