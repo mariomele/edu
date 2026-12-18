@@ -194,7 +194,7 @@ button:disabled{opacity:.5;cursor:default}
 #snd .vc{display:none}#snd[data-s="1"] .off,#snd[data-s="0"] .on,#snd[data-s="2"] .on,#snd[data-s="2"] .off{display:none}#snd[data-s="2"] .vc{display:inline}
 .flyer{position:fixed;left:0;top:0;z-index:12;pointer-events:none;width:64px;height:64px}
 .endrow{display:flex;align-items:center;gap:16px}
-.again{flex:none;width:clamp(84px,13vw,112px);aspect-ratio:1;border-radius:50%;border:4px solid var(--navy);display:grid;place-items:center;padding:0;box-shadow:0 6px 0 var(--navy);background:var(--mustard);animation:nudge 1.2s var(--ease) infinite}
+.again.up{background:var(--mint);animation:none}.again{flex:none;width:clamp(84px,13vw,112px);aspect-ratio:1;border-radius:50%;border:4px solid var(--navy);display:grid;place-items:center;padding:0;box-shadow:0 6px 0 var(--navy);background:var(--mustard);animation:nudge 1.2s var(--ease) infinite}
 .again svg{width:56%;height:56%;fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke:var(--navy)}
 .again:active{animation:none;transform:translateY(5px);box-shadow:0 1px 0 var(--navy)}
 .fin{flex:1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -799,7 +799,7 @@ function drawEnd(){const p=$('panel');if(p.dataset.q==='e'||!S.shown)return;p.da
  p.innerHTML='<div class="endrow"><div class="fin" role="img" aria-label="Hai salvato '+saved+' cose su '+THINGS.length+'">'+THINGS.map((t,i)=>{const g=gone(t[0]);
   return '<span class="tile '+(g?'gone':'ok')+'" style="animation-delay:'+i*.12+'s"><svg class="it" viewBox="'+t[2]+'" aria-hidden="true"><use href="#'+t[1]+'" style="color:var(--coral)"/></svg>'
    +(g?'<svg class="bd" viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mustard)"/></svg>':'<svg class="bd" viewBox="0 0 40 36" aria-hidden="true"><use href="#heart"/></svg>')+'</span>'}).join('')+'</div>'
-  +'<button class="again" id="again" type="button" aria-label="Gioca ancora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button></div>';
+  +'<button class="again" id="again" type="button" aria-label="Gioca ancora"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button><a class="again up" href="../" aria-label="Prova il livello Medio" title="Livello Medio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg></a></div>';
  $('again').onclick=restart}
 const HELLO='Ciao! Sono Bit. Toccami e facciamo calzini! Ogni calzino usa un po’ di lana.';
 function restart(){S=Object.assign(fresh(),{sound:S.sound,it:S.it,album:S.album});wake();acc=sellAcc=0;goldT=hintT=20;madeLog.length=earnLog.length=0;qLit=3;$('panel').dataset.q='';shelfKey='';$('hint').removeAttribute('display');$('giftbox').setAttribute('display','none');hideGames();face('n');$('bub').classList.remove('on');

@@ -634,7 +634,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #bit:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 /* computer: i tre livelli in fila, tutto visibile senza scorrere */
 @media(min-width:720px) and (max-height:860px){.logo{font-size:64px}.shero>svg{width:172px;height:auto}}
-@media(min-width:720px){.splash{width:min(100%,760px)}.splash .box{max-width:none}.lvs{grid-template-columns:repeat(4,minmax(0,1fr))}.lvs .lvb{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:2px}.lvs .lvb .socks{grid-row:auto;margin-bottom:var(--sp-1)}}
+@media(min-width:720px){.splash{width:min(100%,760px)}.splash .box{max-width:none}.lvs{grid-template-columns:repeat(3,minmax(0,1fr))}.lvs .lvb{grid-template-columns:minmax(0,1fr);align-content:start;row-gap:2px}.lvs .lvb .socks{grid-row:auto;margin-bottom:var(--sp-1)}}
 @media(prefers-reduced-motion:reduce){.quadro::before,.quadro::after{transition:none}}
 /* fase Terra: la catena dei droni, chi fa cosa e cosa manca */
 .pwc{display:block}.pwc .tot{display:block;margin-top:var(--sp-3)}
@@ -1086,8 +1086,7 @@ p.firma.firma a{display:inline-block;padding:6px 0;color:inherit;font-weight:800
   <div class="chips" id="items" style="margin:0 0 var(--sp-4)"></div>
   <h2>Scegli il livello</h2>
   <div class="lvs">
-    <a class="lvb" href="https://mariomele.github.io/edu/bit/baby/"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--lilac)"/></svg></span><b>Baby</b><span>Per i più piccoli</span><small>Si gioca toccando: Bit parla, fa vedere tutto e ogni tanto chiede «posso?».</small></a>
-    <button class="lvb" data-act="lv" data-arg="easy"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mint)"/></svg></span><b>Facile</b><span>Fino a 8 anni</span><small>Bit va veloce, ti dà sempre un consiglio e scopre con te idee sull’intelligenza artificiale.</small></button>
+    <a class="lvb" href="https://mariomele.github.io/edu/bit/baby/"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--mint)"/></svg></span><b>Facile</b><span>Fino a 8 anni</span><small>Si gioca toccando: Bit parla, fa vedere tutto e ogni tanto chiede «posso?».</small></a>
     <button class="lvb" data-act="lv" data-arg="medium"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--aqua)"/></svg><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--aqua)"/></svg></span><b>Medio</b><span>Fino a 16 anni</span><small>Tempi più lunghi, qualche consiglio e tante idee da scoprire.</small></button>
     <button class="lvb rec" data-act="lv" data-arg="high"><span class="socks"><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg><svg viewBox="0 0 40 50" aria-hidden="true"><use href="#sock" style="color:var(--coral)"/></svg></span><span class="badge">Consigliato</span><b>Difficile</b><span>Dai 16 anni in su</span><small>La partita completa, senza consigli.</small></button>
   </div></div><!--edu--><p class="firma">Un progetto di <a href="https://mariomele.com/" rel="author">Mario Mele</a></p><!--/edu--></div></div>
