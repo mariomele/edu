@@ -37,7 +37,7 @@ main{flex:1;display:flex;flex-direction:column}
 .cielo h1{font-size:clamp(40px,7.4vw,92px);letter-spacing:-.01em}
 .cielo h1 em{font-style:normal;color:var(--oro)}
 .cielo p{font-size:clamp(19px,2.2vw,24px);margin:18px 0 28px;max-width:34ch}
-.neve{background:var(--neve);padding-block:28px 72px;position:relative}
+.neve{background:var(--neve);padding:28px 16px 72px;position:relative}
 .capo{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:24px}
 .capo h2{font-size:clamp(28px,4vw,44px)}.capo p{max-width:46ch}
 .grado{font-weight:700;background:var(--ghiaccio);border-radius:99px;padding:8px 18px;display:flex;gap:10px;align-items:center}.grado b{font:400 18px/1 var(--tit);color:var(--rosso)}
