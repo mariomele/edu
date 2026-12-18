@@ -14,6 +14,12 @@ raw_en = (ROOT / 'tools/elementi-en-raw.txt').read_text().rstrip('\n')
 
 P = [
 # giochi, gruppi, dati tecnici e gusci per primi: contengono frasi intere
+('Troppi protoni: si respingono! Prima prendi un <b class="ne">neutrone</b>, fa da colla.',
+ 'Too many protons: they push each other away! Catch a <b class="ne">neutron</b> first, it works like glue.'),
+("'Respinto!'",
+ "'Pushed away!'"),
+('Così! Resta nel <b class="vd">verde</b>.',
+ 'Great! Stay in the <b class="vd">green</b>.'),
 ("1:['Metalli alcalini'",
  "1:['Alkali metals'"),
 ("2:['Metalli alcalino-terrosi'",
@@ -400,8 +406,8 @@ P = [
  'Water and graphite are called moderators: at every bump the neutron loses speed, like a marble hitting another marble. Once slow, uranium catches it much more easily.'),
 ("aFine(g,st,'Reazione a catena!','Ogni nucleo spezzato lancia due o tre neutroni, e ognuno può spezzarne un altro. Con poco uranio scappano fuori; con abbastanza uranio insieme la reazione corre da sola. Le barre servono a tenerla a bada.')",
  "aFine(g,st,'Chain reaction!','Every split nucleus throws out two or three neutrons, and each can split another one. With little uranium they escape; with enough uranium together the reaction runs by itself. The bars keep it under control.')"),
-("n:'Diventa un elemento',d:'Sei un nucleo appena nato. Prendi protoni e cambia nome, da idrogeno a calcio.',r:'Fai scappare meno di 5 pezzi, poi meno di 2'",
- "n:'Become an element',d:'You are a newborn nucleus. Catch protons and change your name, from hydrogen to calcium.',r:'Lose fewer than 5 pieces, then fewer than 2'"),
+("n:'Diventa un elemento',d:'Sei un nucleo appena nato. Prendi protoni e cambia nome, da idrogeno a calcio.',r:'Fai meno di 5 errori, poi meno di 2'",
+ "n:'Become an element',d:'You are a newborn nucleus. Catch protons and change your name, from hydrogen to calcium.',r:'Make fewer than 5 mistakes, then fewer than 2'"),
 ("n:'Pioggia di elementi',d:'Ogni colonna ha il suo carattere. Conta gli elettroni e porta ognuno a casa.',r:'Sbaglia meno di 6 volte, poi meno di 2'",
  "n:'Element rain',d:'Every column has its own character. Count the electrons and take everyone home.',r:'Make fewer than 6 mistakes, then fewer than 2'"),
 ("n:'Taglia al volo',d:'Il dito è una spada: taglia solo gli elementi che ti chiamo!',r:'Fai 10, 22 e 36 punti'",
