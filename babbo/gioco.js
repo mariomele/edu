@@ -99,7 +99,7 @@ const stars=n=>`<span class="sts" role="img" aria-label="${n} ${L('stelle su 3',
 
 /* ---------- le dieci tappe ----------
    storia: vignette; dom: domanda con tre risposte (ok = indice giusto, h = aiuto per le sbagliate); gioco(a): la prova; ver(): il verdetto */
-const BIMBI=F.bambini,CASE=F.case_,DIST=300/* m fra le case, zig-zag e mari compresi */,V100=F.v(DIST);
+const BIMBI=F.bambini,CASE=F.case_,SCATOLA=.3*.3*.1/* m³: gioco in scatola 30×30×10 cm */,VUOTI=1.4/* +40% di spazi fra le scatole */,VOLR=BIMBI*SCATOLA*VUOTI,PIR=VOLR/F.piramide,DIST=300/* m fra le case, zig-zag e mari compresi */,V100=F.v(DIST);
 /* energia di tutto il viaggio: il sacco si svuota, in media pesa metà; si conta solo la partenza a ogni casa (la frenata la rende come calore) */
 const ENE=(()=>{const renne=F.renne(F.bambini),massa=F.bambini+renne*F.renna+F.babbo,media=F.bambini/2+renne*F.renna+F.babbo,v=V100,casa=F.cinetica(media,v),
  hiro=6.3e13,tsar=2.1e17,sole=3.83e26,solo=F.cinetica(F.babbo,v)*F.case_,tutto=casa*F.case_;  // Hiroshima 15 kt, Tsar Bomba 50 Mt, potenza del Sole
@@ -143,6 +143,15 @@ const VFUGA=()=>{const cx=80,cy=175,R=80,top=cy-R-8;
  +`<circle r="5" fill="#e0453a" stroke="#fff" stroke-width="1.5"><animateMotion path="${vol}" begin="3s" dur="1.2s" fill="freeze" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".5 0 1 1"/></circle>`
  +`<g class="a-pop" style="animation-delay:4.6s"><rect x="8" y="6" width="204" height="28" rx="10" fill="#ffcb2e"/>`
  +VT(110,18,L('Per restare sulla curva della Terra','To stay on the Earth’s curve'),9)+VT(110,29,L('servirebbero 147.000 g, sempre','he would need 147,000 g, all the time'),9)+`</g></svg>`};
+const VSACCO=()=>{const n=Math.round(PIR);let p='';
+ for(let i=0;i<n;i++){const x=150+(i%6)*28,y=112+Math.floor(i/6)*38;p+=`<path class="a-pop" style="animation-delay:${2.2+i*.18}s" d="M${x} ${y}l13-26 13 26z" fill="#e0b25a" stroke="#a87a2a" stroke-width="1"/>`}
+ return `<svg viewBox="0 0 320 185" role="img" aria-label="${L(`Un regalo da 9 litri per 2,4 miliardi di bambini riempie ${n} piramidi`,`A 9-litre gift for 2.4 billion children fills ${n} pyramids`)}">`
+ +`<g class="a-pop" style="animation-delay:.2s"><path d="M30 70l30-14 30 14-30 14z" fill="#ff9ac8"/><path d="M30 70v20l30 14V84z" fill="#e0457f"/><path d="M90 70v20l-30 14V84z" fill="#ff6aa8"/></g>`
+ +VT(60,40,'30×30×10 cm',10)+VT(60,122,L('1 regalo: 1 kg, 9 litri','1 gift: 1 kg, 9 litres'),10)
+ +`<g class="a-pop" style="animation-delay:.9s">${VT(60,145,L('× 2,4 miliardi','× 2.4 billion'),12,'#e0457f')}${VT(60,160,L('+40% di spazi vuoti','+40% gaps'),9,'#6b6890',undefined,600)}</g>`
+ +`<path class="a-traccia" style="animation-delay:1.4s;animation-duration:.6s" pathLength="1" d="M108 90h30m-7-6 7 6-7 6" fill="none" stroke="#1d1b3a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`
+ +p+VT(232,30,L('Grande Piramide: 2,6 milioni di m³','Great Pyramid: 2.6 million m³'),9,'#6b6890')
+ +`<g class="a-pop" style="animation-delay:${2.4+n*.18}s"><rect x="110" y="160" width="204" height="20" rx="10" fill="#ffcb2e"/>${VT(212,174,L(`${nf(VOLR/1e6)} milioni di m³ = ${n} piramidi`,`${nf(VOLR/1e6)} million m³ = ${n} pyramids`),10)}</g></svg>`};
 const T=[
 /* 1 ------------------------------------------------------------------ */
 {k:'lista',c:'#2b3a8c',tit:L('La lista','The list'),
@@ -250,7 +259,8 @@ const T=[
     $('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;const st=prov.size<=1?2:prov.size<=3?1:0;a.on('b9',()=>a.fine(st))}
    else{SU.giu();a.msg(L(`${REG[i][1]} per tutti: il sacco pesa <b>${grd(m/1000)} tonnellate</b>, come ${gr(m/F.eiffel)} Torri Eiffel.`,`${REG[i][1]} for everyone: the sack weighs <b>${gr(m/1000)} tonnes</b>, like ${gr(m/F.eiffel)} Eiffel Towers.`)+(prov.size>2?L(' Prova il regalo più leggero di tutti.',' Try the lightest gift of all.'):''))}})},
  ver:()=>({big:L('2,4 milioni di tonnellate','2.4 million tonnes'),sub:L('con regali da un chilo','with one-kilo gifts'),
-  cmp:L('Pesa come 238 Torri Eiffel e occupa lo spazio di 8 Grandi Piramidi d’Egitto.','It weighs as much as 238 Eiffel Towers and fills the space of 8 Great Pyramids of Egypt.'),
+  cmp:L(`Pesa come 238 Torri Eiffel. In scatole da 30×30×10 cm, con gli spazi fra l’una e l’altra, riempie ${nf(Math.round(PIR))} Grandi Piramidi d’Egitto.`,`It weighs as much as 238 Eiffel Towers. In 30×30×10 cm boxes, with the gaps between them, it fills ${nf(Math.round(PIR))} Great Pyramids of Egypt.`),
+  conto:VSACCO(),
   reg:L('Massa: quanta materia c’è in una cosa. Tante cose leggere tutte insieme fanno una massa enorme. Massa totale = massa di un regalo × numero dei regali.','Mass: how much matter there is in a thing. Lots of light things together make a huge mass. Total mass = mass of one gift × number of gifts.'),
   mis:L('Nessuna slitta regge 238 Torri Eiffel.','No sleigh can hold 238 Eiffel Towers.')})},
 /* 4 ------------------------------------------------------------------ */
@@ -574,6 +584,7 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
   <li>${L('Bambini e ragazzi nel mondo: 2,4 miliardi sotto i 18 anni (UNICEF, su dati ONU World Population Prospects 2024).','Children in the world: 2.4 billion under 18 (UNICEF, from UN World Population Prospects 2024).')}</li>
   <li>${L('Distanza fra le case: giro più corto fra 1,2 miliardi di case sparse sulle zone abitate (da 1,5 a 130 milioni di km²), formula del commesso viaggiatore 0,71·√(case × area): circa 230 m a casa; con lo zig-zag dentro la fascia di notte (+30%) e i salti sul mare, circa 300 m.','Distance between homes: shortest round through 1.2 billion homes spread over inhabited land (1.5 to 130 million km²), travelling-salesman formula 0.71·√(homes × area): about 230 m a home; with the zigzag inside the night strip (+30%) and the hops over the sea, about 300 m.')}</li>
   <li>${L('La notte: dalle 22 di Kiribati (UTC+14) alle 6 delle Samoa Americane (UTC−11), 33 ore.','The night: from 10 pm on Kiribati (UTC+14) to 6 am in American Samoa (UTC−11), 33 hours.')}</li>
+  <li>${L('Volume dei regali: gioco in scatola da 30×30×10 cm (9 litri), più il 40% di spazi vuoti fra le scatole.','Volume of the gifts: board game box 30×30×10 cm (9 litres), plus 40% gaps between boxes.')}</li>
   <li>${L('Torre Eiffel 10.100 tonnellate; Grande Piramide circa 2,6 milioni di metri cubi.','Eiffel Tower 10,100 tonnes; Great Pyramid about 2.6 million cubic metres.')}</li>
   <li>${L('Una renna tira circa 130 chili su una slitta (stima); l’uccello più pesante che vola, l’otarda, arriva a 21 chili.','A reindeer pulls about 130 kilos on a sleigh (estimate); the heaviest flying bird, the great bustard, reaches 21 kilos.')}</li>
   <li>${L('Velocità di fuga dalla Terra 11,2 km/s, velocità per girarle intorno circa 8 km/s; accelerazione per seguire la curva = v² ÷ raggio terrestre (6.371 km).','Escape velocity from the Earth 11.2 km/s, orbital speed about 8 km/s; acceleration to follow the curve = v² ÷ Earth radius (6,371 km).')}</li>
