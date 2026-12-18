@@ -91,6 +91,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .vil{cursor:grab;touch-action:none;outline:none}.vil.drag{cursor:grabbing}
 .vil:focus-visible .ring,.vil.sel .ring{stroke:#ffd23f;stroke-width:4}
 .vil .in{transition:transform .15s}.vil.drag .in{transform:scale(1.15)}
+.vil.hop .in{animation:vhop .4s var(--ease-pop)}@keyframes vhop{0%{transform:scale(1.25,.75)}60%{transform:scale(.92,1.1)}100%{transform:none}}
+.vstage.shake{animation:vsh .35s}@keyframes vsh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .vil.wk .bob{animation:vbob .45s ease-in-out infinite alternate}@keyframes vbob{to{transform:translateY(-4px)}}
 .vil .q{animation:vq .6s ease-in-out infinite alternate;cursor:pointer}@keyframes vq{to{transform:translateY(-5px)}}
 .vsign{cursor:pointer;outline:none}.vsign.go .sg{animation:vsg .5s ease-in-out infinite alternate}@keyframes vsg{to{transform:scale(1.14)}}.vsign:focus-visible .sg{stroke:#ffd23f;stroke-width:3}
@@ -103,7 +105,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .cloud{animation:vcl 7s ease-in-out infinite alternate}@keyframes vcl{to{transform:translateX(16px)}}
 .vbub{position:absolute;left:0;top:0;width:max-content;max-width:180px;background:#fff;color:#1d1b3a;border:0;border-radius:16px;padding:8px 12px;font:800 14px/1.25 Nunito,sans-serif;text-align:center;pointer-events:none;filter:drop-shadow(0 3px 0 #00000030)}
 .vbub::after{content:"";position:absolute;left:calc(50% + var(--tip,0px));bottom:-9px;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:#fff}
-button.vbub{pointer-events:auto;cursor:pointer;touch-action:manipulation}button.vbub b{display:block;margin-top:6px;background:var(--S);color:var(--S-ink);border-radius:10px;padding:8px 14px;font:700 18px Fredoka,sans-serif}
+button.vbub{pointer-events:auto;cursor:pointer;touch-action:manipulation}button.vbub b{display:block;margin-top:6px;background:var(--S);color:var(--S-ink);border-radius:10px;padding:8px 14px;font:700 18px Fredoka,sans-serif;animation:vst .45s ease-in-out infinite alternate}@keyframes vst{to{transform:scale(1.08)}}
 .vstrip{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--panel);border-radius:18px;padding:8px 14px;margin-top:14px;min-height:74px;font-weight:800;line-height:1.3}
 .vstrip[hidden]{display:none}.vstrip p{margin:0}.vstrip.only{grid-template-columns:minmax(0,1fr)}
 .so{display:inline-flex;flex-wrap:wrap;gap:6px;margin-top:4px}.so span{border-radius:999px;padding:1px 10px;font-size:14px;color:var(--on)}.so .u{background:var(--I)}.so .d{background:var(--S)}
@@ -124,7 +126,7 @@ $('svg[aria-hidden=true][width="0"]').insertAdjacentHTML('beforeend',`
 <symbol id="i-grano" viewBox="0 0 24 24"><path d="M12 22V8" stroke="#a8741a" stroke-width="2" stroke-linecap="round"/><g fill="#f2c94c" stroke="#a8741a" stroke-width="1.2"><ellipse cx="12" cy="5" rx="2.4" ry="3.6"/><ellipse cx="8.6" cy="10" rx="2.2" ry="3.4" transform="rotate(-30 8.6 10)"/><ellipse cx="15.4" cy="10" rx="2.2" ry="3.4" transform="rotate(30 15.4 10)"/><ellipse cx="8.6" cy="15" rx="2.2" ry="3.4" transform="rotate(-30 8.6 15)"/><ellipse cx="15.4" cy="15" rx="2.2" ry="3.4" transform="rotate(30 15.4 15)"/></g></symbol>
 <symbol id="i-legna" viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="5" fill="#b0773f" stroke="#6b4420" stroke-width="1.5"/><ellipse cx="18" cy="12" rx="4" ry="5" fill="#e8c08a" stroke="#6b4420" stroke-width="1.5"/><ellipse cx="18" cy="12" rx="1.6" ry="2.2" fill="none" stroke="#a0703c" stroke-width="1.2"/></symbol>
 <symbol id="i-torta" viewBox="0 0 24 24"><path d="M3 12L20 6Q22 9 21 12Z" fill="#ff8fc8" stroke="#a83a74" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 12H21V19H3Z" fill="#fbe7c6" stroke="#a83a74" stroke-width="1.3" stroke-linejoin="round"/><path d="M3 15.5H21" stroke="#ff8fc8" stroke-width="2"/><circle cx="17" cy="6" r="2.4" fill="#ff5a6e"/></symbol>
-<symbol id="i-puff" viewBox="0 0 24 24"><g fill="#fff" stroke="#c9cbe0" stroke-width="1"><circle cx="8" cy="13" r="6"/><circle cx="16" cy="13" r="6"/><circle cx="12" cy="8" r="6"/></g></symbol>
+<symbol id="i-puff" viewBox="0 0 24 24"><g fill="#fff" stroke="#c9cbe0" stroke-width="1"><circle cx="8" cy="13" r="6"/><circle cx="16" cy="13" r="6"/><circle cx="12" cy="8" r="6"/></g></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.6-6.2 3.6 1.4-7L2 9.3l7-.8z" fill="#ffd23f" stroke="#e0a800" stroke-width="1.2"/></symbol>
 <symbol id="i-hand" viewBox="0 0 40 48"><path d="M14 4c3 0 5 2 5 5v11l12 3c4 1 6 4 5 8l-2 9c-1 4-4 6-8 6h-7c-3 0-5-1-7-4L3 29c-2-3 2-6 5-4l3 3V9c0-3 1-5 3-5z" fill="#fff" stroke="#1d1b3a" stroke-width="2.5" stroke-linejoin="round"/></symbol>`);
 
 sec.innerHTML=`<div class="wrap"><div class="vwrap"><div class="vtop"><h1 id="vh">${_('Il Villaggio','The Village')}</h1><span class="vpips" id="vpips" role="img"></span><div class="vstep" id="vstep" aria-live="polite"></div></div>
@@ -134,7 +136,7 @@ const map=$('#vmap'),stage=$('#vstage'),strip=$('#vstrip'),banner=$('#vstep');
 
 let ac;
 const TONE={I:[520,1040,'triangle'],H:[600,300,'sine'],B:[300,700,'square'],S:[700,90,'sine'],ok:[660,990,'triangle'],get:[700,880,'triangle'],build:[330,880,'triangle'],no:[240,140,'sawtooth'],up:[420,560,'sine']};
-function beep(k){if($('#snd')?.getAttribute('aria-pressed')==='false')return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const[a,b,w]=TONE[k],t=ac.currentTime,o=ac.createOscillator(),q=ac.createGain();o.type=w;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+.2);q.gain.setValueAtTime(k==='get'?.03:.06,t);q.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(q).connect(ac.destination);o.start(t);o.stop(t+.3)}catch(e){}}
+function beep(k,f=1){if($('#snd')?.getAttribute('aria-pressed')==='false')return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const[a,b,w]=TONE[k],t=ac.currentTime,o=ac.createOscillator(),q=ac.createGain();o.type=w;o.frequency.setValueAtTime(a*f,t);o.frequency.exponentialRampToValueAtTime(b*f,t+.2);q.gain.setValueAtTime(k==='get'?.03:.06,t);q.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(q).connect(ac.destination);o.start(t);o.stop(t+.3)}catch(e){}}
 
 /* ---------- mappa: una disposizione larga e una per il telefono ---------- */
 const LAY={
@@ -229,6 +231,9 @@ const store1=r=>r==='torta'?[Y.cucina[0],Y.cucina[1]-30]:[Y.granaio[0],Y.granaio
 const gain=(v,r,n)=>fly(r,[v.x,v.y-30],store1(r),n,()=>{g[r]++;num(r);beep('get')});
 const own=v=>{const r=resOf(v);fly(r==='torta'?'torta':'grano',[v.x+30,v.y-60],[v.x,v.y-24],1)};
 const resOf=v=>v.at==='bosco'?'legna':v.at==='cucina'?'torta':v.at==='piazza'&&g.day===LAST&&g.torta>3&&g.grano<g.torta?'torta':'grano';
+const hop=v=>{v.el.classList.remove('hop');void v.el.getBoundingClientRect();v.el.classList.add('hop');clearTimeout(v.ht);v.ht=setTimeout(()=>v.el.classList.remove('hop'),420)};
+const stars=(x,y,n)=>fly('star',[x,y-40],i=>[x+Math.cos(i*6.28/n)*60,y-50+Math.sin(i*6.28/n)*40],n);
+const shake=()=>{stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake')};
 function burst(x,y){fly('puff',[x,y-20],i=>[x+Math.cos(i*1.3)*44,y-20+Math.sin(i*1.3)*30],5)}
 
 /* ---------- fumetti e striscia ---------- */
@@ -271,12 +276,13 @@ function damage(v){// il guaio riesce
     note(v,'B',_(`${v.name} si porta via tutto quello che riesce. Chi ha lavorato resta senza.`,`${v.name} makes off with the goods. The ones who worked get nothing.`),n||1,-n||-1);beep('B')}
   else{const r=resOf(v),n=Math.min(r==='torta'?3:4,g[r]);g[r]-=n;num(r);g.tS+=n;g.dS+=n;const[x,y]=store1(r);burst(v.x,v.y);fly(r,[x,y],i=>[x-60+i*40,y+70],n);
     note(v,'S',`${quo(v.idea[0])} ${v.idea[1]}`,-1,-n||-1);beep('S')}
-  calm(v)}
+  g.streak=0;shake();calm(v)}
 function calm(v){g.rest=g.t+3;v.st='';v.sack=false;v.cd=7;unbubble(v);paint(v)}
 function stopV(v){
-  if(v.st!=='wind')return;g.stop++;beep('ok');
+  if(v.st!=='wind')return;g.stop++;g.streak=(g.streak||0)+1;beep('ok',Math.min(2,1+(g.streak-1)*.12));stars(v.x,v.y,Math.min(8,4+g.streak));hop(v);
   if(v.type==='B')note(v,'B',_(`Beccato in tempo! ${v.name} voleva per sé la roba di tutti.`,`Caught in time! ${v.name} wanted everyone's stuff for self.`),0,0);
   else note(v,v.type==='S'?'S':'I',v.type==='S'?_(`«${v.idea[0]}» Fermata in tempo! Sarebbe finita male per tutti, anche per ${v.name}.`,`"${v.idea[0]}" Stopped in time! It would have ended badly for everyone, ${v.name} included.`):_(`Capita a tutti! ${v.name} ride e torna al lavoro.`,`It happens to everyone! ${v.name} laughs and gets back to work.`),0,0);
+  if(g.streak>1)$('p',strip).insertAdjacentHTML('beforeend',`<span class="so"><span class="u">${_('fermati di fila','stopped in a row')}: ${g.streak}</span></span>`);
   calm(v);bubble(v,v.type==='B'?_('Uffa!','Drat!'):_('Ah. Già.','Oh. Right.'),1.3)}
 function tapV(v){
   g.idle=0;
@@ -299,7 +305,7 @@ function move(v,dt){
   if(drag?.v===v&&drag.moved)return;
   const robbing=v.st==='wind'&&v.type==='B',[tx,ty]=robbing?[store1(v.res)[0]+(v.x<Y.granaio[0]?-46:46),store1(v.res)[1]+10]:spot(v);
   const dx=tx-v.x,dy=ty-v.y,d=Math.hypot(dx,dy),sp=(robbing?34:110)*dt;
-  if(d>sp){v.x+=dx/d*sp;v.y+=dy/d*sp;v.in=false}else{v.x=tx;v.y=ty;v.in=true}
+  if(d>sp){v.x+=dx/d*sp;v.y+=dy/d*sp;v.in=false}else{if(!v.in&&d>2)hop(v);v.x=tx;v.y=ty;v.in=true}
   if(v.st==='wind'){if(robbing?v.in&&(v.wt=Math.min(v.wt,1.6)-dt)<=0:(v.wt-=dt)<=0)damage(v);return}
   if(v.st==='sleep'||!v.in)return;
   if(g.day===LAST&&v.at==='nuvole'&&v.type==='S'&&g.t<90&&(v.hc=(v.hc||0)+dt)>14&&!g.vs.some(o=>o.type==='S'&&o.at!=='nuvole')){v.hc=0;v.at='piazza';v.cd=4;bubble(v,_('Nuvole finite! E adesso?','No clouds left! What now?'),2.4);return}
