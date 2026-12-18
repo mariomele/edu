@@ -111,6 +111,23 @@ function stima(a,q,lo,hi,vero,dopo){let g=lo;
  a.ctl(`<div class="reg"><label for="rs">${q} <output id="os"></output></label><input id="rs" type="range" min="0" max="1000" step="1" value="0"></div><button class="btn" id="bs">${L('Ecco la mia stima','That’s my guess')}</button>`);
  const up=()=>{g=+(lo*Math.pow(hi/lo,+$('#rs').value/1000)).toPrecision(2);$('#os').value=gr(g,0)};$('#rs').oninput=up;up();
  a.on('bs',()=>{const r=Math.max(g/vero,vero/g),n=r<=3?2:r<=30?1:0;SU[n?'si':'no']();dopo(n,g)})}
+const VT=(x,y,t,sz=11,c='#1d1b3a',a='middle',w=700)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="${a}" font-weight="${w}">${t}</text>`;
+const VNOTTE=()=>{const X=h=>20+h*8.5,f=['Kiribati','','','','','Samoa'];let b='';
+ for(let i=0;i<6;i++){const h=i*5;b+=`<rect x="${X(h)}" y="${34+i*13}" width="${8*8.5}" height="10" rx="5" fill="#2b2f6b"/>`+(f[i]?VT(X(h)+34,43+i*13,f[i],9,'#ffcb2e'):'')}
+ return `<svg viewBox="0 0 320 175" role="img" aria-label="${L('Le notti dei fusi una dopo l’altra fanno 33 ore','The time zones’ nights one after another add up to 33 hours')}">`
+ +VT(160,14,L('Ogni casa: 8 ore di buio. Il giro: 33 ore','Each home: 8 hours of dark. The round: 33 hours'),11)+b
+ +`<line x1="20" y1="122" x2="300" y2="122" stroke="#1d1b3a" stroke-width="2"/><path d="M20 117v10M300 117v10" stroke="#1d1b3a" stroke-width="2"/>`
+ +VT(20,138,L('24 dic, 8:00','24 Dec, 8 am'),9,'#1d1b3a','start',600)+VT(300,138,L('25 dic, 17:00','25 Dec, 5 pm'),9,'#1d1b3a','end',600)+VT(160,138,L('ora di Londra','London time'),9,'#6b6890','middle',600)
+ +`<rect x="40" y="148" width="240" height="22" rx="11" fill="#ffcb2e"/>`+VT(160,163,L('118.800 s ÷ 1,2 miliardi = 0,0001 s a casa','118,800 s ÷ 1.2 billion = 0.0001 s a home'),10)+`</svg>`};
+const VDIST=()=>{let d='',p='';const r=n=>{let x=Math.sin(n*99.7)*1e4;return x-Math.floor(x)};
+ for(let i=0;i<22;i++){const x=180+r(i)*120,y=30+r(i+50)*100;d+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3" fill="#ffcb2e"/>`}
+ for(let i=0;i<=6;i++)p+=`${190+i*17},${i%2?125:35} `;
+ return `<svg viewBox="0 0 320 185" role="img" aria-label="${L('Un quadrato di 330 metri per casa; il giro a zig-zag nella fascia di notte','A 330-metre square per home; the zigzag round through the night strip')}">`
+ +`<rect x="20" y="30" width="100" height="100" fill="#e8f1ff" stroke="#2f6fd6" stroke-width="2" stroke-dasharray="5 4"/><path d="M58 92l12-11 12 11v14H58z" fill="#e0453a"/><rect x="66" y="96" width="8" height="10" fill="#1d1b3a"/>`
+ +VT(70,22,'330 m',11)+VT(70,146,L('1 casa ogni 330×330 m','1 home per 330×330 m'),10)+VT(70,160,L('9 case per km²','9 homes per km²'),10,'#2f6fd6')
+ +`<polygon points="190,25 310,25 290,135 170,135" fill="#2b2f6b"/>${d}<polyline points="${p}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>`
+ +VT(240,146,L('zig-zag: 230 → 300 m','zigzag: 230 → 300 m'),10)+VT(240,160,L('+30% e salti sul mare','+30% and hops over the sea'),10,'#6b6890',undefined,600)
+ +`<rect x="30" y="166" width="260" height="18" rx="9" fill="#ffcb2e"/>`+VT(160,179,L('300 m ÷ 0,0001 s = 3.000 km/s = 1% della luce','300 m ÷ 0.0001 s = 3,000 km/s = 1% of light'),10)+`</svg>`};
 const T=[
 /* 1 ------------------------------------------------------------------ */
 {k:'lista',c:'#2b3a8c',tit:L('La lista','The list'),
@@ -187,7 +204,7 @@ const T=[
    a.ctl(`<button class="btn oro" id="b2">${L('Il verdetto','The verdict')}</button><button class="btn alt" id="b3">${L('Riprova','Try again')}</button>`);a.on('b2',()=>a.fine(top>=45?2:top>=25?1:0));a.on('b3',gara)}},
  ver:()=>({big:L('0,0001 secondi','0.0001 seconds'),sub:L('per ogni casa','for each home'),
   cmp:L('33 ore divise per 1,2 miliardi di case: 10.000 case ogni secondo. Un battito di ciglia dura circa un decimo di secondo: mille volte di più.','33 hours divided by 1.2 billion homes: 10,000 homes every second. A blink lasts about a tenth of a second: a thousand times longer.'),
-  conto:L(`<ol><li>Il primo a festeggiare è Kiribati (UTC+14): le 22 del 24 dicembre lì sono le 8 del mattino a Londra.</li><li>L’ultimo è Samoa Americane (UTC−11): le 6 del 25 lì sono le 17 del 25 a Londra.</li><li>Dalle 8 del 24 alle 17 del 25 (ora di Londra) passano <b>33 ore</b>.</li><li>Ogni casa però ha solo le sue 8 ore di buio: le 33 ore sono il giro intero.</li><li>33 ore = 118.800 secondi ÷ 1,2 miliardi di case = <b>0,0001 secondi a casa</b>.</li></ol>`,`<ol><li>The first to celebrate is Kiribati (UTC+14): 10 pm on 24 December there is 8 am in London.</li><li>The last is American Samoa (UTC−11): 6 am on the 25th there is 5 pm on the 25th in London.</li><li>From 8 am on the 24th to 5 pm on the 25th (London time) is <b>33 hours</b>.</li><li>Each home only has its own 8 hours of dark: the 33 hours are the whole round.</li><li>33 hours = 118,800 seconds ÷ 1.2 billion homes = <b>0.0001 seconds a home</b>.</li></ol>`),
+  conto:VNOTTE(),
   reg:L('Il tempo si divide. Tempo per ogni casa = tempo totale ÷ numero di case. E la Terra gira su se stessa in un giorno: per questo, mentre da una parte è notte, dall’altra è giorno.','Time gets shared. Time per home = total time ÷ number of homes. And the Earth spins once a day: that is why it is night on one side while it is day on the other.'),
   mis:L('Nessuna persona fa 10.000 cose in un secondo.','Nobody does 10,000 things in a second.')})},
 /* 3 ------------------------------------------------------------------ */
@@ -322,7 +339,7 @@ const T=[
    if((d<=3||lanci>=3)&&!ok){ok=true;$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',()=>a.fine(vic?2:1))}},true)},
  ver:()=>({big:L('3.000 km al secondo','3,000 km a second'),sub:L('cioè 11 milioni di km/h, l’1% della luce','that is 11 million km/h, 1% of light speed'),
   cmp:L('8.800 volte più veloce del suono, 40 volte più delle stelle cadenti più veloci. L’aria che sfrega lo scalderebbe quasi 100 volte più di tutta la luce del Sole che arriva sulla Terra.','8,800 times faster than sound, 40 times faster than the fastest shooting stars. The rubbing air would heat him almost 100 times more than all the sunlight reaching the Earth.'),
-  conto:L(`<ol><li>Terre emerse: 130 milioni di km². Case: 1,2 miliardi.</li><li><b>Densità</b>: 1,2 miliardi ÷ 130 milioni di km² = circa <b>9 case per km²</b>, cioè un quadrato di 330 m di lato per ogni casa.</li><li>Il giro più corto fra punti sparsi (commesso viaggiatore): 0,71 × √(case × area) = 0,71 × √(1,2 miliardi × 130 milioni di km²) ≈ 280 milioni di km.</li><li>Diviso per le case: <b>circa 230 m</b> da una casa alla successiva.</li><li>Lo zig-zag su e giù nella fascia di notte allunga il giro di circa il 30%, più i salti sul mare: <b>circa 300 m</b>.</li><li>Velocità = 300 m ÷ 0,0001 s = <b>3.000 km al secondo</b>, l’1% della luce.</li></ol>`,`<ol><li>Land: 130 million km². Homes: 1.2 billion.</li><li><b>Density</b>: 1.2 billion ÷ 130 million km² = about <b>9 homes per km²</b>, a square 330 m across for each home.</li><li>Shortest round through scattered points (travelling salesman): 0.71 × √(homes × area) = 0.71 × √(1.2 billion × 130 million km²) ≈ 280 million km.</li><li>Divided by the homes: <b>about 230 m</b> from one home to the next.</li><li>The zigzag up and down the night strip makes the round about 30% longer, plus the hops over the sea: <b>about 300 m</b>.</li><li>Speed = 300 m ÷ 0.0001 s = <b>3,000 km a second</b>, 1% of light speed.</li></ol>`),
+  conto:VDIST(),
   reg:L('Velocità = strada ÷ tempo. Oltre 343 metri al secondo si supera il muro del suono e si sente un boom. E l’aria che sfrega scalda: per questo le stelle cadenti bruciano.','Speed = distance ÷ time. Past 343 metres a second you break the sound barrier and there is a boom. And rubbing air heats things up: that is why shooting stars burn.'),
   mis:L('Nessuno ha mai sentito un boom la notte di Natale. Strano, no?','Nobody has ever heard a boom on Christmas night. Strange, isn’t it?')})},
 /* 7 ------------------------------------------------------------------ */
@@ -511,13 +528,14 @@ function domanda(){const t=T[cur],d=t.dom;pip(1);$('#extra').innerHTML='';
   else{SU.no();b.classList.add('no');b.setAttribute('aria-disabled','true');api.msg(d.h[i])}})}
 function verdetto(sf){stop();sf=typeof sf==='number'?clamp(sf,0,2):1;const t=T[cur],v=t.ver(),q=prove===1?1:0,n=Math.max(1,q+sf),k=cur+1;pip(3);
  S.st[k]=Math.max(S.st[k]||0,n);save();conto();SU.fine();
- api.sc(`<div class="ver"><div class="timbro">${v.tb||L('Contro la fisica','Against physics')}</div><div class="big${v.big.length>24?' lunga':''}">${v.big}</div><div class="sub">${v.sub}</div><p class="cmp">${v.cmp}</p></div>`);
+ const vv=`<div class="ver"><div class="timbro">${v.tb||L('Contro la fisica','Against physics')}</div><div class="big${v.big.length>24?' lunga':''}">${v.big}</div><div class="sub">${v.sub}</div><p class="cmp">${v.cmp}</p></div>`;api.sc(vv);
  api.msg(`<span class="mistero">${svg(A.babbo(2),'','-64 -92 128 160')}<span>${v.mis}</span></span>`);
  const sx=(a,b)=>'★'.repeat(a)+'☆'.repeat(b-a);
  $('#extra').innerHTML='';
- api.ctl(`<div class="regola"><h3>${L('La regola della fisica','The rule of physics')}</h3><p>${v.reg}</p></div>${v.conto?`<details class="regola calcolo"><summary>${L('Come si fa il conto','How the sum works')}</summary>${v.conto}</details>`:''}
+ api.ctl(`<div class="regola"><h3>${L('La regola della fisica','The rule of physics')}</h3><p>${v.reg}</p></div>${v.conto?`<button class="btn alt" id="vc">${L('Guarda il conto','See the sum')}</button>`:''}
   <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%">${stars(n)}<span>${L('Indovinello','Guess')} ${sx(q,1)} · ${L('Sfida','Challenge')} ${sx(sf,2)}${n<3?'<br>'+L('Rifalla per prendere tre stelle.','Play again for three stars.'):''}</span></div>
   ${k<10?`<a class="btn oro" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn oro" href="#pagella">${L('La pagella della fisica','The physics report card')}</a>`}<button class="btn alt" id="ri">${L('Rifai la tappa','Replay this stop')}</button>`);
+ if(v.conto){let su=0;$('#vc').onclick=()=>{su^=1;api.sc(su?`<div class="ver vis">${v.conto}</div>`:vv);$('#vc').textContent=su?L('Torna al verdetto','Back to the verdict'):L('Guarda il conto','See the sum')}}
  api.on('ri',()=>apri(cur))}
 
 /* ---------- casa ---------- */
