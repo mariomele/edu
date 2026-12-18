@@ -25,7 +25,16 @@ const tot=()=>Object.values(S.st).reduce((a,b)=>a+b,0);
 let ac;const ctx=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
 // telefono: l'audio si sblocca solo dentro un tocco; su iPhone 'playback' suona anche col tasto silenzioso
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-const sblocca=()=>{if(!S.snd)return;try{const a=ctx(),b=a.createBufferSource();b.buffer=a.createBuffer(1,1,22050);b.connect(a.destination);b.start(0)}catch(e){}if(ac&&ac.state==='running')['pointerdown','touchend','keydown'].forEach(e=>removeEventListener(e,sblocca,true))};
+/* musica: carillon originale in loop, generato dal vivo, volume basso */
+const MUS=(()=>{let on=false,nx=0,k=0,tm,bus;const BPM=96,b=60/BPM/2;
+ // re maggiore: melodia di 32 crome (0 = pausa) e basso ogni 4
+ const M=[74,0,78,81,79,78,76,0, 74,76,78,0,76,74,71,0, 69,71,74,0,78,76,74,0, 76,78,79,78,76,0,74,0];
+ const B=[50,47,43,45,50,47,43,45];const hz=n=>440*Math.pow(2,(n-69)/12);
+ const nota=(a,f,t,d,v,tipo)=>{const o=a.createOscillator(),g=a.createGain();o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(bus);o.start(t);o.stop(t+d+.05)};
+ const giro=()=>{const a=ac;while(nx<a.currentTime+.4){const m=M[k%32];if(m){nota(a,hz(m),nx,.9,.07,'sine');nota(a,hz(m+12),nx,.4,.015,'triangle')}if(k%4===0)nota(a,hz(B[(k/4|0)%8]),nx,1.6,.05,'triangle');nx+=b;k++}};
+ return{start(){if(on||!S.snd)return;const a=ctx();bus=a.createGain();bus.gain.value=.6;bus.connect(a.destination);on=true;nx=a.currentTime+.1;tm=setInterval(giro,100)},
+  stop(){if(!on)return;on=false;clearInterval(tm);try{bus.gain.setTargetAtTime(0,ac.currentTime,.1)}catch(e){}}}})();
+const sblocca=()=>{if(!S.snd)return;MUS.start();try{const a=ctx(),b=a.createBufferSource();b.buffer=a.createBuffer(1,1,22050);b.connect(a.destination);b.start(0)}catch(e){}if(ac&&ac.state==='running')['pointerdown','touchend','keydown'].forEach(e=>removeEventListener(e,sblocca,true))};
 ['pointerdown','touchend','keydown'].forEach(e=>addEventListener(e,sblocca,true));
 function beep(f,d=.12,t='triangle',v=.12,w=0,f2){if(!S.snd)return;try{const a=ctx(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.02)}catch(e){}}
 function rumore(d=.6,v=.5,f=200,w=0){if(!S.snd)return;try{const a=ctx(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();fl.type='lowpass';fl.frequency.value=f;g.gain.value=v;s.buffer=b;s.connect(fl).connect(g).connect(a.destination);s.start(a.currentTime+w)}catch(e){}}
@@ -603,7 +612,7 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
 function vai(){const h=location.hash;const m=h.match(/^#t(\d+)$/);
  if(m&&+m[1]>=1&&+m[1]<=10)apri(+m[1]-1);else if(h==='#pagella')pagella();else casaIn()}
 addEventListener('hashchange',vai);conto();
-$('#snd').onclick=()=>{S.snd=!S.snd;save();$('#snd').setAttribute('aria-pressed',S.snd)};$('#snd').setAttribute('aria-pressed',S.snd);
+$('#snd').onclick=()=>{S.snd=!S.snd;save();S.snd?MUS.start():MUS.stop();$('#snd').setAttribute('aria-pressed',S.snd)};$('#snd').setAttribute('aria-pressed',S.snd);
 $('#leg').onclick=()=>{LEGGI=!LEGGI;$('#leg').setAttribute('aria-pressed',LEGGI);if(LEGGI)leggi($('#play').hidden?$('.cielo p').textContent:$('#msg').innerHTML);else if(window.speechSynthesis)speechSynthesis.cancel()};
 if(!window.speechSynthesis)$('#leg').hidden=true;
 const st=document.createElement('style');st.textContent='.vola{animation:vola 16s linear infinite}@keyframes vola{from{transform:translate(-160px,150px)}to{transform:translate(960px,40px)}}'+(location.search.includes('og')?'.vola{animation-delay:-9.7s;animation-play-state:paused}.tit>p:not(.vm),#via{display:none}':'');document.head.append(st);/* ?og: slitta ferma per l'immagine social */
