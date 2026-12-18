@@ -113,21 +113,21 @@ function stima(a,q,lo,hi,vero,dopo){let g=lo;
  a.on('bs',()=>{const r=Math.max(g/vero,vero/g),n=r<=3?2:r<=30?1:0;SU[n?'si':'no']();dopo(n,g)})}
 const VT=(x,y,t,sz=11,c='#1d1b3a',a='middle',w=700)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" text-anchor="${a}" font-weight="${w}">${t}</text>`;
 const VNOTTE=()=>{const X=h=>20+h*8.5,f=['Kiribati','','','','','Samoa'];let b='';
- for(let i=0;i<6;i++){const h=i*5;b+=`<rect x="${X(h)}" y="${34+i*13}" width="${8*8.5}" height="10" rx="5" fill="#2b2f6b"/>`+(f[i]?VT(X(h)+34,43+i*13,f[i],9,'#ffcb2e'):'')}
+ for(let i=0;i<6;i++){const h=i*5;b+=`<g class="a-cresci" style="animation-delay:${.3+i*.35}s"><rect x="${X(h)}" y="${34+i*13}" width="${8*8.5}" height="10" rx="5" fill="#2b2f6b"/>${f[i]?VT(X(h)+34,43+i*13,f[i],9,'#ffcb2e'):''}</g>`}
  return `<svg viewBox="0 0 320 175" role="img" aria-label="${L('Le notti dei fusi una dopo l’altra fanno 33 ore','The time zones’ nights one after another add up to 33 hours')}">`
  +VT(160,14,L('Ogni casa: 8 ore di buio. Il giro: 33 ore','Each home: 8 hours of dark. The round: 33 hours'),11)+b
- +`<line x1="20" y1="122" x2="300" y2="122" stroke="#1d1b3a" stroke-width="2"/><path d="M20 117v10M300 117v10" stroke="#1d1b3a" stroke-width="2"/>`
+ +`<line class="a-traccia" pathLength="1" x1="20" y1="122" x2="300" y2="122" stroke="#1d1b3a" stroke-width="2"/><path d="M20 117v10M300 117v10" stroke="#1d1b3a" stroke-width="2"/>`
  +VT(20,138,L('24 dic, 8:00','24 Dec, 8 am'),9,'#1d1b3a','start',600)+VT(300,138,L('25 dic, 17:00','25 Dec, 5 pm'),9,'#1d1b3a','end',600)+VT(160,138,L('ora di Londra','London time'),9,'#6b6890','middle',600)
- +`<rect x="40" y="148" width="240" height="22" rx="11" fill="#ffcb2e"/>`+VT(160,163,L('118.800 s ÷ 1,2 miliardi = 0,0001 s a casa','118,800 s ÷ 1.2 billion = 0.0001 s a home'),10)+`</svg>`};
+ +`<g class="a-pop" style="animation-delay:2.8s"><rect x="40" y="148" width="240" height="22" rx="11" fill="#ffcb2e"/>`+VT(160,163,L('118.800 s ÷ 1,2 miliardi = 0,0001 s a casa','118,800 s ÷ 1.2 billion = 0.0001 s a home'),10)+`</g></svg>`};
 const VDIST=()=>{let d='',p='';const r=n=>{let x=Math.sin(n*99.7)*1e4;return x-Math.floor(x)};
- for(let i=0;i<22;i++){const x=180+r(i)*120,y=30+r(i+50)*100;d+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3" fill="#ffcb2e"/>`}
+ for(let i=0;i<22;i++){const x=180+r(i)*120,y=30+r(i+50)*100;d+=`<circle class="a-pop" style="animation-delay:${1.2+i*.06}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3" fill="#ffcb2e"/>`}
  for(let i=0;i<=6;i++)p+=`${190+i*17},${i%2?125:35} `;
  return `<svg viewBox="0 0 320 185" role="img" aria-label="${L('Un quadrato di 330 metri per casa; il giro a zig-zag nella fascia di notte','A 330-metre square per home; the zigzag round through the night strip')}">`
- +`<rect x="20" y="30" width="100" height="100" fill="#e8f1ff" stroke="#2f6fd6" stroke-width="2" stroke-dasharray="5 4"/><path d="M58 92l12-11 12 11v14H58z" fill="#e0453a"/><rect x="66" y="96" width="8" height="10" fill="#1d1b3a"/>`
+ +`<rect class="a-pop" x="20" y="30" width="100" height="100" fill="#e8f1ff" stroke="#2f6fd6" stroke-width="2" stroke-dasharray="5 4"/><g class="a-pop" style="animation-delay:0.5s"><path d="M58 92l12-11 12 11v14H58z" fill="#e0453a"/><rect x="66" y="96" width="8" height="10" fill="#1d1b3a"/></g>`
  +VT(70,22,'330 m',11)+VT(70,146,L('1 casa ogni 330×330 m','1 home per 330×330 m'),10)+VT(70,160,L('9 case per km²','9 homes per km²'),10,'#2f6fd6')
- +`<polygon points="190,25 310,25 290,135 170,135" fill="#2b2f6b"/>${d}<polyline points="${p}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>`
+ +`<polygon class="a-pop" style="animation-delay:.9s" points="190,25 310,25 290,135 170,135" fill="#2b2f6b"/>${d}<polyline class="a-traccia" style="animation-delay:2.4s;animation-duration:2.4s" pathLength="1" points="${p}" fill="none" stroke="#fff" stroke-width="2.5"/>`
  +VT(240,146,L('zig-zag: 230 → 300 m','zigzag: 230 → 300 m'),10)+VT(240,160,L('+30% e salti sul mare','+30% and hops over the sea'),10,'#6b6890',undefined,600)
- +`<rect x="30" y="166" width="260" height="18" rx="9" fill="#ffcb2e"/>`+VT(160,179,L('300 m ÷ 0,0001 s = 3.000 km/s = 1% della luce','300 m ÷ 0.0001 s = 3,000 km/s = 1% of light'),10)+`</svg>`};
+ +`<g class="a-pop" style="animation-delay:4.9s"><rect x="30" y="166" width="260" height="18" rx="9" fill="#ffcb2e"/>`+VT(160,179,L('300 m ÷ 0,0001 s = 3.000 km/s = 1% della luce','300 m ÷ 0.0001 s = 3,000 km/s = 1% of light'),10)+`</g></svg>`};
 const T=[
 /* 1 ------------------------------------------------------------------ */
 {k:'lista',c:'#2b3a8c',tit:L('La lista','The list'),
