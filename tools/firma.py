@@ -38,7 +38,7 @@ STRISCIA = '''body{padding-bottom:36px;box-sizing:border-box}
 # app: davanti a cosa va il tasto
 LOGO = {'alphabet': '<a class="brand"', 'ariely': '<a class="logo"', 'bias': '<a class="logo"',
         'cipolla': '<a class="logo"', 'elementi': '<a class="logo"', 'linguaggio': '<a class="logo"',
-        'nash': '<a class="logo"', 'particelle': '<a class="logo"', 'troll': '<a class="logo"',
+        'nash': '<a class="logo"', 'particelle': '<a class="logo"', 'babbo': '<a class="logo"', 'troll': '<a class="logo"',
         'candor': '<div class="brand"'}
 CANVAS = ('scacchi', 'mac/disco', 'mac/rocca')
 

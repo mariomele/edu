@@ -41,6 +41,9 @@ ICONE = {
     # il fotone
     'particelle': ('#ff5d73', f'<path d="{SOLE}" fill="#ffc21a" stroke="#ffc21a" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="32" r="18" fill="#fff4b0"/>', 30,
                    '<path d="M26 43q6 5 12 0" fill="none" stroke="#2a1046" stroke-width="3" stroke-linecap="round"/>'),
+    # Babbo Natale: cappello rosso, barba bianca
+    'babbo': ('#16204f', '<path d="M12 24Q26-2 50 8l4 16z" fill="#e8343f"/><circle cx="52" cy="9" r="6" fill="#fff"/><circle cx="32" cy="34" r="17" fill="#ffd2b0"/><rect x="10" y="19" width="44" height="9" rx="4.500" fill="#fff"/>', 33,
+              '<path d="M13 37q1 24 19 24t19-24q-5 7-11 7H24q-6 0-11-7z" fill="#fff"/><path d="M27 47q5 3 10 0" fill="none" stroke="#16204f" stroke-width="3" stroke-linecap="round"/>'),
     'troll': ('#cde564', '<path d="M14 24L9 5l18 10zM50 24l5-19-18 10z" fill="#a01f55"/><circle cx="32" cy="36" r="23" fill="#d42f74"/>', 30,
               '<path d="M18 43h28q-3 13-14 13T18 43z" fill="#1f1d18"/><path d="M27 48h10v9q0 5-5 5t-5-5z" fill="#8fe06a"/>'),
     'mac': ('#fff', '<path d="M7 5h50v44H7z" fill="#fff" stroke="#000" stroke-width="5"/><path d="M14 56h36v5H14z"/>', 26, '<path d="M26 39h12v4H26z"/>'),

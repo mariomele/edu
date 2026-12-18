@@ -1,0 +1,526 @@
+/* Babbo Natale e la fisica / Santa and Physics: un solo motore per le due lingue. L(italiano, inglese) sceglie in base a <html lang>.
+   Un solo file: base e disegni, le dieci tappe (T), giro del gioco. I numeri stanno in fisica.js. */
+{
+const EN=document.documentElement.lang==='en',L=(i,e)=>EN?e:i,F=FIS;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=n=>Math.floor(Math.random()*n),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lg=Math.log10;
+const nf=(x,d=0)=>x.toLocaleString(EN?'en-GB':'it-IT',{maximumFractionDigits:d,useGrouping:'always'});
+/* numeri grandi a parole: 2,4 miliardi / 2.4 billion */
+function gr(x,d=1){
+ const S=EN?[[1e18,'quintillion','quintillion'],[1e15,'quadrillion','quadrillion'],[1e12,'trillion','trillion'],[1e9,'billion','billion'],[1e6,'million','million']]
+  :[[1e18,'miliardi di miliardi','miliardo di miliardi'],[1e15,'milioni di miliardi','milione di miliardi'],[1e12,'mila miliardi','mille miliardi'],[1e9,'miliardi','miliardo'],[1e6,'milioni','milione']];
+ for(const[v,w,u]of S)if(x>=v*.9995){const q=x/v,t=nf(q,q<10?d:0);return(t==='1'?(EN?'1 ':'un ')+u:t+' '+w)}
+ return nf(x,x<10?d:0)}
+const grd=(x,d=1)=>gr(x,d)+(!EN&&x>=1e6*.9995?' di':'');
+const lungh=m=>m<1?nf(m*100)+' cm':m<1000?nf(m,m<10?1:0)+' m':grd(m/1000)+' km';
+const anni=s=>{const y=F.anni(s);return y>=1?gr(y,y<10?1:0)+' '+L(y<1.5?'anno':'anni',y<1.5?'year':'years'):s>=86400*2?nf(s/86400)+' '+L('giorni','days'):s>=7200?nf(s/3600)+' '+L('ore','hours'):nf(s,1)+' '+L('secondi','seconds')};
+
+/* ---------- salvataggio: st = stelle per tappa (1..10) ---------- */
+let S={};try{S=JSON.parse(localStorage.getItem('babbo1'))||{}}catch(e){}
+S.st=S.st||{};if(S.snd===undefined)S.snd=true;
+const save=()=>{try{localStorage.setItem('babbo1',JSON.stringify(S))}catch(e){}};
+const tot=()=>Object.values(S.st).reduce((a,b)=>a+b,0);
+
+/* ---------- suoni ---------- */
+let ac;const ctx=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+function beep(f,d=.12,t='triangle',v=.12,w=0,f2){if(!S.snd)return;try{const a=ctx(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime+w;o.type=t;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.02)}catch(e){}}
+function rumore(d=.6,v=.5,f=200,w=0){if(!S.snd)return;try{const a=ctx(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();fl.type='lowpass';fl.frequency.value=f;g.gain.value=v;s.buffer=b;s.connect(fl).connect(g).connect(a.destination);s.start(a.currentTime+w)}catch(e){}}
+const SU={
+ si:()=>[784,988,1175].forEach((f,i)=>beep(f,.18,'triangle',.11,i*.07)),
+ no:()=>{beep(260,.16,'square',.04);beep(190,.26,'square',.04,.12)},
+ tic:()=>beep(1320,.05,'sine',.06),
+ campanelli:()=>[0,.09,.18,.3,.39].forEach((w,i)=>beep(1568+(i%2)*220,.25,'sine',.05,w)),
+ boom:()=>{rumore(1.2,.9,140);beep(70,.8,'sine',.4,0,30)},
+ frenata:()=>beep(900,.7,'sawtooth',.05,0,120),
+ splat:()=>{rumore(.3,.6,500);beep(160,.25,'sine',.25,0,60)},
+ su:()=>beep(300,.5,'triangle',.08,0,900),
+ giu:()=>beep(700,.45,'triangle',.08,0,140),
+ morso:()=>{rumore(.08,.4,2000);rumore(.08,.4,2000,.12)},
+ fine:()=>[523,659,784,1047,784,1047].forEach((f,i)=>beep(f,.24,'triangle',.11,i*.11))};
+
+/* ---------- lettura ad alta voce ---------- */
+let LEGGI=false;
+function leggi(t){if(!LEGGI||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang=EN?'en-GB':'it-IT';u.rate=.95;speechSynthesis.speak(u)}
+
+/* ---------- disegni: ogni personaggio sta in -60..60, m = umore (1 contento, 0 serio, -1 preoccupato, 2 stupito) ---------- */
+const INK='#16204f',RO='#e8343f',RO2='#b81f2b',ORO='#ffcb2e',VE='#1fae6a',VE2='#15824f',BR='#a8683a',BR2='#7f4b25',PE='#ffd3b4';
+const P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`,
+ E=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,
+ G=(x,y,s,h,a='')=>`<g transform="translate(${x} ${y}) scale(${s})" ${a}>${h}</g>`,
+ TX=(x,y,t,s=24,f='#fff',a='middle',w=400)=>`<text x="${x}" y="${y}" font-family="${w>400?'Baloo 2':'Chango'}" font-weight="${w}" font-size="${s}" fill="${f}" text-anchor="${a}">${t}</text>`,
+ LN=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const eye=(x,y,r)=>`<g class="e"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/><circle cx="${x+r*.12}" cy="${y+r*.15}" r="${r*.56}" fill="${INK}"/><circle cx="${x+r*.3}" cy="${y-r*.12}" r="${r*.18}" fill="#fff"/></g>`;
+const bocca=(x,y,w,m,c=INK)=>m===2?E(x,y,w*.5,w*.65,c):LN(`M${x-w} ${y}Q${x} ${y+(m>0?w*.9:m<0?-w*.7:0)} ${x+w} ${y}`,c,3.5);
+const stella=(x,y,r,f=ORO)=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;d+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}return P(d+'Z',f)};
+const A={
+ babbo:(m=1)=>P('M-46 62C-54 4-36-22 0-22S54 4 46 62Z',RO)+P('M16-19C42-6 52 32 46 62H31C37 30 31 0 16-19Z',RO2)
+  +R(-50,33,100,12,'#2a1d3a',3)+R(-10,30,20,18,ORO,4)+R(-5,35,10,8,'#2a1d3a',2)+P('M-50 55Q0 66 50 55L48 66H-48Z','#fff')
+  +C(0,-38,25,PE)+P('M-28-38C-35 2-13 14 0 14S35 2 28-38C21-24-21-24-28-38Z','#fff')+P('M-9-6Q0 6 9-6Q0 0-9-6Z','#dfe6f3')
+  +C(-15,-33,5,'#ff9fb2')+C(15,-33,5,'#ff9fb2')+eye(-10,-44,6.5)+eye(10,-44,6.5)
+  +bocca(0,-15,6,m)+P('M-17-25Q-8-32 0-26Q8-32 17-25Q8-18 0-22Q-8-18-17-25Z','#eef2fa')+C(0,-31,5.5,'#ff8d8d')
+  +P('M-27-53C-22-80 12-88 33-68L24-53Z',RO)+P('M18-76C27-74 32-71 33-68L24-53H14Z',RO2)+R(-31,-60,60,12,'#fff',6)+C(34,-69,8.5,'#fff'),
+ renna:(m=1)=>R(-34,30,10,30,BR2,5)+R(-16,32,10,28,BR2,5)+R(14,32,10,28,BR2,5)+R(30,30,10,30,BR2,5)
+  +P('M-44 14Q-58 6-52-6Q-44 0-40 8Z',BR)+E(0,22,44,24,BR)+E(6,30,28,12,'#d9a477')+P('M-20 4C10-4 30 0 40 14Q20 6-20 4Z','#ffffff18')
+  +LN('M40-30C36-48 26-54 18-64M32-46L20-50M50-30C56-50 66-56 76-64M62-48L74-50',BR2,5.5)
+  +P('M22 12C24-10 34-28 48-30C64-31 72-16 68-4C64 7 50 9 40 16Z',BR)+P('M34-28L24-40L42-34Z',BR2)
+  +E(64,-6,12,9,'#e9bf93')+C(74,-9,5,INK)+stella(48,-22,6)+eye(52,-12,6.5)+bocca(64,4,5,m),
+ tilde:(m=1)=>P('M-34 62C-40 12-24-6 0-6S40 12 34 62Z',VE)+P('M12-2C30 8 38 36 34 62H22C26 36 22 12 12-2Z',VE2)+R(-36,30,72,9,BR2,4)+R(10,28,16,13,ORO,3)
+  +P('M-22-30L-46-44L-20-20Z',PE)+P('M22-30L46-44L20-20Z',PE)+C(0,-26,24,PE)+P('M-24-32Q-30-6-22 2L-17-28ZM24-32Q30-6 22 2L17-28Z','#e0592f')
+  +P('M-27-36Q0-52 27-36L8-86Z',VE)+P('M-27-36Q0-46 27-36L25-30Q0-40-25-30Z','#fff')+C(9,-88,6.5,ORO)
+  +`<g stroke="${ORO}" stroke-width="4.5">`+C(-10,-27,9.5,'#fff')+C(10,-27,9.5,'#fff')+`</g>`+C(-9,-26,5,INK)+C(11,-26,5,INK)+R(-2,-29,4,4,ORO)
+  +C(-16,-12,4.5,'#ff9fb2')+C(16,-12,4.5,'#ff9fb2')+bocca(0,-9,6,m)};
+const pers=(k,x,y,s=1,m=1,cl='bob',fl=0)=>G(x,y,s,`<g class="${cl}"${fl?' transform="scale(-1 1)"':''}>${A[k](m)}</g>`);
+/* casa: c colore dei muri, luce alla finestra, sv = bambini svegli alla finestra */
+const casa=(x,y,s=1,c='#ff7ab8',luce=0,sv=0,id='')=>G(x,y,s,R(18,-74,16,34,'#c2463e')+R(15,-78,22,8,'#fff',4)+R(-40,-34,80,64,c)+R(-40,-34,80,64,'#00000014')
+ +P('M-52-30L0-70L52-30Z','#7a3b55')+P('M-54-30L0-72L54-30L46-28L0-62L-46-28Z','#fff')
+ +R(-31,-18,26,24,luce?'#ffe27a':'#24305f',4)+(sv?eye(-23,-7,4.5)+eye(-13,-7,4.5):'')+LN('M-18-18V6M-31-6H-5',luce?'#e9b949':'#3a4677',2.5)+R(8,-6,20,36,'#7a3b55',4),id?`id="${id}"`:'');
+const slitta=(s=1,sacco=1)=>(sacco?P('M-46-14C-66-50-34-84-8-78C18-84 40-56 16-14Z','#c98345')+P('M-24-76Q-8-84 6-76L2-68Q-8-72-20-68Z','#a8683a')+P('M-8-74C-4-64 0-58-2-48','none','stroke="#a8683a" stroke-width="3"'):'')
+ +LN('M-72 34H52Q74 34 78 12',ORO,7)+LN('M-50 20V34M30 20V34',ORO,6)+P('M-66 24C-72-6-62-22-40-22H24C44-22 52-6 54 24Z',RO)+P('M-66 18H54V24H-66Z',ORO)+P('M24-22C44-22 52-6 54 24H40C40 0 34-14 24-22Z',RO2);
+/* cielo di notte con stelle fisse */
+const STELLE=Array.from({length:46},(_,i)=>[(i*173.3)%800,(i*97.7)%260,1+(i%3)]);
+const cielo=(c1='#16204f',neve=1,luna=1)=>R(0,0,800,450,c1)+STELLE.map(([x,y,r])=>C(x.toFixed(0),y.toFixed(0),r,'#fff','opacity=".75"')).join('')+(luna?C(690,74,34,'#fff4c8')+C(706,64,30,c1):'')
+ +(neve?P('M0 360Q200 320 400 352T800 340V450H0Z','#e9f4ff')+P('M0 392Q260 360 520 392T800 384V450H0Z','#fff'):'');
+const svg=(h,lab='',vb='0 0 800 450')=>`<svg viewBox="${vb}" role="img" aria-label="${lab}" preserveAspectRatio="xMidYMid meet">${h}</svg>`;
+/* icone delle tappe, 64x64 centrate */
+const IC={
+ lista:P('M-18-26h32a6 6 0 0 1 6 6v42a6 6 0 0 1-6 6h-32z','#fff')+LN('M-10-14h22M-10-4h22M-10 6h16M-10 16h20',INK,4)+C(-18,-26,7,ORO)+C(-18,28,7,ORO),
+ notte:C(0,0,26,'#fff4c8')+C(12,-8,22,'#16204f')+stella(-14,-16,6,'#fff'),
+ sacco:P('M-14-16C-36 4-30 30 0 30S36 4 14-16Z','#c98345')+P('M-16-28h32l-6 12H-10z','#e0a566')+stella(0,8,9,'#fff'),
+ renne:LN('M-6 8C-14-12-12-22-20-30M-12-10L-24-12M6 8C14-12 12-22 20-30M12-10L24-12','#fff',5)+E(0,14,14,13,'#fff')+C(0,22,4,INK),
+ volo:P('M-30 6C-20-24 10-30 30-24C14-18 8-4 6 10C0 2-16 2-30 6Z','#fff')+P('M-12 8Q2 0 18 4','none','stroke="#4cc4f0" stroke-width="3"'),
+ velocita:LN('M-28-12H4M-34 0H10M-28 12H4',`#fff`,5)+C(20,0,12,'#fff'),
+ frenate:P('M-24 18H24L0-24Z','#fff')+R(-3,-8,6,14,INK,3)+C(0,12,3.5,INK),
+ luce:P('M6-30L-16 4H0L-8 30L18-6H2Z','#fff'),
+ camino:R(-14,-26,28,52,'#fff',3)+R(-20,-32,40,10,'#fff',4)+LN('M-14-10H14M-14 6H14M0-10V6M-7 6V22M7-26V-10',`#8c3b2e`,3),
+ biscotti:C(0,0,24,'#fff')+C(-8,-8,4,'#8c3b2e')+C(9,-4,4,'#8c3b2e')+C(-2,10,4,'#8c3b2e')+C(12,12,3,'#8c3b2e')};
+const ico=k=>`<svg viewBox="-32 -32 64 64" aria-hidden="true">${IC[k]}</svg>`;
+const star=on=>`<svg class="${on?'s':''}" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1z" stroke-linejoin="round"/></svg>`;
+const stars=n=>`<span class="sts" role="img" aria-label="${n} ${L('stelle su 3','stars out of 3')}">${[1,2,3].map(i=>star(i<=n)).join('')}</span>`;
+
+/* ---------- le dieci tappe ----------
+   storia: vignette; dom: domanda con tre risposte (ok = indice giusto, h = aiuto per le sbagliate); gioco(a): la prova; ver(): il verdetto */
+const BIMBI=F.bambini,CASE=F.case_,V100=F.v(100);
+const T=[
+/* 1 ------------------------------------------------------------------ */
+{k:'lista',c:'#2b3a8c',tit:L('La lista','The list'),
+ storia:[
+  [()=>cielo('#2b3a8c')+casa(170,330,1.5,'#4cc4f0',1)+pers('babbo',420,300,2)+G(560,250,1.4,R(-30,-60,60,150,'#fff',6)+LN('M-18-40h36M-18-24h36M-18-8h28M-18 8h36M-18 24h30M-18 40h36M-18 56h22',INK,4)+C(-30,-60,9,ORO)+C(-30,90,9,ORO)),
+   L('È la vigilia di Natale. Babbo Natale apre la sua lista: dentro ci sono i nomi di <b>tutti</b> i bambini del mondo.','It is Christmas Eve. Santa opens his list: it holds the names of <b>every</b> child in the world.')],
+  [()=>cielo('#2b3a8c')+pers('tilde',300,300,2.2)+pers('babbo',560,300,1.8,0),
+   L('L’elfa Tilde, l’ingegnera del Polo Nord, si mette gli occhialoni: «Prima di partire facciamo i conti. Quanti sono?»','Tilde the elf, the North Pole’s engineer, puts on her goggles: “Before we leave, let’s do the maths. How many are there?”')]],
+ dom:{q:L('Quanti bambini e ragazzi ci sono nel mondo?','How many children are there in the world?'),
+  o:[L('2 milioni','2 million'),L('2,4 miliardi','2.4 billion'),L('240 miliardi','240 billion')],ok:1,
+  h:[L('Di più: solo in Italia sono circa 9 milioni.','More: Italy alone has about 9 million.'),'',L('Di meno: in tutto il mondo le persone sono circa 8 miliardi, grandi compresi.','Fewer: the whole world has about 8 billion people, adults included.')]},
+ gioco(a){
+  const LV=[[2,L('La tua casa','Your home')],[60,L('La tua via','Your street')],[3000,L('Il tuo paese','Your town')],[9e6,L('Un paese come l’Italia','A country like Italy')],[BIMBI,L('Il mondo','The world')]];
+  let k=0,mostra=2;
+  const vista=k=>k===0?casa(330,320,2.2,'#4cc4f0',1,1)
+   :k===1?[0,1,2,3,4].map(i=>casa(90+i*120,330,1,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471','#ff8a3d'][i],1,1)).join('')
+   :k===2?Array.from({length:24},(_,i)=>casa(70+(i%8)*68+(i>>3)%2*30,250+(i>>3)*50,.45,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471'][i%4],1)).join('')
+   :k===3?P('M290 120L330 110L360 140L380 190L420 240L470 280L500 300L486 320L450 300L430 330L400 320L380 270L340 230L300 190L280 150Z','#63d471')+P('M380 350L430 340L440 370L390 378Z','#63d471')+P('M260 260L290 250L296 300L266 310Z','#63d471')+Array.from({length:40},(_,i)=>C(300+(i*37)%180,140+(i*53)%190,2.5,'#ffe27a')).join('')
+   :C(330,230,150,'#2f6fd6')+P('M240 140C270 110 320 120 330 160C340 200 290 220 280 260C270 300 230 280 220 240C210 200 220 160 240 140Z','#63d471')+P('M360 110C410 100 460 140 450 190C440 230 400 220 390 260C380 300 350 320 340 290C330 250 360 220 350 180C345 150 340 120 360 110Z','#63d471')+P('M290 320C320 310 350 330 340 360C320 372 296 360 290 320Z','#63d471')+Array.from({length:70},(_,i)=>C(200+(i*41)%260,100+(i*67)%260,2,'#ffe27a','opacity=".9"')).join('');
+  const scena=()=>{const n=LV[k][0],h=clamp(30+lg(n)*30,30,270);
+   a.sc(svg(cielo('#2b3a8c',k<3,0)+`<g>${vista(k)}</g>`
+    +G(690,40,1,R(-44,0,88,h,'#fff',8)+Array.from({length:Math.floor((h-20)/14)},(_,i)=>R(-30,14+i*14,40+((i*7)%20),5,'#c4cde4',2)).join('')+R(-52,h-6,104,14,ORO,7)+R(-52,-8,104,14,ORO,7))
+    +TX(690,h+82,lungh(n/100),22,'#fff')+TX(690,h+106,L('di lista','of list'),16,'#fff','middle',700)
+    +R(24,22,330,78,'#00000040',20)+TX(44,58,LV[k][1],22,'#fff','start')+`<text x="44" y="90" font-family="Chango" font-size="30" fill="${ORO}" id="cnt">${gr(mostra)}</text>`,L('La vista si allarga','The view zooms out')))};
+  const conta=n0=>{const n1=LV[k][0],t0=performance.now();a.loop(t=>{const p=Math.min(1,(t-t0)/900),v=n0*Math.pow(n1/n0,1-Math.pow(1-p,3));const e=$('#cnt');if(e)e.textContent=gr(v);if(p>=1){mostra=n1;return false}})};
+  const passo=()=>{
+   if(k<LV.length-1){const n0=LV[k][0];k++;SU.su();scena();conta(n0);
+    a.msg(k<4?L(`${LV[k][1]}: <b>${gr(LV[k][0])}</b> bambini. Se ogni nome occupa un centimetro, la lista è lunga ${lungh(LV[k][0]/100)}.`,`${LV[k][1]}: <b>${gr(LV[k][0])}</b> children. If every name takes one centimetre, the list is ${lungh(LV[k][0]/100)} long.`)
+     :L(`Il mondo: <b>2,4 miliardi</b> di bambini e ragazzi, in circa 1,2 miliardi di case. La lista è lunga <b>24.000 km</b>: più di metà del giro della Terra.`,`The world: <b>2.4 billion</b> children, in about 1.2 billion homes. The list is <b>24,000 km</b> long: more than half the way round the Earth.`));
+    if(k===4)a.ctl(`<button class="btn" id="b1">${L('Leggila tutta','Read it all')}</button>`),a.on('b1',()=>{
+     a.msg(L(`Leggendo un nome al secondo, giorno e notte, senza dormire mai, ci vorrebbero <b>${anni(BIMBI)}</b>. Anche a dieci nomi al secondo, quasi 8 anni.`,`Reading one name a second, day and night, never sleeping, would take <b>${anni(BIMBI)}</b>. Even at ten names a second, almost 8 years.`));
+     a.ctl(`<button class="btn oro" id="b2">${L('Il verdetto','The verdict')}</button>`);a.on('b2',a.fine)})}};
+  scena();a.msg(L('Due bambini dormono in questa casa. Allarga la vista e conta quanti sono in tutto.','Two children sleep in this house. Zoom out and count how many there are in all.'));
+  a.ctl(`<button class="btn" id="b0">${L('Allarga la vista','Zoom out')}</button>`);a.on('b0',passo,true)},
+ ver:()=>({tb:L('Il primo problema','The first problem'),big:L('2,4 miliardi','2.4 billion'),sub:L('di bambini, in 1,2 miliardi di case','children, in 1.2 billion homes'),
+  cmp:L('Una lista lunga 24.000 km. Per leggerla, un nome al secondo, servono 76 anni.','A list 24,000 km long. Reading one name a second takes 76 years.'),
+  reg:L('Numeri grandi. Mille volte mille fa un milione. Mille milioni fanno un miliardo. Per capire un numero grande si confronta con cose che conosci, come i chilometri o gli anni.','Big numbers. A thousand thousands make a million. A thousand millions make a billion. To grasp a big number, compare it with things you know, like kilometres or years.'),
+  mis:L('Eppure Babbo Natale la conosce tutta. Come fa?','Yet Santa knows it all. How does he do it?')})},
+/* 2 ------------------------------------------------------------------ */
+{k:'notte',c:'#16204f',tit:L('Una sola notte','One single night'),
+ storia:[
+  [()=>R(0,0,800,450,'#16204f')+C(400,225,150,'#2f6fd6')+P('M400 75A150 150 0 0 1 400 375Z','#0d1438','opacity=".8"')+C(250,225,0,'#fff')+TX(220,420,L('giorno','day'),26,ORO)+TX(580,420,L('notte','night'),26,'#fff')+pers('babbo',610,180,1,0),
+   L('Babbo parte quando i bambini dormono. Ma quando in Italia è notte, dall’altra parte del mondo è giorno: la Terra gira e la notte si sposta.','Santa leaves while children sleep. But when it is night in Italy, it is day on the other side of the world: the Earth spins and the night moves.')],
+  [()=>R(0,0,800,450,'#16204f')+STELLE.map(([x,y])=>C(x.toFixed(0),y.toFixed(0),1.5,'#fff')).join('')+pers('tilde',220,300,2)+G(520,250,1.3,`<g class="bob">${slitta()}</g>`)+LN('M680 250H760M700 230H770',ORO,6),
+   L('Tilde ha un trucco: «Voliamo verso ovest, insieme alla notte. Comincia nell’oceano Pacifico, all’isola di Kiribati, e finisce alle Samoa.»','Tilde has a trick: “Let’s fly west, together with the night. It starts in the Pacific Ocean, on Kiribati, and ends in Samoa.”')]],
+ dom:{q:L('Volando insieme alla notte, quante ore ha Babbo per tutte le case?','Flying with the night, how many hours does Santa have for all the homes?'),
+  o:[L('8 ore','8 hours'),L('33 ore','33 hours'),L('Una settimana','A week')],ok:1,
+  h:[L('Di più: volando verso ovest, la notte dura di più.','More: flying west, the night lasts longer.'),'',L('Di meno: a un certo punto la notte di Natale finisce anche nell’ultima isola.','Less: at some point Christmas night ends even on the last island.')]},
+ gioco(a){
+  const mappa=x=>R(0,0,800,450,'#2f6fd6')+P('M60 110C120 80 200 100 210 160C214 200 170 210 180 260C190 310 150 380 130 400C110 360 120 300 90 270C50 240 40 160 60 110Z','#63d471')
+   +P('M330 100C380 80 430 110 420 150C470 140 520 90 600 100C680 110 720 160 700 200C680 240 620 230 600 260C560 230 520 260 480 250C460 290 450 340 420 360C390 330 380 280 360 250C330 240 320 200 340 170C320 150 310 120 330 100Z','#63d471')
+   +P('M640 300C670 290 710 300 712 330C700 350 660 352 640 330Z','#63d471')+`<rect x="${x}" y="0" width="420" height="450" fill="#0d1438" opacity=".72" id="nt"/>`;
+  const sA=()=>a.sc(svg(mappa(800)+G(760,230,.55,slitta(),'id="sl"')+R(20,20,250,70,'#00000055',18)+`<text x="40" y="66" font-family="Chango" font-size="30" fill="${ORO}" id="ore">0 ${L('ore','hours')}</text>`,L('Mappa del mondo con la notte che si sposta','World map with the night moving')));
+  sA();a.msg(L('Il mondo visto dall’alto. Premi il tasto e segui la notte da est a ovest.','The world from above. Press the button and follow the night from east to west.'));
+  a.ctl(`<button class="btn" id="b0">${L('Vola con la notte','Fly with the night')}</button>`);
+  a.on('b0',()=>{a.ctl('');SU.campanelli();const t0=performance.now();a.loop(t=>{const p=Math.min(1,(t-t0)/4200),x=800-p*1000;
+   $('#nt').setAttribute('x',x);$('#sl').setAttribute('transform',`translate(${clamp(x+30,60,760)} ${230+Math.sin(p*9)*14}) scale(.55)`);$('#ore').textContent=Math.round(p*33)+' '+L('ore','hours');
+   if(p>=1){a.msg(L('<b>33 ore</b> di notte, dall’isola di Kiribati alle Samoa. Sembrano tante. Ma le case sono 1,2 miliardi. Prova tu a consegnare!','<b>33 hours</b> of night, from Kiribati to Samoa. Sounds like a lot. But there are 1.2 billion homes. Try delivering yourself!'));
+    a.ctl(`<button class="btn" id="b1">${L('Consegna più regali che puoi','Deliver as many gifts as you can')}</button>`);a.on('b1',gara);return false}})});
+  function gara(){
+   let n=0,fine=performance.now()+10000,via=false;const col=['#ff7ab8','#4cc4f0','#ffcb2e','#63d471','#ff8a3d','#c8a6ff'];
+   const disegna=()=>a.sc(svg(cielo('#16204f',1,0)+col.map((c,i)=>`<g data-h="${i}" style="cursor:pointer">${casa(110+(i%3)*290,190+(i>>1&0)+(i>2?180:0),1.1,c,0)}</g>`).join('')
+    +R(20,14,760,22,'#ffffff30',11)+`<rect id="tb" x="20" y="14" width="760" height="22" rx="11" fill="${ORO}"/>`+TX(400,80,'',34,'#fff').replace('<text','<text id="cn"'),L('Sei case: toccale per consegnare','Six homes: tap them to deliver')));
+   disegna();a.msg(L('Tocca le case più in fretta che puoi: ogni tocco è un regalo consegnato. Hai 10 secondi!','Tap the homes as fast as you can: every tap is a gift delivered. You have 10 seconds!'));
+   a.ctl(`<button class="btn kb" id="kb">${L('Consegna (anche con la barra spaziatrice)','Deliver (space bar works too)')}</button>`);
+   const dai=h=>{if(performance.now()>fine)return;n++;SU.tic();$('#cn').textContent=n;const g=$(`[data-h="${h}"] rect:nth-of-type(5)`);if(g){g.setAttribute('fill','#ffe27a');setTimeout(()=>g.setAttribute('fill','#24305f'),260)}
+    const x=110+(h%3)*290+29,y=(h>2?370:190)-86,sv=$('#sc svg');if(sv){sv.insertAdjacentHTML('beforeend',`<g transform="translate(${x} ${y})"><g>${R(-11,-11,22,22,['#ff7ab8','#ffcb2e','#63d471','#4cc4f0'][n%4],4)+LN('M0-11V11M-11 0H11','#fff',3)}<animateTransform attributeName="transform" type="translate" values="0 0;0 -70" dur=".6s" fill="freeze"/><animate attributeName="opacity" values="1;1;0" dur=".6s" fill="freeze"/></g></g>`);const z=sv.lastElementChild;setTimeout(()=>z.remove(),700)}};
+   $('#sc').onpointerdown=e=>{const g=e.target.closest('[data-h]');if(g){e.preventDefault();dai(+g.dataset.h)}};
+   a.on('kb',()=>dai(rnd(6)));
+   a.loop(t=>{const r=Math.max(0,fine-t);$('#tb').setAttribute('width',760*r/10000);if(r<=0){$('#sc').onpointerdown=null;esito(n);return false}})}
+  function esito(n){const r=n/10,y=CASE/Math.max(r,.1);
+   a.msg(L(`Hai consegnato <b>${n}</b> regali in 10 secondi: ${nf(r,1)} al secondo. Babbo ne deve fare <b>10.000 al secondo</b>. Al tuo ritmo finiresti tra ${anni(y)}.`,`You delivered <b>${n}</b> gifts in 10 seconds: ${nf(r,1)} a second. Santa must do <b>10,000 a second</b>. At your pace you would finish in ${anni(y)}.`));
+   a.ctl(`<button class="btn oro" id="b2">${L('Il verdetto','The verdict')}</button><button class="btn alt" id="b3">${L('Riprova','Try again')}</button>`);a.on('b2',a.fine);a.on('b3',gara)}},
+ ver:()=>({big:L('0,0001 secondi','0.0001 seconds'),sub:L('per ogni casa','for each home'),
+  cmp:L('33 ore divise per 1,2 miliardi di case: 10.000 case ogni secondo. Un battito di ciglia dura circa un decimo di secondo: mille volte di più.','33 hours divided by 1.2 billion homes: 10,000 homes every second. A blink lasts about a tenth of a second: a thousand times longer.'),
+  reg:L('Il tempo si divide. Tempo per ogni casa = tempo totale ÷ numero di case. E la Terra gira su se stessa in un giorno: per questo, mentre da una parte è notte, dall’altra è giorno.','Time gets shared. Time per home = total time ÷ number of homes. And the Earth spins once a day: that is why it is night on one side while it is day on the other.'),
+  mis:L('Nessuna persona fa 10.000 cose in un secondo. Babbo Natale come fa?','Nobody does 10,000 things in a second. How does Santa do it?')})},
+/* 3 ------------------------------------------------------------------ */
+{k:'sacco',c:'#6a2c91',tit:L('Il sacco','The sack'),
+ storia:[
+  [()=>cielo('#6a2c91')+pers('babbo',260,300,2)+G(520,320,2.4,P('M-46-14C-66-50-34-84-8-78C18-84 40-56 16-14Z','#c98345')+R(-60,-16,90,20,'#a8683a',8)),
+   L('Un regalo per ogni bambino. Babbo li mette tutti nel suo sacco, uno sopra l’altro.','One gift for every child. Santa puts them all in his sack, one on top of the other.')],
+  [()=>cielo('#6a2c91')+pers('tilde',260,300,2.2,0)+G(540,330,1.8,R(-60,-10,120,24,'#fff',8)+R(-8,-60,16,52,'#fff',6)+C(0,-70,26,'#fff')+LN('M0-70L14-82',RO,4)),
+   L('«Un momento», dice Tilde, e tira fuori la bilancia. «Quanto pesa questo sacco?»','“Hold on,” says Tilde, pulling out her scales. “How heavy is this sack?”')]],
+ dom:{q:L('Se ogni regalo pesa 1 chilo, come un pacco di zucchero, quanto pesa il sacco?','If every gift weighs 1 kilo, like a bag of sugar, how heavy is the sack?'),
+  o:[L('Come un elefante','Like an elephant'),L('Come 240 Torri Eiffel','Like 240 Eiffel Towers'),L('Come la Luna','Like the Moon')],ok:1,
+  h:[L('Di più: i regali sono 2,4 miliardi!','More: there are 2.4 billion gifts!'),'',L('Di meno: la Luna pesa trenta miliardi di volte di più.','Less: the Moon weighs thirty billion times more.')]},
+ gioco(a){
+  const REG=[[.002,L('Una figurina','A sticker'),'2 g'],[.05,L('Una macchinina','A toy car'),'50 g'],[.3,L('Un peluche','A teddy bear'),'300 g'],[.4,L('Un libro','A book'),'400 g'],[1,L('Un gioco in scatola','A board game'),'1 kg'],[12,L('Una bicicletta','A bicycle'),'12 kg']];
+  const icR=[R(-14,-18,28,36,'#ff7ab8',4)+stella(0,0,9,'#fff'),R(-20,-4,40,14,'#4cc4f0',5)+C(-10,12,6,INK)+C(10,12,6,INK)+R(-8,-14,18,12,'#4cc4f0',4),C(0,4,15,'#c98345')+C(-11,-12,7,'#c98345')+C(11,-12,7,'#c98345')+C(-5,0,2.5,INK)+C(5,0,2.5,INK),R(-16,-18,32,36,'#e8343f',3)+R(-12,-18,4,36,'#b81f2b'),R(-20,-14,40,28,'#ffcb2e',3)+LN('M-20-2H20M0-14V14',RO,4),LN('M-12 8L0-6L10 8M0-6H-8M-12 8L-2 8',INK,3)+`<circle cx="-12" cy="8" r="9" fill="none" stroke="${INK}" stroke-width="3"/><circle cx="12" cy="8" r="9" fill="none" stroke="${INK}" stroke-width="3"/>`];
+  let prov=new Set();
+  const scena=i=>{const m=BIMBI*REG[i][0],e=m/F.eiffel,s=clamp(.8+lg(m/1e6)*.3,.6,1.9),n=Math.min(Math.ceil(e),40);
+   const torre=(x,y,f=1)=>G(x,y,.42,`<g ${f<1?`clip-path="inset(${(1-f)*100}% 0 0 0)"`:''}>`+P('M-42 0C-26-40-12-90-7-130L-3-172H3L7-130C12-90 26-40 42 0H24Q0-44-24 0Z','#ffcb2e')+R(-34,-46,68,9,'#ffcb2e',3)+R(-18,-100,36,8,'#ffcb2e',3)+R(-8,-140,16,6,'#ffcb2e',2)+`</g>`);
+   a.sc(svg(cielo('#6a2c91',1,0)+G(200,340,1,R(-110,0,220,20,'#fff',8)+R(-16,-26,32,28,'#fff',4)+G(0,-30,s,P('M-46-14C-66-50-34-84-8-78C18-84 40-56 16-14Z','#c98345')+R(-60,-16,90,20,'#a8683a',8)+stella(-10,-44,12,'#fff')))
+    +TX(200,410,nf(m/1000)+' '+L('tonnellate','tonnes'),26,INK)
+    +Array.from({length:n},(_,j)=>torre(440+(j%10)*34,190+Math.floor(j/10)*76,j===n-1&&e<1?e:1)).join('')
+    +TX(600,66,e<1?L(`${nf(e*100)}% di una Torre Eiffel`,`${nf(e*100)}% of an Eiffel Tower`):L(`${nf(e)} Torri Eiffel`,`${nf(e)} Eiffel Towers`),24,'#fff')+(e>40?TX(600,92,L('qui ne vedi solo 40','only 40 shown here'),16,'#fff','middle',700):''),L('Il sacco sulla bilancia e le Torri Eiffel che pesano uguale','The sack on the scales and the Eiffel Towers that weigh the same')))};
+  scena(4);
+  a.msg(L('Scegli il regalo: tutti i bambini ricevono quello. La Torre Eiffel pesa 10.100 tonnellate. <b>Trova un regalo con cui il sacco pesa meno di una Torre Eiffel.</b>','Pick the gift: every child gets that one. The Eiffel Tower weighs 10,100 tonnes. <b>Find a gift that makes the sack lighter than one Eiffel Tower.</b>'));
+  a.ctl(`<div class="sce">${REG.map((r,i)=>`<button data-i="${i}" aria-pressed="${i===4}"><svg viewBox="-24 -24 48 48" aria-hidden="true">${icR[i]}</svg><span>${r[1]}<small>${r[2]}</small></span></button>`).join('')}</div>`);
+  $$('.sce button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;prov.add(i);$$('.sce button').forEach(x=>x.setAttribute('aria-pressed',x===b));scena(i);const m=BIMBI*REG[i][0];
+   if(i===0){SU.si();a.msg(L(`Sì! Con le figurine il sacco pesa <b>${nf(m/1000)} tonnellate</b>: metà Torre Eiffel. Ed è il regalo più piccolo che ci sia.`,`Yes! With stickers the sack weighs <b>${nf(m/1000)} tonnes</b>: half an Eiffel Tower. And that is the smallest gift there is.`));
+    $('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine)}
+   else{SU.giu();a.msg(L(`${REG[i][1]} per tutti: il sacco pesa <b>${grd(m/1000)} tonnellate</b>, come ${gr(m/F.eiffel)} Torri Eiffel.`,`${REG[i][1]} for everyone: the sack weighs <b>${gr(m/1000)} tonnes</b>, like ${gr(m/F.eiffel)} Eiffel Towers.`)+(prov.size>2?L(' Prova il regalo più leggero di tutti.',' Try the lightest gift of all.'):''))}})},
+ ver:()=>({big:L('2,4 milioni di tonnellate','2.4 million tonnes'),sub:L('con regali da un chilo','with one-kilo gifts'),
+  cmp:L('Pesa come 238 Torri Eiffel e occupa lo spazio di 8 Grandi Piramidi d’Egitto.','It weighs as much as 238 Eiffel Towers and fills the space of 8 Great Pyramids of Egypt.'),
+  reg:L('Massa: quanta materia c’è in una cosa. Tante cose leggere tutte insieme fanno una massa enorme. Massa totale = massa di un regalo × numero dei regali.','Mass: how much matter there is in a thing. Lots of light things together make a huge mass. Total mass = mass of one gift × number of gifts.'),
+  mis:L('Nessuna slitta regge 238 Torri Eiffel. Quella di Babbo sì?','No sleigh can hold 238 Eiffel Towers. Can Santa’s?')})},
+/* 4 ------------------------------------------------------------------ */
+{k:'renne',c:'#0f6b5a',tit:L('Le renne','The reindeer'),
+ storia:[
+  [()=>cielo('#0f6b5a')+G(560,320,1.6,slitta())+pers('renna',250,320,1.5),
+   L('Il sacco è sulla slitta. Ora servono le renne per tirarla.','The sack is on the sleigh. Now the reindeer have to pull it.')],
+  [()=>cielo('#0f6b5a')+pers('renna',300,320,2.2,0)+pers('tilde',600,310,1.6,0,'bob',1),
+   L('La renna Cometa sbuffa: «Una renna vera tira una slitta di circa 130 chili. Il sacco ne pesa 2,4 miliardi. Quante ne servono?»','Comet the reindeer snorts: “A real reindeer pulls a sleigh of about 130 kilos. The sack weighs 2.4 billion. How many of us does it take?”')]],
+ dom:{q:L('Quante renne servono per tirare il sacco?','How many reindeer does it take to pull the sack?'),
+  o:[L('Nove, come nelle storie','Nine, like in the stories'),L('Circa 18 milioni','About 18 million'),L('Mille miliardi','A trillion')],ok:1,
+  h:[L('Molte di più: nove renne tirano poco più di mille chili.','Far more: nine reindeer pull just over a thousand kilos.'),'',L('Di meno: 130 chili per renna, 2,4 miliardi di chili in tutto. Dividi!','Fewer: 130 kilos per reindeer, 2.4 billion kilos in all. Divide!')]},
+ gioco(a){
+  const need=F.renne(BIMBI*1);let n=9,via=false;
+  const scena=()=>{const f=n*F.trainoRenna,p=clamp(lg(f)/lg(BIMBI+120),0,1);let h;
+   if(n<4000)h=cielo('#0f6b5a')+G(650,330,1.3,slitta(),'id="sl"')+Array.from({length:Math.min(n,8)},(_,i)=>pers('renna',520-i*70,340,.55,n>=need?1:-1,'bob')).join('')
+    +(n>8?R(0,300,520-8*70+40,70,'#7f4b25',30)+TX(90,345,`+${nf(n-8)}`,26,'#fff'):'')
+   else{const fr=clamp(n*F.lunRenna/F.equatore,0,1);
+    h=R(0,0,800,450,'#0f6b5a')+STELLE.map(([x,y])=>C(x.toFixed(0),y.toFixed(0),1.5,'#fff')).join('')+C(400,225,150,'#2f6fd6')+P('M300 140C330 110 380 120 390 160C400 200 350 220 340 260C330 300 290 280 280 240C270 200 280 160 300 140Z','#63d471')
+     +`<ellipse cx="400" cy="225" rx="160" ry="34" fill="none" stroke="#ffffff40" stroke-width="10"/><ellipse cx="400" cy="225" rx="160" ry="34" fill="none" stroke="${BR}" stroke-width="12" stroke-dasharray="${(fr*1060).toFixed(0)} 2000" pathLength="1060"/>`
+     +TX(400,420,L(`fila di renne: ${lungh(n*F.lunRenna)}`,`reindeer line: ${lungh(n*F.lunRenna)}`),24,'#fff')}
+   a.sc(svg(h+R(20,20,370,64,'#00000050',18)+R(36,50,338,16,'#ffffff40',8)+R(36,50,338*p,16,p>=1?'#63d471':ORO,8)+TX(36,42,L(`${grd(n)} renne`,`${gr(n)} reindeer`),20,'#fff','start'),L('Le renne in fila davanti alla slitta','The reindeer lined up in front of the sleigh')))};
+  const prova=()=>{scena();
+   if(n>=need){if(via)return;via=true;SU.campanelli();a.msg(L(`Con ${grd(n)} renne la slitta finalmente si muove! Ne bastavano <b>${gr(need)}</b>. In fila, una dietro l’altra, sarebbero lunghe ${lungh(need*F.lunRenna)}: quasi il giro della Terra.`,`With ${gr(n)} reindeer the sleigh finally moves! <b>${gr(need)}</b> would have been enough. In single file they would be ${lungh(need*F.lunRenna)} long: almost round the Earth.`));
+    a.ctl(`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`);a.on('b9',a.fine)}
+   else{const g=$('#sl');if(g)g.classList.add('trema');SU.no();a.msg(L(`${grd(n)} renne tirano ${grd(n*F.trainoRenna)} chili. Il sacco ne pesa 2,4 miliardi: la slitta non si muove.`,`${gr(n)} reindeer pull ${gr(n*F.trainoRenna)} kilos. The sack weighs 2.4 billion: the sleigh won’t budge.`))}};
+  scena();a.msg(L('Babbo ha nove renne. Prova a partire, poi aggiungine finché la slitta si muove.','Santa has nine reindeer. Try to leave, then add more until the sleigh moves.'));
+  a.ctl(`<button class="btn" id="b0">${L('Tirate!','Pull!')}</button><button class="btn alt" id="b1">${L('+1 renna','+1 reindeer')}</button><button class="btn alt" id="b2">${L('× 10 renne','× 10 reindeer')}</button>`);
+  a.on('b0',prova,true);a.on('b1',()=>{n++;SU.tic();prova()},true);a.on('b2',()=>{n*=10;SU.su();prova()},true)},
+ ver:()=>({big:L('18 milioni di renne','18 million reindeer'),sub:L('per tirare il sacco','to pull the sack'),
+  cmp:L('Messe in fila sarebbero lunghe 37.000 km: quasi quanto il giro della Terra all’equatore, che è 40.000 km.','In single file they would stretch 37,000 km: almost the 40,000 km round the Earth at the equator.'),
+  reg:L('Forza: per muovere una cosa bisogna tirarla o spingerla. Più massa c’è, più forza serve. E ogni renna ha una forza sola.','Force: to move a thing you must pull or push it. The more mass, the more force it takes. And each reindeer has only so much.'),
+  mis:L('Nelle storie le renne di Babbo sono solo nove. Come fanno?','In the stories Santa has only nine reindeer. How do they do it?')})},
+/* 5 ------------------------------------------------------------------ */
+{k:'volo',c:'#2f8fd0',tit:L('Le renne volano?','Can reindeer fly?'),
+ storia:[
+  [()=>cielo('#2f8fd0',1,0)+pers('renna',400,320,2,-1)+G(620,120,1.6,P('M-30 6C-20-24 10-30 30-24C14-18 8-4 6 10C0 2-16 2-30 6Z','#fff')+C(-36,4,8,'#fff')),
+   L('Ancora un problema: per volare gli uccelli hanno le ali. Le renne no.','Another problem: birds have wings to fly. Reindeer don’t.')],
+  [()=>cielo('#2f8fd0',1,0)+pers('tilde',260,300,2.2)+G(560,240,1.2,`<g class="bob">${LN('M-80 0Q0-40 80 0',ORO,8)}${LN('M0 60V-10M-14 4L0-14L14 4','#fff',8)}${LN('M0-40V50M-14 36L0 54L14 36',RO,8)}</g>`),
+   L('Tilde spiega: «Per stare in aria, l’aria deve spingere verso l’alto quanto il peso tira verso il basso. Costruiamo delle ali!»','Tilde explains: “To stay up, the air must push upwards as hard as the weight pulls down. Let’s build some wings!”')]],
+ dom:{q:L('Quanto pesa l’uccello più pesante che riesce a volare?','How heavy is the heaviest bird that can fly?'),
+  o:[L('2 chili','2 kilos'),L('21 chili','21 kilos'),L('500 chili','500 kilos')],ok:1,
+  h:[L('Di più: un cigno ne pesa già più di 10.','More: a swan already weighs over 10.'),'',L('Di meno: nessun animale così pesante riesce a volare.','Less: no animal that heavy can fly.')]},
+ gioco(a){
+  const W=F.renna*F.g;let S2=.6,V=8,fatto=false;
+  const port=()=>.5*1.2*V*V*S2*1.2;
+  const scena=(y=0,ang=0)=>{const l=port(),k=clamp(l/W,0,2),w=clamp(Math.sqrt(S2)*55,14,200);
+   a.sc(svg(cielo('#2f8fd0',1,0)+`<g id="rn" transform="translate(360 ${310-y}) rotate(${ang})">`+`<g class="ali">${P(`M-10-4C-${w} -${w*1.1} -${w*.4} -${w*1.6} 20-10Z`,'#fff')}${P(`M10 0C${w*.6} -${w*1.2} ${w*1.2} -${w*1.4} 30-6Z`,'#e9f4ff')}</g>`+G(0,0,1.3,A.renna(l>=W?1:0))+`</g>`
+    +G(680,250,1,R(-60,-150,50,150,'#ffffff30',10)+R(10,-150,50,150,'#ffffff30',10)+R(-60,-Math.min(150,75*k),50,Math.min(150,75*k),l>=W?'#63d471':ORO,10)+R(10,-75,50,75,RO,10)+TX(-35,26,L('su','up'),18,'#fff','middle',700)+TX(35,26,L('giù','down'),18,'#fff','middle',700)),L('La renna con le ali e le spinte su e giù','The reindeer with wings and the up and down forces')))};
+  const testo=()=>{const l=port();$('#o1').value=nf(S2,1)+' m²';$('#o2').value=nf(V*3.6)+' km/h';
+   a.msg((l>=W?L('<b>Basta!</b> L’aria spinge su più del peso. Prova a saltare.','<b>Enough!</b> The air pushes up harder than the weight. Try jumping.'):L(`L’aria spinge su ${nf(l/F.g)} chili, la renna ne pesa 130. Servono ali più grandi o più velocità.`,`The air holds up ${nf(l/F.g)} kilos, the reindeer weighs 130. You need bigger wings or more speed.`))
+    +(V>22?L(' Attenzione: una renna corre al massimo a circa 80 km/h.',' Careful: a reindeer runs at most about 80 km/h.'):'')+(S2>=4?L(` Ali di ${nf(S2,1)} m²: un tavolo da ping pong è 4 m².`,` Wings of ${nf(S2,1)} m²: a ping pong table is 4 m².`):''))};
+  scena();
+  a.ctl(`<div class="reg"><label for="r1">${L('Grandezza delle ali','Wing size')} <output id="o1"></output></label><input id="r1" type="range" min="0.2" max="12" step="0.1" value="${S2}"></div>
+   <div class="reg"><label for="r2">${L('Velocità della rincorsa','Run-up speed')} <output id="o2"></output></label><input id="r2" type="range" min="1" max="25" step="1" value="${V}"></div>
+   <button class="btn" id="b0">${L('Salta!','Jump!')}</button>`);
+  $('#r1').oninput=e=>{S2=+e.target.value;scena();testo()};$('#r2').oninput=e=>{V=+e.target.value;scena();testo()};testo();
+  a.on('b0',()=>{const vola=port()>=W,t0=performance.now();SU[vola?'su':'giu']();
+   a.loop(t=>{const p=(t-t0)/1600;if(p>=1){scena(vola?140:0);fine(vola);return false}
+    const y=vola?p*140+Math.sin(p*20)*6:Math.max(0,Math.sin(p*Math.PI)*60*Math.min(1,port()/W+.3));$('#rn').setAttribute('transform',`translate(${360+(vola?p*80:0)} ${310-y}) rotate(${vola?-6:0})`)})},true);
+  function fine(v){if(!v){SU.no();a.msg(L('Pum! Un saltello e giù. Il peso vince sulla spinta dell’aria.','Thud! A little hop and down. The weight beats the push of the air.'));return}
+   SU.si();a.msg(L(`Vola! Ma con ali di <b>${nf(S2,1)} m²</b> e una rincorsa a ${nf(V*3.6)} km/h. E per sbattere ali così servirebbero muscoli enormi.`,`It flies! But with wings of <b>${nf(S2,1)} m²</b> and a run-up at ${nf(V*3.6)} km/h. And flapping wings like that would need huge muscles.`));
+   if(!fatto){fatto=true;$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine)}}},
+ ver:()=>({big:L('6 volte troppo pesante','6 times too heavy'),sub:L('rispetto al più grande uccello che vola','compared with the biggest flying bird'),
+  cmp:L('Una renna pesa 130 chili, l’otarda 21. Anche correndo a 80 km/h, a una renna servirebbero ali grandi quasi come un tavolo da ping pong, e muscoli per sbatterle.','A reindeer weighs 130 kilos, the great bustard 21. Even running at 80 km/h, a reindeer would need wings almost as big as a ping pong table, and the muscles to flap them.'),
+  reg:L('Gravità e portanza. La Terra tira tutto verso il basso. Le ali, muovendosi nell’aria, ricevono una spinta verso l’alto. Se un animale diventa due volte più grande, le ali crescono 4 volte ma il peso 8: per questo i giganti non volano.','Gravity and lift. The Earth pulls everything down. Wings moving through the air get pushed up. If an animal grows twice as big, its wings grow 4 times but its weight 8: that is why giants don’t fly.'),
+  mis:L('Le renne di Babbo volano senza ali. Come fanno?','Santa’s reindeer fly without wings. How do they do it?')})},
+/* 6 ------------------------------------------------------------------ */
+{k:'velocita',c:'#d9561f',tit:L('Quanto veloce?','How fast?'),
+ storia:[
+  [()=>cielo('#d9561f')+[0,1,2,3].map(i=>casa(110+i*190,340,1,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471'][i])).join('')+LN('M150 250H290M150 250l10-8M290 250l-10 8',`#fff`,4)+TX(220,236,'?',26,'#fff'),
+   L('Le case non sono attaccate: fra una e l’altra c’è strada da fare.','Homes aren’t stuck together: there is distance to travel between them.')],
+  [()=>cielo('#d9561f')+pers('tilde',260,300,2.2)+G(560,280,1.4,R(-80,-10,160,22,ORO,6)+Array.from({length:9},(_,i)=>R(-76+i*19,-10,3,i%2?10:16,INK)).join('')),
+   L('Tilde srotola il metro: «In città le case sono vicine, in campagna lontane. Diciamo in media 100 metri. E per ogni casa abbiamo 0,0001 secondi.»','Tilde unrolls her tape: “In cities homes are close, in the countryside far apart. Let’s say 100 metres on average. And we have 0.0001 seconds per home.”')]],
+ dom:{q:L('Quanto deve andare veloce Babbo?','How fast must Santa go?'),
+  o:[L('Come un aereo, 900 km/h','Like a plane, 900 km/h'),L('Come un razzo, 40.000 km/h','Like a rocket, 40,000 km/h'),L('1.000 km al secondo','1,000 km a second')],ok:2,
+  h:[L('Molto di più: in un decimillesimo di secondo un aereo fa 2 centimetri e mezzo.','Far more: in a ten-thousandth of a second a plane moves two and a half centimetres.'),L('Di più ancora: un razzo in quel tempo fa un metro.','Even more: a rocket covers one metre in that time.'),'']},
+ gioco(a){
+  let d=100,lanci=0,ok=false,x0=0,last=0;
+  const MK=[[20,L('bici','bike')],[130,L('auto','car')],[1235,L('suono','sound')],[40000,L('razzo','rocket')],[259200,L('stella cadente','meteor')]];
+  const px=kmh=>60+(lg(kmh)-1)/7*680;
+  const scena=()=>{const v=F.v(d),kmh=v*3.6,cal=clamp(v/F.meteoraMax,0,1);
+   a.sc(svg(cielo('#d9561f',0)+`<g id="cs">${Array.from({length:12},(_,i)=>casa(i*150,330,.8,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471'][i%4],0,0)).join('')}</g>`+R(0,360,800,90,'#fff')
+    +`<g id="bm"></g>`+G(400,150,1,`<g class="bob">${C(0,0,70,'#fff4c8',`opacity="${(cal*.7).toFixed(2)}"`)}${C(0,0,46,'#ffcb2e',`opacity="${(cal*.6).toFixed(2)}"`)}${slitta()}</g>`)
+    +R(40,22,720,62,'#00000050',18)+LN(`M60 64H740`,'#ffffff60',6)+MK.map(([k,t])=>LN(`M${px(k)} 56V72`,'#fff',3)+TX(px(k),50,t,13,'#fff','middle',700)).join('')
+    +C(px(kmh).toFixed(0),64,11,RO,'stroke="#fff" stroke-width="3"'),L('La slitta sopra i tetti e la scala delle velocità','The sleigh above the roofs and the speed scale')))};
+  const testo=()=>{const v=F.v(d);$('#o1').value=lungh(d);
+   a.msg(L(`Case a ${lungh(d)}: Babbo va a <b>${grd(v/1000)} km al secondo</b>, cioè ${grd(v*3.6)} km/h. È ${gr(v/F.suono)} volte la velocità del suono.`,`Homes ${lungh(d)} apart: Santa goes at <b>${gr(v/1000)} km a second</b>, that is ${gr(v*3.6)} km/h. That’s ${gr(v/F.suono)} times the speed of sound.`)
+    +(v>F.meteoraMax?L(' Più veloce delle stelle cadenti, che bruciano nell’aria!',' Faster than shooting stars, which burn up in the air!'):''))};
+  scena();
+  a.ctl(`<div class="reg"><label for="r1">${L('Distanza fra una casa e l’altra','Distance between homes')} <output id="o1"></output></label><input id="r1" type="range" min="0" max="1000" step="1" value="${Math.round(lg(100)/lg(500)*1000)}"></div><button class="btn" id="b0">${L('Parti!','Go!')}</button>`);
+  $('#r1').oninput=e=>{d=Math.pow(500,e.target.value/1000);scena();testo()};testo();
+  a.loop((t)=>{const dt=Math.min(.05,(t-(last||t))/1000);last=t;x0=(x0-dt*clamp(lg(F.v(d))*120,60,900))%300;const g=$('#cs');if(g)g.setAttribute('transform',`translate(${x0} 0)`)});
+  a.on('b0',()=>{lanci++;SU.boom();const g=$('#bm');g.innerHTML=`<circle cx="400" cy="150" r="20" fill="none" stroke="#fff" stroke-width="10"><animate attributeName="r" from="20" to="600" dur="1.1s" fill="freeze"/><animate attributeName="stroke-opacity" from="1" to="0" dur="1.1s" fill="freeze"/></circle>`;
+   setTimeout(()=>{const c=$('#cs');if(c)c.innerHTML=Array.from({length:12},(_,i)=>casa(i*150,330,.8,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471'][i%4],1,1)).join('')},120);
+   a.msg(L(`<b>BOOM!</b> Oltre 343 metri al secondo si rompe il muro del suono: il boom sveglia tutti i bambini. ${d>3?'Prova ad avvicinare le case: riesci a non svegliarli?':'Anche con le case attaccate, Babbo va '+gr(F.v(d)/F.suono)+' volte più veloce del suono.'}`,`<b>BOOM!</b> Past 343 metres a second you break the sound barrier: the boom wakes every child. ${d>3?'Try moving the homes closer: can you keep them asleep?':'Even with the homes touching, Santa goes '+gr(F.v(d)/F.suono)+' times faster than sound.'}`));
+   if((d<=3||lanci>=3)&&!ok){ok=true;$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine)}},true)},
+ ver:()=>({big:L('1.000 km al secondo','1,000 km a second'),sub:L('cioè 3,6 milioni di km/h','that is 3.6 million km/h'),
+  cmp:L('3.000 volte più veloce del suono, 14 volte più delle stelle cadenti più veloci. L’aria che sfrega lo scalderebbe più di tutta la luce del Sole che arriva sulla Terra.','3,000 times faster than sound, 14 times faster than the fastest shooting stars. The rubbing air would heat him more than all the sunlight reaching the Earth.'),
+  reg:L('Velocità = strada ÷ tempo. Oltre 343 metri al secondo si supera il muro del suono e si sente un boom. E l’aria che sfrega scalda: per questo le stelle cadenti bruciano.','Speed = distance ÷ time. Past 343 metres a second you break the sound barrier and there is a boom. And rubbing air heats things up: that is why shooting stars burn.'),
+  mis:L('Nessuno ha mai sentito un boom la notte di Natale. Strano, no?','Nobody has ever heard a boom on Christmas night. Strange, isn’t it?')})},
+/* 7 ------------------------------------------------------------------ */
+{k:'frenate',c:'#4a2a9e',tit:L('Le frenate','The braking'),
+ storia:[
+  [()=>cielo('#4a2a9e')+casa(560,330,1.6,'#4cc4f0')+G(220,180,1,slitta())+LN('M80 180H130M60 200H120',ORO,6),
+   L('A ogni casa Babbo deve fermarsi sul tetto, scendere, lasciare il regalo e ripartire. Un miliardo di volte.','At every home Santa must stop on the roof, go down, leave the gift and set off again. A billion times.')],
+  [()=>cielo('#4a2a9e')+pers('renna',300,320,2.1,2)+pers('babbo',580,300,1.6,0),
+   L('Cometa guarda il tachimetro: «Andiamo a 1.000 km al secondo. Chi frena?»','Comet looks at the speedometer: “We are doing 1,000 km a second. Who’s braking?”')]],
+ dom:{q:L('Se a 1.000 km al secondo frena come un’auto, dove si ferma?','If at 1,000 km a second he brakes like a car, where does he stop?'),
+  o:[L('Sul tetto giusto','On the right roof'),L('Nella casa accanto','At the house next door'),L('Dopo 52 milioni di km','After 52 million km')],ok:2,
+  h:[L('Molto più in là: più vai veloce, più strada serve per fermarsi.','Much further: the faster you go, the more distance it takes to stop.'),L('Molto, molto più in là.','Much, much further.'),'']},
+ gioco(a){
+  const v=V100,prov=new Set(),SOLE=F.solTerra,LUNA=384400e3;
+  const sc0=()=>a.sc(svg(cielo('#4a2a9e')+casa(560,330,1.6,'#4cc4f0')+`<g id="sl" transform="translate(120 190)">${slitta()}${G(-4,-40,.55,A.babbo(1),'id="bb"')}</g>`+`<g id="rg"></g>`,L('La slitta che arriva sulla casa','The sleigh arriving at the house')));
+  sc0();
+  a.msg(L('Scegli come frenare. Babbo va a 1.000 km al secondo e deve fermarsi sopra il camino.','Choose how to brake. Santa is doing 1,000 km a second and must stop above the chimney.'));
+  a.ctl(`<div class="sce"><button data-g="1">${L('Come un’auto','Like a car')}<small>1 g</small></button><button data-g="9">${L('Come un pilota di caccia','Like a fighter pilot')}<small>9 g</small></button><button data-g="0">${L('Quanto serve a Babbo','As much as Santa needs')}<small>?</small></button></div>`);
+  const lontano=(s,txt)=>{const f=clamp(s/SOLE,0,1);
+   a.sc(svg(R(0,0,800,450,'#0d1438')+STELLE.map(([x,y])=>C(x.toFixed(0),y.toFixed(0),1.5,'#fff')).join('')+LN('M60 260H740','#ffffff50',4)+C(60,260,16,'#2f6fd6')+C(60+680*LUNA/SOLE,260,5,'#ddd')+C(740,260,40,ORO)
+    +TX(60,310,L('Terra','Earth'),18,'#fff','middle',700)+TX(740,330,L('Sole','Sun'),18,'#fff','middle',700)+G((60+680*f).toFixed(0),220,.45,`<g class="bob">${slitta()}</g>`)+TX(400,120,txt,30,ORO),L('La strada fino al Sole e dove si ferma Babbo','The way to the Sun and where Santa stops')))};
+  $$('.sce button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;prov.add(g);$$('.sce button').forEach(x=>x.setAttribute('aria-pressed',x===b));SU.frenata();
+   if(g){const s=v*v/(2*g*F.g);sc0();const t0=performance.now();
+    a.loop(t=>{const p=(t-t0)/700;$('#sl').setAttribute('transform',`translate(${120+p*900} 190)`);if(p>=1){lontano(s,grd(s/1000)+' km');
+     a.msg(g===1?L(`Frenando come un’auto si ferma dopo <b>${grd(s/1000)} km</b>: un terzo della strada fino al Sole!`,`Braking like a car he stops after <b>${gr(s/1000)} km</b>: a third of the way to the Sun!`)
+      :L(`Anche frenando come un pilota di caccia, che regge 9 g con la tuta speciale, si ferma dopo <b>${grd(s/1000)} km</b>: ${nf(s/LUNA)} volte la strada fino alla Luna.`,`Even braking like a fighter pilot, who can take 9 g in a special suit, he stops after <b>${gr(s/1000)} km</b>: ${nf(s/LUNA)} times the way to the Moon.`));fine();return false}})}
+   else{const gg=v*v/(2*50)/F.g;sc0();const t0=performance.now();
+    a.loop(t=>{const p=Math.min(1,(t-t0)/400);$('#sl').setAttribute('transform',`translate(${120+p*360} 190)`);if(p>=1){SU.splat();
+     $('#bb').setAttribute('transform','translate(-4 -14) scale(.95 .18)');$('#rg').innerHTML=[0,1,2,3,4].map(i=>G(520,170,1,`<g>${R(-10,-10,20,20,['#ff7ab8','#ffcb2e','#63d471','#4cc4f0','#fff'][i],3)}<animateTransform attributeName="transform" type="translate" from="0 0" to="${500+i*60} ${-80+i*40}" dur="${.7+i*.1}s" fill="freeze"/></g>`)).join('');
+     a.msg(L(`Si ferma sul tetto, ma con una frenata di <b>${grd(gg)} g</b>: Babbo diventa una frittella. E i regali, per inerzia, continuano dritti!`,`He stops on the roof, but with a braking of <b>${gr(gg)} g</b>: Santa turns into a pancake. And the gifts, by inertia, carry straight on!`));fine();return false}})}});
+  function fine(){if(prov.has(0)&&prov.size>=2&&!$('#b9')){$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine)}
+   else if(!prov.has(0))a.msg($('#msg').innerHTML+L(' Prova ora la frenata che serve a Babbo.',' Now try the braking Santa needs.'))
+   else if(prov.size<2)a.msg($('#msg').innerHTML+L(' Prova anche una frenata normale.',' Try a normal braking too.'))}},
+ ver:()=>({big:L('1 miliardo di g','1 billion g'),sub:L('per fermarsi sul tetto','to stop on the roof'),
+  cmp:L('Un pilota di caccia, con la tuta speciale, regge circa 9 g; tante persone svengono già a 5. E i regali continuerebbero dritti attraverso la casa.','A fighter pilot in a special suit can take about 9 g; many people pass out at 5. And the gifts would carry straight on through the house.'),
+  reg:L('Inerzia: una cosa che si muove vuole continuare a muoversi, finché una forza non la ferma. Per fermarsi in poco spazio serve una forza enorme. È per questo che in auto si mette la cintura.','Inertia: a moving thing wants to keep moving until a force stops it. Stopping in a short distance takes a huge force. That is why we wear seat belts in cars.'),
+  mis:L('Babbo frena più di un miliardo di volte in una notte e il giorno dopo sta benissimo. Come fa?','Santa brakes over a billion times in a night and is perfectly fine the next day. How does he do it?')})},
+/* 8 ------------------------------------------------------------------ */
+{k:'luce',c:'#ffcb2e',chiaro:1,tit:L('La velocità della luce','The speed of light'),
+ storia:[
+  [()=>R(0,0,800,450,'#ffcb2e')+pers('tilde',240,300,2.2)+G(560,200,2,P('M6-30L-16 4H0L-8 30L18-6H2Z','#fff')),
+   L('Tilde ha un’idea: «E se Babbo andasse ancora più veloce? Veloce come la luce!»','Tilde has an idea: “What if Santa went even faster? As fast as light!”')],
+  [()=>R(0,0,800,450,'#ffcb2e')+C(400,225,120,'#2f6fd6')+`<ellipse cx="400" cy="225" rx="170" ry="60" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="20 14"/>`+TX(400,420,L('7 giri e mezzo in un secondo','7 and a half laps in one second'),28,INK),
+   L('La luce è la cosa più veloce dell’universo: 300.000 km al secondo. In un secondo fa il giro della Terra sette volte e mezza.','Light is the fastest thing in the universe: 300,000 km a second. In one second it goes round the Earth seven and a half times.')]],
+ dom:{q:L('Se Babbo si ferma un secondo in ogni casa, quanto ci mette, anche volando veloce come la luce?','If Santa stops one second in every home, how long does it take him, even flying as fast as light?'),
+  o:[L('33 ore','33 hours'),L('Una settimana','A week'),L('38 anni','38 years')],ok:2,
+  h:[L('Di più: un secondo per 1,2 miliardi di case fa 1,2 miliardi di secondi.','More: one second for 1.2 billion homes makes 1.2 billion seconds.'),L('Di più: un miliardo di secondi sono più di 30 anni.','More: a billion seconds is over 30 years.'),'']},
+ gioco(a){
+  let x=20,fase=1,ra=0,tiene=false,ok=false,last=0;
+  const dial=p=>{const an=Math.PI*(1-clamp(p,0,1.12)),cx=400,cy=330;return P('M140 330A260 260 0 0 1 660 330','none',`stroke="#fff" stroke-width="36"`)+P('M612 180A260 260 0 0 1 660 330','none',`stroke="${RO}" stroke-width="36"`)
+   +[[0,'1 km/s'],[1/3,'1.000 km/s'],[2/3,'10.000'],[1,L('luce','light')]].map(([q,t])=>{const b=Math.PI*(1-q);return TX((cx+Math.cos(b)*310).toFixed(0),(cy-Math.sin(b)*300).toFixed(0),t,16,INK,'middle',700)}).join('')
+   +LN(`M${cx} ${cy}L${(cx+Math.cos(an)*230).toFixed(0)} ${(cy-Math.sin(an)*230).toFixed(0)}`,INK,10)+C(cx,cy,20,INK)};
+  const sosta=()=>Math.pow(10,-6+x/100*6);
+  const s1=()=>{const s=sosta(),lib=F.tCasa-s,v=lib>0?100/lib:Infinity,p=v===Infinity?1.12:clamp((lg(v/1000))/lg(F.c/1000),0,1.12);
+   a.sc(svg(R(0,0,800,450,'#ffcb2e')+dial(p)+(v>F.c?G(400,250,1,`<g transform="rotate(-8)">${R(-150,-34,300,68,RO,12)}${TX(0,14,L('VIETATO!','FORBIDDEN!'),40,'#fff')}</g>`):'')+pers('babbo',90,380,.9,v>F.c?-1:1),L('Il tachimetro che arriva alla velocità della luce','The speedometer reaching the speed of light')));
+   $('#o1').value=s>=.01?nf(s,2)+' s':s>=1e-3?nf(s*1e3,1)+' '+L('millesimi di s','thousandths of a s'):nf(s*1e6,0)+' '+L('milionesimi di s','millionths of a s');
+   a.msg(lib<=0?L(`Nemmeno con velocità infinita: solo le soste durano <b>${anni(CASE*s)}</b>.`,`Not even at infinite speed: the stops alone take <b>${anni(CASE*s)}</b>.`)
+    :v>F.c?L(`Servirebbero <b>${grd(v/1000)} km al secondo</b>: più veloce della luce. La fisica dice di no!`,`It would take <b>${gr(v/1000)} km a second</b>: faster than light. Physics says no!`)
+    :L(`Servono <b>${grd(v/1000)} km al secondo</b>, cioè ${nf(v/F.c*100,v/F.c<.01?2:0)}% della velocità della luce.`,`It needs <b>${gr(v/1000)} km a second</b>, that is ${nf(v/F.c*100,v/F.c<.01?2:0)}% of the speed of light.`));
+   if(v>F.c&&!$('#b1')){$('#ctl').insertAdjacentHTML('beforeend',`<button class="btn" id="b1">${L('Spingi la slitta verso la luce','Push the sleigh towards light')}</button>`);a.on('b1',fase2)}};
+  const inp=e=>{x=+e.target.value;s1()};
+  a.ctl(`<div class="reg"><label for="r1">${L('Quanto si ferma in ogni casa','How long he stops in each home')} <output id="o1"></output></label><input id="r1" type="range" min="0" max="100" step="1" value="${x}"></div>`);
+  $('#r1').oninput=inp;s1();
+  function fase2(){fase=2;ra=0;
+   a.ctl(`<button class="btn" id="b2">${L('Tieni premuto: spingi!','Hold down: push!')}</button>`);const b=$('#b2');
+   const giu=e=>{e.preventDefault();tiene=true;b.classList.add('giu')},su=()=>{tiene=false;b.classList.remove('giu')};
+   b.onpointerdown=giu;b.onpointerup=b.onpointerleave=b.onpointercancel=su;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter')giu(e)};b.onkeyup=su;
+   a.msg(L('Tieni premuto il tasto: le renne spingono sempre con la stessa forza. Arriverai alla luce?','Hold the button: the reindeer always push with the same force. Will you reach light?'));
+   a.loop(t=>{const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(tiene)ra+=dt*.7;const b2=Math.tanh(ra),g=Math.cosh(ra);
+    const cif=b2<.999?nf(b2*100,1):(b2*100).toFixed(Math.min(8,2+Math.floor(-lg(1-b2))));
+    a.sc(svg(R(0,0,800,450,'#ffcb2e')+R(40,250,720,16,'#fff',8)+R(40,250,720*b2,16,RO,8)+C(760,258,26,'#fff')+TX(760,316,L('luce','light'),18,INK,'middle',700)
+     +G(40+680*b2,200,.5+.06*Math.min(g,40)**.5,`<g class="bob">${slitta()}</g>`)+TX(400,90,cif+'%',54,INK)+TX(400,130,L('della velocità della luce','of the speed of light'),20,INK,'middle',700)
+     +TX(400,380,L(`difficile da spingere: × ${nf(g,g<10?1:0)}`,`hard to push: × ${nf(g,g<10?1:0)}`),30,RO2),L('La slitta che si avvicina alla luce','The sleigh approaching light')));
+    if(g>20&&!ok){ok=true;SU.si();a.msg(L(`Sei al ${cif}%, ma più ti avvicini più la slitta è difficile da spingere: ora ${nf(g)} volte. Non arriverai mai: servirebbe un’energia infinita. E il tempo di Babbo scorre ${nf(g)} volte più piano!`,`You are at ${cif}%, but the closer you get, the harder the sleigh is to push: now ${nf(g)} times. You will never get there: it would take infinite energy. And Santa’s time runs ${nf(g)} times slower!`));
+     $('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine)}})}
+  a.msg(L('Sposta il cursore: quanto tempo si ferma Babbo in ogni casa? Guarda che velocità serve.','Move the slider: how long does Santa stop in each home? See what speed it takes.'))},
+ ver:()=>({big:L('300.000 km al secondo','300,000 km a second'),sub:L('il limite che niente può superare','the limit nothing can beat'),
+  cmp:L('Con un secondo in ogni casa servirebbero 38 anni, anche volando come la luce. Per restare in una notte, Babbo deve fermarsi meno di un decimillesimo di secondo.','With one second in each home it would take 38 years, even flying as fast as light. To fit in one night, Santa must stop less than a ten-thousandth of a second.'),
+  reg:L('Niente che ha massa raggiunge la luce. Più ti avvicini, più sei difficile da spingere, come se pesassi sempre di più: per arrivarci servirebbe un’energia infinita. Lo ha scoperto Albert Einstein nel 1905.','Nothing with mass reaches the speed of light. The closer you get, the harder you are to push, as if you weighed more and more: getting there would take infinite energy. Albert Einstein found this out in 1905.'),
+  mis:L('Babbo lascia i regali, a volte beve anche il latte, e ce la fa lo stesso. Come fa?','Santa leaves the gifts, sometimes even drinks the milk, and still makes it. How does he do it?')})},
+/* 9 ------------------------------------------------------------------ */
+{k:'camino',c:'#8c3b2e',tit:L('Il camino','The chimney'),
+ storia:[
+  [()=>cielo('#8c3b2e')+casa(400,340,2.4,'#ffcb2e')+pers('babbo',438,130,.8),
+   L('Arrivato sul tetto, Babbo entra dal camino.','On the roof, Santa goes down the chimney.')],
+  [()=>cielo('#8c3b2e')+pers('tilde',240,300,2.2,0)+G(560,300,1.6,R(-26,-110,52,140,'#c2463e',4)+R(-10,-110,20,140,'#2a1d3a')+LN('M-10-124H10M-10-130V-118M10-130V-118',`#fff`,3)+TX(0,-140,'20 cm',18,'#fff','middle',700)),
+   L('Tilde misura: «Dentro, il camino è largo circa 20 centimetri. E la pancia di Babbo?» E poi: tante case un camino non ce l’hanno proprio.','Tilde measures: “Inside, a chimney is about 20 centimetres wide. And Santa’s tummy?” Besides, lots of homes don’t have a chimney at all.')]],
+ dom:{q:L('Babbo è largo 50 cm, il camino 20 cm. Che cosa succede se lo spingi dentro?','Santa is 50 cm wide, the chimney 20 cm. What happens if you push him in?'),
+  o:[L('Si schiaccia e passa','He squashes and gets through'),L('Resta incastrato','He gets stuck'),L('Il camino si allarga','The chimney gets wider')],ok:1,
+  h:[L('No: il corpo è fatto quasi tutto d’acqua, e l’acqua non si schiaccia.','No: the body is mostly water, and water can’t be squashed.'),'',L('No: i mattoni sono molto più duri di Babbo.','No: bricks are much harder than Santa.')]},
+ gioco(a){
+  const fatti=new Set();
+  const scena=(y=0,sx=1,sy=1,extra='')=>a.sc(svg(cielo('#8c3b2e',0)+P('M0 260L400 160L800 260V450H0Z','#7a3b55')+P('M0 256L400 156L800 256V266L400 168L0 266Z','#fff')
+   +R(340,120,120,330,'#c2463e')+R(332,110,136,20,'#fff',8)+R(380,130,40,320,'#2a1d3a')+`<g id="bb" transform="translate(400 ${30+y}) scale(${.9*sx} ${.9*sy})">${A.babbo(sy>1.5?2:y>0?-1:1)}</g>`+R(340,130,40,320,'#c2463e')+R(420,130,40,320,'#c2463e')
+   +LN('M380 104H420M380 98V110M420 98V110','#fff',3)+TX(400,92,'20 cm',16,'#fff','middle',700)+extra,L('Babbo sopra il camino','Santa above the chimney')));
+  scena();
+  a.msg(L('Prova tutto: spingi Babbo, stringilo come un tubetto di dentifricio, poi fallo risalire.','Try everything: push Santa, squeeze him like a toothpaste tube, then make him climb back up.'));
+  a.ctl(`<button class="btn" id="b0">${L('Spingi giù','Push down')}</button><button class="btn" id="b1">${L('Stringilo','Squeeze him')}</button><button class="btn alt" id="b2">${L('Risali','Climb back up')}</button>`);
+  const pronto=()=>{if(fatti.size>=3&&!$('#b9')){$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine)}};
+  a.on('b0',()=>{fatti.add(0);scena(30);SU.no();$('#bb').classList.add('trema');a.msg(L('Incastrato! La pancia è larga 50 cm, il buco 20. Babbo non passa.','Stuck! The tummy is 50 cm wide, the hole 20. Santa won’t fit.'));pronto()},true);
+  a.on('b1',()=>{fatti.add(1);SU.giu();const t0=performance.now();a.loop(t=>{const p=Math.min(1,(t-t0)/1200),sx=1-.6*p,sy=1+5.25*p;scena(30+p*40,sx,sy,p>=1?LN('M500 70V440','#fff',3)+TX(520,260,'10,6 m',22,'#fff','start'):'');
+   if(p>=1){a.msg(L('Il corpo è fatto quasi tutto d’acqua, e l’acqua non si schiaccia: se diventa stretto 20 cm, Babbo si allunga fino a <b>10 metri</b>, come una casa di tre piani!','The body is mostly water, and water can’t be squashed: if he becomes 20 cm thin, Santa stretches to <b>10 metres</b>, as tall as a three-storey house!'));pronto();return false}})},true);
+  a.on('b2',()=>{fatti.add(2);SU.su();const W=F.salita(F.babbo,10),P2=W/(F.tCasa/2);scena(-10);
+   a.msg(L(`Per risalire 10 metri servono ${nf(W)} joule di energia. Ma Babbo ha solo mezzo decimillesimo di secondo: gli servirebbe una potenza di <b>${grd(P2)} watt</b>, come ${gr(P2/400)} ciclisti che pedalano al massimo.`,`Climbing 10 metres takes ${nf(W)} joules of energy. But Santa has only half a ten-thousandth of a second: he would need a power of <b>${gr(P2)} watts</b>, like ${gr(P2/400)} cyclists pedalling flat out.`));pronto()})},
+ ver:()=>({big:L('10 metri','10 metres'),sub:L('quanto diventerebbe alto Babbo per passare','how tall Santa would get to fit through'),
+  cmp:L('E per risalire un miliardo di camini in una notte gli servirebbe la potenza di una centrale elettrica: 240 milioni di watt.','And to climb back up a billion chimneys in a night he would need the power of a power station: 240 million watts.'),
+  reg:L('Volume: lo spazio che occupa una cosa. L’acqua non si schiaccia: se stringi un corpo da una parte, si allunga dall’altra. E salire costa energia: più sei pesante e più sali in alto, più ne serve.','Volume: the space a thing takes up. Water can’t be squashed: squeeze a body on one side and it stretches on the other. And going up costs energy: the heavier you are and the higher you climb, the more it takes.'),
+  mis:L('Babbo passa dal camino e non si sporca nemmeno la barba. Come fa?','Santa comes down the chimney without even getting his beard dirty. How does he do it?')})},
+/* 10 ----------------------------------------------------------------- */
+{k:'biscotti',c:'#e0558f',tit:L('Latte e biscotti','Milk and cookies'),
+ storia:[
+  [()=>cielo('#e0558f',0)+R(180,300,440,20,'#7a3b55',6)+R(200,320,16,130,'#7a3b55')+R(584,320,16,130,'#7a3b55')+R(300,230,44,70,'#fff',6)+R(304,250,36,46,'#e9f4ff',4)+E(470,296,70,10,'#fff')+[0,1,2].map(i=>C(440+i*30,282-(i%2)*8,18,'#d9944a')).join(''),
+   L('In tante case c’è un regalo anche per Babbo: un bicchiere di latte e un biscotto.','In many homes there is a gift for Santa too: a glass of milk and a cookie.')],
+  [()=>cielo('#e0558f',0)+pers('renna',300,320,2.1)+pers('babbo',580,300,1.6),
+   L('Cometa è contenta: «Il cibo è energia! Con tutti quei biscotti avremo energia per il viaggio?»','Comet is pleased: “Food is energy! With all those cookies, will we have enough energy for the trip?”')]],
+ dom:{q:L('Con un biscotto e un bicchiere di latte per casa, per quanto tempo potrebbe mangiare una persona?','With one cookie and one glass of milk per home, how long could a person eat?'),
+  o:[L('Una settimana','A week'),L('Un anno','A year'),L('197.000 anni','197,000 years')],ok:2,
+  h:[L('Di più: sono 1,2 miliardi di merende!','More: that’s 1.2 billion snacks!'),L('Molto di più: una persona mangia circa 2.500 calorie al giorno, una merenda ne ha 150.','Far more: a person eats about 2,500 calories a day, a snack has 150.'),'']},
+ gioco(a){
+  const merenda=150*F.kcal,serve1=F.cinetica(F.babbo,V100)*CASE;let k=1,dop=false,ok=false;
+  const OP=[[1,L('1 merenda','1 snack')],[1000,L('1.000 merende','1,000 snacks')],[1e6,L('1 milione','1 million')],[1e8,L('100 milioni','100 million')]];
+  const bar=(x,v,c,t)=>{const h=clamp((lg(v)-10)/14*300,6,300);return R(x,370-h,90,h,c,12)+TX(x+45,400,t,18,'#fff','middle',700)};
+  const scena=()=>{const ha=merenda*CASE*k,serve=serve1*(dop?4:1);
+   a.sc(svg(cielo('#e0558f',0)+R(0,370,800,80,'#7a3b55')+`<g id="bb">${pers('babbo',190,290,1.6,ha>=serve?1:0)}</g>`+R(270,250,40,60,'#fff',6)+[0,1,2].map(i=>C(150+i*30,360,14,'#d9944a')).join('')
+    +bar(470,ha,'#63d471',L('biscotti','cookies'))+bar(620,serve,RO,L('viaggio','journey'))+LN('M450 70V370',`#ffffff60`,3)+TX(440,82,L('energia','energy'),16,'#fff','end',700),L('Babbo mangia e le due colonne dell’energia','Santa eats and the two energy columns')))};
+  const testo=()=>{const ha=merenda*CASE*k,serve=serve1*(dop?4:1);
+   a.msg((ha>=serve?L(`<b>Ce la fa!</b> Ma servono ${OP.find(o=>o[0]===k)[1]} di merende in ogni casa.`,`<b>Enough!</b> But it takes ${OP.find(o=>o[0]===k)[1]} snacks in every home.`):L(`Con ${OP.find(o=>o[0]===k)[1].toLowerCase()} per casa, i biscotti danno solo <b>una parte su ${gr(serve/ha)}</b> dell’energia che serve per far partire e fermare Babbo a ogni casa.`,`With ${OP.find(o=>o[0]===k)[1].toLowerCase()} per home, the cookies give only <b>one part in ${gr(serve/ha)}</b> of the energy needed to start and stop Santa at each home.`))
+    +(dop?L(' Velocità doppia: l’energia diventa 4 volte!',' Double speed: the energy becomes 4 times bigger!'):''));
+   if(ha>=serve&&!ok){ok=true;SU.si();$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine)}};
+  scena();a.msg(L(`Per prima cosa il latte: un bicchiere per casa fa 240 milioni di litri, ${nf(CASE*.2/2.5e6)} piscine olimpioniche! Ora scegli quante merende trova Babbo in ogni casa.`,`First the milk: one glass per home makes 240 million litres, ${nf(CASE*.2/2.5e6)} Olympic swimming pools! Now choose how many snacks Santa finds in each home.`));
+  a.ctl(`<div class="sce">${OP.map(([v,t],i)=>`<button data-k="${v}" aria-pressed="${i===0}">${t}<small>${L('per casa','per home')}</small></button>`).join('')}</div><button class="btn alt" id="b0" aria-pressed="false">${L('Velocità doppia','Double speed')}</button>`);
+  $$('.sce button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;$$('.sce button').forEach(x=>x.setAttribute('aria-pressed',x===b));SU.morso();scena();$('#bb').classList.add('salta');testo()});
+  a.on('b0',()=>{dop=!dop;$('#b0').setAttribute('aria-pressed',dop);SU[dop?'su':'giu']();scena();testo()})},
+ ver:()=>({big:L('100 milioni','100 million'),sub:L('di merende in ogni casa, solo per muovere Babbo','snacks in every home, just to move Santa'),
+  cmp:L('L’energia del viaggio è quella che tutta l’umanità usa in 118 anni. E il latte, intanto, riempirebbe 96 piscine olimpioniche.','The energy of the journey is what all of humanity uses in 118 years. Meanwhile the milk would fill 96 Olympic swimming pools.'),
+  reg:L('Energia: serve per muoversi, scaldarsi, vivere. Il cibo la contiene e si misura in calorie. L’energia del movimento cresce col quadrato della velocità: se vai al doppio, ne serve 4 volte tanta.','Energy: you need it to move, keep warm, live. Food contains it, measured in calories. The energy of motion grows with the square of speed: go twice as fast and it takes 4 times as much.'),
+  mis:L('Eppure Babbo Natale non resta mai senza forze. Come fa?','Yet Santa never runs out of strength. How does he do it?')})}
+];
+
+/* ---------- giro del gioco: casa, tappa (storia, domanda, prova, verdetto), pagella ---------- */
+let LOOPS=[],TIMER=[],cur=-1,prove=0;
+const stop=()=>{LOOPS.forEach(l=>l.on=false);LOOPS=[];TIMER.forEach(clearTimeout);TIMER=[];const s=$('#sc');if(s)s.onpointerdown=null;if(window.speechSynthesis)speechSynthesis.cancel()};
+const api={
+ sc:h=>{$('#sc').innerHTML=h},
+ msg:t=>{$('#msg').innerHTML=t;leggi(t)},
+ ctl:h=>{$('#ctl').innerHTML=h;return $('#ctl')},
+ on:(id,fn)=>{const e=$('#'+id);if(e)e.onclick=fn},
+ loop:fn=>{const l={on:true};LOOPS.push(l);const f=t=>{if(!l.on)return;let r;try{r=fn(t)}catch(e){r=false}/* la scena è cambiata sotto l'animazione */if(r===false){l.on=false;return}requestAnimationFrame(f)};requestAnimationFrame(f)},
+ dopo:(ms,fn)=>TIMER.push(setTimeout(fn,ms)),
+ fine:()=>verdetto()};
+const GRADI=[[0,L('Apprendista elfo','Apprentice elf')],[6,L('Elfo dei conti','Counting elf')],[15,L('Ingegnere del Polo','North Pole engineer')],[23,L('Scienziato delle renne','Reindeer scientist')],[30,L('Fisico di Babbo Natale','Santa’s physicist')]];
+const grado=()=>GRADI.filter(g=>tot()>=g[0]).pop()[1];
+function conto(){$('#conto').innerHTML=star(1)+`<span>${tot()}/30</span>`;$('#conto').setAttribute('aria-label',L(`${tot()} stelle su 30`,`${tot()} stars out of 30`))}
+function pip(n){$('#pip').innerHTML=[0,1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}
+const avanti=(t,fn,cl='btn')=>{api.ctl(`<button class="${cl}" id="av">${t}</button>`);api.on('av',fn);setTimeout(()=>{const b=$('#av');if(b&&document.activeElement===document.body)b.focus({preventScroll:true})},0)};
+
+function apri(i){stop();cur=i;prove=0;const t=T[i];
+ $('#casa').hidden=true;$('#pagella').hidden=true;$('#play').hidden=false;$('#esci').hidden=false;
+ const p=$('#play');p.style.setProperty('--mondo',t.c);p.classList.toggle('chiaro',!!t.chiaro);
+ $('#num').textContent=L(`Tappa ${i+1} di 10`,`Stop ${i+1} of 10`);$('#tt').textContent=t.tit;document.title=t.tit+' · '+L('Babbo Natale e la fisica','Santa and Physics');
+ $('#extra').innerHTML='';window.scrollTo(0,0);$('#tt').focus({preventScroll:true});storia(0)}
+function storia(j){const t=T[cur],s=t.storia[j];pip(0);api.sc(svg(s[0](),L('Vignetta della storia','Story picture')));api.msg(s[1]);
+ avanti(j<t.storia.length-1?L('Avanti','Next'):L('Facciamo i conti','Let’s do the maths'),()=>j<t.storia.length-1?storia(j+1):domanda())}
+function domanda(){const t=T[cur],d=t.dom;pip(1);$('#extra').innerHTML='';
+ api.sc(svg(R(0,0,800,450,t.c)+STELLE.map(([x,y])=>C(x.toFixed(0),y.toFixed(0),1.5,'#fff','opacity=".5"')).join('')+pers('tilde',250,300,2.2,0)+G(560,230,1,`<g class="bob">${C(0,0,110,'#fff')}${TX(0,48,'?',150,t.c)}</g>`),L('Tilde con un punto di domanda','Tilde with a question mark')));
+ api.msg(L('<b>Indovina prima.</b> ','<b>Guess first.</b> ')+d.q);
+ api.ctl(`<div class="sce">${d.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div>`);
+ $$('#ctl .sce button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(b.classList.contains('no'))return;prove++;
+  if(i===d.ok){SU.si();b.setAttribute('aria-pressed','true');api.msg(L('<b>Giusto!</b> Adesso provalo con le tue mani.','<b>Right!</b> Now try it with your own hands.'));
+   api.ctl('');api.dopo(900,()=>{pip(2);t.gioco(api)})}
+  else{SU.no();b.classList.add('no');b.setAttribute('aria-disabled','true');api.msg(d.h[i])}})}
+function verdetto(){stop();const t=T[cur],v=t.ver(),n=Math.max(1,4-prove),k=cur+1;pip(3);
+ S.st[k]=Math.max(S.st[k]||0,n);save();conto();SU.fine();
+ api.sc(`<div class="ver"><div class="timbro">${v.tb||L('Contro la fisica','Against physics')}</div><div class="big">${v.big}</div><div class="sub">${v.sub}</div><p class="cmp">${v.cmp}</p></div>`);
+ api.msg(`<span class="mistero">${svg(A.babbo(2),'','-64 -92 128 160')}<span>${v.mis}</span></span>`);
+ $('#extra').innerHTML='';
+ api.ctl(`<div class="regola"><h3>${L('La regola della fisica','The rule of physics')}</h3><p>${v.reg}</p></div>
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%">${stars(n)}<span>${n===3?L('Indovinato al primo colpo!','Guessed first time!'):L('Rifalla per prendere tre stelle.','Play again for three stars.')}</span></div>
+  ${k<10?`<a class="btn oro" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn oro" href="#pagella">${L('La pagella della fisica','The physics report card')}</a>`}<button class="btn alt" id="ri">${L('Rifai la tappa','Replay this stop')}</button>`);
+ api.on('ri',()=>apri(cur))}
+
+/* ---------- casa ---------- */
+function casaIn(){stop();cur=-1;$('#casa').hidden=false;$('#play').hidden=true;$('#pagella').hidden=true;$('#esci').hidden=true;document.title=L('Babbo Natale e la fisica','Santa and Physics');
+ const ora=T.findIndex((_,i)=>!S.st[i+1]);
+ $('#mappa').innerHTML=T.map((t,i)=>`<li class="${i===ora?'ora':''}"><a href="#t${i+1}"><span class="ic" style="--c:${t.c}">${ico(t.k)}</span><span><span class="q">${L('Tappa','Stop')} ${i+1}</span><h3>${t.tit}</h3>${stars(S.st[i+1]||0)}</span></a>${i===ora?`<svg class="slitta" viewBox="-80 -90 160 130" aria-hidden="true">${slitta()}</svg>`:''}</li>`).join('');
+ $('#grado').innerHTML=`${star(1)}<span>${tot()}/30</span><b>${grado()}</b>`;
+ const v=$('#via');v.textContent=ora<0?L('Rigioca','Play again'):ora>0?L('Continua','Continue'):L('Comincia','Start');v.href='#t'+(ora<0?1:ora+1);
+ $('#scena').innerHTML=`<svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${cielo('#16204f',0)}
+  ${[0,1,2,3,4,5,6].map(i=>casa(60+i*120,400-(i%2)*14,.9,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471','#ff8a3d','#c8a6ff','#ff7ab8'][i],i%3!==1)).join('')}${R(0,420,800,30,'#fff')}
+  <g class="vola">${G(0,0,.62,`<g transform="translate(150 0)">${A.renna(1)}</g>`+LN('M70 10Q110 20 150 0',ORO,3)+slitta()+G(-6,-64,.6,A.babbo(1)))}</g></svg>`;
+ conto()}
+/* ---------- pagella ---------- */
+function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$('#pagella').hidden=false;$('#esci').hidden=false;window.scrollTo(0,0);
+ document.title=L('La pagella della fisica','The physics report card');
+ $('#pg').innerHTML=`<h1 tabindex="-1">${L('La pagella della fisica','The physics report card')}</h1><p>${L('Il viaggio di Babbo Natale, fatto con le regole della fisica. Ogni riga è un muro contro cui sbatte.','Santa’s journey, done by the rules of physics. Every line is a wall it crashes into.')}</p>
+ <ol class="voti">${T.map((t,i)=>{const v=t.ver();return`<li><span class="ic" style="--c:${t.c}">${ico(t.k)}</span><div><h3><a href="#t${i+1}">${t.tit}</a></h3><p>${v.reg.split('. ')[0]}.</p></div><span class="num">${v.big}</span></li>`}).join('')}</ol>
+ <div class="chiusa"><div><h2>${L('E allora?','So?')}</h2><p>${L('Una persona, con le regole della fisica, non ce la farebbe mai: troppi bambini, troppo peso, troppa strada, troppa poca notte. Babbo Natale come fa? Questo è il suo segreto. Il tuo, adesso, è sapere perché è così difficile.','A person, following the rules of physics, could never make it: too many children, too much weight, too much distance, too little night. How does Santa do it? That is his secret. Yours, now, is knowing why it is so hard.')}</p>
+  <p><b>${grado()}</b> · ${tot()}/30 ${L('stelle','stars')}</p></div>${svg(cielo('#16204f',1,0)+G(400,290,2.6,`<g class="bob">${A.babbo(1)}</g>`)+pers('renna',150,330,1.2)+pers('tilde',650,320,1.2,1,'bob',1),'','0 0 800 450')}</div>
+ <div class="fonti"><h2>${L('Da dove vengono i numeri','Where the numbers come from')}</h2><ol>
+  <li>${L('Bambini e ragazzi nel mondo: 2,4 miliardi sotto i 18 anni (UNICEF, su dati ONU World Population Prospects 2024).','Children in the world: 2.4 billion under 18 (UNICEF, from UN World Population Prospects 2024).')}</li>
+  <li>${L('La notte: dalle 22 di Kiribati (UTC+14) alle 6 delle Samoa Americane (UTC−11), 33 ore.','The night: from 10 pm on Kiribati (UTC+14) to 6 am in American Samoa (UTC−11), 33 hours.')}</li>
+  <li>${L('Torre Eiffel 10.100 tonnellate; Grande Piramide circa 2,6 milioni di metri cubi.','Eiffel Tower 10,100 tonnes; Great Pyramid about 2.6 million cubic metres.')}</li>
+  <li>${L('Una renna tira circa 130 chili su una slitta (stima); l’uccello più pesante che vola, l’otarda, arriva a 21 chili.','A reindeer pulls about 130 kilos on a sleigh (estimate); the heaviest flying bird, the great bustard, reaches 21 kilos.')}</li>
+  <li>${L('Suono 343 m/s a 20 °C; meteore fra 11 e 72 km/s (American Meteor Society); luce del Sole sulla Terra 1.361 watt per metro quadro.','Sound 343 m/s at 20 °C; meteors between 11 and 72 km/s (American Meteor Society); sunlight at the Earth 1,361 watts per square metre.')}</li>
+  <li>${L('Luce 299.792 km/s; relatività ristretta, Albert Einstein, 1905. Piloti di caccia: circa 9 g con la tuta anti-g.','Light 299,792 km/s; special relativity, Albert Einstein, 1905. Fighter pilots: about 9 g with a g-suit.')}</li>
+  <li>${L('Energia usata dall’umanità: circa 620 miliardi di miliardi di joule all’anno (Energy Institute, 2024).','Energy used by humanity: about 620 quintillion joules a year (Energy Institute, 2024).')}</li>
+  <li>${L('Ipotesi del gioco: due bambini per casa, 100 metri fra le case, Babbo di 120 chili, camino largo 20 cm e alto 10 m, merenda da 150 calorie.','Game assumptions: two children per home, 100 metres between homes, Santa weighing 120 kilos, chimney 20 cm wide and 10 m tall, a 150-calorie snack.')}</li></ol></div>`;
+ $('#pg h1').focus({preventScroll:true})}
+
+/* ---------- strada ---------- */
+function vai(){const h=location.hash;const m=h.match(/^#t(\d+)$/);
+ if(m&&+m[1]>=1&&+m[1]<=10)apri(+m[1]-1);else if(h==='#pagella')pagella();else casaIn()}
+addEventListener('hashchange',vai);conto();
+$('#snd').onclick=()=>{S.snd=!S.snd;save();$('#snd').setAttribute('aria-pressed',S.snd)};$('#snd').setAttribute('aria-pressed',S.snd);
+$('#leg').onclick=()=>{LEGGI=!LEGGI;$('#leg').setAttribute('aria-pressed',LEGGI);if(LEGGI)leggi($('#play').hidden?$('.cielo p').textContent:$('#msg').innerHTML);else if(window.speechSynthesis)speechSynthesis.cancel()};
+if(!window.speechSynthesis)$('#leg').hidden=true;
+const st=document.createElement('style');st.textContent='.vola{animation:vola 16s linear infinite}@keyframes vola{from{transform:translate(-160px,150px)}to{transform:translate(960px,40px)}}'+(location.search.includes('og')?'.vola{animation-delay:-9.7s;animation-play-state:paused}':'');document.head.append(st);/* ?og: slitta ferma per l'immagine social */
+vai();
+}

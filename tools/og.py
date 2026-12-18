@@ -14,7 +14,7 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 FASCIA = {'': ('#f2a900', '#17113f'), 'alphabet': ('#3b2716', '#fbecc6'), 'ariely': ('#1c1146', '#ffd23f'), 'bias': ('#34102c', '#fff4e0'),
           'bit': ('#1b2340', '#fff'), 'candor': ('#14161a', '#fff'), 'cipolla': ('#17174a', '#fff'), 'elementi': ('#0b0820', '#fff'),
           'linguaggio': ('#ffd93b', '#1c1b17'), 'mac': ('#fff', '#000'), 'scacchi': ('#fff', '#000'), 'mathgames': ('#24304d', '#fff'),
-          'nash': ('#08352a', '#fff'), 'particelle': ('#2a0f45', '#fff'), 'troll': ('#1c1b17', '#fff')}
+          'nash': ('#08352a', '#fff'), 'particelle': ('#2a0f45', '#fff'), 'babbo': ('#16204f', '#ffcb2e'), 'troll': ('#1c1b17', '#fff')}
 
 
 def scatta(html, out, w=1200, h=630):

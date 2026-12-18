@@ -128,6 +128,21 @@ def cover_particelle(t):
             '<g transform="translate(312 232) scale(0.66)"><path d="M-60 -6C-92 -10 -90 -44 -70 -48M60 -6C92 -10 90 -44 70 -48" fill="none" stroke="#1f4fb0" stroke-width="20" stroke-linecap="round"/><path d="M-32 58v18h-9M32 58v18h9" fill="none" stroke="#173c88" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><clipPath id="k85"><path d="M-64 60C-80 12 -72 -56 -30 -70H30C72 -56 80 12 64 60Q0 78 -64 60Z"/></clipPath><path d="M-64 60C-80 12 -72 -56 -30 -70H30C72 -56 80 12 64 60Q0 78 -64 60Z" fill="#1f4fb0"/><g clip-path="url(#k85)"><path d="M-64 60C-80 12 -72 -56 -30 -70H30C72 -56 80 12 64 60Q0 78 -64 60Z" fill="#3f86f5" transform="translate(-9 -8)"/></g><g class="oc"><ellipse cx="-13.2" cy="-34" rx="11" ry="12.649999999999999" fill="#fff"/><circle cx="-11" cy="-32.35" r="6.050000000000001" fill="#2a1046"/><circle cx="-8.579999999999998" cy="-35.32" r="1.98" fill="#fff"/><ellipse cx="13.2" cy="-34" rx="11" ry="12.649999999999999" fill="#fff"/><circle cx="15.399999999999999" cy="-32.35" r="6.050000000000001" fill="#2a1046"/><circle cx="17.82" cy="-35.32" r="1.98" fill="#fff"/></g><path d="M-26 0h52q-2.6 31.2 -26 31.2t-26 -31.2z" fill="#2a1046"/><path d="M-13 22.099999999999998q13 -13 26 0q-13 13 -26 0z" fill="#ff5d73"/><path d="M-30 -54l22 8M30 -54l-22 8" stroke="#2a1046" stroke-width="7" stroke-linecap="round"/></g>'
             '</svg>')
 
+def cover_babbo(t):
+    # Santa's sleigh racing past the moon over snowy roofs, with a speed trail
+    stelle = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff"/>' for x, y, r in ((30,30,2),(90,60,1.5),(150,24,2),(210,70,1.5),(372,40,2),(340,120,1.5),(60,120,1.5),(250,30,1.5)))
+    case = ''.join(f'<g transform="translate({x} {y})"><path d="M0 22L22 4 44 22z" fill="#8a2a3a"/><rect x="4" y="22" width="36" height="30" fill="{c}"/><rect x="11" y="29" width="10" height="10" fill="#ffcb2e"/><rect x="28" y="6" width="7" height="12" fill="#5a2230"/></g>'
+                   for x, y, c in ((24,214,'#5fb0e8'),(96,222,'#e8a33a'),(168,212,'#7bc47f'),(240,224,'#e87fa8'),(312,216,'#5fb0e8')))
+    return ('<svg viewBox="0 0 400 300" aria-hidden="true"><rect width="400" height="300" fill="#16204f"/>' + stelle +
+            '<circle cx="316" cy="70" r="38" fill="#fff4c9"/><circle cx="332" cy="60" r="34" fill="#16204f"/>'
+            '<path d="M-10 170Q110 150 200 160" fill="none" stroke="#ffcb2e" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>'
+            '<path d="M-10 140Q100 120 190 128" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" stroke-dasharray="30 14"/>'
+            '<g transform="translate(200 112) scale(1.6)"><path d="M0 30h70q14 0 16-14" fill="none" stroke="#ffcb2e" stroke-width="5" stroke-linecap="round"/>'
+            '<path d="M4 8h60q8 0 8 10v6H4z" fill="#e8343f"/><circle cx="30" cy="-8" r="13" fill="#ffd2b0"/><path d="M18 -12q12-26 30-6z" fill="#e8343f"/><circle cx="48" cy="-18" r="4" fill="#fff"/>'
+            '<path d="M19 -4q11 22 22 0z" fill="#fff"/><circle cx="26" cy="-10" r="2" fill="#16204f"/><circle cx="34" cy="-10" r="2" fill="#16204f"/><path d="M-6 -2q10-18 20-4" fill="#8a5a2b"/></g>'
+            '<path d="M0 248q100-24 200-8t200-6v66H0z" fill="#eef4ff"/>' + case +
+            '<path d="M0 270q120-14 220-2t180-4v36H0z" fill="#fff"/></svg>')
+
 def cover_sala(t):
     # scenes cut from the three real games: tools/sala.mjs
     png = base64.b64encode((ROOT / ('mac/copertina.png' if t['lang'] == 'it' else 'mac/copertina-en.png')).read_bytes()).decode()
@@ -138,7 +153,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
    cap='Si gioca gratis nel browser, senza registrarsi.', h1='I giochi di Mario Mele', scopo='Giochi gratuiti per capire idee di scienza, logica e pensiero critico. Prima si gioca, poi si scopre che cosa c’è dietro.', lead='Un robot che fa calzini, uno zoo di particelle, un’isola dove sbagliano tutti. Scegli e gioca.',
    lt_kick='5000 ANNI IN 3D', lt_a='Egitto', lt_b='Fenici', lt_c='Oggi', cp=['Intelligente', 'Sprovveduto', 'Bandito', 'Stupido'], tr='«Quindi vuoi vietare tutto!»', pw=['PAROLE', 'STORTE'],
    nav='Scaffali', by='Un progetto di',
-   S=[('scienza', 'Scienza e storia', ['elementi', 'particelle', 'alphabet']), ('mente', 'Trucchi della mente', ['bias', 'ariely', 'linguaggio', 'troll']),
+   S=[('scienza', 'Scienza e storia', ['elementi', 'particelle', 'babbo', 'alphabet']), ('mente', 'Trucchi della mente', ['bias', 'ariely', 'linguaggio', 'troll']),
       ('scelte', 'Numeri e scelte', ['mathgames', 'nash', 'cipolla']), ('macchine', 'Robot e computer', ['bit', 'candor', 'mac'])], it_only='',
    P=[('alphabet/', 'Il viaggio delle lettere', cover_lettere),
       ('mathgames/', 'Giochi matematici', cover_quaderno),
@@ -152,13 +167,14 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
       ('candor/', 'Candor', cover_candor),
       ('elementi/', 'Il Gioco degli Elementi', cover_elementi),
       ('particelle/', 'Lo zoo delle particelle', cover_particelle),
+      ('babbo/', 'Babbo Natale e la fisica', cover_babbo),
       ('mac/', 'Sala Giochi Retrò', cover_sala)]),
  'en': dict(lang='en', title='Mario Mele Edu · Games by Mario Mele', desc='Free games that open in your browser, for kids and curious adults: science, tricks of the mind, numbers and robots.',
    url='https://mariomele.github.io/edu/en/', og='og-en.png', other='../', other_lab='Italiano', other_lang='it', base='../',
    cap='Free to play in your browser, no sign-up.', h1='Games by Mario Mele', scopo='Free games to understand ideas in science, logic and critical thinking. First you play, then you find out what is behind it.', lead='A robot that makes socks, a zoo of particles, an island of mistakes. Pick one and play.',
    lt_kick='5000 YEARS IN 3D', lt_a='Egypt', lt_b='Phoenicia', lt_c='Today', cp=['Clever', 'Helpless', 'Bandit', 'Stupid'], tr='“So you want to ban it all!”', pw=['TWISTED', 'WORDS'],
    nav='Shelves', by='A project by',
-   S=[('science', 'Science and history', ['elementi', 'particelle', 'alphabet']), ('mind', 'Tricks of the mind', ['bias', 'ariely', 'linguaggio', 'troll']),
+   S=[('science', 'Science and history', ['elementi', 'particelle', 'babbo', 'alphabet']), ('mind', 'Tricks of the mind', ['bias', 'ariely', 'linguaggio', 'troll']),
       ('choices', 'Numbers and choices', ['mathgames', 'nash', 'cipolla']), ('machines', 'Robots and computers', ['bit', 'candor', 'mac'])], it_only=' <span class="it-only">(in Italian)</span>',
    P=[('alphabet/en/', 'The Journey of the Letters', cover_lettere),
       ('mathgames/', 'Math games', cover_quaderno),
@@ -172,6 +188,7 @@ T = { 'it': dict(lang='it', title='Mario Mele Edu · I giochi di Mario Mele', de
       ('candor/en/', 'Candor', cover_candor),
       ('elementi/en/', 'The Elements Game', cover_elementi),
       ('particelle/en/', 'The Particle Zoo', cover_particelle),
+      ('babbo/en/', 'Santa and Physics', cover_babbo),
       ('mac/?lang=en', 'Retro Game Room', cover_sala)]),
 }
 
@@ -180,6 +197,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('bit', 'Un robot ha un solo compito: calzini, biscotti o post. Quanto sei disposto a lasciargli fare?'),
    ('bias', 'Nella tua testa siete in due, e una dorme. Chi sta rispondendo adesso?'),
    ('particelle', 'Quark, gluoni e il bosone di Higgs vivono in uno zoo. Riesci a trovarli tutti e 17?'),
+   ('babbo', 'Due miliardi di bambini, una notte, un sacco. Fai tu i conti di Babbo Natale: ce la fa?'),
    ('nash', 'Un polpo in porta studia le tue abitudini: dieci rigori, quanti ne segni?'),
    ('alphabet', 'Scegli una lettera e torna indietro di 5000 anni, fino al disegno da cui è nata.'),
    ('troll', 'Nei commenti si nascondono dei troll. Impara i loro trucchi e catturali, una figurina alla volta.'),
@@ -194,6 +212,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
    ('bit', 'A robot has one job: socks, cookies or posts. How much are you willing to let it do?'),
    ('bias', 'There are two of you in your head, and one is asleep. Who’s answering right now?'),
    ('particelle', 'Quarks, gluons and the Higgs boson live in a zoo. Can you find all 17?'),
+   ('babbo', 'Two billion children, one night, one sack. Do Santa’s sums yourself: can he make it?'),
    ('nash', 'An octopus in goal studies your habits: ten penalties, how many will you score?'),
    ('alphabet', 'Pick a letter and go back 5000 years, to the drawing it was born from.'),
    ('troll', 'Trolls are hiding in the comments. Learn their tricks and catch them, one sticker at a time.'),
@@ -209,6 +228,7 @@ INVITI = {'it': dict(gioca='Gioca', altro='Un altro gioco', G=[
 TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori dicono che cosa si allena:', colori=('sapere', 'pensare', 'agire'), su='Ogni gioco parte da un’idea vera: un esperimento, una scoperta, un libro. Ogni scheda si chiude con una domanda per parlarne insieme.', G={
    'elementi': ('Costruisci una molecola, accendi una stella e falla esplodere. I 118 elementi ti aspettano, tutti con gli occhi.', 'Chimica e fisica'),
    'particelle': ('Diciassette creature invisibili e quattro giganti che reggono il mondo. Riesci a trovarli tutti?', 'Fisica delle particelle'),
+   'babbo': ('Le renne, il sacco, il camino, la velocità della luce: dieci tappe per scoprire che cosa chiede la fisica a Babbo Natale.', 'Fisica: forze, velocità, energia'),
    'alphabet': ('La A era la testa di un bue. E la prima lettera del tuo nome?', 'Storia della scrittura'),
    'bias': ('Nella testa siete in due: uno risponde subito, l’altra dorme. Dieci stanze per scoprire chi decide.', 'Come sbaglia il pensiero'),
    'ariely': ('Dieci creature invisibili fanno sbagliare gli isolani, sempre nello stesso modo. Scovale, e batti il robot che ragiona.', 'Prevedere le scelte'),
@@ -223,6 +243,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
  'en': dict(grandi='For parents: what they learn', allena='Colours show what it trains:', colori=('knowing', 'thinking', 'doing'), su='Every game starts from a real idea: an experiment, a discovery, a book. Each card ends with a question to talk about together.', G={
    'elementi': ('Build a molecule, light a star and make it explode. All 118 elements are waiting, and they all have eyes.', 'Chemistry and physics'),
    'particelle': ('Seventeen invisible creatures and four giants that hold up the world. Can you find them all?', 'Particle physics'),
+   'babbo': ('The reindeer, the sack, the chimney, the speed of light: ten stops to find out what physics asks of Santa.', 'Physics: forces, speed, energy'),
    'alphabet': ('The A was once an ox head. What about the first letter of your name?', 'The history of writing'),
    'bias': ('There are two of you in your head: one answers at once, the other is asleep. Ten rooms to find out who decides.', 'How thinking goes wrong'),
    'ariely': ('Ten hidden creatures make the islanders go wrong, always in the same way. Find them, and beat the robot that reasons.', 'Predicting choices'),
@@ -239,6 +260,7 @@ TESTI = {'it': dict(grandi='Per i genitori: cosa si impara', allena='I colori di
 # FATTI is the same in both languages (troll has the class challenge and the deck to print only in Italian). No ages (the author's choice), only facts that are in the game.
 FATTI = {'elementi': ('1', 2, '118', 'scienza memoria causa', 'voce'),
    'particelle': ('1c', 2, '22', 'scienza occhio riflessi', 'voce stampa'),
+   'babbo': ('1c', 2, '10', 'scienza numeri causa', 'voce'),
    'alphabet': ('1', 1, '10–15', 'storia scrittura memoria', 'voce'),
    'bias': ('1', 3, '10', 'critico scelte calma', ''),
    'ariely': ('1', 3, '12', 'critico scelte soldi', 'voce'),
@@ -267,6 +289,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    x=dict(voce='Legge ad alta voce', stampa='Schede da stampare', camera='Fotocamera e microfono: tutto resta sul dispositivo'), G={
    'elementi': ('elementi', 'Si esplora la tavola periodica, poi si segue una mappa di giochi: si fa crescere un nucleo, si montano molecole, si accende una stella e si dirige una centrale nucleare per un giorno intero.', 'Che l’acqua, noi e le stelle siamo fatti con gli stessi elementi, e che cosa succede quando si uniscono o si spezzano.', 'Quale elemento ti è rimasto più simpatico? In casa dove lo troviamo?', 'La tavola periodica con tutti i 118 elementi, temperature e anni di scoperta. Dove un valore è una stima, il gioco lo dice.'),
    'particelle': ('tappe', 'Uno zoo di creature invisibili, ognuna con un gioco diverso e una corsa in cui la si guida. Poi, in «Costruisci il mondo», si uniscono i pezzi in sei tappe a tempo, dai quark fino alla pioggia.', 'Di che cosa è fatta la materia, e come si studia ciò che nessuno può vedere.', 'Se la tua mano è fatta di particelle, che cosa le tiene insieme?', 'Il Modello Standard della fisica. Date, luoghi e masse sono veri; le collisioni sono semplificate. Gioco indipendente dal CERN.'),
+   'babbo': ('tappe', 'Babbo Natale deve portare i regali a tutti i bambini del mondo in una notte. In dieci tappe si fanno i suoi conti con le regole vere della fisica: il peso del sacco, le renne, la velocità, le frenate, la luce, il camino, i biscotti.', 'Che cosa sono massa, forza, velocità ed energia, e perché niente può raggiungere la velocità della luce.', 'Secondo te Babbo Natale come fa?', 'Bambini sotto i 18 anni: UNICEF 2024 (2,4 miliardi). Velocità del suono e della luce, gravità, relatività ristretta: fisica di base. Stime: 2 bambini per casa, case a 100 m, regali da 1 kg, renne che tirano 130 kg.'),
    'alphabet': ('minuti', 'Si sceglie una lettera e la si ridisegna epoca dopo epoca, dalla testa di bue egizia alla nostra A. Poi si decifrano messaggi in fenicio e si confrontano cinque alfabeti.', 'Che l’alfabeto è un’invenzione, passata e cambiata da un popolo all’altro.', 'Se dovessi inventare tu una lettera, da quale oggetto partiresti?', 'Le tavole di Matt Baker (UsefulCharts) e altre, elencate nel gioco in «Note e fonti». Alcune origini sono ancora discusse.'),
    'bias': ('stanze', 'La testa è una casa con dieci stanze, una per ogni ora del giorno e per ogni esperimento di Kahneman. Si gioca la prova, si scopre chi ha risposto, Lampo il veloce o Flemma la lenta, e la stanza si accende.', 'Quando fidarsi dell’istinto e quando fermarsi a pensare. La mente prende scorciatoie e sbaglia in modi prevedibili: conoscerli aiuta.', 'L’ultima volta che hai detto «ci metto cinque minuti», quanto ci hai messo davvero?', '«Pensieri lenti e veloci» di Daniel Kahneman (2011) e gli studi originali con Amos Tversky e altri, elencati nel quaderno del gioco.'),
    'ariely': ('tappe', 'Su ogni tappa dell’isola si prova un vero esperimento, poi si scommette contro Razio su che cosa hanno fatto gli altri. Alla fine esce la creatura nascosta, con il suo nome vero e la contromossa.', 'Perché prezzi, regali, premi e aspettative ci fanno scegliere in modi strani, ma prevedibili.', 'Quale creatura hai incontrato oggi, fuori dal gioco?', 'Dan Ariely, «Prevedibilmente irrazionale» (2008), e gli articoli originali. Ogni scheda dice anche i dubbi; una tappa racconta i dati falsi scoperti nel 2021.'),
@@ -283,6 +306,7 @@ SCHEDE = {'it': dict(v=('Allena', 'Che cosa si impara', 'Da chiedere dopo', 'Il 
    x=dict(voce='Reads aloud', stampa='Cards to print', camera='Camera and microphone: it all stays on the device'), G={
    'elementi': ('elements', 'They explore the periodic table, then follow a map of games: they grow a nucleus, build molecules, light a star and run a nuclear power plant for a whole day.', 'That water, people and stars are made of the same elements, and what happens when they join or split.', 'Which element did you like most? Where can we find it at home?', 'The periodic table with all 118 elements, temperatures and years of discovery. Where a value is an estimate, the game says so.'),
    'particelle': ('stops', 'A zoo of invisible creatures, each with a different game and a run where they steer it. Then, in “Build the world”, they join the pieces in six stages against the clock, from quarks to rain.', 'What matter is made of, and how we study what nobody can see.', 'If your hand is made of particles, what holds them together?', 'The Standard Model of physics. Dates, places and masses are real; the collisions are simplified. Not connected with CERN.'),
+   'babbo': ('stops', 'Santa has to bring presents to every child in the world in one night. In ten stops you do his sums with the real rules of physics: the weight of the sack, the reindeer, speed, braking, light, the chimney, the cookies.', 'What mass, force, speed and energy are, and why nothing can reach the speed of light.', 'How do you think Santa does it?', 'Children under 18: UNICEF 2024 (2.4 billion). Speed of sound and light, gravity, special relativity: basic physics. Estimates: 2 children per home, homes 100 m apart, 1 kg presents, reindeer pulling 130 kg.'),
    'alphabet': ('minutes', 'They pick a letter and redraw it age after age, from the Egyptian ox head to our A. Then they decipher messages in Phoenician and compare five alphabets.', 'That the alphabet is an invention, handed on and changed from one people to another.', 'If you had to invent a letter, which object would you start from?', 'The charts by Matt Baker (UsefulCharts) and others, listed at the end of the game. Some origins are still debated.'),
    'bias': ('rooms', 'The head is a house with ten rooms, one for each hour of the day and each Kahneman experiment. You play the test, find out who answered, fast Zip or slow Ponder, and the room lights up.', 'When to trust instinct and when to stop and think. The mind takes shortcuts and goes wrong in predictable ways: knowing them helps.', 'The last time you said “it’ll take five minutes”, how long did it really take?', '“Thinking, Fast and Slow” by Daniel Kahneman (2011) and the original studies with Amos Tversky and others, listed in the game’s notebook.'),
    'ariely': ('stages', 'At each stage of the island they try a real experiment, then bet against Ratio on what other people did. Then the hidden creature comes out, with its real name and a countermove.', 'Why prices, gifts, prizes and expectations make us choose in strange but predictable ways.', 'Which creature did you meet today, outside the game?', 'Dan Ariely, “Predictably Irrational” (2008), and the original papers. Each card also states the doubts; one stage tells the story of the fake data found in 2021.'),
