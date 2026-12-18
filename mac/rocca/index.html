@@ -936,14 +936,14 @@ function updLia(dt){const L=lia;for(const k in L.fx)L.fx[k]-=dt;if(L.glow)L.glow
   // a terra
   if(L.st==='land'){tp=POSE.crouch;if(L.t>L.lt)setSt(L,'stand');ease(L.pose,tp,k);return;}
   if(q){ // duello
-    const d=q.x>L.x?1:-1;L.dir=d;
+    const d=q.x>L.x?1:-1;L.dir=d;if(pressed.hit)L.qb=['hit',time];else if(pressed.up)L.qb=['up',time];const qb=L.qb&&time-L.qb[1]<.15?L.qb[0]:null;
     if(L.st==='strike'){tp=L.t<.12?POSE.eng:POSE.strike;if(L.t>=.2&&!L.hitDone){L.hitDone=true;swing(L,q);}if(L.t>.42)setSt(L,'eng');}
     else if(L.st==='parry'){tp=POSE.parry;if(L.t>.36){setSt(L,'eng');L.pcd=.24;}}
-    else if(L.st==='clash'){tp=POSE.clash;walkX(L,-d*70*dt);if(L.t>.2)setSt(L,'eng');}
+    else if(L.st==='clash'){tp=POSE.clash;walkX(L,-d*25*dt);if(L.t>.2)setSt(L,'eng');}
     else if(L.st==='hurt'||L.st==='blocked'){tp=L.st==='hurt'?POSE.hurt:POSE.eng;walkX(L,-d*30*dt);if(L.t>(L.st==='hurt'?.35:.25))setSt(L,'eng');}
     else{if(!['eng','adv'].includes(L.st))setSt(L,'eng');tp=POSE.eng;
-      if(pressed.hit){setSt(L,'strike');L.hitDone=false;SFX.swish();}
-      else if(pressed.up&&!(L.pcd>0)){setSt(L,'parry');SFX.swish(.5);}
+      if(qb==='hit'){L.qb=null;L.rush=time-(L.hitAt??-9)<1;L.hitAt=time;setSt(L,'strike');L.hitDone=false;SFX.swish();}
+      else if(qb==='up'&&!(L.pcd>0)){L.qb=null;setSt(L,'parry');SFX.swish(.5);}
       else if(pressed.down){roll(L);q.think=Math.max(q.think,.5);return;}
       else if(dirKey){walkX(L,dirKey*55*dt);L.ph+=dt*8;tp={...POSE.eng,lt:POSE.eng.lt+Math.sin(L.ph)*8,rt:POSE.eng.rt-Math.sin(L.ph)*8};}}
     ease(L.pose,tp,Math.min(1,dt*18));groundChecks(dt);return;}
@@ -1009,7 +1009,7 @@ function take(w){const L=lia;L.took=w;L.v=0;if(!foeNear()){setSt(L,'take');}}
 function swing(a,b){const dx=b.x-a.x,ok=Math.sign(dx)===a.dir&&Math.abs(dx)<76&&Math.abs(dx)>18;if(!ok)return;
   if(b.st==='hurt'||b.st==='dead'||b.st==='roll'||(b===lia&&lia.inv>0))return; // chi è appena stato colpito non si colpisce di nuovo
   if(b.st==='parry'){const mx=(a.x+b.x)/2;SFX.clang();sparkAt(mx,a.y-50);parts.push({x:mx,y:a.y-50,vy:0,g:0,life:.16,star:1});stop=.05;
-    if(b!==lia){setSt(a,'blocked');b.think=.15;if(Math.random()<b.D[6]){setSt(b,'strike');b.hitDone=false;b.wu=Math.max(.34,b.D[3]);b.combo=b.feint=false;}} // risponde subito
+    if(b!==lia){setSt(a,'blocked');b.think=.15;if(Math.random()<b.D[6]){setSt(b,'strike');b.hitDone=false;b.wu=Math.max(.22,b.D[3]-.12);b.combo=b.feint=false;}} // risponde subito
     else{const top=lia.t<.18;setSt(lia,'clash');lia.pcd=0; // al momento giusto il nemico resta scoperto
       if(top){setSt(a,'open');a.think=.3;lia.rip=1;stop=.11;shk=.12;SFX.perfect();if(!told.perfect){told.perfect=1;say(t('perfect'),1.6);}}else{setSt(a,'blocked');a.think=.4;lia.rip=0;}}
     return;}
@@ -1019,6 +1019,8 @@ function swing(a,b){const dx=b.x-a.x,ok=Math.sign(dx)===a.dir&&Math.abs(dx)<76&&
 function updGuard(q,dt){q.t+=dt;turn(q,dt);
   if(!q.alive){ease(q.pose,POSE.dead,Math.min(1,dt*7));return;}
   const same=!fx('I')&&lia.r===q.r&&Math.floor(lia.x/RW)===Math.floor(q.x/RW)&&lia.st!=='dead'&&lia.st!=='gone'&&onGround(lia),dx=lia.x-q.x,d=Math.abs(dx);let tp=POSE.eng;
+  if(q.st==='strike'&&q.t<q.wu&&lia.st==='strike'&&lia.rush&&!lia.hitDone&&!q.saw&&lia.rip<=0){q.saw=true;if(Math.random()<q.skill)setSt(q,'parry');}
+  if(lia.st!=='strike')q.saw=false;
   if(q.st==='strike'){tp=q.t<q.wu?POSE.wind:POSE.strike; // alza la lama, poi colpisce
     if(q.feint&&q.t>q.wu*.8){q.feint=false;q.t=q.wu*.15;}
     if(q.t>=q.wu+.07&&!q.hitDone){q.hitDone=true;SFX.swish();swing(q,lia);}
@@ -1027,7 +1029,7 @@ function updGuard(q,dt){q.t+=dt;turn(q,dt);
   else if(q.st==='parry'){tp=POSE.parry;if(q.t>.45)setSt(q,'eng');}
   else if(q.st==='hurt'||q.st==='blocked'){tp=q.st==='hurt'?POSE.hurt:POSE.eng;walkX(q,-q.dir*26*dt);if(q.t>.4)setSt(q,'eng');}
   else if(same&&d<260){q.dir=Math.sign(dx)||q.dir;
-    if(lia.st==='strike'&&lia.t<.14&&d<80&&!q.saw){q.saw=true;q.seen++;if(lia.rip<=0&&Math.random()<q.skill+Math.min(.3,(q.seen-1)*.1)){setSt(q,'parry');return;}}
+    if(lia.st==='strike'&&!lia.hitDone&&d<80&&!q.saw){q.saw=true;q.seen++;if(lia.rip<=0&&Math.random()<q.skill+Math.min(.3,(q.seen-1)*.1)+(lia.rush?.15+lvl*.05:0)){setSt(q,'parry');return;}}
     if(lia.st!=='strike')q.saw=false;
     const want=lia.sword?52:40;if(q.st!=='eng')setSt(q,'eng');
     if(d>want+8){if(walkSafe(q,q.dir*(50+lvl*7)*dt)){q.ph+=dt*7;tp={...POSE.eng,lt:POSE.eng.lt+Math.sin(q.ph)*8,rt:POSE.eng.rt-Math.sin(q.ph)*8};}}
@@ -1180,7 +1182,7 @@ PAD.addEventListener('pointerdown',e=>{e.preventDefault();if(e.target.closest('.
 addEventListener('pointermove',e=>{const d=dita.get(e.pointerId);if(!d)return;if(d.sx){dito(e.pointerId,lato(e,d.k),true);return;}const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('#pad .r [data-k]');if(b)dito(e.pointerId,b.dataset.k);});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>dito(e.pointerId));
 addEventListener('contextmenu',e=>{if(touch)e.preventDefault();});
-const molla=()=>{for(const id of[...dita.keys()])dito(id);};addEventListener('blur',molla);
+const molla=()=>{for(const id of[...dita.keys()])dito(id);};addEventListener('blur',molla);document.addEventListener('visibilitychange',()=>{if(document.hidden)molla();});
 $('#skip').addEventListener('click',()=>{if(cut&&!alertBox&&cut.t>.7)endCut();});
 // menu e cartelli diventano un foglio vero, con testo e tasti grandi; il libro di Hafez in orizzontale resta nel disegno
 const FG=$('#foglio'),suFoglio=()=>touch&&(open>=0||!!alertBox&&(!alertBox.fal||dritto()))||!!(alertBox&&alertBox.song);
