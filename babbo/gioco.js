@@ -302,9 +302,15 @@ const T=[
      +(ok?L('Sfida vinta: quasi nessuna renna sprecata.','Challenge won: hardly a reindeer wasted.'):L(`Ne hai ${gr(n-need)} di troppo: prova a dimezzarle.`,`You have ${gr(n-need)} too many: try halving them.`)));
     if(!$('#b9')){$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',()=>a.fine(best<=need*1.5?2:1))}}
    else{const g=$('#sl');if(g)g.classList.add('trema');SU.no();a.msg(L(`${grd(n)} renne tirano ${grd(n*F.trainoRenna)} chili. Il sacco ne pesa 2,4 miliardi: la slitta non si muove.`,`${gr(n)} reindeer pull ${gr(n*F.trainoRenna)} kilos. The sack weighs 2.4 billion: the sleigh won’t budge.`))}};
+   let corre=null;
+   const ancora=()=>{a.ctl(`<button class="btn" id="b0">${L('Riprova','Try again')}</button>`);a.on('b0',corsa,true)};
+   const corsa=()=>{if(corre)return;n=9;scena();a.ctl(`<button class="btn oro" id="bt">${L('Tirate!','Pull!')}</button>`);let k=0,tl=performance.now();corre={on:true};const cc=corre;
+    a.msg(L('Le renne raddoppiano da sole, sempre più in fretta di quanto pensi. <b>Premi «Tirate!» appena sono abbastanza</b>: troppo presto la slitta non si muove, troppo tardi sprechi renne.','The reindeer double by themselves, faster than you think. <b>Press “Pull!” as soon as there are enough</b>: too early the sleigh won’t move, too late you waste reindeer.'));
+    a.on('bt',()=>{cc.on=false;corre=null;prova();ancora()},true);
+    a.loop(t=>{if(!cc.on)return false;if(t-tl>420){tl=t;k++;n=9*Math.pow(2,k);SU.tic();scena();if(k>=30){cc.on=false;corre=null;prova();ancora();return false}}})};
   scena();a.msg(L('Babbo ha nove renne. Prova a partire, poi moltiplicale finché la slitta si muove. <b>Sfida:</b> non più della metà di renne in più di quelle che servono.','Santa has nine reindeer. Try to leave, then multiply them until the sleigh moves. <b>Challenge:</b> no more than half again as many reindeer as needed.'));
-  a.ctl(`<button class="btn" id="b0">${L('Tirate!','Pull!')}</button><button class="btn alt" id="b2">× 10</button><button class="btn alt" id="b3">× 2</button><button class="btn alt" id="b4">÷ 2</button>`);
-  a.on('b0',prova,true);a.on('b2',()=>{n*=10;SU.su();prova()},true);a.on('b3',()=>{n*=2;SU.su();prova()},true);a.on('b4',()=>{n=Math.max(1,Math.round(n/2));SU.giu();prova()},true)},
+   a.msg(L('Babbo ha nove renne e il sacco pesa 2,4 milioni di tonnellate. Ogni renna tira 130 chili.','Santa has nine reindeer and the sack weighs 2.4 million tonnes. Each reindeer pulls 130 kilos.'));
+   a.ctl(`<button class="btn oro" id="b0">${L('Via! Le renne raddoppiano','Go! The reindeer double')}</button>`);a.on('b0',corsa,true)},
  ver:()=>({big:L('18 milioni di renne','18 million reindeer'),sub:L('per tirare il sacco','to pull the sack'),
   cmp:L('Messe in fila sarebbero lunghe 37.000 km: quasi quanto il giro della Terra all’equatore, che è 40.000 km.','In single file they would stretch 37,000 km: almost the 40,000 km round the Earth at the equator.'),
   reg:L('Forza: per muovere una cosa bisogna tirarla o spingerla. Più massa c’è, più forza serve. E ogni renna ha una forza sola.','Force: to move a thing you must pull or push it. The more mass, the more force it takes. And each reindeer has only so much.'),
@@ -394,24 +400,37 @@ const T=[
   const v=V100,prov=new Set(),SOLE=F.solTerra,LUNA=384400e3;
   const sc0=()=>a.sc(svg(cielo('#4a2a9e')+casa(560,330,1.6,'#4cc4f0')+`<g id="sl" transform="translate(120 190)">${slitta()}${G(-4,-40,.55,A.babbo(1),'id="bb"')}</g>`+`<g id="rg"></g>`,L('La slitta che arriva sulla casa','The sleigh arriving at the house')));
   sc0();
-  a.msg(L('Scegli come frenare. Babbo va a 3.000 km al secondo e deve fermarsi sopra il camino.','Choose how to brake. Santa is doing 3,000 km a second and must stop above the chimney.'));
-  a.ctl(`<div class="sce"><button data-g="1">${L('Come un’auto','Like a car')}<small>1 g</small></button><button data-g="9">${L('Come un pilota di caccia','Like a fighter pilot')}<small>9 g</small></button><button data-g="0">${L('Quanto serve a Babbo','As much as Santa needs')}<small>?</small></button></div>`);
+  const GG=v*v/(2*50)/F.g,GM=lg(GG*3);
+  const metro=p=>{const m=$('#gm');if(!m)return;const g=Math.pow(10,p*GM),x=k=>60+680*lg(k)/GM;
+   m.innerHTML=R(40,20,720,86,'#00000055',18)+R(60,60,680,16,'#ffffff30',8)+R(60,60,680*p,16,g>GG*.5?RO:g>9?'#ff8a3d':'#63d471',8)
+    +LN(`M${x(9)} 54V80`,'#fff',3)+TX(x(9),94,L('pilota 9 g','pilot 9 g'),13,'#fff','middle',700)+LN(`M${x(GG)} 54V80`,ORO,3)+TX(x(GG),94,L('fermarsi sul tetto','stop on the roof'),13,ORO,'end',700)
+    +TX(60,46,(g<1e6?nf(g,1):gr(g))+' g',22,'#fff','start')};
+  a.msg(L('Babbo va a 3.000 km al secondo e deve fermarsi sopra il camino. <b>Tieni premuto</b> il tasto (o lo spazio): più tieni, più freni forte. Lascia quando vuoi.','Santa is doing 3,000 km a second and must stop above the chimney. <b>Hold down</b> the button (or space): the longer you hold, the harder you brake. Let go whenever you like.'));
+  let hold=null,gcur=1;
+  const pronto=()=>{a.ctl(`<button class="btn" id="hf">${L('Tieni premuto per frenare','Hold to brake')}</button>`);sc0();$('#sc svg').insertAdjacentHTML('beforeend','<g id="gm"></g>');metro(0);
+   const bt=$('#hf');bt.onpointerdown=giu;bt.onpointerup=su;bt.onpointerleave=su;bt.oncontextmenu=e=>e.preventDefault()};
+  const giu=e=>{if(hold||!$('#hf')||(e&&e.repeat))return;e&&e.preventDefault();SU.frenata();const t0=performance.now();hold={on:true};const hh=hold;
+   a.loop(t=>{if(!hh.on)return false;const p=clamp((t-t0)/2800,0,1);gcur=Math.pow(10,p*GM);metro(p);const b=$('#bb');if(b)b.setAttribute('transform',`translate(-4 -40) scale(.55 ${(.55/Math.min(8,1+lg(gcur)*.25)).toFixed(3)})`)})};
+  const su=()=>{if(!hold)return;hold.on=false;hold=null;frena(gcur)};
+  const kd=e=>{if($('#play').hidden||cur!==6)return removeEventListener('keydown',kd);if(e.code==='Space')giu(e)},ku=e=>{if($('#play').hidden||cur!==6)return removeEventListener('keyup',ku);if(e.code==='Space'){e.preventDefault();su()}};
+  addEventListener('keydown',kd);addEventListener('keyup',ku);
+  pronto();
   const lontano=(s,txt)=>{const f=clamp(s/SOLE,0,1);
    a.sc(svg(R(0,0,800,450,'#0d1438')+STELLE.map(([x,y])=>C(x.toFixed(0),y.toFixed(0),1.5,'#fff')).join('')+LN('M60 260H740','#ffffff50',4)+C(60,260,16,'#2f6fd6')+C(60+680*LUNA/SOLE,260,5,'#ddd')+C(740,260,40,ORO)
     +TX(60,310,L('Terra','Earth'),18,'#fff','middle',700)+TX(740,330,L('Sole','Sun'),18,'#fff','middle',700)+G((60+680*f).toFixed(0),220,.45,`<g class="bob">${slitta()}</g>`)+TX(400,120,txt,30,ORO),L('La strada fino al Sole e dove si ferma Babbo','The way to the Sun and where Santa stops')))};
-  $$('.sce button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;prov.add(g);$$('.sce button').forEach(x=>x.setAttribute('aria-pressed',x===b));SU.frenata();
-   if(g){const s=v*v/(2*g*F.g);sc0();const t0=performance.now();
+  const frena=g=>{const cat=g>=GG*.5?0:g<=2?1:g<=9?9:5;prov.add(cat);a.ctl(`<button class="btn alt" id="ri7">${L('Riprova a frenare','Brake again')}</button>`);a.on('ri7',pronto);
+   if(cat){const s=v*v/(2*g*F.g);sc0();const t0=performance.now();
     a.loop(t=>{const p=(t-t0)/700;$('#sl').setAttribute('transform',`translate(${120+p*900} 190)`);if(p>=1){lontano(s,grd(s/1000)+' km');
-     a.msg(g===1?L(`Frenando come un’auto si ferma dopo <b>${grd(s/1000)} km</b>: tre volte la strada fino al Sole, fra gli asteroidi!`,`Braking like a car he stops after <b>${gr(s/1000)} km</b>: three times the way to the Sun, out among the asteroids!`)
-      :L(`Anche frenando come un pilota di caccia, che regge 9 g con la tuta speciale, si ferma dopo <b>${grd(s/1000)} km</b>: ${nf(s/LUNA)} volte la strada fino alla Luna.`,`Even braking like a fighter pilot, who can take 9 g in a special suit, he stops after <b>${gr(s/1000)} km</b>: ${nf(s/LUNA)} times the way to the Moon.`));fine();return false}})}
-   else{const gg=v*v/(2*50)/F.g;sc0();const t0=performance.now();
+     a.msg(cat===5?L(`Con <b>${grd(g)} g</b> Babbo sviene (già a 5 g molti svengono) e si ferma comunque dopo <b>${grd(s/1000)} km</b>.`,`At <b>${gr(g)} g</b> Santa passes out (many people do at 5 g) and still stops after <b>${gr(s/1000)} km</b>.`):cat===1?L(`Frenando come un’auto si ferma dopo <b>${grd(s/1000)} km</b>: tre volte la strada fino al Sole, fra gli asteroidi!`,`Braking like a car he stops after <b>${gr(s/1000)} km</b>: three times the way to the Sun, out among the asteroids!`)
+      :L(`Frenando a ${nf(g,1)} g (un pilota di caccia con la tuta speciale ne regge 9) si ferma dopo <b>${grd(s/1000)} km</b>: ${nf(s/LUNA)} volte la strada fino alla Luna.`,`Braking at ${nf(g,1)} g (a fighter pilot in a special suit can take 9) he stops after <b>${gr(s/1000)} km</b>: ${nf(s/LUNA)} times the way to the Moon.`));fine();return false}})}
+   else{const gg=g;sc0();const t0=performance.now();
     a.loop(t=>{const p=Math.min(1,(t-t0)/400);$('#sl').setAttribute('transform',`translate(${120+p*360} 190)`);if(p>=1){SU.splat();
      $('#bb').setAttribute('transform','translate(-4 -14) scale(.95 .18)');$('#rg').innerHTML=[0,1,2,3,4].map(i=>G(520,170,1,`<g>${R(-10,-10,20,20,['#ff7ab8','#ffcb2e','#63d471','#4cc4f0','#fff'][i],3)}<animateTransform attributeName="transform" type="translate" from="0 0" to="${500+i*60} ${-80+i*40}" dur="${.7+i*.1}s" fill="freeze"/></g>`)).join('');
-     a.msg(L(`Si ferma sul tetto, ma con una frenata di <b>${grd(gg)} g</b>: Babbo diventa una frittella. E i regali, per inerzia, continuano dritti!`,`He stops on the roof, but with a braking of <b>${gr(gg)} g</b>: Santa turns into a pancake. And the gifts, by inertia, carry straight on!`));fine();return false}})}});
+     a.msg(L(`Si ferma sul tetto, ma con una frenata di <b>${grd(gg)} g</b>: Babbo diventa una frittella. E i regali, per inerzia, continuano dritti!`,`He stops on the roof, but with a braking of <b>${gr(gg)} g</b>: Santa turns into a pancake. And the gifts, by inertia, carry straight on!`));fine();return false}})}};
   function fine(){if(prov.has(0)&&prov.size>=2&&!$('#b9')){$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',()=>a.fine(prov.size>=3?2:1))}
-   if(prov.has(0)&&prov.size===2)a.msg($('#msg').innerHTML+L(' <b>Sfida:</b> prova tutte e tre le frenate.',' <b>Challenge:</b> try all three brakings.'));
-   else if(!prov.has(0))a.msg($('#msg').innerHTML+L(' Prova ora la frenata che serve a Babbo.',' Now try the braking Santa needs.'))
-   else if(prov.size<2)a.msg($('#msg').innerHTML+L(' Prova anche una frenata normale.',' Try a normal braking too.'))}},
+   if(prov.has(0)&&prov.size===2)a.msg($('#msg').innerHTML+L(' <b>Sfida:</b> prova tre frenate diverse: leggera, da pilota, fortissima.',' <b>Challenge:</b> try three different brakings: gentle, pilot, huge.'));
+   else if(!prov.has(0))a.msg($('#msg').innerHTML+L(' Ora tieni premuto più a lungo: frena abbastanza da fermarti sul tetto.',' Now hold longer: brake hard enough to stop on the roof.'))
+   else if(prov.size<2)a.msg($('#msg').innerHTML+L(' Prova anche una frenata leggera: lascia subito.',' Try a gentle braking too: let go straight away.'))}},
  ver:()=>({big:L('9 miliardi di g','9 billion g'),sub:L('per fermarsi sul tetto','to stop on the roof'),
   cmp:L('Un pilota di caccia, con la tuta speciale, regge circa 9 g; tante persone svengono già a 5. E i regali continuerebbero dritti attraverso la casa.','A fighter pilot in a special suit can take about 9 g; many people pass out at 5. And the gifts would carry straight on through the house.'),
   reg:L('Inerzia: una cosa che si muove vuole continuare a muoversi, finché una forza non la ferma. Per fermarsi in poco spazio serve una forza enorme. È per questo che in auto si mette la cintura.','Inertia: a moving thing wants to keep moving until a force stops it. Stopping in a short distance takes a huge force. That is why we wear seat belts in cars.'),
@@ -554,7 +573,7 @@ function apri(i){stop();cur=i;prove=0;const t=T[i];
  $('#num').textContent=L(`Tappa ${i+1} di 10`,`Stop ${i+1} of 10`);$('#tt').textContent=t.tit;document.title=t.tit+' · '+L('Babbo Natale e la fisica','Santa and Physics');
  $('#extra').innerHTML='';window.scrollTo(0,0);$('#tt').focus({preventScroll:true});storia(0)}
 function storia(j){const t=T[cur],s=t.storia[j];pip(0);api.sc(svg(s[0](),L('Vignetta della storia','Story picture')));api.msg(s[1]);
- avanti(j<t.storia.length-1?L('Avanti','Next'):L('Facciamo i conti','Let’s do the maths'),()=>j<t.storia.length-1?storia(j+1):domanda())}
+ avanti(j<t.storia.length-1?L('Avanti','Next'):L('Gioca','Play'),()=>j<t.storia.length-1?storia(j+1):(pip(2),t.gioco(api)))}
 function domanda(){const t=T[cur],d=t.dom;pip(1);$('#extra').innerHTML='';
  api.sc(svg(R(0,0,800,450,t.c)+STELLE.map(([x,y])=>C(x.toFixed(0),y.toFixed(0),1.5,'#fff','opacity=".5"')).join('')+pers('tilde',250,300,2.2,0)+G(560,230,1,`<g class="bob">${C(0,0,110,'#fff')}${TX(0,48,'?',150,t.c)}</g>`),L('Tilde con un punto di domanda','Tilde with a question mark')));
  api.msg(L('<b>Indovina prima.</b> ','<b>Guess first.</b> ')+d.q);
@@ -564,14 +583,14 @@ function domanda(){const t=T[cur],d=t.dom;pip(1);$('#extra').innerHTML='';
   if(i===d.ok){SU.si();b.setAttribute('aria-pressed','true');api.msg(L('<b>Giusto!</b> Adesso provalo con le tue mani.','<b>Right!</b> Now try it with your own hands.'));
    api.ctl('');api.dopo(900,()=>{pip(2);t.gioco(api)})}
   else{SU.no();b.classList.add('no');b.setAttribute('aria-disabled','true');api.msg(d.h[i])}})}
-function verdetto(sf){stop();sf=typeof sf==='number'?clamp(sf,0,2):1;const t=T[cur],v=t.ver(),q=prove===1?1:0,n=Math.max(1,q+sf),k=cur+1;pip(3);
+function verdetto(sf){stop();sf=typeof sf==='number'?clamp(sf,0,2):1;const t=T[cur],v=t.ver(),n=1+sf,k=cur+1;pip(3);
  S.st[k]=Math.max(S.st[k]||0,n);save();conto();SU.fine();
  const vv=`<div class="ver"><div class="timbro">${v.tb||L('Contro la fisica','Against physics')}</div><div class="big${v.big.length>24?' lunga':''}">${v.big}</div><div class="sub">${v.sub}</div><p class="cmp">${v.cmp}</p></div>`;api.sc(vv);
  api.msg(`<span class="mistero">${svg(A.babbo(2),'','-64 -92 128 160')}<span>${v.mis}</span></span>`);
  const sx=(a,b)=>'★'.repeat(a)+'☆'.repeat(b-a);
  $('#extra').innerHTML='';
  api.ctl(`<div class="regola"><h3>${L('La regola della fisica','The rule of physics')}</h3><p>${v.reg}</p></div>${v.conto?`<button class="btn alt" id="vc">${L('Guarda il conto','See the sum')}</button>`:''}
-  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%">${stars(n)}<span>${L('Indovinello','Guess')} ${sx(q,1)} · ${L('Sfida','Challenge')} ${sx(sf,2)}${n<3?'<br>'+L('Rifalla per prendere tre stelle.','Play again for three stars.'):''}</span></div>
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%">${stars(n)}<span>${L('Tappa fatta','Stop done')} ★ · ${L('Sfida','Challenge')} ${sx(sf,2)}${n<3?'<br>'+L('Rifalla per prendere tre stelle.','Play again for three stars.'):''}</span></div>
   ${k<10?`<a class="btn oro" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn oro" href="#pagella">${L('La pagella della fisica','The physics report card')}</a>`}<button class="btn alt" id="ri">${L('Rifai la tappa','Replay this stop')}</button>`);
  if(v.conto){const pg=[].concat(v.conto);let su=0;$('#vc').onclick=()=>{su=(su+1)%(pg.length+1);api.sc(su?`<div class="ver vis">${pg[su-1]}</div>`:vv);$('#vc').textContent=su===pg.length?L('Torna al verdetto','Back to the verdict'):L('Avanti col conto','Next sum')}}
  api.on('ri',()=>apri(cur))}
