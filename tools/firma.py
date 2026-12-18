@@ -50,20 +50,30 @@ def E(x):
     return f'<!--edu-->{x}<!--/edu-->'
 
 
+# sul telefono in silenzioso il suono dei giochi (Web Audio) tace: lo si passa a «riproduzione» come una canzone,
+# e ogni tocco risveglia i contesti audio sospesi. Va prima degli script dei giochi, per questo sta nella testa.
+SUONO = ('<script>(function(){var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var L=[];'
+         'function P(o){var c=o===undefined?new A():new A(o);L.push(c);return c}P.prototype=A.prototype;'
+         'window.AudioContext=P;if(window.webkitAudioContext)window.webkitAudioContext=P;'
+         "function u(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}"
+         "L.forEach(function(c){if(c.state!=='running'&&c.state!=='closed')c.resume()})}"
+         "u();['pointerdown','touchend','click','keydown'].forEach(function(e){addEventListener(e,u,true)})})()</script>")
+
+
 def testa(s, f):
     """Icona per la schermata iniziale del telefono, se l'app non la dichiara già, e versione delle immagini social."""
     app = f[:-len('/index.html')].removesuffix('/en')
     s = re.sub(r'(mariomele\.github\.io/edu/[\w/-]+\.png)(?:\?v=\d+)?(?=")', lambda m: m[1] + (f'?v={OGV}' if '/og' in m[1] else ''), s)
-    h = ''
+    h = SUONO
     if app == 'bit/baby':
         tit, des = re.search('<title>(.*?)</title>', s)[1], re.search('name="description" content="(.*?)"', s)[1]
-        h = (f'<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{HOME}bit/apple-touch-icon.png"><meta property="og:type" content="website">'
+        h += (f'<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{HOME}bit/apple-touch-icon.png"><meta property="og:type" content="website">'
              f'<meta property="og:title" content="{tit}"><meta property="og:description" content="{des}"><meta property="og:url" content="{HOME}{app}/">'
              f'<meta property="og:image" content="{HOME}bit/og.png?v={OGV}"><meta name="twitter:card" content="summary_large_image">')
     elif 'rel="apple-touch-icon"' not in s:
-        h = f'<link rel="apple-touch-icon" href="{HOME}{app}/apple-touch-icon.png">'
+        h += f'<link rel="apple-touch-icon" href="{HOME}{app}/apple-touch-icon.png">'
         assert (ROOT / app / 'apple-touch-icon.png').exists(), app
-    return once(s, '</head>', (E(h) if h else '') + '</head>', f)
+    return once(s, '</head>', E(h) + '</head>', f)
 
 
 def once(s, old, new, f):
