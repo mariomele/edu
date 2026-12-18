@@ -230,14 +230,14 @@ const LEVELS=[[
  '#.........'+'..........'+'..........'+'.....F_P..'+'.........#',
  '#.........'+'..~~_~~_..'+'..........'+'...__.....'+'..__H....#',
  '#L___J__J_'+'__^^^^^^__'+'_I__K__K__'+'______J__G'+'_J_A___CD#'],[
- '#.........'+'..........'+'..........'+'..........'+'.........#',
+ '#.........'+'......_H_.'+'..........'+'..........'+'.........#',
  '#.........'+'...__T....'+'..........'+'...__P....'+'.........#',
  '#L__..__X_'+'___E___^^_'+'_X_..___E_'+'_______G__'+'_HA___C_D#'],[
  '#.........'+'..........'+'.......H..'+'..........'+'.........#',
  '#.........'+'.....__I_.'+'.....__...'+'...__~_...'+'.........#',
  '#L__E_____'+'_X_X______'+'_..___E__P'+'____X___G_'+'__A___C_D#'],[
  '#.........'+'..........'+'..........'+'.....F_P..'+'.........#',
- '#.........'+'...__B....'+'..........'+'...__.....'+'.........#',
+ '#.........'+'...__B....'+'_H__......'+'...__.....'+'.........#',
  '#L_X_X__E_'+'_______^^_'+'__~~____E_'+'_X____K_G_'+'_J_H__C_D#'],[
  '#.........'+'..........'+'..........'+'......H...'+'.........#',
  '#....__R..'+'..........'+'..........'+'...__.....'+'.........#',
@@ -1016,11 +1016,12 @@ function swing(a,b){const dx=b.x-a.x,ok=Math.sign(dx)===a.dir&&Math.abs(dx)<76&&
     return;}
   SFX.hit();sparkAt(b.x-a.dir*6,b.y-44);stop=.05;
   if(b===lia){hurt(lia,1,'sword');if(lia.st!=='dead')setSt(lia,'hurt');}
-  else{b.hp-=a===lia&&fx('A')?2:1;b.think=.35;setSt(b,b.hp>0?'hurt':'dead');if(b.hp<=0){b.alive=false;SFX.die(.6);if(b!==lia){SFX.beat();if(b.said)speak(lia,b.said[1]);}if(b.cap)SFX.gate();}}}
+  else{b.hp-=a===lia&&fx('A')?2:1;if(b.kind!=='skel'||b.hp<=0){b.think=.35;setSt(b,b.hp>0?'hurt':'dead');}else if(b.st!=='strike'){setSt(b,'strike');b.wu=.24;b.hitDone=false;b.combo=b.feint=false;}if(b.hp<=0){b.alive=false;SFX.die(.6);if(b!==lia){SFX.beat();if(b.said)speak(lia,b.said[1]);}if(b.cap)SFX.gate();}}}
 function updGuard(q,dt){q.t+=dt;turn(q,dt);
   if(!q.alive){ease(q.pose,POSE.dead,Math.min(1,dt*7));return;}
+  const skel=q.kind==='skel',cap=q.kind==='cap',rage=q.kind==='zah'&&q.hp<=q.max/2;if(rage&&!q.rage){q.rage=1;SFX.thunder();shk=.3;q.think=.2;}
   const same=!fx('I')&&lia.r===q.r&&Math.floor(lia.x/RW)===Math.floor(q.x/RW)&&lia.st!=='dead'&&lia.st!=='gone'&&onGround(lia),dx=lia.x-q.x,d=Math.abs(dx);let tp=POSE.eng;
-  if(q.st==='strike'&&q.t<q.wu&&lia.st==='strike'&&lia.rush&&!lia.hitDone&&!q.saw&&lia.rip<=0){q.saw=true;if(Math.random()<q.skill)setSt(q,'parry');}
+  if(!skel&&q.st==='strike'&&q.t<q.wu&&lia.st==='strike'&&lia.rush&&!lia.hitDone&&!q.saw&&lia.rip<=0){q.saw=true;if(Math.random()<q.skill)setSt(q,'parry');}
   if(lia.st!=='strike')q.saw=false;
   if(q.st==='strike'){tp=q.t<q.wu?POSE.wind:POSE.strike; // alza la lama, poi colpisce
     if(q.feint&&q.t>q.wu*.8){q.feint=false;q.t=q.wu*.15;}
@@ -1028,14 +1029,14 @@ function updGuard(q,dt){q.t+=dt;turn(q,dt);
     if(q.st==='strike'&&q.t>q.wu+.34){setSt(q,q.combo?'strike':'eng');q.wu=Math.max(.3,q.D[3]*.8);q.combo=false;q.hitDone=false;}}
   else if(q.st==='open'){tp=POSE.open;if(q.t>.85)setSt(q,'eng');}
   else if(q.st==='parry'){tp=POSE.parry;if(q.t>.45)setSt(q,'eng');}
-  else if(q.st==='hurt'||q.st==='blocked'){tp=q.st==='hurt'?POSE.hurt:POSE.eng;walkX(q,-q.dir*26*dt);if(q.t>.4)setSt(q,'eng');}
+  else if(q.st==='hurt'||q.st==='blocked'){tp=q.st==='hurt'?POSE.hurt:POSE.eng;walkSafe(q,-q.dir*(cap&&q.st==='hurt'?85:26)*dt);if(q.t>.4){setSt(q,'eng');if(cap)q.think=Math.min(q.think,.25);}}
   else if(same&&d<260){q.dir=Math.sign(dx)||q.dir;
-    if(lia.st==='strike'&&!lia.hitDone&&d<80&&!q.saw){q.saw=true;q.seen++;if(lia.rip<=0&&Math.random()<q.skill+Math.min(.3,(q.seen-1)*.1)+(lia.rush?.15+lvl*.05:0)){setSt(q,'parry');return;}}
+    if(lia.st==='strike'&&!lia.hitDone&&d<80&&!q.saw){q.saw=true;q.seen++;if(!skel&&lia.rip<=0&&Math.random()<q.skill+Math.min(.3,(q.seen-1)*.1)+(lia.rush?.15+lvl*.05:0)){setSt(q,'parry');return;}}
     if(lia.st!=='strike')q.saw=false;
     const want=lia.sword?52:40;if(q.st!=='eng')setSt(q,'eng');
-    if(d>want+8){if(walkSafe(q,q.dir*(50+lvl*7)*dt)){q.ph+=dt*7;tp={...POSE.eng,lt:POSE.eng.lt+Math.sin(q.ph)*8,rt:POSE.eng.rt-Math.sin(q.ph)*8};}}
+    if(d>want+8){if(walkSafe(q,q.dir*(50+lvl*7)*(cap?1.7:1)*dt)){q.ph+=dt*7;tp={...POSE.eng,lt:POSE.eng.lt+Math.sin(q.ph)*8,rt:POSE.eng.rt-Math.sin(q.ph)*8};}}
     else if(d<want-14)walkSafe(q,-q.dir*40*dt);
-    if((q.think-=dt)<=0){q.think=q.D[2]*(.7+Math.random()*.7);if(d<80){setSt(q,'strike');q.hitDone=false;q.seen=0;q.wu=q.D[3];q.combo=Math.random()<q.D[4];q.feint=Math.random()<q.D[5];}}}
+    if((q.think-=dt)<=0){q.think=q.D[2]*(.7+Math.random()*.7)*(skel?.8:rage?.65:1);if(d<80){setSt(q,'strike');q.hitDone=false;q.seen=0;q.wu=q.D[3]*(skel?1.12:rage?.85:1);q.combo=Math.random()<q.D[4]+(skel?.2:rage?.3:0);q.feint=Math.random()<q.D[5]+(cap?.25:0);}}}
   else{const back=q.home-q.x;if(Math.abs(back)>4){q.dir=Math.sign(back);walkSafe(q,q.dir*30*dt);}}
   ease(q.pose,tp,Math.min(1,dt*16));}
 function walkSafe(q,dx){const nx=q.x+dx+Math.sign(dx)*12;if(!isFloor(tile(cellX(nx),q.r))||'^XJ'.includes(tile(cellX(nx),q.r)))return false;return walkX(q,dx);}
