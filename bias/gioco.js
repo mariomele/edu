@@ -53,7 +53,7 @@ const stella=(x,y)=>`<path class="y" transform="translate(${x} ${y})" d="M0-13l4
 const CASA=(acc,ora,link=1)=>{const n=acc.filter(a=>a.k!=='notte').length;
  return `<svg class="casa" viewBox="-70 -76 730 798" role="${link?'group':'img'}" aria-label="${T.home.alt}"><defs><clipPath id="cr"><path d="${TESTA}" transform="translate(19 14) scale(.94)"/></clipPath></defs><g transform="translate(400 -84) scale(.92) rotate(12 100 100)">${FLEMMA(n>9)}</g><path class="i" d="${TESTA}"/><g clip-path="url(#cr)">${PIANTA.map(([k,x,y,w,h,d])=>{
  const nt=k==='notte',on=acc.find(a=>a.k===k),c=nt?.86:.7,lock=nt&&n<5&&!on;
- const g=`<rect class="muro" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><rect class="pav" x="${x}" y="${y+h-34}" width="${w}" height="34"/><g class="ob" transform="translate(${nt?x+20:x+w/2-35+d} ${y+(nt?8:14)}) scale(${c})">${O[k]}</g>${nt?`<text class="nt" x="${x+112}" y="${y+50}">${R.notte.t}</text><text class="nh" x="${x+112}" y="${y+78}">${lock?U.lock(5-n):R.notte.h}</text>`:`<text class="hh" x="${x+w/2+d}" y="${y+h-10}" text-anchor="middle">${R[k].h}</text>`}${on&&on.q?stella(nt||k==='occhio'?x+w-20:x+18,y+22):''}<rect class="orlo" x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" rx="6"/>`;
+ const g=`<rect class="muro" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><rect class="pav" x="${x}" y="${y+h-34}" width="${w}" height="34"/><g class="ob" transform="translate(${nt?x+20:x+w/2-35+d} ${y+(nt?8:14)}) scale(${c})">${O[k]}</g>${nt?`<text class="nt" x="${x+112}" y="${y+50}">${R.notte.t}</text><text class="nh" x="${x+112}" y="${y+78}">${lock?U.lock(5-n):R.notte.h}</text>`:`<text class="hh" x="${x+w/2+d}" y="${y+h-10}" text-anchor="middle">${R[k].h}</text>`}${on&&on.q?stella(nt||k==='occhio'?x+w-20:x+18,y+22):''}${on&&on.w&&!nt?`<g class="bollino" transform="translate(${k==='occhio'?x+4:x+w-47} ${k==='occhio'?y+h-84:k==='finestra'?y+h-48:y+5}) scale(.21)"><circle class="w" cx="100" cy="100" r="98"/>${on.w==='f'?`<g transform="translate(-8 4)">${FLEMMA(1)}</g>`:LAMPO()}</g>`:''}<rect class="orlo" x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" rx="6"/>`;
  const cl=`st ${on?'on':'off'} ${ora===k?'ora':''} s-${k}`;
  return link&&!lock?`<a class="${cl}" href="#${k}" aria-label="${R[k].h}, ${R[k].t}. ${on?U.lit:U.dark}">${g}</a>`:`<g class="${cl}">${g}</g>`}).join('')}</g><g transform="translate(-66 92) scale(.8) rotate(-8 100 100)">${LAMPO()}</g></svg>`};
 
@@ -91,7 +91,7 @@ const foglio=(t,h)=>`<div class="foglio">${t?`<h2>${t}</h2>`:''}${h}</div>`;
 /* dopo ogni prova: che cosa è successo, il nome, lo studio, la prova del nove, la luce */
 async function svela(k,{f,own,x}){
  const d=R[k];passo(.55);
- box(own);sfx[f?'si':'boing']();
+ box(own+`<div class="bollo">${f?svg(FLEMMA(1),DORME):svg(LAMPO(),Q2)}</div>`);sfx[f?'si':'boing']();
  await di(f?'f':'l',`<b class="chi-ha">${f?U.wf:U.wl}</b>${x}`,U.why);
  passo(.65);box(`<div class="nome"><div class="ogg">${svg(O[k])}</div><p>${U.name}</p><h2>${d.n}</h2></div>`);sfx.luce();
  await di('f',d.w,U.exp);
@@ -99,14 +99,16 @@ async function svela(k,{f,own,x}){
  await di('f',d.s,U.nove);
  passo(.88);box(`<div class="scena"><div class="fumetto"><p>${d.q.x}</p></div></div>`);
  const ord=shuffle([0,1]),i=await scegli('z',d.q.a||U.which,ord.map(j=>d.q.o[j])),ok=ord[i]===0;
- S.res[k]={w:f?'f':'l',q:ok||!!(S.res[k]&&S.res[k].q)};salva();sfx[ok?'si':'no']();
- await di(ok?'f':'lu',`<b class="chi-ha">${ok?U.right:U.wrong}</b>${d.q.e}`,U.lamp);
- passo(1);sfx.luce();
- box(`<div class="luce">${'<i></i>'.repeat(12)}<div class="ogg">${svg(O[k])}</div></div>`);
- const p=prossima(),n=fatte();
- voce('f',`<p class="mossa">${U.move}</p><h2>${d.m}</h2><p>${U.conta(n)}${n===5?' '+U.unlock:''}</p>`,`<a class="btn go" href="#${p||'quaderno'}">${p?U.next+' '+R[p].t:U.book}</a><a class="btn" href="#casa">${U.home}</a>`);
+ const prima=S.res[k];S.res[k]={w:f||prima&&prima.w==='f'?'f':'l',q:ok||!!(prima&&prima.q)};salva();sfx[ok?'si':'no']();
+ // la stanza si accende subito, con la stella se la prova del nove è giusta
+ passo(1);box(`<div class="luce">${'<i></i>'.repeat(12)}<div class="ogg">${svg(O[k])}</div>${ok?`<div class="premio">${svg(stella(0,0),'-15 -15 30 30')}</div>`:''}</div>`);
+ const p=prossima(),n=fatte();$('.luce').insertAdjacentHTML('beforeend',tabella(U.conta(n)+(n===5?' '+U.unlock:'')));
+ voce(ok?'f':'lu',`<b class="chi-ha">${ok?U.right:U.wrong}</b><p>${d.q.e}</p><p class="mossa">${U.move}: <b>${d.m}</b></p>`,`<a class="btn go" href="#${p||'quaderno'}">${p?U.next+' '+R[p].t:U.book}</a><a class="btn" href="#casa">${U.home}</a>`);
+ await sl(260);sfx.luce()
 }
 const perc=x=>fmt(x)+'%';
+// chi ha deciso finora, stanza per stanza
+const tabella=(tt=U.tab)=>{const w=DIECI.filter(k=>S.res[k]).map(k=>S.res[k].w),f=w.filter(x=>x==='f').length;return `<div class="tabella"><span class="tt">${tt}</span><span class="lb">${svg(LAMPO(),Q2)}${U.chi[0]} <b>${w.length-f}</b></span><span class="fb">${svg(FLEMMA(1),DORME)}${U.chi[1]} <b>${f}</b></span></div>`};
 const STUDIO={
  occhio:()=>`<div class="pupille">${[3,4,5,6,7].map((n,i)=>`<span>${occhietto(12+i*4.5)}<b>${n}</b></span>`).join('')}</div><p class="nota">${R.occhio.nota}</p>`,
  zaino:()=>barre([[R.zaino.b[0],2,'t'],[R.zaino.b[1],8,'r']],U.anni),
@@ -132,7 +134,7 @@ async occhio(){
   if(j)await di(piu?'z':'l',d.say[j-1],U.ready);
   voce('l',`<p>${piu?d.piu:d.hold}</p>`);const a=[],c=$('#cifra');
   for(let i=0;i<n;i++){let x;do x=rnd(1,piu?8:9);while(x===a[i-1]);a.push(x);await sl(i?260:500);c.textContent=x;sfx.tic();pup(1+.22*(i+1)*(piu?1.25:1));await sl(piu?1100:850);c.textContent=''}
-  const ok=await tasti(n,piu?d.ask1:d.ask)===a.map(x=>x+piu).join('');ris.push(ok);sfx[ok?'si':'no']();pup(1);
+  const sc=await tasti(n,piu?d.ask1:d.ask),giu=a.map(x=>x+piu).join(''),ok=sc===giu;$('.tasti').classList.add('chiusi');$$('.slot span').forEach((e,i)=>e.classList.add(sc[i]===giu[i]?'si':'no'));ris.push(ok);sfx[ok?'si':'no']();pup(1);await sl(750);
   await di(ok?'l':'lo',ok?d.ok[j]:d.no(a.map(x=>x+piu).join(' ')),U.avanti)}
  return{f:ris[2],x:ris[2]?d.f:d.c,own:foglio(d.own,`<div class="pupille tre">${[18,23,28].map((r,i)=>`<span>${occhietto(r)}<b>${d.l[i]}</b><em class="${ris[i]?'si':'no'}">${ris[i]?U.si:U.no}</em></span>`).join('')}</div>`)}},
 
@@ -236,7 +238,7 @@ async vasca(){
 async function notte(){
  const d=R.notte,N=12,tr=[0,0],fi=[0,0];let en=7,ok=0;
  const letto=()=>box(`<div class="letto"><div class="luna">${svg(O.notte)}</div><div class="dorme" id="dorme">${svg(FLEMMA(0),DORME)}</div><div class="coperta"></div><div class="ener"><span>${d.en}</span><div role="img" aria-label="${d.enl(en)}">${Array.from({length:7},(_,i)=>`<i class="${i<en?'on':''}"></i>`).join('')}</div></div><div class="carta" id="carta"></div></div>`);
- letto();$('#carta').hidden=true;const calma=await scegli('l',d.i,d.mode)===1;
+ letto();$('#carta').hidden=true;const calma=await scegli('l',d.i+(S.best?` <b>${U.rec(S.best)}</b>`:''),d.mode)===1;let fila=0;
  const carte=shuffle([...shuffle(d.trap).slice(0,N/2).map(c=>[...c,1]),...shuffle(d.ok).slice(0,N/2).map(c=>[...c,0])]);
  for(const [j,[x,l,e,t]] of carte.entries()){passo(j/N);letto();const c=$('#carta');c.innerHTML=`<p>${x}</p>`;sfx.pop();
   voce('l',`<p class="cont">${U.di(j+1,N)}</p><p class="grida">${l}</p>`,`<div class="duello"><button class="btn lam" data-i="0">${d.trust}</button><button class="btn fle" data-i="1"${en?'':' disabled'}>${en?d.wake:d.out}</button></div>${calma?'':'<div class="miccia"><i></i></div>'}`);
@@ -247,18 +249,18 @@ async function notte(){
    c.onpointerdown=e=>{x0=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(x0!==null)c.style.transform=`translateX(${e.clientX-x0}px) rotate(${(e.clientX-x0)/14}deg)`};
    c.onpointerup=c.onpointercancel=e=>{const m=x0===null?0:e.clientX-x0;x0=null;if(m<-70)return fine(0);if(m>70&&en)return fine(1);c.style.transform=''}});
   c.onpointerdown=c.onpointermove=c.onpointerup=null;
-  const w=s===1,g=w===!!t,r=t?tr:fi;if(w)en--;r[1]++;if(g){ok++;r[0]++}
-  c.style.transform='';c.classList.add(g?'bene':'male');sfx[g?'si':'no']();if(w)$('#dorme').innerHTML=svg(FLEMMA(1),DORME);
-  await di(w?'f':g?'l':'lu',`<b class="chi-ha">${s===2?d.late+' ':''}${t?(g?d.r[0]:d.r[1]):(g?d.r[2]:d.r[3])}</b>${e}`,j<N-1?U.avanti:d.end)}
- passo(1);const g=ok>=10?0:ok>=7?1:2;S.best=Math.max(S.best||0,ok);S.res.notte={w:g<2?'f':'l',q:ok>=10||!!(S.res.notte&&S.res.notte.q)};salva();sfx.luce();
- box(foglio(U.su(ok,N),barre([[d.sk[0],tr[0],'t'],[d.sk[1],fi[0],'r']],x=>U.su(x,N/2),N/2)+`<div class="coppia">${svg(LAMPO(g>1?'u':''),Q2)}${svg(FLEMMA(g<2),DORME)}</div>`));
- voce(g>1?'lu':'f',`<h2>${d.rank[g][0]}</h2><p>${d.rank[g][1]}</p>`,`<button class="btn go" id="anc">${U.again}</button><a class="btn" href="#quaderno">${U.book}</a>`);$('#anc').onclick=vai;
+  const w=s===1,g=w===!!t,r=t?tr:fi;if(w)en--;r[1]++;if(g){ok++;r[0]++}fila=g?fila+1:0;
+  c.style.transform='';c.classList.add(g?'bene':'male');sfx[g?'si':'no']();if(fila>2)nota(523+fila*45,.16,.18,'triangle',.14);if(w){$('#dorme').innerHTML=svg(FLEMMA(1),DORME);const p=$$('.ener i.on').pop();if(p)p.className='spento'}
+  await di(w?'f':g?'l':'lu',`<b class="chi-ha">${s===2?d.late+' ':''}${t?(g?d.r[0]:d.r[1]):(g?d.r[2]:d.r[3])}</b>${fila>2?`<span class="fila">${U.fila(fila)}</span>`:''}${e}`,j<N-1?U.avanti:d.end)}
+ passo(1);const g=ok>=10?0:ok>=7?1:2,rec=S.best&&ok>S.best;S.best=Math.max(S.best||0,ok);S.res.notte={w:g<2?'f':'l',q:ok>=10||!!(S.res.notte&&S.res.notte.q)};salva();sfx.luce();
+ box(foglio(`<span class="punti">${U.su(ok,N)}</span>`,barre([[d.sk[0],tr[0],'t'],[d.sk[1],fi[0],'r']],x=>U.su(x,N/2),N/2)+`<div class="coppia">${svg(LAMPO(g>1?'u':''),Q2)}${svg(FLEMMA(g<2),DORME)}</div>`));
+ voce(g>1?'lu':'f',`${rec?`<span class="fila">${U.nuovo}</span>`:''}<h2>${d.rank[g][0]}</h2><p>${d.rank[g][1]}</p>`,`<button class="btn go" id="anc">${U.again}</button><a class="btn" href="#quaderno">${U.book}</a>`);$('#anc').onclick=vai;
 }
 
 /* ---------- pagine ---------- */
 function casa(){
  const n=fatte(),p=prossima();
- main.innerHTML=`<section class="hero"><div class="wrap"><div class="testo"><h1 tabindex="-1">${T.home.h}</h1><p>${n?U.conta(n):T.home.p}</p><a class="btn go" href="#${p||'notte'}">${!p?T.home.again:n?U.next+' '+R[p].t:T.home.go}</a></div><div class="figura">${CASA(ORD.filter(k=>S.res[k]).map(k=>({k,q:S.res[k].q})),p)}</div></div></section>`}
+ main.innerHTML=`<section class="hero"><div class="wrap"><div class="testo"><h1 tabindex="-1">${T.home.h}</h1><p>${n?U.conta(n):T.home.p}</p>${n?tabella():''}<a class="btn go" href="#${p||'notte'}">${!p?T.home.again:n?U.next+' '+R[p].t:T.home.go}</a></div><div class="figura">${CASA(ORD.filter(k=>S.res[k]).map(k=>({k,...S.res[k]})),p)}</div></div></section>`}
 function quaderno(){
  const q=T.q;main.innerHTML=`<section class="libro"><div class="wrap"><h1 tabindex="-1">${q.h}</h1><p class="intro">${q.p}</p>
  <div class="due">${q.chi.map((c,i)=>`<div class="${i?'fb':'lb'}">${svg(i?FLEMMA(1):LAMPO(),Q2)}<h2>${c[0]}</h2><p>${c[1]}</p><p><b>${c[2]}</b> ${c[3]}</p></div>`).join('')}</div>
