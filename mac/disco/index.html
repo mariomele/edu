@@ -140,7 +140,7 @@ const AX=()=>70*NW/440; // quanto si sposta l'avversario sul fondo del tavolo
 
 // ===== Stato =====
 let pk,me,ai,sc,serveT,over,alertBox=null,status='',open=-1,hover=-1,time=0,mood=0,moodT=0,bubble=null,flash=0,sparks=[],stuckT=0,blinkT=2;
-function newMatch(){sc=[0,0];over=false;me={x:0,y:.25,px:0,py:.25,vx:0,vy:0,tx:0,ty:.25};ai={x:0,y:1.48,px:0,py:1.48,vx:0,vy:0,tx:0,ty:1.48,think:0,ph:0};
+function newMatch(){sc=[0,0];over=false;me={x:0,y:.12,px:0,py:.12,vx:0,vy:0,tx:0,ty:.12};ai={x:0,y:1.48,px:0,py:1.48,vx:0,vy:0,tx:0,ty:1.48,think:0,ph:0};
   serve(0);say('hi');refresh();}
 function serve(who){pk={x:0,y:who===0?.42:TL-.42,vx:0,vy:0};serveT=.9;stuckT=0;}
 function refresh(){status=`${t('you')} ${sc[0]} : ${sc[1]} ${nm(foe)}`;}
@@ -419,7 +419,7 @@ function scene(){
   if(flash>0){g.font='bold 40px Geneva, Verdana, sans-serif';g.textAlign='center';g.lineWidth=7;g.strokeStyle='#fff';const y=FAR+60-(1.2-flash)*20;
     g.strokeText(t('goal'),CX,y);g.fillStyle=ct('#000','#e0203a');g.fillText(t('goal'),CX,y);g.textAlign='left';g.lineWidth=1.5;g.strokeStyle='#000';}
   else if(serveT>0&&!over){g.font='bold 14px Geneva, Verdana, sans-serif';g.textAlign='center';g.fillStyle='#fff';const w=g.measureText(t('ready')).width+16;
-    g.fillRect(CX-w/2,FAR+50,w,20);g.strokeRect(CX-w/2+.5,(FAR+50|0)+.5,w-1,19);g.fillStyle='#000';g.fillText(t('ready'),CX,FAR+65);g.textAlign='left';}
+    const ly=pk.y<MID?Math.round(P(0,MID)[1])-24:FAR+50;g.fillRect(CX-w/2,ly,w,20);g.strokeRect(CX-w/2+.5,(ly|0)+.5,w-1,19);g.fillStyle='#000';g.fillText(t('ready'),CX,ly+15);g.textAlign='left';}
   drawBubble();
 }
 
