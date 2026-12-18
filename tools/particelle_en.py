@@ -3266,53 +3266,11 @@ Gems: ${prese} of ${tot}
 Portala allo zoo
 Bring it to the zoo
 
-<b>Chi sente la forza elettrica?</b> Tocca solo chi ha una <b>carica</b>. Lascia cadere gli altri!
-<b>Who feels the electric force?</b> Tap only those with a <b>charge</b>. Let the others fall!
-
-</b>: carica zero, non mi sente.
-</b>: zero charge, can’t feel me.
-
-`Scappato! <b>${nomeC(k)}</b> ha carica ${CAR[k]}: mi sente eccome.`
-`Missed! <b>${nomeC(k)}</b> has charge ${CAR[k]}: it feels me all right.`
-
-La forza elettrica parla solo con chi ha una <b>carica</b>. Fotoni e neutrini non la sentono!
-The electric force only talks to things with a <b>charge</b>. Photons and neutrinos don’t feel it!
-
-<b>Chi sente la forza forte?</b> Tocca solo <b>quark e gluoni</b>. Lascia cadere gli altri!
-<b>Who feels the strong force?</b> Tap only <b>quarks and gluons</b>. Let the others fall!
-
-</b>: non è un quark, non mi sente.
-</b>: not a quark, can’t feel me.
-
-`Scappato! <b>${nomeC(k)}</b> mi sente eccome.`
-`Missed! <b>${nomeC(k)}</b> feels me all right.`
-
-La forza forte parla solo con <b>quark e gluoni</b>. Elettroni e neutrini le passano accanto.
-The strong force only talks to <b>quarks and gluons</b>. Electrons and neutrinos go right past it.
-
-<b>Chi sente la forza debole?</b> Quasi tutti! Tocca tutti, tranne <b>luce e gluoni</b>.
-<b>Who feels the weak force?</b> Almost everyone! Tap them all, except <b>light and gluons</b>.
-
-</b>: con me non parla.
-</b>: doesn’t talk to me.
-
-`Scappato! <b>${nomeC(k)}</b> mi sente.`
-`Missed! <b>${nomeC(k)}</b> feels me.`
-
 La sentono <b>tutti i quark e tutti i leptoni</b>, perfino i neutrini. Per loro è quasi l’unica!
 <b>All quarks and all leptons</b> feel it, even neutrinos. For them it is almost the only one!
 
-<b>Chi sente la gravità?</b> Tocca in fretta… e guarda se qualcuno si salva!
-<b>Who feels gravity?</b> Tap fast… and see if anyone gets away!
-
-`Scappato! Anche <b>${nomeC(k)}</b> cade.`
-`Missed! <b>${nomeC(k)}</b> falls too.`
-
 La gravità la sentono <b>tutti</b>, anche la luce! Ma tra particelle così piccole è debolissima.
 <b>Everyone</b> feels gravity, even light! But between such tiny particles it is extremely weak.
-
-Prendi il più basso
-Catch the lowest one
 
 'Chi lo sente?'
 'Who feels it?'
@@ -3496,6 +3454,90 @@ tasto('Push!',
 
 (q==='am'?'Antimuone':PZ[q].n)
 (q==='am'?'Antimuon':PZ[q].n)
+
+<b>${nomeC(q.k)}</b> tira dritto: ha carica zero, la calamita non lo sente.
+<b>${nomeC(q.k)}</b> goes straight on: it has zero charge, so the magnet can’t feel it.
+
+`Preso! ${CAR[q.k][0]==='+'?'Un <b>+</b>':'Un <b>−</b>'} gira da una parte, il segno opposto dall’altra.`
+`Got it! ${CAR[q.k][0]==='+'?'A <b>+</b>':'A <b>−</b>'} turns one way, the opposite sign turns the other.`
+
+Dalla parte sbagliata! <b>${nomeC(q.k)}</b> ha carica ${CAR[q.k]}: gira la calamita <b>prima</b> che entri.
+Wrong side! <b>${nomeC(q.k)}</b> has charge ${CAR[q.k]}: turn the magnet <b>before</b> it comes in.
+
+'Il + sale':'Il − sale'
+'The + goes up':'The − goes up'
+
+'Gira la calamita'
+'Turn the magnet'
+
+<b>Chi sente la forza elettrica?</b> Chi ha una carica gira nel campo. <b>Tocca</b> per girare la calamita e manda le cariche nella <b>stella</b>!
+<b>Who feels the electric force?</b> Anything with a charge turns in the field. <b>Tap</b> to turn the magnet and send the charges to the <b>star</b>!
+
+La forza elettrica parla solo con chi ha una <b>carica</b>, e il <b>+</b> e il <b>−</b> girano al contrario. Fotoni e neutrini tirano dritto.
+The electric force only talks to things with a <b>charge</b>, and <b>+</b> and <b>−</b> turn opposite ways. Photons and neutrinos go straight on.
+
+Incollato! Chi la sente si attacca, ma solo <b>da vicinissimo</b>.
+Stuck! Whoever feels it sticks, but only <b>up very close</b>.
+
+<b>Boing!</b> ${MA(NOR[q.k]||nomeC(q.k))} non sente la forza forte: scivola via.
+<b>Boing!</b> ${MA(NOR[q.k]||nomeC(q.k))} doesn’t feel the strong force: it slides away.
+
+`Nel nucleo ${n} su ${META}`
+`In the nucleus ${n} of ${META}`
+
+<b>Chi sente la forza forte?</b> <b>Tocca</b> o trascina le creature nel nucleo: resta solo chi la sente. Riempilo!
+<b>Who feels the strong force?</b> <b>Tap</b> or drag the creatures into the nucleus: only those who feel it stay. Fill it up!
+
+'Porta nel nucleo la creatura scelta'
+'Bring the chosen creature to the nucleus'
+
+La forza forte parla solo con <b>quark e gluoni</b>, e solo da vicinissimo. Elettroni e neutrini le passano accanto.
+The strong force only talks to <b>quarks and gluons</b>, and only up very close. Electrons and neutrinos just pass it by.
+
+<b>Crac!</b> ${MA(NOR[q.k])} non sente la forza debole: la catena si spezza.
+<b>Crack!</b> ${MA(NOR[q.k])} doesn’t feel the weak force: the chain breaks.
+
+Anche il <b>neutrino</b> la sente: per lui è quasi l’unica forza!
+The <b>neutrino</b> feels it too: for the neutrino it’s almost the only force!
+
+`Catena da <b>${m}</b>! Più è lunga, più ne prendi.`
+`A chain of <b>${m}</b>! The longer it is, the more you catch.`
+
+Servono almeno <b>tre anelli</b>: tocca altre creature, poi ritocca l’ultima.
+You need at least <b>three links</b>: tap more creatures, then tap the last one again.
+
+`Presi ${Math.min(n,META)} su ${META}`
+`Caught ${Math.min(n,META)} of ${META}`
+
+`Presi ${n} su ${META}`
+`Caught ${n} of ${META}`
+
+<b>Chi sente la forza debole?</b> Quasi tutti! <b>Unisci</b> almeno tre creature col dito, senza toccare <b>luce</b> e <b>gluoni</b>.
+<b>Who feels the weak force?</b> Almost everyone! <b>Link</b> at least three creatures with your finger, without touching <b>light</b> or <b>gluons</b>.
+
+'Chiudi la catena'
+'Close the chain'
+
+Anche la <b>luce</b> sente la gravità!
+<b>Light</b> feels gravity too!
+
+Pesanti o leggerissime, cadono <b>tutte allo stesso modo</b>: la gravità accelera tutti uguale.
+Heavy or super light, they all fall <b>the same way</b>: gravity speeds everyone up equally.
+
+Caduto! Anche <b>${nomeC(q.k)}</b> sente la gravità: prendilo con la <b>rete</b>.
+It fell! <b>${nomeC(q.k)}</b> feels gravity too: catch it with the <b>net</b>.
+
+<b>Chi sente la gravità?</b> Tutti! <b>Muovi la rete</b> e prendi le creature che cadono: leggere o pesanti.
+<b>Who feels gravity?</b> Everyone! <b>Move the net</b> and catch the falling creatures, light or heavy.
+
+Il nucleo cresce! La forza forte tiene tutti <b>stretti stretti</b>.
+The nucleus is growing! The strong force holds them all <b>really tight</b>.
+
+Ancora! Il nucleo si riempie.
+More! The nucleus is filling up.
+
+'Aggiungi la creatura scelta'
+'Add the chosen creature'
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]

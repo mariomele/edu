@@ -1520,20 +1520,8 @@ const gemma=(c,x,y)=>{c.fillStyle='#ffe14d';c.beginPath();for(const[a,b]of[[0,-.
 targhetta=(c,a,b,x,y)=>{bar(c,x-.155,y-.06,.31,.12,'#ffffff',.035);scritta(c,a,x*S,(y-.026)*S,px(.034),{col:C.gr});scritta(c,b,x*S,(y+.026)*S,px(.042),{col:C.v})},
 ostacolo=(c,t,x,w,P)=>{for(const[a,b]of P){if(b-a<.02)continue;if(t==='muro'){bar(c,x,a,w,b-a,'#8d97ad',.02);bar(c,x+.012,a+.01,w-.024,b-a-.02,'#a9b3c8',.015);for(let y=a+.06;y<b-.02;y+=.1)for(let q=x+.04;q<x+w-.02;q+=.07)cir(c,q,y,.007,'#76819a')}else{c.save();c.beginPath();c.roundRect(x*S,a*S,w*S,(b-a)*S,S*.02);c.fillStyle='#63d47144';c.fill();c.clip();for(let q=-1;q<(w+1)/.06;q++){ret(c,[[x+q*.06,a],[x+q*.06+.75,a+.75]],C.ve,.008);ret(c,[[x+q*.06,a],[x+q*.06-.75,a+.75]],C.ve,.008)}c.restore()}}};
 
-/* chi sente questo gigante? Le creature cadono: si toccano solo quelle che gli danno retta */
+/* chi sente questo gigante: lo usano i quattro giochi delle forze in f.js */
 const SENTE={ge:k=>!!(CAR[k]),gf:k=>!!INDOLE[k].f,gd:k=>k!=='y'&&k!=='g',gg:()=>true};
-async function chiSente(f){const si=SENTE[f],nomeC=k=>PZ[k].n,K=Object.keys(INDOLE),Y=K.filter(si),N=K.filter(k=>!si(k)),META=f==='gg'?12:10;
- const T={ge:['<b>Chi sente la forza elettrica?</b> Tocca solo chi ha una <b>carica</b>. Lascia cadere gli altri!',k=>`<b>${nomeC(k)}</b>: carica zero, non mi sente.`,k=>`Scappato! <b>${nomeC(k)}</b> ha carica ${CAR[k]}: mi sente eccome.`,'La forza elettrica parla solo con chi ha una <b>carica</b>. Fotoni e neutrini non la sentono!'],
-  gf:['<b>Chi sente la forza forte?</b> Tocca solo <b>quark e gluoni</b>. Lascia cadere gli altri!',k=>`<b>${nomeC(k)}</b>: non è un quark, non mi sente.`,k=>`Scappato! <b>${nomeC(k)}</b> mi sente eccome.`,'La forza forte parla solo con <b>quark e gluoni</b>. Elettroni e neutrini le passano accanto.'],
-  gd:['<b>Chi sente la forza debole?</b> Quasi tutti! Tocca tutti, tranne <b>luce e gluoni</b>.',k=>`<b>${nomeC(k)}</b>: con me non parla.`,k=>`Scappato! <b>${nomeC(k)}</b> mi sente.`,'La sentono <b>tutti i quark e tutti i leptoni</b>, perfino i neutrini. Per loro è quasi l’unica!'],
-  gg:['<b>Chi sente la gravità?</b> Tocca in fretta… e guarda se qualcuno si salva!',k=>'',k=>`Scappato! Anche <b>${nomeC(k)}</b> cade.`,'La gravità la sentono <b>tutti</b>, anche la luce! Ma tra particelle così piccole è debolissima.']}[f];
- let L=[],prox=.3,n=0,su=null,ul='',t=0,far=0;const s={bg:FM.find(m=>m[2]===f)[3],vai(dt){t+=dt;for(const p of SCI){p.x+=p.a*dt;p.y+=p.b*dt;p.t-=dt*1.6}SCI=SCI.filter(p=>p.t>0);far=Math.max(0,far-dt);if(!su)return;if((prox-=dt)<=0){prox=Math.max(.62,1.15-n*.05);let k;do k=pick(N.length&&Math.random()<.42?N:Y);while(k===ul);ul=k;let x;do x=rnd(.12,.88);while(L.some(q=>q.y<.35&&Math.abs(q.x-x)<.2));L.push({k,x,y:.1,v:.17+n*.011})}
-   for(const q of L){if(q.su){q.x+=(.5-q.x)*dt*6;q.y+=(.95-q.y)*dt*6;q.su-=dt;continue}q.y+=q.v*dt*(aiu>0?.5:1);if(q.y>.8){q.via=1;if(si(q.k)){suona.no();di(T[2](q.k))}}}
-   L=L.filter(q=>!q.via&&!(q.su<=0))},
-  disegna(c){bb(c,f,.5,.94,.3+(far?.04:0));for(const q of L){cir(c,q.x,q.y,.085,'#ffffffcc',q.su?C.ve:null,.01);bb(c,q.k,q.x,q.y,q.su?.1:.15)}for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col);},
-  tocca(x,y){if(!su)return;const V=L.filter(q=>!q.su),j=vicino(V.map(q=>[q.x,q.y]),x,y,.12);if(j<0)return;const q=V[j];if(si(q.k)){q.su=.5;n++;far=.3;nota(400+n*60,.16);botti(q.x,q.y,C.g,14);pallini(n,META);if(n===META){const g=su;su=null;g()}}else{q.via=1;scossa=.25;suona.no();botti(q.x,q.y,C.gr,10);L=L.filter(o=>o!==q);di(T[1](q.k))}},
-  qui(){const q=su&&L.filter(q=>!q.su&&si(q.k)).sort((a,b)=>b.y-a.y)[0];return q?[q.x,q.y,!n]:null}};
- pallini(0,META);SCI=[];di(T[0]);sc=s;await new Promise(r=>{su=r;ctl.replaceChildren(tastiera('Prendi il più basso',()=>{const q=L.filter(q=>!q.su).sort((a,b)=>b.y-a.y)[0];if(q)s.tocca(q.x,q.y)}))});suona.gloria();di(T[3]);await att(.5);await avanti('Conosci il gigante')}
 /* ================= LE PROVE: dopo il gioco della scoperta, ogni famiglia ha il suo. Corsa, molla, fantasma, specchi, scontro: sempre più difficili ================= */
 const PROVA={u:'corsa',d:'corda',e:'corsa',y:'luce',g:'corda',m:'corsa',s:'corda',ne:'fanta',nm:'fanta',ta:'corsa',nt:'fanta',W:'urto',Z:'urto',c:'corda',b:'corsa',t:'urto',H:'luce'};
 const NOMEP={corsa:'La corsa',corda:'La molla',fanta:'Il fantasma',luce:'Gli specchi',urto:'Lo scontro'};
@@ -1676,6 +1664,102 @@ async function urto(k){const D=URTO[k],bg='#2a1450',CX=.46,CY=.56,R=.27;
  SCI=[];pallini(0,0);sc=s;di('Tocca lo schermo quando il fascio passa nella <b>cavità</b> gialla. Una spinta per giro!');
  await new Promise(r=>{su=r;ctl.replaceChildren(tasto('Spingi!','btn spingi',()=>spingi()))});
  await pagella(k,{W:[['Massa','86 protoni'],['Carica','+1 o −1'],['Vita','Un attimo']],Z:[['Massa','97 protoni'],['Carica','Zero'],['Vita','Un attimo']],t:[['Massa','184 protoni'],['Carica','+2/3'],['Vita','Un attimo']]}[k],`Spinte a tempo: ${ok} su ${prove}`)}
+/* ================= CHI LO SENTE? Quattro giochi diversi, uno per gigante, sempre più difficili ================= */
+/* calamita: gira il campo. Molla forte: trascina nel nucleo. Debole: disegna la catena. Gravità: prendi chi cade */
+const nomeC=k=>PZ[k].n,TUTTI=()=>Object.keys(INDOLE);
+const tondoC=(c,k,x,y,h=.13,o)=>{cir(c,x,y,h*.6,'#ffffffcc',o,.008);bb(c,k,x,y,h)};
+async function chiSente(f){const bg=FM.find(m=>m[2]===f)[3];SCI=[];
+ const fine=async t=>{suona.gloria();di(t);await att(.5);await avanti('Conosci il gigante')};
+ if(f==='ge')return fine(await smista(bg));if(f==='gf')return fine(await incolla(bg));if(f==='gd')return fine(await catena(bg));return fine(await cadono(bg))}
+
+/* ---- ELETTRICA: le creature passano nel campo. Gira la calamita perché le cariche finiscano nella stella ---- */
+async function smista(bg){const META=8,K=TUTTI();let L=[],dir=1,n=0,prox=.6,su=null,giri=0,neu=0,t=0;
+ const s={bg,vai(dt){sciVai(dt);if(!su)return;t+=dt;if((prox-=dt)<=0){const v=.3+n*.014;prox=Math.max(1.05,1.7-n*.08);let k;do k=pick(K);while(L.some(q=>q.k===k));L.push({k,x:.04,y:.52,vy:0,v})}
+   for(const q of L){q.x+=q.v*dt;if(q.x>.3&&q.x<.6)q.vy+=-2.4*(INDOLE[q.k].q)*dir*dt;q.y=Math.max(.16,Math.min(.9,q.y+q.vy*dt));
+    if(q.x>.84&&!q.via){q.via=1;const z=q.y<.4?0:q.y<.64?1:2,c=INDOLE[q.k].q;
+     if(!c){if(!neu++)di(`<b>${nomeC(q.k)}</b> tira dritto: ha carica zero, la calamita non lo sente.`);nota(520,.08,{v:.08})}
+     else if(z===0){n++;pallini(n,META);nota(400+n*60,.16);botti(.9,.29,C.g,14);if(n===1)di(`Preso! ${CAR[q.k][0]==='+'?'Un <b>+</b>':'Un <b>−</b>'} gira da una parte, il segno opposto dall’altra.`);if(n===META){const f=su;su=null;f()}}
+     else{suona.no();scossa=.2;di(`Dalla parte sbagliata! <b>${nomeC(q.k)}</b> ha carica ${CAR[q.k]}: gira la calamita <b>prima</b> che entri.`);if(errori>2)aiuta()}}}
+   L=L.filter(q=>q.x<1.05)},
+  disegna(c){bb(c,'ge',.1,.9,.14);bar(c,.3,.16,.3,.76,dir>0?'#ff5d7333':'#3cbcf533',.03);/* in alto il segno che sale, in basso quello che scende */for(const[t,y]of[[dir>0?'+':'−',.24],[dir>0?'−':'+',.82]]){cir(c,.45,y,.055,t==='+'?C.co:'#1a8fc4');etic(c,t,.45,y+.005,{d:.08,f:FD,fondo:null,col:'#ffffff'})}
+   etic(c,dir>0?'Il + sale':'Il − sale',.45,.12,{d:.036,fondo:C.n,col:'#ffffff'});
+   bar(c,.84,.18,.13,.22,C.g,.03);sco(c,.905,.29,.045,5,'#ffffff');bar(c,.84,.44,.13,.18,'#ffffff66',.03);etic(c,'Zero',.905,.53,{d:.028,fondo:null});bar(c,.84,.66,.13,.22,'#2a104622',.03);
+   ret(c,[[0,.52],[.3,.52]],'#2a104633',.006,[.01,.012]);for(const q of L){tondoC(c,q.k,q.x,q.y,.12);if(CAR[q.k])etic(c,CAR[q.k],q.x,q.y-.09,{d:.03,fondo:C.n,col:'#ffffff'})}
+   for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col)},
+  gira(){if(!su)return;dir=-dir;giri++;nota(dir>0?620:460,.08,{v:.12})},
+  tocca(){s.gira()},freccia(a,b){if(b&&Math.sign(-b)!==dir)s.gira()},
+  /* la prossima carica che entra nel campo: se il verso è sbagliato, va girato */
+  meta(){const q=L.filter(q=>q.x<.6&&INDOLE[q.k].q).sort((a,b)=>b.x-a.x)[0];return q&&Math.sign(INDOLE[q.k].q)!==dir?[.45,.55]:null},
+  qui:()=>{const m=s.meta();return su&&m?[...m,!giri]:null}};
+ pallini(0,META);di('<b>Chi sente la forza elettrica?</b> Chi ha una carica gira nel campo. <b>Tocca</b> per girare la calamita e manda le cariche nella <b>stella</b>!');sc=s;
+ await new Promise(r=>{su=r;ctl.replaceChildren(tastiera('Gira la calamita',()=>s.gira()))});
+ return 'La forza elettrica parla solo con chi ha una <b>carica</b>, e il <b>+</b> e il <b>−</b> girano al contrario. Fotoni e neutrini tirano dritto.'}
+
+/* ---- FORTE: trascina nel nucleo. Si attacca solo chi la sente, e solo da vicinissimo ---- */
+async function incolla(bg){const META=9,K=TUTTI(),Y=K.filter(SENTE.gf),N=K.filter(k=>!SENTE.gf(k)),CX=.5,CY=.55,RN=.13;let L=[],IN=[],n=0,su=null,pr=null,sel=0,kb=0,prox=0,via=0,mosso=0;
+ const nuovo=()=>{const k=Math.random()<.5||!L.some(q=>SENTE.gf(q.k))?pick(Y):pick(N),a=rnd(0,TAU),bordo=Math.random()<.5;L.push({k,x:bordo?pick([.1,.9]):rnd(.1,.9),y:bordo?rnd(.22,.9):pick([.22,.9]),a:Math.cos(a)*rnd(.05,.1),b:Math.sin(a)*rnd(.05,.1),t:0})};
+ for(let i=0;i<6;i++)nuovo();
+ const molla=q=>{if(Math.hypot(q.x-CX,q.y-CY)>RN+.03)return;if(SENTE.gf(q.k)){IN.push(q.k);L=L.filter(o=>o!==q);n++;pallini(n,META);nota(300+n*50,.18);botti(CX,CY,C.ve,16);
+   if(n%3===0)di(n===3?'Il nucleo cresce! La forza forte tiene tutti <b>stretti stretti</b>.':'Ancora! Il nucleo si riempie.');else if(n===1)di('Incollato! Chi la sente si attacca, ma solo <b>da vicinissimo</b>.');if(n===META){const f=su;su=null;f()}}
+  else{suona.no();scossa=.25;const u=Math.atan2(q.y-CY,q.x-CX);q.x=CX+Math.cos(u)*(RN+.1);q.y=CY+Math.sin(u)*(RN+.1);q.a=Math.cos(u)*.35;q.b=Math.sin(u)*.35;di(`<b>Boing!</b> ${MA(NOR[q.k]||nomeC(q.k))} non sente la forza forte: scivola via.`);if(errori>2)aiuta()}};
+ const s={bg,vai(dt){sciVai(dt);if(!su)return;if((prox-=dt)<=0){prox=1.2;if(L.length>=7){const v=L.find(q=>!SENTE.gf(q.k)&&q!==pr);if(v)L.splice(L.indexOf(v),1)}if(L.length<7)nuovo()}
+   for(const q of L){if(q===pr)continue;q.t+=dt;q.x+=q.a*dt;q.y+=q.b*dt;if(q.x<.08||q.x>.92)q.a=-q.a;if(q.y<.2||q.y>.92)q.b=-q.b;q.a*=1-dt*.3;q.b*=1-dt*.3;if(Math.hypot(q.a,q.b)<.04){q.a+=rnd(-.05,.05);q.b+=rnd(-.05,.05)}
+    const d=Math.hypot(q.x-CX,q.y-CY);if(d<RN+.06){q.x=CX+(q.x-CX)/d*(RN+.06);q.y=CY+(q.y-CY)/d*(RN+.06);q.a=-q.a;q.b=-q.b}}},
+  disegna(c){bb(c,'gf',.1,.12,.12);cir(c,CX,CY,RN+.03,'#63d47133',C.ve2,.006);cir(c,CX,CY,RN,'#ffffff55');IN.slice(-9).forEach((k,i)=>{const a=i*TAU/Math.min(9,IN.length)+(fermo?0:giro*.6),r=IN.length>1?RN*.55:0;bb(c,k,CX+r*Math.cos(a),CY+r*Math.sin(a),.07)});
+   for(const[i,q]of L.entries()){tondoC(c,q.k,q.x,q.y,q===pr?.15:.12,kb&&i===sel?C.g:null)}etic(c,`Nel nucleo ${n} su ${META}`,.5,.08,{d:.04,fondo:C.n,col:'#ffffff'});for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col)},
+  tocca(x,y){kb=0;if(!su)return;const j=vicino(L.map(q=>[q.x,q.y]),x,y,.1);pr=j<0?null:L[j];mosso=0},muovi(x,y,p){if(pr&&p){if(Math.hypot(x-pr.x,y-pr.y)>.03)mosso=1;pr.x=Math.max(.06,Math.min(.94,x));pr.y=Math.max(.18,Math.min(.94,y));pr.a=pr.b=0}},
+  /* un tocco senza trascinare la lancia dritta nel nucleo */
+  lascia(){if(pr){const q=pr;pr=null;if(!mosso){q.x=CX+.1;q.y=CY}molla(q)}},
+  freccia(a,b){kb=1;if(L.length)sel=(sel+(a||b)+L.length)%L.length},
+  /* per il bot: chi prendere e dove portarlo */
+  meta(){const q=L.find(q=>SENTE.gf(q.k));return su&&q?[q.x,q.y,CX,CY]:null},
+  qui:()=>{const q=su&&L.find(q=>SENTE.gf(q.k));return q?[q.x,q.y,!n]:null}};
+ pallini(0,META);di('<b>Chi sente la forza forte?</b> <b>Tocca</b> o trascina le creature nel nucleo: resta solo chi la sente. Riempilo!');sc=s;
+ await new Promise(r=>{su=r;ctl.replaceChildren(tastiera('Porta nel nucleo la creatura scelta',()=>{kb=1;const q=L[sel%L.length];if(q){q.x=CX+.1;q.y=CY;molla(q)}}))});
+ return 'La forza forte parla solo con <b>quark e gluoni</b>, e solo da vicinissimo. Elettroni e neutrini le passano accanto.'}
+
+/* ---- DEBOLE: disegna una catena. La sentono quasi tutti, ma luce e gluoni la spezzano ---- */
+async function catena(bg){const META=12,K=TUTTI(),Y=K.filter(SENTE.gd),N=['y','g'];let L=[],ch=[],n=0,su=null,giu=0,cur=null,kb=0,nu=0,nuovi=0;
+ const posto=()=>{let x,y,i=0;do{x=rnd(.1,.9);y=rnd(.22,.92);i++}while(i<60&&L.some(q=>Math.hypot(q.x-x,q.y-y)<.15));return[x,y]};
+ const metti=(k)=>{const[x,y]=posto();L.push({k,x,y,f:rnd(0,TAU)})};for(let i=0;i<11;i++)metti(pick(Y));for(let i=0;i<4;i++)metti(N[i%2]);
+ const pos=q=>[q.x+.015*Math.sin(giro*1.3+q.f),q.y+.015*Math.cos(giro*1.1+q.f)];
+ const rompi=q=>{suona.no();scossa=.3;botti(...pos(q),C.co,12);di(`<b>Crac!</b> ${MA(NOR[q.k])} non sente la forza debole: la catena si spezza.`);ch=[];giu=0;cur=null;if(errori>2)aiuta()};
+ const tocca=q=>{if(ch.includes(q))return;if(!SENTE.gd(q.k))return rompi(q);ch.push(q);nota(330*2**(ch.length*2/12),.1,{v:.12});if(q.k[0]==='n'&&!nu++)di('Anche il <b>neutrino</b> la sente: per lui è quasi l’unica forza!')};
+ const chiudi=()=>{giu=0;cur=null;if(ch.length>=3){n+=ch.length;botti(...pos(ch.at(-1)),C.g,20);suona.si();L=L.filter(q=>!ch.includes(q));const m=ch.length;ch=[];for(let i=0;i<m;i++)metti(pick(Y));if(Math.random()<.6)metti(pick(N));pallini(Math.min(n,META),META);if(n>=META){const f=su;su=null;f()}else di(`Catena da <b>${m}</b>! Più è lunga, più ne prendi.`)}else if(ch.length)di('Servono almeno <b>tre anelli</b>: tocca altre creature, poi ritocca l’ultima.')};
+ const s={bg,vai(dt){sciVai(dt)},
+  disegna(c){bb(c,'gd',.9,.1,.12);if(ch.length){const P=ch.map(pos);if(cur)P.push(cur);ret(c,P,'#ff9ccb',.022);ret(c,P,'#ffffff',.008)}
+   for(const q of L){const[x,y]=pos(q),cattivo=!SENTE.gd(q.k);if(cattivo)cir(c,x,y,.075,'#2a10461a');tondoC(c,q.k,x,y,.12,kb&&q===s.qk?C.g:ch.includes(q)?C.v:null)}
+   etic(c,`Presi ${Math.min(n,META)} su ${META}`,.5,.08,{d:.04,fondo:C.n,col:'#ffffff'});for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col)},
+  sopra(x,y){const j=vicino(L.map(pos),x,y,.065);return j<0?null:L[j]},
+  tocca(x,y){kb=0;if(!su)return;const q=s.sopra(x,y);if(!q)return;if(ch.length>=3&&q===ch.at(-1))return chiudi();giu=1;nuovi=0;const l=ch.length;tocca(q);nuovi=ch.length-l;cur=[x,y]},
+  muovi(x,y,p){if(!giu||!p||!su)return;cur=[x,y];const q=s.sopra(x,y),l=ch.length;if(q)tocca(q);nuovi+=ch.length-l},
+  /* trascinando si chiude da soli; a tocchi si chiude ritoccando l’ultimo */
+  lascia(){if(!giu)return;giu=0;cur=null;if(nuovi>1&&ch.length>=3)chiudi()},
+  /* da tastiera: le frecce spostano la scelta sulla creatura più vicina in quella direzione, il tasto la aggiunge */
+  freccia(a,b){if(!su)return;kb=1;const da=s.qk?pos(s.qk):[.5,.55],C2=L.filter(q=>q!==s.qk).map(q=>[q,pos(q)]).filter(([,p])=>(p[0]-da[0])*a+(p[1]-da[1])*b>.02).sort((u,v)=>Math.hypot(u[1][0]-da[0],u[1][1]-da[1])-Math.hypot(v[1][0]-da[0],v[1][1]-da[1]));if(C2[0])s.qk=C2[0][0]},
+  /* per il bot: tre creature vicine che la sentono, in fila */
+  meta(){if(!su)return null;if(ch.length>=3)return pos(ch.at(-1));const u=ch.at(-1)||{x:.5,y:.55},v=L.filter(q=>SENTE.gd(q.k)&&!ch.includes(q)).sort((p,q)=>Math.hypot(p.x-u.x,p.y-u.y)-Math.hypot(q.x-u.x,q.y-u.y))[0];return v?pos(v):null},
+  qui:()=>{const m=s.meta();return m&&!giu?[...m,!n]:null}};
+ pallini(0,META);di('<b>Chi sente la forza debole?</b> Quasi tutti! <b>Unisci</b> almeno tre creature col dito, senza toccare <b>luce</b> e <b>gluoni</b>.');sc=s;
+ await new Promise(r=>{su=r;ctl.replaceChildren(tastiera('Aggiungi la creatura scelta',()=>{if(s.qk&&L.includes(s.qk))tocca(s.qk)}),tastiera('Chiudi la catena',()=>chiudi()))});
+ return 'La sentono <b>tutti i quark e tutti i leptoni</b>, perfino i neutrini. Per loro è quasi l’unica!'}
+
+/* ---- GRAVITÀ: cadono tutti, leggeri e pesanti, nello stesso modo. Prendili con la rete ---- */
+async function cadono(bg){const META=14,K=TUTTI(),G=1.1;let L=[],n=0,su=null,rx=.5,tx=.5,prox=.4,luce=0,ins=0;
+ const s={bg,vai(dt){sciVai(dt);if(!su)return;rx+=(tx-rx)*Math.min(1,dt*12);if((prox-=dt)<=0){prox=Math.max(.5,1.1-n*.045);const k=pick(K),x=rnd(.1,.9);L.push({k,x,y:.14,vx:n>5?rnd(-.12,.12):0,vy:0});if(n>8&&Math.random()<.4)L.push({k:pick(K),x:Math.min(.9,Math.max(.1,x+pick([-.35,.35]))),y:.14,vx:0,vy:0})}
+   for(const q of L){q.vy+=G*dt*(aiu>0?.5:1);q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.x<.06||q.x>.94)q.vx=-q.vx;
+    if(q.y>.84&&!q.via){if(Math.abs(q.x-rx)<.1){q.via=1;n++;pallini(n,META);nota(380+n*40,.14);botti(q.x,.86,C.g,10);
+      if(q.k==='y'&&!luce++)di('Anche la <b>luce</b> sente la gravità!');else if(n===4&&!ins++)di('Pesanti o leggerissime, cadono <b>tutte allo stesso modo</b>: la gravità accelera tutti uguale.');if(n===META){const f=su;su=null;f()}}
+     else if(q.y>.95){q.via=1;suona.no();di(`Caduto! Anche <b>${nomeC(q.k)}</b> sente la gravità: prendilo con la <b>rete</b>.`);if(errori>3)aiuta()}}}
+   L=L.filter(q=>!q.via)},
+  disegna(c){bar(c,0,.93,1,.07,'#63d47188',0);bb(c,'gg',.9,.12,.12);for(const q of L)tondoC(c,q.k,q.x,q.y,.11);
+   const x=rx;bar(c,x-.11,.84,.22,.05,C.v,.025);for(let i=0;i<5;i++)ret(c,[[x-.1+i*.05,.85],[x-.08+i*.05,.89]],'#ffffff88',.004);etic(c,`Presi ${n} su ${META}`,.5,.08,{d:.04,fondo:C.n,col:'#ffffff'});for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col)},
+  tocca(x){tx=Math.max(.1,Math.min(.9,x))},muovi(x){s.tocca(x)},freccia(a){tx=Math.max(.1,Math.min(.9,tx+a*.09))},
+  /* il prossimo che tocca terra e dove arriverà */
+  meta(){const q=L.filter(q=>!q.via).sort((a,b)=>b.y-a.y)[0];if(!q)return null;const t=(-q.vy+Math.sqrt(q.vy*q.vy+2*G*Math.max(0,.86-q.y)))/G;return[Math.max(.1,Math.min(.9,q.x+q.vx*t)),.86]},
+  qui:()=>{const m=su&&s.meta();return m?[...m,!n]:null}};
+ pallini(0,META);di('<b>Chi sente la gravità?</b> Tutti! <b>Muovi la rete</b> e prendi le creature che cadono: leggere o pesanti.');sc=s;ctl.replaceChildren();await new Promise(r=>su=r);
+ return 'La gravità la sentono <b>tutti</b>, anche la luce! Ma tra particelle così piccole è debolissima.'}
 /* ================= DA STAMPARE: schede, carte e poster. Tutto in unità --u: un millimetro sulla carta, una frazione della larghezza nell'anteprima ================= */
 /* il QR del gioco, 33 righe di 33 moduli in esadecimale (fatto con CoreImage); la versione inglese ha il suo */
 const QR='1fc017a7f104d34841175a71e5d175b24b5d17567945d105e46f411fd55557f001017e0017c2cb77c11b0db26d18f1f9496158c9c19c04e553fb80193a4947034ef1cde1225e0eec06c2a87b91a36c7a6f094cb59f6063593f3f0e6a449bb1b8af174515e80ecc21416d78bf13f64e5f9001bdf3151fc7b87541059af31e175213dfa17532cb9d175bb9d64104764cdc1fd968322',
