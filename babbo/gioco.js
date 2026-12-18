@@ -313,7 +313,7 @@ const T=[
     +(v>F.meteoraMax?L(' Più veloce delle stelle cadenti, che bruciano nell’aria!',' Faster than shooting stars, which burn up in the air!'):''))};
   scena();
   a.ctl(`<div class="reg"><label for="r1">${L('Distanza fra una casa e l’altra','Distance between homes')} <output id="o1"></output></label><input id="r1" type="range" min="0" max="1000" step="1" value="${Math.round(lg(100)/lg(500)*1000)}"></div><button class="btn" id="b0">${L('Parti!','Go!')}</button>`);
-  $('#r1').oninput=e=>{d=Math.pow(500,e.target.value/1000);scena();testo()};testo();
+  $('#r1').oninput=e=>{d=Math.pow(500,e.target.value/1000);scena();testo()};testo();a.msg($('#msg').innerHTML+L(' <b>Sfida:</b> trova la distanza con cui Babbo non sveglia nessuno.',' <b>Challenge:</b> find a distance where Santa wakes nobody.'));
   a.loop((t)=>{const dt=Math.min(.05,(t-(last||t))/1000);last=t;x0=(x0-dt*clamp(lg(F.v(d))*120,60,900))%300;const g=$('#cs');if(g)g.setAttribute('transform',`translate(${x0} 0)`)});
   a.on('b0',()=>{lanci++;if(d<=3)vic=true;SU.boom();const g=$('#bm');g.innerHTML=`<circle cx="400" cy="150" r="20" fill="none" stroke="#fff" stroke-width="10"><animate attributeName="r" from="20" to="600" dur="1.1s" fill="freeze"/><animate attributeName="stroke-opacity" from="1" to="0" dur="1.1s" fill="freeze"/></circle>`;
    setTimeout(()=>{const c=$('#cs');if(c)c.innerHTML=Array.from({length:12},(_,i)=>casa(i*150,330,.8,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471'][i%4],1,1)).join('')},120);
@@ -545,7 +545,7 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
   <li>${L('Luce 299.792 km/s; relatività ristretta, Albert Einstein, 1905. Piloti di caccia: circa 9 g con la tuta anti-g.','Light 299,792 km/s; special relativity, Albert Einstein, 1905. Fighter pilots: about 9 g with a g-suit.')}</li>
   <li>${L('Energia usata dall’umanità: circa 620 miliardi di miliardi di joule all’anno (Energy Institute, 2024).','Energy used by humanity: about 620 quintillion joules a year (Energy Institute, 2024).')}</li>
   <li>${L('Bomba di Hiroshima circa 15 chilotoni, 63.000 miliardi di joule; la bomba più grande mai esplosa (Tsar Bomba, 1961) 50 megatoni; il Sole emette 383 milioni di miliardi di miliardi di watt; E = mc², Einstein, 1905.','Hiroshima bomb about 15 kilotons, 63 trillion joules; the biggest bomb ever exploded (Tsar Bomba, 1961) 50 megatons; the Sun gives off 383 septillion watts; E = mc², Einstein, 1905.')}</li>
-  <li>${L('Ipotesi del gioco: due bambini per casa, 100 metri fra le case, Babbo di 120 chili, camino largo 20 cm e alto 10 m, merenda da 150 calorie.','Game assumptions: two children per home, 100 metres between homes, Santa weighing 120 kilos, chimney 20 cm wide and 10 m tall, a 150-calorie snack.')}</li></ol></div>`;
+  <li>${L('Ipotesi del gioco: due bambini per casa, 100 metri fra le case (in realtà fra 25 e 250), Babbo di 120 chili, camino largo 20 cm e alto 10 m, merenda da 150 calorie.','Game assumptions: two children per home, 100 metres between homes (really 25 to 250), Santa weighing 120 kilos, chimney 20 cm wide and 10 m tall, a 150-calorie snack.')}</li></ol></div>`;
  $('#pg h1').focus({preventScroll:true})}
 
 /* ---------- strada ---------- */
