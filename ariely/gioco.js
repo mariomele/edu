@@ -30,9 +30,11 @@ const avanti=(t=L('Avanti','Next'))=>new Promise(ok=>{ctl(`<button class="btn" d
 const scegli=(o,cls='')=>new Promise(ok=>{const c=ctl(`<div class="scelte ${cls}">${o.map((x,i)=>`<button class="btn w" data-o="${i}">${x}</button>`).join('')}</div>`);$$('[data-o]',c).forEach(b=>b.onclick=()=>{suono.tap();ok(+b.dataset.o)});fuoco()});
 const fmt=(v,u)=>u==='%'||!u?nf(v,1):u==='$'?nf(v,1)+' $':nf(v,1)+' '+u;
 const leva=(o)=>new Promise(ok=>{const mid=o.start??Math.round((o.min+o.max)/2/o.step)*o.step;
- const c=ctl(`<div class="leva"><output id="lv">${fmt(mid,o.u)}</output><input type="range" id="lr" min="${o.min}" max="${o.max}" step="${o.step}" value="${mid}" aria-label="${o.lab}"><div class="lim"><span>${fmt(o.min,o.u)}</span><span>${fmt(o.max,o.u)}</span></div></div><button class="btn" id="lk" disabled>${L('Sposta il cursore','Move the slider')}</button>`);
+ const c=ctl(`<div class="leva"><output id="lv">${fmt(mid,o.u)}</output><div class="pista"><input type="range" id="lr" min="${o.min}" max="${o.max}" step="${o.step}" value="${mid}" aria-label="${o.lab}">${o.raz!=null?`<i class="rzp" style="--g:${(o.raz-o.min)/(o.max-o.min)}" aria-hidden="true">${L('Razio','Ratio')} ${fmt(o.raz,o.u)}</i>`:''}</div><div class="lim"><span>${fmt(o.min,o.u)}</span><span>${fmt(o.max,o.u)}</span></div></div>${o.raz!=null?`<p class="nota">${L('Per la stella, finisci molto più vicino di Razio al risultato vero.','For the star, land much closer than Ratio to the real result.')}</p>`:''}<button class="btn" id="lk" disabled>${L('Sposta il cursore','Move the slider')}</button>`);
  const r=$('#lr',c),k=$('#lk',c),tocca=()=>{$('#lv').textContent=fmt(+r.value,o.u);r.style.setProperty('--f',(r.value-o.min)/(o.max-o.min));r.setAttribute('aria-valuetext',fmt(+r.value,o.u));if(k.disabled){k.disabled=false;k.textContent=o.ok||L('Scommetto','Place my bet')}};
  r.style.setProperty('--f',(mid-o.min)/(o.max-o.min));r.oninput=tocca;r.onpointerdown=()=>setTimeout(tocca);r.onkeydown=e=>{if(e.key==='Enter'){tocca()}};k.onclick=()=>{suono.tap();ok(+r.value)};r.focus({preventScroll:true})});
+// le stelle della tappa si accendono appena guadagnate
+function stella(n){const e=$('#ss');if(!e)return;e.innerHTML=stelle(n);if(n){$$('#ss svg')[n-1].classList.add('nuova');sc().insertAdjacentHTML('beforeend','<b class="piu" aria-hidden="true">+1 ★</b>');setTimeout(()=>$('.piu')?.remove(),1300)}}
 function pip(n){$('#pip').innerHTML=[L('Gioca','Play'),L('Prevedi','Predict'),L('Scopri','Discover'),L('Usa','Use it')].map((x,i)=>`<li class="${i<n?'f':i===n?'on':''}"${i===n?' aria-current="step"':''}>${x}</li>`).join('')}
 // cento isolani su due zattere; move(n) ne porta n a sinistra
 function folla(a,b,n){const pos=(i,s)=>{const c=i%10,r=Math.floor(i/10);return`--x:${(s?53:2)+c*4.5}%;--y:${4+r*8.600}%`};
@@ -233,18 +235,17 @@ const tocca=s=>new Promise(ok=>{const A=$$(s,sc());A.forEach((b,i)=>b.onclick=()
 async function gioca(t,i){
  let st=1;const b=t.bet;pip(0);
  scena(`<div class="duo">${raz('=',0)}${bestia(t.id,1)}</div>`);parla(L('Qui si nasconde una creatura. Per scovarla, prima prova tu.','A creature is hiding here. To find it, have a go yourself first.'));await avanti(L('Gioca','Play'));
- await t.play();
+ await t.play();stella(1);
  pip(1);scena(`<div class="sfida"><div class="dato"><p>${b.pre}</p></div><div class="dice">${raz(fmt(b.raz),0)}<p class="fum">${b.say}</p></div></div>`);parla(L('Ecco l’esperimento vero. Razio ha già deciso. E tu?','Here is the real experiment. Ratio has already decided. What about you?'));await avanti(L('Sfido Razio','Challenge Ratio'));
  $('.sfida').classList.add('corta');parla(b.q);const v=await leva({...b,lab:b.q});S.bet[t.id]=v;save();
  const win=Math.abs(v-b.real)<=Math.abs(b.raz-b.real)/2;if(win)st++;
  ctl();parla(L('Vediamo che cosa hanno fatto davvero…','Let’s see what they really did…'));
  if(b.f){const mv=folla(b.f[0],b.f[1],b.raz);await sleep(900);await mv(b.real)}else{scena(`<div class="conta">${raz(fmt(b.raz),0)}<b id="cn">${fmt(b.raz,b.u)}</b></div>`);await sleep(500);for(let k=1;k<=14;k++){await sleep(110);$('#cn').textContent=fmt(Math.round((b.raz+(b.real-b.raz)*k/14)*(b.step<1?10:1))/(b.step<1?10:1),b.u);bip(300+k*25,.04)}$('.conta .rz').outerHTML=raz(fmt(b.real),1);await sleep(300)}
- win?suono.ok():suono.no();sc().insertAdjacentHTML('beforeend',righello(b,v));
+ win?suono.ok():suono.no();sc().insertAdjacentHTML('beforeend',righello(b,v));if(win)stella(st);
  parla(`<b>${win?L('Hai battuto Razio!','You beat Ratio!'):Math.abs(v-b.real)<Math.abs(b.raz-b.real)?L('Più vicino di Razio, ma non abbastanza per la stella.','Closer than Ratio, but not enough for the star.'):Math.abs(v-b.real)===Math.abs(b.raz-b.real)?L('Pari con Razio.','A tie with Ratio.'):L('Stavolta Razio era più vicino.','This time Ratio was closer.')}</b> ${t.k}`);await avanti(L('Chi è stato?','Who did it?'));
  pip(2);scena(`<div class="svela">${bestia(t.id,1)}</div>`,'raggi');ctl();parla('…');await sleep(800);$('.svela .bestia').classList.remove('sil');$('.svela').classList.add('pop');suono.ok();
- parla(`<b class="nome">${t.n}</b><span class="vero">${t.r}</span> ${t.d}`);await avanti();
- parla(`<b>${L('La contromossa','The countermove')}</b> ${t.m}`);await avanti();
- pip(3);scena(`<div class="duo">${bestia(t.id)}</div>`);if(await quiz(t.quiz))st++;
+ parla(`<b class="nome">${t.n}</b><span class="vero">${t.r}</span> ${t.d}<span class="contro"><b>${L('Contromossa','Countermove')}</b> ${t.m}</span>`);await avanti();
+ pip(3);scena(`<div class="duo">${bestia(t.id)}</div>`);if(await quiz(t.quiz))stella(++st);
  fine(t,i,st)}
 async function quiz([q,o,ok,f]){parla(q);const k=mix(o.map((_,i)=>i)),a=k[await scegli(k.map(i=>o[i]))];a===ok?suono.ok():suono.no();parla(`<b>${a===ok?L('Giusto!','Right!'):L(`Quasi. Era «${o[ok]}».`,`Not quite. It was “${o[ok]}”.`)}</b> ${f}`);await avanti();return a===ok}
 function fine(t,i,st){const old=S.st[t.id]||0;S.st[t.id]=Math.max(old,st);save();testa();suono.ok();const nx=X[i+1];
@@ -305,7 +306,7 @@ function diploma(){const all=X.every(x=>S.st[x.id]),g=GRADI.filter(x=>tot()>=x[0
 
 function rotta(){run++;window.speechSynthesis&&speechSynthesis.cancel();const h=location.hash.slice(1),i=idx(h),pg=i>=0&&aperta(i)?'gioco':h.startsWith('album')?'album':h==='diploma'?'diploma':'casa';
  ['casa','gioco','album','diploma'].forEach(p=>$('#'+p).hidden=p!==pg);$('#esci').hidden=pg==='casa';document.body.dataset.p=pg;testa();
- if(pg==='gioco'){const t=X[i];$('#gioco').style.setProperty('--c',t.c);$('#hh').innerHTML=`<small>${L('Tappa','Stage')} ${i+1} ${L('di','of')} 12</small><h1>${t.t}</h1>`;document.title=t.t+' · '+L('L’Isola dei Prevedibili','Predictable Island');scrollTo(0,0);ctl();(t.id==='caso'?caso:t.id==='finale'?finale:gioca)(t,i);return}
+ if(pg==='gioco'){const t=X[i];$('#gioco').style.setProperty('--c',t.c);$('#hh').innerHTML=`<small>${L('Tappa','Stage')} ${i+1} ${L('di','of')} 12${t.n?' <span id="ss"></span>':''}</small><h1>${t.t}</h1>`;stella(0);document.title=t.t+' · '+L('L’Isola dei Prevedibili','Predictable Island');scrollTo(0,0);ctl();(t.id==='caso'?caso:t.id==='finale'?finale:gioca)(t,i);return}
  document.title=L('L’Isola dei Prevedibili','Predictable Island');
  if(pg==='casa'){casa();h==='sentiero'?$('#sentiero').scrollIntoView():scrollTo(0,0)}
  if(pg==='album'){album();const e=h!=='album'&&document.getElementById(h);e?e.scrollIntoView({block:'center'}):scrollTo(0,0)}

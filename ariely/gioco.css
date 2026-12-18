@@ -153,3 +153,10 @@ input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;bac
 footer{background:var(--n);color:#fff;padding:26px 16px;text-align:center;font-size:16px}footer p{margin:0 auto 6px;max-width:76ch}footer :focus-visible{outline-color:var(--giallo)}
 @media print{.top,footer,#dip .scelte{display:none!important}body,.pag{background:#fff}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important;transition-delay:0s!important}.tempo{display:none}}
+
+/* stelle nella testata, Razio sulla pista, contromossa */
+#ss{vertical-align:middle;margin-left:6px}#ss .stelle{background:none;padding:0}#ss .stelle svg{width:20px;fill:#fff;stroke:var(--n);stroke-width:2}#ss .stelle .on{fill:var(--giallo)}#ss .nuova{animation:pop .6s}
+#sc{position:relative}.piu{position:absolute;top:14px;right:18px;z-index:5;padding:6px 14px;border-radius:99px;background:var(--giallo);color:var(--n);border:3px solid var(--n);font:400 22px "Titan One",Lexend;animation:piu 1.3s ease-out forwards;pointer-events:none}@keyframes piu{0%{transform:scale(0)}20%{transform:scale(1.15)}35%{transform:none;opacity:1}100%{transform:translateY(-40px);opacity:0}}
+.pista{position:relative;padding-bottom:26px}.rzp{position:absolute;bottom:0;left:calc(21px + var(--g)*(100% - 42px));translate:-50% 0;font:600 13px Lexend;font-style:normal;white-space:nowrap;background:#e9eef7;border:2px solid var(--n);border-radius:8px;padding:0 7px;pointer-events:none}.rzp::before{content:"";position:absolute;left:50%;top:-14px;width:3px;height:12px;background:var(--n);translate:-50% 0}
+.contro{display:block;margin-top:10px;padding-top:10px;border-top:2px dashed #d9d4e8}.contro b{margin-right:4px}
+@media(prefers-reduced-motion:reduce){.piu,#ss .nuova{animation:none}.piu{display:none}}
