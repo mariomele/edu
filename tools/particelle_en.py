@@ -1157,12 +1157,6 @@ The pipe closes into a ring. It’s called the <b>LHC</b> and it’s the biggest
 <b>27 chilometri</b>! A piedi ci vogliono più di cinque ore. L’anello passa sotto due nazioni. I quattro punti colorati sono gli <b>esperimenti</b>: lì i protoni si scontrano.
 <b>27 kilometres</b>! On foot it takes more than five hours. The ring runs under two countries. The four coloured dots are the <b>experiments</b>: that’s where the protons collide.
 
-I protoni vengono da un gas, l’<b>idrogeno</b>. Non partono subito nell’anello grande: prima prendono la rincorsa in quelli piccoli. <b>Premi per mandarli avanti.</b>
-The protons come from a gas, <b>hydrogen</b>. They don’t start in the big ring: first they take a run-up in the small ones. <b>Press to send them on.</b>
-
-'Al prossimo!'
-'Next one!'
-
 Dal <b>Linac4</b>, che è dritto, al <b>Booster</b>.
 From <b>Linac4</b>, which is straight, to the <b>Booster</b>.
 
@@ -1189,9 +1183,6 @@ To bend protons this fast you need super strong magnets, and they only work in t
 
 <b>271 gradi sotto zero</b>: più freddo dello spazio tra le stelle! Così l’elettricità corre nei magneti senza nessun ostacolo. Si chiamano [[sup|superconduttori]].
 <b>271 degrees below zero</b>: colder than the space between the stars! This way electricity runs through the magnets with nothing in its way. They are called [[sup|superconductors]].
-
-Ops! Senza magneti il protone va dritto e sbatte contro il tubo. <b>Accendi i magneti</b> e guarda.
-Oops! Without magnets the proton goes straight and hits the pipe. <b>Switch on the magnets</b> and watch.
 
 Nel tubo non ci deve essere <b>aria</b>, se no i protoni ci sbattono contro. <b>Tocca le palline azzurre</b> per toglierla tutta.
 There must be no <b>air</b> in the pipe, or the protons bump into it. <b>Tap the blue balls</b> to take it all out.
@@ -3583,6 +3574,63 @@ await spiega(J,'Done!')
 
 await avanti('Fatto!')}return}
 await avanti('Done!')}return}
+
+Non ancora! Tocca quando il protone passa dalla <b>porta verde</b>.
+Not yet! Tap when the proton goes past the <b>green gate</b>.
+
+'Salta al prossimo anello'
+'Jump to the next ring'
+
+I protoni vengono da un gas, l’<b>idrogeno</b>. Prima prendono la rincorsa negli anelli piccoli. <b>Tocca</b> quando il protone passa dalla <b>porta verde</b>!
+Protons come from a gas, <b>hydrogen</b>. First they get a running start in the small rings. <b>Tap</b> when the proton goes past the <b>green gate</b>!
+
+<b>Sbam!</b> Il magnete era spento e il protone è andato dritto. Accendili <b>prima</b> che arrivi!
+<b>Bang!</b> The magnet was off and the proton went straight. Switch them on <b>before</b> it gets there!
+
+Senza magneti il protone va dritto e sbatte contro il tubo. <b>Tocca ogni magnete</b> per accenderlo prima che arrivi il protone!
+Without magnets the proton goes straight and hits the pipe. <b>Tap each magnet</b> to switch it on before the proton arrives!
+
+'Accendi il prossimo magnete'
+'Switch on the next magnet'
+
+Ora mettilo alla prova! Escono quattro creature: <b>tocca lo strato</b> dove ciascuna si ferma.
+Now test it! Four creatures fly out: <b>tap the layer</b> where each one stops.
+
+'Prova il rivelatore'
+'Test the detector'
+
+Esce un <b>elettrone</b>. Dove si ferma?
+An <b>electron</b> flies out. Where does it stop?
+
+Esce un <b>fotone</b>, un lampo di luce. Dove si ferma?
+A <b>photon</b> flies out, a flash of light. Where does it stop?
+
+Esce un <b>protone</b>, fatto di quark. Dove si ferma?
+A <b>proton</b> flies out, made of quarks. Where does it stop?
+
+Esce un <b>muone</b>, il cugino pesante dell’elettrone. Dove si ferma?
+A <b>muon</b> flies out, the electron’s heavy cousin. Where does it stop?
+
+Il <b>tracciatore</b> vede passare chi ha carica, ma non ferma nessuno. Più fuori!
+The <b>tracker</b> sees charged creatures go by, but stops none of them. Further out!
+
+Passa oltre: questa creatura va <b>più lontano</b>.
+It goes past: this creature travels <b>further</b>.
+
+Troppo lontano: si ferma <b>prima</b>.
+Too far: it stops <b>sooner</b>.
+
+Giusto: il <b>giallo</b> ferma gli elettroni e misura la loro energia.
+Right: the <b>yellow</b> layer stops electrons and measures their energy.
+
+Sì: anche i <b>fotoni</b> si fermano nel giallo. E nel tracciatore non lasciano strada, perché non hanno carica.
+Yes: <b>photons</b> stop in the yellow too. And they leave no trail in the tracker, because they have no charge.
+
+Esatto: i protoni e le altre creature fatte di quark si fermano nell’<b>arancione</b>.
+Exactly: protons and the other creatures made of quarks stop in the <b>orange</b> layer.
+
+Il <b>muone</b> attraversa tutto: lo vedono solo le camere <b>viola</b>, e poi scappa via.
+The <b>muon</b> goes through everything: only the <b>purple</b> chambers see it, and then it escapes.
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
