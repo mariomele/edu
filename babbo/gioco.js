@@ -99,9 +99,9 @@ const stars=n=>`<span class="sts" role="img" aria-label="${n} ${L('stelle su 3',
 
 /* ---------- le dieci tappe ----------
    storia: vignette; dom: domanda con tre risposte (ok = indice giusto, h = aiuto per le sbagliate); gioco(a): la prova; ver(): il verdetto */
-const BIMBI=F.bambini,CASE=F.case_,V100=F.v(100);
+const BIMBI=F.bambini,CASE=F.case_,DIST=300/* m fra le case, zig-zag e mari compresi */,V100=F.v(DIST);
 /* energia di tutto il viaggio: il sacco si svuota, in media pesa metà; si conta solo la partenza a ogni casa (la frenata la rende come calore) */
-const ENE=(()=>{const renne=F.renne(F.bambini),massa=F.bambini+renne*F.renna+F.babbo,media=F.bambini/2+renne*F.renna+F.babbo,v=100/F.tCasa,casa=F.cinetica(media,v),
+const ENE=(()=>{const renne=F.renne(F.bambini),massa=F.bambini+renne*F.renna+F.babbo,media=F.bambini/2+renne*F.renna+F.babbo,v=V100,casa=F.cinetica(media,v),
  hiro=6.3e13,tsar=2.1e17,sole=3.83e26,solo=F.cinetica(F.babbo,v)*F.case_,tutto=casa*F.case_;  // Hiroshima 15 kt, Tsar Bomba 50 Mt, potenza del Sole
  return{renne,massa,casa,hiro,sole,tutto,scala:[[L('una bomba atomica','one atomic bomb'),hiro,'#ffcb2e'],[L('la bomba più grande mai esplosa','the biggest bomb ever'),tsar,'#ff9a3a'],
   [L('tutta l’umanità in un anno','all humanity in a year'),F.energiaMondo,'#5fb0e8'],[L('Babbo da solo, tutta la notte','Santa alone, all night'),solo,'#63d471'],
@@ -295,12 +295,12 @@ const T=[
   [()=>cielo('#d9561f')+[0,1,2,3].map(i=>casa(110+i*190,340,1,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471'][i])).join('')+LN('M150 250H290M150 250l10-8M290 250l-10 8',`#fff`,4)+TX(220,236,'?',26,'#fff'),
    L('Le case non sono attaccate: fra una e l’altra c’è strada da fare.','Homes aren’t stuck together: there is distance to travel between them.')],
   [()=>cielo('#d9561f')+pers('tilde',260,300,2.2)+G(560,280,1.4,R(-80,-10,160,22,ORO,6)+Array.from({length:9},(_,i)=>R(-76+i*19,-10,3,i%2?10:16,INK)).join('')),
-   L('Tilde srotola il metro: «In un palazzo le famiglie sono a pochi metri, in campagna a chilometri. Col giro più corto possibile, in media fra 25 e 250 metri a casa: proviamo 100. E per ogni casa abbiamo 0,0001 secondi.»','Tilde unrolls her tape: “In a block of flats families are a few metres apart, in the countryside kilometres. On the shortest possible round, between 25 and 250 metres a home on average: let’s try 100. And we have 0.0001 seconds per home.”')]],
+   L('Tilde srotola il metro: «In un palazzo le famiglie sono a pochi metri, in campagna a chilometri. Con lo zig-zag nella notte e i salti sul mare, in media circa 300 metri a casa. E per ogni casa abbiamo 0,0001 secondi.»','Tilde unrolls her tape: “In a block of flats families are a few metres apart, in the countryside kilometres. With the zigzag through the night and the hops over the sea, about 300 metres a home on average. And we have 0.0001 seconds per home.”')]],
  dom:{q:L('Quanto deve andare veloce Babbo?','How fast must Santa go?'),
-  o:[L('Come un aereo, 900 km/h','Like a plane, 900 km/h'),L('Come un razzo, 40.000 km/h','Like a rocket, 40,000 km/h'),L('1.000 km al secondo','1,000 km a second'),L('Più veloce della luce','Faster than light')],ok:2,
-  h:[L('Molto di più: in un decimillesimo di secondo un aereo fa 2 centimetri e mezzo.','Far more: in a ten-thousandth of a second a plane moves two and a half centimetres.'),L('Di più ancora: un razzo in quel tempo fa un metro.','Even more: a rocket covers one metre in that time.'),'',L('Meno: la luce è 300 volte più veloce di quello che serve.','Less: light is 300 times faster than what is needed.')]},
+  o:[L('Come un aereo, 900 km/h','Like a plane, 900 km/h'),L('Come un razzo, 40.000 km/h','Like a rocket, 40,000 km/h'),L('3.000 km al secondo','3,000 km a second'),L('Più veloce della luce','Faster than light')],ok:2,
+  h:[L('Molto di più: in un decimillesimo di secondo un aereo fa 2 centimetri e mezzo.','Far more: in a ten-thousandth of a second a plane moves two and a half centimetres.'),L('Di più ancora: un razzo in quel tempo fa un metro.','Even more: a rocket covers one metre in that time.'),'',L('Meno: la luce è 100 volte più veloce di quello che serve.','Less: light is 100 times faster than what is needed.')]},
  gioco(a){
-  let d=100,lanci=0,ok=false,x0=0,last=0,vic=false;
+  let d=DIST,lanci=0,ok=false,x0=0,last=0,vic=false;
   const MK=[[20,L('bici','bike')],[130,L('auto','car')],[1235,L('suono','sound')],[40000,L('razzo','rocket')],[259200,L('stella cadente','meteor')]];
   const px=kmh=>60+(lg(kmh)-1)/7*680;
   const scena=()=>{const v=F.v(d),kmh=v*3.6,cal=clamp(v/F.meteoraMax,0,1);
@@ -312,15 +312,15 @@ const T=[
    a.msg(L(`Case a ${lungh(d)}: Babbo va a <b>${grd(v/1000)} km al secondo</b>, cioè ${grd(v*3.6)} km/h. È ${gr(v/F.suono)} volte la velocità del suono.`,`Homes ${lungh(d)} apart: Santa goes at <b>${gr(v/1000)} km a second</b>, that is ${gr(v*3.6)} km/h. That’s ${gr(v/F.suono)} times the speed of sound.`)
     +(v>F.meteoraMax?L(' Più veloce delle stelle cadenti, che bruciano nell’aria!',' Faster than shooting stars, which burn up in the air!'):''))};
   scena();
-  a.ctl(`<div class="reg"><label for="r1">${L('Distanza fra una casa e l’altra','Distance between homes')} <output id="o1"></output></label><input id="r1" type="range" min="0" max="1000" step="1" value="${Math.round(lg(100)/lg(500)*1000)}"></div><button class="btn" id="b0">${L('Parti!','Go!')}</button>`);
-  $('#r1').oninput=e=>{d=Math.pow(500,e.target.value/1000);scena();testo()};testo();a.msg($('#msg').innerHTML+L(' <b>Sfida:</b> trova la distanza con cui Babbo non sveglia nessuno.',' <b>Challenge:</b> find a distance where Santa wakes nobody.'));
+  a.ctl(`<div class="reg"><label for="r1">${L('Distanza fra una casa e l’altra','Distance between homes')} <output id="o1"></output></label><input id="r1" type="range" min="0" max="1000" step="1" value="${Math.round(lg(DIST)/lg(1000)*1000)}"></div><button class="btn" id="b0">${L('Parti!','Go!')}</button>`);
+  $('#r1').oninput=e=>{d=Math.pow(1000,e.target.value/1000);scena();testo()};testo();a.msg($('#msg').innerHTML+L(' <b>Sfida:</b> trova la distanza con cui Babbo non sveglia nessuno.',' <b>Challenge:</b> find a distance where Santa wakes nobody.'));
   a.loop((t)=>{const dt=Math.min(.05,(t-(last||t))/1000);last=t;x0=(x0-dt*clamp(lg(F.v(d))*120,60,900))%300;const g=$('#cs');if(g)g.setAttribute('transform',`translate(${x0} 0)`)});
   a.on('b0',()=>{lanci++;if(d<=3)vic=true;SU.boom();const g=$('#bm');g.innerHTML=`<circle cx="400" cy="150" r="20" fill="none" stroke="#fff" stroke-width="10"><animate attributeName="r" from="20" to="600" dur="1.1s" fill="freeze"/><animate attributeName="stroke-opacity" from="1" to="0" dur="1.1s" fill="freeze"/></circle>`;
    setTimeout(()=>{const c=$('#cs');if(c)c.innerHTML=Array.from({length:12},(_,i)=>casa(i*150,330,.8,['#ff7ab8','#4cc4f0','#ffcb2e','#63d471'][i%4],1,1)).join('')},120);
    a.msg(L(`<b>BOOM!</b> Oltre 343 metri al secondo si rompe il muro del suono: il boom sveglia tutti i bambini. ${d>3?'Prova ad avvicinare le case: riesci a non svegliarli?':'Anche con le case attaccate, Babbo va '+gr(F.v(d)/F.suono)+' volte più veloce del suono.'}`,`<b>BOOM!</b> Past 343 metres a second you break the sound barrier: the boom wakes every child. ${d>3?'Try moving the homes closer: can you keep them asleep?':'Even with the homes touching, Santa goes '+gr(F.v(d)/F.suono)+' times faster than sound.'}`));
    if((d<=3||lanci>=3)&&!ok){ok=true;$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',()=>a.fine(vic?2:1))}},true)},
- ver:()=>({big:L('1.000 km al secondo','1,000 km a second'),sub:L('cioè 3,6 milioni di km/h','that is 3.6 million km/h'),
-  cmp:L('3.000 volte più veloce del suono, 14 volte più delle stelle cadenti più veloci. L’aria che sfrega lo scalderebbe più di tutta la luce del Sole che arriva sulla Terra.','3,000 times faster than sound, 14 times faster than the fastest shooting stars. The rubbing air would heat him more than all the sunlight reaching the Earth.'),
+ ver:()=>({big:L('3.000 km al secondo','3,000 km a second'),sub:L('cioè 11 milioni di km/h, l’1% della luce','that is 11 million km/h, 1% of light speed'),
+  cmp:L('8.800 volte più veloce del suono, 40 volte più delle stelle cadenti più veloci. L’aria che sfrega lo scalderebbe quasi 100 volte più di tutta la luce del Sole che arriva sulla Terra.','8,800 times faster than sound, 40 times faster than the fastest shooting stars. The rubbing air would heat him almost 100 times more than all the sunlight reaching the Earth.'),
   reg:L('Velocità = strada ÷ tempo. Oltre 343 metri al secondo si supera il muro del suono e si sente un boom. E l’aria che sfrega scalda: per questo le stelle cadenti bruciano.','Speed = distance ÷ time. Past 343 metres a second you break the sound barrier and there is a boom. And rubbing air heats things up: that is why shooting stars burn.'),
   mis:L('Nessuno ha mai sentito un boom la notte di Natale. Strano, no?','Nobody has ever heard a boom on Christmas night. Strange, isn’t it?')})},
 /* 7 ------------------------------------------------------------------ */
@@ -329,15 +329,15 @@ const T=[
   [()=>cielo('#4a2a9e')+casa(560,330,1.6,'#4cc4f0')+G(220,180,1,slitta())+LN('M80 180H130M60 200H120',ORO,6),
    L('A ogni casa Babbo deve fermarsi sul tetto, scendere, lasciare il regalo e ripartire. Un miliardo di volte.','At every home Santa must stop on the roof, go down, leave the gift and set off again. A billion times.')],
   [()=>cielo('#4a2a9e')+pers('renna',300,320,2.1,2)+pers('babbo',580,300,1.6,0),
-   L('Cometa guarda il tachimetro: «Andiamo a 1.000 km al secondo. Chi frena?»','Comet looks at the speedometer: “We are doing 1,000 km a second. Who’s braking?”')]],
- dom:{q:L('Se a 1.000 km al secondo frena come un’auto, dove si ferma?','If at 1,000 km a second he brakes like a car, where does he stop?'),
-  o:[L('Sul tetto giusto','On the right roof'),L('Nella casa accanto','At the house next door'),L('Dopo 52 milioni di km','After 52 million km'),L('Oltre il Sole','Beyond the Sun')],ok:2,
-  h:[L('Molto più in là: più vai veloce, più strada serve per fermarsi.','Much further: the faster you go, the more distance it takes to stop.'),L('Molto, molto più in là.','Much, much further.'),'',L('Meno: il Sole è a 150 milioni di km, Babbo si ferma a un terzo della strada.','Less: the Sun is 150 million km away, Santa stops a third of the way.')]},
+   L('Cometa guarda il tachimetro: «Andiamo a 3.000 km al secondo. Chi frena?»','Comet looks at the speedometer: “We are doing 3,000 km a second. Who’s braking?”')]],
+ dom:{q:L('Se a 3.000 km al secondo frena come un’auto, dove si ferma?','If at 3,000 km a second he brakes like a car, where does he stop?'),
+  o:[L('Sul tetto giusto','On the right roof'),L('Nella casa accanto','At the house next door'),L('Dopo 470 milioni di km','After 470 million km'),L('Oltre Plutone','Beyond Pluto')],ok:2,
+  h:[L('Molto più in là: più vai veloce, più strada serve per fermarsi.','Much further: the faster you go, the more distance it takes to stop.'),L('Molto, molto più in là.','Much, much further.'),'',L('Meno: Plutone è a 6 miliardi di km. Babbo si ferma a 3 volte la strada fino al Sole, fra gli asteroidi.','Less: Pluto is 6 billion km away. Santa stops 3 times the way to the Sun, among the asteroids.')]},
  gioco(a){
   const v=V100,prov=new Set(),SOLE=F.solTerra,LUNA=384400e3;
   const sc0=()=>a.sc(svg(cielo('#4a2a9e')+casa(560,330,1.6,'#4cc4f0')+`<g id="sl" transform="translate(120 190)">${slitta()}${G(-4,-40,.55,A.babbo(1),'id="bb"')}</g>`+`<g id="rg"></g>`,L('La slitta che arriva sulla casa','The sleigh arriving at the house')));
   sc0();
-  a.msg(L('Scegli come frenare. Babbo va a 1.000 km al secondo e deve fermarsi sopra il camino.','Choose how to brake. Santa is doing 1,000 km a second and must stop above the chimney.'));
+  a.msg(L('Scegli come frenare. Babbo va a 3.000 km al secondo e deve fermarsi sopra il camino.','Choose how to brake. Santa is doing 3,000 km a second and must stop above the chimney.'));
   a.ctl(`<div class="sce"><button data-g="1">${L('Come un’auto','Like a car')}<small>1 g</small></button><button data-g="9">${L('Come un pilota di caccia','Like a fighter pilot')}<small>9 g</small></button><button data-g="0">${L('Quanto serve a Babbo','As much as Santa needs')}<small>?</small></button></div>`);
   const lontano=(s,txt)=>{const f=clamp(s/SOLE,0,1);
    a.sc(svg(R(0,0,800,450,'#0d1438')+STELLE.map(([x,y])=>C(x.toFixed(0),y.toFixed(0),1.5,'#fff')).join('')+LN('M60 260H740','#ffffff50',4)+C(60,260,16,'#2f6fd6')+C(60+680*LUNA/SOLE,260,5,'#ddd')+C(740,260,40,ORO)
@@ -345,7 +345,7 @@ const T=[
   $$('.sce button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;prov.add(g);$$('.sce button').forEach(x=>x.setAttribute('aria-pressed',x===b));SU.frenata();
    if(g){const s=v*v/(2*g*F.g);sc0();const t0=performance.now();
     a.loop(t=>{const p=(t-t0)/700;$('#sl').setAttribute('transform',`translate(${120+p*900} 190)`);if(p>=1){lontano(s,grd(s/1000)+' km');
-     a.msg(g===1?L(`Frenando come un’auto si ferma dopo <b>${grd(s/1000)} km</b>: un terzo della strada fino al Sole!`,`Braking like a car he stops after <b>${gr(s/1000)} km</b>: a third of the way to the Sun!`)
+     a.msg(g===1?L(`Frenando come un’auto si ferma dopo <b>${grd(s/1000)} km</b>: tre volte la strada fino al Sole, fra gli asteroidi!`,`Braking like a car he stops after <b>${gr(s/1000)} km</b>: three times the way to the Sun, out among the asteroids!`)
       :L(`Anche frenando come un pilota di caccia, che regge 9 g con la tuta speciale, si ferma dopo <b>${grd(s/1000)} km</b>: ${nf(s/LUNA)} volte la strada fino alla Luna.`,`Even braking like a fighter pilot, who can take 9 g in a special suit, he stops after <b>${gr(s/1000)} km</b>: ${nf(s/LUNA)} times the way to the Moon.`));fine();return false}})}
    else{const gg=v*v/(2*50)/F.g;sc0();const t0=performance.now();
     a.loop(t=>{const p=Math.min(1,(t-t0)/400);$('#sl').setAttribute('transform',`translate(${120+p*360} 190)`);if(p>=1){SU.splat();
@@ -355,7 +355,7 @@ const T=[
    if(prov.has(0)&&prov.size===2)a.msg($('#msg').innerHTML+L(' <b>Sfida:</b> prova tutte e tre le frenate.',' <b>Challenge:</b> try all three brakings.'));
    else if(!prov.has(0))a.msg($('#msg').innerHTML+L(' Prova ora la frenata che serve a Babbo.',' Now try the braking Santa needs.'))
    else if(prov.size<2)a.msg($('#msg').innerHTML+L(' Prova anche una frenata normale.',' Try a normal braking too.'))}},
- ver:()=>({big:L('1 miliardo di g','1 billion g'),sub:L('per fermarsi sul tetto','to stop on the roof'),
+ ver:()=>({big:L('9 miliardi di g','9 billion g'),sub:L('per fermarsi sul tetto','to stop on the roof'),
   cmp:L('Un pilota di caccia, con la tuta speciale, regge circa 9 g; tante persone svengono già a 5. E i regali continuerebbero dritti attraverso la casa.','A fighter pilot in a special suit can take about 9 g; many people pass out at 5. And the gifts would carry straight on through the house.'),
   reg:L('Inerzia: una cosa che si muove vuole continuare a muoversi, finché una forza non la ferma. Per fermarsi in poco spazio serve una forza enorme. È per questo che in auto si mette la cintura.','Inertia: a moving thing wants to keep moving until a force stops it. Stopping in a short distance takes a huge force. That is why we wear seat belts in cars.'),
   mis:L('Babbo frena più di un miliardo di volte in una notte e il giorno dopo sta benissimo. Come fa?','Santa brakes over a billion times in a night and is perfectly fine the next day. How does he do it?')})},
@@ -372,10 +372,10 @@ const T=[
  gioco(a){
   let x=20,fase=1,ra=0,tiene=false,ok=false,last=0;
   const dial=p=>{const an=Math.PI*(1-clamp(p,0,1.12)),cx=400,cy=330;return P('M140 330A260 260 0 0 1 660 330','none',`stroke="#fff" stroke-width="36"`)+P('M612 180A260 260 0 0 1 660 330','none',`stroke="${RO}" stroke-width="36"`)
-   +[[0,'1 km/s'],[1/3,'1.000 km/s'],[2/3,'10.000'],[1,L('luce','light')]].map(([q,t])=>{const b=Math.PI*(1-q);return TX((cx+Math.cos(b)*310).toFixed(0),(cy-Math.sin(b)*300).toFixed(0),t,16,INK,'middle',700)}).join('')
+   +[[0,'1 km/s'],[2/lg(F.c/1000),'100 km/s'],[4/lg(F.c/1000),L('10.000 km/s','10,000 km/s')],[1,L('luce','light')]].map(([q,t])=>{const b=Math.PI*(1-q);return TX((cx+Math.cos(b)*310).toFixed(0),(cy-Math.sin(b)*300).toFixed(0),t,16,INK,'middle',700)}).join('')
    +LN(`M${cx} ${cy}L${(cx+Math.cos(an)*230).toFixed(0)} ${(cy-Math.sin(an)*230).toFixed(0)}`,INK,10)+C(cx,cy,20,INK)};
   const sosta=()=>Math.pow(10,-6+x/100*6);
-  const s1=()=>{const s=sosta(),lib=F.tCasa-s,v=lib>0?100/lib:Infinity,p=v===Infinity?1.12:clamp((lg(v/1000))/lg(F.c/1000),0,1.12);
+  const s1=()=>{const s=sosta(),lib=F.tCasa-s,v=lib>0?DIST/lib:Infinity,p=v===Infinity?1.12:clamp((lg(v/1000))/lg(F.c/1000),0,1.12);
    a.sc(svg(R(0,0,800,450,'#ffcb2e')+dial(p)+(v>F.c?G(400,250,1,`<g transform="rotate(-8)">${R(-150,-34,300,68,RO,12)}${TX(0,14,L('VIETATO!','FORBIDDEN!'),40,'#fff')}</g>`):'')+pers('babbo',90,380,.9,v>F.c?-1:1),L('Il tachimetro che arriva alla velocità della luce','The speedometer reaching the speed of light')));
    $('#o1').value=s>=.01?nf(s,2)+' s':s>=1e-3?nf(s*1e3,1)+' '+L('millesimi di s','thousandths of a s'):nf(s*1e6,0)+' '+L('milionesimi di s','millionths of a s');
    a.msg(lib<=0?L(`Nemmeno con velocità infinita: solo le soste durano <b>${anni(CASE*s)}</b>.`,`Not even at infinite speed: the stops alone take <b>${anni(CASE*s)}</b>.`)
@@ -443,7 +443,7 @@ const T=[
   h:[L('Di più: sono 1,2 miliardi di merende!','More: that’s 1.2 billion snacks!'),L('Molto di più: una persona mangia circa 2.500 calorie al giorno, una merenda ne ha 150.','Far more: a person eats about 2,500 calories a day, a snack has 150.'),'',L('Meno: 1,2 miliardi di merende, una persona ne mangia circa 17 al giorno.','Less: 1.2 billion snacks, and a person eats about 17 a day.')]},
  gioco(a){
   const merenda=150*F.kcal,serve1=F.cinetica(F.babbo,V100)*CASE;let k=1,dop=false,ok=false,st=1;
-  const OP=[[1,L('1 merenda','1 snack')],[1000,L('1.000 merende','1,000 snacks')],[1e6,L('1 milione','1 million')],[1e8,L('100 milioni','100 million')],[1e10,L('10 miliardi','10 billion')]];
+  const OP=[[1,L('1 merenda','1 snack')],[1000,L('1.000 merende','1,000 snacks')],[1e6,L('1 milione','1 million')],[1e9,L('1 miliardo','1 billion')],[1e11,L('100 miliardi','100 billion')]];
   const bar=(x,v,c,t)=>{const h=clamp((lg(v)-10)/14*300,6,300);return R(x,370-h,90,h,c,12)+TX(x+45,400,t,18,'#fff','middle',700)};
   const scena=()=>{const ha=merenda*CASE*k,serve=serve1*(dop?4:1);
    a.sc(svg(cielo('#e0558f',0)+R(0,370,800,80,'#7a3b55')+`<g id="bb">${pers('babbo',190,290,1.6,ha>=serve?1:0)}</g>`+R(270,250,40,60,'#fff',6)+[0,1,2].map(i=>C(150+i*30,360,14,'#d9944a')).join('')
@@ -468,8 +468,8 @@ const T=[
   $$('.sce button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;$$('.sce button').forEach(x=>x.setAttribute('aria-pressed',x===b));SU.morso();scena();$('#bb').classList.add('salta');testo()});
   a.on('b0',()=>{dop=!dop;$('#b0').setAttribute('aria-pressed',dop);SU[dop?'su':'giu']();scena();testo()})},
  ver:()=>({big:L(grd(ENE.tutto/ENE.hiro)+' bombe atomiche',gr(ENE.tutto/ENE.hiro)+' atomic bombs'),sub:L('di energia, per far partire Babbo, il sacco e le renne in ogni casa','of energy, to start Santa, the sack and the reindeer off at every home'),
-  cmp:L(`È tutto il Sole che brilla per più di un’ora e mezza. Nemmeno l’energia atomica basta: bisognerebbe trasformare in energia pura ${grd(ENE.tutto/F.c**2/1000)} tonnellate di materia, ${nf(Math.round(ENE.tutto/F.c**2/ENE.massa/100)*100)} volte il peso della slitta carica.`,
-   `That is the whole Sun shining for over an hour and a half. Not even atomic energy is enough: you would need to turn ${gr(ENE.tutto/F.c**2/1000)} tonnes of matter into pure energy, ${nf(Math.round(ENE.tutto/F.c**2/ENE.massa/100)*100)} times the weight of the loaded sleigh.`),
+  cmp:L(`È tutto il Sole che brilla per 14 ore. Nemmeno l’energia atomica basta: bisognerebbe trasformare in energia pura ${grd(ENE.tutto/F.c**2/1000)} tonnellate di materia, ${nf(Math.round(ENE.tutto/F.c**2/ENE.massa/100)*100)} volte il peso della slitta carica.`,
+   `That is the whole Sun shining for 14 hours. Not even atomic energy is enough: you would need to turn ${gr(ENE.tutto/F.c**2/1000)} tonnes of matter into pure energy, ${nf(Math.round(ENE.tutto/F.c**2/ENE.massa/100)*100)} times the weight of the loaded sleigh.`),
   reg:L('Energia: serve per muoversi, scaldarsi, vivere. Il cibo la contiene e si misura in calorie. L’energia del movimento cresce con il peso e col quadrato della velocità: il doppio della velocità, 4 volte l’energia. Anche la materia è energia (E = mc², di nuovo Einstein): una bomba atomica ne trasforma meno di un grammo.','Energy: you need it to move, keep warm, live. Food contains it, measured in calories. The energy of motion grows with weight and with the square of speed: twice the speed, 4 times the energy. Matter is energy too (E = mc², Einstein again): an atomic bomb turns less than one gram of it into energy.'),
   mis:L('Eppure Babbo Natale non resta mai senza forze.','Yet Santa never runs out of strength.')})}
 ];
@@ -537,7 +537,7 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
   <p><b>${grado()}</b> · ${tot()}/30 ${L('stelle','stars')}</p></div>${svg(cielo('#16204f',1,0)+G(400,290,2.6,`<g class="bob">${A.babbo(1)}</g>`)+pers('renna',150,330,1.2)+pers('tilde',650,320,1.2,1,'bob',1),'','0 0 800 450')}</div>
  <div class="fonti"><h2>${L('Da dove vengono i numeri','Where the numbers come from')}</h2><ol>
   <li>${L('Bambini e ragazzi nel mondo: 2,4 miliardi sotto i 18 anni (UNICEF, su dati ONU World Population Prospects 2024).','Children in the world: 2.4 billion under 18 (UNICEF, from UN World Population Prospects 2024).')}</li>
-  <li>${L('Distanza fra le case: giro più corto fra 1,2 miliardi di case sparse sulle zone abitate (da 1,5 a 130 milioni di km²), formula del commesso viaggiatore 0,71·√(case × area): da 25 a 250 m a casa.','Distance between homes: shortest round through 1.2 billion homes spread over inhabited land (1.5 to 130 million km²), travelling-salesman formula 0.71·√(homes × area): 25 to 250 m a home.')}</li>
+  <li>${L('Distanza fra le case: giro più corto fra 1,2 miliardi di case sparse sulle zone abitate (da 1,5 a 130 milioni di km²), formula del commesso viaggiatore 0,71·√(case × area): circa 230 m a casa; con lo zig-zag dentro la fascia di notte (+30%) e i salti sul mare, circa 300 m.','Distance between homes: shortest round through 1.2 billion homes spread over inhabited land (1.5 to 130 million km²), travelling-salesman formula 0.71·√(homes × area): about 230 m a home; with the zigzag inside the night strip (+30%) and the hops over the sea, about 300 m.')}</li>
   <li>${L('La notte: dalle 22 di Kiribati (UTC+14) alle 6 delle Samoa Americane (UTC−11), 33 ore.','The night: from 10 pm on Kiribati (UTC+14) to 6 am in American Samoa (UTC−11), 33 hours.')}</li>
   <li>${L('Torre Eiffel 10.100 tonnellate; Grande Piramide circa 2,6 milioni di metri cubi.','Eiffel Tower 10,100 tonnes; Great Pyramid about 2.6 million cubic metres.')}</li>
   <li>${L('Una renna tira circa 130 chili su una slitta (stima); l’uccello più pesante che vola, l’otarda, arriva a 21 chili.','A reindeer pulls about 130 kilos on a sleigh (estimate); the heaviest flying bird, the great bustard, reaches 21 kilos.')}</li>
@@ -545,7 +545,7 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
   <li>${L('Luce 299.792 km/s; relatività ristretta, Albert Einstein, 1905. Piloti di caccia: circa 9 g con la tuta anti-g.','Light 299,792 km/s; special relativity, Albert Einstein, 1905. Fighter pilots: about 9 g with a g-suit.')}</li>
   <li>${L('Energia usata dall’umanità: circa 620 miliardi di miliardi di joule all’anno (Energy Institute, 2024).','Energy used by humanity: about 620 quintillion joules a year (Energy Institute, 2024).')}</li>
   <li>${L('Bomba di Hiroshima circa 15 chilotoni, 63.000 miliardi di joule; la bomba più grande mai esplosa (Tsar Bomba, 1961) 50 megatoni; il Sole emette 383 milioni di miliardi di miliardi di watt; E = mc², Einstein, 1905.','Hiroshima bomb about 15 kilotons, 63 trillion joules; the biggest bomb ever exploded (Tsar Bomba, 1961) 50 megatons; the Sun gives off 383 septillion watts; E = mc², Einstein, 1905.')}</li>
-  <li>${L('Ipotesi del gioco: due bambini per casa, 100 metri fra le case (in realtà fra 25 e 250), Babbo di 120 chili, camino largo 20 cm e alto 10 m, merenda da 150 calorie.','Game assumptions: two children per home, 100 metres between homes (really 25 to 250), Santa weighing 120 kilos, chimney 20 cm wide and 10 m tall, a 150-calorie snack.')}</li></ol></div>`;
+  <li>${L('Ipotesi del gioco: due bambini per casa, 300 metri fra le case (zig-zag e mari compresi), Babbo di 120 chili, camino largo 20 cm e alto 10 m, merenda da 150 calorie.','Game assumptions: two children per home, 300 metres between homes (zigzag and seas included), Santa weighing 120 kilos, chimney 20 cm wide and 10 m tall, a 150-calorie snack.')}</li></ol></div>`;
  $('#pg h1').focus({preventScroll:true})}
 
 /* ---------- strada ---------- */
