@@ -521,6 +521,6 @@ addEventListener('hashchange',vai);conto();
 $('#snd').onclick=()=>{S.snd=!S.snd;save();$('#snd').setAttribute('aria-pressed',S.snd)};$('#snd').setAttribute('aria-pressed',S.snd);
 $('#leg').onclick=()=>{LEGGI=!LEGGI;$('#leg').setAttribute('aria-pressed',LEGGI);if(LEGGI)leggi($('#play').hidden?$('.cielo p').textContent:$('#msg').innerHTML);else if(window.speechSynthesis)speechSynthesis.cancel()};
 if(!window.speechSynthesis)$('#leg').hidden=true;
-const st=document.createElement('style');st.textContent='.vola{animation:vola 16s linear infinite}@keyframes vola{from{transform:translate(-160px,150px)}to{transform:translate(960px,40px)}}'+(location.search.includes('og')?'.vola{animation-delay:-9.7s;animation-play-state:paused}':'');document.head.append(st);/* ?og: slitta ferma per l'immagine social */
+const st=document.createElement('style');st.textContent='.vola{animation:vola 16s linear infinite}@keyframes vola{from{transform:translate(-160px,150px)}to{transform:translate(960px,40px)}}'+(location.search.includes('og')?'.vola{animation-delay:-9.7s;animation-play-state:paused}.tit>p:not(.vm),#via{display:none}':'');document.head.append(st);/* ?og: slitta ferma per l'immagine social */
 vai();
 }

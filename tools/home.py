@@ -141,7 +141,10 @@ def cover_babbo(t):
             '<path d="M4 8h60q8 0 8 10v6H4z" fill="#e8343f"/><circle cx="30" cy="-8" r="13" fill="#ffd2b0"/><path d="M18 -12q12-26 30-6z" fill="#e8343f"/><circle cx="48" cy="-18" r="4" fill="#fff"/>'
             '<path d="M19 -4q11 22 22 0z" fill="#fff"/><circle cx="26" cy="-10" r="2" fill="#16204f"/><circle cx="34" cy="-10" r="2" fill="#16204f"/><path d="M-6 -2q10-18 20-4" fill="#8a5a2b"/></g>'
             '<path d="M0 248q100-24 200-8t200-6v66H0z" fill="#eef4ff"/>' + case +
-            '<path d="M0 270q120-14 220-2t180-4v36H0z" fill="#fff"/></svg>')
+            '<path d="M0 270q120-14 220-2t180-4v36H0z" fill="#fff"/>'
+            # the 'V.M. 8' seal, like the old 'forbidden to under-18s' film rating
+            '<g transform="translate(52 58) rotate(-10)"><circle r="36" fill="#e8343f" stroke="#fff" stroke-width="5"/><circle r="41" fill="none" stroke="#e8343f" stroke-width="4"/>'
+            '<text y="-12" text-anchor="middle" font-family="Chango, Fredoka, sans-serif" font-size="12" fill="#fff">V.M.</text><text y="20" text-anchor="middle" font-family="Chango, Fredoka, sans-serif" font-size="32" fill="#fff">8</text></g></svg>')
 
 def cover_sala(t):
     # scenes cut from the three real games: tools/sala.mjs
