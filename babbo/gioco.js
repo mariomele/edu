@@ -100,6 +100,12 @@ const stars=n=>`<span class="sts" role="img" aria-label="${n} ${L('stelle su 3',
 /* ---------- le dieci tappe ----------
    storia: vignette; dom: domanda con tre risposte (ok = indice giusto, h = aiuto per le sbagliate); gioco(a): la prova; ver(): il verdetto */
 const BIMBI=F.bambini,CASE=F.case_,V100=F.v(100);
+/* energia di tutto il viaggio: il sacco si svuota, in media pesa metà; si conta solo la partenza a ogni casa (la frenata la rende come calore) */
+const ENE=(()=>{const renne=F.renne(F.bambini),massa=F.bambini+renne*F.renna+F.babbo,media=F.bambini/2+renne*F.renna+F.babbo,v=100/F.tCasa,casa=F.cinetica(media,v),
+ hiro=6.3e13,tsar=2.1e17,sole=3.83e26,solo=F.cinetica(F.babbo,v)*F.case_,tutto=casa*F.case_;  // Hiroshima 15 kt, Tsar Bomba 50 Mt, potenza del Sole
+ return{renne,massa,casa,hiro,sole,tutto,scala:[[L('una bomba atomica','one atomic bomb'),hiro,'#ffcb2e'],[L('la bomba più grande mai esplosa','the biggest bomb ever'),tsar,'#ff9a3a'],
+  [L('tutta l’umanità in un anno','all humanity in a year'),F.energiaMondo,'#5fb0e8'],[L('Babbo da solo, tutta la notte','Santa alone, all night'),solo,'#63d471'],
+  [L('il Sole in un secondo','the Sun in one second'),sole,'#fff4c9'],[L('Babbo con sacco e renne','Santa with sack and reindeer'),tutto,'#e8343f']]}})();
 const T=[
 /* 1 ------------------------------------------------------------------ */
 {k:'lista',c:'#2b3a8c',tit:L('La lista','The list'),
@@ -429,18 +435,29 @@ const T=[
   const bar=(x,v,c,t)=>{const h=clamp((lg(v)-10)/14*300,6,300);return R(x,370-h,90,h,c,12)+TX(x+45,400,t,18,'#fff','middle',700)};
   const scena=()=>{const ha=merenda*CASE*k,serve=serve1*(dop?4:1);
    a.sc(svg(cielo('#e0558f',0)+R(0,370,800,80,'#7a3b55')+`<g id="bb">${pers('babbo',190,290,1.6,ha>=serve?1:0)}</g>`+R(270,250,40,60,'#fff',6)+[0,1,2].map(i=>C(150+i*30,360,14,'#d9944a')).join('')
-    +bar(470,ha,'#63d471',L('biscotti','cookies'))+bar(620,serve,RO,L('viaggio','journey'))+LN('M450 70V370',`#ffffff60`,3)+TX(440,82,L('energia','energy'),16,'#fff','end',700),L('Babbo mangia e le due colonne dell’energia','Santa eats and the two energy columns')))};
+    +bar(470,ha,'#63d471',L('biscotti','cookies'))+bar(620,serve,RO,L('Babbo da solo','Santa alone'))+LN('M450 70V370',`#ffffff60`,3)+TX(440,82,L('energia','energy'),16,'#fff','end',700),L('Babbo mangia e le due colonne dell’energia','Santa eats and the two energy columns')))};
   const testo=()=>{const ha=merenda*CASE*k,serve=serve1*(dop?4:1);
    a.msg((ha>=serve?L(`<b>Ce la fa!</b> Ma servono ${OP.find(o=>o[0]===k)[1]} di merende in ogni casa.`,`<b>Enough!</b> But it takes ${OP.find(o=>o[0]===k)[1]} snacks in every home.`):L(`Con ${OP.find(o=>o[0]===k)[1].toLowerCase()} per casa, i biscotti danno solo <b>una parte su ${gr(serve/ha)}</b> dell’energia che serve per far partire e fermare Babbo a ogni casa.`,`With ${OP.find(o=>o[0]===k)[1].toLowerCase()} per home, the cookies give only <b>one part in ${gr(serve/ha)}</b> of the energy needed to start and stop Santa at each home.`))
     +(dop?L(' Velocità doppia: l’energia diventa 4 volte!',' Double speed: the energy becomes 4 times bigger!'):''));
-   if(ha>=serve&&!ok){ok=true;SU.si();$('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine)}};
+   if(ha>=serve&&!ok){ok=true;SU.si();$('#extra').innerHTML=`<button class="btn oro" id="b1">${L('Ora carica il sacco e le renne','Now load the sack and the reindeer')}</button>`;a.on('b1',carica)}};
+  function carica(){$('#extra').innerHTML='';a.ctl('');const t0=performance.now(),N=ENE.scala.length;
+   a.loop(t=>{const p=(t-t0)/600;
+    a.sc(svg(R(0,0,800,450,'#2a1036')+ENE.scala.map(([lab,v,c],i)=>{const q=clamp(p-i,0,1),w=(lg(v)-12)/19*390*q,y=28+i*66;
+     return TX(380,y+33,lab,24,'#fff','end',700)+R(392,y+6,390,40,'#ffffff14',10)+(q>0?R(392,y+6,Math.max(w,8),40,c,10):'')}).join('')+[1,2,3,4,5,6].map(k=>LN(`M${392+k*3/19*390} 30V410`,'#ffffff30',2)).join('')
+     +TX(587,436,L('da una tacca all’altra: 1.000 volte di più','from one line to the next: 1,000 times more'),18,'#ffffffa8','middle',700),
+     L('La scala dell’energia, dalla bomba atomica al viaggio di Babbo','The energy ladder, from the atomic bomb to Santa’s journey')));
+    if(p>=N){SU.boom();$('#sc').classList.add('trema');
+     a.msg(L(`Babbo, 2,4 miliardi di regali e ${grd(ENE.renne)} renne: ${grd(ENE.massa/1000)} tonnellate. Per farli partire in ogni casa serve l’energia di <b>${grd(ENE.tutto/ENE.hiro)} bombe atomiche</b>: tutto il Sole che brilla per ${nf(ENE.tutto/ENE.sole/3600,1)} ore! E ogni frenata scalda il tetto come ${grd(ENE.casa/ENE.hiro)} bombe atomiche.`,
+      `Santa, 2.4 billion presents and ${gr(ENE.renne)} reindeer: ${gr(ENE.massa/1000)} tonnes. Starting them off at every home takes the energy of <b>${gr(ENE.tutto/ENE.hiro)} atomic bombs</b>: the whole Sun shining for ${nf(ENE.tutto/ENE.sole/3600,1)} hours! And every stop heats the roof like ${gr(ENE.casa/ENE.hiro)} atomic bombs.`));
+     $('#extra').innerHTML=`<button class="btn oro" id="b9">${L('Il verdetto','The verdict')}</button>`;a.on('b9',a.fine);return false}})}
   scena();a.msg(L(`Per prima cosa il latte: un bicchiere per casa fa 240 milioni di litri, ${nf(CASE*.2/2.5e6)} piscine olimpioniche! Ora scegli quante merende trova Babbo in ogni casa.`,`First the milk: one glass per home makes 240 million litres, ${nf(CASE*.2/2.5e6)} Olympic swimming pools! Now choose how many snacks Santa finds in each home.`));
   a.ctl(`<div class="sce">${OP.map(([v,t],i)=>`<button data-k="${v}" aria-pressed="${i===0}">${t}<small>${L('per casa','per home')}</small></button>`).join('')}</div><button class="btn alt" id="b0" aria-pressed="false">${L('Velocità doppia','Double speed')}</button>`);
   $$('.sce button').forEach(b=>b.onclick=()=>{k=+b.dataset.k;$$('.sce button').forEach(x=>x.setAttribute('aria-pressed',x===b));SU.morso();scena();$('#bb').classList.add('salta');testo()});
   a.on('b0',()=>{dop=!dop;$('#b0').setAttribute('aria-pressed',dop);SU[dop?'su':'giu']();scena();testo()})},
- ver:()=>({big:L('100 milioni','100 million'),sub:L('di merende in ogni casa, solo per muovere Babbo','snacks in every home, just to move Santa'),
-  cmp:L('L’energia del viaggio è quella che tutta l’umanità usa in 118 anni. E il latte, intanto, riempirebbe 96 piscine olimpioniche.','The energy of the journey is what all of humanity uses in 118 years. Meanwhile the milk would fill 96 Olympic swimming pools.'),
-  reg:L('Energia: serve per muoversi, scaldarsi, vivere. Il cibo la contiene e si misura in calorie. L’energia del movimento cresce col quadrato della velocità: se vai al doppio, ne serve 4 volte tanta.','Energy: you need it to move, keep warm, live. Food contains it, measured in calories. The energy of motion grows with the square of speed: go twice as fast and it takes 4 times as much.'),
+ ver:()=>({big:L(grd(ENE.tutto/ENE.hiro)+' bombe atomiche',gr(ENE.tutto/ENE.hiro)+' atomic bombs'),sub:L('di energia, per far partire Babbo, il sacco e le renne in ogni casa','of energy, to start Santa, the sack and the reindeer off at every home'),
+  cmp:L(`È tutto il Sole che brilla per più di un’ora e mezza. Nemmeno l’energia atomica basta: bisognerebbe trasformare in energia pura ${grd(ENE.tutto/F.c**2/1000)} tonnellate di materia, ${nf(Math.round(ENE.tutto/F.c**2/ENE.massa/100)*100)} volte il peso della slitta carica.`,
+   `That is the whole Sun shining for over an hour and a half. Not even atomic energy is enough: you would need to turn ${gr(ENE.tutto/F.c**2/1000)} tonnes of matter into pure energy, ${nf(Math.round(ENE.tutto/F.c**2/ENE.massa/100)*100)} times the weight of the loaded sleigh.`),
+  reg:L('Energia: serve per muoversi, scaldarsi, vivere. Il cibo la contiene e si misura in calorie. L’energia del movimento cresce con il peso e col quadrato della velocità: il doppio della velocità, 4 volte l’energia. Anche la materia è energia (E = mc², di nuovo Einstein): una bomba atomica ne trasforma meno di un grammo.','Energy: you need it to move, keep warm, live. Food contains it, measured in calories. The energy of motion grows with weight and with the square of speed: twice the speed, 4 times the energy. Matter is energy too (E = mc², Einstein again): an atomic bomb turns less than one gram of it into energy.'),
   mis:L('Eppure Babbo Natale non resta mai senza forze. Come fa?','Yet Santa never runs out of strength. How does he do it?')})}
 ];
 
@@ -478,7 +495,7 @@ function domanda(){const t=T[cur],d=t.dom;pip(1);$('#extra').innerHTML='';
   else{SU.no();b.classList.add('no');b.setAttribute('aria-disabled','true');api.msg(d.h[i])}})}
 function verdetto(){stop();const t=T[cur],v=t.ver(),n=Math.max(1,4-prove),k=cur+1;pip(3);
  S.st[k]=Math.max(S.st[k]||0,n);save();conto();SU.fine();
- api.sc(`<div class="ver"><div class="timbro">${v.tb||L('Contro la fisica','Against physics')}</div><div class="big">${v.big}</div><div class="sub">${v.sub}</div><p class="cmp">${v.cmp}</p></div>`);
+ api.sc(`<div class="ver"><div class="timbro">${v.tb||L('Contro la fisica','Against physics')}</div><div class="big${v.big.length>24?' lunga':''}">${v.big}</div><div class="sub">${v.sub}</div><p class="cmp">${v.cmp}</p></div>`);
  api.msg(`<span class="mistero">${svg(A.babbo(2),'','-64 -92 128 160')}<span>${v.mis}</span></span>`);
  $('#extra').innerHTML='';
  api.ctl(`<div class="regola"><h3>${L('La regola della fisica','The rule of physics')}</h3><p>${v.reg}</p></div>
@@ -511,6 +528,7 @@ function pagella(){stop();cur=-1;$('#casa').hidden=true;$('#play').hidden=true;$
   <li>${L('Suono 343 m/s a 20 °C; meteore fra 11 e 72 km/s (American Meteor Society); luce del Sole sulla Terra 1.361 watt per metro quadro.','Sound 343 m/s at 20 °C; meteors between 11 and 72 km/s (American Meteor Society); sunlight at the Earth 1,361 watts per square metre.')}</li>
   <li>${L('Luce 299.792 km/s; relatività ristretta, Albert Einstein, 1905. Piloti di caccia: circa 9 g con la tuta anti-g.','Light 299,792 km/s; special relativity, Albert Einstein, 1905. Fighter pilots: about 9 g with a g-suit.')}</li>
   <li>${L('Energia usata dall’umanità: circa 620 miliardi di miliardi di joule all’anno (Energy Institute, 2024).','Energy used by humanity: about 620 quintillion joules a year (Energy Institute, 2024).')}</li>
+  <li>${L('Bomba di Hiroshima circa 15 chilotoni, 63.000 miliardi di joule; la bomba più grande mai esplosa (Tsar Bomba, 1961) 50 megatoni; il Sole emette 383 milioni di miliardi di miliardi di watt; E = mc², Einstein, 1905.','Hiroshima bomb about 15 kilotons, 63 trillion joules; the biggest bomb ever exploded (Tsar Bomba, 1961) 50 megatons; the Sun gives off 383 septillion watts; E = mc², Einstein, 1905.')}</li>
   <li>${L('Ipotesi del gioco: due bambini per casa, 100 metri fra le case, Babbo di 120 chili, camino largo 20 cm e alto 10 m, merenda da 150 calorie.','Game assumptions: two children per home, 100 metres between homes, Santa weighing 120 kilos, chimney 20 cm wide and 10 m tall, a 150-calorie snack.')}</li></ol></div>`;
  $('#pg h1').focus({preventScroll:true})}
 
