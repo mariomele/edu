@@ -886,26 +886,47 @@ const GUAI=[
  ['gf','Il <b>nucleo dell’elio</b> si sta aprendo!',(c,x,y,r)=>[['p',-1,-1],['nn',1,-1],['nn',-1,1],['p',1,1]].forEach(([k,a,b])=>bestia(c,k,x+a*r*.34,y+b*r*.34,r*.72))],
  ['gd','Nel Sole un protone deve <b>diventare un neutrone!</b>',(c,x,y,r)=>bestia(c,'st',x,y,r*1.6)]];
 const CIMA=12;
-async function sfida(){const guai=[GUAI[0],...mescola(GUAI.slice(1))],G=['ge','gf','gd','gg'],su={ge:0,gf:0,gd:0,gg:0},chi=sv.f.slice(0,5);let L=0,al=0,g=null,y=0,vel=.07,a_terra=0,fila=0,cinque=0,festa=0,bum=null;
- const terra=()=>.72-.36*al/CIMA,gx=i=>S*(.14+i*.24);
- const s={bg:'#bfe9ff',vai(dt){al+=(L-al)*Math.min(1,dt*4);for(const k of G)su[k]=Math.max(0,su[k]-dt*1.1);cinque=Math.max(0,cinque-dt);if(bum&&(bum.t+=dt*1.8)>=1)bum=null;
-   if(g&&!a_terra){y=Math.min(terra()-.12,y+dt*vel);if(y>=terra()-.121){a_terra=1;scossa=.3;nota(110,.3,{v:.2});aiuta()}}else if(g)y=terra()-.12},
-  disegna(c){const T=S*terra();tondo(c,S*.86,S*.13,S*.07,'#fff3c4');barra(c,0,S*.97,S,S*.04,C.n,0);
-   G.forEach((k,i)=>{const w=S*.25,h=S*.97-T-S*.03,q=su[k],sal=festa&&!fermo?Math.abs(Math.sin(giro*5+i))*.06:0;if(q>0){c.globalAlpha=q*.8;tondo(c,gx(i),S*.97-h/2,S*.15,C.g);c.globalAlpha=1}
-    c.save();c.translate(gx(i),S*.97-h*(1+sal)/2);c.scale(1,h*(1+sal)/w);bestia(c,k,0,0,w);c.restore()});
+/* il finale: il Sole si riaccende con i quattro giganti, nell'ordine vero della fusione */
+const SOLE=[['gg','Primo passo: il gas del Sole deve <b>stringersi</b> al centro. Chi lo tira giù?'],['gd','Al centro un protone deve <b>diventare un neutrone</b>. Chi lo trasforma?'],['gf','Ora protoni e neutroni devono <b>incollarsi</b> in un nucleo di elio. Chi li tiene?'],['ge','Il Sole è acceso dentro: la <b>luce</b> deve uscire fino a noi. Chi la porta?']];
+async function sfida(){const guai=[GUAI[0],...mescola(GUAI.slice(1))],G=['ge','gf','gd','gg'],su={ge:0,gf:0,gd:0,gg:0},nz={ge:0,gf:0,gd:0,gg:0},chi=sv.f.slice(0,5);
+ let L=0,al=0,F=[],B=[],fila=0,cinque=0,festa=0,prox=.4,i=0,msg=0,detto=null,fase=0,passo=0,fine=null,su1=null;
+ const terra=()=>.72-.36*al/CIMA,gx=i=>S*(.14+i*.24),basso=()=>F.slice().sort((a,b)=>b.y-a.y)[0];
+ const dici=(t,d=1.6)=>{di(t);msg=d;detto=null};
+ const chiama=k=>{if(fase===2)return sole(k);if(fase!==1)return;const q=F.filter(q=>q.g[0]===k).sort((a,b)=>b.y-a.y)[0];
+  if(nz[k]>0)return;/* chi tira a caso paga: il guaio più basso scende di colpo */
+  if(!q){fila=0;nz[k]=.6;scossa=.15;suona.no();const b=basso();if(b)b.y+=.07;dici(`${MANO[k]} <b>Non è il suo guaio!</b>`,2);return}
+  F=F.filter(o=>o!==q);B.push({t:0,x:q.x,y:q.y,k});su[k]=1;fila++;L++;nota(330*2**(L/12),.14,{q:.12});botti(q.x,q.y,C.g,14);
+  if(fila%3===0){L++;cinque=1.4;nota(880+fila*40,.2,{q:.14});dici(`<b>${fila} di fila!</b> I giganti spingono lo zoo su di <b>due</b> gradini.`)}else dici('<b>Preso!</b> '+MANO[k]);
+  L=Math.min(CIMA,L);if(L>=CIMA){fase=0;const f=su1;su1=null;f()}};
+ const sole=k=>{const[v,t]=SOLE[passo];if(k!==v){nz[k]=.6;suona.no();di(`<b>Non ancora!</b> ${t}`);return}
+  su[k]=1;B.push({t:0,x:.5,y:.2,k});passo++;nota(440*2**(passo/4),.25,{q:.14});botti(.5,.2,C.g,20);if(passo<SOLE.length){di(SOLE[passo][1]);s.scelta=G.indexOf(SOLE[passo][0])}else{const f=fine;fine=null;f()}};
+ const s={bg:'#bfe9ff',vai(dt){al+=(L-al)*Math.min(1,dt*4);for(const k of G){su[k]=Math.max(0,su[k]-dt*1.1);nz[k]=Math.max(0,nz[k]-dt)}cinque=Math.max(0,cinque-dt);for(const b of B)b.t+=dt*1.8;B=B.filter(b=>b.t<1);sciVai(dt);
+   if(fase!==1)return;msg-=dt;
+   const max=L<4?1:2;if((prox-=dt)<=0&&F.length<max){const g=guai[i++%guai.length];F.push({g,x:F.length?(F[0].x<.5?rnd(.6,.72):rnd(.28,.4)):rnd(.36,.64),y:.12,v:.05+.006*L});prox=L<4?.5:Math.max(1.6,3.4-L*.18)}
+   for(const q of F){q.y+=q.v*dt*(aiu>0?.5:1);if(q.y>=terra()-.12){q.via=1;L=Math.max(0,L-1);fila=0;scossa=.4;suona.no();nota(110,.3,{v:.2});dici(`<b>Patatrac!</b> Il guaio è caduto e lo zoo scende. ${MANO[q.g[0]]}`,2.2);aiuta()}}
+   F=F.filter(q=>!q.via);const b=basso();s.scelta=b?G.indexOf(b.g[0]):null;if(b&&msg<=0&&detto!==b){detto=b;di(b.g[1]+' <b>Chi chiami?</b>')}},
+  disegna(c){const T=S*terra(),lu=fase===2||festa?passo/SOLE.length:1;
+   if(fase===2||festa){c.globalAlpha=.3+.7*lu;bestia(c,'st',S*.5,S*.2,S*.2*(1+.15*lu),{sal:festa?.4:0});c.globalAlpha=1;if(lu>=1&&!fermo)for(let j=0;j<10;j++){const a=j*TAU/10+giro*.4;linea(c,[[S*.5+Math.cos(a)*S*.15,S*.2+Math.sin(a)*S*.15],[S*.5+Math.cos(a)*S*.2,S*.2+Math.sin(a)*S*.2]],'#ffcb2e',S*.014)}}
+   else tondo(c,S*.86,S*.13,S*.07,'#fff3c4');barra(c,0,S*.97,S,S*.04,C.n,0);
+   G.forEach((k,i)=>{const w=S*.25,h=S*.97-T-S*.03,q=su[k],sal=festa&&!fermo?Math.abs(Math.sin(giro*5+i))*.06:0,tr=fermo?0:Math.sin(giro*40)*nz[k]*S*.03;if(q>0){c.globalAlpha=q*.8;tondo(c,gx(i),S*.97-h/2,S*.15,C.g);c.globalAlpha=1}
+    c.save();c.translate(gx(i)+tr,S*.97-h*(1+sal)/2);c.scale(1,h*(1+sal)/w);bestia(c,k,0,0,w);c.restore()});
    barra(c,S*.02,T-S*.005,S*.96,S*.055,'#0fa79c',S*.025);barra(c,S*.02,T-S*.005,S*.96,S*.024,C.ve,S*.012);
    chi.forEach((k,i)=>bestia(c,k,S*(.12+i*.14),T-S*.05,S*.11,{sal:festa?.5:.08}));bestia(c,'bi',S*.87,T-S*.07,S*.14,{sal:festa?.4:0});
    for(let i=0;i<CIMA;i++)barra(c,S*.025,S*(.32-i*.026),S*.04,S*.019,i<L?C.g:'#ffffff',S*.008);
-   if(g){const r=S*.115,X=S*.5,Y=S*y;tondo(c,X,Y,r,'#ffffff',a_terra?C.co:C.n,S*.012);g[2](c,X,Y,r)}
-   if(bum){scoppio(c,S*.5+(bum.x-S*.5)*bum.t,S*bum.y+(S*.85-S*bum.y)*bum.t,S*.1*(1-bum.t*.5),10,C.g)}
-   if(cinque>0)scritta(c,fila+' di fila!',S*.5,S*.1,S*.075,{f:FD,fondo:'#ffffff'})}};
- sc=s;s.scelta=0;di('Dal cielo cadono i <b>guai</b>! Chiama <b>il gigante giusto</b> e lo zoo sale. Portalo in cima!');await avanti('Comincia');
- for(let i=0;L<CIMA;i++){g=guai[i%guai.length];y=.15;a_terra=0;vel=.035+.004*L;const ok=G.indexOf(g[0]);let primo=1,no=[];s.scelta=ok;pallini(0,0);di(g[1]+' <b>Chi chiami?</b>');
-  for(;;){const p=scegli(G.map(k=>[crea(k)+`<span>${FZ[k].br.replace('trom','tro\u00adm')}</span>`,k,'chi']));[...ctl.children].forEach((b,j)=>{if(no.includes(G[j]))b.disabled=true});s.tocca=(x,yy)=>{if(yy>terra())ctl.children[Math.min(3,x*4|0)]?.click()};
-   const r=await p;s.tocca=null;if(r===g[0])break;primo=0;fila=0;no.push(r);scossa=.25;suona.no();di(`${MANO[r]}<br>${g[1]} <b>Chi chiami?</b>`)}
-  fila=primo?fila+1:0;su[g[0]]=1;bum={t:0,x:gx(ok),y};L++;suona.si();if(fila>=3){cinque=1.4;nota(880+fila*60,.2,{q:.14})}
-  g=null;ctl.replaceChildren();di('<b>Preso!</b> '+MANO[G[ok]]);await att(primo?1.7:2.6)}
- festa=1;s.scelta=null;for(const k of G)su[k]=1;suona.gloria();di('Lo zoo è <b>in cima</b>! I quattro giganti lavorano così, <b>sempre insieme</b>. Anche adesso, dentro di te.');await avanti('Evviva!')}
+   /* i guai: bordo rosso quando sono vicini a terra */
+   for(const q of F){const r=S*.105,X=S*q.x,Y=S*q.y;tondo(c,X,Y,r,'#ffffff',q.y>terra()-.3?C.co:C.n,S*.012);q.g[2](c,X,Y,r)}
+   for(const b of B){const x0=S*b.x,y0=S*b.y,x1=gx(G.indexOf(b.k)),y1=S*.85;scoppio(c,x0+(x1-x0)*b.t*.3,y0+(y1-y0)*b.t*.3,S*.1*(1-b.t*.5),10,C.g)}
+   for(const p of SCI)cir(c,p.x,p.y,p.r*p.t,p.col);
+   if(cinque>0)scritta(c,fila+' di fila!',S*.5,S*.1,S*.075,{f:FD,fondo:'#ffffff'})},
+  tocca(x,yy){if(yy>terra())chiama(G[Math.min(3,x*4|0)])}};
+ sc=s;s.scelta=null;SCI=[];pallini(0,0);di('Dal cielo cadono i <b>guai</b>! Chiama <b>il gigante giusto</b> prima che tocchino terra, e lo zoo sale fino in cima!');await avanti('Comincia');
+ ctl.replaceChildren(...G.map(k=>tasto(crea(k)+`<span>${FZ[k].br.replace('trom','tro­m')}</span>`,'chi',()=>{suona.tic();chiama(k)})));
+ fase=1;await new Promise(r=>su1=r);
+ for(const q of F)B.push({t:0,x:q.x,y:q.y,k:q.g[0]});F=[];s.scelta=null;ctl.replaceChildren();suona.si();
+ di('Lo zoo è in cima! Ma ecco l’ultimo guaio: <b>il Sole si sta spegnendo</b>. Riaccendilo un passo alla volta!');await avanti('Al Sole!');
+ fase=2;passo=0;di(SOLE[0][1]);s.scelta=G.indexOf(SOLE[0][0]);ctl.replaceChildren(...G.map(k=>tasto(crea(k)+`<span>${FZ[k].br.replace('trom','tro­m')}</span>`,'chi',()=>{suona.tic();chiama(k)})));
+ s.qui=null;await new Promise(r=>fine=r);s.scelta=null;
+ ctl.replaceChildren();festa=1;fase=3;for(const k of G)su[k]=1;suona.gloria();di('Il Sole <b>brilla</b> e lo zoo è in cima! I quattro giganti lavorano così, <b>sempre insieme</b>. Anche dentro di te.');await avanti('Evviva!')}
 
 /* ---- pagina delle forze: si spegne un gigante e si guarda il mondo ---- */
 const DORME={0:['Tutte accese','Con le quattro forze al lavoro il Sole brilla, tu stai per terra e gli atomi restano interi.'],gg:['Senza gravità','Niente ti tiene per terra: voli via, e con te l’aria e il mare. Il Sole si allarga e si disperde.'],ge:['Senza forza elettromagnetica','Gli elettroni scappano e gli atomi si sfasciano. Niente luce, niente sassi, niente te.'],gf:['Senza forza forte','I nuclei esplodono, e protoni e neutroni si sciolgono in quark. Resta solo l’idrogeno? Nemmeno quello.'],gd:['Senza forza debole','Il Sole non riesce più a trasformare protoni in neutroni, e piano piano si spegne.']};

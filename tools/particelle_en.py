@@ -1928,12 +1928,6 @@ Each one is 15 metres long, longer than a bus. In the game you switch them on, i
 'Esatto: <b>è ancora un mistero</b>! Ha già un nome, gravitone, ma nessuno l’ha mai trovato.'
 'Exactly: <b>it is still a mystery</b>! It already has a name, graviton, but nobody has ever found it.'
 
-'Dal cielo cadono i <b>guai</b>! Chiama <b>il gigante giusto</b> e lo zoo sale. Portalo in cima!'
-'<b>Trouble</b> is falling from the sky! Call <b>the right giant</b> and the zoo goes up. Take it to the top!'
-
-'Lo zoo è <b>in cima</b>! I quattro giganti lavorano così, <b>sempre insieme</b>. Anche adesso, dentro di te.'
-'The zoo is <b>at the top</b>! The four giants work like this, <b>always together</b>. Even now, inside you.'
-
 'Di che cosa è fatto un anello d’oro? <b>Tieni premuto</b> ed entra!'
 'What is a gold ring made of? <b>Hold down</b> and go inside!'
 
@@ -3538,6 +3532,42 @@ More! The nucleus is filling up.
 
 'Aggiungi la creatura scelta'
 'Add the chosen creature'
+
+Primo passo: il gas del Sole deve <b>stringersi</b> al centro. Chi lo tira giù?
+First step: the Sun’s gas must <b>squeeze</b> into the middle. Who pulls it in?
+
+Al centro un protone deve <b>diventare un neutrone</b>. Chi lo trasforma?
+In the middle a proton must <b>become a neutron</b>. Who changes it?
+
+Ora protoni e neutroni devono <b>incollarsi</b> in un nucleo di elio. Chi li tiene?
+Now protons and neutrons must <b>stick together</b> into a helium nucleus. Who holds them?
+
+Il Sole è acceso dentro: la <b>luce</b> deve uscire fino a noi. Chi la porta?
+The Sun is lit inside: the <b>light</b> must travel out to us. Who carries it?
+
+`${MANO[k]} <b>Non è il suo guaio!</b>`
+`${MANO[k]} <b>That’s not its trouble!</b>`
+
+`<b>${fila} di fila!</b> I giganti spingono lo zoo su di <b>due</b> gradini.`
+`<b>${fila} in a row!</b> The giants push the zoo up <b>two</b> steps.`
+
+`<b>Patatrac!</b> Il guaio è caduto e lo zoo scende. ${MANO[q.g[0]]}`
+`<b>Crash!</b> The trouble landed and the zoo goes down. ${MANO[q.g[0]]}`
+
+`<b>Non ancora!</b> ${t}`
+`<b>Not yet!</b> ${t}`
+
+Dal cielo cadono i <b>guai</b>! Chiama <b>il gigante giusto</b> prima che tocchino terra, e lo zoo sale fino in cima!
+<b>Trouble</b> is falling from the sky! Call <b>the right giant</b> before it lands, and the zoo climbs to the top!
+
+Lo zoo è in cima! Ma ecco l’ultimo guaio: <b>il Sole si sta spegnendo</b>. Riaccendilo un passo alla volta!
+The zoo is at the top! But here’s the last trouble: <b>the Sun is going out</b>. Light it again, one step at a time!
+
+'Al Sole!'
+'To the Sun!'
+
+Il Sole <b>brilla</b> e lo zoo è in cima! I quattro giganti lavorano così, <b>sempre insieme</b>. Anche dentro di te.
+The Sun <b>shines</b> and the zoo is at the top! The four giants always work like this, <b>together</b>. Inside you too.
 '''
 
 pairs = [b.split('\n') for b in PAIRS.strip().split('\n\n')]
