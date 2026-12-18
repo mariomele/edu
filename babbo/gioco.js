@@ -599,7 +599,7 @@ function apri(i){stop();cur=i;prove=0;const t=T[i];
  $('#casa').hidden=true;$('#pagella').hidden=true;$('#play').hidden=false;$('#esci').hidden=false;
  const p=$('#play');p.style.setProperty('--mondo',t.c);p.classList.toggle('chiaro',!!t.chiaro);
  $('#num').textContent=L(`Tappa ${i+1} di 10`,`Stop ${i+1} of 10`);$('#tt').textContent=t.tit;document.title=t.tit+' · '+L('Babbo Natale e la fisica','Santa and Physics');
- $('#extra').innerHTML='';window.scrollTo(0,0);$('#tt').focus({preventScroll:true});storia(0)}
+ $('#extra').innerHTML='';window.scrollTo(0,0);$('#tt').focus({preventScroll:true});livello(i)}
 function storia(j){const t=T[cur],s=t.storia[j];pip(0);api.sc(svg(s[0](),L('Vignetta della storia','Story picture')));api.msg(s[1]);
  avanti(j<t.storia.length-1?L('Avanti','Next'):L('Gioca','Play'),()=>j<t.storia.length-1?storia(j+1):(pip(2),t.gioco(api)))}
 function domanda(){const t=T[cur],d=t.dom;pip(1);$('#extra').innerHTML='';
@@ -611,17 +611,15 @@ function domanda(){const t=T[cur],d=t.dom;pip(1);$('#extra').innerHTML='';
   if(i===d.ok){SU.si();b.setAttribute('aria-pressed','true');api.msg(L('<b>Giusto!</b> Adesso provalo con le tue mani.','<b>Right!</b> Now try it with your own hands.'));
    api.ctl('');api.dopo(900,()=>{pip(2);t.gioco(api)})}
   else{SU.no();b.classList.add('no');b.setAttribute('aria-disabled','true');api.msg(d.h[i])}})}
-function verdetto(sf){stop();sf=typeof sf==='number'?clamp(sf,0,2):1;const t=T[cur],v=t.ver(),n=1+sf,k=cur+1;pip(3);
- S.st[k]=Math.max(S.st[k]||0,n);save();conto();SU.fine();
+function verdetto(n){stop();const t=T[cur],v=t.ver(),k=cur+1;pip(3);
  const vv=`<div class="ver"><div class="timbro">${v.tb||L('Contro la fisica','Against physics')}</div><div class="big${v.big.length>24?' lunga':''}">${v.big}</div><div class="sub">${v.sub}</div><p class="cmp">${v.cmp}</p></div>`;api.sc(vv);
  api.msg(`<span class="mistero">${svg(A.babbo(2),'','-64 -92 128 160')}<span>${v.mis}</span></span>`);
- const sx=(a,b)=>'★'.repeat(a)+'☆'.repeat(b-a);
  $('#extra').innerHTML='';
  api.ctl(`<div class="regola"><h3>${L('La regola della fisica','The rule of physics')}</h3><p>${v.reg}</p></div>${v.conto?`<button class="btn alt" id="vc">${L('Guarda il conto','See the sum')}</button>`:''}
-  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;width:100%">${stars(n)}<span>${L('Tappa fatta','Stop done')} ★ · ${L('Sfida','Challenge')} ${sx(sf,2)}${n<3?'<br>'+L('Rifalla per prendere tre stelle.','Play again for three stars.'):''}</span></div>
-  ${k<10?`<a class="btn oro" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn oro" href="#pagella">${L('La pagella della fisica','The physics report card')}</a>`}<button class="btn alt" id="ri">${L('Rifai la tappa','Replay this stop')}</button>`);
+  <div class="fila">${stars(S.st[k]||0)}<span>${n<3?L('Rigioca per prendere tre stelle.','Play again for three stars.'):L('Tre stelle!','Three stars!')}</span></div>
+  ${k<10?`<a class="btn oro" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn oro" href="#pagella">${L('La pagella della fisica','The physics report card')}</a>`}<button class="btn alt" id="ri">${L('Rigioca','Play again')}</button>`);
  if(v.conto){const pg=[].concat(v.conto);let su=0;$('#vc').onclick=()=>{su=(su+1)%(pg.length+1);api.sc(su?`<div class="ver vis">${pg[su-1]}</div>`:vv);$('#vc').textContent=su===pg.length?L('Torna al verdetto','Back to the verdict'):L('Avanti col conto','Next sum')}}
- api.on('ri',()=>apri(cur))}
+ api.on('ri',()=>livello(cur))}
 
 /* ---------- casa ---------- */
 function casaIn(){stop();cur=-1;$('#casa').hidden=false;$('#play').hidden=true;$('#pagella').hidden=true;$('#esci').hidden=true;document.title=L('Babbo Natale e la fisica','Santa and Physics');
@@ -756,6 +754,319 @@ function notte(){stop();cur=-1;const I=nimg();
    <button class="btn oro" id="nr">${L('Rifai la notte','Play the night again')}</button><a class="btn alt" href="#t1">${L('Le tappe con i conti','The stops with the sums')}</a>`);
   api.on('nr',via)}
  via()}
+/* ---------- i dieci livelli: ogni tappa è un gioco d'arcade in cui la regola della fisica è la regola del gioco ---------- */
+const CW=800,CH=450,BASE=392,FONT='"Baloo 2",system-ui,sans-serif';
+let LI;const limg=()=>LI||(LI=Object.assign({},nimg(),{
+ babbo:IMG(A.babbo(1),'-60 -92 120 162'),bocca:IMG(A.babbo(2),'-60 -92 120 162'),
+ renna:IMG(A.renna(1),'-60 -70 145 135')}));
+const disegna=(c,im,x,y,w,h)=>{if(im&&im.complete&&im.naturalWidth)c.drawImage(im,x,y,w,h)};
+/* slitta con renna e Babbo: (x,y) è il centro del pattino, s la scala */
+const slittaC=(c,x,y,s=.8,piatta=0)=>disegna(c,piatta?LI.piatto:LI.slitta,x-75*s,y-130*s,270*s,160*s);
+const scritto=(c,t,x,y,sz=22,col='#fff',al='center',ombra=1)=>{c.font=`800 ${sz}px ${FONT}`;c.textAlign=al;c.textBaseline='middle';if(ombra){c.fillStyle='#0d1438cc';c.fillText(t,x+2,y+2)}c.fillStyle=col;c.fillText(t,x,y);c.textAlign='left'};
+const cieloC=(c,el,v,c1='#0d1438',c2='#2b3a8c',luna=1)=>{const g=c.createLinearGradient(0,0,0,CH);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;c.fillRect(-30,-30,CW+60,CH+60);
+ STELLE.forEach(([x,y,r])=>{c.fillStyle='#ffffffa0';c.beginPath();c.arc(((x-el*v*.05)%CW+CW)%CW,y,r,0,7);c.fill()});
+ if(luna){c.fillStyle='#fff4c8';c.beginPath();c.arc(690,84,28,0,7);c.fill();c.fillStyle=c1;c.beginPath();c.arc(703,77,25,0,7);c.fill()}};
+const neveC=(c,y=BASE+28)=>{c.fillStyle='#fff';c.fillRect(-30,y,CW+60,CH)};
+const regaloC=(c,x,y,s=18,col=RO)=>{c.fillStyle=col;c.fillRect(x-s/2,y-s/2,s,s);c.fillStyle=ORO;c.fillRect(x-s*.14,y-s/2,s*.28,s);c.fillRect(x-s/2,y-s*.14,s,s*.28)};
+const stellaC=(c,x,y,r,on)=>{c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fillStyle=on?ORO:'#ffffff30';c.fill()};
+const barraC=(c,x,y,w,h,p,col=ORO,fondo='#ffffff30')=>{c.fillStyle=fondo;c.beginPath();c.roundRect(x,y,w,h,h/2);c.fill();if(p>0){c.fillStyle=col;c.beginPath();c.roundRect(x,y,Math.max(h,w*Math.min(1,p)),h,h/2);c.fill()}};
+const casaC=(c,h)=>disegna(c,LI.case[h.col][h.aw?1:0],h.x-56*h.s,BASE-82*h.s,112*h.s,114*h.s);
+const nuovaCasa=(x,sveglie=0)=>({x,col:rnd(6),s:1.25+Math.random()*.25,aw:Math.random()<sveglie,done:0});
+const NOMI=['Ada','Luca','Mia','Omar','Sofia','Yuki','Amir','Lena','Tom','Zoe','Kofi','Ines','Ravi','Ana','Leo','Noor','Ivan','Lea','Sami','Eva','Hugo','Aisha','Pablo','Mei','Nico','Sara','Taro','Emma','Ali','Giulia','Kai','Nadia'];
+const ST=(x,a,b,c)=>x>=c?3:x>=b?2:x>=a?1:0;
+
+const LIV=[
+/* 1 la lista: ritmo. Spunti i nomi che passano; la lista è troppo lunga */
+{ora:L('Spunta i nomi!','Tick the names!'),dur:30,
+ goal:L('La lista di Babbo scorre. <b>Tocca quando un nome è dentro il cerchio</b> (o premi spazio) per spuntarlo. Più vai avanti, più corre.','Santa’s list rolls by. <b>Tap when a name is inside the ring</b> (or press space) to tick it. The longer you go, the faster it runs.'),
+ init:()=>({n:[],next:.4,ok:0,combo:0,best:0}),
+ step(s,dt,K){const ZX=250,r=1.3+K.el*.085,vel=150+K.el*7;s.next-=dt;
+  const ul=s.n[s.n.length-1];if(s.next<=0&&(!ul||ul.x<CW-60)){s.next=(.7+Math.random()*.6)/r;s.n.push({x:CW+60,t:NOMI[rnd(NOMI.length)],st:0})}
+  s.n.forEach(o=>{o.x-=vel*dt;if(o.st===0&&o.x<ZX-46){o.st=-1;s.combo=0;K.scritta('✗',ZX-60,190,RO)}});s.n=s.n.filter(o=>o.x>-90);
+  if(K.tap){const o=s.n.filter(o=>o.st===0).sort((a,b)=>Math.abs(a.x-ZX)-Math.abs(b.x-ZX))[0];
+   if(o&&Math.abs(o.x-ZX)<46){o.st=1;s.ok++;s.combo++;s.best=Math.max(s.best,s.combo);SU.tic();K.sprizza(ZX,250,VE,8);
+    if(s.combo%10===0){K.grande(L(`${s.combo} di fila!`,`${s.combo} in a row!`));SU.si()}}
+   else{s.combo=0;SU.no();K.scossa(6)}}},
+ draw(c,s,K){const ZX=250;cieloC(c,K.el,0,'#16204f','#2b3a8c',0);
+  disegna(c,LI.babbo,40,250,130,175);
+  c.fillStyle='#fff6df';c.fillRect(0,205,CW,92);c.fillStyle='#e8d9b0';c.fillRect(0,205,CW,6);c.fillRect(0,291,CW,6);
+  c.strokeStyle=ORO;c.lineWidth=5;c.beginPath();c.arc(ZX,251,46,0,7);c.stroke();
+  s.n.forEach(o=>{c.font=`800 30px ${FONT}`;c.textAlign='center';c.textBaseline='middle';c.fillStyle=o.st>0?VE:o.st<0?'#b9b4c9':INK;c.fillText((o.st>0?'✓ ':'')+o.t,o.x,252);
+   if(o.st<0){c.strokeStyle='#b9b4c9';c.lineWidth=3;c.beginPath();c.moveTo(o.x-40,252);c.lineTo(o.x+40,252);c.stroke()}});c.textAlign='left';
+  if(s.combo>=3)scritto(c,L(`combo ×${s.combo}`,`combo ×${s.combo}`),ZX,330,22,ORO)},
+ hud:s=>`✓ ${s.ok}`,
+ esito(s){const r=s.ok/30,a=r>0?BIMBI/r/31557600:Infinity;
+  return{st:ST(s.ok,18,34,48),tit:`${s.ok} ${L('nomi','names')}`,
+   msg:L(`Hai spuntato <b>${s.ok} nomi</b> in 30 secondi. La lista ne ha <b>2,4 miliardi</b>: al tuo ritmo ti servirebbero <b>${nf(a)} anni</b>. Babbo ha una notte sola: dovrebbe spuntarne ${nf(BIMBI/F.notte)} al secondo.`,
+    `You ticked <b>${s.ok} names</b> in 30 seconds. The list has <b>2.4 billion</b>: at your pace it would take <b>${nf(a)} years</b>. Santa has one night: he would have to tick ${nf(BIMBI/F.notte)} a second.`)}}},
+
+/* 2 una sola notte: lanci i regali nei camini, il regalo si porta dietro la velocità della slitta */
+{ora:L('Nei camini!','Down the chimneys!'),dur:40,
+ goal:L('<b>Tocca per lanciare il regalo</b>: deve cadere nel camino. Il regalo va avanti insieme alla slitta, quindi lancialo <b>prima</b>. Le case con la luce accesa sono sveglie: lì non si consegna!','<b>Tap to drop the gift</b>: it must fall into the chimney. The gift moves forward with the sleigh, so drop it <b>early</b>. Homes with the light on are awake: no delivering there!'),
+ init:()=>{const h=[];for(let x=420;x<CW+200;x+=190+rnd(110))h.push(nuovaCasa(x,.25));return{h,g:[],ok:0,vis:0,sy:130}},
+ step(s,dt,K){const SX=200,v=170+K.el*5;s.v=v;s.sy=130+Math.sin(K.el*2.2)*8;
+  s.h.forEach(h=>h.x-=v*dt);s.h=s.h.filter(h=>h.x>-90);const lx=s.h[s.h.length-1].x;if(lx<CW+80)s.h.push(nuovaCasa(lx+170+rnd(130),.25));
+  if(K.tap&&s.g.length<3){s.g.push({x:SX,y:s.sy+10,vy:0});SU.tic()}
+  s.g.forEach(q=>{q.vy+=1100*dt;const y0=q.y;q.y+=q.vy*dt;
+   for(const h of s.h){const cx=h.x+26*h.s,cy=BASE-78*h.s;if(!q.dead&&y0<cy&&q.y>=cy&&Math.abs(q.x-cx)<15*h.s+5){q.dead=1;
+    if(h.aw||h.done){K.scritta(h.aw?L('Ti hanno visto!','They saw you!'):L('Già fatto','Done already'),cx,cy-30,RO);SU.no()}
+    else{h.done=1;s.ok++;SU.si();K.scritta('+1',cx,cy-30,ORO);K.sprizza(cx,cy,ORO,12)}}}
+   if(!q.dead&&q.y>BASE+10){q.dead=1;const nx=s.h.filter(h=>!h.done&&!h.aw).map(h=>h.x+26*h.s).sort((a,b)=>Math.abs(a-q.x)-Math.abs(b-q.x))[0];
+    K.scritta(nx===undefined?'':nx>q.x?L('Presto!','Too early!'):L('Tardi!','Too late!'),q.x,BASE-20,'#fff');K.sprizza(q.x,BASE+6,'#fff',6,80)}});
+  s.g=s.g.filter(q=>!q.dead)},
+ draw(c,s,K){cieloC(c,K.el,s.v||170);s.h.forEach(h=>{casaC(c,h);if(h.done)scritto(c,'★',h.x+18*h.s,BASE-96*h.s,20,ORO)});neveC(c);
+  s.g.forEach(q=>regaloC(c,q.x,q.y));slittaC(c,200,s.sy,.75)},
+ hud:s=>`🎁 ${s.ok}`,
+ esito(s){const r=s.ok/40,a=r>0?F.anni(CASE/r):Infinity;
+  return{st:ST(s.ok,8,15,22),tit:`${s.ok} ${L('regali','gifts')}`,
+   msg:L(`${s.ok} regali in 40 secondi: <b>${nf(r,1)} al secondo</b>. Per finire in una notte Babbo deve consegnarne <b>10.000 al secondo</b>, per 33 ore di fila. Al tuo ritmo la notte di Natale durerebbe ${nf(a)} anni.`,
+    `${s.ok} gifts in 40 seconds: <b>${nf(r,1)} a second</b>. To finish in one night Santa must deliver <b>10,000 a second</b>, for 33 hours straight. At your pace Christmas night would last ${nf(a)} years.`)}}},
+
+/* 3 il sacco: più massa, meno accelerazione con la stessa forza */
+{ora:L('Carica e vola!','Load up and fly!'),dur:35,
+ goal:L('<b>Tieni premuto</b>: le renne tirano su la slitta. Lascia e scende. Prendi i regali al volo senza toccare i tetti. Ma ogni regalo pesa: le renne tirano sempre uguale, la slitta sale sempre più piano.','<b>Hold down</b>: the reindeer pull the sleigh up. Let go and it sinks. Catch gifts in the air without touching the roofs. But every gift is heavy: the reindeer always pull the same, so the sleigh climbs slower and slower.'),
+ init:()=>{const h=[];for(let x=300;x<CW+200;x+=200+rnd(120))h.push(nuovaCasa(x));return{h,y:180,vy:0,n:0,g:[],next:.6}},
+ step(s,dt,K){const SX=200,v=230,m=1+s.n*.09;
+  s.vy+=(800-(K.down?2400/m:0))*dt;s.vy=clamp(s.vy,-480,620);s.y+=s.vy*dt;if(s.y<70){s.y=70;s.vy=0}
+  s.h.forEach(h=>h.x-=v*dt);s.h=s.h.filter(h=>h.x>-90);const lx=s.h[s.h.length-1].x;if(lx<CW+80)s.h.push(nuovaCasa(lx+190+rnd(140)));
+  s.next-=dt;if(s.next<=0){s.next=1.25;s.g.push({x:CW+30,y:80+Math.random()*(BASE-200)})}
+  s.g.forEach(q=>{q.x-=v*dt;if(!q.ok&&Math.hypot(q.x-(SX+20),q.y-(s.y-10))<40){q.ok=1;s.n++;SU.si();K.sprizza(q.x,q.y,ORO,10);K.scritta(`+${grd(150000)} t`,q.x,q.y-24,ORO,18)}});s.g=s.g.filter(q=>!q.ok&&q.x>-30);
+  const tocca=s.h.some(h=>Math.abs(h.x-SX)<55*h.s&&s.y+22>BASE-62*h.s)||s.y+22>BASE+28;
+  if(tocca){s.fine='crash';SU.splat();K.scossa(18);K.sprizza(SX,s.y,'#fff',20)}},
+ draw(c,s,K){cieloC(c,K.el,230);s.h.forEach(h=>casaC(c,h));neveC(c);s.g.forEach(q=>regaloC(c,q.x,q.y,22,['#ff7ab8','#63d471','#4cc4f0',RO][Math.floor(q.y)%4]));
+  c.fillStyle='#c98345';c.beginPath();c.arc(170,s.y-34,14+s.n*2.6,0,7);c.fill();slittaC(c,200,s.y,.7,s.fine==='crash')},
+ hud:s=>`🎁 ${s.n} · ${grd(s.n*150000)} t`,
+ esito(s){const t=s.n*150000,st=s.fine==='crash'?0:ST(s.n,4,8,12);
+  return{st,tit:s.fine==='crash'?L('Schianto!','Crash!'):`${grd(t)} t`,
+   msg:(s.fine==='crash'?L(`La slitta è caduta con ${s.n} regali${s.n>=12?': troppo pesante, le renne non riuscivano più a tenerla su':''}. Per le stelle bisogna arrivare in fondo: a volte un regalo va lasciato! `,`The sleigh crashed with ${s.n} gifts${s.n>=12?': too heavy, the reindeer could no longer hold it up':''}. For stars you must reach the end: sometimes a gift has to be left behind! `):L(`Hai caricato ${s.n} regali: <b>${grd(t)} tonnellate</b>. `,`You loaded ${s.n} gifts: <b>${gr(t)} tonnes</b>. `))
+    +L('Con un regalo da un chilo per ogni bambino il sacco intero pesa <b>2,4 milioni di tonnellate</b>, come 238 Torri Eiffel. Le renne tirano sempre con la stessa forza: con più massa la slitta accelera meno. <b>Accelerazione = forza ÷ massa.</b>',
+     'With a one-kilo gift for every child the whole sack weighs <b>2.4 million tonnes</b>, like 238 Eiffel Towers. The reindeer always pull with the same force: with more mass the sleigh accelerates less. <b>Acceleration = force ÷ mass.</b>')}}},
+
+/* 4 le renne: raddoppiano da sole, premi al momento giusto */
+{ora:L('Tirate al momento giusto!','Pull at the right moment!'),
+ goal:L('Le renne raddoppiano da sole: 1, 2, 4, 8… <b>Tocca appena bastano</b> a tirare il sacco (la barra supera la linea). Troppo presto la slitta non si muove, troppo tardi sprechi renne. Tre giri, sacchi sempre più grandi.','The reindeer double by themselves: 1, 2, 4, 8… <b>Tap as soon as there are enough</b> to pull the sack (the bar passes the line). Too early and the sleigh won’t move, too late and you waste reindeer. Three rounds, bigger and bigger sacks.'),
+ init:()=>({r:0,n:1,t:.55,fase:'conta',ft:0,ris:[],x:0}),
+ GIRI:[[1000,L('Una via: 1.000 bambini','One street: 1,000 children')],[1e6,L('Una città: 1 milione','A city: 1 million')],[BIMBI,L('Il mondo: 2,4 miliardi','The world: 2.4 billion')]],
+ step(s,dt,K){const g=LIV[3].GIRI[s.r],need=F.renne(g[0]);s.need=need;
+  if(s.fase==='conta'){s.t-=dt;if(s.t<=0){s.t=.55;s.n*=2;SU.tic();if(s.n>need*64){s.fase='tira';s.ft=0;s.ris.push(0);K.scritta(L('Troppo tardi!','Too late!'),CW/2,200,RO);SU.no()}}
+   if(K.tap){s.fase='tira';s.ft=0;
+    if(s.n<need){s.ris.push(0);SU.no();K.scossa(10);K.scritta(L('Troppo poche!','Not enough!'),CW/2,200,RO)}
+    else if(s.n/2<need){s.ris.push(1);SU.si();K.grande(L('Perfetto!','Perfect!'))}
+    else{s.ris.push(0);SU.giu();K.scritta(L(`${gr(s.n-need)} renne sprecate`,`${gr(s.n-need)} reindeer wasted`),CW/2,200,'#fff')}}}
+  else{s.ft+=dt;if(s.n>=need)s.x+=dt*260;if(s.ft>1.8){s.r++;s.x=0;if(s.r>=3){s.fine=1;return}s.n=1;s.t=.55;s.fase='conta'}}},
+ draw(c,s,K){const need=s.need||9,g=LIV[3].GIRI[Math.min(2,s.r)];cieloC(c,K.el,0,'#0b3b33','#0f6b5a');neveC(c,BASE);
+  const sx=150+s.x,tira=s.fase==='tira'&&s.n<need;
+  c.fillStyle='#c98345';c.beginPath();c.arc(sx-10,BASE-55,26+s.r*22,0,7);c.fill();slittaC(c,sx+(tira?Math.sin(K.el*60)*2:0),BASE-14,.6);
+  const vis=Math.min(s.n,10),rx=sx+130;c.strokeStyle=ORO;c.lineWidth=3;c.beginPath();c.moveTo(sx+60,BASE-30);c.lineTo(CW+20,BASE-40);c.stroke();
+  for(let i=0;i<vis;i++)disegna(c,LI.renna,rx+i*58+(tira?Math.sin(K.el*40+i)*3:0),BASE-62,58,54);
+  if(s.n>10)scritto(c,L(`× ${gr(s.n)} renne · fila lunga ${lungh(s.n*F.lunRenna)}`,`× ${gr(s.n)} reindeer · a line ${lungh(s.n*F.lunRenna)} long`),CW-20,BASE-90,22,'#fff','right');
+  scritto(c,g[1],CW/2,92,24,'#fff');
+  const top=lg(need*64),px=v=>140+520*clamp(lg(Math.max(1,v))/top,0,1);
+  barraC(c,140,118,520,20,(px(s.n)-140)/520,s.n>=need?'#63d471':'#ff8a3d');
+  c.fillStyle='#fff';c.fillRect(px(need)-2,110,4,36);scritto(c,L('peso del sacco','weight of the sack'),px(need),160,15,'#fff')},
+ hud:s=>`${L('Giro','Round')} ${Math.min(3,s.r+1)}/3 · ★ ${s.ris.reduce((a,b)=>a+b,0)}`,
+ esito(s){const p=s.ris.reduce((a,b)=>a+b,0),need=F.renne(BIMBI);
+  return{st:p,tit:`${p}/3 ${L('perfetti','perfect')}`,
+   msg:L(`Per il sacco di tutto il mondo servono <b>${grd(need)} renne</b>: in fila sono lunghe ${lungh(need*F.lunRenna)}, quasi il giro della Terra. Raddoppiando, un numero cresce piano e poi esplode: bastano 25 raddoppi per passare da 1 a 18 milioni.`,
+    `For the whole world’s sack you need <b>${gr(need)} reindeer</b>: in a line they stretch ${lungh(need*F.lunRenna)}, almost around the Earth. Doubling, a number grows slowly and then explodes: 25 doublings take you from 1 to 18 million.`)}}},
+
+/* 5 le renne volano? portanza: serve velocità al quadrato per ogni chilo */
+{ora:L('Prendi la rincorsa!','Take a run-up!'),
+ goal:L('<b>Tieni premuto</b> per correre, <b>lascia</b> per saltare. Si vola solo se lasci dopo la linea verde e prima della fine della pista. Tre animali, sempre più pesanti.','<b>Hold down</b> to run, <b>let go</b> to jump. You fly only if you let go past the green line and before the end of the runway. Three animals, heavier and heavier.'),
+ CHI:[[L('Passero','Sparrow'),.03,.01,12,8,6,'#a8683a',.5],[L('Otarda','Great bustard'),21,1.2,20,6,40,'#c9a46a',1],[L('Renna con le ali','Reindeer with wings'),130,1.2,22,7,80,BR,1]],
+ init:()=>({r:0,x:0,v:0,y:0,fase:'attesa',ft:0,ris:[],pf:0}),
+ step(s,dt,K){const a=LIV[4].CHI[s.r],vt=Math.sqrt(2*a[1]*F.g/(1.2*a[2]*1.2));s.vt=vt;
+  if(s.fase==='attesa'&&K.tap)s.fase='corsa';
+  if(s.fase==='corsa'){if(K.down){s.v=Math.min(a[3],s.v+a[4]*dt);if(s.v>=a[3]&&!s.capo){s.capo=1;K.scritta(L(`Più veloce non corre: ${nf(a[3]*3.6)} km/h`,`It can’t run faster: ${nf(a[3]*3.6)} km/h`),CW/2,250,'#fff',20,2)}}else s.v=Math.max(0,s.v-4*dt);
+   s.x+=s.v*dt;if(K.rel&&s.v>0){s.fase=s.v>=vt?'vola':'cade';s.ft=0;
+    if(s.v>=vt){SU.su();const pf=s.v<=vt*1.3;s.ris.push(1);if(pf)s.pf++;K.grande(pf?L('Decollo perfetto!','Perfect take-off!'):L('Vola!','It flies!'))}
+    else{SU.no();s.ris.push(0);K.scritta(L('Troppo piano!','Too slow!'),CW/2,220,RO)}}
+   if(s.x>=a[5]){s.fase='cade';s.ft=0;s.ris.push(0);SU.splat();K.scossa(12);K.scritta(L('Fine della pista!','End of the runway!'),CW/2,220,RO)}}
+  if(s.fase==='vola'){s.ft+=dt;s.y+=dt*(60+s.ft*120);s.x+=s.v*dt}
+  if(s.fase==='cade'){s.ft+=dt;s.y=Math.max(0,s.y-dt*40);s.x+=s.v*dt*.3}
+  if((s.fase==='vola'||s.fase==='cade')&&s.ft>1.8){s.r++;if(s.r>=3){s.fine=1;return}Object.assign(s,{x:0,v:0,y:0,fase:'attesa',ft:0,capo:0})}},
+ draw(c,s,K){const a=LIV[4].CHI[Math.min(2,s.r)],k=480/a[5],vt=s.vt||1,ox=180-s.x*k;
+  const g=c.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#1f6fae');g.addColorStop(1,'#8fd0f5');c.fillStyle=g;c.fillRect(-30,-30,CW+60,CH+60);
+  neveC(c,BASE);for(let m=0;m<=a[5];m+=a[5]/8){c.fillStyle='#d9e6f5';c.fillRect(ox+m*k-2,BASE+6,4,14)}
+  c.fillStyle='#fff';c.beginPath();c.ellipse(ox+a[5]*k+40,BASE-10,50,40,0,0,7);c.fill();c.fillStyle='#d9e6f5';c.fillRect(ox+a[5]*k,BASE-4,6,30);
+  const x=180,y=BASE-26-s.y,fl=Math.sin(K.el*(s.fase==='vola'?18:8))*.6,sc=a[7];
+  if(s.r<2){c.fillStyle=a[6];c.beginPath();c.ellipse(x,y,34*sc,22*sc,0,0,7);c.fill();c.beginPath();c.arc(x+32*sc,y-14*sc,13*sc,0,7);c.fill();c.fillStyle=ORO;c.beginPath();c.moveTo(x+44*sc,y-16*sc);c.lineTo(x+58*sc,y-12*sc);c.lineTo(x+44*sc,y-8*sc);c.fill();
+   c.fillStyle='#fff';c.beginPath();c.arc(x+36*sc,y-17*sc,3.5*sc,0,7);c.fill();c.fillStyle=INK;c.beginPath();c.arc(x+37*sc,y-17*sc,2*sc,0,7);c.fill()}
+  else disegna(c,LI.renna,x-58,y-58,116,108);
+  const wl=s.r<2?46*sc:56;c.save();c.translate(x-2,y-8);c.rotate(-.35-fl*.6);c.fillStyle='#ffffffe8';c.beginPath();c.ellipse(-wl*.35,-wl*.18,wl*.55,wl*.2,-.3,0,7);c.fill();c.restore();
+  scritto(c,a[0],CW/2,92,28,'#fff');
+  const mx=Math.max(vt*1.4,a[3]*1.1),px=v=>140+520*Math.min(1,v/mx);barraC(c,140,118,520,20,s.v/mx,s.v>=vt?'#63d471':'#ff8a3d');
+  c.fillStyle='#63d471';c.fillRect(px(vt)-2,108,5,40);scritto(c,L(`decollo ${nf(vt*3.6)} km/h`,`take-off ${nf(vt*3.6)} km/h`),Math.min(px(vt),640),164,15,'#fff');
+  scritto(c,`${nf(s.v*3.6)} km/h`,140,164,18,'#fff','left');
+  if(s.fase==='attesa')scritto(c,L('Tieni premuto per correre','Hold to run'),CW/2,240,26,ORO)},
+ hud:s=>`${L('Animale','Animal')} ${Math.min(3,s.r+1)}/3`,
+ esito(s){const ok=s.ris.reduce((a,b)=>a+b,0),vS=Math.sqrt(2*BIMBI*F.g/(1.2*1.2*1.2));
+  return{st:Math.min(3,ok+(ok===2&&s.pf===2?1:0)),tit:`${ok} ${L('decolli','take-offs')}`,
+   msg:L(`Per volare serve velocità: con ali uguali, un animale <b>due volte più pesante</b> deve correre <b>1,4 volte più forte</b>. Una renna con le ali dell’otarda dovrebbe correre a ${nf(Math.sqrt(2*130*F.g/1.728)*3.6)} km/h, il doppio di quanto corre. E la slitta con tutti i regali? A <b>${gr(vS/1000)} km al secondo</b>. ${ok===2&&s.pf<2?'Per la terza stella: decolla appena dopo la linea verde.':''}`,
+    `Flying takes speed: with the same wings, an animal <b>twice as heavy</b> must run <b>1.4 times faster</b>. A reindeer with a bustard’s wings would have to run at ${nf(Math.sqrt(2*130*F.g/1.728)*3.6)} km/h, twice what it can. And the sleigh with all the gifts? At <b>${gr(vS/1000)} km a second</b>. ${ok===2&&s.pf<2?'For the third star: take off just past the green line.':''}`)}}},
+
+/* 6 quanto veloce: i muri del suono, del calore e della fuga */
+{ora:L('Più veloce!','Faster!'),dur:30,
+ goal:L('<b>Tieni premuto</b> per accelerare, lascia per rallentare. Babbo deve andare a 3.000 km al secondo: vedi fin dove arrivi. Sopra gli 8 km/s la slitta scotta: resta fra 8 e 11,2 km/s per 4 secondi, ma non bruciare e non scappare nello spazio!','<b>Hold down</b> to speed up, let go to slow down. Santa must go 3,000 km a second: see how far you get. Above 8 km/s the sleigh gets hot: stay between 8 and 11.2 km/s for 4 seconds, but don’t burn up or fly off into space!'),
+ init:()=>{const h=[];for(let x=300;x<CW+200;x+=200+rnd(120))h.push(nuovaCasa(x));return{h,lv:1.3,heat:0,bt:0,m:[0,0,0],esc:0,top:20}},
+ step(s,dt,K){if(s.esc){s.esc+=dt;if(s.esc>2.2)s.fine='fuga';return}
+  s.lv=clamp(s.lv+(K.down?.55:-.35)*dt,1,4.5);const v=Math.pow(10,s.lv);s.v=v;s.top=Math.max(s.top,v);
+  if(v>F.suono&&!s.m[0]){s.m[0]=1;SU.boom();K.scossa(16);K.grande(L('Muro del suono!','Sound barrier!'));s.ring=1}
+  if(v>F.suono)s.h.forEach(h=>h.aw=1);
+  if(v>=8000){if(!s.m[1]){s.m[1]=1;K.grande(L('Stella cadente!','Shooting star!'))}s.heat+=dt*Math.pow(v/8000,3)*.12;s.bt+=dt;K.sprizza(150,190+Math.random()*20,'#ff8a3d',1,120)}
+  else s.heat=Math.max(0,s.heat-dt*.25);
+  if(s.bt>=4&&!s.m[2]){s.m[2]=1;SU.campanelli();K.grande(L('Tenuta perfetta!','Perfect hold!'))}
+  if(v>=11200){s.esc=.001;SU.su();K.grande(L('Nello spazio!','Into space!'))}
+  if(s.heat>=1){s.fine='brucia';SU.splat();K.scossa(20);K.sprizza(200,200,'#ff8a3d',30)}
+  if(s.ring)s.ring+=dt*700;if(s.ring>900)s.ring=0;
+  const px=60+(s.lv-1)*140;s.h.forEach(h=>h.x-=px*dt);s.h=s.h.filter(h=>h.x>-90);const lx=s.h[s.h.length-1].x;if(lx<CW+80)s.h.push(nuovaCasa(lx+190+rnd(140)))},
+ draw(c,s,K){const up=s.esc?Math.min(1,s.esc/1.5):0;cieloC(c,K.el,60+(s.lv-1)*140,up?'#05061a':'#0d1438');
+  c.save();c.translate(0,up*300);s.h.forEach(h=>casaC(c,h));neveC(c);c.restore();
+  const sy=200-up*260;if(s.heat>.02){const hg=c.createRadialGradient(200,sy,10,200,sy,110);hg.addColorStop(0,`rgba(255,140,40,${Math.min(1,s.heat)*.9})`);hg.addColorStop(1,'rgba(255,80,20,0)');c.fillStyle=hg;c.beginPath();c.arc(200,sy,110,0,7);c.fill()}
+  slittaC(c,200,sy,.7,s.fine==='brucia');
+  if(s.ring){c.strokeStyle=`rgba(255,255,255,${1-s.ring/900})`;c.lineWidth=5;c.beginPath();c.arc(200,sy,s.ring,0,7);c.stroke()}
+  const v=Math.pow(10,s.lv),nome=v<40?L('renna al trotto','trotting reindeer'):v<120?L('come un’auto da corsa','like a racing car'):v<F.suono?L('come un aereo','like a plane'):v<2500?L('più del suono','faster than sound'):v<8000?L('come un razzo','like a rocket'):L('come una meteora','like a meteor');
+  scritto(c,`${nf(v)} m/s`,CW/2,96,40,ORO);scritto(c,nome,CW/2,132,20,'#fff');
+  c.fillStyle='#0d1438c0';c.beginPath();c.roundRect(110,346,580,84,16);c.fill();const px=x=>140+520*clamp((lg(x)-1)/(lg(3.03e6)-1),0,1);barraC(c,140,380,520,14,(px(v)-140)/520,s.heat>.6?RO:ORO,'#00000050');
+  [[F.suono,L('suono','sound')],[8000,L('calore','heat')],[11200,L('fuga','escape')],[3.03e6,L('Babbo','Santa')]].forEach(([x,t],i)=>{c.fillStyle='#fff';c.fillRect(px(x)-1.5,372,3,30);scritto(c,t,px(x),i%2?362:414,14,'#fff')});
+  if(s.lv>3.85){barraC(c,560,80,200,14,s.heat,RO,'#00000080');scritto(c,L('calore','heat'),550,87,15,'#fff','right')}},
+ hud:s=>`★ ${s.m.reduce((a,b)=>a+b,0)} · ${L('fra 8 e 11,2 km/s','between 8 and 11.2 km/s')}: ${nf(Math.min(4,s.bt),1)}/4 s`,
+ esito(s){const st=s.m.reduce((a,b)=>a+b,0);
+  return{st,tit:s.fine==='fuga'?L('Nello spazio!','Into space!'):s.fine==='brucia'?L('Bruciato!','Burnt up!'):`${nf(s.top)} m/s`,
+   msg:(s.fine==='fuga'?L('Sopra 11,2 km al secondo la Terra non ti tiene più: sei scappato nello spazio. ','Above 11.2 km a second the Earth can’t hold you: you flew off into space. '):s.fine==='brucia'?L('L’aria che sfrega a quella velocità scalda la slitta come una stella cadente: bruciata. ','At that speed the rubbing air heats the sleigh like a shooting star: burnt up. '):'')
+    +L(`A 343 m/s si rompe il muro del suono e il boom sveglia tutti. Sopra 8 km/s l’aria fa bruciare le meteore. Sopra 11,2 km/s si scappa dalla Terra. E Babbo dovrebbe andare a <b>3.000 km al secondo</b>: ${nf(3.03e6/11200)} volte la velocità di fuga.`,
+     `At 343 m/s you break the sound barrier and the boom wakes everyone. Above 8 km/s the air burns up meteors. Above 11.2 km/s you escape from the Earth. And Santa would have to go <b>3,000 km a second</b>: ${nf(3.03e6/11200)} times escape speed.`)}}},
+
+/* 7 le frenate: tieni premuto per frenare; sopra 9 g Babbo sviene */
+{ora:L('Fermati sul camino!','Stop on the chimney!'),
+ goal:L('<b>Tieni premuto per frenare</b>: più tieni, più la frenata è forte. Fermati sopra il camino. Ma sopra i 9 g, il massimo di un pilota di caccia, Babbo vede grigio e sviene: frena presto e a colpi. Tre tetti, sempre più veloci.','<b>Hold down to brake</b>: the longer you hold, the harder you brake. Stop above the chimney. But above 9 g, the most a fighter pilot can take, Santa sees grey and passes out: brake early and in bursts. Three roofs, faster and faster.'),
+ V0:[40,120,300],
+ init:()=>({r:0,x:0,v:40,ht:0,gc:0,bo:0,fase:'vola',ft:0,ris:[]}),
+ step(s,dt,K){const v0=LIV[6].V0[s.r],D=v0*v0/(2*3.5*F.g),tol=Math.max(1.5,D*.04);s.D=D;s.tol=tol;
+  if(s.fase==='vola'){if(K.down){s.ht+=dt;s.gc=Math.min(14,1+s.ht*12);if(K.tap)SU.frenata()}else{s.ht=0;s.gc=0}
+   s.v=Math.max(0,s.v-s.gc*F.g*dt);if(s.v<.4)s.v=0;s.x+=s.v*dt;
+   s.bo=s.gc>9?s.bo+dt:Math.max(0,s.bo-dt*1.5);
+   const fin=t=>{s.fase='esito';s.ft=0;s.ris.push(t)};
+   if(s.bo>.7){fin(0);SU.splat();K.scossa(14);K.scritta(L(`${nf(s.gc)} g: Babbo è svenuto!`,`${nf(s.gc)} g: Santa passed out!`),CW/2,190,RO,26,1.6)}
+   else if(s.x>D+tol){fin(0);SU.no();K.scritta(L('Lungo! Hai superato il camino','Too far! You passed the chimney'),CW/2,190,RO,24,1.6)}
+   else if(s.v<=0){const e=s.x-D;if(Math.abs(e)<=tol){fin(1);SU.si();K.grande(L('Sul camino!','On the chimney!'))}else{fin(0);SU.no();K.scritta(L(`Corto di ${nf(-e,1)} m`,`${nf(-e,1)} m short`),CW/2,190,'#fff',24,1.6)}}}
+  else{s.ft+=dt;s.gc=0;s.bo=Math.max(0,s.bo-dt);if(s.ft>1.8){s.r++;if(s.r>=3){s.fine=1;return}Object.assign(s,{x:0,v:LIV[6].V0[s.r],ht:0,gc:0,fase:'vola'})}}},
+ draw(c,s,K){const D=s.D||1,k=520/D,cx=200+(D-s.x)*k;cieloC(c,K.el,s.v*k*.4,'#2a1a5e','#4a2a9e');
+  const h={x:cx-26*1.4,col:2,s:1.4,aw:0};for(let i=-3;i<4;i++)if(i)casaC(c,{x:h.x+i*260,col:(i+6)%6,s:1.3,aw:0});
+  casaC(c,h);neveC(c);c.fillStyle=ORO;c.beginPath();c.moveTo(cx-14,BASE-150);c.lineTo(cx+14,BASE-150);c.lineTo(cx,BASE-128);c.fill();scritto(c,L('qui','here'),cx,BASE-166,16,ORO);
+  slittaC(c,200,BASE-150,.6,s.bo>.7&&s.fase==='esito');
+  if(s.gc>6){c.fillStyle=`rgba(20,20,30,${clamp((s.gc-6)/6,0,.75)})`;c.fillRect(-30,-30,CW+60,CH+60)}
+  barraC(c,140,118,520,20,s.gc/14,s.gc>9?RO:s.gc>5?'#ff8a3d':'#63d471');const g9=140+520*9/14;c.fillStyle='#fff';c.fillRect(g9-2,110,4,36);scritto(c,L('9 g: pilota','9 g: pilot'),g9,160,15,'#fff');
+  scritto(c,`${nf(s.gc,1)} g`,140,160,18,'#fff','left');
+  scritto(c,`${nf(s.v)} m/s · ${L('camino a','chimney in')} ${nf(Math.max(0,D-s.x))} m`,CW/2,92,24,'#fff')},
+ hud:s=>`${L('Tetto','Roof')} ${Math.min(3,s.r+1)}/3 · ★ ${s.ris.reduce((a,b)=>a+b,0)}`,
+ esito(s){const p=s.ris.reduce((a,b)=>a+b,0),d9=V100*V100/(2*9*F.g),GG=V100*V100/(2*50)/F.g;
+  return{st:p,tit:`${p}/3 ${L('tetti','roofs')}`,
+   msg:L(`Per fermarsi serve spazio: a velocità doppia, lo spazio di frenata diventa <b>4 volte</b>. Babbo va a 3.000 km al secondo: anche frenando a 9 g si fermerebbe dopo <b>${grd(d9/1000)} km</b>. Per fermarsi sul camino gli servirebbero <b>${gr(GG)} g</b>.`,
+    `Stopping takes room: at double speed, the braking distance becomes <b>4 times</b> longer. Santa is doing 3,000 km a second: even braking at 9 g he would stop after <b>${gr(d9/1000)} km</b>. To stop on the chimney he would need <b>${gr(GG)} g</b>.`)}}},
+
+/* 8 la luce: carica e spingi; più vai veloce, meno serve spingere. La luce ti supera sempre */
+{ora:L('Insegui la luce!','Chase the light!'),dur:22,
+ goal:L('<b>Tieni premuto per caricare</b> il motore e <b>lascia quando la barra è nel verde</b>: è una spinta piena. Arriva al 50%, al 90%, al 99% della velocità della luce. Guarda il raggio di luce: ti supera sempre alla stessa velocità.','<b>Hold to charge</b> the engine and <b>let go when the bar is in the green</b>: that’s a full push. Reach 50%, 90%, 99% of the speed of light. Watch the light beam: it always overtakes you at the same speed.'),
+ init:()=>({phi:0,ch:0,raggi:[],rt:0}),
+ step(s,dt,K){if(K.down)s.ch+=dt/.8;
+  if(K.rel||s.ch>1.35){const ch=s.ch;s.ch=0;if(ch>=.8&&ch<=1.08){s.phi+=.17;SU.si();K.sprizza(150,225,'#8fe7ff',14,180)}else if(ch>1.08){SU.no();K.scossa(8);K.scritta(L('Troppo!','Too much!'),200,170,RO)}else if(ch>.1){s.phi+=.04*ch;SU.tic()}}
+  const b=Math.tanh(s.phi);[.5,.9,.99].forEach((t,i)=>{if(b>=t&&!s['m'+i]){s['m'+i]=1;K.grande(`${t*100}%!`);SU.campanelli()}});
+  s.rt-=dt;if(s.rt<=0){s.rt=1.4;s.raggi.push(-40)}s.raggi=s.raggi.map(x=>x+dt*700).filter(x=>x<CW+60)},
+ draw(c,s,K){const b=Math.tanh(s.phi),gm=Math.cosh(s.phi);c.fillStyle='#05061a';c.fillRect(-30,-30,CW+60,CH+60);
+  STELLE.forEach(([x,y,r],i)=>{const xx=((x-K.el*(40+b*2400))%CW+CW)%CW;c.strokeStyle='#ffffffb0';c.lineWidth=r;c.beginPath();c.moveTo(xx,y+100);c.lineTo(xx+2+b*90,y+100);c.stroke()});
+  s.raggi.forEach(x=>{const g=c.createLinearGradient(x-60,0,x,0);g.addColorStop(0,'rgba(255,220,80,0)');g.addColorStop(1,'rgba(255,230,120,.9)');c.fillStyle=g;c.fillRect(x-60,150,60,150)});
+  const gl=c.createRadialGradient(170,225,10,170,225,40+gm*12);gl.addColorStop(0,'rgba(140,230,255,.55)');gl.addColorStop(1,'rgba(140,230,255,0)');c.fillStyle=gl;c.beginPath();c.arc(170,225,40+gm*12,0,7);c.fill();
+  slittaC(c,170,240,.65);
+  scritto(c,`${nf(Math.min(b*100,99.9),b>.9?1:0)}% ${L('della luce','of light speed')}`,CW/2,92,36,ORO);
+  scritto(c,L(`massa × ${nf(gm,2)} · orologio di Babbo × ${nf(1/gm,2)}`,`mass × ${nf(gm,2)} · Santa’s clock × ${nf(1/gm,2)}`),CW/2,128,19,'#fff');
+  scritto(c,L('la luce ti supera sempre a 300.000 km/s','light always passes you at 300,000 km/s'),CW/2,330,17,'#ffe27a');
+  barraC(c,250,385,300,18,s.ch/1.35,s.ch>1.08?RO:s.ch>=.8?'#63d471':'#8fe7ff','#ffffff25');c.strokeStyle='#63d471';c.lineWidth=2;c.strokeRect(250+300*.8/1.35,381,300*.28/1.35,26)},
+ hud:s=>`★ ${['m0','m1','m2'].filter(k=>s[k]).length}`,
+ esito(s){const b=Math.tanh(s.phi),st=['m0','m1','m2'].filter(k=>s[k]).length;
+  return{st,tit:`${nf(Math.min(b*100,99.9),1)}% ${L('della luce','of light')}`,
+   msg:L(`Sei arrivato al <b>${nf(Math.min(b*100,99.9),1)}%</b> della velocità della luce. Più ti avvicini, meno serve spingere: la massa cresce e il tempo di Babbo rallenta. Raggiungere la luce non si può: 299.792 km al secondo è il limite di tutto (Einstein, 1905). Babbo deve andare all’1%: lì la massa cresce poco, ma è già ${nf(3.03e6/11200)} volte la velocità di fuga.`,
+    `You reached <b>${nf(Math.min(b*100,99.9),1)}%</b> of the speed of light. The closer you get, the less pushing helps: the mass grows and Santa’s time slows down. Reaching light speed is impossible: 299,792 km a second is the limit of everything (Einstein, 1905). Santa must go at 1%: there the mass barely grows, but it is already ${nf(3.03e6/11200)} times escape speed.`)}}},
+
+/* 9 il camino: stringi Babbo; l'acqua non si schiaccia, quindi si allunga */
+{ora:L('Infila Babbo!','Squeeze Santa in!'),dur:30,
+ goal:L('<b>Tieni premuto per stringere Babbo</b> come un tubetto di dentifricio: più è stretto, più si allunga. Quando il camino passa sotto, deve essere più stretto del camino. Stretto giusto, poco meno del camino, vale doppio.','<b>Hold down to squeeze Santa</b> like a toothpaste tube: the thinner he gets, the taller he grows. When the chimney passes under him, he must be thinner than the chimney. Just a little thinner is worth double.'),
+ init:()=>({w:50,ca:[{x:CW+40,cw:40}],next:1.4,p:0,giu:0}),
+ step(s,dt,K){const BX=300,v=250;s.w=clamp(s.w+(K.down?-48:36)*dt,12,50);s.giu=Math.max(0,s.giu-dt);
+  s.next-=dt;if(s.next<=0){s.next=1.3+Math.random()*.4;s.ca.push({x:CW+40,cw:[20,25,30,35,40,45][rnd(6)]})}
+  s.ca.forEach(o=>{o.x-=v*dt;if(!o.f&&o.x<=BX){o.f=1;if(s.w<=o.cw){const pf=s.w>=o.cw*.8;s.p+=pf?2:1;s.giu=.5;SU.si();K.sprizza(BX,BASE-70,'#3a3a4a',14);K.scritta(pf?L('Perfetto! +2','Perfect! +2'):'+1',BX,BASE-170,pf?ORO:'#fff')}
+   else{SU.no();K.scossa(10);K.scritta(L(`Incastrato! ${nf(s.w)} cm`,`Stuck! ${nf(s.w)} cm`),BX,BASE-170,RO)}}});s.ca=s.ca.filter(o=>o.x>-60)},
+ draw(c,s,K){cieloC(c,K.el,250,'#3a1414','#8c3b2e',0);const top=BASE-40;c.fillStyle='#7a3b55';c.fillRect(-30,top,CW+60,CH);c.fillStyle='#fff';c.fillRect(-30,top-6,CW+60,10);
+  s.ca.forEach(o=>{const w=o.cw*2.4;c.fillStyle='#c2463e';c.fillRect(o.x-w/2-8,top-50,w+16,50);c.fillStyle='#1a1020';c.fillRect(o.x-w/2,top-50,w,10);c.fillStyle='#fff';c.fillRect(o.x-w/2-12,top-58,w+24,8);scritto(c,`${o.cw} cm`,o.x,top+26,16,'#fff')});
+  const sx=s.w/50,sy=Math.pow(50/s.w,2),bw=104*sx,bh=Math.min(150*sy,420),y=top-58-bh+(s.giu?s.giu*0:0);
+  c.save();if(s.giu){c.globalAlpha=Math.min(1,s.giu*2+.2)}disegna(c,LI.babbo,300-bw/2,y,bw,bh);c.restore();
+  scritto(c,L(`largo ${nf(s.w)} cm · alto ${nf(1.7*sy,1)} m`,`${nf(s.w)} cm wide · ${nf(1.7*sy,1)} m tall`),CW-20,92,22,ORO,'right')},
+ hud:s=>`🎅 ${s.p}`,
+ esito(s){return{st:ST(s.p,10,20,30),tit:`${s.p} ${L('punti','points')}`,
+  msg:L('Babbo è largo 50 cm, il camino 20. Il corpo è quasi tutto acqua, e l’acqua non si schiaccia: se lo stringi, si allunga. Per passare in 20 cm Babbo diventa <b>alto 10,6 metri</b>, come una casa di tre piani. E poi deve risalire in un decimillesimo di secondo.',
+   'Santa is 50 cm wide, the chimney 20. The body is mostly water, and water can’t be squashed: squeeze him and he gets longer. To fit through 20 cm Santa becomes <b>10.6 metres tall</b>, like a three-storey house. And then he has to climb back up in a ten-thousandth of a second.')}}},
+
+/* 10 latte e biscotti: l'energia che serve è enorme */
+{ora:L('A tutta merenda!','Snack attack!'),dur:30,
+ goal:L('<b>Tieni premuto per aprire la bocca</b> di Babbo: mangia i biscotti che arrivano. Ma chiudila quando arriva il carbone! Ogni biscotto dà energia: vediamo quanta ne serve per ripartire da una casa.','<b>Hold down to open Santa’s mouth</b>: eat the cookies that fly in. But shut it when coal comes! Every cookie gives energy: let’s see how much it takes to set off from one home.'),
+ init:()=>({o:[],next:.5,n:0,cb:0}),
+ step(s,dt,K){const MX=228,v=260+K.el*6;s.next-=dt;if(s.next<=0){s.next=Math.max(.42,.9-K.el*.015);s.o.push({x:CW+30,y:150+Math.random()*120,cb:Math.random()<.27})}
+  s.o.forEach(o=>{const y0=o.y;o.x-=v*dt;o.y+=(232-o.y)*dt*1.6;if(!o.f&&o.x<=MX){o.f=1;
+   if(K.down){o.via=1;if(o.cb){s.n=Math.max(0,s.n-2);SU.no();K.scossa(10);K.scritta(L('Bleah! −2','Yuck! −2'),MX,150,RO)}else{s.n++;SU.morso();K.sprizza(MX,232,'#d9944a',8,120)}}
+   else if(o.cb)K.scritta(L('Schivato!','Dodged!'),MX,150,'#fff')}});s.o=s.o.filter(o=>!o.via&&o.x>-30)},
+ draw(c,s,K){const g=c.createLinearGradient(0,0,0,CH);g.addColorStop(0,'#5a1a3e');g.addColorStop(1,'#e0558f');c.fillStyle=g;c.fillRect(-30,-30,CW+60,CH+60);
+  disegna(c,K.down?LI.bocca:LI.babbo,120,110,190,256);
+  s.o.forEach(o=>{if(o.cb){c.fillStyle='#2a2a33';c.beginPath();c.arc(o.x,o.y,15,0,7);c.fill();c.fillStyle='#4a4a58';c.beginPath();c.arc(o.x-4,o.y-4,5,0,7);c.fill()}
+   else{c.fillStyle='#d9944a';c.beginPath();c.arc(o.x,o.y,16,0,7);c.fill();c.fillStyle='#6b3a1e';[[-5,-4],[5,2],[-1,7]].forEach(([a,b])=>{c.beginPath();c.arc(o.x+a,o.y+b,2.6,0,7);c.fill()})}});
+  const per=F.cinetica(F.babbo,V100)/(150*F.kcal);barraC(c,380,390,380,16,s.n/per*1e6,ORO,'#00000040');
+  scritto(c,L(`energia per ripartire da UNA casa: ${nf(s.n/per*100,7)}%`,`energy to set off from ONE home: ${nf(s.n/per*100,7)}%`),570,370,16,'#fff')},
+ hud:s=>`🍪 ${s.n}`,
+ esito(s){const per=F.cinetica(F.babbo,V100)/(150*F.kcal);
+  return{st:ST(s.n,12,22,32),tit:`${s.n} ${L('biscotti','cookies')}`,
+   msg:L(`Hai mangiato ${s.n} biscotti: ${nf(s.n*150)} calorie. Per ripartire da una sola casa a 3.000 km al secondo Babbo ha bisogno dell’energia di <b>${grd(per)} biscotti</b>. Con sacco e renne, in tutta la notte, l’energia di <b>${grd(ENE.tutto/ENE.hiro)} bombe atomiche</b>. Energia del movimento = ½ × massa × velocità².`,
+    `You ate ${s.n} cookies: ${nf(s.n*150)} calories. To set off from a single home at 3,000 km a second Santa needs the energy of <b>${gr(per)} cookies</b>. With sack and reindeer, all night long, the energy of <b>${gr(ENE.tutto/ENE.hiro)} atomic bombs</b>. Energy of motion = ½ × mass × speed².`)}}}];
+
+function livello(i){stop();limg();const d=LIV[i],k=i+1;$('#extra').innerHTML='';pip(1);
+ api.sc(`<canvas width="${CW*2}" height="${CH*2}" style="width:100%;height:100%;display:block;touch-action:none;cursor:pointer" aria-label="${d.ora}"></canvas>`);
+ const cv=$('#sc canvas'),c=cv.getContext('2d');c.scale(2,2);
+ const K={down:false,tap:false,rel:false,el:0,shake:0,P:[],X:[],
+  scossa:n=>{K.shake=Math.max(K.shake,n)},
+  sprizza:(x,y,col,n=10,v=200)=>{for(let j=0;j<n;j++)K.P.push({x,y,vx:(Math.random()-.5)*v*2,vy:-Math.random()*v*1.3,life:.5+Math.random()*.4,col})},
+  scritta:(t,x,y,col='#fff',sz=22,life=1)=>{if(t)K.X.push({t,x,y,col,sz,life,v:-50})},
+  grande:(t,col=ORO)=>{K.X.push({t,x:CW/2,y:CH/2-30,col,sz:40,life:1.3,v:0})}};
+ let s=d.init(),stato='pronto',cd=0,last=null,ris=null;
+ if(location.search.includes('prova'))window.__s=()=>({s,K,stato,ris});/* per i test automatici */
+ const giu=()=>{if(K.down)return;K.down=true;K.tap=true;if(stato==='pronto'){stato='via';cd=1;SU.tic()}},su=()=>{if(K.down){K.down=false;K.rel=true}};
+ cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}giu()};cv.onpointerup=cv.onpointercancel=su;cv.oncontextmenu=e=>e.preventDefault();
+ const kd=e=>{if(!cv.isConnected)return removeEventListener('keydown',kd);if(e.code==='Space'){e.preventDefault();if(!e.repeat)giu()}},
+  ku=e=>{if(!cv.isConnected)return removeEventListener('keyup',ku);if(e.code==='Space'){e.preventDefault();su()}};
+ addEventListener('keydown',kd);addEventListener('keyup',ku);
+ api.msg(d.goal);api.ctl(`<p class="tasti">${L('Si gioca toccando la scena o con la barra spaziatrice.','Play by touching the scene or with the space bar.')}</p>`);
+ const chiudi=()=>{stato='fine';ris=d.esito(s);K.down=false;pip(2);
+  const old=S.st[k]||0;if(ris.st>old){S.st[k]=ris.st;save();conto()}
+  ris.st?SU.fine():SU.no();
+  api.msg(ris.msg);
+  api.ctl(`<div class="fila">${stars(ris.st)}<span>${ris.st<3?L(`Record: ${S.st[k]||0} su 3`,`Best: ${S.st[k]||0} of 3`):L('Tre stelle!','Three stars!')}</span></div>
+   <button class="btn ${ris.st<3?'oro':''}" id="lr">${L('Riprova','Play again')}</button><button class="btn ${ris.st<3?'alt':'oro'}" id="lf">${L('Il conto vero','The real sum')}</button>`
+   +(k<10?`<a class="btn alt" href="#t${k+1}">${L('Prossima tappa','Next stop')}</a>`:`<a class="btn alt" href="#pagella">${L('La pagella','The report card')}</a>`));
+  api.on('lr',()=>livello(i));api.on('lf',()=>verdetto(ris.st))};
+ api.loop(t=>{if(!cv.isConnected)return false;if(last===null)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(stato==='via'){cd-=dt;if(cd<=0){stato='gioco';K.tap=false}}
+  else if(stato==='gioco'){K.el+=dt;d.step(s,dt,K);if(d.dur&&K.el>=d.dur&&!s.fine)s.fine='tempo';if(s.fine)chiudi()}
+  K.shake*=Math.pow(.02,dt);K.P.forEach(o=>{o.life-=dt;o.vy+=600*dt;o.x+=o.vx*dt;o.y+=o.vy*dt});K.P=K.P.filter(o=>o.life>0);
+  K.X.forEach(o=>{o.life-=dt;o.y+=o.v*dt});K.X=K.X.filter(o=>o.life>0);
+  c.save();c.clearRect(0,0,CW,CH);if(K.shake>.5)c.translate((Math.random()-.5)*K.shake,(Math.random()-.5)*K.shake);
+  d.draw(c,s,K);
+  K.P.forEach(o=>{c.globalAlpha=Math.max(0,Math.min(1,o.life*2));c.fillStyle=o.col;c.fillRect(o.x-3,o.y-3,6,6)});c.globalAlpha=1;
+  K.X.forEach(o=>{c.globalAlpha=Math.min(1,o.life*2.5);scritto(c,o.t,o.x,o.y,o.sz,o.col)});c.globalAlpha=1;
+  c.fillStyle='#0d1438cc';c.beginPath();c.roundRect(12,12,CW-24,46,14);c.fill();scritto(c,d.hud(s),30,36,22,'#fff','left',0);
+  if(d.dur){barraC(c,CW-200,29,170,12,K.el/d.dur,ORO);scritto(c,L('tempo','time'),CW-210,36,15,'#fff','right',0)}
+  if(stato!=='gioco'){c.fillStyle='#0d1438b0';c.fillRect(-30,-30,CW+60,CH+60);
+   if(stato==='pronto'){scritto(c,d.ora,CW/2,CH/2-30,46,ORO);scritto(c,L('Tocca per partire','Tap to start'),CW/2,CH/2+30,26,'#fff')}
+   else if(stato==='via')scritto(c,cd>.5?L('Pronti…','Ready…'):L('Via!','Go!'),CW/2,CH/2,54,ORO);
+   else{scritto(c,ris.tit,CW/2,CH/2-50,46,'#fff');[0,1,2].forEach(j=>stellaC(c,CW/2-70+j*70,CH/2+30,28,j<ris.st))}}
+  c.restore();K.tap=false;K.rel=false})}
+
 /* ---------- strada ---------- */
 function vai(){const h=location.hash;const m=h.match(/^#t(\d+)$/);
  if(m&&+m[1]>=1&&+m[1]<=10)apri(+m[1]-1);else if(h==='#pagella')pagella();else if(h==='#notte')notte();else casaIn()}
